@@ -50,7 +50,7 @@ function cmd(s){
       s.options.forEach(o=>{ P(`- ${o.ok?"✅ ":""}${o.t}${o.pierde?" (si se elige, se pierde el juicio)":""}`); if(o.w){ P(`  *Si se elige:*  `); lineas(o.w); } });
       P(`\n*Respuesta correcta:*  `); lineas(s.ok); P(""); break;
     case "present": P(`\n### PRESENTAR: ${limpia(s.text)} → ✅ ${[].concat(s.answer).map(nombreEv).join(" o ")}\n`); if(s.wrong){ P(`*Si presenta otra:*  `); lineas(s.wrong); } P(`*Si presenta la correcta:*  `); lineas(s.ok); break;
-    case "senalar": P(`\n### TOCAR EN EL PLANO: ${s.ayuda}\n`); (s.zonas||[]).forEach(z=>{ P(`*Si toca otro lugar:*  `); lineas(z.wrong); }); P(`*Fuera de las zonas:*  `); lineas(s.wrong); P(`✅ **Correcto: la bodega.**\n`); break;
+    case "senalar": P(`\n### TOCAR EN EL PLANO: ${s.ayuda}\n`); (s.zonas||[]).forEach(z=>{ P(`*Si toca otro lugar:*  `); lineas(z.wrong); }); P(`*Fuera de las zonas:*  `); lineas(s.wrong); P(`✅ **Correcto: ${s.correcto||"la bodega"}.**\n`); break;
     case "invest": { const d=c.INV[s.ref], req=r=>{ if(!r) return ""; const a=[]; if(r.flags) a.push("marcas: "+[].concat(r.flags).join(", ")); if(r.ev) a.push("pruebas: "+[].concat(r.ev).map(nombreEv).join(", ")); if(r.not) a.push("sin: "+[].concat(r.not).join(", ")); return a.length?" _(se abre con "+a.join("; ")+")_":""; };
       P(`\n## INVESTIGACIÓN (${s.ref})${d.fecha?" — "+d.fecha:""}\n`);
       if(d.done) P(`_Termina cuando tienes: ${[].concat(d.done.ev||[]).map(nombreEv).join(", ")}${d.done.flags?"; y las marcas "+d.done.flags.join(", "):""}._\n`);

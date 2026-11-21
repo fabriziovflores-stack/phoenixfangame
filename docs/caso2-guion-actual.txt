@@ -9,20 +9,20 @@ Expediente (fichas)
 
 - Credencial: Credencial de defensor penal público. Ya tiene un caso ganado.
 - Pistola 9 mm: Encontrada en la mochila de Tadeo. Disparada una vez. Sin huellas.
-- Informe de autopsia: Leonel Ferrada, 61. Una sola herida: bala 9 mm en la nuca. Muerte instantánea, cerca de las 23:41.
-- Bala .38: Bala de revólver calibre .38. Incrustada en el marco de la puerta de entrada.
+- Informe de autopsia: Leonel Ferrada, 61. Una herida mortal por bala 9 mm en la nuca, desde atrás. Muerte inmediata, 23:41. No hay herida de bala frontal.
+- Bala .38: Proyectil de revólver calibre .38 incrustado en el lado exterior del marco de la puerta de entrada, tras un disparo fallido hacia la calle.
 - Plano de la casona: Plano de evacuación. La entrada da a un pasillo oscuro. La cocina está a la derecha, sin vista al pasillo. La pieza de Tadeo, al fondo, no tiene ventana a la calle.
 - Video cámara municipal: Calle Templeman. 23:16: sale un taxi desde la casona. 23:42: una camioneta roja baja a toda velocidad. La patente no se lee.
 - Libro de huéspedes: Casona Ferrada, 14 de marzo. Huéspedes: T. Fuegos (pieza del fondo) y B. Plusvalía (pieza del segundo piso).
 - Taza de té: En el velador de Tadeo. Preparado por Malva.
-- Pastillas para el mareo: De Tadeo. Falta una. Producen algo de sueño.
+- Pastillas para el mareo: Falta una tableta, consumida por Tadeo durante el viaje en ferry. Pueden causar somnolencia, pero no se detectaron residuos en el examen posterior.
 - Foto de una mujer: Foto antigua de una mujer joven en Puerto Williams. Al reverso: «L—— y yo, 2002». El primer nombre está tachado.
 - Carta de la madre: «Tadeo: busca a Leonel Ferrada, en Valparaíso. Es tu padre. Perdóname por no decírtelo antes.»
-- Examen de sangre: Sangre de Tadeo tomada al detenerlo: no se detectaron los medicamentos analizados.
+- Examen de sangre: Sangre de Tadeo: sin rastros de ningún medicamento.
 - Cajón vacío: Cajón del escritorio de la oficina del hospedaje. Cerradura forzada. Vacío.
-- Llave de la pieza: Llave de la pieza del fondo. Encontrada sobre la mesa de la pieza de Tadeo, frente a su mochila.
+- Llave de la pieza: Llave del huésped de la habitación del fondo, hallada sobre la mesa frente a la mochila de Tadeo. Distinta de la llave maestra de Malva.
 - Bala 9 mm: Extraída de la nuca de Leonel Ferrada. Pericia balística: disparada por la pistola 9 mm encontrada en la mochila.
-- Contrato Hoteles Mirador: Borrador de compraventa de la Casona Ferrada por $3.000.000.000. Parte vendedora: «Malvina Ferrada — titularidad por acreditar». Fecha: 14 de marzo.
+- Contrato Hoteles Mirador: Compraventa de la Casona Ferrada por $3.000.000.000. Falta la firma de «el dueño o la dueña de la Casona Ferrada». No dice Leonel Ferrada.
 
 ============================================================
 Perfiles
@@ -35,7 +35,7 @@ Perfiles
 - Eduardo Estuardo: Investigador policial a cargo del caso.
 - Máximo Penna: Fiscal. Dieciocho juicios, diecisiete condenas.
 - Prudencia Fallo: Jueza. Exige prueba para cada afirmación.
-- Malvina «Malva» Ferrada: Hija de la víctima. Administra el hospedaje. Siempre con delantal.
+- Malva Ferrada: Malvina «Malva» Ferrada. Hija de la víctima. Administra el hospedaje. Delantal y pelo largo recogido.
 - Bárbara Plusvalía: Representante de una cadena hotelera. Quiere comprar la casona.
 - Aurelio Mirón: Vecino de enfrente. 70 años. Binoculares.
 - Ricardo «Ricky» González: Mecánico. Dueño de la camioneta roja del video. Le debía plata a Leonel.
@@ -48,15 +48,15 @@ Cinemática: 14 de marzo. Cerro Concepción. 23:41.
 
 Cinemática: Una puerta se abre. «No... no podré pagarle.»
 
+Cinemática: ¡PAM! Un trozo de madera salta del marco.
+
 Cinemática: «¡Maldito...!»
 
-Cinemática: ¡PAM!
-
-Cinemática: ¡PAM!
+Cinemática: Un segundo fogonazo, desde el interior. ¡PAM!
 
 Cinemática: «¡Nooooo!»
 
-Cinemática: Pasos rápidos. El motor de una camioneta.
+Cinemática: Pasos apresurados. Se enciende el motor de una camioneta.
 
 Cinemática: La camioneta baja el cerro a toda velocidad.
 
@@ -175,7 +175,7 @@ JUSTO: No he tenido la dicha.
 📁 Presentar a TADEO: Pastillas para el mareo
 TADEO: Esas son mías. Para el mareo. Son suavecitas, me dan un poco de sueño no más.
 JUSTO: ¿Tomaste alguna esa noche?
-TADEO: En el ferry tomé una. Esa noche no.
+TADEO: En el ferry tomé una. Esa noche no. Estaba agotado por el viaje.
 
 📁 Presentar a TADEO: Foto de una mujer
 TADEO: ¡¿Por qué anda con eso?! Es mía. Devuélvamela.
@@ -242,11 +242,11 @@ JUSTO: (Tendré que enfrentarme de nuevo a ese bigote peinado.)
 ESTUARDO: Bueno, de todas formas él también presentará estas pruebas. [marca: e_escena]
 
 💬 Hablar con ESTUARDO: Informe de autopsia (se abre con marcas: e_escena)
-ESTUARDO: Víctima en la entrada, boca abajo. Se oyeron dos disparos.
+ESTUARDO: Víctima en la entrada, boca abajo. Dos disparos.
 ESTUARDO: Y en la mochila del joven, la pistola. [entra al expediente: Pistola 9 mm; marca: pasar]
 
 💬 Hablar con ESTUARDO: La carpeta de investigación (se abre con marcas: pasar)
-ESTUARDO: La autopsia. Una sola herida. [entra al expediente: Informe de autopsia]
+ESTUARDO: La autopsia. Una herida mortal por bala, en la nuca. [entra al expediente: Informe de autopsia]
 ESTUARDO: El video de la cámara municipal. [entra al expediente: Video cámara municipal]
 ESTUARDO: Ya. Me voy a la comisaría a dejar esto. Si se aparece por allá, tenga cuidado: estará él. [marca: edu_fue]
 JUSTO: (Se fue. Puedo revisar la casa con calma... y después, ir a ver a Penna.)
@@ -286,7 +286,7 @@ MALVA: Abogado. ¿Otro tecito?
 
 🔍 Examinar: El cajón abierto
 JUSTO: (Un cajón con la cerradura forzada. Vacío.) [entra al expediente: Cajón vacío]
-MALVA: Ahí mi papá guardaba la plata de la caja.
+MALVA: Ahí mi papá guardaba la plata de la caja. Y algunos registros de sus préstamos.
 
 🔍 Examinar: El libro abierto
 JUSTO: (El libro de reservas. Letra ordenada, todo anotado al centavo.)
@@ -316,7 +316,7 @@ MALVA: Ahora... pasamos casi por una quiebra. Muchas veces han intentado asaltar
 MALVA: Mi padre... odiaba las armas. Nunca tuvo una. [marca: m_tadeo]
 
 💬 Hablar con MALVA: Tadeo (se abre con marcas: m_tadeo)
-MALVA: Un muchacho tranquilo. Llegó anteayer. Le di su té, como a todos.
+MALVA: Un muchacho tranquilo. Llegó ayer. Le di su té, como a todos.
 MALVA: Nunca pensé que... él... sería... el...
 JUSTO: No continúe si no puede. [marca: m_t2]
 
@@ -373,8 +373,8 @@ JUSTO: (Y una foto vieja en el bolsillo. Al reverso: «L—— y yo, 2002». El 
 JUSTO: (Deshecha, pero casi ni movida. Durmió como tronco. Demasiado como tronco.)
 
 🔍 Examinar: La puerta
-JUSTO: (Cerradura antigua: pide llave para abrir por fuera y también por dentro.)
-JUSTO: (Al parecer solo existe esta llave de la habitación. Y la tenía Malva.)
+JUSTO: (La puerta. Malva la abrió con su llave maestra. ¿Dónde estaba la llave de Tadeo?)
+JUSTO: (Sin esa llave, alguien encerrado no puede salir. ¿Por qué habría una sola sobre la mesa?)
 
 --- LUGAR: Casa de Aurelio Mirón _(se abre con marcas: vio_cortina)_ ---
 
@@ -453,8 +453,8 @@ PENNA: Un caso de asesinato es mucho más difícil, novato. Esta vez está en ju
 PENNA: Llegó ayer. Esa misma noche hay un muerto en la puerta. No creo en coincidencias.
 
 💬 Hablar con PENNA: La camioneta del video (se abre con pruebas: Video cámara municipal)
-PENNA: Ese auto no tiene ninguna relación con el caso.
-PENNA: El asesino estaba adentro, colega. Y dormía en la pieza del fondo. [marca: habla_penna]
+PENNA: Ese auto, hasta ahora, no tiene una relación probada con el homicidio.
+PENNA: La pistola homicida estaba dentro, colega. En la mochila del joven de la pieza del fondo. [marca: habla_penna]
 
 📁 Presentar a PENNA: Pistola 9 mm
 PENNA: La del acusado. Ya la vio. ¿Algo más?
@@ -516,8 +516,8 @@ PENNA: La fiscalía será breve, Su Señoría. Y esta vez, cuidadosa.
 PENNA: La vez pasada me dejé llevar. Esta vez estaré más atento.
 JUSTO: (No está confiado. Está preparado. Eso es peor.)
 PENNA: Empezaré a relatar los hechos, Su Señoría.
-PENNA: A las 23:41 horas se escucharon dos disparos, uno casi encima del otro.
-PENNA: Adentro de la casona estaban Tadeo, Malva y la víctima.
+PENNA: Durante la noche, a las 23:41 horas, se escuchó el primer disparo. Adentro estaban Tadeo, Malva y la víctima.
+PENNA: Inmediatamente después, se escuchó un segundo disparo, prácticamente a la misma hora.
 PENNA: Las únicas personas dentro de la casona eran la hija de Leonel Ferrada, Malva, y Tadeo Fuegos, en su habitación.
 JUSTO: (¿Solo esas dos personas...? Falta mencionar a la mujer elegante.)
 PENNA: La fiscalía llama al investigador Eduardo Estuardo.
@@ -539,22 +539,21 @@ Si se presiona:
 JUSTO: ¿Quién llamó?
 ESTUARDO: Ella misma. A las 23:44.
 
-Declaración 2: El señor Ferrada estaba en el suelo, junto a la puerta abierta.
+Declaración 2: El señor Ferrada estaba en el suelo junto a la puerta abierta. Un revólver .38 apareció cerca de su mano.
 
 Si se presiona:
 JUSTO: ¿Boca arriba o boca abajo?
 ESTUARDO: Boca abajo. Lo anoté. Y lo medí.
 
-Declaración 3: Pensamos que los dos disparos salieron de la puerta.
+Declaración 3: Los dos disparos vinieron de la puerta de entrada. Eso pensamos al llegar.
 
 Si se presiona:
 JUSTO: ¿Los dos?
-ESTUARDO: Eh... eso entendimos.
-ESTUARDO: Además, junto a la mano de don Leonel había un revólver .38. Lo documentamos aparte: es otra arma.
+ESTUARDO: Eh... eso entendí.
 
 ✅ Contradicción: presentar Informe de autopsia
 JUSTO: La autopsia dice otra cosa: la bala que lo mató entró por la nuca. [¡OBJECIÓN!; golpe en la mesa]
-JUSTO: Una sola herida, por la espalda. Ese disparo no salió de la puerta: vino de adentro de la casa.
+JUSTO: ¡La bala mortal entró por la nuca! ¡Al menos uno de esos disparos vino desde el interior, no desde la puerta!
 PENNA: ...¿Y eso adónde nos lleva? Su objeción solo explica CÓMO murió la víctima. No QUIÉN.
 JUSTO: (...Me la devolvió.)
 JUSTO: Llegaremos a QUIÉN mató a la víctima si el investigador nos cuenta qué ocurrió después. [golpe en la mesa]
@@ -578,8 +577,8 @@ Declaración 2: Luego... emmm... creo que abrimos con llave la puerta del señor
 
 Si se presiona:
 JUSTO: ¿Estaba con llave?
-ESTUARDO: Sí. La llave nos la entregó Malva.
-JUSTO: (Solo tenía la llave Malva...)
+ESTUARDO: Sí. Malva nos entregó la llave maestra para abrirla.
+JUSTO: (Malva tenía la llave maestra... ¿dónde estaba la llave del huésped?)
 JUSTO: Si la llave la tenía Malva, ¿cómo salió mi cliente a disparar? [¡OBJECIÓN!; golpe en la mesa]
 PENNA: ...En el caso anterior usted demostró más raciocinio. Supongo que no está a la altura de este caso.
 JUEZA: Abogado, a un huésped de un hostal siempre se le entrega una llave. Él cerró y se la quedó... ¿Me equivoco, fiscal?
@@ -638,7 +637,7 @@ PENNA: Gracias, Valdivia. Caíste tal cual lo había planeado.
 JUSTO: (Una oportunidad, en un caso revisado y estudiado por Penna.)
 
 Pista si das la vuelta completa:
-JUSTO: (¿Cuántas veces se disparó esa pistola? ¿Y cuántos disparos recibió don Leonel?)
+JUSTO: (La fiscalía todavía no me ha mostrado la pericia que vincule esa bala con la pistola. ¿Qué puede probarse y qué no?)
 
 --- DECISIÓN: (Debo decidir. ¿Cuál será mi alegato?) ---
 
@@ -699,7 +698,7 @@ Pregunta 4: ¿Y con esa herencia compró el arma para cometer el crimen?
 ✅ Objetar: Da por hecho algo que no está probado
 JUEZA: Ha lugar. Penna, no traspase sus límites.
 PENNA: Reformulo. ¿Qué hizo con esa herencia, exactamente?
-TADEO: He viajado con mis ahorros y he comprado comida... nada más.
+TADEO: He viajado con mis ahorros. La herencia de mi madre todavía no sale.
 Si la deja pasar:
 TADEO: ¡¿Qué?! No...
 JUSTO: (¿Quién probó que Tadeo compró un arma? Nadie. Penna lo dio por hecho.)
@@ -712,9 +711,9 @@ TADEO: Solo... para pagar al abogado.
 
 Al terminar:
 
-PENNA: Señora jueza: en palabras del acusado, no tiene más dinero que para pagar una simple asesoría del joven novato que está frente a nosotros. [¡PROTESTO!; golpe en la mesa]
-PENNA: Tenemos un móvil perfecto para cometer el crimen: robar la casona.
-JUSTO: ¡No hay pruebas fehacientes de que Tadeo intentara robar la casona! [¡OBJECIÓN!; golpe en la mesa]
+PENNA: Señora jueza: el acusado ha reconocido que dispone de muy poco dinero para pagar a su abogado. [¡PROTESTO!; golpe en la mesa]
+PENNA: Tenemos un móvil posible: robar el dinero de la caja.
+JUSTO: ¡No hay pruebas fehacientes de que Tadeo intentara robar el dinero de la caja! [¡OBJECIÓN!; golpe en la mesa]
 PENNA: ¿No? ¿Seguro...? ¿Y si reviso su expediente, Justo Valdivia?
 PENNA: ¡Qué me dice de esto! [muestra: Cajón vacío]
 JUSTO: ¿¡Q-quéee...?! ¿Cómo pudo revisar... mi expediente...?
@@ -754,7 +753,7 @@ JUSTO: ¿Una camioneta de color rojo?
 TADEO: Sí, pero se fue de inmediato.
 JUSTO: (Una camioneta que se fue al instante. Lo anoto.)
 
-Declaración 3: Cuando abrí la puerta, me recibió Malva. Me dijo que no había ninguna otra habitación reservada esa noche.
+Declaración 3: Cuando abrí la puerta, me recibió Malva. Ella me dijo que no había ninguna otra habitación reservada aquella noche.
 
 Si se presiona:
 JUSTO: ¿Qué fue lo primero que le dijo Malva?
@@ -762,7 +761,7 @@ TADEO: Ehm... ¿Buenas noches? ¿Cuál es su nombre? Y eso.
 JUSTO: Ya veo.
 
 ✅ Contradicción: presentar Libro de huéspedes
-JUSTO: ¡Pero sí había otra habitación reservada esa noche! [¡OBJECIÓN!; golpe en la mesa; música: silencio]
+JUSTO: ¡Malva le aseguró que no había más habitaciones reservadas! [¡OBJECIÓN!; golpe en la mesa; música: silencio]
 JUSTO: Según el libro de huéspedes, esa noche había otra huésped: Bárbara Plusvalía, hotelera. [muestra: Libro de huéspedes]
 PENNA: ¿Q-qué...?
 JUSTO: Esto nos abre otra posibilidad. El libro no dice a qué hora se retiró esa mujer.
@@ -772,7 +771,7 @@ JUSTO: (Listo. Salvé el caso con lo poco que tenía. Al menos gané más tiempo
 PENNA: Ja... ja... ja. De nuevo, Justo Valdivia. Me impresiona cómo lleva un simple caso al extremo solo para demostrar algo.
 PENNA: Es igual a todos los abogados que he destrozado.
 JUSTO: (Creo que olvida que le gané el caso anterior. Y que ahora uso el mismo argumento que él me debatió.)
-PENNA: Tengo un testigo que puede confirmar que la señorita Bárbara Plusvalía abandonó la casona a las 23:14. [música: suspenso]
+PENNA: Tengo un testigo que puede confirmar que la señorita Bárbara Plusvalía abandonó la casona en taxi antes del crimen. [música: suspenso]
 JUSTO: (¡Q-qué...! Es cierto... Él... el vecino mirón.)
 
 Pista si das la vuelta completa:
@@ -1112,19 +1111,19 @@ TADEO: Sí... Trató mal a la señora Malva. [marca: molestia]
 
 💬 Hablar con TADEO: La molestia (se abre con marcas: molestia)
 JUSTO: Cuéntame más de esa molestia.
-TADEO: Después de tomarme el té de la señora Malva, me adormecí un poco.
+TADEO: Después del té estaba muy cansado. Quise acostarme, pero escuché una discusión.
 TADEO: Y entró el señor Leonel... Escuché: «¿Por qué... esta mujer... está aquí?»
 JUSTO: (Esta mujer... ¿Plusvalía?)
 JUSTO: ¿Qué sucedió después?
-TADEO: Escuché un portazo y... ahora que lo pienso, como estaba tan dormido...
+TADEO: Escuché un portazo y... no vi bien quién pasaba. No me atreví a abrir.
 TADEO: ...no sé si vi pasar a la mujer o a la señora Malva.
 JUSTO: Perfecto. Esta vez tenemos más oportunidades.
 JUSTO: ¿Le puedo preguntar por sus medicinas?
-TADEO: Las tomo para los viajes. En el ferry tomé una. Esa noche no. [muestra: Pastillas para el mareo]
+TADEO: Las tomo para el mareo en los viajes. Esa noche no tomé ninguna. [muestra: Pastillas para el mareo]
 TADEO: Supongo que esta vez estaba tan cansado que me fui directo a acostar.
 JUSTO: ¿Y cómo llegó a su habitación?
 TADEO: La señora Malva me acompañó. De hecho... ella cerró la puerta.
-TADEO: Y se llevó mi llave. Dijo que la dejaría en recepción.
+TADEO: Y se llevó mi llave. Dijo que la dejaría en la recepción, que así se hacía en la casona.
 JUSTO: (El té, la llave, y ahora Malva acompañándolo al cuarto...)
 JUSTO: (No quiero sospechar de la propia hija, pero... tendré que hablar con ella.)
 JUSTO: Quiero hablarte de otra cosa. Te mostraré una fotografía. [marca: l_foto]
@@ -1186,8 +1185,8 @@ JUSTO: (¿Q-qué es esto? ¡Una carpeta con mi cara! Y mis antecedentes...)
 JUSTO: (Supongo que habrán preparado su testimonio. ¿Y... esto?)
 JUSTO: («Contrato Hoteles Mirador». «Por la suma de $3.000.000.000»... «la venta de la Casona Ferrada».)
 JUSTO: (¡...Esto es una compraventa!) [entra al expediente: Contrato Hoteles Mirador]
-JUSTO: (Parte vendedora: «Malvina Ferrada — titularidad por acreditar». Fecha: 14 de marzo.)
-JUSTO: (¡No dice Leonel Ferrada! Y ese día él todavía estaba vivo...)
+JUSTO: (Solo falta la firma de «el dueño o la dueña de la Casona Ferrada». ¿Por qué lo redactaron así?)
+JUSTO: (¡No dice Leonel Ferrada! Esto...)
 BÁRBARA: No sabía que usted era un mirón, como el vecino de esa casona. [marca: vio_compra]
 JUSTO: ¡AGH! ¡Bárbara!
 BÁRBARA: ¿Qué hace usted aquí, joven básico?
@@ -1226,19 +1225,19 @@ MALVA: ...
 JUSTO: (La señora Malva se fue a la oficina. Ni un saludo me dio.)
 JUSTO: (Ahora que no está, debería revisar algo por aquí.)
 JUSTO: (Ahora que lo pienso...) [muestra: Informe de autopsia]
-JUSTO: (Dos disparos, una sola herida. Y junto a la mano de don Leonel había un revólver...) [música: logica]
+JUSTO: (Una de las balas no alcanzó a Leonel... ¿dónde terminó?) [música: logica]
 
---- TOCAR EN EL PLANO: Toca en el plano hacia dónde pudo disparar don Leonel. ---
+--- TOCAR EN EL PLANO: Marca el punto desde el que se efectuó el disparo de revólver hacia la calle. ---
 
 Fuera de las zonas:
-JUSTO: (No... don Leonel estaba en la entrada, mirando hacia afuera. Miro de nuevo.)
-✅ Correcto: la bodega.
+JUSTO: (No... Ricky estaba fuera y el arma de Leonel apuntó hacia él. Miro otra vez.)
+✅ Correcto: la puerta de entrada.
 
-JUSTO: (La puerta... Si disparó contra alguien que entraba, la bala tuvo que quedar por aquí.)
+JUSTO: (La puerta... Un disparo dirigido hacia afuera.)
 JUSTO: (A ver, por aquí... ¿Algo brilla?)
 JUSTO: (¡Una bala!) [entra al expediente: Bala .38]
-JUSTO: (Calibre .38. No es de la pistola. Es del revólver de don Leonel.)
-JUSTO: (Entonces don Leonel le disparó a alguien en la puerta. ¿A quién?)
+JUSTO: (¡La bala se incrustó en el marco exterior!)
+JUSTO: (Entonces el arma disparó desde la puerta hacia la calle. ¿Por qué se escuchó otro disparo desde dentro?)
 JUSTO: (Una camioneta se estaciona afuera.) [música: investigacion]
 RICKY: Permiso. ¿Se encuentra doña Malva?
 JUSTO: Acaba de pasar a la oficina. ¿Quién es usted?
@@ -1281,15 +1280,15 @@ JUSTO: Dígame la verdad: usted está aquí... por esto. [marca: k3]
 JUSTO: Usted estuvo aquí. Y él le disparó.
 JUSTO: ¿Podría contarme qué fue lo que realmente sucedió?
 RICKY: Le debía mucho dinero a don Leonel. Pero MUCHO.
-RICKY: Ese día era la fecha límite. Pasé una vez temprano, a las 21:45.
-RICKY: Vi a Malva abriéndole la puerta a una mujer elegante. Me devolví sin hablar con don Leonel.
-RICKY: Malva me pidió que volviera después de las once y media, cuando se marchara la visita.
-RICKY: Volví. Abrí la puerta... y don Leonel me apuntó con un revólver.
-RICKY: Me disparó. Me agaché y la bala dio en el marco.
-RICKY: Después sonó otro disparo, adentro. Y yo corrí a toda velocidad.
+RICKY: Ese día era la fecha límite. Llegué y abrí la puerta.
+RICKY: Él estaba ahí, mirándome de frente. Y de pronto, un disparo.
+RICKY: Fue todo muy rápido.
+RICKY: Después él se tapó el oído... y yo corrí a toda velocidad.
 JUSTO: Leonel Ferrada quería matarlo.
 JUSTO: ¿Y quién más estaba?
-RICKY: No vi a nadie más.
+RICKY: No había nadie más junto a la puerta cuando disparó. Aunque antes esa noche sí que vi a otras personas.
+RICKY: Más temprano pasé cerca de las 21:45. Vi a Malva abriéndole la puerta a la señora elegante.
+RICKY: Malva me pidió volver después de las once y media, cuando se fuera la visita.
 RICKY: Bueno... supongo que ahora que falleció...
 JUSTO: Señor, yo tengo el deber de denunciarlo.
 RICKY: ¡¿Cómo?! ¿Por qué?
@@ -1524,12 +1523,13 @@ PENNA: Antes de que el señor Valdivia convierta una sombra en un desfile de sos
 PENNA: El abogado encontró unas pastillas para el mareo en la habitación del acusado. [música: suspenso]
 PENNA: La fiscalía solicitó un examen de sangre. [entra al expediente: Examen de sangre]
 PENNA: No se detectaron los medicamentos analizados.
-JUSTO: ¡¿Qué?!
-PENNA: Ja... ja... El abogado seguramente esperaba una explicación perfecta para el supuesto sueño de su cliente.
+JUSTO: (Pero Tadeo ya me dijo que no tomó ninguna esa noche.)
+PENNA: Ja... ja... ¡Usted quería que el cansancio le resolviera el caso, jovencito!
 JUSTO: Eso no demuestra que estuviera despierto toda la noche.
-PENNA: ¡Por supuesto que no, jovencito! Nadie ha dicho que el muchacho no pueda dormir sin medicamentos.
-PENNA: Pero sí demuestra que no puede atribuir su sueño a ese medicamento. Una hipótesis menos, jovencito.
-JUSTO: (Lo sabe. Está esperando que cometa un error.)
+PENNA: ¡Por supuesto que no, jovencito! Nadie ha dicho que el muchacho sea incapaz de dormir sin medicamentos.
+PENNA: Y como su cliente ya reconoció que no las tomó aquella noche, no habrá excusa farmacológica.
+PENNA: ¡Solo hechos, Valdivia!
+JUSTO: (El examen no nos dice si durmió. Penna quiere que me equivoque y diga que sí.)
 JUEZA: El tribunal no presumirá que Tadeo estaba despierto por ese solo examen. Prosiga la defensa.
 JUSTO: Solicito que declare Ricardo González. Vio la escena desde la puerta.
 PENNA: Hmph. El mecánico de la camioneta roja.
@@ -1759,302 +1759,445 @@ BÁRBARA: Con mucho gusto. Pregúntele cuánto gasté.
 Pista si das la vuelta completa:
 JUSTO: (Ricky la vio entrar a las 21:45. El taxi salió a las 23:16. ¿Solo quince minutos?)
 
---- TESTIMONIO Y CONTRAINTERROGATORIO: Lo que hablamos con Malva  _(música: allegro)_ ---
+--- TESTIMONIO Y CONTRAINTERROGATORIO: Lo que hablamos en la oficina  _(música: allegro)_ ---
 
-Declaración 1: Malva estaba afectada. Su padre llevaba años tratándola como a una empleada.
-
-Si se presiona:
-JUSTO: ¿Y usted la consoló?
-BÁRBARA: Alguien debía hacerlo.
-
-Declaración 2: La casona tenía problemas económicos, pero yo nunca le propuse comprarla a Malva.
+Declaración 1: El señor Ferrada rechazó mis tres mil millones. No había nada más que conversar con él.
 
 Si se presiona:
-JUSTO: ¿Por qué no?
-BÁRBARA: Porque mientras Leonel viviera, Malva no podía venderla.
+JUSTO: ¿Y por eso conversó con Malva?
+BÁRBARA: La hija fue más educada que el padre. Esa es toda la historia.
 
-Declaración 3: No existe un solo documento de mi empresa que nombre a Malva como vendedora antes de la muerte de su padre.
-
-Si se presiona:
-JUSTO: ¿Está completamente segura?
-BÁRBARA: Yo firmo los contratos, Valdivia. Usted apenas los lee.
-
-✅ Contradicción: presentar Contrato Hoteles Mirador
-JUSTO: Señora Plusvalía. Este contrato estaba en su escritorio cuando la visité.
-BÁRBARA: Qué grosero fue usted, revisando papeles ajenos.
-JUSTO: Es un borrador para comprar la Casona Ferrada por tres mil millones. [muestra: Contrato Hoteles Mirador]
-BÁRBARA: ¿Y qué? Eso ya lo sabíamos.
-JUSTO: ¡Tiene una anotación en la casilla de la parte vendedora! [golpe en la mesa]
-JUSTO: «Malvina Ferrada — titularidad por acreditar». Fecha: 14 de marzo.
-JUSTO: ¡Usted ya había preparado una venta con Malva cuando Leonel todavía estaba vivo! [¡OBJECIÓN!; golpe en la mesa]
-BÁRBARA: ...Es un borrador. Mis abogados trabajan con hipótesis.
-PENNA: ¡Una hipótesis comercial no es un plan para cometer un homicidio, Valdivia! [¡PROTESTO!; golpe en la mesa]
-JUSTO: Pero contradice que no existía un documento que la nombrara.
-PENNA: Hmph. Eso sí. Una mentira menos; un asesino por descubrir.
-JUEZA: Que conste la contradicción. Continúe.
-BÁRBARA: Admito que Malva podía llegar a ser propietaria. Eso no significa que yo deseara la muerte de Leonel.
-JUSTO: (Otra vez consiguió escapar por una rendija.)
-
-Declaración 4: No ganaba nada convenciendo a una hija de que se peleara con su padre.
+Declaración 2: No le ofrecí comprarle la casona a Malva. Ella no era la dueña.
 
 Si se presiona:
-JUSTO: ¿Nada?
-BÁRBARA: Los negocios se hacen con propietarios. No con lágrimas.
+JUSTO: ¿De qué hablaron entonces?
+BÁRBARA: De lo mal que la trataba su padre. A veces la gente necesita que la escuchen.
+JUSTO: (O que alguien le diga precisamente lo que quiere escuchar.)
+
+Declaración 3: El contrato que vio en mi oficina era un borrador para quien llegara a ser propietario. No estaba firmado.
+
+Si se presiona:
+JUSTO: ¿No le parecía extraño hablar de un posible nuevo propietario mientras Leonel seguía vivo?
+BÁRBARA: Me parece más extraño que un defensor público no sepa leer «el dueño o la dueña».
+PENNA: ¡Ja! ¡Un punto para la testigo! Eso es un borrador, Valdivia, no una sentencia de muerte.
+
+Declaración 4: Cuando me fui en taxi, don Leonel seguía vivo. Lo ocurrido después no fue asunto mío.
+
+Si se presiona:
+JUSTO: ¿A qué hora se marchó?
+BÁRBARA: A las 23:16. ¡Su cámara favorita puede repetírselo!
 
 Pista si das la vuelta completa:
-JUSTO: (Ahora sí hizo una afirmación concreta sobre un documento.)
+JUSTO: (El contrato prueba interés en la casona. No prueba qué le dijo a Malva.)
+JUSTO: (Y si la acuso de planificar el crimen solamente por querer comprarla, Penna me va a despedazar.)
 
-BÁRBARA: Ya basta. Quiero que se escuche algo que el fiscal parece haber olvidado.
-PENNA: ¿Y sería...?
-BÁRBARA: La cámara me muestra saliendo a las 23:16. A las 23:41 yo estaba lejos, en un bar.
-BÁRBARA: Alguien mató a Leonel, sí. Pero no fui yo.
-JUSTO: Eso todavía no responde quién disparó.
-BÁRBARA: ¿No?
-BÁRBARA: El vecino vio una melena larga en el pasillo, junto al segundo fogonazo.
-BÁRBARA: Mire a la señora Ferrada. ¿Dónde cree que estaba?
-MALVA: ¿Bárbara...?
-BÁRBARA: Yo no tengo nada que ocultar. Ella, al parecer, sí.
-MALVA: ¡Usted me dijo que...!
-BÁRBARA: No la conozco tan bien como cree, abogado. Nadie la conoce. [música: silencio]
-JUSTO: (La acaba de entregar.)
-PENNA: ¡Protesto! Una melena en la penumbra no es una identificación. [¡PROTESTO!; golpe en la mesa]
-PENNA: ¡Ni siquiera cuando conviene a una testigo con prisa!
-BÁRBARA: Por supuesto, fiscal. Solo le recuerdo lo que dijo el vecino.
-JUEZA: Defensa. Hay que establecer quién estaba en posición de efectuar el segundo disparo. [música: suspenso]
-JUEZA: Muestre una explicación coherente con la autopsia, el plano y la declaración de González.
+JUEZA: El contrato explica el interés de la señora Plusvalía, no su participación en un homicidio.
+BÁRBARA: Gracias, Su Señoría. Al fin alguien distingue un negocio de un crimen.
+JUSTO: (Ganó esta ronda. Ni siquiera pude objetar.)
+BÁRBARA: Y ya que estamos hablando de asesinos... recuerdo algo que el vecino mencionó en el primer juicio.
+BÁRBARA: Una melena larga. En el pasillo. Junto al segundo fogonazo.
+MALVA: ¿...?
+BÁRBARA: Yo me fui antes. Pero hay otra mujer con el pelo largo en esa casa.
+BÁRBARA: ¿Verdad, querida?
+MALVA: ¡Bárbara...!
+BÁRBARA: No la conozco tan bien como cree, abogado. Nadie la conoce.
+JUSTO: (La acaba de entregar.) [música: silencio]
+PENNA: ¡Protesto! ¡Una melena vista desde enfrente no es una identificación! [¡PROTESTO!; golpe en la mesa]
+PENNA: ¡No convierta al vecino Mirón en perito capilar, señora!
+BÁRBARA: Por supuesto, Máximo. Solo recordaba lo que dijeron aquí.
+PENNA: Fiscal Penna.
+JUEZA: No se aceptará una acusación basada en un peinado. Defensa: explique los dos disparos.
+
+[Música: suspenso]
 
 --- DECISIÓN: ¿Cuál de los dos disparos mató a Leonel Ferrada? ---
 
 - El primero, desde la puerta
   Si se elige:
-PENNA: ¡La bala .38 quedó en la madera! ¿Ahora la madera también tiene autopsia? [pierde credibilidad]
+PENNA: ¡La bala .38 está en el marco! ¿Acaso pretende hacerle una autopsia a la madera? [pierde credibilidad]
 - ✅ El segundo, desde el pasillo
-- Ninguno de los dos
+- Los dos lo alcanzaron
   Si se elige:
-JUEZA: Abogado, se encontró una bala 9 mm en el cuerpo. [pierde credibilidad]
+JUEZA: La autopsia solo registra una bala homicida, abogado. [pierde credibilidad]
 
 Respuesta correcta:
-JUSTO: El primer disparo fue el revólver de Leonel. No alcanzó a Ricky.
-JUSTO: El segundo entró por la nuca. Vino desde dentro de la casona. [muestra: Informe de autopsia]
-PENNA: Muy bonito. ¡Y la pistola del segundo disparo apareció en la mochila de Tadeo!
-JUSTO: (Todavía necesito explicar esa mochila.)
+JUSTO: El primer disparo fue de Leonel. La bala .38 terminó en el marco. [muestra: Bala .38]
+JUSTO: El segundo fue la 9 mm. Entró en la nuca de Leonel desde detrás. [muestra: Informe de autopsia]
+JUSTO: ¡Los disparos se hicieron desde lados distintos de la misma entrada! [golpe en la mesa]
+PENNA: ¡Felicitaciones! ¡Ha descubierto que una bala que falló no pudo matar a nadie!
+JUSTO: (Este hombre tiene la costumbre de arruinarme todas las victorias.)
 
---- DECISIÓN: ¿Quién tenía oportunidad de disparar desde el pasillo? ---
+--- DECISIÓN: ¿A quién debemos descartar como autor del disparo desde el pasillo? ---
 
-- Ricky González
+- ✅ Ricky González
+- Malva Ferrada
   Si se elige:
-PENNA: ¡Estaba frente a Leonel! ¡Le dispararon a la nuca! ¿Qué hará ahora, doblarle el cuello al testimonio? [golpe en la mesa; pierde credibilidad]
-- ✅ Malva Ferrada
-- Bárbara Plusvalía
+PENNA: ¿La señora que asegura haber estado en la cocina? ¡Primero refute su relato antes de descartarla! [pierde credibilidad]
+- Una persona no identificada
   Si se elige:
-PENNA: ¡Salió veinticinco minutos antes! ¿Es que el bigote me tapa la boca cuando hablo? [pierde credibilidad]
+JUEZA: Debe responder a partir de las personas identificadas, no inventar una presencia. [pierde credibilidad]
 
 Respuesta correcta:
-JUSTO: Malva se encontraba en la casa. Su declaración sobre la cocina ya resultó falsa.
-JUSTO: Y Aurelio vio una melena larga junto al segundo fogonazo. [muestra: malva]
-PENNA: ¡Protesto! Eso la convierte en sospechosa, no en culpable. [¡PROTESTO!; golpe en la mesa]
-JUSTO: Estoy de acuerdo, fiscal.
-PENNA: ¿...?
-JUSTO: El problema es que alguien puso la pistola en la mochila de un muchacho que debía estar en una habitación cerrada.
-PENNA: Ja... ja... ¡Ahí está! Mi joven colega acaba de regresar al problema que lleva tres días sin resolver.
+JUSTO: Ricky estaba delante de Leonel, junto a la puerta. El tiro mortal vino por detrás.
+JUSTO: Eso no identifica a quien disparó. Pero demuestra que Ricky no pudo efectuar el segundo tiro desde esa posición.
+PENNA: Hmph. Correcto. ¿Y qué hacemos con la pistola de la mochila, jovencito?
+JUSTO: (La mochila. Siempre regresamos a la mochila.)
 
-JUEZA: Entonces resuélvalo ahora. [entra al expediente: Llave de la pieza]
+--- DECISIÓN: ¿Qué debemos explicar antes de acusar a alguien? ---
+
+- ✅ Cómo llegó la 9 mm a la mochila
+- Por qué Bárbara reservó una pieza
+  Si se elige:
+PENNA: ¡Eso explica un libro de huéspedes, no una bala en la nuca! [golpe en la mesa; pierde credibilidad]
+- Cómo aprendió Ricky a conducir
+  Si se elige:
+CHAYO: ¡Eso lo investigamos después, por favor! [pierde credibilidad]
+
+Respuesta correcta:
+JUSTO: ¡Necesitamos saber quién tuvo acceso a la pieza después de los disparos! [golpe en la mesa]
+JUEZA: Llame nuevamente a Malva Ferrada. [entra al expediente: Llave de la pieza]
 
 [Fundido a negro]
 
 MALVA: ...
 
---- TESTIMONIO Y CONTRAINTERROGATORIO: La llave y la habitación  _(música: allegro)_ ---
+--- TESTIMONIO Y CONTRAINTERROGATORIO: La llave sobre la mesa  _(música: allegro)_ ---
 
-Declaración 1: Le serví el té a Tadeo y lo acompañé hasta su habitación.
-
-Si se presiona:
-JUSTO: ¿Usted misma lo acompañó?
-MALVA: Sí. Es mi trabajo.
-
-Declaración 2: Dejé su llave en la recepción. Desde entonces no la volví a tocar.
+Declaración 1: Le llevé el té al muchacho y me retiré. No volví a entrar en su pieza.
 
 Si se presiona:
-JUSTO: ¿En el mostrador?
-MALVA: Allí se dejan todas las llaves.
+JUSTO: ¿Ni después de la muerte de su padre?
+MALVA: ¡Mucho menos después! Estaba llamando a Carabineros.
+
+Declaración 2: Dejé la llave de Tadeo en recepción. Nunca volví a tocarla.
+
+Si se presiona:
+JUSTO: ¿Y cómo cerró la puerta?
+MALVA: Con mi llave maestra, como siempre. El huésped puede pedir la suya en recepción.
+PENNA: ¡Qué emocionante, Valdivia! ¡El descubrimiento del siglo: un hospedaje tiene llaves!
 
 ✅ Contradicción: presentar Llave de la pieza
-JUSTO: Señora Malva. La llave del huésped no estaba en la recepción cuando llegó la policía.
-JUSTO: ¡Estaba sobre la mesa de Tadeo, frente a su mochila! [muestra: Llave de la pieza]
-JUSTO: ¡Lo que usted dice sobre esa llave es falso! [¡OBJECIÓN!; golpe en la mesa]
-MALVA: ¡El muchacho pudo ir a buscarla!
-PENNA: ¡Por una vez la testigo responde mejor que el abogado! ¡Su cliente pudo recuperarla y volver! [¡PROTESTO!; golpe en la mesa]
-JUSTO: (Tiene razón. La llave no basta.)
-JUSTO: Entonces necesito preguntarle a la persona que estuvo adentro.
-PENNA: ¡Ahora quiere que su propio acusado salve el caso! ¡Ja, ja, ja!
-JUSTO: (Tadeo ha guardado silencio tres días. Si sabe algo, tiene que decidir contarlo.)
+JUSTO: ¡Esa llave no estaba en recepción! ¡La policía la encontró sobre la mesa, frente a la mochila! [¡OBJECIÓN!; golpe en la mesa]
+MALVA: ¡El muchacho fue a buscarla! ¡Por supuesto que la tenía!
+PENNA: ¡Protesto! [¡PROTESTO!; golpe en la mesa]
+PENNA: ¡Ja... ja... ja! ¡Una llave aparece donde duerme su dueño! ¡Que llamen al equipo de homicidios!
+JUSTO: (Tiene razón. La llave pudo volver con Tadeo.)
+JUEZA: La defensa ha planteado una pregunta, pero el objeto por sí solo no identifica quién lo movió.
+PENNA: ¡Le queda otra oportunidad, canijo! ¡Aunque veo que su expediente se está quedando sin milagros!
+JUSTO: No necesito un milagro, fiscal.
+JUSTO: Quiero preguntarle a quien estuvo en esa habitación.
+PENNA: ¿¡A su propio cliente!? ¡Qué magnífica fuente imparcial!
 
-Declaración 3: No regresé a esa habitación después de los disparos.
-
-Si se presiona:
-JUSTO: ¿Ni una sola vez?
-MALVA: ¡No! ¡Mi padre estaba muerto en la entrada!
-
-Declaración 4: Si la pistola apareció en la mochila, el muchacho tuvo que guardarla.
+Declaración 3: Después de los disparos, no me acerqué a su mochila.
 
 Si se presiona:
-JUSTO: ¿Lo vio hacerlo?
-MALVA: No. ¡Pero era su pieza!
-PENNA: Finalmente, una deducción razonable de la testigo.
+JUSTO: ¿No la vio ni una vez?
+MALVA: No entré en la pieza, abogado. ¿Cuántas veces debo repetirlo?
+
+Declaración 4: La pistola estaba en su mochila cuando llegó la policía. Eso habla por sí solo.
+
+Si se presiona:
+JUSTO: ¿Vio a Tadeo ponerla allí?
+MALVA: ¡No! Pero allí estaba.
+PENNA: ¡Ese último detalle también lo anoté yo, colega! ¡Con mucho gusto se lo repito por tercera vez!
 
 Pista si das la vuelta completa:
-JUSTO: (La llave quedó en el cuarto, pero Malva afirma que estaba en recepción. Alguien sabe qué pasó entre ambas cosas.)
+JUSTO: (La policía encontró la llave sobre la mesa, pero Malva dice que quedó en recepción.)
 
-JUEZA: Tadeo Fuegos. Acérquese. [música: silencio]
+JUEZA: Tadeo Fuegos. Adelante. [música: silencio]
 
 [Fundido a negro]
 
 TADEO: ...Señor abogado.
-JUSTO: (No puedo revelar lo de su padre. Se lo prometí.)
-JUSTO: Tadeo. Quiero mostrarte algo. Solo a ti.
+JUSTO: (Esa carta... No tengo derecho a contar aquí lo que dice.)
 
 --- PRESENTAR: (Algo que solo él entienda. Que nadie más en la sala tenga que leer.) → ✅ Carta de la madre ---
 
 Si presenta otra:
 JUSTO: (No... esto no le va a llegar al corazón. Necesito otra cosa.)
 Si presenta la correcta:
-JUSTO: Tu mamá quería que llegaras hasta aquí para conocer una verdad.
-JUSTO: No para que cargaras con un crimen que no cometiste.
+JUSTO: Tadeo. Viniste hasta aquí porque querías conocer a alguien.
+JUSTO: No tienes que explicar por qué a este tribunal. Solo di qué ocurrió con la puerta.
 TADEO: ...
-JUSTO: No tienes que contarle a esta sala lo que dice la carta.
-JUSTO: Solo dinos lo que sucedió con la puerta y con tu mochila.
-TADEO: (Aprieta la carta.)
+JUSTO: No tienes que proteger a una persona aceptando un crimen que no cometiste.
 TADEO: ...Está bien.
-PENNA: Hmph. ¿Un secreto entre abogado y cliente? Esto sí que es una contienda extraña.
-JUEZA: Señor Penna. Permita que el acusado declare.
+PENNA: Hmph. El señor Valdivia ha terminado de hablar al oído. Ahora que hable el acusado para todos.
 
 ############################################################
-Tadeo Fuegos — «Por qué no salí de mi pieza»
+Tadeo Fuegos — «Lo que pasó en mi habitación»
 ############################################################
 
-TADEO: La señora Malva me llevó el té y se llevó mi llave. Dijo que la dejaría en recepción.
-TADEO: No tomé ninguna pastilla esa noche. Estaba cansado, pero no dormía.
-TADEO: Escuché gritar a don Leonel. Después... los disparos.
-TADEO: Quise salir. La puerta estaba cerrada con llave y no había otra para abrir desde adentro.
-TADEO: Golpeé. Nadie vino.
-TADEO: Después alguien abrió. Me asusté y me hice el dormido.
-TADEO: Era ella. Vi el delantal.
-TADEO: Dejó algo pesado en mi mochila. Luego puso mi llave sobre la mesa.
-JUSTO: ¿Por qué no nos contó esto antes?
-TADEO: Porque yo había venido a buscar una familia.
-TADEO: Y pensé que, si hablaba, la perdería también.
+TADEO: La señora Malva llevó el té. Cuando se retiró, se llevó mi llave.
+TADEO: Dijo que la dejaría en recepción. Después cerró la puerta.
+TADEO: Oí los disparos. Quise salir. No pude abrir.
+TADEO: Golpeé varias veces. Después entró alguien. Me hice el dormido.
+TADEO: Era Malva. Reconocí su delantal. Metió algo pesado en mi mochila.
+TADEO: Y puso mi llave sobre la mesa. Yo no había ido a buscarla.
+JUSTO: ¿Por qué no dijiste eso cuando te pregunté?
+TADEO: Porque... estaba buscando una familia, señor Justo.
+TADEO: Y pensé que si hablaba, me iba a quedar solo otra vez.
 JUSTO: (...)
-PENNA: ¡Protesto! Un testimonio tardío, ofrecido por el propio acusado. ¡Qué conveniente! [¡PROTESTO!; golpe en la mesa]
-PENNA: Pero...
-PENNA: Es comprobable que esa llave terminó donde él dice. Y que el arma estaba en la misma habitación.
-PENNA: Señora Malva, ¿entró a la pieza después de los disparos? ¡Responda sin hablar del té esta vez! [música: variacion]
+PENNA: ¡Protesto! Muy conmovedor. ¡Pero el muchacho no vio qué metieron en su mochila! [¡PROTESTO!; golpe en la mesa]
+PENNA: ¡Tampoco vio a nadie disparar! Su declaración no transforma automáticamente a Malva en asesina.
+JUSTO: ...Lo sé.
+PENNA: ¿...?
+PENNA: ¡¿Lo sabe y aun así me hace escuchar veinte minutos de una llave?! [golpe en la mesa]
+JUSTO: Porque la señora Malva negó haber vuelto a entrar.
+JUSTO: Tadeo acaba de describir una visita después de los disparos. Y la llave estaba exactamente donde dijo que ella la dejó.
+JUEZA: El tribunal deberá valorar el testimonio. La defensa no debe presentarlo como una prueba absoluta.
 
 [Fundido a negro]
 
-MALVA: ...
-MALVA: Sí.
-JUEZA: ¡...!
-MALVA: Entré. Dejé la pistola. Y dejé la llave.
-JUSTO: (¡Por fin!)
-PENNA: ¡Pero eso no demuestra que disparara! ¡No confunda encubrir con matar, jovencito! [golpe en la mesa]
-JUSTO: Señora Malva. El vecino vio a alguien con su pelo donde nació el segundo fogonazo.
-JUSTO: El arma disparó una vez. Apareció en la mochila después de que usted entrara.
-JUSTO: Y su padre recibió ese único disparo por detrás.
-JUSTO: ¿Quién apretó el gatillo? [zoom]
-MALVA: ...
-MALVA: Fui yo. [música: silencio]
-MALVA: Estaba en el pasillo cuando Ricky abrió la puerta.
-MALVA: Mi padre le disparó. Yo... aproveché el estruendo.
-MALVA: Y disparé también.
-MALVA: Mi padre cayó. Ricky escapó.
-MALVA: ...Yo preparé el cajón antes. Estaba vacío. Forcé la cerradura para que pareciera un robo.
-JUSTO: (Así que nunca hubo dinero desaparecido que debiéramos encontrar...)
-MALVA: Lo hice yo. Sola.
-MALVA: ¡La señora Plusvalía no sabía nada! [golpe en la mesa]
+MALVA: ¡Ese muchacho está mintiendo! ¡Yo nunca entré! [golpe en la mesa]
+JUSTO: (No puedo demostrar que disparó solamente con esto. Pero sí puedo obligarla a explicar todas sus versiones.)
 
-[Fundido a negro]
+--- TESTIMONIO Y CONTRAINTERROGATORIO: No fui yo quien disparó  _(música: allegro)_ ---
 
-BÁRBARA: Ahí lo tiene, Su Señoría. Una confesión.
-BÁRBARA: Si me permite, voy a llegar tarde a mi reunión.
-JUSTO: ¡Un momento! [golpe en la mesa]
-PENNA: ...¿Otra vez, Valdivia? ¡Acaba de demostrar que su cliente no fue el tirador!
-JUSTO: ¡Pero no que Malva planificara esto sola!
-BÁRBARA: Qué agotador es usted, abogado.
-PENNA: ¡Protesto! Querer a una mujer en la cárcel no lo autoriza a inventarle una cómplice. [¡PROTESTO!; golpe en la mesa]
-PENNA: ¡Demuestre que Plusvalía participó en el plan!
-JUSTO: (Esta vez Penna no está defendiendo a Bárbara. Está exigiéndome una prueba.)
-BÁRBARA: Malva sabía que su padre tenía un arma. Malva llamó al mecánico. Malva disparó. [música: suspenso]
-BÁRBARA: Yo, mientras tanto, estaba bebiendo una copa en el plan.
-BÁRBARA: Y no puedo ser responsable de las decisiones de una hija desesperada.
-PENNA: He de reconocer que su coartada es sólida para la autoría del disparo.
-PENNA: Lo demás... no es un asunto de simpatías, Valdivia.
-JUEZA: Defensa, ¿qué puede demostrar realmente?
+Declaración 1: Lo que dice el muchacho no es verdad. Jamás entré a su pieza después de los disparos.
 
---- DECISIÓN: ¿Qué revela que Ricky volviera a esa hora? ---
+Si se presiona:
+JUSTO: ¿Entonces qué hacía su llave sobre la mesa?
+MALVA: ¡La llevó él! ¡Como dije antes!
 
-- Ricky también conspiraba
+Declaración 2: Yo estaba en la oficina cuando escuché los disparos. No pude ver quién tenía la pistola.
+
+Si se presiona:
+JUSTO: ¿En la oficina? Antes afirmó que estaba en la cocina.
+MALVA: ¡Estaba asustada! ¡No sabía ni dónde tenía la cabeza!
+PENNA: ¡No vuelva a acusar a alguien por confundirse de puerta, canijo! Necesitará algo mejor.
+
+Declaración 3: Tadeo salió al pasillo, con una pistola. Yo lo vi cuando intentaba volver a su pieza.
+
+Si se presiona:
+JUSTO: ¿Lo vio salir de su habitación con la pistola?
+MALVA: ¡Sí! Eso dije desde el principio. ¡El muchacho fue quien disparó!
+
+✅ Contradicción: presentar Plano de la casona
+JUSTO: Señora Malva. La primera vez usted afirmó que vio a Tadeo sin salir de la cocina.
+JUSTO: Este plano ya demostró que desde allí no se ve el pasillo. [muestra: Plano de la casona]
+JUSTO: Ahora dice que lo vio con una pistola. ¿Desde dónde, exactamente?
+MALVA: ...Desde la puerta de la cocina.
+JUSTO: ¿Y por qué antes se corrigió diciendo que solo vio una sombra?
+MALVA: ¡...!
+JUSTO: ¡Su nueva versión convierte aquella sombra en un hombre con una pistola! [¡OBJECIÓN!; golpe en la mesa]
+JUSTO: ¡Y no tiene cómo reconocerlo desde donde estaba!
+PENNA: ¡Protesto! ¡Eso derriba su identificación! ¡No demuestra que la testigo disparara! [¡PROTESTO!; golpe en la mesa]
+JUSTO: Cierto. ¡Pero tampoco podemos seguir tratando a Tadeo como un hombre visto con el arma en el pasillo!
+PENNA: Hmph. ¡Dos veces en este juicio me ha dado la razón! ¡Me preocupa seriamente su salud!
+JUEZA: Se retira la identificación visual de Tadeo como fundamento de la acusación.
+MALVA: ¡Pero... la pistola...!
+JUSTO: Sí. La pistola terminó en su mochila.
+JUSTO: Lo que seguimos discutiendo es cómo llegó allí.
+PENNA: Y la defensa aún no ha demostrado quién disparó. ¡No se emocione!
+
+Declaración 4: Y en la casa no entró ningún otro desconocido antes de que llegara Carabineros.
+
+Si se presiona:
+JUSTO: ¿Está afirmando que no entró nadie más?
+MALVA: ¡Nadie! ¡Yo recibo a los huéspedes! ¡Lo sabría!
+
+Pista si das la vuelta completa:
+JUSTO: (Vio al muchacho salir... pero Tadeo dice que no pudo abrir.)
+JUSTO: (¿De dónde afirmó verlo la primera vez?)
+
+PENNA: Mi señora jueza, voy a facilitarle algo al joven Valdivia. [música: suspenso]
+PENNA: Supongamos, solo por un momento, que Malva entró a la habitación y escondió el arma.
+PENNA: ¿Acaso la persona que oculta una pistola tiene que ser quien la disparó?
+JUSTO: ...No necesariamente.
+PENNA: ¡Exacto! ¡Al fin comienza a pensar antes de golpear mi estrado!
+PENNA: ¡Pudo encontrarla después de los disparos! ¡Pudo haber un tercero en la casa! [golpe en la mesa]
+JUEZA: Defensa. Debe responder a esa posibilidad sin inventar nuevas pruebas.
+JUSTO: (Un tercero... ¿Quién? ¿Cuándo?)
+JUSTO: (Tengo el plano, el video, los testimonios de Ricky y de Aurelio... y las propias palabras de Malva.)
+
+--- DECISIÓN: (¿Qué afirmación de Malva dificulta la teoría de un tercero?) ---
+
+- Que regalaba té a sus huéspedes
   Si se elige:
-PENNA: ¡El mecánico casi termina con un agujero en la frente! Qué conspirador tan poco exitoso. [pierde credibilidad]
-- ✅ Malva preparó su llegada a la puerta
-- Tadeo ayudó desde su pieza
+PENNA: ¡El té no es una identificación balística, Valdivia! [pierde credibilidad]
+- ✅ Que no entró nadie más antes de Carabineros
+- Que el cajón estaba vacío
   Si se elige:
-JUEZA: La evidencia apunta a que estaba encerrado. [pierde credibilidad]
+PENNA: ¡Un cajón puede estar vacío con tres o treinta personas en la casa! [pierde credibilidad]
 
 Respuesta correcta:
-JUSTO: Ricky declaró que Malva le pidió regresar después de las once y media.
-JUSTO: Y él apareció poco antes de las 23:41.
-JUSTO: ¡No fue una visita que Malva descubrió por accidente! ¡Lo estaba esperando! [¡OBJECIÓN!; golpe en la mesa]
-MALVA: ...
-PENNA: ¡Admitamos que esperaba al mecánico! ¿Y qué tiene que ver Plusvalía? [golpe en la mesa]
-JUSTO: La señora Plusvalía estuvo con Malva hasta las 23:16.
-JUSTO: Preparó un contrato que ya la nombraba como posible vendedora antes de que muriera Leonel. [muestra: Contrato Hoteles Mirador]
-JUSTO: Y se marchó a un bar, justo antes de que llegara el hombre citado por Malva.
+JUSTO: ¡Un momento, fiscal! [golpe en la mesa; música: silencio]
+JUSTO: La testigo acaba de declarar que no entró ningún desconocido antes de que llegara Carabineros.
+PENNA: ...
+JUSTO: Ricky estaba afuera. El segundo tiro entró por la nuca, desde el interior.
+JUSTO: Bárbara había abandonado la casona. Tadeo asegura que estaba encerrado...
+JUSTO: ...y que vio a Malva entrar después y depositar algo en su mochila.
+JUSTO: Y Malva no ha conseguido sostener una sola versión de dónde estaba a la hora de los disparos.
+JUSTO: ¡Si usted insiste en un tercer tirador, tiene que indicar qué hecho demuestra que esa persona existió! [¡UN MOMENTO!; golpe en la mesa]
+PENNA: ¡Protesto! [¡PROTESTO!; golpe en la mesa]
+PENNA: ¡No invierta la carga de la prueba, jovencito! ¡La fiscalía no tiene que descubrir a un desconocido para pedirle prudencia!
+JUSTO: No pretendo condenar a Malva por descarte, fiscal.
+JUSTO: Pero los indicios actuales no sostienen que Tadeo disparara. ¡Y sí contradicen la versión de Malva!
+PENNA: ...Hmph.
+PENNA: ¡Eso es correcto! El ocultamiento de la pistola, si se confirma, no prueba por sí solo el disparo.
+PENNA: Pero con el testimonio de Tadeo, la trayectoria de la bala y las contradicciones de esta mujer...
+PENNA: ...¡la fiscalía ya no puede sostener la acusación original como si nada hubiera ocurrido!
 
-BÁRBARA: ¡Pura coincidencia! Su fiscal tiene razón: las coincidencias no son delitos.
-PENNA: ¡No use mis palabras para dar por cerrado un juicio, señora! [golpe en la mesa]
-BÁRBARA: ...
-JUSTO: (No basta. Necesito que Malva explique qué acordaron.)
-JUSTO: Señora Malva. Usted conocía a la señora Plusvalía desde antes.
-JUSTO: Le reservó una pieza sin que su padre lo supiera.
-JUSTO: La citó después de que Leonel la echara.
-JUSTO: Y el contrato ya esperaba que usted se convirtiera en dueña.
-JUSTO: ¿Qué pasó en esa oficina?
+JUEZA: Testigo. ¿Desea responder por qué ha cambiado tantas veces su declaración?
 
 [Fundido a negro]
 
 MALVA: ...
-BÁRBARA: Malva, querida. No empeore las cosas.
-MALVA: ...¿Querida?
-BÁRBARA: Ya admitió haber matado a su padre. No tiene por qué arrastrar a los demás.
-MALVA: ...Usted me dijo que me iba a cuidar.
-BÁRBARA: No recuerdo haberle prometido nada. [música: silencio]
-JUSTO: (Ahí está. Ni siquiera va a negarlo mirándola a los ojos.)
-MALVA: Me dijo que mi padre jamás iba a vender.
-MALVA: Me dijo que, si yo llegaba a ser la dueña, me compraría la casona por el triple.
-MALVA: Que el mecánico volvería esa noche porque yo misma lo haría regresar.
-MALVA: Que el muchacho nuevo no tenía a nadie en Valparaíso.
-MALVA: Que... si lo encontraban con la pistola, pensarían que había venido a robar.
-MALVA: ¡Usted me dijo que iba a cuidar de mí! [golpe en la mesa]
+JUSTO: Señora Malva. Yo no sé cómo consiguió la pistola antes de los disparos.
+JUSTO: Y no voy a inventar una respuesta.
+JUSTO: Pero sé que usted mintió acerca de Tadeo. Y que intentó sostener esa mentira hasta ahora.
+MALVA: ...
+JUSTO: Si de verdad encontró el arma después, dígalo. Si había otra persona, díganos quién. [zoom]
+MALVA: ...No había nadie más.
+PENNA: ...
+MALVA: ¡Ya basta! ¡Ya basta de hablar de ese muchacho! [golpe en la mesa]
+MALVA: Yo lo encerré. Pensé que si lo dejaba ahí, nadie lo vería cerca de la entrada. [música: silencio]
+JUSTO: (...)
+MALVA: Cuando Ricky abrió la puerta, mi padre le disparó. Yo estaba detrás. Yo tenía la otra pistola.
+MALVA: ¡Le disparé! ¡Yo lo maté! [golpe en la mesa]
 
 [Derrumbe de MALVA]
 
-BÁRBARA: ¡Protesto! ¡Esa mujer ha confesado un homicidio! ¡Es capaz de decir cualquier cosa para librarse! [¡PROTESTO!; golpe en la mesa]
-PENNA: ¡No me robe el trabajo, señora Plusvalía! La fiscalía formula las objeciones. [golpe en la mesa]
-PENNA: Y no voy a imputarle un delito solo porque una acusada la señale.
-JUSTO: Pero tampoco puede ignorar el contrato, la reserva escondida y el horario del taxi.
+JUEZA: ¡...!
 PENNA: ...
-PENNA: Ja. Hacía mucho que un novato no me obligaba a admitir que falta una investigación.
-PENNA: Su Señoría. Los indicios ameritan que se investigue la eventual participación de Bárbara Plusvalía en la planificación del homicidio.
-BÁRBARA: ...
-BÁRBARA: Investígueme, Máximo. Mis abogados acabarán con esto antes de la cena.
+PENNA: ¡Deje constancia, Su Señoría! La testigo acaba de reconocer el homicidio y el encierro del acusado.
+PENNA: ¡La fiscalía exigirá comprobar cada detalle de esa confesión!
+MALVA: Después limpié el arma. Entré en la pieza y la puse en su mochila. Dejé su llave sobre la mesa.
+MALVA: Yo misma forcé el cajón para que pareciera un robo. Ni siquiera había plata que llevarse.
+JUSTO: (La pistola... Entonces sí entró después de los disparos. Tadeo no estaba inventando nada.)
+PENNA: ¿Dónde obtuvo esa pistola, señora Ferrada?
+MALVA: ...No pienso contestar eso.
+PENNA: Hmph. Entonces la fiscalía deberá investigarlo. ¡No voy a inventarle una procedencia para cerrar un expediente!
+JUSTO: (Una parte de la historia sigue sin conocerse. Pero no es necesario inventarla para demostrar que acusamos al hombre equivocado.)
+MALVA: Lo hice sola. ¡Sola! ¡La señora Plusvalía no sabía nada!
+BÁRBARA: Qué tragedia, querida. Y qué valiente de su parte reconocerlo.
+JUSTO: (No le ha dado ni las gracias.)
+BÁRBARA: Si la defensa terminó, debo retirarme. Tengo una ciudad que administrar.
+PENNA: ¡Protesto! ¡La confesión de Malva no convierte automáticamente a su invitada en cómplice, Valdivia! [¡PROTESTO!; golpe en la mesa]
+PENNA: ¡No se le ocurra celebrar demasiado pronto!
+JUSTO: No voy a acusarla por el apellido, fiscal.
+JUSTO: Pero quiero que responda una última pregunta.
+PENNA: ¡Hmph! Una. Y sin discursos que empiecen con «mi intuición». Adelante.
+
+[Fundido a negro]
+
+BÁRBARA: ¡Qué empeño en seguir aquí! Le concederé un último testimonio, Valdivia.
+
+--- TESTIMONIO Y CONTRAINTERROGATORIO: Yo no sabía nada de ese muchacho  _(música: interrogatorio)_ ---
+
+Declaración 1: Yo regresé a la casona para conversar con Malva, nada más.
+
+Si se presiona:
+JUSTO: ¿Admite entonces que pasó más de una hora allí?
+BÁRBARA: Ya quedó demostrado. No me haga repetir una tontería.
+
+Declaración 2: Cuando tomé el taxi a las 23:16, ni siquiera sabía que el acusado estaba alojado en esa casa.
+
+Si se presiona:
+JUSTO: ¿No sabía que había llegado un huésped nuevo?
+BÁRBARA: ¡Yo no llevaba el mostrador! Su trabajo consistía en preparar tecitos y entregar llaves.
+PENNA: ¡No estamos evaluando al personal de su hotel, señora! ¡Responda! [golpe en la mesa]
+BÁRBARA: No conocía a ese mochilero aquella noche. ¿Satisfecho?
+
+Declaración 3: Malva y yo solo hablamos de su padre y de la casona. Nada del muchacho.
+
+Si se presiona:
+JUSTO: ¿Qué estaba haciendo Malva cuando usted se marchó?
+BÁRBARA: Atendiendo el negocio. Creo que ya había dejado al joven descansando en la habitación del fondo.
+JUSTO: ¿...?
+BÁRBARA: ¿Qué? ¿Tiene algo en la cara, abogado?
+
+Declaración 4 (aparece después de la contradicción): Antes de irme, Malva me comentó que ya había dejado al nuevo huésped descansando en su pieza del fondo.
+
+Si se presiona:
+JUSTO: ¿Malva se lo comentó antes de las 23:16?
+BÁRBARA: ¡Sí! ¿No sabe mirar un reloj, Valdivia?
+PENNA: Hmph. Hasta yo estoy empezando a preocuparme por ese reloj.
+
+Declaración 5: Mi taxi demuestra que no pude disparar. Así termina mi relación con esta desgracia.
+
+Si se presiona:
+JUSTO: ¿Quiere decir que no sabía nada de lo que ocurriría después?
+BÁRBARA: ¡Eso es exactamente lo que digo!
+
+Pista si das la vuelta completa:
+JUSTO: (Lo que dijo de Malva cuando se marchó... Debería preguntarle otra vez.)
+
+JUSTO: (Antes juró que no sabía que Tadeo estaba alojado. Ahora dice que Malva le habló de él.)
+JUSTO: (El problema no es qué prueba nueva encuentre. Está en lo que acaba de decir.)
+
+--- DECISIÓN: (¿Qué dos declaraciones de Bárbara se contradicen?) ---
+
+- La 1 y la 5
+  Si se elige:
+PENNA: ¡Una visita y un taxi son dos cosas perfectamente compatibles, canijo! [pierde credibilidad]
+- ✅ La 2 y la 4
+- La 3 y la 5
+  Si se elige:
+PENNA: ¡Que hablara de la casona no prueba que disparara! ¡Concentre el bigote... digo, la cabeza! [pierde credibilidad]
+
+Respuesta correcta:
+JUSTO: ¡Primero afirmó que ignoraba la presencia de Tadeo en la casona! [¡OBJECIÓN!; golpe en la mesa; música: silencio]
+JUSTO: ¡Y ahora dice que Malva le contó que lo había dejado en su habitación! [música: objecion]
+BÁRBARA: ¡...!
+JUSTO: ¡No puede desconocer a un huésped y, al mismo tiempo, saber dónde dormía! [golpe en la mesa]
+
+PENNA: ¡Protesto! ¡Que supiera de un huésped NO significa que planificara un homicidio! [¡PROTESTO!; golpe en la mesa]
+PENNA: ¡Ni siquiera el abogado Valdivia debería olvidar eso!
+JUSTO: ¡No he dicho que lo signifique! [golpe en la mesa]
+JUSTO: Pero ya tenemos dos mentiras verificadas: el tiempo que estuvo en la casona y lo que sabía de Tadeo antes de salir.
+BÁRBARA: ...Malva me habló de él. Un huésped. ¡No pensé que fuera importante!
+JUSTO: ¿Y por qué afirmó que no lo conocía ni de nombre?
+BÁRBARA: ¡Porque no lo conocía! ¡No es mi obligación registrar cada persona de Valparaíso!
+JUSTO: (Quiere convertir una contradicción en un asunto de vocabulario.)
+JUEZA: Que conste: la testigo no fue precisa respecto de lo que conocía sobre el acusado antes de los hechos.
+JUSTO: (Todavía no puedo demostrar que Bárbara le ordenó disparar. Pero tampoco está diciendo toda la verdad.)
+PENNA: ¡Y ahora el joven Valdivia seguramente querrá acusarla con la llave de la habitación!
+JUSTO: No, fiscal. Con ese documento no puedo hacerlo.
+JUSTO: Pero sí quiero que se examine por qué la señora Plusvalía ocultó una conversación de más de una hora con una futura heredera.
+BÁRBARA: ¿Futura heredera? ¡Malva es la hija de Leonel, abogado! ¡Evidentemente heredaría algo!
+JUSTO: (Tadeo también es su hijo. Y eso no lo sabe este tribunal.)
+JUSTO: En su escritorio había un contrato por tres mil millones, dirigido a «el dueño o la dueña». [muestra: Contrato Hoteles Mirador]
+JUSTO: Con Leonel vivo, él había rechazado repetidamente la venta. Después de su muerte, la situación cambió.
+PENNA: ¡Protesto! ¡Un motivo económico no equivale a una orden de matar! [¡PROTESTO!; golpe en la mesa]
+JUSTO: Lo sé. No estoy solicitando una condena contra ella ahora.
+JUSTO: Estoy solicitando que el tribunal no la deje fuera de la investigación solo porque tiene una coartada para el disparo.
+BÁRBARA: ¡Qué descaro! ¡Ha aceptado que yo estaba en un bar! [golpe en la mesa]
+JUSTO: Justamente. Su coartada explica dónde estaba a las 23:41.
+JUSTO: ¡No explica qué conversó con Malva hasta las 23:16! [zoom]
+PENNA: ... [música: persecucion]
+PENNA: Hmph. ¡Por primera vez hoy, Valdivia, ha hecho una distinción que no me obliga a corregirle tres veces!
+BÁRBARA: ¡Máximo! Usted no puede permitir que ese niño me trate como una criminal.
+PENNA: ¡Soy el fiscal, señora Plusvalía! ¡No el botones de su hotel! [golpe en la mesa]
+BÁRBARA: ... [música: silencio]
+BÁRBARA: Malva, querida. Tú sabes que yo nunca te pedí algo así.
+
+[Fundido a negro]
+
+MALVA: ...Usted me dijo que me iba a cuidar.
+BÁRBARA: Le ofrecí un negocio. Lo demás fue decisión suya.
+MALVA: ...Fue mi decisión disparar.
+MALVA: Pero en esa oficina usted me habló de lo fácil que sería culpar al muchacho. Me dijo que no tenía a nadie aquí.
+BÁRBARA: ¡Esa mujer acaba de confesar un asesinato! ¡No pueden creerle todo lo que dice!
+PENNA: ¡Y la fiscalía no va a creerle todo sin comprobarlo! Ni para exculparla ni para incriminarla a usted. [golpe en la mesa]
+PENNA: Un contrato, una visita escondida, dos testimonios incompatibles y una declaración sobre una posible instigación.
+PENNA: ¡Eso exige diligencias! ¡No una condena improvisada para satisfacer al abogado enclenque!
+JUSTO: (No la hemos condenado.)
+JUSTO: (Pero tampoco podrá fingir que nunca estuvo involucrada en la historia.)
+
+[Fundido a negro]
+
+BÁRBARA: Investígueme, Máximo. Mis abogados me tendrán afuera antes de la cena.
 PENNA: Fiscal Penna, señora. Retírese.
 
 [Fundido a negro]
 
-JUEZA: Respecto de Tadeo Fuegos, la fiscalía ha retirado la acusación de homicidio.
-JUEZA: El tribunal tiene a la vista la confesión de Malva Ferrada y las contradicciones que comprometieron la imputación original.
-JUEZA: Se ordenarán las actuaciones que correspondan respecto de la señora Ferrada y de la posible participación de terceros.
-JUEZA: En cuanto al acusado, Tadeo Fuegos...
+PENNA: Su Señoría. La fiscalía retira la acusación de homicidio contra Tadeo Fuegos.
+PENNA: Se investigará por separado la confesión de Malva Ferrada y la posible intervención de terceros.
+PENNA: ¡Y antes de que el abogado Valdivia sonría, le recuerdo que una acusación mal planteada no se corrige con tres gritos y una llave!
+JUSTO: (Eso fue... ¿un reconocimiento?)
+JUEZA: La acusación contra Tadeo no se sostiene. Se dispondrán las medidas correspondientes para su libertad.
+JUEZA: Este tribunal tiene por concluida esta audiencia respecto de Tadeo Fuegos.
 
 ============================================================
 VEREDICTO: NO CULPABLE
@@ -2062,9 +2205,9 @@ VEREDICTO: NO CULPABLE
 
 [Música: victoria]
 
-JUSTO: (Lo logramos...)
-TADEO: Gracias, abogado.
-JUSTO: Todavía tenemos mucho de qué hablar, Tadeo.
+JUSTO: (...Lo logramos.)
+TADEO: ...Gracias, abogado.
+JUSTO: Todavía tenemos que hablar, Tadeo.
 TADEO: Sí... Lo sé.
 
 ============================================================
@@ -2079,10 +2222,10 @@ CHAYO: Esta salió bien. Solo parece que llevas tres días sin dormir.
 JUSTO: Porque llevo tres días sin dormir.
 RICKY: Disculpen... ¿señorita Chayo?
 CHAYO: Ah. El famoso conductor.
-RICKY: Yo... le debo una disculpa. Y... ver cómo puedo responder por lo que hice.
+RICKY: Yo... le debo una disculpa. Y ver cómo puedo responder por lo que hice.
 CHAYO: Eso sí que lo veremos. Primero, vaya a declarar por el atropello.
-RICKY: Está bien. No se preocupe, señorita. Mi camioneta tiene buenos frenos ahora.
-CHAYO: ¡Ahora! ¡Dijo ahora! [golpe en la mesa]
+RICKY: Está bien. Mi camioneta tiene buenos frenos ahora.
+CHAYO: ¡AHORA! ¡Dijo ahora! [golpe en la mesa]
 JUSTO: (Pobre Ricky. Sospecho que preferiría otro juicio.)
 TADEO: Señor Justo.
 JUSTO: ¿Sí?
@@ -2091,7 +2234,6 @@ JUSTO: Lo sé.
 TADEO: Y cuando conocí a Malva... por primera vez sentí que no estaba solo.
 TADEO: No sé qué voy a hacer con eso ahora.
 JUSTO: No tienes que decidirlo hoy.
-JUSTO: Lo que ocurrió no cambia quién eres tú.
 TADEO: ...Gracias.
 JUSTO: (La carta de Soledad vuelve a su bolsillo. Nadie más tiene por qué leerla.)
 
@@ -2102,7 +2244,7 @@ PENNA: ¡Por supuesto que estoy bien! ¡Perdí un caso, no el bigote! [golpe en 
 ESTUARDO: Pero esa señora...
 PENNA: Ni una palabra, Eduardo.
 ESTUARDO: ...
-PENNA: Una mujer puede salir de una sala por la puerta principal. Eso no significa que haya escapado a la justicia.
+PENNA: Que haya salido del tribunal no significa que yo haya terminado con ella.
 ESTUARDO: ¿Y el caso P92?
 PENNA: ¡He dicho ni una palabra! [golpe en la mesa]
 
@@ -2112,7 +2254,7 @@ BÁRBARA: Valdivia.
 JUSTO: ...Señora Plusvalía.
 BÁRBARA: Usted se empeña en abrir puertas que otros prefieren mantener cerradas.
 JUSTO: Solo busco la verdad.
-BÁRBARA: Entonces debería empezar por su propia familia.
+BÁRBARA: Entonces empiece por su propia familia.
 JUSTO: ¿...?
 BÁRBARA: Valdivia. Su padre era taxista, ¿verdad? [música: silencio]
 JUSTO: ¡...!

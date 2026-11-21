@@ -510,8 +510,9 @@ function move(d){
     if(!X.hinted && X.def.loopHint && X.loops>=(X.def.hintLoops||1)){ X.hinted=true;
       const h=X.def.loopHint.filter(l=>!(l.ifHidden && X.list.find(x=>x.id===l.ifHidden)));   // ifHidden: solo si esa declaración sigue oculta
       const fin=()=>{ const done=X.done; X=null; done(); };   // endsAfterLoop: testimonio sin contradicción, termina al completar la vuelta
-      if(h.length){ play(h, X.def.endsAfterLoop ? fin : showStatement); return; } }
-    if(X.def.endsAfterLoop){ const done=X.done; X=null; return done(); }
+      const todas=X.list.length>=X.def.statements.length;      // endsAfterLoop solo cuando ya salieron las declaraciones ocultas
+      if(h.length){ play(h, X.def.endsAfterLoop&&todas ? fin : showStatement); return; } }
+    if(X.def.endsAfterLoop && X.list.length>=X.def.statements.length){ const done=X.done; X=null; return done(); }
   } else X.idx=(X.idx+d+X.list.length)%X.list.length;
   showStatement();
 }
@@ -584,7 +585,8 @@ function presentItem(id){
       else showStatement(); });
   }
   if(s.contra && [].concat(s.contra).includes(id)){ const done=X.done; X=null; play(conMusica(s.contraLines,"objecion"), done); }   // contradicción acertada: suena «Objeción»
-  else if(s.early && [].concat(s.early.ids).includes(id)) play(s.early.lines, showStatement);   // correcta, pero antes de tiempo: sin castigo
+  else if(s.early && [].concat(s.early.ids).includes(id)) play(s.early.lines, showStatement);
+  else if(s.trampa && [].concat(s.trampa.ids).includes(id)){ SFX.whoops(); play(s.trampa.lines, ()=>{ if(G.health<=0) return gameOver(); showStatement(); }); }   // prueba tentadora pero equivocada: castigo con líneas propias   // correcta, pero antes de tiempo: sin castigo
   else if(X.def.firstWrong && !G.tutErr){ G.tutErr=1; SFX.whoops(); play(X.def.firstWrong, showStatement); }   // tutorial: el primer error no cuesta
   else SFX.whoops(), play(WRONG[Math.floor(Math.random()*WRONG.length)], ()=>{ if(G.health<=0) return gameOver(); showStatement(); });
 }
