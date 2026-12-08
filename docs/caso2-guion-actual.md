@@ -1613,11 +1613,23 @@ _Desde aquí se puede ir a: Casona Ferrada_
 **JUSTO:** ¿Vio quién hizo el segundo disparo?  
 **RICKY:** No, señor. Si me quedaba, el próximo era yo.  
 **PENNA:** Cobarde, pero comprensible.  
-**RICKY:** Gracias... creo.  
+**RICKY:** Gracias... creo. Pero sí sé que no sonó en la puerta. Sonó más adentro.  
+**JUSTO:** (¿Más adentro?)  
+**JUSTO:** Señor González, dígalo como parte de su testimonio.  
+
+**Declaración 6 (aparece después de la contradicción):** El segundo disparo sonó más adentro, detrás de don Leonel. Por el pasillo, no en la puerta.
+
+*Si se presiona:*  
+**JUSTO:** ¿Detrás de él? ¿Está seguro?  
+**RICKY:** Don Leonel estaba frente a mí, en la puerta. El estallido vino de atrás de él.  
+**PENNA:** Un hombre agachado, aterrado y a oscuras. Qué oído tan fino.  
+**RICKY:** ¡Uno no confunde de dónde viene un balazo, fiscal!  
+**JUSTO:** (Detrás de Leonel... y la bala que lo mató le entró por la nuca.)  
 
 *Pista si das la vuelta completa:*  
 **CHAYO:** (En voz baja) Dos disparos. Pero este hombre solamente vio un arma.  
 **JUSTO:** (La otra bala terminó en la nuca de Leonel.)  
+**CHAYO:** (En voz baja) Dijo que el otro disparo sonó «dentro de la casa». Pregúntale dónde.  
 
 
 ### DECISIÓN: Abogado. Hubo dos disparos. ¿Quién realizó el primero?
@@ -1802,15 +1814,26 @@ _Desde aquí se puede ir a: Casona Ferrada_
 **JUSTO:** ¿De qué hablaron entonces?  
 **BÁRBARA:** De lo mal que la trataba su padre. A veces la gente necesita que la escuchen.  
 **JUSTO:** (O que alguien le diga precisamente lo que quiere escuchar.)  
+**JUSTO:** «No era la dueña». ¿Le explicó cuándo podría llegar a serlo?  
+**BÁRBARA:** ...Le expliqué lo que cualquiera sabe. Nada más.  
+**JUEZA:** La testigo agregará eso a su declaración.  
 
-**Declaración 3:** El contrato que vio en mi oficina era un borrador para quien llegara a ser propietario. No estaba firmado.
+**Declaración 3 (aparece después de la contradicción):** Solo le expliqué a Malva qué pasa con una propiedad cuando su dueño muere. Información general.
+
+*Si se presiona:*  
+**JUSTO:** ¿Le explicó eso la misma noche en que su padre murió?  
+**BÁRBARA:** ¡Le expliqué la ley, abogado! ¡No le entregué un arma!  
+**PENNA:** Explicar la ley no es delito, Valdivia. Pero la fiscalía toma nota de la coincidencia.  
+**JUSTO:** (Una hora con Malva hablando de herencias... justo antes de los disparos.)  
+
+**Declaración 4:** El contrato que vio en mi oficina era un borrador para quien llegara a ser propietario. No estaba firmado.
 
 *Si se presiona:*  
 **JUSTO:** ¿No le parecía extraño hablar de un posible nuevo propietario mientras Leonel seguía vivo?  
 **BÁRBARA:** Me parece más extraño que un defensor público no sepa leer «el dueño o la dueña».  
 **PENNA:** ¡Ja! ¡Un punto para la testigo! Eso es un borrador, Valdivia, no una sentencia de muerte.  
 
-**Declaración 4:** Cuando me fui en taxi, don Leonel seguía vivo. Lo ocurrido después no fue asunto mío.
+**Declaración 5:** Cuando me fui en taxi, don Leonel seguía vivo. Lo ocurrido después no fue asunto mío.
 
 *Si se presiona:*  
 **JUSTO:** ¿A qué hora se marchó?  
@@ -1819,6 +1842,7 @@ _Desde aquí se puede ir a: Casona Ferrada_
 *Pista si das la vuelta completa:*  
 **JUSTO:** (El contrato prueba interés en la casona. No prueba qué le dijo a Malva.)  
 **JUSTO:** (Y si la acuso de planificar el crimen solamente por querer comprarla, Penna me va a despedazar.)  
+**CHAYO:** (En voz baja) Cuando le preguntaste de qué hablaron con Malva, no terminó la frase. Insiste.  
 
 **JUEZA:** El contrato explica el interés de la señora Plusvalía, no su participación en un homicidio.  
 **BÁRBARA:** Gracias, Su Señoría. Al fin alguien distingue un negocio de un crimen.  
