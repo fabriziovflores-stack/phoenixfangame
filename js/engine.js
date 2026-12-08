@@ -223,7 +223,8 @@ function confetti(){                // confeti volando sobre la escena
   clearTimeout(confetti.t); confetti.t=setTimeout(()=>{ c.innerHTML=""; },5000);
 }
 function takeDamage(){
-  G.health=Math.max(0,G.health-1); if(G.health<=0 && G.inv) G.health=1;   // en la investigación no se pierde el caso SFX.damage(); flash(true); shake(); drawHealth(true);
+  G.health=Math.max(0,G.health-1); if(G.health<=0 && G.inv) G.health=1;   // en la investigación no se pierde el caso
+  SFX.damage(); flash(true); shake(); drawHealth(true);
 }
 
 /* ejecutor del guion */
@@ -416,8 +417,9 @@ function titleCard(t1,t2,done){
 /* Letrero dibujado («Testimonio del Testigo», «Contrainterrogatorio», «Interrogatorio») en la pantalla de arriba, como en la DS:
    entra partido en dos mitades (una por cada lado), le pasa un brillo, abajo se escribe el nombre en una franja oscura,
    y sale separándose en diagonal. Con vs=true, las caras de Justo y Penna se enfrentan en la pantalla de abajo.
-   No se puede saltar: la música se calla, suena «testimonio» y todo dura lo mismo que ese sonido. */
-const LOGO_MS=3050, LOGO_SALE=2600;
+   La primera vez que sale cada letrero en la partida no se puede saltar: la música se calla, suena «testimonio» y todo dura
+   lo mismo que ese sonido. Las veces siguientes es más corto (LOGO_CORTO) y se puede saltar tocando la pantalla. */
+const LOGO_MS=3050, LOGO_SALE=2600, LOGO_CORTO=1800, logoVistos=new Set();
 function logoCard(img,t2,done,vs){
   busy=true; const o=$("tcard"), lineas=/interrogatorio\.png$/.test(img)&&!/contra/.test(img)?"uno":"dos";
   o.className="ov logo";
@@ -434,9 +436,18 @@ function logoCard(img,t2,done,vs){
     v.innerHTML=`<div class="vsb a"><img src="assets/hud/vs_justo.png" alt=""></div><div class="vsm"></div><div class="vsb b"><img src="assets/hud/vs_penna.png" alt=""></div>`;
     v.style.display="block";
   }
-  setTimeout(()=>{ o.classList.add("sale"); if(v) v.classList.add("fin"); }, LOGO_SALE);
-  setTimeout(()=>{ clearInterval(tip); o.style.display="none"; o.className="ov"; o.innerHTML=""; if(v){ v.style.display="none"; v.className=""; }
-    $("topS").classList.remove("carta"); busy=false; done(); }, LOGO_MS);
+  const visto=logoVistos.has(img); logoVistos.add(img);               // ¿ya salió antes en esta partida?
+  const snd=SFX.ultimo, dura=visto?LOGO_CORTO:LOGO_MS, sale=dura-450;
+  let fin=false, tA, tB;
+  const salir=()=>{ o.classList.add("sale"); if(v) v.classList.add("fin"); };
+  const cerrar=()=>{ if(fin) return; fin=true; clearTimeout(tA); clearTimeout(tB); document.removeEventListener("pointerdown",saltar,true);
+    if(visto && snd && snd.pause) try{ snd.pause(); }catch(e){}       // el sonido no sigue sonando después del letrero corto
+    clearInterval(tip); o.style.display="none"; o.className="ov"; o.innerHTML=""; if(v){ v.style.display="none"; v.className=""; }
+    $("topS").classList.remove("carta"); busy=false; done(); };
+  const saltar=e=>{ if(fin) return; e.stopPropagation(); e.preventDefault(); clearTimeout(tA); clearTimeout(tB); salir(); tB=setTimeout(cerrar,400); };
+  if(visto) document.addEventListener("pointerdown",saltar,true);
+  tA=setTimeout(salir, visto?sale:LOGO_SALE);
+  tB=setTimeout(cerrar, dura);
 }
 function verdict(text, good, done){
   const o=$("verdict"); o.className="ov "+(good?"good":"bad"); o.innerHTML=""; o.style.display="flex"; busy=true; mode="loc"; renderControls();

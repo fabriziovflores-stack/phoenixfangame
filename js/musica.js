@@ -13,7 +13,7 @@ const SFX_SLOTS=[["sfx_dano1","damage","Daño (pierdes vida)"],["sfx_dano2","hit
 SFX_SLOTS.filter(([,fx])=>fx).forEach(([k,fx])=>{ const orig=SFX[fx]; SFX[fx]=function(...a){
   const file = LOCALMUS[k] || (typeof SFX_FILES!=="undefined" && SFX_FILES[fx]);     // 1º el del jugador, 2º el del juego
   if(file){ try{ const s=new Audio(file); s.volume=.9; s.muted=muted;
-    s.addEventListener("error",()=>orig.apply(this,a)); s.play().catch(()=>{}); }catch(e){ orig.apply(this,a); } return; }
+    s.addEventListener("error",()=>orig.apply(this,a)); s.play().catch(()=>{}); SFX.ultimo=s; }catch(e){ orig.apply(this,a); } return; }
   return orig.apply(this,a); }; });
 const LOCALMUS={}, LOCALMUS_NAME={};
 let musDB=null, musMsg="";

@@ -45,11 +45,12 @@ Capas de la pantalla superior: fondo (`#bg`) → personaje (`#spr`) → mueble (
   `ends:true` (presionar esa declaración cierra el contrainterrogatorio), `mood`, `fiscal:[líneas]` (lo que dice Penna tras presionar
   esa declaración; si no hay, sale una del repertorio `FISCAL_PRESS` del caso, por turno: Penna interrumpe en cada presión).
   `early:{ids,lines}`: prueba correcta pero antes de tiempo; se muestran esas líneas sin castigo (hoy no se usa).
-  `endsAfterLoop:true` en un testimonio sin contradicción = termina al completar la vuelta, pero solo cuando ya salieron sus declaraciones ocultas (hoy: Ricky, Bárbara «oficina» y Bárbara final, Día 4). `trampa:{ids,lines}` en una declaración = prueba tentadora pero equivocada, con castigo y líneas propias (hoy: contrato a Bárbara). `loopHint`: pista de Chayo al completar la primera vuelta (o la vuelta N con `hintLoops:N` en el testimonio); una línea con `ifHidden:"id"` solo sale si esa declaración sigue oculta.
+  `endsAfterLoop:true` en un testimonio sin contradicción = termina al completar la vuelta, pero solo cuando ya salieron sus declaraciones ocultas (hoy: Ricky, Bárbara «oficina» y Bárbara final, Día 4). **Pauta del dueño:** todo testimonio debe tener algo que encontrar; si no hay contradicción, una declaración oculta que sale al presionar (Ricky: «el segundo disparo sonó detrás de Leonel»; Bárbara oficina: «le expliqué qué pasa con una propiedad cuando su dueño muere»). `trampa:{ids,lines}` en una declaración = prueba tentadora pero equivocada, con castigo y líneas propias (hoy: contrato a Bárbara). `loopHint`: pista de Chayo al completar la primera vuelta (o la vuelta N con `hintLoops:N` en el testimonio); una línea con `ifHidden:"id"` solo sale si esa declaración sigue oculta.
 - `DIRECT`: interrogatorios directos (la fiscalía pregunta, el jugador puede objetar). Cada pregunta: `text`,
   `a` (respuesta), `bad` (id del motivo en `OBJ_REASONS` si es tramposa), `ok` (objeción acertada), `miss`
   (pista si la deja pasar; la pregunta se repite sin castigo), `noObj` (comentario si objeta una pregunta limpia). `coach` = consejo que se muestra una sola vez después de la pregunta (tutorial).
   Motivo equivocado u objetar una pregunta limpia = penalización (`DIRECT_LINES`).
+  **Pauta del dueño (como en Phoenix):** equivocarse en los momentos clave del juicio (presentar, elegir) quita vida (`damage:true`); `soft` solo fuera del juicio o en momentos íntimos (la carta a Tadeo).
 - `SCRIPT`: lista de pasos. Una línea es `{who, mood, pose, anim, text}`. Comandos: `music`, `location`,
   `gavel`, `cross`, `direct`, `choice` (elegir respuesta, sin penalización; una opción con `then:[líneas]` es un camino propio y no se repite; con `pierde:true` se pierde el juicio de una vez y «Reintentar» vuelve a esa pregunta), `reacciones` (`list:[[quién,emoción],…]`, `ms`: se ve a cada uno sin texto, uno tras otro), `present` (presentar prueba o perfil),
   `breakdown`, `verdict`, `end`, `negro` (fundido a negro y vuelta, `ms`, `pos` = escena vacía al volver; sirve para llamar
@@ -64,7 +65,7 @@ Capas de la pantalla superior: fondo (`#bg`) → personaje (`#spr`) → mueble (
   contrainterrogatorio o un interrogatorio de Penna, el letrero rojo sale arriba y **al mismo tiempo** el enfrentamiento en la pantalla de abajo
   (`logoCard(img,título,fin,true)`; recreado del video de referencia del dueño: el letrero entra partido en dos mitades, brillo,
   nombre escrito en franja oscura, sale separándose en diagonal; abajo destello blanco al final. Caras de Justo y Penna en dos franjas, `assets/hud/vs_*.png`, recortadas con `herramientas/vs.py`).
-  Estos letreros **no se pueden saltar** (el dueño lo pidió): la música se calla y suena `testimonio.wav`; duran lo mismo que ese sonido (`LOGO_MS`). Etiqueta de esquina: Testimonio /
+  La **primera vez** que sale cada letrero en la partida **no se puede saltar**: la música se calla y suena `testimonio.wav`; dura lo mismo que ese sonido (`LOGO_MS`). Desde la segunda vez es más corto (`LOGO_CORTO`) y se salta tocando la pantalla (decidido con el dueño, para no cortar el ritmo). Etiqueta de esquina: Testimonio /
   Contrainterrogatorio / Interrogatorio. Preferir cuadros cortos y reacciones breves («¡¿Q-qué?!», «Mmm...»).
 - En una línea: `evidence:"id"` hace entrar la prueba al expediente (el juego se detiene, baja el panel y
   espera al jugador); `read:["id","nueva lectura"]` reinterpreta una prueba; `damage:true` penaliza;

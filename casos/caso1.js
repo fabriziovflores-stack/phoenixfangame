@@ -402,10 +402,10 @@ const SCRIPT = [
    options:[
     {t:"Tomás no tenía la llave de la sala", w:[
       {who:"fiscal",pose:"cuff",text:"La puerta de servicio se abre desde dentro. Una llave no es necesaria para salir, abogado."},
-      {who:"jueza",mood:"serious",text:"No atribuya al plano restricciones que no contiene."}]},
+      {who:"jueza",mood:"disappoint",damage:true,text:"No atribuya al plano restricciones que no contiene."}]},
     {t:"Nadie lo vio utilizando esa puerta", w:[
       {who:"fiscal",mood:"disdain",text:"Nadie me vio entrar al tribunal esta mañana. Aquí estoy. La ausencia de testigo no es una coartada."},
-      {who:"jueza",mood:"serious",text:"La defensa está confundiendo falta de prueba con prueba de imposibilidad."}]},
+      {who:"jueza",mood:"disappoint",damage:true,text:"La defensa está confundiendo falta de prueba con prueba de imposibilidad."}]},
     {t:"Con estas pruebas todavía no puedo descartarlo", ok:true},
    ],
    ok:[
