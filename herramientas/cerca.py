@@ -19,8 +19,8 @@ ESCALA = 1.3
 ALTURA = {"chayo": 40, "barbara": 12, "fiscal": 10, "ines": 20, "eduardo": 18, "testigo": 18,
           "malva": 30, "tadeo": 28, "aurelio": 30, "rocky": 32, "tomas": 40, "zoila": 42, "jueza": 50}
 # juicio: cabeza bien arriba (como Phoenix y Edgeworth). MESA = y del borde del mueble de cada personaje en su puesto
-ALTURA_JUICIO = {"ines": 12, "fiscal": 10, "chayo": 22}
-MESA = {"ines": 160, "fiscal": 160, "chayo": 160}
+ALTURA_JUICIO = {"ines": 12, "fiscal": 10, "chayo": 22, "tadeo": 28}
+MESA = {"ines": 160, "fiscal": 160, "chayo": 160, "tadeo": 168}   # Tadeo: sus cuadros de la carta suben; así no queda un hueco sobre el mesón del locutorio
 MESA_ESTRADO = 159; ALTURA_ESTRADO = 20
 ANCHO_MAX = 4096
 CAMBIADOS = {"chayo": ["smug"], "fiscal": ["cross"]}

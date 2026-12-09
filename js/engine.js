@@ -32,7 +32,7 @@ function setScene(pos, who, mood, pose, yaVisto){
   // corta el cuerpo (los dibujos llegan solo a la cintura; sin esto se veía el corte flotando en medio del lugar)
   st.classList.toggle("cerca", !!G.pos && !DESKIMG[G.pos] && !["negro","rayos"].includes(G.pos));
   CERCA=st.classList.contains("cerca") ? "cerca"          // usa los dibujos de cerca (assets/cerca, herramientas/cerca.py)
-      : ["defensa","fiscalia","estrado"].includes(G.pos) ? "juicio" : "";   // juzgado nuevo: personajes grandes como en Phoenix (assets/juicio)
+      : ["defensa","fiscalia","estrado","locutorio"].includes(G.pos) ? "juicio" : "";   // juzgado nuevo: personajes grandes como en Phoenix (assets/juicio)
   vidaVisible();
   const sp=$("sprite");
   if(who===undefined) return;
@@ -878,7 +878,7 @@ let CERCA="";
 function atlasGrande(){ return CERCA==="cerca" ? (typeof CERCA_ATLAS!=="undefined" ? CERCA_ATLAS : null) : CERCA==="juicio" ? (typeof JUICIO_ATLAS!=="undefined" ? JUICIO_ATLAS : null) : null; }
 function cercaDe(who,a){ const A=atlasGrande(); return A && a && A[who] && A[who][a] ? CERCA+"/"+who+"/"+a : null; }
 /* Dibujo de cerca: se recorta de la hoja del personaje a un lienzo de 256×192 (ya viene en su lugar de la pantalla) */
-const CHO={}, CHF={}, VER_GRANDE="?v=3";   // subir al rehacer las hojas grandes
+const CHO={}, CHF={}, VER_GRANDE="?v=4";   // subir al rehacer las hojas grandes
 function cercaFrame(ref){
   if(CHF[ref]) return CHF[ref];
   const [modo,w,k]=ref.split("/"), r=(modo==="cerca"?CERCA_ATLAS:JUICIO_ATLAS)[w][k], c=document.createElement("canvas"), hw=modo+"/"+w;

@@ -25,9 +25,9 @@ aurelio:{angry:"assets/personajes/aurelio/angry.png",angryTalk:"assets/personaje
 
 barbara:{annoyed:"assets/personajes/barbara/annoyed.png",annoyedTalk:"assets/personajes/barbara/annoyedTalk.png",base:"assets/personajes/barbara/base.png",face:"assets/personajes/barbara/face.png",point:"assets/personajes/barbara/point.png",pointTalk:"assets/personajes/barbara/pointTalk.png",shock:"assets/personajes/barbara/shock.png",shockTalk:"assets/personajes/barbara/shockTalk.png",smile:"assets/personajes/barbara/smile.png",smileTalk:"assets/personajes/barbara/smileTalk.png",smug:"assets/personajes/barbara/smug.png",smugTalk:"assets/personajes/barbara/smugTalk.png",sweat:"assets/personajes/barbara/sweat.png",sweatTalk:"assets/personajes/barbara/sweatTalk.png",talk:"assets/personajes/barbara/talk.png",think:"assets/personajes/barbara/think.png",thinkTalk:"assets/personajes/barbara/thinkTalk.png"}};
 const BGIMG={lobby:"assets/fondos/lobby.png?v=2",defensa:"assets/fondos/defensa.png?v=2",fiscalia:"assets/fondos/fiscalia.png?v=2",estrado:"assets/fondos/estrado.png?v=2",
-  oficina:"assets/fondos/oficina.png",hospital:"assets/fondos/hospital.png?v=3",locutorio:"assets/fondos/locutorio.png",casona:"assets/fondos/casona.png?v=2",pieza:"assets/fondos/pieza.png?v=2",
+  oficina:"assets/fondos/oficina.png",hospital:"assets/fondos/hospital.png?v=3",locutorio:"assets/fondos/locutorio.png?v=2",casona:"assets/fondos/casona.png?v=2",pieza:"assets/fondos/pieza.png?v=2",
   aurelio:"assets/fondos/aurelio.png?v=2",comisaria:"assets/fondos/comisaria.png",oficinahostal:"assets/fondos/oficinahostal.png?v=2",mirador:"assets/fondos/mirador.png"};
-const DESKIMG={defensa:"assets/muebles/defensa.png?v=3",fiscalia:"assets/muebles/fiscalia.png?v=3",estrado:"assets/muebles/estrado.png?v=2",juez:"assets/muebles/juez.png",locutorio:"assets/muebles/locutorio.png"};
+const DESKIMG={defensa:"assets/muebles/defensa.png?v=3",fiscalia:"assets/muebles/fiscalia.png?v=3",estrado:"assets/muebles/estrado.png?v=2",juez:"assets/muebles/juez.png",locutorio:"assets/muebles/locutorio.png?v=2"};
 
 /* Precarga de todas las ilustraciones (así los cortes de cámara son instantáneos) */
 Object.values(ART).forEach(a=>Object.values(a).forEach(src=>{ new Image().src=src; }));
