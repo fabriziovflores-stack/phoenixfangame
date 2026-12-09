@@ -9,8 +9,9 @@
      Tito siempre creyó que fue un accidente. Don Ramón, el papá del Toro y dueño de la liga, le dio la campana
      y el martillo de bronce. Lleva 31 años tocando la Clotilde y nunca les contó a los cabros que fue luchador.
    - Cada 2 de noviembre le lleva al Toro un café de su termo, en la tapa-taza roja: «no hay rencor».
-   - 2-XI-2030, 22:00 intermedio. 22:05 Tito entra al camarín con el termo y la taza. El Toro, poniéndose el cinturón
-     para la estelar: «Deje de traerme café, viejo. Ya está bueno. Esa noche yo sabía dónde pisar». Se da vuelta.
+   - 2-XI-2030, 22:00 intermedio. 22:05 Tito entra al camarín con el termo y la taza. El Toro (1,92 m), sentado en la banca
+     amarrándose las botas para la estelar, el cinturón al lado: «Deje de traerme café, viejo. Ya está bueno. Esa noche yo sabía
+     dónde pisar». Se agacha a amarrar la otra bota.
      Tito lo golpea una vez en la nuca con el martillo del delantal (cabeza redonda de 4 cm). La taza cae junto
      a la banca; no la recoge. Vuelve a su silla (~22:12) y esconde el martillo bajo el faldón del ring, junto a la
      caja de herramientas.
@@ -46,9 +47,9 @@ const EVX = {
   fotochayo:{id:"fotochayo", icon:"📸", name:"Fotos de Chayo (2)", tipo:"Fotografías", origen:"Rosario Catalán", ver:["assets/pruebas/fotochayo-1.webp","assets/pruebas/fotochayo-2.webp"],
              desc:"Foto 1, 21:30: Don Tito toca la campana con un martillo de bronce de cabeza redonda. En la mesa, su termo rojo tapado y una taza roja.\nFoto 2, 22:31: toca la campana con una llave inglesa. En la mesa, el termo destapado."},
   autopsia: {id:"autopsia", icon:"📋", name:"Informe de autopsia", tipo:"Informe", origen:"Servicio Médico Legal",
-             desc:"Rubén Bustos, 49. Muerte entre 22:00 y 22:15.\nUn golpe en la nuca con un objeto contundente. Herida [r]circular, de 4 cm de diámetro[/r], sin bordes rectos."},
+             desc:"Rubén Bustos, 49. Estatura: 1,92 m. Muerte entre 22:00 y 22:15.\nUn golpe en la nuca, de arriba hacia abajo, con un objeto contundente. Herida [r]circular, de 4 cm de diámetro[/r], sin bordes rectos."},
   escena:   {id:"escena", icon:"📷", name:"Foto de la escena", tipo:"Fotografía", origen:"Carabineros", ver:"assets/pruebas/escena-grande.png",
-             desc:"Camarín principal, 22:40. La víctima en el suelo junto a la banca, cubierta con una manta.\nJunto a la banca, una taza roja de termo, volcada, y café derramado."},
+             desc:"Camarín principal, 22:40. La víctima en el suelo junto a la banca, cubierta con una manta. Asoman sus botas: una amarrada, la otra con los cordones sueltos.\nJunto a la banca, una taza roja de termo, volcada, y café derramado."},
   plano:    {id:"plano", icon:"🗺️", name:"Plano del gimnasio", tipo:"Plano", origen:"Club Los Halcones", ver:"assets/pruebas/plano-gimnasio-grande.png",
              desc:"Ring al centro, con faldón de tela hasta el suelo. Mesa de la campana en una esquina del ring; bajo el faldón, la caja de herramientas.\nCamarín principal y baño al fondo del pasillo. Duchas en el camarín de visita."},
   cinturon: {id:"cinturon", icon:"🏆", name:"Cinturón de campeón", tipo:"Objeto", origen:"Carabineros", ver:"assets/pruebas/cinturon-grande.webp",
@@ -488,32 +489,61 @@ const SCRIPT = [
 
   // ===== C-7 · EL INTERMEDIO =====
   {cmd:"cross", ref:"t4"},
-  {cmd:"present", who:"jueza", mood:"serious", tab:"pruebas", answer:"fotochayo",
+  {cmd:"present", who:"jueza", mood:"serious", tab:"pruebas", answer:"fotochayo", music:null,
    text:"La pregunta del fiscal es justa. Abogado: ¿puede demostrar que esa taza es del testigo?",
    prompt:"Presenta la prueba que une esa taza roja con Don Tito.",
    wrong:[{who:"fallas",mood:"disdain",text:"¿Eso es lo que une la taza con el testigo? Yo veo vajilla, Valdivia. Vajilla y nervios."},
           {who:"jueza",mood:"disappoint",damage:true,text:"Eso no responde la pregunta, abogado."}],
-   ok:[{who:"ines",bubble:"objecion",pose:"point",anim:"slam",music:"persecucion",text:"¡Las fotos de Chayo, Su Señoría!"},
-       {who:"ines",pose:"papel",show:"fotochayo",text:"Foto 1, a las 21:30: en la mesa de la campana, el termo del testigo. [r]Y su taza roja al lado[/r]."},
+   // CLÍMAX: ¡Objeción! y golpe en la mesa en silencio; en la frase siguiente entra Cornered (Variation) con el primer plano
+   ok:[{who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡Las fotos de Chayo, Su Señoría!"},
+       {who:"ines",pos:"rayos",zoom:true,pose:"point",music:"variacion",text:"¡Esa taza no salió de cualquier cocina! ¡Salió de la mesa de la campana!"},
+       {who:"ines",pose:"papel",show:"fotochayo",text:"Foto 1, a las 21:30: en la mesa, el termo del testigo. [r]Y su taza roja al lado[/r]."},
        {who:"ines",pose:"papel",text:"Foto 2, a las 22:31: el mismo termo, [r]destapado[/r]. La taza ya no está."},
+       {who:"tito",mood:"shock",anim:"hit",text:"¡...!"},
        {who:"ines",pose:"point",text:"Entre una foto y la otra, esa taza viajó de su mesa al camarín. Y usted solo dejó su mesa en el intermedio."},
+       {who:"fallas",mood:"shock",anim:"hit",text:"¡N-no puede ser...!"},
+       {who:"ines",pos:"rayos",zoom:true,pose:"point",text:"Usted entró a ese camarín con café, Don Tito. Y salió sin su taza. ¡Y sin su martillo!"},
+       {who:"tito",mood:"cry",anim:"tremble",shake:true,text:"¡Aaah...!"}]},
+  // CONTRAATAQUE: el testigo acorrala a Justo (la música se corta)
+  {who:"tito",mood:"proud",music:null,cut:true,wait:400,text:"...¡Ya está bueno, m'hijo!"},
+  {who:"tito",mood:"sweat",text:"Míreme. Uno sesenta. Y una rodilla que no se dobla hace treinta y un años."},
+  {who:"tito",mood:"sweat",text:"El Rubén medía uno noventa y dos. ¿Cómo le iba a pegar yo en la nuca? ¿Saltando?"},
+  {who:"ines",mood:"shock",anim:"hit",sfx:"badum",text:"¡...!"},
+  {cmd:"music", track:"suspenso"},
+  {who:"fallas",mood:"serious",text:"El testigo tiene razón, Valdivia. Lea su propia autopsia."},
+  {who:"fallas",pose:"point",show:"autopsia",text:"Un metro noventa y dos. Golpe en la nuca, [r]de arriba hacia abajo[/r]. Eso pide un brazo más alto que la víctima."},
+  {who:"fallas",pose:"cuff",text:"El acusado mide uno ochenta y cinco y es luchador. El testigo cojea. Haga la cuenta."},
+  {who:"chispita",pos:"defensa",mood:"cry",text:"¿Don Justo...?"},
+  {who:"ines",mood:"sweat",anim:"tremble",text:"(Tiene sentido. De pie, el Toro le saca más de treinta centímetros...)"},
+  {who:"ines",mood:"sweat",text:"(¿De pie?)"},
+  {cmd:"present", who:"jueza", mood:"serious", tab:"pruebas", answer:"escena", music:null,
+   text:"Abogado. Si fue el testigo, ¿cómo alcanzó la nuca de un hombre de uno noventa y dos?",
+   prompt:"Presenta la prueba que muestra cómo estaba el Toro cuando lo golpearon.",
+   wrong:[{who:"fallas",mood:"disdain",text:"Eso no le baja la cabeza a nadie, Valdivia."},
+          {who:"jueza",mood:"disappoint",damage:true,text:"No responde la pregunta, abogado."},
+          {who:"chayo",pos:"defensa",mood:"worried",text:"(Justo... ¿el Toro estaba de pie? Mira la foto de la escena. Mírale los pies.)"}],
+   ok:[{who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡El Toro no estaba de pie!"},
+       {who:"ines",pose:"papel",show:"escena",text:"Bajo la manta asoman sus botas. [r]Una amarrada. La otra, con los cordones sueltos[/r]."},
+       {who:"ines",pose:"point",text:"Estaba sentado en la banca, agachado, amarrándose las botas para la estelar."},
+       {who:"ines",pose:"point",text:"Así, su nuca queda más abajo que la mano de un hombre de pie. Aunque mida uno sesenta. Aunque cojee."},
        {who:"fallas",mood:"shock",anim:"hit",text:"..."},
-       {who:"ines",mood:"serious",text:"Usted entró a ese camarín con café, Don Tito. Y salió sin su taza. Y sin su martillo."},
-       {who:"ines",mood:"serious",wait:500,text:"¿Para quién era ese café?"}]},
-  {cmd:"music", track:null},
-  {who:"tito",mood:"sad",wait:900,text:"..."},
+       {who:"fallas",mood:"sweat",wait:600,text:"...De arriba hacia abajo. Sí. Así también calza."},
+       {who:"tito",mood:"shock",wait:500,text:"..."}]},
+  // LA VERDAD (Telling the Truth hasta el veredicto)
+  {who:"tito",mood:"sad",music:"verdad",wait:900,text:"...Se estaba amarrando las botas, Su Señoría."},
+  {who:"ines",mood:"serious",wait:400,text:"Don Tito. ¿Para quién era ese café?"},
   {who:"tito",mood:"sad",wait:600,text:"Para el Rubén."},
   {who:"tito",mood:"sad",text:"Todos los 2 de noviembre le llevaba un café. Desde el 99."},
   {who:"tito",mood:"sad",text:"Para que supiera que yo no le guardaba rencor. Por la rodilla. Fue un accidente, pensaba yo."},
-  {who:"tito",mood:"sad",text:"Esa noche se estaba poniendo el cinturón. Mi cinturón. Miró la taza y se rio."},
+  {who:"tito",mood:"sad",text:"Estaba sentado en la banca. Al lado tenía el cinturón. Mi cinturón. Miró la taza y se rio."},
   {who:"tito",mood:"cry",sfx:"drama",shake:true,text:"«Deje de traerme café, viejo. Ya está bueno. Esa noche [r]yo sabía dónde pisar[/r].»"},
-  {who:"tito",mood:"cry",text:"Y se dio vuelta. Yo tenía el martillo en el delantal. No me acuerdo de sacarlo. Me acuerdo del ruido."},
+  {who:"tito",mood:"cry",text:"Y se agachó a amarrarse la otra bota. Yo tenía el martillo en el delantal."},
+  {who:"tito",mood:"cry",wait:500,text:"No me acuerdo de sacarlo. Me acuerdo del ruido."},
   {who:"tito",mood:"sad",text:"La taza se me cayó. No la recogí. Volví a mi silla y dejé el martillo abajo, al lado de la caja."},
   {who:"tito",mood:"cry",text:"Y cuando el cabro levantó el cinturón... yo no dije nada. Le di café mientras se lo llevaban."},
   {who:"ines",mood:"down",text:"(Lo que juró haber visto a las diez y cinco lo vio a las diez y veinticinco. Como todos.)"},
   {who:"ines",mood:"down",text:"(Y el ¡tunc! de las diez y cinco no lo oyó desde el baño. Lo hizo él.)"},
-  {cmd:"breakdown", who:"tito", frames:["shock","sweat","sad","sad","cry","cry","sad"], ms:320, cae:4},
-  {cmd:"music", track:"tristeza"},
+  {cmd:"breakdown", who:"tito", frames:["shock","sweat","sad","sad","cry","cry","sad"], ms:320, cae:4, keepMusic:true},
   {who:"tito",mood:"sad",wait:700,text:"..."},
   {who:"tito",mood:"sad",text:"Yo le enseñé a caer, Su Señoría. Al Rubén. Tenía diez años."},
   {who:"jueza",mood:"think",wait:600,text:"..."},

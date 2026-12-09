@@ -111,6 +111,11 @@ def escena(w, h):
     d.rectangle([6 * s, 100 * s, w - 7 * s, h - 7 * s], fill=(120, 110, 100))
     d.rectangle([30 * s, 112 * s, 150 * s, 120 * s], fill=(160, 120, 70))      # banca
     d.ellipse([40 * s, 130 * s, 170 * s, 168 * s], fill=(100, 80, 110))         # manta
+    # botas que asoman bajo la manta: una amarrada, la otra con los cordones sueltos
+    d.rounded_rectangle([18 * s, 140 * s, 40 * s, 152 * s], 3 * s, fill=(40, 30, 30))
+    d.rounded_rectangle([20 * s, 154 * s, 42 * s, 166 * s], 3 * s, fill=(40, 30, 30))
+    for k in range(3): d.line([(24 * s + k * 5 * s, 142 * s), (27 * s + k * 5 * s, 150 * s)], fill=(230, 230, 230))
+    d.line([(26 * s, 160 * s), (12 * s, 170 * s)], fill=(230, 230, 230), width=max(1, round(s))); d.line([(30 * s, 160 * s), (22 * s, 176 * s)], fill=(230, 230, 230), width=max(1, round(s)))
     d.ellipse([150 * s, 120 * s, 176 * s, 128 * s], fill=(90, 50, 30))         # café derramado
     d.polygon([(152 * s, 114 * s), (162 * s, 112 * s), (164 * s, 122 * s), (154 * s, 124 * s)], fill=(220, 50, 50), outline=(110, 20, 20))  # taza roja volcada
     return f

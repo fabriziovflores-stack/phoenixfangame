@@ -219,7 +219,9 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    Gimnasio y sala de espera → «Lo que vi en el intermedio» (autopsia o cinturón) → elección de la jueza → «La Clotilde» (fotos de Chayo:
    llave inglesa) → elección «¿quién pudo tener el martillo?» → tocar bajo el ring en el plano → receso: martillo → «El Toro era mi amigo»
    (reverso del cinturón: placas de campeones) → «El intermedio» (foto de la escena: taza roja) → presentar las fotos de Chayo (la taza
-   estaba en su mesa y desapareció) → confesión y quiebre → absolución. Guardado `actacero_caso1_v4`. Pendiente del dueño: hoja de
+   estaba en su mesa y desapareció; clímax con ¡Objeción! en silencio y Cornered Variation con zoom) → contraataque de Tito y Fallas
+   (uno sesenta contra uno noventa y dos, golpe de arriba hacia abajo: Suspense) → presentar la foto de la escena (botas: una sin
+   amarrar, estaba sentado) → Telling the Truth hasta el veredicto: confesión y quiebre → absolución. Guardado `actacero_caso1_v4`. Pendiente del dueño: hoja de
    quiebre de Don Tito (hoy pasa por sus caras), imágenes de la pelea (hoy texto sobre negro) e ilustraciones de las pruebas (hoy dibujos provisorios de `herramientas/pruebas_caso1.py`).
 
 ## ACTA Engine 0.2 (integración)
