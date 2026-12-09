@@ -212,14 +212,15 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    dueño escriba los diálogos y la cinemática (7 imágenes). Personajes y fondos del Caso 2: completos
    (prompts en `docs/caso2-prompts.md`).
 2. Fondo de detrás de la jueza (Caso 1).
-3. Caso 1 = «Caída final» (guion del dueño del 9 de diciembre de 2026; reemplazó a «La Sirena del Puerto», que está en el historial de git).
-   Lucha libre: «El Toro» Bustos muere en el intermedio; acusado Chispita (encontrado con el cinturón); testigo y culpable Don Tito, el
-   campanero (martillo de bronce de cabeza redonda; motivo: la chicharra que lo iba a reemplazar). Inicio en el gimnasio (`pos:"gimnasio"`) y
-   la sala de espera → «Lo que vi en el intermedio» (autopsia o cinturón) → elección de la jueza (3.ª opción) → «La Clotilde» (fotos de
-   Chayo; al presionar B: «nadie más lo toca») → tocar el faldón del ring en el plano → receso: martillo → «El Toro era mi amigo» (foto de
-   la escena en B o C) → quiebre → absolución. Guardado `actacero_caso1_v3`. Pendiente del dueño: hoja de
-   quiebre de Don Tito (hoy pasa por sus caras), animaciones de la corbata de Fallas, imágenes de la pelea (hoy texto sobre negro) e
-   ilustraciones de las pruebas (hoy dibujos provisorios de `herramientas/pruebas_caso1.py`).
+3. Caso 1 = «Caída final» (reescrito al estilo Takumi con el dueño, 9 de diciembre de 2026; la versión anterior, con la chicharra, está en el historial de git).
+   Lucha libre: «El Toro» Bustos muere en el intermedio; acusado Chispita (encontrado con el cinturón); testigo y culpable Don Tito = Héctor
+   «El Badajo» Badajo, ex campeón al que el Toro le quebró la rodilla el 2-XI-1999 (Tito creía que fue accidente; cada aniversario le llevaba
+   café en su taza roja; esa noche el Toro le dijo «yo sabía dónde pisar»). La verdad completa está al inicio de casos/caso1.js.
+   Gimnasio y sala de espera → «Lo que vi en el intermedio» (autopsia o cinturón) → elección de la jueza → «La Clotilde» (fotos de Chayo:
+   llave inglesa) → elección «¿quién pudo tener el martillo?» → tocar bajo el ring en el plano → receso: martillo → «El Toro era mi amigo»
+   (reverso del cinturón: placas de campeones) → «El intermedio» (foto de la escena: taza roja) → presentar las fotos de Chayo (la taza
+   estaba en su mesa y desapareció) → confesión y quiebre → absolución. Guardado `actacero_caso1_v4`. Pendiente del dueño: hoja de
+   quiebre de Don Tito (hoy pasa por sus caras), imágenes de la pelea (hoy texto sobre negro) e ilustraciones de las pruebas (hoy dibujos provisorios de `herramientas/pruebas_caso1.py`).
 
 ## ACTA Engine 0.2 (integración)
 Consultar docs/acta-engine.md. Los dos casos usan ACTA.registerCase con el mismo contenido; CASOS sigue disponible. El orden actualizado está en index.html y prueba-final.html. Ejecutar node tests/acta.test.js antes de integrar. Animation Studio está en studio/animation.html. Mantener las pruebas visuales completas descritas arriba.
