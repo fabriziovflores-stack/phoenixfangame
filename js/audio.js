@@ -45,6 +45,11 @@ const SFX = {
       s.playbackRate.value=r; g.gain.value=.55; s.connect(g); g.connect(sfxG); s.start(); return; }
     osc("square",f,AC.currentTime,.035,.035); },
   type(){ if(!AC) return; osc("square",1400,AC.currentTime,.02,.03); },
+  /* sonidos de menú (como en la consola, cada acción suena distinto): ok = confirmar, atras = cancelar, hoja = pasar de página, pestana = cambiar Pruebas/Perfiles */
+  ok(){ if(!AC) return; const t=AC.currentTime; osc("square",880,t,.04,.05); osc("square",1320,t+.04,.06,.05); },
+  atras(){ if(!AC) return; const t=AC.currentTime; osc("square",660,t,.04,.05); osc("square",440,t+.04,.07,.05); },
+  hoja(){ if(!AC) return; osc("triangle",1100,AC.currentTime,.05,.08,null,700); },
+  pestana(){ if(!AC) return; const t=AC.currentTime; osc("square",990,t,.03,.04); osc("square",990,t+.06,.03,.04); },
   slam(){ if(!AC) return; const t=AC.currentTime; noise(t,.25,.9,"lowpass",500); osc("sine",140,t,.3,.7,null,40); },
   objection(){ if(!AC) return; const t=AC.currentTime; noise(t,.35,.5,"bandpass",1800); osc("sawtooth",220,t,.25,.2,null,880);
     [440,554,659,880].forEach((f,i)=>osc("square",f,t+.12,.5,.07)); },

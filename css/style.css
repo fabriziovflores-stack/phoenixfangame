@@ -460,3 +460,9 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 #hudlabel.largo{font-size:3.6cqw!important}
 #health.entra{animation:vidaEntra .32s steps(8) both}
 @keyframes vidaEntra{from{transform:translateX(130%)}to{transform:none}}
+/* como en la consola: el cuadro de texto sube deslizándose; la flecha de seguir rebota rápido; el veredicto cae letra por letra desde grande */
+#box.sube{animation:cuadroSube .3s steps(6) both}
+@keyframes cuadroSube{from{transform:translateY(110%)}to{transform:none}}
+#next{animation:bob .36s steps(3) infinite!important}
+#verdict span{animation:letraVeredicto .3s steps(6) both!important}
+@keyframes letraVeredicto{0%{transform:scale(2.5);opacity:0}15%{opacity:1}100%{transform:scale(1);opacity:1}}

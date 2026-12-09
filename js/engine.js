@@ -219,7 +219,7 @@ function say(l, done){
   if(l.bubble) showBubble(l.bubble, go); else go();
 }
 /* Barrido rápido de cámara (como en la DS cuando alguien interrumpe). PAN_MS=0 lo apaga: todo vuelve a ser corte directo. */
-const PAN_MS=260, PAN_POS={defensa:0, estrado:1, fiscalia:2};
+const PAN_MS=420, PAN_POS={defensa:0, estrado:1, fiscalia:2};
 function swipe(derecha, done){
   const st=$("stage"), cls=derecha?"swR":"swL";
   st.classList.remove("swR","swL","swInR","swInL"); void st.offsetWidth; st.classList.add(cls); SFX.whoosh&&SFX.whoosh();
@@ -239,8 +239,10 @@ function showBubble(kind, then){
   busy=true; const b=$("bubble"); b.innerHTML=bubbleSVG(kind); b.style.display="flex";
   kind==="momento"?SFX.hold():SFX.objection(); shake(1,500); flash();
   const bx=$("box"); bx.style.visibility="hidden";          // como en la consola: mientras está la burbuja no hay cuadro de texto
-  setTimeout(()=>{ b.style.display="none"; bx.style.visibility=""; busy=false; then(); }, 1050);
+  setTimeout(()=>{ b.style.display="none"; bx.style.visibility=""; subeCuadro(); busy=false; then(); }, 1050);
 }
+/* el cuadro de texto entra deslizándose desde abajo (como en la consola tras una objeción) */
+function subeCuadro(){ const bx=$("box"); bx.classList.remove("sube"); void bx.offsetWidth; bx.classList.add("sube"); }
 /* letrero de lugar: fecha/hora y lugar escritos letra por letra (también al llegar a un lugar nuevo en la investigación) */
 function locCard(text, done){
   const o=$("loc"), d=o.querySelector("div"); o.style.display="flex"; d.textContent="";
@@ -518,7 +520,8 @@ function verdict(text, good, done){
   $("name").textContent=""; $("text").textContent="";
   const words=text.split(" "); let k=0;
   words.forEach((w,wi)=>{ const wrap=document.createElement("div"); wrap.style.display="flex"; wrap.style.margin="0 14px";
-    [...w].forEach(ch=>{ const s=document.createElement("span"); s.textContent=ch; s.style.animationDelay=(k*.13)+"s"; wrap.appendChild(s); setTimeout(SFX.thud,k*130+120); k++; });
+    [...w].forEach(ch=>{ const s=document.createElement("span"); s.textContent=ch; s.style.animationDelay=(k*.2)+"s"; wrap.appendChild(s);
+      setTimeout(()=>{ SFX.thud(); flash(!good); shake(0,150); },k*200+300); k++; });   // como en la consola: la letra llega grande, se achica y golpea
     o.appendChild(wrap); });
   setTimeout(()=>{
     if(good){ SFX.knock(); setTimeout(SFX.knock,250); for(let i=0;i<70;i++){ const c=document.createElement("div"); c.className="conf";
@@ -580,7 +583,8 @@ function objectQuestion(){
 }
 function move(d){
   if(busy) return;
-  if(d<0 && X.idx===0) return;                        // como en la consola: no se retrocede antes de la primera declaración
+  if(d<0 && X.idx===0) return;
+  SFX.ok&&SFX.ok();                        // como en la consola: no se retrocede antes de la primera declaración
   if(d>0 && X.idx===X.list.length-1){
     X.idx=0; X.loops=(X.loops||0)+1;
     if(!X.hinted && X.def.loopHint && X.loops>=(X.def.hintLoops||1)){ X.hinted=true;
@@ -688,7 +692,7 @@ function recItems(){ return recTab==="pruebas" ? EVIDENCE : PROFILES.filter(p=>!
 function recPic(it){ return EVIMG[it.id]?`<img src="${EVIMG[it.id]}">`:(it.icon?`<span class="emo">${it.icon}</span>`:miniFace(it.who)); }
 function openRecord(tab, prompt){
   if(busy) return;
-  recTab=tab||recTab; REC={prompt, sel:0, view:"grid", anim:""};
+  recTab=tab||recTab; REC={prompt, sel:0, view:"grid", anim:""}; SFX.ok&&SFX.ok();
   renderRecord(); $("modal").style.display="flex";
 }
 function renderRecord(){
@@ -715,10 +719,10 @@ function renderRecord(){
     : mode==="present" ? "" : mode==="silpresent" ? `<button id="mquit">Retirarse</button>` : `<button id="mclose">Volver</button>`;
   $("mbox").innerHTML=head+body+`<div class="row">${volver}</div>`;
   REC.anim="";
-  $("mbox").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ recTab=b.dataset.t; REC.sel=0; REC.view="grid"; renderRecord(); });
+  $("mbox").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ recTab=b.dataset.t; REC.sel=0; REC.view="grid"; SFX.pestana&&SFX.pestana(); renderRecord(); });
   $("mbox").querySelectorAll(".rcell[data-i]").forEach(c=>c.onclick=()=>{ const i=+c.dataset.i; SFX.blip&&SFX.blip(900);
-    if(i===REC.sel) REC.view="det"; else REC.sel=i; renderRecord(); });
-  $("mbox").querySelectorAll(".rarrow").forEach(bt=>bt.onclick=()=>{ const d=+bt.dataset.d;
+    if(i===REC.sel){ REC.view="det"; SFX.ok&&SFX.ok(); } else REC.sel=i; renderRecord(); });
+  $("mbox").querySelectorAll(".rarrow").forEach(bt=>bt.onclick=()=>{ const d=+bt.dataset.d; SFX.hoja&&SFX.hoja();
     if(REC.view==="grid"){ REC.sel=((Math.floor(REC.sel/per)+d+pages)%pages)*per; }
     else { REC.sel=(REC.sel+d+n)%n; REC.anim=d>0?"desdeDer":"desdeIzq"; }
     renderRecord(); });
@@ -739,7 +743,7 @@ function verPrueba(src){ src=hdSrc(src);
   o.onclick=()=>{ o.style.display="none"; };
 }
 function miniFace(who){ if(ART[who]) return `<img src="${ART[who].face}" style="height:9cqw;image-rendering:pixelated">`; return sprite(who,"normal",null,0,0).replace('viewBox="0 0 256 192"','viewBox="96 2 64 72" shape-rendering="crispEdges"'); }
-function closeRecord(){ $("modal").style.display="none"; }
+function closeRecord(){ if($("modal").style.display!=="none") SFX.atras&&SFX.atras(); $("modal").style.display="none"; }
 
 /* botones */
 function renderControls(){
