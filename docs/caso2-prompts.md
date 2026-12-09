@@ -19,6 +19,22 @@ Character sprite sheet for a courtroom visual novel, anime style with clean thic
 
 ## Fondos (4:3, sin personas)
 
+### Versión 2: encuadre como Phoenix (pedido del dueño, para rehacer los fondos de fuera del juzgado)
+Los fondos de abajo se ven «desde lejos»: mucho piso, muebles chicos, y el personaje parece un gigante pegado delante.
+En Phoenix la cámara está cerca: se ve una pared con uno o dos muebles grandes a los costados, poco piso, y el centro
+queda libre para la persona. Para rehacerlos, usar este final en vez del de abajo (y la descripción de cada lugar de la lista):
+
+*Background illustration for a courtroom visual novel, anime style, clean outlines, flat cel shading, same art style as a
+Japanese courtroom adventure game. 4:3 aspect ratio (1024x768). Close, intimate framing as if the camera stands one step
+in front of a person: eye-level camera at the height of a standing adult's chest, horizon line at about 40% from the top,
+very little floor visible (only the bottom fifth of the image), furniture large and close, cut off by the left and right
+edges of the frame. The center of the image is an empty space directly in front of a wall, where a person will stand,
+seen from the waist up, filling the middle third. Soft even lighting coming from the front, so a character standing there
+would be lit the same way. No people, no characters, no text, no letters, no logos, no watermark.*
+
+Después de cambiar un fondo hay que volver a marcar los puntos de Examinar de ese lugar (`area` en el guion).
+
+
 Todos llevan al final: *Background illustration for a courtroom visual novel, anime style, clean outlines, flat cel shading, same art style as a Japanese courtroom adventure game. 4:3 aspect ratio (1024x768), eye-level camera, no people, no characters, no text, no letters, no logos, no watermark. Keep the lower center area clear, a character will stand there.*
 
 - **oficina** — A small, cluttered public defender's office in Valparaíso, Chile: wooden desk covered in case folders, an old desk phone, a mug, a bookshelf with law books, a window showing colorful hillside houses at night.
