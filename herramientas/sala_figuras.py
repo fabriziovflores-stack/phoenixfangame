@@ -18,6 +18,16 @@ for ruta in glob.glob("arte-original/sala-figuras/*.*"):
     fig = fig.crop(fig.getbbox())
     for k, base in [(1, "assets/sala"), (2, "assets/hd/sala")]:
         h = ALTO[quien] * k; f = fig.resize((round(fig.width * h / fig.height), h), Image.LANCZOS)
-        a = np.array(f).astype(int); a[..., 3] = np.where(a[..., 3] > 128, 255, 0); a[..., :3] &= 0xF8; a[a[..., 3] == 0] = 0
+        a = np.array(f).astype(int); m = np.pad(a[..., 3] > 128, 1)[1:-1, 1:-1]
+        # sin píxeles sueltos: un punto con menos de 2 vecinos llenos se borra (si no, el borde queda como dientes de sierra)
+        for _ in range(1):
+            v = sum(np.roll(np.roll(m, dy, 0), dx, 1) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx)
+            m = m & (v >= 2)
+        # contorno oscuro de 1 píxel por fuera (como las figuritas de la DS): el dibujo grande lo pierde al achicarse
+        a = np.pad(a, ((1, 1), (1, 1), (0, 0))); m = np.pad(m, 1); borde = np.zeros_like(m)
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)): borde |= np.roll(np.roll(m, dy, 0), dx, 1)
+        borde &= ~m
+        a[..., 3] = np.where(m | borde, 255, 0); a[borde, :3] = (40, 24, 32)
+        a[..., :3] &= 0xF8; a[a[..., 3] == 0] = 0
         os.makedirs(base, exist_ok=True); Image.fromarray(a.astype(np.uint8)).save(f"{base}/fig-{quien}.png", optimize=True)
     print(quien, "listo")

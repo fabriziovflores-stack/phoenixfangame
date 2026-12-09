@@ -785,7 +785,7 @@ const SALA_IMG={};
 function salaImg(src){ if(!SALA_IMG[src]){ const im=new Image(); im.onload=()=>{ if(G.pos==="sala") drawBG("sala"); }; im.src=src; SALA_IMG[src]=im; } return SALA_IMG[src]; }
 function drawSala(c){
   const ok=im=>im.complete&&im.naturalWidth, capa=n=>{ const im=salaImg("assets/sala/"+n+".png?v=1"); if(ok(im)) c.drawImage(im,0,0,256,192); };
-  const fig=(w,x)=>{ if(SALA_FIG[w]){ const im=salaImg("assets/sala/fig-"+w+".png?v=1"), F=SALA_FIG[w]; if(ok(im)) c.drawImage(im,Math.round(F[0]-im.naturalWidth/2),F[1]-im.naturalHeight); return; }
+  const fig=(w,x)=>{ if(SALA_FIG[w]){ const im=salaImg("assets/sala/fig-"+w+".png?v=2"), F=SALA_FIG[w]; if(ok(im)) c.drawImage(im,Math.round(F[0]-im.naturalWidth/2),F[1]-im.naturalHeight); return; }
     const P=SALA_POS[w]||SALA_POS.testigo, A=ART[w]; if(!A||!A.base) return; const im=rawImg(w,"base");
     if(!ok(im)&&!(im.complete&&im.width)){ if(im.addEventListener) im.addEventListener("load",()=>{ if(G.pos==="sala") drawBG("sala"); },{once:true}); return; }
     const s=P[4]; c.imageSmoothingEnabled=true; c.drawImage(im,0,0,im.width,im.height,Math.round((x??P[2])-P[0]*s),Math.round(P[3]-P[1]*s),Math.round(256*s),Math.round(192*s)); };
