@@ -135,6 +135,12 @@ Llavín (`testigo`): hojas animadas 4×4 `arte-original/llavin-gestos.jpg` (k1�
 cerrados pegados en la cara actual). Pose `llaves` (sube y hace sonar las llaves; al hablar alternan k5/k6; **al dueño no le gustó: no se usa**), `cry` = b14/b13 (llora con la gorra),
 `breakdown` con `frames:[...]`, `ms`, `cae` (cuadro donde se desploma). Las declaraciones de un testimonio también aceptan `pose`.
 
+Personaje nuevo del Caso 1 (clave interna `nuevo`, nombre visible «???» hasta que el dueño lo bautice; hombre de lentes, traje café y corbata dorada):
+hoja `arte-original/nuevo-caso1.jpg` (3 filas de 6 + fila de 8 con la corbata al viento) → `python3 herramientas/nuevo_caso1.py CARPETA`
+con `PEQ=… HD=… INSTALAR=nuevo` (recorta, iguala la cabeza entre filas, que vienen a escalas distintas, y arma el hablar pegando solo boca y mentón
+calzados por la nariz). Caras en `AMAP.nuevo`: normal, serious, angry, smug/disdain (brazos cruzados), proud (mano en la corbata), laugh, think, shock,
+glare/sweat, lecture (dedo arriba), glasses, down (derrumbado sobre el estrado); poses `point`, `alto`, `corbata`, `dedo`, `lentes`;
+`c1`…`c8` = la corbata al viento (para un `breakdown` con `seq`). Aún no aparece en el guion.
 Tadeo: `arte-original/tadeo-carta.jpg` (4×4) → `c1`…`c16` con `herramientas/tadeo_carta.py` (calzado a `down.png`; sube de a poco para que el mesón del locutorio no tape la carta). Pose `carta` (entra con c1–c12: se saca el gorro y saca la carta; habla con c13/c14) y pose `gorro` (c15/c16: sin gorro, triste). Pasar de `gorro` a `carta` repite la animación: no hacerlo.
 
 Chayo (Rosario «Chayo» Catalán, practicante y acompañante de Justo; **reemplazó a Coté**, que ya no existe): dos hojas 4×2 en pares

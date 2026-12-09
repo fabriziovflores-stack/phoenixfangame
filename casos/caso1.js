@@ -15,6 +15,7 @@ const CHARS = {
   testigo:{name:"Llavín",        skin:"#c99067", hair:"#9a9a9a", suit:"#3d4f6b", accent:"#2a3550", style:"cap",   voice:240, pos:"estrado"},
   zoila:  {name:"Zoila",         skin:"#e6b48e", hair:"#8a2f4a", suit:"#4f8fa8", accent:"#f2d15a", style:"bun",   voice:900, pos:"estrado"},
   eduardo:{name:"Estuardo",      skin:"#d6a27a", hair:"#3a2e26", suit:"#c8a878", accent:"#b8502a", style:"messy", voice:360, pos:"lobby"},
+  nuevo:  {name:"???",           skin:"#f0c39d", hair:"#7a4a2a", suit:"#5a4a22", accent:"#e0a020", style:"slick", voice:420, pos:"estrado"},
   jueza:  {name:"Jueza",         skin:"#dba97f", hair:"#d9d9d9", suit:"#17171c", accent:"#f2f2f2", style:"bun",   voice:620, pos:"juez"},
 };
 
