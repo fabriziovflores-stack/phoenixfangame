@@ -1012,8 +1012,10 @@ function getFrame(who,mood,pose,m,b,cb){
 function renderSprite(){
   if(!cur || seqOn) return;
   if(!cur.pose){
-    const clip=ACTA.getClip(cur.who,(blink?"blink":talk&&typing&&canTalk?"talk":"idle")+":"+cur.mood);
-    if(clip&&(!typing||talk||blink)&&paintActaFrame(cur.who,ACTA.sample(clip,Date.now()-(blink?blinkStart:idleStart)).frame))return;
+    const kind=blink?"blink":talk&&typing&&canTalk?"talk":"idle";
+    const clip=ACTA.getClip(cur.who,kind+":"+cur.mood);
+    if(clip&&paintActaFrame(cur.who,ACTA.sample(clip,typing&&kind==="idle"?0:Date.now()-(blink?blinkStart:idleStart)).frame))return;
+    if(typing&&kind==="idle"){const speech=ACTA.getClip(cur.who,"talk:"+cur.mood);if(speech&&paintActaFrame(cur.who,speech.frames[0]))return;}
   }
   getFrame(cur.who,cur.mood,cur.pose,talk,blink,(data,key)=>{
     if(cur && !seqOn && key===fkey(cur.who,cur.mood,cur.pose,talk,blink)) { const c=$("spr").getContext("2d");
