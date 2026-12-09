@@ -23,6 +23,10 @@ ALTURA_JUICIO = {"ines": 12, "fiscal": 10, "chayo": 22}
 MESA = {"ines": 160, "fiscal": 160, "chayo": 160}
 MESA_ESTRADO = 159; ALTURA_ESTRADO = 20
 ANCHO_MAX = 4096
+CAMBIADOS = {"chayo": ["smug"], "fiscal": ["cross"]}
+# boca de cada personaje en su dibujo chico (y, x), para que al hablar se mueva solo la boca
+BOCA = {"aurelio": (64, 127), "barbara": (52, 128), "chayo": (81, 137), "eduardo": (51, 122), "ines": (61, 104), "jueza": (81, 130),
+        "malva": (51, 129), "rocky": (48, 128), "tadeo": (54, 128), "testigo": (45, 120), "tomas": (64, 123), "zoila": (70, 129)}
 MODO = sys.argv[1] if len(sys.argv) > 1 else "cerca"
 if MODO == "ambos":
     import subprocess
@@ -66,6 +70,31 @@ for quien, cuadros in sorted(HD.items()):
         pant.alpha_composite(sp, (0, 0)) if False else pant.paste(sp, (px, round(dy)), sp)
         bb = pant.getbbox() or (0, 0, 1, 1)
         lista.append((k, pant.crop(bb), bb[0], bb[1]))
+    # Al hablar solo se mueve la boca: los cuadros de boca abierta originales están redibujados enteros y el cuerpo
+    # «saltaba». Se toma el cuadro de boca cerrada y se le pega solo la boca (la zona que más cambia, dentro de la cara).
+    pant_de = {k: (im, ox, oy) for k, im, ox, oy in lista}
+    def lleno(k):
+        im, ox, oy = pant_de[k]; p = Image.new("RGBA", (256, 192)); p.paste(im, (ox, oy)); return np.array(p).astype(np.int32)
+    for c in CAMBIADOS.get(quien, []):                         # pares dibujados al revés (boca abierta en el de boca cerrada)
+        if c in pant_de and c + "Talk" in pant_de: pant_de[c], pant_de[c + "Talk"] = pant_de[c + "Talk"], pant_de[c]
+    lista = [(k, im, ox, oy) for k, (im, ox, oy) in pant_de.items()]
+    pares = {k: (k[:-4] if k.endswith("Talk") else {"talk": "base", "frente_talk": "frente_base"}.get(k)) for k in pant_de}
+    def ref_boca(k):                                          # dónde está la boca en el dibujo chico (y, x)
+        if quien == "fiscal": return (65, 130) if k.startswith("frente_") else (61, 136)
+        return BOCA.get(quien, (60, 128))
+    for t, c in pares.items():
+        if not c or c not in pant_de: continue
+        A, B = lleno(c), lleno(t)
+        ry, rx = ref_boca(c); ry, rx = round(dy + ry * ESCALA), round(px + rx * ESCALA)
+        dif = np.abs(A - B).sum(2) > 90
+        zona = np.zeros(dif.shape, bool); zona[max(0, ry - 22):ry + 23, max(0, rx - 22):rx + 23] = True
+        ys, xs = np.where(dif & zona)
+        if len(ys) < 4: continue
+        my, mx = int(np.median(ys)), int(np.median(xs))
+        caja = np.zeros(dif.shape, bool); caja[max(0, my - 10):my + 11, max(0, mx - 14):mx + 15] = True
+        Cn = A.copy(); m = caja & (np.abs(A - B).sum(2) > 0); Cn[m] = B[m]
+        im = Image.fromarray(Cn.astype(np.uint8), "RGBA"); bb = im.getbbox() or (0, 0, 1, 1)
+        lista = [x for x in lista if x[0] != t] + [(t, im.crop(bb), bb[0], bb[1])]
     lista.sort(key=lambda c: -c[1].height)
     x = y = alto = 0; pos = {}
     for k, im, ox, oy in lista:
