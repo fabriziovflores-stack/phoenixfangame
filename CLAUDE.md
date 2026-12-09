@@ -143,6 +143,15 @@ Caras (`AMAP.fallas`): normal, serious/down, angry, smug/disdain (brazos cruzado
 lecture (dedo arriba), glasses, derrota (derrumbado sobre la mesa); poses `point`, `alto`, `corbata`/`cuff`, `dedo`, `lentes`/`pelo`;
 `c1`…`c8` = la corbata al viento (para un `breakdown` con `seq`). **Fiscal de cada caso:** `FISCAL:"fallas"` en el caso (js/casos.js → global `FISCAL`);
 el motor lo usa en las protestas automáticas, el interrogatorio directo, el enfrentamiento (`vs_<fiscal>.png`) y la vista general.
+**Personajes del Caso 1 «Caída final»** (hojas del dueño en cuadrícula pareja sobre verde): `herramientas/hoja.py <hoja> <quien> <GX>x<GY> <escala> <x> <y> "nombre:cerrado/abierto,…"`
+recorta cada celda, la pone en el mismo lugar de la pantalla y arma el hablar pegando solo la boca (calzada por la cara); escribe chico y HD.
+Después: `hd_atlas.py`, `peq_atlas.py`, `cerca.py ambos` y los .webp. Comandos usados:
+`FACE=1 … chispita.jpg chispita 4x4 .5 128 36 "base:1/2,happy:3/4,surprise:5/6,sweat:7/8,down:9/10,cry:11/12,beg:13/14,angry:15/16"`,
+`… chispita-rayo.jpg chispita 4x4 .5 128 36 "rayo1:1,…,rayo16:16"`, `… chispita-ring.jpg chispita 2x3 .36 128 8 "ring:1/2,ringFist:3/4,ringPoint:5/6"`,
+`FACE=1 … tito.jpg tito 4x4 .46 128 48 "base:1/2,happy:3/4,proud:5/6,sweat:7/8,shock:9/10,sad:11/12,cry:13/14,think:15/16"`,
+`FACE=1 … plateado.jpg plateado 4x2 .42 128 6 "base:3/4,drama:1/2,shock:5/6,down:7/8"`. Chispita: pose `rayo` (entra con rayo1–rayo11, `TRANS.chispita`),
+poses de ring `ring`, `puno`, `apunta` (solo en el gimnasio). El Toro y el animador no tienen dibujo (el animador habla con `voz:true`).
+Sonidos sintetizados del caso: `campana` (¡DING!), `clank` (llave inglesa), `bzz` (chicharra), `publico`.
 Tadeo: `arte-original/tadeo-carta.jpg` (4×4) → `c1`…`c16` con `herramientas/tadeo_carta.py` (calzado a `down.png`; sube de a poco para que el mesón del locutorio no tape la carta). Pose `carta` (entra con c1–c12: se saca el gorro y saca la carta; habla con c13/c14) y pose `gorro` (c15/c16: sin gorro, triste). Pasar de `gorro` a `carta` repite la animación: no hacerlo.
 
 Chayo (Rosario «Chayo» Catalán, practicante y acompañante de Justo; **reemplazó a Coté**, que ya no existe): dos hojas 4×2 en pares
@@ -191,7 +200,7 @@ Orden: archivo elegido por el jugador en «Mi música» → archivo del juego �
 Los artefactos publicados tienen un tope de 512 archivos: los cuadros chicos de personajes se publican juntos en **una hoja por personaje** (`assets/personajes/atlas/<quien>.png` + `assets/personajes/atlas.js`, `python3 herramientas/peq_atlas.py`; en el repo siguen sueltos porque las herramientas los usan; al rehacer, subir `VER_PEQ` en engine.js; las caras `face.png` siguen sueltas); los fondos, muebles y cinemáticas HD se sacaron de ahí (la versión HD está apagada; al retomarla, volver a subirlos). Al publicar cambios, subir el número `?v=` de index.html y prueba-final.html. Los dos artefactos publicados (juego y prueba) tienen sus propios archivos: una imagen nueva hay que subirla a **los dos** (a la prueba le faltaban los personajes del Caso 2 y por eso Tadeo no aparecía).
 
 ## Guardado
-`localStorage`, clave `actacero_casoN_vX` (X = `guardado` del caso; el Caso 1 va en `v2`: subirlo cuando el guion cambie de forma, para que una partida vieja no caiga en otro punto). Guarda el paso del guion, pruebas, lecturas y penalizaciones.
+`localStorage`, clave `actacero_casoN_vX` (X = `guardado` del caso; el Caso 1 va en `v3`: subirlo cuando el guion cambie de forma, para que una partida vieja no caiga en otro punto). Guarda el paso del guion, pruebas, lecturas y penalizaciones.
 
 ## Cómo probar
 **Siempre antes de publicar**, aunque el cambio sea mínimo: `for f in js/*.js casos/*.js; do node --check $f; done` y abrir el
@@ -206,10 +215,11 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    dueño escriba los diálogos y la cinemática (7 imágenes). Personajes y fondos del Caso 2: completos
    (prompts en `docs/caso2-prompts.md`).
 2. Fondo de detrás de la jueza (Caso 1).
-3. Caso 1 = guion del dueño «Penna mata novatos» (juicio al día siguiente del robo, 4 de noviembre). Zoila «Lo que vi desde mi balcón»
-   (farol → aviso de corte; vio algo amarillo DETRÁS de la ventana, con la luz verde de emergencia) → Penna interroga a Llavín (`d1`) →
-   «El ladrón y la ventana» (vidrios en la vereda → ventana; luego ficha: no cabe) → Penna pregunta por la puerta de servicio (choice) →
-   «Lo que vi dentro de la sala» (linterna → bitácora) → tocar la bodega en el plano → reanudación: acta y parte → «La ronda de las 23:35»
-   (`pressOnce`; parte) → conclusión (no hay prueba contra Tomás) con zoom + Cornered Variation → Llavín confiesa → absolución.
-   La lona quedó colgada en el patio de la galería (no en el andamio). Penna nueva: severo, diecisiete victorias, reloj de bolsillo; interviene
-   solo donde el guion lo dice (`fiscal:false`, `FISCAL_PRESS=[]`). Pendiente: imágenes de la cinemática del prólogo (hoy texto sobre negro).
+3. Caso 1 = «Caída final» (guion del dueño del 9 de diciembre de 2026; reemplazó a «La Sirena del Puerto», que está en el historial de git).
+   Lucha libre: «El Toro» Bustos muere en el intermedio; acusado Chispita (encontrado con el cinturón); testigo y culpable Don Tito, el
+   campanero (martillo de bronce de cabeza redonda; motivo: la chicharra que lo iba a reemplazar). Inicio en el gimnasio (`pos:"gimnasio"`) y
+   la sala de espera → «Lo que vi en el intermedio» (autopsia o cinturón) → elección de la jueza (3.ª opción) → «La Clotilde» (fotos de
+   Chayo; al presionar B: «nadie más lo toca») → tocar el faldón del ring en el plano → receso: martillo → «El Toro era mi amigo» (foto de
+   la escena en B o C) → quiebre → absolución. Guardado `actacero_caso1_v3`. Pendiente del dueño: Toro (hoy dibujo por código), hoja de
+   quiebre de Don Tito (hoy pasa por sus caras), animaciones de la corbata de Fallas, imágenes de la pelea (hoy texto sobre negro) e
+   ilustraciones de las pruebas (hoy dibujos provisorios de `herramientas/pruebas_caso1.py`).

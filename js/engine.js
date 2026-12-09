@@ -910,6 +910,12 @@ const AMAP={
   aurelio:{normal:["base","talk"],smug:["smug","smugTalk"],shock:["shock","shockTalk"],sweat:["sweat","sweatTalk"],think:["think","thinkTalk"],smile:["smile","smileTalk"],angry:["angry","angryTalk"],confused:["confused","confusedTalk"]},
   eduardo:{normal:["base","talk"],smile:["smile","smileTalk"],think:["scratch","scratchTalk"],sweat:["sweat","sweatTalk"],write:["note","noteTalk"],shock:["shock","shockTalk"],serious:["fist","fistTalk"],angry:["fist","fistTalk"],down:["down","downTalk"]},
   chayo:{normal:["base","talk"],serious:["base","talk"],smile:["happy","happyTalk"],happy:["happy","happyTalk"],laugh:["happy","happyTalk"],giggle:["happy","happyTalk"],eat:["happy","happyTalk"],grin:["happy","happyTalk"],excited:["happy","happyTalk"],blush:["happy","happyTalk"],think:["think","thinkTalk"],think2:["think","thinkTalk"],surprise:["surprise","surpriseTalk"],shock:["surprise","surpriseTalk"],panic:["surprise","surpriseTalk"],sweat:["worried","worriedTalk"],worried:["worried","worriedTalk"],down:["worried","worriedTalk"],sad:["worried","worriedTalk"],embarrassed:["worried","worriedTalk"],cry:["worried","worriedTalk"],smug:["smug","smugTalk"],wink:["smug","smugTalk"],annoyed:["annoyed","annoyedTalk"],pout:["annoyed","annoyedTalk"],angry:["annoyed","annoyedTalk"],facepalm:["annoyed","annoyedTalk"],"pose:point":["point","pointTalk"],"pose:lentes":["smug","smugTalk"],"pose:camara":["happy","happyTalk"],"pose:foto":["happy","happyTalk"]},
+  chispita:{normal:["base","talk"],nervous:["base","talk"],smile:["happy","happyTalk"],happy:["happy","happyTalk"],surprise:["surprise","surpriseTalk"],shock:["surprise","surpriseTalk"],
+         sweat:["sweat","sweatTalk"],worried:["sweat","sweatTalk"],down:["down","downTalk"],sad:["down","downTalk"],cry:["cry","cryTalk"],beg:["beg","begTalk"],angry:["angry","angryTalk"],serious:["angry","angryTalk"],
+         ring:["ring","ringTalk"],"pose:rayo":["rayo12","rayo12"],"pose:puno":["ringFist","ringFistTalk"],"pose:apunta":["ringPoint","ringPointTalk"],"pose:ring":["ring","ringTalk"]},
+  tito:{normal:["base","talk"],smile:["happy","happyTalk"],happy:["happy","happyTalk"],proud:["proud","proudTalk"],smug:["proud","proudTalk"],sweat:["sweat","sweatTalk"],worried:["sweat","sweatTalk"],
+         shock:["shock","shockTalk"],down:["sad","sadTalk"],sad:["sad","sadTalk"],cry:["cry","cryTalk"],think:["think","thinkTalk"]},
+  plateado:{normal:["base","talk"],smug:["base","talk"],drama:["drama","dramaTalk"],shock:["shock","shockTalk"],down:["down","downTalk"]},
   fallas:{normal:["base","talk"],serious:["serious","seriousTalk"],angry:["angry","angryTalk"],smug:["cross","crossTalk"],disdain:["cross","crossTalk"],
          proud:["tie","tieTalk"],laugh:["laugh","laugh"],think:["think","think"],shock:["shock","shock"],sweat:["glare","glare"],glare:["glare","glare"],
          lecture:["lecture","lecture"],glasses:["glasses","glasses"],down:["serious","seriousTalk"],derrota:["down","down"],
@@ -1014,6 +1020,7 @@ function renderSprite(){
    Justo: levanta el brazo al apuntar y lo baja al terminar; se pone los lentes y toma el papel. */
 for(let i=1;i<=16;i++){ AMAP.testigo["b"+i]=["b"+i,"b"+i]; AMAP.testigo["k"+i]=["k"+i,"k"+i]; }   // cuadros sueltos de Llavín (colapso y gestos)
 const TRANS={ testigo:{ llaves:{in:["k2","k3","k4"], out:["k7","k8"], ms:90} },
+  chispita:{ rayo:{in:["rayo1","rayo2","rayo3","rayo4","rayo5","rayo6","rayo7","rayo8","rayo9","rayo10","rayo11"], out:["rayo14","rayo15","rayo16"], ms:70} },   // la pose del rayo
   tadeo:{ carta:{in:["c1","c2","c3","c4","c5","c6","c7","c8","c9","c10","c11","c12"], out:[], ms:160} },   // saca la carta del gorro
   ines:{
   point:{in:["ap2","ap3","ap4","ap5","ap6","ap7","ap8"], out:["ap12","ap13","ap14","ap15","ap16"], ms:45},

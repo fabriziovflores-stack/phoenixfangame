@@ -64,6 +64,14 @@ const SFX = {
   badum(){ if(!AC) return; const t=AC.currentTime; osc("sine",110,t,.25,.6,null,70); osc("sine",82,t+.28,.5,.7,null,50); },
   whoops(){ if(!AC) return; const t=AC.currentTime; osc("square",520,t,.12,.08,null,380); osc("square",300,t+.12,.25,.08,null,180); },
   ding(){ if(!AC) return; const t=AC.currentTime; osc("sine",1320,t,.5,.15); osc("sine",1760,t+.08,.6,.12); },
+  /* Caso 1 «Caída final»: la Clotilde con el martillo de bronce (campanada limpia y larga), con la llave inglesa
+     (golpe seco, desafinado y corto) y la chicharra electrónica */
+  campana(){ if(!AC) return; const t=AC.currentTime; [[523,1],[1046,.5],[1410,.35],[2093,.25],[2760,.15]].forEach(([f,g])=>osc("sine",f,t,2.2,.18*g));
+    noise(t,.05,.5,"highpass",3000); },
+  clank(){ if(!AC) return; const t=AC.currentTime; [[497,1],[733,.8],[1187,.6],[1663,.5]].forEach(([f,g])=>osc("square",f,t,.35,.07*g));
+    noise(t,.12,.9,"bandpass",2600); osc("sine",180,t,.12,.4,null,90); },
+  bzz(){ if(!AC) return; const t=AC.currentTime; osc("sawtooth",118,t,1.1,.22); osc("square",236,t,1.1,.08); noise(t,1.1,.15,"bandpass",900); },
+  publico(){ if(!AC) return; const t=AC.currentTime; for(let i=0;i<10;i++) noise(t+i*.18,.6,.18,"bandpass",500+(i%4)*220); osc("sawtooth",330,t+.2,.5,.03,null,440); },
   testimony(){ SFX.whoosh(); },
   whoosh(){ if(!AC) return; const t=AC.currentTime; noise(t,.5,.35,"bandpass",1200); },
   knock(){ if(!AC) return; const t=AC.currentTime; noise(t,.12,1,"lowpass",1400); osc("sine",220,t,.15,.6,null,90); },
