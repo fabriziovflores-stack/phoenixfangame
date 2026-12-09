@@ -6,6 +6,23 @@ con los muebles a media distancia y el centro libre. El personaje se dibuja **gr
 Cada prompt mantiene a la vista los objetos que se examinan en ese lugar. Al recibir un fondo nuevo: achicarlo a 256×192, volver a marcar
 los puntos de Examinar (`area`) y ajustar el tamaño de los personajes (`herramientas/cerca.py`).
 
+## Qué falta (estado)
+| Lugar | Archivo | Estado |
+|---|---|---|
+| Hospital | `hospital` | ✅ listo |
+| Defensa y fiscalía (fondo y mesa) | `defensa`, `fiscalia` | ✅ listo (la fiscalía es la defensa en espejo) |
+| Estrado (fondo y mueble) | `estrado` | ✅ listo |
+| **Jueza** | `juez` | ⏳ falta |
+| **Sala de espera** | `lobby` | ⏳ falta |
+| **Oficina de Justo** | `oficina` | ⏳ falta |
+| **Entrada de la casona** | `casona` | ⏳ falta |
+| **Pieza de Tadeo** | `pieza` | ⏳ falta |
+| **Casa de Aurelio** | `aurelio` | ⏳ falta |
+| **Comisaría** | `comisaria` | ⏳ falta |
+| **Oficina del hostal** | `oficinahostal` | ⏳ falta |
+| **Oficina de Bárbara** | `mirador` | ⏳ falta |
+| **Locutorio de la cárcel (fondo y mesón)** | `locutorio` | ⏳ falta |
+
 ## Hospital (Caso 2) — archivo `hospital`
 
 ```
@@ -60,6 +77,18 @@ Background art for a Japanese courtroom adventure game from the early 2000s (Gam
 Background art for a Japanese courtroom adventure game from the early 2000s (Game Boy Advance / Nintendo DS era). Hand-painted digital illustration with soft airbrushed shading and smooth color gradients, semi-realistic proportions, NO black outlines, no cel shading, no anime line art. Warm, slightly saturated colors, soft light with gentle glows from lamps and windows, lots of small believable details and clutter. 4:3 aspect ratio (1024x768). The waiting room outside a courtroom in an old Chilean courthouse in Valparaíso: pale blue walls with wooden wainscoting, a heavy wooden double door to the courtroom, a wooden bench, a potted plant, a tall window with a view of colorful hillside houses. Camera: an interior seen from slightly above eye level with a wide-angle lens, in two-point perspective, looking into a corner of the room at an angle (not straight at a flat wall), so the floor and two walls are visible and the room looks like a small stage. Furniture sits in the middle distance around the edges; the center of the floor is open and empty, because a character will be drawn large in the foreground, in front of the room. No people, no characters, no text, no letters, no logos, no watermark.
 ```
 
+## Locutorio de la cárcel (Caso 2): fondo — archivo `locutorio`
+
+```
+Background art for a Japanese courtroom adventure game from the early 2000s (Game Boy Advance / Nintendo DS era). Hand-painted digital illustration with soft airbrushed shading and smooth color gradients, semi-realistic proportions, NO black outlines, no cel shading, no anime line art. Muted cold colors: pale green-gray concrete walls, cold fluorescent light from above. 4:3 aspect ratio (1024x768). The visitors' room of a Chilean prison, seen straight from the visitor's side: a thick glass partition fills the whole image from side to side, with a metal frame and a small round speaking grille in the center at 55% of the height; behind the glass, a bare concrete room with a single metal door with a small barred window, a plastic chair and a wall clock. Camera: eye level, facing the glass head-on, symmetrical. The center behind the glass stays open, because the prisoner will be drawn there, large, close to the glass. No people, no characters, no text, no letters, no logos, no watermark.
+```
+
+## Locutorio: mesón — mueble `locutorio`
+
+```
+Background art for a Japanese courtroom adventure game from the early 2000s (Game Boy Advance / Nintendo DS era). Hand-painted digital illustration with soft airbrushed shading and smooth color gradients, NO black outlines. 4:3 aspect ratio (1024x768). OBJECT: only the narrow counter under the glass partition of a prison visitors' room, seen from the front at eye level: a gray-green painted concrete ledge with a worn light top edge and the bottom of the metal window frame, spanning the FULL width of the image. Its top edge is a straight horizontal line at 82% of the image height and it continues down to the bottom edge. EVERYTHING ELSE in the image is a flat pure chroma-key green (#00FF00): no glass, no wall, no shadow on the green, no other objects. Clean sharp edges, no green tint on the counter.
+```
+
 # Juzgado (prompts precisos, según la hoja del juzgado de Phoenix que mandó el dueño)
 
 Así era: **3D pre-renderizado** de fines de los 90 (brillante, liso, pocas texturas), madera **dorada** y **café rojizo**, paredes crema, columnas de mármol blanco, postes de bronce con cordón rojo. Defensa y fiscalía: una **pared dorada en diagonal** muy cerca (la de la defensa se aleja hacia la derecha; la de la fiscalía, al revés). Estrado: de frente, **puerta doble dorada** al centro con estandartes rojos. Jueza: de frente y desde abajo, medallón de la balanza, pilares dorados tallados, silla roja y la mesa pintada abajo. Las mesas son solo **el borde de arriba** (el quinto de abajo) sobre verde croma.
@@ -70,7 +99,7 @@ Así era: **3D pre-renderizado** de fines de los 90 (brillante, liso, pocas text
 STYLE: late-1990s / early-2000s pre-rendered 3D CGI background for a Nintendo DS courtroom adventure game. Simple clean low-poly 3D render with smooth shading, glossy specular highlights and soft gradients, very few textures, NOT photorealistic, NOT a painting, NO outlines, NO anime line art. PALETTE: saturated golden-yellow wood (#E0B020) with darker gold shading, terracotta reddish-brown polished wood (#B85A30), creamy white walls and ceiling (#F2EBDD), white marble columns, brass posts with silver ball tops and red velvet ropes. Bright, warm, even light. FORMAT: 4:3 (1024x768). Empty room: no people, no characters, no text, no letters, no logos, no watermark. SCENE: the background seen behind the defense attorney, close to the camera. CAMERA: eye level, looking to the right along a wall, strong perspective: the wall is near and large at the LEFT edge and recedes toward a vanishing point at the RIGHT edge, about 45% from the top. LAYOUT: from 15% to 100% of the height, a tall golden-yellow wooden wall with big recessed rectangular panels, its top edge is a thick dark-brown wooden ledge that slopes down from the upper left to the middle right. Above the wall (top 15%): creamy white back wall, a white marble column capital near the top left, golden ceiling beams. In the lower left foreground, in front of the wall: two brass posts with silver ball tops joined by a sagging red velvet rope. The right third of the image shows the far part of the room softly, golden walls and white columns in the distance. The center and lower center stay plain wall, because a lawyer and his desk will be drawn there.
 ```
 
-## Defensa: mesa — mueble `defensa` (versión 2: delgada y en diagonal, sin paneles)
+## Defensa: mesa — mueble `defensa` (✅ ya está: se usa la que generó el dueño, solo el borde; este prompt queda de referencia)
 
 ```
 STYLE: late-1990s / early-2000s pre-rendered 3D CGI background for a Nintendo DS courtroom adventure game. Simple clean low-poly 3D render with smooth shading, glossy specular highlights and soft gradients, very few textures, NOT photorealistic, NOT a painting, NO outlines, NO anime line art. PALETTE: saturated golden-yellow wood (#E0B020) with darker gold shading, terracotta reddish-brown polished wood (#B85A30), creamy white walls and ceiling (#F2EBDD), white marble columns, brass posts with silver ball tops and red velvet ropes. Bright, warm, even light. FORMAT: 4:3 (1024x768). Empty room: no people, no characters, no text, no letters, no logos, no watermark. OBJECT: ONLY the near end of a long, simple courtroom desk, seen in perspective from the lawyer's side. It is a plain thick slab of terracotta reddish-brown polished wood (#B85A30): a glossy flat top surface with a soft highlight, a slightly darker rounded front edge, and below it a dark shadowed front face with NO carved panels, NO legs, NO drawers, NO decorations. PERSPECTIVE: the desk recedes diagonally into the distance toward the RIGHT, toward a vanishing point at the right edge about 45% from the top of the image, matching a wall that recedes the same way. Its top edge starts at 74% of the image height at the LEFT edge and rises gently to 68% of the height where the desk ends, at 85% of the width, with a clean squared corner. It is thick and near at the left (the visible front face fills the image down to the bottom edge) and gets thinner toward the right. The desk only covers the bottom quarter of the image on the left and less on the right. EVERYTHING ELSE in the image is a flat pure chroma-key green (#00FF00): no floor, no wall, no other objects, no shadow on the green. The edges of the desk are sharp and clean, with no green tint, no glow and no reflections of the green on the wood.
@@ -100,7 +129,7 @@ STYLE: late-1990s / early-2000s pre-rendered 3D CGI background for a Nintendo DS
 STYLE: late-1990s / early-2000s pre-rendered 3D CGI background for a Nintendo DS courtroom adventure game. Simple clean low-poly 3D render with smooth shading, glossy specular highlights and soft gradients, very few textures, NOT photorealistic, NOT a painting, NO outlines, NO anime line art. PALETTE: saturated golden-yellow wood (#E0B020) with darker gold shading, terracotta reddish-brown polished wood (#B85A30), creamy white walls and ceiling (#F2EBDD), white marble columns, brass posts with silver ball tops and red velvet ropes. Bright, warm, even light. FORMAT: 4:3 (1024x768). Empty room: no people, no characters, no text, no letters, no logos, no watermark. OBJECT: only the top rim of a round wooden witness stand, seen from the front at eye level: a short curved cylinder of terracotta reddish-brown polished wood with a lighter glossy top edge and soft vertical shading. POSITION: centered horizontally, 70% of the image width; its top edge is at 82% of the image height and it continues down to the bottom edge (it occupies only the bottom 18% of the image). EVERYTHING ELSE in the image is a flat pure chroma-key green (#00FF00): no floor, no wall, no shadow on the green, no other objects.
 ```
 
-## Jueza: fondo — fondo `juez`
+## Jueza: fondo — fondo `juez` (⏳ el que falta del juzgado)
 
 ```
 STYLE: late-1990s / early-2000s pre-rendered 3D CGI background for a Nintendo DS courtroom adventure game. Simple clean low-poly 3D render with smooth shading, glossy specular highlights and soft gradients, very few textures, NOT photorealistic, NOT a painting, NO outlines, NO anime line art. PALETTE: saturated golden-yellow wood (#E0B020) with darker gold shading, terracotta reddish-brown polished wood (#B85A30), creamy white walls and ceiling (#F2EBDD), white marble columns, brass posts with silver ball tops and red velvet ropes. Bright, warm, even light. FORMAT: 4:3 (1024x768). Empty room: no people, no characters, no text, no letters, no logos, no watermark. SCENE: the judge's bench, straight from the front and symmetrical, seen slightly from below as if from the courtroom floor. LAYOUT, top to bottom: at the top center, cut by the top edge, a large round silver-white medallion with the scales of justice, inside a golden arch. Below it, a monumental golden-yellow structure: two thick golden pillars, at 30% and 70% of the width, covered with carved golden floral relief panels. Between the pillars, in the center, a darker recess with a tall high-backed judge's chair upholstered in orange-red, with a dark carved wooden emblem on its back; the chair is empty. At the far left and far right edges, white marble columns in front of a creamy white wall. BOTTOM 33% of the image: the massive front of the judge's bench, terracotta reddish-brown polished wood with two thick horizontal moldings, spanning the full width; its top edge is a straight horizontal line at 67% of the height. The judge will be drawn seated behind this bench, so the area just above the bench edge, in the center, must stay clear (only the chair).
