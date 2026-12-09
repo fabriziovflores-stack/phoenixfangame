@@ -128,4 +128,9 @@ for k, (a, n) in enumerate(PL):
     txt(dg, 128, y + 3, a, F7, (60, 40, 10)); txt(dg, 128, y + 14, n, F7, (40, 26, 6))
 txt(dg, 128, 176, "Reverso del cinturón", F8, (230, 220, 200))
 q(g).save("assets/pruebas/cinturon-grande.png")
+# las que ya tienen ilustración del dueño se rehacen desde ella (y sus versiones provisorias grandes sobran)
+import runpy, os
+runpy.run_path("herramientas/pruebas_caso1_arte.py")
+for f in ("fotochayo-grande.png", "cinturon-grande.png"):
+    if os.path.exists("assets/pruebas/" + f.replace("-grande.png", "-1.webp" if "foto" in f else "-grande.webp")): os.remove("assets/pruebas/" + f)
 print("ok")

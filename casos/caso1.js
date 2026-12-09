@@ -43,15 +43,15 @@ const EV0 = EVIDENCE.length;
 const EVIMG={credencial:"assets/pruebas/credencial.png", cinturon:"assets/pruebas/cinturon.png", autopsia:"assets/pruebas/autopsia.png",
   fotochayo:"assets/pruebas/fotochayo.png", escena:"assets/pruebas/escena.png", plano:"assets/pruebas/plano-gimnasio.png", martillo:"assets/pruebas/martillo.png"};
 const EVX = {
-  fotochayo:{id:"fotochayo", icon:"📸", name:"Fotos de Chayo (2)", tipo:"Fotografías", origen:"Rosario Catalán", ver:"assets/pruebas/fotochayo-grande.png",
-             desc:"Foto 1, 21:30: Don Tito toca la campana con un martillo de bronce de cabeza redonda. En la mesa, su termo y una taza roja.\nFoto 2, 22:31: toca la campana con una llave inglesa. En la mesa, el termo destapado."},
+  fotochayo:{id:"fotochayo", icon:"📸", name:"Fotos de Chayo (2)", tipo:"Fotografías", origen:"Rosario Catalán", ver:["assets/pruebas/fotochayo-1.webp","assets/pruebas/fotochayo-2.webp"],
+             desc:"Foto 1, 21:30: Don Tito toca la campana con un martillo de bronce de cabeza redonda. En la mesa, su termo rojo tapado y una taza roja.\nFoto 2, 22:31: toca la campana con una llave inglesa. En la mesa, el termo destapado."},
   autopsia: {id:"autopsia", icon:"📋", name:"Informe de autopsia", tipo:"Informe", origen:"Servicio Médico Legal",
              desc:"Rubén Bustos, 49. Muerte entre 22:00 y 22:15.\nUn golpe en la nuca con un objeto contundente. Herida [r]circular, de 4 cm de diámetro[/r], sin bordes rectos."},
   escena:   {id:"escena", icon:"📷", name:"Foto de la escena", tipo:"Fotografía", origen:"Carabineros", ver:"assets/pruebas/escena-grande.png",
              desc:"Camarín principal, 22:40. La víctima en el suelo junto a la banca, cubierta con una manta.\nJunto a la banca, una taza roja de termo, volcada, y café derramado."},
   plano:    {id:"plano", icon:"🗺️", name:"Plano del gimnasio", tipo:"Plano", origen:"Club Los Halcones", ver:"assets/pruebas/plano-gimnasio-grande.png",
              desc:"Ring al centro, con faldón de tela hasta el suelo. Mesa de la campana en una esquina del ring; bajo el faldón, la caja de herramientas.\nCamarín principal y baño al fondo del pasillo. Duchas en el camarín de visita."},
-  cinturon: {id:"cinturon", icon:"🏆", name:"Cinturón de campeón", tipo:"Objeto", origen:"Carabineros", ver:"assets/pruebas/cinturon-grande.png",
+  cinturon: {id:"cinturon", icon:"🏆", name:"Cinturón de campeón", tipo:"Objeto", origen:"Carabineros", ver:"assets/pruebas/cinturon-grande.webp",
              desc:"Cinturón de la liga. Placa metálica rectangular de 20 × 14 cm, de esquinas rectas.\nSangre de la víctima en la placa. Huellas del acusado. Al reverso, los nombres de los campeones."},
   martillo: {id:"martillo", icon:"🔨", name:"Martillo de la campana", tipo:"Objeto", origen:"Tribunal (receso)",
              desc:"Martillo de bronce, cabeza redonda de 4 cm.\nHallado bajo el faldón del ring, junto a la caja de herramientas. Sangre del mismo grupo que la víctima en la cabeza del martillo."},

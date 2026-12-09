@@ -739,9 +739,12 @@ $("stage").addEventListener("click", ev=>{
   if(mode!=="senalar" || busy || !senalar.tap) return;
   const r=$("stage").getBoundingClientRect(); senalar.tap((ev.clientX-r.left)/r.width*256, (ev.clientY-r.top)/r.height*192);
 });
-function verPrueba(src){ src=hdSrc(src);
-  const o=$("verPrueba"); o.innerHTML=`<img src="${src}"><div>Toca para cerrar</div>`; o.style.display="flex"; SFX.ding();
-  o.onclick=()=>{ o.style.display="none"; };
+/* ver: una ruta o una lista (varias fotos: se pasan tocando). Las ilustraciones grandes (más de 256 de ancho) se ven suavizadas. */
+function verPrueba(src, i=0){ const L=[].concat(src), n=L.length, s=hdSrc(L[i]);
+  const o=$("verPrueba"); o.innerHTML=`<img src="${s}"><div>${n>1?`${i+1}/${n} · `:""}Toca para ${i<n-1?"ver la siguiente":"cerrar"}</div>`; o.style.display="flex";
+  const im=o.querySelector("img"); im.onload=()=>{ if(im.naturalWidth>256) im.style.imageRendering="auto"; };
+  if(i===0) SFX.ding(); else SFX.hoja&&SFX.hoja();
+  o.onclick=()=>{ if(i<n-1) verPrueba(L,i+1); else o.style.display="none"; };
 }
 function miniFace(who){ if(ART[who]) return `<img src="${ART[who].face}" style="height:9cqw;image-rendering:pixelated">`; return sprite(who,"normal",null,0,0).replace('viewBox="0 0 256 192"','viewBox="96 2 64 72" shape-rendering="crispEdges"'); }
 function closeRecord(){ if($("modal").style.display!=="none") SFX.atras&&SFX.atras(); $("modal").style.display="none"; }
