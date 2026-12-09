@@ -59,3 +59,50 @@ Background art for a Japanese courtroom adventure game from the early 2000s (Gam
 ```
 Background art for a Japanese courtroom adventure game from the early 2000s (Game Boy Advance / Nintendo DS era). Hand-painted digital illustration with soft airbrushed shading and smooth color gradients, semi-realistic proportions, NO black outlines, no cel shading, no anime line art. Warm, slightly saturated colors, soft light with gentle glows from lamps and windows, lots of small believable details and clutter. 4:3 aspect ratio (1024x768). The waiting room outside a courtroom in an old Chilean courthouse in Valparaíso: pale blue walls with wooden wainscoting, a heavy wooden double door to the courtroom, a wooden bench, a potted plant, a tall window with a view of colorful hillside houses. Camera: an interior seen from slightly above eye level with a wide-angle lens, in two-point perspective, looking into a corner of the room at an angle (not straight at a flat wall), so the floor and two walls are visible and the room looks like a small stage. Furniture sits in the middle distance around the edges; the center of the floor is open and empty, because a character will be drawn large in the foreground, in front of the room. No people, no characters, no text, no letters, no logos, no watermark.
 ```
+
+# Juzgado (mismo estilo)
+
+El juzgado va en dos piezas: el **fondo** (la pared) y el **mueble** delante (mesa o estrado) sobre verde croma, porque el personaje se dibuja entre los dos. La mesa de la jueza ya existe; falta su fondo.
+
+## Defensa: fondo — fondo `defensa`
+
+```
+Background art for a Japanese courtroom adventure game from the early 2000s (Game Boy Advance / Nintendo DS era). Hand-painted digital illustration with soft airbrushed shading and smooth color gradients, semi-realistic, NO black outlines, no cel shading, no anime line art. Warm golden-brown palette, polished wood, soft warm light. 4:3 aspect ratio (1024x768). A courtroom in an old Chilean courthouse in Valparaíso. View of the wall behind the defense bench, seen straight from the front at the height of a standing person: tall polished wooden wall panels with carved pilasters, warm afternoon light falling diagonally across them. The lower 40% of the image is just more wall (a bench will be drawn on top later). No people, no characters, no text, no letters, no logos, no watermark.
+```
+
+## Defensa: mesa — mueble `defensa`
+
+```
+Background art for a Japanese courtroom adventure game from the early 2000s (Game Boy Advance / Nintendo DS era). Hand-painted digital illustration with soft airbrushed shading and smooth color gradients, semi-realistic, NO black outlines, no cel shading, no anime line art. Warm golden-brown palette, polished wood, soft warm light. 4:3 aspect ratio (1024x768). A courtroom in an old Chilean courthouse in Valparaíso. A long polished wooden courtroom bench (the defense table) with a light wood top and rectangular carved panels on the front. Only the furniture piece, seen straight from the front, filling the full width of the image and the bottom 40% of the height; everything else is a flat pure chroma green background (#00FF00), no shadow on the green, no floor, no wall. No people, no characters, no text, no letters, no logos, no watermark.
+```
+
+## Fiscalía: fondo — fondo `fiscalia`
+
+```
+Background art for a Japanese courtroom adventure game from the early 2000s (Game Boy Advance / Nintendo DS era). Hand-painted digital illustration with soft airbrushed shading and smooth color gradients, semi-realistic, NO black outlines, no cel shading, no anime line art. Warm golden-brown palette, polished wood, soft warm light. 4:3 aspect ratio (1024x768). A courtroom in an old Chilean courthouse in Valparaíso. View of the wall behind the prosecution bench, seen straight from the front at the height of a standing person: tall dark reddish wooden wall panels with carved pilasters, slightly colder and darker than the defense side. The lower 40% of the image is just more wall (a bench will be drawn on top later). No people, no characters, no text, no letters, no logos, no watermark.
+```
+
+## Fiscalía: mesa — mueble `fiscalia`
+
+```
+Background art for a Japanese courtroom adventure game from the early 2000s (Game Boy Advance / Nintendo DS era). Hand-painted digital illustration with soft airbrushed shading and smooth color gradients, semi-realistic, NO black outlines, no cel shading, no anime line art. Warm golden-brown palette, polished wood, soft warm light. 4:3 aspect ratio (1024x768). A courtroom in an old Chilean courthouse in Valparaíso. A long polished dark reddish wooden courtroom bench (the prosecution table) with rectangular carved panels on the front. Only the furniture piece, seen straight from the front, filling the full width of the image and the bottom 40% of the height; everything else is a flat pure chroma green background (#00FF00), no shadow on the green, no floor, no wall. No people, no characters, no text, no letters, no logos, no watermark.
+```
+
+## Estrado: fondo — fondo `estrado`
+
+```
+Background art for a Japanese courtroom adventure game from the early 2000s (Game Boy Advance / Nintendo DS era). Hand-painted digital illustration with soft airbrushed shading and smooth color gradients, semi-realistic, NO black outlines, no cel shading, no anime line art. Warm golden-brown palette, polished wood, soft warm light. 4:3 aspect ratio (1024x768). A courtroom in an old Chilean courthouse in Valparaíso. View from the witness stand toward the back of the courtroom, at the height of a standing person: rows of wooden public gallery benches, cream walls with columns, a tall window with sunlight and green trees outside, light falling across the wooden floor. The center is open (a witness will stand in front). No people, no characters, no text, no letters, no logos, no watermark.
+```
+
+## Estrado: mueble — mueble `estrado`
+
+```
+Background art for a Japanese courtroom adventure game from the early 2000s (Game Boy Advance / Nintendo DS era). Hand-painted digital illustration with soft airbrushed shading and smooth color gradients, semi-realistic, NO black outlines, no cel shading, no anime line art. Warm golden-brown palette, polished wood, soft warm light. 4:3 aspect ratio (1024x768). A courtroom in an old Chilean courthouse in Valparaíso. A wooden witness stand seen from the front: a small rounded podium with a thick polished handrail on top and turned wooden balusters, narrower than the image (about one third of the width, centered). Only the furniture piece, seen straight from the front, centered, in the bottom 40% of the height; everything else is a flat pure chroma green background (#00FF00), no shadow on the green, no floor, no wall. No people, no characters, no text, no letters, no logos, no watermark.
+```
+
+## Jueza: fondo — fondo `juez` (nuevo)
+
+```
+Background art for a Japanese courtroom adventure game from the early 2000s (Game Boy Advance / Nintendo DS era). Hand-painted digital illustration with soft airbrushed shading and smooth color gradients, semi-realistic, NO black outlines, no cel shading, no anime line art. Warm golden-brown palette, polished wood, soft warm light. 4:3 aspect ratio (1024x768). A courtroom in an old Chilean courthouse in Valparaíso. The wall behind the judge's bench, seen straight from the front: dark red wooden wall panels, a large golden Chilean coat of arms (condor and huemul around a shield with a star) centered high on the wall, a tall carved wooden judge's chair back, warm solemn light. The lower 40% of the image is just more wall (the judge's bench will be drawn on top later). No people, no characters, no text, no letters, no logos, no watermark.
+```
+
