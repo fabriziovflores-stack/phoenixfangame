@@ -24,6 +24,8 @@ def esta(f): return os.path.exists(A + f)
 if esta("martillo.png"): icono("martillo.png", "martillo.png", (60, 380, 1200, 880), (204, 204, 204))
 if esta("cinturon.png"): icono("cinturon.png", "cinturon.png", (0, 220, 1448, 900), (204, 204, 204))
 if esta("cinturon-reverso.png"): grande("cinturon-reverso.png", "cinturon-grande.webp")
+if esta("escena.png"):
+    grande("escena.png", "escena-grande.webp"); icono("escena.png", "escena.png", (280, 380, 1448, 1086), (210, 214, 222))
 if esta("fotochayo-1.png") and esta("fotochayo-2.png"):
     grande("fotochayo-1.png", "fotochayo-1.webp"); grande("fotochayo-2.png", "fotochayo-2.webp")
     i = Image.new("RGB", (96, 96), (210, 214, 222))

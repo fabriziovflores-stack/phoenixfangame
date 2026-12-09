@@ -136,6 +136,6 @@ q(g).save("assets/pruebas/cinturon-grande.png")
 # las que ya tienen ilustración del dueño se rehacen desde ella (y sus versiones provisorias grandes sobran)
 import runpy, os
 runpy.run_path("herramientas/pruebas_caso1_arte.py")
-for f in ("fotochayo-grande.png", "cinturon-grande.png"):
-    if os.path.exists("assets/pruebas/" + f.replace("-grande.png", "-1.webp" if "foto" in f else "-grande.webp")): os.remove("assets/pruebas/" + f)
+for f, hecho in (("fotochayo-grande.png", "fotochayo-1.webp"), ("cinturon-grande.png", "cinturon-grande.webp"), ("escena-grande.png", "escena-grande.webp")):
+    if os.path.exists("assets/pruebas/" + hecho) and os.path.exists("assets/pruebas/" + f): os.remove("assets/pruebas/" + f)
 print("ok")

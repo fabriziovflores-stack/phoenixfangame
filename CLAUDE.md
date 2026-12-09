@@ -114,6 +114,7 @@ Las hojas de personajes son cuadrículas 4×4 sobre verde croma, en **pares**: b
 Proceso (scripts en `herramientas/`, escritos para un entorno puntual: adaptar rutas antes de usarlos):
 1. Quitar el croma. 2. Cuadro «hablando» = cuadro de boca cerrada + solo la boca del otro (así el cuerpo no tiembla).
 3. Igualar el tamaño y la posición de la cabeza entre emociones. 4. Reducir a 256×192 con color de 15 bits.
+Pruebas del Caso 1 con ilustración del dueño (`arte-original/pruebas-caso1/`: fotos de Chayo, martillo, cinturón y su reverso, escena): `python3 herramientas/pruebas_caso1_arte.py` (lo llama también `pruebas_caso1.py`).
 Los PNG de `assets/` ya están procesados: se dibujan tal cual.
 Justo (**siempre mira a la derecha**): base/smug/sweat/shock/think/point de `arte-original/justo-perfil-b.png` (+ `justo-apunta.png`,
 cuadros `ap1`…`ap16` para levantar el brazo; hoy salen de la hoja nueva `arte-original/justo-apunta-v2.jpg` con `herramientas/justo_apunta2.py`, que también arma `point`/`pointTalk`). Hojas nuevas 4×2 en pares exactos:
@@ -202,8 +203,7 @@ Los artefactos publicados tienen un tope de 512 archivos: los cuadros chicos de 
 ## Cómo probar
 **Siempre antes de publicar**, aunque el cambio sea mínimo: `for f in js/*.js casos/*.js; do node --check $f; done` y abrir el
 juego tocando «Nueva partida» (un error de sintaxis en un archivo deja el juego sin arrancar).
-`prueba-final.html` = el juego con atajos (`SALTOS`) a momentos clave; hoy solo del Caso 2 (el dueño pidió sacar los del Caso 1; están en el historial de git:
-(objeción a Zoila, la ventana, la linterna, la ronda de las 23:35, la conclusión y el quiebre); no toca la partida guardada.
+`prueba-final.html` = el juego con atajos (`SALTOS`) a momentos clave de los dos casos (Caso 1 «Caída final»: sala de espera, los cuatro testimonios, tocar el plano, clímax, las botas y la verdad); no toca la partida guardada. Al cambiar el guion, revisar que cada atajo siga cayendo donde dice.
 No hay tests en el repo. Antes de entregar: recorrer el caso completo (ruta ganadora, una prueba equivocada,
 una respuesta equivocada y la derrota) con un navegador automatizado y confirmar que no hay errores de consola.
 
