@@ -13,6 +13,8 @@ PIEZAS = [
     ("hoja1.jpg", (20, 695, 680, 1000), "publico-izq", 40),
     ("hoja1.jpg", (860, 700, 1520, 1000), "publico-der", 40),
 ]
+# brazo que va DELANTE de la mesa (zona del dibujo en fracciones: x0, y0, x1, y1) → fig-<quien>-brazo.png
+BRAZO = {"ines": (0.62, 0.2, 1.0, 0.52)}
 for archivo, caja, quien, alto, *voltear in PIEZAS:
     fuente = Image.open("arte-original/sala-figuras/" + archivo).convert("RGB")
     if caja: fuente = fuente.crop(caja)
@@ -31,4 +33,8 @@ for archivo, caja, quien, alto, *voltear in PIEZAS:
         out = np.zeros((H, W, 4), int); m = a > 0.45
         out[..., :3] = np.clip(col, 0, 255).astype(int) & 0xF8; out[..., 3] = np.where(m, 255, 0); out[~m] = 0
         os.makedirs(base, exist_ok=True); Image.fromarray(out.astype(np.uint8)).save(f"{base}/fig-{quien}.png", optimize=True)
+        if quien in BRAZO:
+            x0, y0, x1, y1 = BRAZO[quien]; b = np.zeros_like(out)
+            ys, xs = slice(int(y0 * H), int(y1 * H)), slice(int(x0 * W), int(x1 * W)); b[ys, xs] = out[ys, xs]
+            Image.fromarray(b.astype(np.uint8)).save(f"{base}/fig-{quien}-brazo.png", optimize=True)
     print(quien, W, H)
