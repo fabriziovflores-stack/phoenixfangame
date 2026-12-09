@@ -908,6 +908,14 @@ function cercaFrame(ref){
   if(im.complete&&im.naturalWidth) pinta(); else im.addEventListener("load",pinta);
   return c;
 }
+/* Precarga: al elegir el caso se bajan de una vez las hojas de sus personajes (antes se bajaban recién cuando
+   el personaje aparecía y tardaba en verse). Primero las del juicio, luego las de cerca y las chicas. */
+function precargarHojas(){
+  const ws=Object.keys(CHARS), pide=(tabla,dic,clave,src)=>ws.forEach(w=>{ if(tabla&&tabla[w]&&!dic[clave(w)]){ const im=dic[clave(w)]=new Image(); im.src=src(w); if(im.decode) im.decode().catch(()=>{}); } });
+  if(typeof JUICIO_ATLAS!=="undefined") pide(JUICIO_ATLAS,CHO,w=>"juicio/"+w,w=>"assets/juicio/"+w+".png"+VER_GRANDE);
+  if(typeof CERCA_ATLAS!=="undefined") pide(CERCA_ATLAS,CHO,w=>"cerca/"+w,w=>"assets/cerca/"+w+".png"+VER_GRANDE);
+  if(!HD && typeof PEQ_ATLAS!=="undefined") pide(PEQ_ATLAS,ATL,w=>"p/"+w,w=>"assets/personajes/atlas/"+w+".png"+VER_PEQ);
+}
 function fkey(who,mood,pose,m,b){ const a=artFor(who,mood,pose,m,b); if(cercaDe(who,a)) return who+"|cerca|"+CERCA+"|"+a; return a ? who+"|art|"+a : [who,mood,pose,G.nocap,m,b].join("|"); }
 function getFrame(who,mood,pose,m,b,cb){
   const key=fkey(who,mood,pose,m,b);
@@ -1006,6 +1014,7 @@ function selectCase(id){
   $("contBtn").style.display=loadSave()?"":"none";
   document.querySelectorAll("#casoSel button").forEach(b=>b.classList.toggle("on",b.dataset.c===CASO_ID));
   SCRIPT.forEach(s=>{ if(s.cmd==="cine"&&s.img) new Image().src=hdSrc(s.img); });   // precarga de la cinemática
+  precargarHojas();
   try{ localStorage.setItem("actacero_caso",CASO_ID); }catch(e){}
   resetGame();
 }
