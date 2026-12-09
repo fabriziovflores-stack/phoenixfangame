@@ -53,3 +53,6 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
 1. Integrar la hoja de Zoila y los fondos que faltan.
 2. Separar motor y caso para admitir varios casos (menú de selección).
 3. Fase de investigación (lugares, examinar, hablar) para el Caso 2.
+
+## Actualización ACTA Engine 0.1
+Consultar docs/acta-engine.md para el nuevo orden de carga, registro de casos, clips y guardado. Las instrucciones anteriores relativas a esos sistemas describen el prototipo previo. Ejecutar `node tests/engine.test.js` y realizar prueba visual antes de integrar. Trabajar en ramas independientes.

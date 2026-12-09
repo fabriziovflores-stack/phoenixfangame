@@ -29,3 +29,6 @@ Abre `index.html` en un navegador. No necesita instalación ni conexión.
 - Música compuesta de verdad.
 - El protagonista se parece demasiado a Phoenix Wright: cambiar antes de publicar.
 - Probar el caso con jugadores que no conozcan la solución.
+
+## ACTA Engine 0.1
+[Documentación](docs/acta-engine.md). Pruebas: `node tests/engine.test.js`.

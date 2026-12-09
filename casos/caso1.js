@@ -1,3 +1,4 @@
+(function(){
 /* =====================================================================
    ACTA CERO — Prototipo
    PARTE 1: CONTENIDO DEL CASO (personajes, expediente, guion).
@@ -495,3 +496,6 @@ const SCRIPT = [
   {cmd:"end"},
 ];
 
+
+ACTA.registerCase({id:"caso1",title:"La Sirena del Puerto",label:"Caso 1",version:1,characters:CHARS,evidence:EVIDENCE,extraEvidence:EVX,profiles:PROFILES,evidenceImages:EVIMG,crosses:CROSS,wrong:WRONG,script:SCRIPT,legacySaveKey:"actacero_caso1_v1",description:"Valparaíso. Un defensor en su primer juicio. Y un cuadro de casi dos metros que habría salido por una ventana de sesenta centímetros."});
+})();
