@@ -31,3 +31,6 @@ Abre `index.html` en un navegador. No necesita instalación ni conexión.
 
 ## ACTA Engine 0.2
 [Documentación](docs/acta-engine.md) · [Animation Studio](studio/animation.html) · pruebas: `node tests/acta.test.js`. Esta rama incluye Caída final y Dos disparos en Cerro Concepción.
+
+### Modular Studio
+Editor de personajes por capas: [studio/modular.html](studio/modular.html). Importa piezas, fija pivotes/anclajes, captura expresiones y exporta las hojas para ACTA Engine. Pruebas: `node tests/modular.test.js`.
