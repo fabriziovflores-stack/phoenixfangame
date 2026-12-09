@@ -458,3 +458,5 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 #botS #recBtn{font-family:'Igiari','Pixelify Sans',monospace!important;font-weight:normal!important;font-size:4.6875cqw!important}
 #hudlabel,#hudlabel.largo{font-family:'Igiari','Pixelify Sans',monospace!important;font-weight:normal!important;font-size:4.6875cqw!important;letter-spacing:0!important;text-transform:none!important}
 #hudlabel.largo{font-size:3.6cqw!important}
+#health.entra{animation:vidaEntra .32s steps(8) both}
+@keyframes vidaEntra{from{transform:translateX(130%)}to{transform:none}}

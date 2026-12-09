@@ -43,16 +43,23 @@ function setScene(pos, who, mood, pose, yaVisto){
 }
 /* La vida (los cinco «!») solo se ve en el juicio; fuera (sala de espera, investigación) solo durante un Silencio */
 function vidaVisible(){ const fuera=G.pos==="negro" || ((G.inv || $("stage").classList.contains("cerca")) && !G.silencio);
-  $("health").style.visibility = fuera ? "hidden" : ""; }
+  const h=$("health"), antes=h.style.visibility!=="hidden"; h.style.visibility = fuera ? "hidden" : "";
+  if(!fuera && !antes){ h.classList.remove("entra"); void h.offsetWidth; h.classList.add("entra"); } }   // la vida entra deslizándose desde la derecha
 function anim(name){
   const sp=$("sprite"), st=$("stage");
   sp.classList.remove("slam","jump","jumpL","tremble"); void sp.offsetWidth;
   if(name==="slam"){ sp.classList.add("slam"); SFX.slam(); shake(); }
   if(name==="hit"){ sp.classList.add(G.pos==="fiscalia"?"jumpL":"jump"); SFX.hit(); shake(); flash(); }
   if(name==="jump"){ sp.classList.add("jump"); SFX.hit(); }
-  if(name==="tremble"){ sp.classList.add("tremble"); shake(); }
+  if(name==="tremble"){ sp.classList.add("tremble"); shake(0,600); }
 }
-function shake(){ const g=$("stage"); g.classList.remove("shakeS"); void g.offsetWidth; g.classList.add("shakeS"); }
+/* Temblor como en la consola: la imagen salta a una posición al azar cada dos cuadros (no un vaivén parejo).
+   fuerza 0 = suave (1 píxel), 1 = normal (3), 2 = fuerte (7); ms = cuánto dura */
+let shakeT=null;
+function shake(fuerza=1, ms=400){ const g=$("stage"), a=[1,3,7][fuerza]??3, px=100/256; clearInterval(shakeT);
+  const t0=performance.now(), r=()=>(Math.random()<.5?-1:1)*Math.floor(Math.random()*(a+1))*px;
+  shakeT=setInterval(()=>{ if(performance.now()-t0>ms){ clearInterval(shakeT); g.style.translate=""; return; }
+    g.style.translate=r()+"cqw "+r()+"cqw"; },33); }
 function flash(red){ const f=$("flash"); f.className=""; void f.offsetWidth; f.className="on"+(red?" red":""); }
 
 /* texto con efecto máquina de escribir */
@@ -230,8 +237,9 @@ function advance(){
 }
 function showBubble(kind, then){
   busy=true; const b=$("bubble"); b.innerHTML=bubbleSVG(kind); b.style.display="flex";
-  kind==="momento"?SFX.hold():SFX.objection(); shake(); flash();
-  setTimeout(()=>{ b.style.display="none"; busy=false; then(); }, 900);
+  kind==="momento"?SFX.hold():SFX.objection(); shake(1,500); flash();
+  const bx=$("box"); bx.style.visibility="hidden";          // como en la consola: mientras está la burbuja no hay cuadro de texto
+  setTimeout(()=>{ b.style.display="none"; bx.style.visibility=""; busy=false; then(); }, 1050);
 }
 /* letrero de lugar: fecha/hora y lugar escritos letra por letra (también al llegar a un lugar nuevo en la investigación) */
 function locCard(text, done){
@@ -253,7 +261,7 @@ function confetti(){                // confeti volando sobre la escena
 }
 function takeDamage(){
   G.health=Math.max(0,G.health-1); if(G.health<=0 && G.inv) G.health=1;   // en la investigación no se pierde el caso
-  SFX.damage(); flash(true); shake(); drawHealth(true);
+  SFX.damage(); flash(true); shake(2,450); drawHealth(true);
 }
 
 /* ejecutor del guion */
@@ -386,11 +394,11 @@ const CMD = {
     const W=st.who||"testigo";
     if(st.frames){                                        // colapso dibujado cuadro a cuadro (frames, ms por cuadro, cae = cuadro donde se desploma)
       const ms=st.ms||170, sp=$("sprite"); setScene("estrado",W,st.frames[0]); $("name").textContent=""; $("text").textContent="";
-      SFX.breakdown(); shake(); flash();
+      SFX.breakdown(); shake(2,600); flash();
       st.frames.forEach((m,i)=>setTimeout(()=>{ drawSprite(W,m);
         if(i===2||i===6) { shake(); SFX.hit(); }
         if(i===4) sp.classList.add("tremble");
-        if(i===(st.cae||10)){ sp.classList.remove("tremble"); SFX.thud(); shake(); flash(); }
+        if(i===(st.cae||10)){ sp.classList.remove("tremble"); SFX.thud(); shake(2,500); flash(); }
       }, i*ms));
       setTimeout(()=>{ sp.classList.remove("tremble"); busy=false; done(); }, st.frames.length*ms+700);
       return;
@@ -572,6 +580,7 @@ function objectQuestion(){
 }
 function move(d){
   if(busy) return;
+  if(d<0 && X.idx===0) return;                        // como en la consola: no se retrocede antes de la primera declaración
   if(d>0 && X.idx===X.list.length-1){
     X.idx=0; X.loops=(X.loops||0)+1;
     if(!X.hinted && X.def.loopHint && X.loops>=(X.def.hintLoops||1)){ X.hinted=true;
@@ -748,7 +757,7 @@ function renderControls(){
     add('<span class="dlgimg"></span>',"adv",()=>$("box").onclick());
   } else if(mode==="cross"){
     const a=row("rowA"); add("Presionar","hold",press,a); add("Presentar","hudimg k3",()=>openRecord("pruebas"),a);
-    const b=row("rowB"); add("◀","nav",()=>move(-1),b);
+    const b=row("rowB"); const izq=add("◀","nav",()=>move(-1),b); if(X.idx===0) izq.style.visibility="hidden";
     const dots=document.createElement("div"); dots.id="dots";
     X.list.forEach((_,i)=>{ const d=document.createElement("div"); d.className="dot"+(i===X.idx?" cur":""); dots.appendChild(d); }); b.appendChild(dots);
     add("▶","nav",()=>move(1),b);
