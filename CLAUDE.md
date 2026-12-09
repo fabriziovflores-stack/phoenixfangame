@@ -137,7 +137,7 @@ cerrados pegados en la cara actual). Pose `llaves` (sube y hace sonar las llaves
 
 **Víctor Fallas** (`fallas`, fiscal del **Caso 1**; reemplaza a Penna en ese caso, Penna sigue en el Caso 2): **solo usa las hojas `arte-original/fallas-v2-a.webp` y `-b.webp`** (4×2 en pares; pedido del dueño: se borraron todos sus dibujos antiguos de `fallas.jpg`, la corbata al viento y sus poses). Caras: `v2altivo` (= base/talk; normal, smug, disdain, proud, lecture), `v2serio` (serious, glare, down, think), `v2nervioso` (sweat), `v2furioso` (angry), `v2shock`, `v2lentes` (glasses), `v2risa` (laugh), `v2derrota`. Las poses `point`/`alto`/`cuff`/`corbata`/`dedo`/`lentes` caen en esas caras (ver `AMAP.fallas`) hasta que haya una hoja de gestos. Mira a la derecha: en la fiscalía el juego lo da vuelta (`flip`; en la vista general `SALA_POS.fallas`, sexto valor = 1). Comandos:
 `BOCA=entero python3 herramientas/hoja.py arte-original/fallas-v2-a.webp fallas 4x2 0.332 132.2 -9.9 "v2altivo:1/2,v2serio:3/4,v2nervioso:5/6,v2furioso:7/8"` y `BOCA=entero python3 herramientas/hoja.py arte-original/fallas-v2-b.webp fallas 4x2 0.332 136.8 -11.6 "v2shock:1/2,v2lentes:3/4,v2risa:5/6,v2derrota:7/8"`; luego copiar v2altivo(Talk) a base/talk. Lo que NO funcionó (no repetir): armar caras con piezas sueltas sobre una cabeza en blanco, y cabezas sueltas pegadas sobre un cuerpo.
-**Bocas de los personajes nuevos (Fallas, Chispita, Tito, Plateado, `HOJA_PY` en cerca.py):** se hacen con `BOCA=entero` (el cuadro de boca abierta completo, calzado por la cara: así baja la mandíbula) y cerca.py NO les vuelve a recortar la boca (el recorte fijo los dejaba con la mandíbula quieta o sin abrir la boca). Además cerca.py les limpia el borde (restos del verde) y les pone un contorno oscuro de 1 píxel como el de Justo (`contorno`). Todo personaje nuevo hecho con hoja.py va en `HOJA_PY`.
+**Bocas de los personajes nuevos (Fallas, Chispita, Tito, Plateado, Toro, `HOJA_PY` en cerca.py):** se hacen con `BOCA=entero` (el cuadro de boca abierta completo, calzado por la cara: así baja la mandíbula) y cerca.py NO les vuelve a recortar la boca (el recorte fijo los dejaba con la mandíbula quieta o sin abrir la boca). Además cerca.py les limpia el borde (restos del verde) y les pone un contorno oscuro de 1 píxel como el de Justo (`contorno`). Todo personaje nuevo hecho con hoja.py va en `HOJA_PY`.
 **Fiscal de cada caso:** `FISCAL:"fallas"` en el caso (js/casos.js → global `FISCAL`);
 el motor lo usa en las protestas automáticas, el interrogatorio directo, el enfrentamiento (`vs_<fiscal>.png`) y la vista general.
 **Personajes del Caso 1 «Caída final»** (hojas del dueño en cuadrícula pareja sobre verde): `herramientas/hoja.py <hoja> <quien> <GX>x<GY> <escala> <x> <y> "nombre:cerrado/abierto,…"`
@@ -146,8 +146,8 @@ Después: `hd_atlas.py`, `peq_atlas.py`, `cerca.py ambos` y los .webp. Comandos 
 `BOCA=entero FACE=1 … chispita.jpg chispita 4x4 .5 128 36 "base:1/2,happy:3/4,surprise:5/6,sweat:7/8,down:9/10,cry:11/12,beg:13/14,angry:15/16"`,
 `… chispita-rayo.jpg chispita 4x4 .5 128 36 "rayo1:1,…,rayo16:16"`, `… chispita-ring.jpg chispita 2x3 .36 128 8 "ring:1/2,ringFist:3/4,ringPoint:5/6"`,
 `FACE=1 … tito.jpg tito 4x4 .46 128 48 "base:1/2,happy:3/4,proud:5/6,sweat:7/8,shock:9/10,sad:11/12,cry:13/14,think:15/16"`,
-`FACE=1 … plateado.jpg plateado 4x2 .42 128 6 "base:3/4,drama:1/2,shock:5/6,down:7/8"`. Chispita: pose `rayo` (entra con rayo1–rayo11, `TRANS.chispita`),
-poses de ring `ring`, `puno`, `apunta` (solo en el gimnasio). El Toro y el animador no tienen dibujo (el animador habla con `voz:true`).
+`FACE=1 … plateado.jpg plateado 4x2 .42 128 6 "base:3/4,drama:1/2,shock:5/6,down:7/8"`, `BOCA=entero FACE=1 … toro.png toro 2x3 .36 128 6 "base:1/2,serious:3/4,laugh:5/6"` (El Toro: la hoja del dueño venía sobre blanco, `toro-original.png`; `toro.png` es la misma con el fondo pasado a verde, rellenando desde los bordes de cada celda salvo el de abajo, donde está el cuerpo cortado). Chispita: pose `rayo` (entra con rayo1–rayo11, `TRANS.chispita`),
+poses de ring `ring`, `puno`, `apunta` (solo en el gimnasio). El animador no tiene dibujo (habla con `voz:true`).
 Sonidos sintetizados del caso: `campana` (¡DING!), `clank` (llave inglesa), `bzz` (chicharra), `publico`.
 Tadeo: `arte-original/tadeo-carta.jpg` (4×4) → `c1`…`c16` con `herramientas/tadeo_carta.py` (calzado a `down.png`; sube de a poco para que el mesón del locutorio no tape la carta). Pose `carta` (entra con c1–c12: se saca el gorro y saca la carta; habla con c13/c14) y pose `gorro` (c15/c16: sin gorro, triste). Pasar de `gorro` a `carta` repite la animación: no hacerlo.
 
@@ -217,7 +217,7 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    campanero (martillo de bronce de cabeza redonda; motivo: la chicharra que lo iba a reemplazar). Inicio en el gimnasio (`pos:"gimnasio"`) y
    la sala de espera → «Lo que vi en el intermedio» (autopsia o cinturón) → elección de la jueza (3.ª opción) → «La Clotilde» (fotos de
    Chayo; al presionar B: «nadie más lo toca») → tocar el faldón del ring en el plano → receso: martillo → «El Toro era mi amigo» (foto de
-   la escena en B o C) → quiebre → absolución. Guardado `actacero_caso1_v3`. Pendiente del dueño: Toro (hoy dibujo por código), hoja de
+   la escena en B o C) → quiebre → absolución. Guardado `actacero_caso1_v3`. Pendiente del dueño: hoja de
    quiebre de Don Tito (hoy pasa por sus caras), animaciones de la corbata de Fallas, imágenes de la pelea (hoy texto sobre negro) e
    ilustraciones de las pruebas (hoy dibujos provisorios de `herramientas/pruebas_caso1.py`).
 

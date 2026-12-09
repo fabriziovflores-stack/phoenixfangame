@@ -195,7 +195,7 @@ const SCRIPT = [
   {who:"animador",voz:true,pos:GYM,speed:"rapido",text:"¡Y ahora, desde el rincón azul... el campeón, el dueño, el único... ¡EL TOOOORO BUSTOS!"},
   {who:"toro",pos:GYM,sfx:"publico",text:"Tranquilos, tranquilos. La estelar es a las diez y veinte. Antes les dejo a los niños jugar."},
   {who:"chispita",pos:GYM,pose:"ring",text:"¡Maestro! ¿Vio mi entrada nueva? ¡La ensayé toda la semana!"},
-  {who:"toro",pos:GYM,text:"El título no es para disfraces de pila, Chispita. Ensáyate primero una pelea."},
+  {who:"toro",pos:GYM,mood:"laugh",text:"El título no es para disfraces de pila, Chispita. Ensáyate primero una pelea."},
   {who:"chispita",pos:GYM,mood:"down",wait:400,text:"..."},
   {who:"ines",pos:GYM,mood:"down",text:"(Ouch.)"},
   {who:"animador",voz:true,pos:GYM,text:"¡Primera pelea de la noche! ¡El Plateado contra... Chispita!"},

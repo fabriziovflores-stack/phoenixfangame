@@ -916,6 +916,7 @@ const AMAP={
          ring:["ring","ringTalk"],"pose:rayo":["rayo12","rayo12"],"pose:puno":["ringFist","ringFistTalk"],"pose:apunta":["ringPoint","ringPointTalk"],"pose:ring":["ring","ringTalk"]},
   tito:{normal:["base","talk"],smile:["happy","happyTalk"],happy:["happy","happyTalk"],proud:["proud","proudTalk"],smug:["proud","proudTalk"],sweat:["sweat","sweatTalk"],worried:["sweat","sweatTalk"],
          shock:["shock","shockTalk"],down:["sad","sadTalk"],sad:["sad","sadTalk"],cry:["cry","cryTalk"],think:["think","thinkTalk"]},
+  toro:{normal:["base","talk"],smug:["base","talk"],proud:["base","talk"],serious:["serious","seriousTalk"],angry:["serious","seriousTalk"],laugh:["laugh","laughTalk"],happy:["laugh","laughTalk"],smile:["laugh","laughTalk"]},
   plateado:{normal:["base","talk"],smug:["base","talk"],drama:["drama","dramaTalk"],shock:["shock","shockTalk"],down:["down","downTalk"]},
   fallas:{normal:["v2altivo","v2altivoTalk"],smug:["v2altivo","v2altivoTalk"],disdain:["v2altivo","v2altivoTalk"],proud:["v2altivo","v2altivoTalk"],lecture:["v2altivo","v2altivoTalk"],   // solo las hojas fallas-v2-a/b.webp (herramientas/hoja.py, BOCA=entero)
          serious:["v2serio","v2serioTalk"],glare:["v2serio","v2serioTalk"],down:["v2serio","v2serioTalk"],think:["v2serio","v2serioTalk"],sweat:["v2nervioso","v2nerviosoTalk"],angry:["v2furioso","v2furiosoTalk"],
@@ -936,7 +937,7 @@ const SPR={}; let cur=null, talk=0, blink=0, canTalk=false;
 
 /* Si una imagen HD no existe, se usa la normal (nunca queda un personaje o fondo en blanco) */
 /* Cuadros HD: se recortan de la hoja de cada personaje (una imagen por personaje) a un lienzo de 512×384 */
-const ATL={}, ATF={}, VER_PEQ="?v=4";   // hojas en .webp (herramientas/webp.py); subir VER_PEQ al rehacer las hojas chicas (peq_atlas.py y luego webp.py)
+const ATL={}, ATF={}, VER_PEQ="?v=5";   // hojas en .webp (herramientas/webp.py); subir VER_PEQ al rehacer las hojas chicas (peq_atlas.py y luego webp.py)
 const esAtlas=ref=>/^(atlas|peq):/.test(String(ref));
 function atlasFrame(ref){
   if(ATF[ref]) return ATF[ref];
@@ -958,7 +959,7 @@ let CERCA="";
 function atlasGrande(){ return CERCA==="cerca" ? (typeof CERCA_ATLAS!=="undefined" ? CERCA_ATLAS : null) : CERCA==="juicio" ? (typeof JUICIO_ATLAS!=="undefined" ? JUICIO_ATLAS : null) : null; }
 function cercaDe(who,a){ const A=atlasGrande(); return A && a && A[who] && A[who][a] ? CERCA+"/"+who+"/"+a : null; }
 /* Dibujo de cerca: se recorta de la hoja del personaje a un lienzo de 256×192 (ya viene en su lugar de la pantalla) */
-const CHO={}, CHF={}, VER_GRANDE="?v=7";   // hojas en .webp: subir al rehacer las hojas grandes (cerca.py y luego herramientas/webp.py)
+const CHO={}, CHF={}, VER_GRANDE="?v=8";   // hojas en .webp: subir al rehacer las hojas grandes (cerca.py y luego herramientas/webp.py)
 function cercaFrame(ref){
   if(CHF[ref]) return CHF[ref];
   const [modo,w,k]=ref.split("/"), r=(modo==="cerca"?CERCA_ATLAS:JUICIO_ATLAS)[w][k], c=document.createElement("canvas"), hw=modo+"/"+w;
