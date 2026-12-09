@@ -73,13 +73,22 @@ const WRONG = [
 
 /* ---------- Contraste de la autopsia con el cinturón (T-1): sirve presentando cualquiera de las dos ---------- */
 const T1_OK = [
-  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",music:null,cut:true,text:"¡Ese cinturón no pudo causar la herida!"},
-  {who:"ines",pose:"papel",show:"autopsia",text:"La herida es [r]circular, de cuatro centímetros[/r]. Sin bordes rectos."},
-  {who:"ines",pose:"papel",show:"cinturon",text:"Y la placa del cinturón es [r]rectangular, con esquinas[/r]."},
-  {who:"ines",pose:"point",text:"Si le hubieran pegado con esto, la herida tendría bordes rectos."},
-  {who:"tito",mood:"shock",anim:"hit",text:"¡Ay! Bueno..."},
-  {who:"tito",mood:"sweat",text:"Yo vi el cinturón en su mano, m'hijo. Lo demás... lo junté yo en la cabeza. Con el susto."},
-  {who:"jueza",mood:"serious",read:["cinturon","No es el arma: su placa no coincide con la herida."],text:"Se deja constancia: el testigo no vio el golpe y el cinturón no causó la herida."},
+  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",music:null,cut:true,text:"¡Un momento! Ese cinturón no concuerda con el informe de autopsia."},
+  {who:"ines",pose:"papel",show:"autopsia",text:"Una herida [r]circular, de cuatro centímetros[/r]. Sin bordes rectos."},
+  {who:"ines",pose:"papel",show:"cinturon",text:"La placa que la fiscalía presenta es [r]rectangular, con esquinas[/r]."},
+  {who:"fallas",mood:"serious",text:"¿Y bien, joven? ¿Desde cuándo un defensor es médico forense?"},
+  {who:"ines",mood:"sweat",wait:350,text:"(Desde nunca. Maldita sea.)"},
+  {who:"fallas",pose:"point",text:"Tenemos un testigo presencial. Vio al acusado asestar el golpe."},
+  {who:"ines",mood:"think",wait:450,text:"...¿Asestarlo?"},
+  {who:"ines",pose:"point",text:"Don Tito. ¿Vio usted el cinturón entrar en contacto con la nuca del Toro?"},
+  {who:"tito",mood:"sweat",text:"Yo... vi al cabro con el cinturón arriba, m'hijo."},
+  {who:"ines",mood:"serious",text:"¿Y al Toro?"},
+  {who:"tito",mood:"sad",wait:500,text:"Ya estaba en el suelo."},
+  {who:"ines",pose:"slam",anim:"slam",music:"objecion",text:"¡Entonces no vio el golpe!"},
+  {who:"fallas",mood:"shock",anim:"hit",text:"...!"},
+  {who:"ines",pose:"papel",show:"autopsia",text:"La forma de la herida no coincide con la placa. Y resulta que nadie vio al acusado usarla como arma."},
+  {who:"tito",mood:"sweat",text:"Lo demás... lo junté yo en la cabeza. Con el susto."},
+  {who:"jueza",mood:"serious",read:["cinturon","La placa no coincide con la herida y el testigo no vio el golpe."],text:"Se deja constancia: el testigo no vio el golpe. La fiscalía no ha acreditado que el cinturón sea el arma."},
   {who:"chispita",pos:"defensa",pose:"rayo",text:"¡Rayo que no—!"},
   {who:"jueza",mood:"serious",text:"Acusado."},
   {who:"chispita",pos:"defensa",mood:"sweat",text:"Perdón."},
@@ -298,7 +307,7 @@ const SCRIPT = [
       {who:"fallas",mood:"disdain",text:"¿Testigos? Su cliente declaró que estaba solo. Eso se lee en la primera hoja de la carpeta, Valdivia. La primera."},
       {who:"jueza",mood:"disappoint",damage:true,text:"No afirme lo que no puede respaldar."}]},
     {t:"Estaba en el ring, celebrando.", w:[
-      {who:"jueza",mood:"disappoint",damage:true,text:"El ring estaba vacío durante el intermedio, abogado. Está en el plano y en su propio expediente."}]},
+      {who:"jueza",mood:"disappoint",damage:true,text:"¿Qué prueba respalda esa afirmación, abogado? Que hubiera un ring no significa que su cliente estuviera allí."}]},
     {t:"No puedo. Pero la fiscalía tampoco puede ponerlo en el camarín con un arma.", ok:true},
    ],
    ok:[
