@@ -352,7 +352,8 @@ const CMD = {
     const d=$("dim"), ms=st.ms||700; busy=true; d.style.transition="opacity "+(ms/2)+"ms"; d.classList.add("negro");
     $("name").textContent=""; $("text").textContent=""; mode="loc"; renderControls();
     setTimeout(()=>{ if(st.pos){ vistos.clear(); G.salaTestigo=st.testigo||null; setScene(st.pos,null); } d.classList.remove("negro");
-      setTimeout(()=>{ busy=false; d.style.transition=""; done(); }, ms/2+(st.hold||0)); }, ms/2);   // hold = se queda mirando la escena antes de seguir
+      const bx=$("box"); if(st.pos==="sala") bx.style.visibility="hidden";          // la vista general se ve limpia, sin cuadro de texto
+      setTimeout(()=>{ busy=false; d.style.transition=""; bx.style.visibility=""; done(); }, ms/2+(st.hold||0)); }, ms/2);   // hold = se queda mirando la escena antes de seguir
   },
   card(st,done){ vistos.clear(); titleCard(st.t1||"", st.t2||"", done); },     // tarjeta «Día N — Investigación»
   breakdown(st,done){
