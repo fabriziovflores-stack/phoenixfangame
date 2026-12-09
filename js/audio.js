@@ -55,6 +55,7 @@ const SFX = {
   realize(){ if(!AC) return; const t=AC.currentTime; osc("square",1320,t,.12,.1); osc("square",1760,t+.1,.3,.1); },
   drama(){ if(!AC) return; const t=AC.currentTime; noise(t,.5,.9,"lowpass",300); osc("sine",70,t,.6,.8,null,35); },
   foto(){ if(!AC) return; const t=AC.currentTime; noise(t,.06,.6,"highpass",3000); noise(t+.09,.12,.4,"bandpass",1800); },
+  murmullo(){ if(!AC) return; const t=AC.currentTime; for(let i=0;i<6;i++) noise(t+i*.3,.5,.12,"bandpass",400+i*60); },
   badum(){ if(!AC) return; const t=AC.currentTime; osc("sine",110,t,.25,.6,null,70); osc("sine",82,t+.28,.5,.7,null,50); },
   whoops(){ if(!AC) return; const t=AC.currentTime; osc("square",520,t,.12,.08,null,380); osc("square",300,t+.12,.25,.08,null,180); },
   ding(){ if(!AC) return; const t=AC.currentTime; osc("sine",1320,t,.5,.15); osc("sine",1760,t+.08,.6,.12); },

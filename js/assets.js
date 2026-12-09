@@ -47,6 +47,7 @@ const SFX_FILES = {
   drama:    "assets/sonidos/dramapound.mp3",  // golpe dramático fuerte (sfx:"drama" en una línea)
   knock:    "assets/sonidos/mazo.mp3",        // mazo de la jueza
   foto:     "assets/sonidos/foto.mp3",        // cámara de Chayo (sfx:"foto")
+  murmullo: "assets/sonidos/murmullo.mp3",    // murmullo del público (vista general del juzgado; sfx:"murmullo" en una línea)
   whoops:   "assets/sonidos/error.mp3",       // el jugador se equivoca
   breakdown:"assets/sonidos/grito.mp3",       // quiebre del culpable
   objection:"assets/sonidos/objecion.wav",    // «¡Objeción!» con el globo
