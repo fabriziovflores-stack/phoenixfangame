@@ -8,14 +8,15 @@ from PIL import Image
 import numpy as np
 # (archivo, recorte [x0,y0,x1,y1] en la hoja o None, nombre de salida, alto en píxeles de la pantalla 256×192)
 PIEZAS = [
-    ("hoja1.jpg", (200, 20, 600, 670), "ines", 62),
-    ("hoja1.jpg", (1030, 10, 1270, 670), "fiscal", 64),
+    ("justo.jpg", None, "ines", 62),
+    ("penna.png", None, "fiscal", 64, True),   # dibujo propio del dueño; mira a la derecha: se voltea para que mire al centro
     ("hoja1.jpg", (20, 695, 680, 1000), "publico-izq", 40),
     ("hoja1.jpg", (860, 700, 1520, 1000), "publico-der", 40),
 ]
-for archivo, caja, quien, alto in PIEZAS:
+for archivo, caja, quien, alto, *voltear in PIEZAS:
     fuente = Image.open("arte-original/sala-figuras/" + archivo).convert("RGB")
     if caja: fuente = fuente.crop(caja)
+    if voltear and voltear[0]: fuente = fuente.transpose(Image.FLIP_LEFT_RIGHT)
     im = np.array(fuente).astype(float)
     r, g, b = im[..., 0], im[..., 1], im[..., 2]
     al = 1 - np.clip(((g - np.maximum(r, b)) - 40) / 60, 0, 1)

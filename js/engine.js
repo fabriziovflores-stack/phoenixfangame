@@ -780,13 +780,13 @@ setInterval(()=>{ if(G.pos==="rayos"){ rayos.t=(rayos.t||0)+1; rayos($("bg").get
 /* Vista general del juzgado (capas del dueño, herramientas/sala.py): fondo → jueza → su mesa → Justo, Penna y el testigo → mesas,
    estrado y cuerdas. Los personajes van chiquitos: [centro x del dibujo, arriba del dibujo, centro x en la sala, altura de la cabeza, tamaño] */
 const SALA_POS={jueza:[128,27,128,56,.25], ines:[85,11,82,82,.28], fiscal:[150,20,176,76,.28], testigo:[129,0,128,92,.26]};
-const SALA_FIG={ines:[58,152], fiscal:[196,150]}; // figurita de cuerpo entero (assets/sala/fig-<quien>.png): centro x, pies y
+const SALA_FIG={ines:[50,154], fiscal:[196,150]}; // figurita de cuerpo entero (assets/sala/fig-<quien>.png): centro x, pies y
 const SALA_PUBLICO=[["publico-izq",0],["publico-der",1]]; // público de adelante, en las esquinas de abajo (0 = izquierda, 1 = derecha)
 const SALA_IMG={};
 function salaImg(src){ if(!SALA_IMG[src]){ const im=new Image(); im.onload=()=>{ if(G.pos==="sala") drawBG("sala"); }; im.src=src; SALA_IMG[src]=im; } return SALA_IMG[src]; }
 function drawSala(c){
   const ok=im=>im.complete&&im.naturalWidth, capa=n=>{ const im=salaImg("assets/sala/"+n+".png?v=1"); if(ok(im)) c.drawImage(im,0,0,256,192); };
-  const fig=(w,x)=>{ if(SALA_FIG[w]){ const im=salaImg("assets/sala/fig-"+w+".png?v=5"), F=SALA_FIG[w]; if(ok(im)) c.drawImage(im,Math.round(F[0]-im.naturalWidth/2),F[1]-im.naturalHeight); return; }
+  const fig=(w,x)=>{ if(SALA_FIG[w]){ const im=salaImg("assets/sala/fig-"+w+".png?v=6"), F=SALA_FIG[w]; if(ok(im)) c.drawImage(im,Math.round(F[0]-im.naturalWidth/2),F[1]-im.naturalHeight); return; }
     const P=SALA_POS[w]||SALA_POS.testigo, A=ART[w]; if(!A||!A.base) return; const im=rawImg(w,"base");
     if(!ok(im)&&!(im.complete&&im.width)){ if(im.addEventListener) im.addEventListener("load",()=>{ if(G.pos==="sala") drawBG("sala"); },{once:true}); return; }
     const s=P[4]; c.imageSmoothingEnabled=true; c.drawImage(im,0,0,im.width,im.height,Math.round((x??P[2])-P[0]*s),Math.round(P[3]-P[1]*s),Math.round(256*s),Math.round(192*s)); };
