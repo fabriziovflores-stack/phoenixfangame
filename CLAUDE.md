@@ -82,6 +82,7 @@ Capas de la pantalla superior: fondo (`#bg`) → personaje (`#spr`) → mueble (
   sus líneas se leen sobre el lugar o sobre la persona presente.
   **Los lugares se abren de a uno**: cada lugar tiene `req` atado a una conversación o hallazgo (el dueño no quiere todo
   abierto desde el inicio), Justo dice adónde ir, y al abrirse sale el aviso «🚶 Nuevo lugar».
+  **Como en Phoenix (video de referencia del dueño, `fragmento2.mp4`):** con el menú, las listas o examinando, la pantalla de arriba queda limpia (sin cuadro de texto); la vida no se ve en la investigación salvo durante un **Silencio** (`G.silencio`); Moverse muestra la miniatura de cada lugar (con más de 3, en grilla de 3 columnas: `#controls.muchos`); los temas ya conversados llevan ✔ verde.
   **💭 Pensar** (botón de la investigación): Justo dice qué le falta, usando `hints` del día ({idPruebaOMarca: texto}).
   Los archivos de index.html llevan `?v=<versión>` para que el celular no use copias viejas.
   Cada persona de un lugar reacciona a Justo: `hello` (la primera vez que la ve, también si aparece más tarde)

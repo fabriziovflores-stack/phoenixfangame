@@ -89,10 +89,12 @@ function invControls(m,add,row){
     const d=document.createElement("div"); d.className="examhint"; d.innerHTML="🔍<br>Toca en la pantalla de arriba<br>lo que quieras examinar";
     $("controls").appendChild(d); add("◀ Volver","opt back",invMenu); return true;
   }
-  if(m==="invlist"){ X.list.forEach(it=>add(it.t,"opt",it.fn)); add("◀ Volver","opt back",invMenu); return true; }
+  if(m==="invlist"){ $("controls").classList.toggle("muchos", X.list.length>3); X.list.forEach(it=>{ const b=add(it.t,"opt"+(it.img?" lugar":""),it.fn);
+      if(it.img){ const im=document.createElement("img"); im.src=it.img; im.alt=""; b.prepend(im); } });   // Moverse: miniatura del lugar
+    add("◀ Volver","opt back",invMenu); return true; }
   if(m==="invpresent"||m==="silpresent"){
     add("📁 Abrir expediente","obj wide",()=>openRecord("pruebas", m==="silpresent"?silPrompt():null));
-    if(m==="silpresent") add("Retirarse","opt back",()=>play([{who:"ines",mood:"sweat",text:"(Mejor vuelvo cuando tenga cómo hacerlo hablar.)"}], invMenu));
+    if(m==="silpresent") add("Retirarse","opt back",()=>{ G.silencio=false; play([{who:"ines",mood:"sweat",text:"(Mejor vuelvo cuando tenga cómo hacerlo hablar.)"}], invMenu); });
     else add("◀ Volver","opt back",invMenu);
     return true;
   }
@@ -141,7 +143,7 @@ function invTalk(){
   const here=invPeople(), ts=(invPlace().talk||[]).filter(t=>here.includes(t.who)&&reqOk(t.req));
   if(!ts.length) return invThought(here.length?"(Ya no tengo nada que preguntarle.)":"(No hay nadie con quien hablar aquí.)");
   invList(ts.map(t=>{ const k="tk:"+t.id, lock=t.silence&&!G.flags["sil:"+t.id];
-    return {t:(lock?"🔒 ":G.inv.seen[k]?"✓ ":"💬 ")+t.t+(here.length>1?" — "+CHARS[t.who].name:""), fn:()=>{
+    return {t:(lock?"🔒 ":G.inv.seen[k]?'<span class="visto">✔</span> ':"")+t.t+(here.length>1?" — "+CHARS[t.who].name:""), fn:()=>{
       G.inv.seen[k]=1; if(lock) silStart(t); else play(t.lines||[], invMenu); }}; }));
 }
 /* Presentar */
@@ -155,19 +157,20 @@ function invPresentStart(){
 function invMove(){
   const ms=(invPlace().moves||[]).filter(id=>reqOk(X.inv.places[id].req));
   if(!ms.length) return invThought("(Todavía no tengo adónde ir.)");
-  invList(ms.map(id=>({t:"🚶 "+X.inv.places[id].name, fn:()=>invEnter(id)})));
+  invList(ms.map(id=>{ const bg=X.inv.places[id].bg||id;
+    return {t:(BGIMG[bg]?"":"🚶 ")+X.inv.places[id].name, img:BGIMG[bg]||null, fn:()=>invEnter(id)}; }));
 }
 
 /* SILENCIO: un personaje se cierra. Se rompe presentando las pruebas correctas, en orden. */
 function silPrompt(){ const {t,i}=X.sil, s=t.silence; return "🔒 Silencio ("+(s.steps.length-i)+") · "+s.steps[i].prompt; }
 function silStart(t){
-  const s=t.silence;
-  if(!reqOk(s.req)) return play(s.closed||[{who:"ines",mood:"sweat",text:"(Se cerró. Todavía no tengo cómo hacerlo hablar.)"}], invMenu);
+  const s=t.silence; G.silencio=true;
+  if(!reqOk(s.req)){ G.silencio=false; return play(s.closed||[{who:"ines",mood:"sweat",text:"(Se cerró. Todavía no tengo cómo hacerlo hablar.)"}], invMenu); }
   play(s.intro||[], ()=>silStep(t,0));
 }
 function silStep(t,i){
   const s=t.silence;
-  if(i>=s.steps.length){ G.flags["sil:"+t.id]=1; SFX.ding(); return play((s.broken||[]).concat(t.lines||[]), invMenu); }
+  if(i>=s.steps.length){ G.flags["sil:"+t.id]=1; G.silencio=false; SFX.ding(); return play((s.broken||[]).concat(t.lines||[]), invMenu); }
   X.sil={t,i}; setScene(invBg(), t.who); mode="silpresent"; renderControls(); openRecord(s.steps[i].tab||"pruebas", silPrompt());
 }
 

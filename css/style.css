@@ -365,3 +365,12 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 #controls .rowL{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2cqw;width:100%;max-width:70cqw;margin:0 auto}
 #controls .rowL button.letra{flex:0 0 auto;width:10cqw;height:10cqw;padding:0;font-size:5.4cqw;font-weight:bold;color:#3a2a18;background:#efe4c6;border:.5cqw solid #c9b48a;border-radius:1cqw}
 #controls .rowL button.letra:disabled{opacity:.25}
+
+/* Investigación: Moverse con miniatura del lugar (como «Ir a» en Phoenix) y temas ya conversados con ✔ */
+#botS button.opt.lugar{display:flex;align-items:center;gap:3cqw;padding:.8cqw 2cqw}
+#botS button.opt.lugar img{width:14cqw;height:10.5cqw;object-fit:cover;image-rendering:pixelated;border:.5cqw solid #d8d8ea;border-radius:.6cqw;flex:none}
+#botS button.opt .visto{color:#6dff8e}
+#controls.muchos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2cqw;align-content:center;align-items:stretch}
+#controls.muchos button.opt.lugar{flex-direction:column;gap:.6cqw;padding:.8cqw;font-size:2.9cqw;line-height:1.1;text-align:center;margin:0}
+#controls.muchos button.opt.lugar img{width:100%;height:13cqw}
+#controls.muchos button.opt.back{grid-column:1/-1;margin:0}

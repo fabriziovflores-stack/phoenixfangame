@@ -700,8 +700,11 @@ function closeRecord(){ $("modal").style.display="none"; }
 
 /* botones */
 function renderControls(){
-  const c=$("controls"); c.innerHTML="";
-  $("box").style.visibility = mode==="invexam" ? "hidden" : "";          // examinando: se ve el lugar completo
+  const c=$("controls"); c.innerHTML=""; c.classList.remove("muchos");
+  // investigación como en Phoenix: con el menú, las listas o examinando, la escena queda limpia (sin cuadro de texto)
+  $("box").style.visibility = ["invexam","invmenu","invlist"].includes(mode) ? "hidden" : "";
+  // la vida solo se ve en el juicio; en la investigación, solo mientras alguien guarda silencio (se puede perder)
+  $("health").style.visibility = G.inv && !G.silencio ? "hidden" : "";
   $("topS").classList.toggle("examinando", mode==="invexam");
   const add=(t,cls,fn,parent)=>{ const b=document.createElement("button"); b.innerHTML=t; if(cls) b.className=cls; b.onclick=fn; (parent||c).appendChild(b); return b; };
   const row=cls=>{ const d=document.createElement("div"); d.className=cls; c.appendChild(d); return d; };
