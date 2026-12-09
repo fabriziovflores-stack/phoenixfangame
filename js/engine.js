@@ -499,7 +499,7 @@ function logoCard(img,t2,done,vs){
   if(vs){
     v=$("vsS"); if(!v){ v=document.createElement("div"); v.id="vsS"; $("botS").appendChild(v); }
     v.className="";
-    v.innerHTML=`<div class="vsb a"><img src="assets/hud/vs_justo.png" alt=""></div><div class="vsm"></div><div class="vsb b"><img src="assets/hud/vs_penna.png" alt=""></div>`;
+    v.innerHTML=`<div class="vsb a"><img src="assets/hud/vs_justo.png" alt=""></div><div class="vsm"></div><div class="vsb b"><img src="assets/hud/vs_${FISCAL==="fiscal"?"penna":FISCAL}.png" alt=""></div>`;
     v.style.display="block";
   }
   const visto=logoVistos.has(img); logoVistos.add(img);               // ¿ya salió antes en esta partida?
@@ -547,7 +547,7 @@ function showQuestion(){
   const q=X.dir.questions[X.qi];
   if(!q){ const done=X.done; const end=X.dir.end||[]; X=null; play(end, done); return; }
   mode="direct";
-  const W=q.who||"fiscal";
+  const W=q.who||FISCAL;
   setScene(CHARS[W].pos, W, q.mood||"normal", q.pose);
   $("name").textContent=CHARS[W].name;
   renderControls();
@@ -602,7 +602,7 @@ function press(){
   if(X.def.pressOnce){                                   // testimonio donde repetir una pregunta cuesta credibilidad
     X.presionadas=X.presionadas||new Set();
     if(X.presionadas.has(s.id)){ SFX.whoops(); return play(X.def.pressOnceLines||[
-      {who:"fiscal",bubble:"objecion",pose:"point",text:"¡Protesto! La defensa repite una pregunta que ya fue respondida."},
+      {who:FISCAL,bubble:"objecion",pose:"point",text:"¡Protesto! La defensa repite una pregunta que ya fue respondida."},
       {who:"jueza",mood:"disappoint",damage:true,text:"Ha lugar. Abogado, se lo advertí: lo anoto en su contra."}],
       ()=>{ if(G.health<=0) return gameOver(); showStatement(); }); }
     X.presionadas.add(s.id);
@@ -645,7 +645,7 @@ function presentItem(id){
     else if(p.wrong) SFX.whoops(), play(p.wrong, ()=>{ if(G.health<=0) return gameOver(); pc=checkpoint; run(); });   // error propio (con damage)
     else SFX.whoops(), play([{who:"ines",bubble:"mire",pose:"point",anim:"slam",text:"¡Mire esto, Su Señoría!"},
                {who:"jueza",mood:"serious",text:"...¿Y eso qué tiene que ver, abogado?"},
-               {who:"fiscal",mood:"smug",pose:"cafe",text:"Hmph. Novato. *sorbo*"},
+               (FISCAL==="fiscal"?{who:"fiscal",mood:"smug",pose:"cafe",text:"Hmph. Novato. *sorbo*"}:{who:FISCAL,mood:"smug",text:"Hmph. Novato."}),
                {who:"jueza",mood:"disappoint",damage:true,text:"Se lo descontaré a la defensa."},
    {who:"ines",mood:"hit",anim:"hit",text:"(¡Aaagh! ¡Me equivoqué!)"}],
               ()=>{ if(G.health<=0) return gameOver(); pc=checkpoint; run(); });
@@ -817,7 +817,7 @@ function rayos(c,t){
 setInterval(()=>{ if(G.pos==="rayos"){ rayos.t=(rayos.t||0)+1; rayos($("bg").getContext("2d"),rayos.t); } },90);
 /* Vista general del juzgado (capas del dueño, herramientas/sala.py): fondo → jueza → su mesa → Justo, Penna y el testigo → mesas,
    estrado y cuerdas. Los personajes van chiquitos: [centro x del dibujo, arriba del dibujo, centro x en la sala, altura de la cabeza, tamaño] */
-const SALA_POS={jueza:[128,27,128,56,.25], ines:[85,11,82,82,.28], fiscal:[150,20,176,76,.28], testigo:[129,0,128,92,.26]};
+const SALA_POS={jueza:[128,27,128,56,.25], ines:[85,11,82,82,.28], fiscal:[150,20,176,76,.28], fallas:[128,14,178,80,.25,1], testigo:[129,0,128,92,.26]};
 const SALA_FIG={ines:[58,154,1], fiscal:[196,150], jueza:[128,80]}; // figurita de cuerpo entero (assets/sala/fig-<quien>.png): centro x, pies y, 1 = su brazo va delante de la mesa (fig-<quien>-brazo.png)
 const SALA_IMG={};
 function salaImg(src){ if(!SALA_IMG[src]){ const im=new Image(); im.onload=()=>{ if(G.pos==="sala") drawBG("sala"); }; im.src=src; SALA_IMG[src]=im; } return SALA_IMG[src]; }
@@ -830,10 +830,12 @@ function drawSala(c){
   const fig=(w,x)=>{ if(SALA_FIG[w]){ const im=salaImg(H+"fig-"+w+".png"+SALA_V.fig); if(ok(im)) pon(im,SALA_FIG[w]); return; }
     const P=SALA_POS[w]||SALA_POS.testigo, A=ART[w]; if(!A||!A.base) return; const im=rawImg(w,"base");
     if(!ok(im)&&!(im.complete&&im.width)){ if(im.addEventListener) im.addEventListener("load",()=>{ if(G.pos==="sala") drawBG("sala"); },{once:true}); return; }
-    const s=P[4]; c.imageSmoothingEnabled=true; c.drawImage(im,0,0,im.width,im.height,Math.round((x??P[2])-P[0]*s),Math.round(P[3]-P[1]*s),Math.round(256*s),Math.round(192*s)); };
+    const s=P[4], X0=x??P[2]; c.imageSmoothingEnabled=true; c.save();
+    if(P[5]){ c.translate(X0,0); c.scale(-1,1); c.translate(-X0,0); }       // mira hacia el centro (dibujo que mira a la derecha, en el lado de la fiscalía)
+    c.drawImage(im,0,0,im.width,im.height,Math.round(X0-P[0]*s),Math.round(P[3]-P[1]*s),Math.round(256*s),Math.round(192*s)); c.restore(); };
   c.imageSmoothingEnabled=true; c.imageSmoothingQuality="high";
   capa("fondo"); capa("publico"); fig("jueza"); capa("jueza");
-  fig("ines"); fig("fiscal"); if(G.salaTestigo) fig(G.salaTestigo,128);
+  fig("ines"); fig(FISCAL); if(G.salaTestigo) fig(G.salaTestigo,128);
   capa("delante");
   for(const w in SALA_FIG){ const F=SALA_FIG[w]; if(!F[2]) continue; const im=salaImg(H+"fig-"+w+"-brazo.png"+SALA_V.brazo); if(ok(im)) pon(im,F); }
 }
@@ -908,10 +910,11 @@ const AMAP={
   aurelio:{normal:["base","talk"],smug:["smug","smugTalk"],shock:["shock","shockTalk"],sweat:["sweat","sweatTalk"],think:["think","thinkTalk"],smile:["smile","smileTalk"],angry:["angry","angryTalk"],confused:["confused","confusedTalk"]},
   eduardo:{normal:["base","talk"],smile:["smile","smileTalk"],think:["scratch","scratchTalk"],sweat:["sweat","sweatTalk"],write:["note","noteTalk"],shock:["shock","shockTalk"],serious:["fist","fistTalk"],angry:["fist","fistTalk"],down:["down","downTalk"]},
   chayo:{normal:["base","talk"],serious:["base","talk"],smile:["happy","happyTalk"],happy:["happy","happyTalk"],laugh:["happy","happyTalk"],giggle:["happy","happyTalk"],eat:["happy","happyTalk"],grin:["happy","happyTalk"],excited:["happy","happyTalk"],blush:["happy","happyTalk"],think:["think","thinkTalk"],think2:["think","thinkTalk"],surprise:["surprise","surpriseTalk"],shock:["surprise","surpriseTalk"],panic:["surprise","surpriseTalk"],sweat:["worried","worriedTalk"],worried:["worried","worriedTalk"],down:["worried","worriedTalk"],sad:["worried","worriedTalk"],embarrassed:["worried","worriedTalk"],cry:["worried","worriedTalk"],smug:["smug","smugTalk"],wink:["smug","smugTalk"],annoyed:["annoyed","annoyedTalk"],pout:["annoyed","annoyedTalk"],angry:["annoyed","annoyedTalk"],facepalm:["annoyed","annoyedTalk"],"pose:point":["point","pointTalk"],"pose:lentes":["smug","smugTalk"],"pose:camara":["happy","happyTalk"],"pose:foto":["happy","happyTalk"]},
-  nuevo:{normal:["base","talk"],serious:["serious","seriousTalk"],angry:["angry","angryTalk"],smug:["cross","crossTalk"],disdain:["cross","crossTalk"],
+  fallas:{normal:["base","talk"],serious:["serious","seriousTalk"],angry:["angry","angryTalk"],smug:["cross","crossTalk"],disdain:["cross","crossTalk"],
          proud:["tie","tieTalk"],laugh:["laugh","laugh"],think:["think","think"],shock:["shock","shock"],sweat:["glare","glare"],glare:["glare","glare"],
-         lecture:["lecture","lecture"],glasses:["glasses","glasses"],down:["down","down"],"pose:point":["point","point"],"pose:alto":["stop","stop"],
-         "pose:corbata":["tie","tieTalk"],"pose:dedo":["lecture","lecture"],"pose:lentes":["glasses","glasses"],
+         lecture:["lecture","lecture"],glasses:["glasses","glasses"],down:["serious","seriousTalk"],derrota:["down","down"],
+         "pose:point":["point","point"],"pose:alto":["stop","stop"],"pose:corbata":["tie","tieTalk"],"pose:dedo":["lecture","lecture"],"pose:lentes":["glasses","glasses"],
+         "pose:cuff":["tie","tieTalk"],"pose:pelo":["glasses","glasses"],
          c1:["corbata1","corbata1"],c2:["corbata2","corbata2"],c3:["corbata3","corbata3"],c4:["corbata4","corbata4"],c5:["corbata5","corbata5"],c6:["corbata6","corbata6"],c7:["corbata7","corbata7"],c8:["corbata8","corbata8"]},
   zoila:{normal:["base","talk"],smug:["smug","smugTalk"],smile:["happy","happyTalk"],sweat:["sweat","sweatTalk"],shock:["shock","shockTalk"],think:["think","thinkTalk"],serious:["serious","seriousTalk"],angry:["indignant","indignantTalk"]},
 };

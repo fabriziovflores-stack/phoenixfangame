@@ -1,10 +1,10 @@
-"""Personaje nuevo del Caso 1 (hoja del dueño arte-original/nuevo-caso1.jpg: 3 filas de 6 + 1 fila de 8 con la corbata).
+"""Víctor Fallas, fiscal del Caso 1 (hoja del dueño arte-original/fallas.jpg: 3 filas de 6 + 1 fila de 8 con la corbata).
 Paso 1: recorta cada figura sobre transparente (cuadros sueltos, numerados de izquierda a derecha y de arriba abajo).
-Uso: python3 herramientas/nuevo_caso1.py CARPETA"""
+Uso: python3 herramientas/fallas.py CARPETA"""
 import sys, os, numpy as np, cv2
 from PIL import Image
 OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True)
-im=np.array(Image.open('arte-original/nuevo-caso1.jpg').convert('RGB')).astype(int)
+im=np.array(Image.open('arte-original/fallas.jpg').convert('RGB')).astype(int)
 r,g,b=im[...,0],im[...,1],im[...,2]
 key=(g>140)&(g>r*1.45)&(g>b*1.45); spill=(g>r*1.15)&(g>b*1.15)&~key; im[...,1]=np.where(spill,np.maximum(r,b),g)
 A=np.where(key,0,255).astype(np.uint8); RGB=im.clip(0,255).astype(np.uint8)
@@ -95,3 +95,10 @@ if os.environ.get('INSTALAR'):
     b=Image.open(f'assets/personajes/{q}/base.png'); l,t,r_,b_=b.getbbox(); hb=b.crop((0,t,256,t+40)).getbbox(); cx=(hb[0]+hb[2])//2
     b.crop((cx-33,t,cx+33,t+70)).save(f'assets/personajes/{q}/face.png')
     print('instalado en', q)
+
+# Paso 4 (opcional): franja de los ojos para el enfrentamiento con Justo (assets/hud/vs_fallas.png), mirando a la izquierda.
+if os.environ.get('VS'):
+    c=Image.open(f'{OUT}/r01.png'); box=tuple(int(v) for v in os.environ['VS'].split(','))
+    s=c.crop(box).transpose(Image.FLIP_LEFT_RIGHT); W=512; s=s.resize((W,round(W*s.height/s.width)),Image.LANCZOS)
+    a=np.array(s); a[...,:3]=(a[...,:3]//8)*8; a[...,3]=np.where(a[...,3]>128,255,0)
+    Image.fromarray(a).save('assets/hud/vs_fallas.png'); print('vs', s.size)

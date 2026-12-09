@@ -17,16 +17,16 @@ ESCALA = 1.3
 # altura de la cabeza (y del borde de arriba del dibujo base en la pantalla de 256×192). Si el número no deja tapar
 # el corte de la cintura con el borde de abajo, se baja lo justo. Bárbara es más alta que Chayo (pedido del dueño).
 ALTURA = {"chayo": 40, "barbara": 12, "fiscal": 10, "ines": 20, "eduardo": 18, "testigo": 18,
-          "malva": 30, "tadeo": 28, "aurelio": 30, "rocky": 32, "tomas": 40, "zoila": 42, "jueza": 50, "nuevo": 22}
+          "malva": 30, "tadeo": 28, "aurelio": 30, "rocky": 32, "tomas": 40, "zoila": 42, "jueza": 50, "fallas": 22}
 # juicio: cabeza bien arriba (como Phoenix y Edgeworth). MESA = y del borde del mueble de cada personaje en su puesto
-ALTURA_JUICIO = {"ines": 12, "fiscal": 10, "chayo": 22, "tadeo": 28}
-MESA = {"ines": 160, "fiscal": 160, "chayo": 160, "tadeo": 168}   # Tadeo: sus cuadros de la carta suben; así no queda un hueco sobre el mesón del locutorio
+ALTURA_JUICIO = {"ines": 12, "fiscal": 10, "fallas": 12, "chayo": 22, "tadeo": 28}
+MESA = {"ines": 160, "fiscal": 160, "fallas": 160, "chayo": 160, "tadeo": 168}   # Tadeo: sus cuadros de la carta suben; así no queda un hueco sobre el mesón del locutorio
 MESA_ESTRADO = 159; ALTURA_ESTRADO = 20
 ANCHO_MAX = 4096
 CAMBIADOS = {"chayo": ["smug"], "fiscal": ["cross"]}
 # boca de cada personaje en su dibujo chico (y, x), para que al hablar se mueva solo la boca
 BOCA = {"aurelio": (64, 127), "barbara": (52, 128), "chayo": (81, 137), "eduardo": (51, 122), "ines": (61, 104), "jueza": (81, 130),
-        "malva": (51, 129), "rocky": (48, 128), "tadeo": (54, 128), "testigo": (45, 120), "tomas": (64, 123), "zoila": (70, 129), "nuevo": (56, 152)}
+        "malva": (51, 129), "rocky": (48, 128), "tadeo": (54, 128), "testigo": (45, 120), "tomas": (64, 123), "zoila": (70, 129), "fallas": (56, 152)}
 MODO = sys.argv[1] if len(sys.argv) > 1 else "cerca"
 if MODO == "ambos":
     import subprocess
