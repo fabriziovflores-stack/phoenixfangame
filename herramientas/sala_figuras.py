@@ -11,8 +11,8 @@ PIEZAS = [
     ("justo.jpg", None, "ines", 62),
     ("penna.png", None, "fiscal", 64, True),   # dibujo propio del dueño; mira a la derecha: se voltea para que mire al centro
     # público: en los balcones de arriba, chiquito e inclinado como la baranda (BARANDA)
-    ("hoja1.jpg", (20, 695, 680, 1000), "publico-izq", 20),
-    ("hoja1.jpg", (860, 700, 1520, 1000), "publico-der", 20),
+    ("hoja1.jpg", (20, 695, 680, 1000), "publico-izq", 27),
+    ("hoja1.jpg", (860, 700, 1520, 1000), "publico-der", 27),
 ]
 # brazo que va DELANTE de la mesa (zona del dibujo en fracciones: x0, y0, x1, y1) → fig-<quien>-brazo.png
 BRAZO = {"ines": (0.62, 0.2, 1.0, 0.52)}
@@ -20,8 +20,8 @@ BRAZO = {"ines": (0.62, 0.2, 1.0, 0.52)}
 PENDIENTE = 0.37
 BARANDA = lambda x: 57 + PENDIENTE * (x if x < 128 else 256 - x)
 PUBLICO = {"publico-izq": 4, "publico-der": 252}   # dónde empieza cada grupo (borde de afuera), en x
-SESGO = 0.0     # inclinación extra del grupo (0 = tal cual lo dibujó el dueño)
-ALZA = 12       # cuánto asoma el grupo sobre la baranda (en su borde de afuera), en píxeles
+SESGO = PENDIENTE   # el grupo baja hacia adentro, igual que la baranda
+ALZA = 13       # cuánto asoma el grupo sobre la baranda (en su borde de afuera), en píxeles
 for archivo, caja, quien, alto, *voltear in PIEZAS:
     fuente = Image.open("arte-original/sala-figuras/" + archivo).convert("RGB")
     if caja: fuente = fuente.crop(caja)
