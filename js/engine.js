@@ -939,7 +939,7 @@ const SPR={}; let cur=null, talk=0, blink=0, canTalk=false;
 
 /* Si una imagen HD no existe, se usa la normal (nunca queda un personaje o fondo en blanco) */
 /* Cuadros HD: se recortan de la hoja de cada personaje (una imagen por personaje) a un lienzo de 512×384 */
-const ATL={}, ATF={}, VER_PEQ="?v=2";   // hojas en .webp (herramientas/webp.py); subir VER_PEQ al rehacer las hojas chicas (peq_atlas.py y luego webp.py)
+const ATL={}, ATF={}, VER_PEQ="?v=3";   // hojas en .webp (herramientas/webp.py); subir VER_PEQ al rehacer las hojas chicas (peq_atlas.py y luego webp.py)
 const esAtlas=ref=>/^(atlas|peq):/.test(String(ref));
 function atlasFrame(ref){
   if(ATF[ref]) return ATF[ref];
@@ -961,7 +961,7 @@ let CERCA="";
 function atlasGrande(){ return CERCA==="cerca" ? (typeof CERCA_ATLAS!=="undefined" ? CERCA_ATLAS : null) : CERCA==="juicio" ? (typeof JUICIO_ATLAS!=="undefined" ? JUICIO_ATLAS : null) : null; }
 function cercaDe(who,a){ const A=atlasGrande(); return A && a && A[who] && A[who][a] ? CERCA+"/"+who+"/"+a : null; }
 /* Dibujo de cerca: se recorta de la hoja del personaje a un lienzo de 256×192 (ya viene en su lugar de la pantalla) */
-const CHO={}, CHF={}, VER_GRANDE="?v=5";   // hojas en .webp: subir al rehacer las hojas grandes (cerca.py y luego herramientas/webp.py)
+const CHO={}, CHF={}, VER_GRANDE="?v=6";   // hojas en .webp: subir al rehacer las hojas grandes (cerca.py y luego herramientas/webp.py)
 function cercaFrame(ref){
   if(CHF[ref]) return CHF[ref];
   const [modo,w,k]=ref.split("/"), r=(modo==="cerca"?CERCA_ATLAS:JUICIO_ATLAS)[w][k], c=document.createElement("canvas"), hw=modo+"/"+w;
