@@ -26,9 +26,12 @@ function setScene(pos, who, mood, pose, yaVisto){
   drawSprite.corte = !!(pos && pos!==G.pos) || !!yaVisto;              // cambio de cámara: el personaje aparece de golpe
   if(pos && pos!==G.pos){
     st.className="pos-"+pos; G.pos=pos; drawBG(pos);
-    $("health").style.visibility = pos==="negro" ? "hidden" : "";
     st.classList.remove("pan"); void st.offsetWidth; st.classList.add("pan");
   }
+  // fuera del juzgado (sin mueble delante) el personaje sale más cerca, como en Phoenix: llena la pantalla y el borde de abajo
+  // corta el cuerpo (los dibujos llegan solo a la cintura; sin esto se veía el corte flotando en medio del lugar)
+  st.classList.toggle("cerca", !!G.pos && !DESKIMG[G.pos] && !["negro","rayos"].includes(G.pos));
+  vidaVisible();
   const sp=$("sprite");
   if(who===undefined) return;
   if(who===null){ drawSprite(null); return; }
@@ -36,6 +39,9 @@ function setScene(pos, who, mood, pose, yaVisto){
   sp.dataset.who=who;                                   // Justo tiene su propio encuadre (para que el brazo al apuntar salga completo)
   sp.classList.toggle("flip", G.pos==="fiscalia" && who!=="fiscal");   // Penna ya viene dibujado mirando a la izquierda
 }
+/* La vida (los cinco «!») solo se ve en el juicio; fuera (sala de espera, investigación) solo durante un Silencio */
+function vidaVisible(){ const fuera=G.pos==="negro" || ((G.inv || $("stage").classList.contains("cerca")) && !G.silencio);
+  $("health").style.visibility = fuera ? "hidden" : ""; }
 function anim(name){
   const sp=$("sprite"), st=$("stage");
   sp.classList.remove("slam","jump","jumpL","tremble"); void sp.offsetWidth;
@@ -704,7 +710,7 @@ function renderControls(){
   // investigación como en Phoenix: con el menú, las listas o examinando, la escena queda limpia (sin cuadro de texto)
   $("box").style.visibility = ["invexam","invmenu","invlist"].includes(mode) ? "hidden" : "";
   // la vida solo se ve en el juicio; en la investigación, solo mientras alguien guarda silencio (se puede perder)
-  $("health").style.visibility = G.inv && !G.silencio ? "hidden" : "";
+  vidaVisible();
   $("topS").classList.toggle("examinando", mode==="invexam");
   const add=(t,cls,fn,parent)=>{ const b=document.createElement("button"); b.innerHTML=t; if(cls) b.className=cls; b.onclick=fn; (parent||c).appendChild(b); return b; };
   const row=cls=>{ const d=document.createElement("div"); d.className=cls; c.appendChild(d); return d; };

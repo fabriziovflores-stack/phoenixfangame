@@ -16,6 +16,8 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pix
 #sprite{position:absolute;bottom:0;height:100%;width:100%;left:50%;transform:translateX(-50%)}
 #sprite canvas{width:100%;height:100%;display:block}
 #sprite.flip canvas{transform:scaleX(-1)}
+#stage.cerca #sprite canvas{transform:scale(1.45);transform-origin:50% 0}
+#stage.cerca #sprite.flip canvas{transform:scale(-1.45,1.45)}
 .pos-defensa #sprite{left:40%}
 .pos-fiscalia #sprite{left:60%}
 /* cambio de cámara: corte directo, sin transición */
