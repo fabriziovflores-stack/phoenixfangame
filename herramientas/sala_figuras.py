@@ -9,7 +9,8 @@ import numpy as np
 # (archivo, recorte [x0,y0,x1,y1] en la hoja o None, nombre de salida, alto en píxeles de la pantalla 256×192)
 PIEZAS = [
     ("justo.jpg", None, "ines", 62),
-    ("penna.png", None, "fiscal", 64, True),   # dibujo propio del dueño; mira a la derecha: se voltea para que mire al centro
+    ("penna.png", None, "fiscal", 64, True),
+    ("jueza.png", None, "jueza", 30),   # con su sillón; la mesa de la jueza la tapa de la cintura para abajo   # dibujo propio del dueño; mira a la derecha: se voltea para que mire al centro
     # público: en los balcones de arriba, chiquito e inclinado como la baranda (BARANDA)
     ("hoja1.jpg", (20, 695, 680, 1000), "publico-izq", 27),
     ("hoja1.jpg", (860, 700, 1520, 1000), "publico-der", 27),
