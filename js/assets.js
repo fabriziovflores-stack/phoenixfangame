@@ -27,7 +27,7 @@ barbara:{annoyed:"assets/personajes/barbara/annoyed.png",annoyedTalk:"assets/per
 const BGIMG={lobby:"assets/fondos/lobby.png",defensa:"assets/fondos/defensa.png?v=2",fiscalia:"assets/fondos/fiscalia.png?v=2",estrado:"assets/fondos/estrado.png?v=2",
   oficina:"assets/fondos/oficina.png",hospital:"assets/fondos/hospital.png?v=3",locutorio:"assets/fondos/locutorio.png",casona:"assets/fondos/casona.png",pieza:"assets/fondos/pieza.png",
   aurelio:"assets/fondos/aurelio.png",comisaria:"assets/fondos/comisaria.png",oficinahostal:"assets/fondos/oficinahostal.png",mirador:"assets/fondos/mirador.png"};
-const DESKIMG={defensa:"assets/muebles/defensa.png?v=2",fiscalia:"assets/muebles/fiscalia.png?v=2",estrado:"assets/muebles/estrado.png?v=2",juez:"assets/muebles/juez.png",locutorio:"assets/muebles/locutorio.png"};
+const DESKIMG={defensa:"assets/muebles/defensa.png?v=3",fiscalia:"assets/muebles/fiscalia.png?v=3",estrado:"assets/muebles/estrado.png?v=2",juez:"assets/muebles/juez.png",locutorio:"assets/muebles/locutorio.png"};
 
 /* Precarga de todas las ilustraciones (así los cortes de cámara son instantáneos) */
 Object.values(ART).forEach(a=>Object.values(a).forEach(src=>{ new Image().src=src; }));
