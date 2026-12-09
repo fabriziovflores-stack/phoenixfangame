@@ -781,20 +781,18 @@ setInterval(()=>{ if(G.pos==="rayos"){ rayos.t=(rayos.t||0)+1; rayos($("bg").get
    estrado y cuerdas. Los personajes van chiquitos: [centro x del dibujo, arriba del dibujo, centro x en la sala, altura de la cabeza, tamaño] */
 const SALA_POS={jueza:[128,27,128,56,.25], ines:[85,11,82,82,.28], fiscal:[150,20,176,76,.28], testigo:[129,0,128,92,.26]};
 const SALA_FIG={ines:[58,154,1], fiscal:[196,150]}; // figurita de cuerpo entero (assets/sala/fig-<quien>.png): centro x, pies y, 1 = su brazo va delante de la mesa (fig-<quien>-brazo.png)
-const SALA_PUBLICO=[["publico-izq",0],["publico-der",1]]; // público de adelante, en las esquinas de abajo (0 = izquierda, 1 = derecha)
 const SALA_IMG={};
 function salaImg(src){ if(!SALA_IMG[src]){ const im=new Image(); im.onload=()=>{ if(G.pos==="sala") drawBG("sala"); }; im.src=src; SALA_IMG[src]=im; } return SALA_IMG[src]; }
 function drawSala(c){
-  const ok=im=>im.complete&&im.naturalWidth, capa=n=>{ const im=salaImg("assets/sala/"+n+".png?v=1"); if(ok(im)) c.drawImage(im,0,0,256,192); };
+  const ok=im=>im.complete&&im.naturalWidth, capa=n=>{ const im=salaImg("assets/sala/"+n+".png?v=2"); if(ok(im)) c.drawImage(im,0,0,256,192); };
   const fig=(w,x)=>{ if(SALA_FIG[w]){ const im=salaImg("assets/sala/fig-"+w+".png?v=6"), F=SALA_FIG[w]; if(ok(im)) c.drawImage(im,Math.round(F[0]-im.naturalWidth/2),F[1]-im.naturalHeight); return; }
     const P=SALA_POS[w]||SALA_POS.testigo, A=ART[w]; if(!A||!A.base) return; const im=rawImg(w,"base");
     if(!ok(im)&&!(im.complete&&im.width)){ if(im.addEventListener) im.addEventListener("load",()=>{ if(G.pos==="sala") drawBG("sala"); },{once:true}); return; }
     const s=P[4]; c.imageSmoothingEnabled=true; c.drawImage(im,0,0,im.width,im.height,Math.round((x??P[2])-P[0]*s),Math.round(P[3]-P[1]*s),Math.round(256*s),Math.round(192*s)); };
-  capa("fondo"); fig("jueza"); capa("jueza");
+  capa("fondo"); capa("publico"); fig("jueza"); capa("jueza");
   fig("ines"); fig("fiscal"); if(G.salaTestigo) fig(G.salaTestigo,128);
   capa("delante");
   for(const w in SALA_FIG){ const F=SALA_FIG[w]; if(!F[2]) continue; const im=salaImg("assets/sala/fig-"+w+"-brazo.png?v=6"); if(ok(im)) c.drawImage(im,Math.round(F[0]-im.naturalWidth/2),F[1]-im.naturalHeight); }
-  for(const [n,der] of SALA_PUBLICO){ const im=salaImg("assets/sala/fig-"+n+".png?v=5"); if(ok(im)) c.drawImage(im,der?256-im.naturalWidth:0,192-im.naturalHeight); }
 }
 function drawBG(pos){
   const c=$("bg").getContext("2d"), d=$("desk").getContext("2d");
