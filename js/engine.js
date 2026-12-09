@@ -46,6 +46,7 @@ function vidaVisible(){ const fuera=G.pos==="negro" || ((G.inv || $("stage").cla
   const h=$("health"), antes=h.style.visibility!=="hidden"; h.style.visibility = fuera ? "hidden" : "";
   if(!fuera && !antes){ h.classList.remove("entra"); void h.offsetWidth; h.classList.add("entra"); } }   // la vida entra deslizándose desde la derecha
 function anim(name){
+  const clip=cur&&ACTA.getClip(cur.who,"action:"+name);if(clip&&Number.isFinite(clip.loops)){playActaClip(cur.who,clip);return;}
   const sp=$("sprite"), st=$("stage");
   sp.classList.remove("slam","jump","jumpL","tremble"); void sp.offsetWidth;
   if(name==="slam"){ sp.classList.add("slam"); SFX.slam(); shake(); }
@@ -1010,7 +1011,10 @@ function getFrame(who,mood,pose,m,b,cb){
 }
 function renderSprite(){
   if(!cur || seqOn) return;
-  if(!talk&&!typing&&!blink&&!cur.pose){ const clip=ACTA.getClip(cur.who,"idle:"+cur.mood); if(clip&&paintActaFrame(cur.who,ACTA.sample(clip,Date.now()-idleStart).frame))return; }
+  if(!cur.pose){
+    const clip=ACTA.getClip(cur.who,(blink?"blink":talk&&typing&&canTalk?"talk":"idle")+":"+cur.mood);
+    if(clip&&(!typing||talk||blink)&&paintActaFrame(cur.who,ACTA.sample(clip,Date.now()-(blink?blinkStart:idleStart)).frame))return;
+  }
   getFrame(cur.who,cur.mood,cur.pose,talk,blink,(data,key)=>{
     if(cur && !seqOn && key===fkey(cur.who,cur.mood,cur.pose,talk,blink)) { const c=$("spr").getContext("2d");
       $("sprite").dataset.cerca = key.includes("|cerca|cerca|") ? "1" : key.includes("|cerca|juicio|") ? "2" : "";      // sin dibujo de cerca: el CSS lo baja hasta el borde
@@ -1048,16 +1052,20 @@ function paintActaFrame(who,f){
   $("sprite").dataset.cerca=cc?(CERCA==="cerca"?"1":"2"):"";
   c.clearRect(0,0,256,192);c.drawImage(im,0,0,256,192);return true;
 }
-let seqTimer=null,seqOn=false,seqUntil=0,idleStart=Date.now();
+let seqTimer=null,seqOn=false,seqUntil=0,idleStart=Date.now(),blinkStart=0;
 function stopSeq(){clearInterval(seqTimer);seqTimer=null;seqOn=false;seqUntil=0;}
 function playSeq(who,frames,ms){
   stopSeq();if(!frames.length){renderSprite();return;}
-  const clip=ACTA.normalizeClip({frames,frameDuration:ms}),start=Date.now();let last=-1;
-  seqOn=true;seqUntil=start+clip.length;
+  playActaClip(who,ACTA.normalizeClip({frames,frameDuration:ms}));
+}
+function playActaClip(who,clip){
+  stopSeq();const start=Date.now();let last=-1;
+  seqOn=true;seqUntil=start+clip.length*clip.loops;
   const draw=()=>{
     const state=ACTA.sample(clip,Date.now()-start);
     if(state.ended){stopSeq();renderSprite();return;}
-    if(state.index!==last&&paintActaFrame(who,state.frame)){last=state.index;if(state.frame.sound&&typeof SFX[state.frame.sound]==="function")SFX[state.frame.sound]();}
+    const key=state.cycle*clip.frames.length+state.index;
+    if(key!==last&&paintActaFrame(who,state.frame)){last=key;if(state.frame.sound&&typeof SFX[state.frame.sound]==="function")SFX[state.frame.sound]();}
   };
   draw();seqTimer=setInterval(draw,16);
 }
@@ -1082,8 +1090,8 @@ Object.keys(AMAP).forEach(who=>Object.keys(AMAP[who]).forEach(k=>{
   if(k.startsWith("pose:")){ getFrame(who,"normal",k.slice(5),0,0); getFrame(who,"normal",k.slice(5),1,0); }
   else { getFrame(who,k,"",0,0); getFrame(who,k,"",1,0); getFrame(who,k,"",0,1); }
 }));
-setInterval(()=>{ if(!cur||blink) return; blink=1; renderSprite(); setTimeout(()=>{ blink=0; renderSprite(); },140); },3400);
-setInterval(()=>{if(cur&&!seqOn&&!typing&&!talk&&!blink&&!cur.pose&&ACTA.getClip(cur.who,"idle:"+cur.mood))renderSprite();},60);
+setInterval(()=>{ if(!cur||blink||seqOn) return; blink=1;blinkStart=Date.now();renderSprite();const clip=!cur.pose&&ACTA.getClip(cur.who,"blink:"+cur.mood);setTimeout(()=>{blink=0;renderSprite();},clip&&Number.isFinite(clip.loops)?clip.length*clip.loops:140); },3400);
+setInterval(()=>{if(cur&&!seqOn&&!cur.pose){const kind=blink?"blink":talk&&typing&&canTalk?"talk":"idle";if((!typing||talk||blink)&&ACTA.getClip(cur.who,kind+":"+cur.mood))renderSprite();}},40);
 
 /* entradas */
 $("box").onclick=()=>{ if(mode==="dialog"){ verdict.clear&&$("verdict").style.display==="flex"&&!busy&&verdict.clear(); advance(); } else if(mode==="cross"||mode==="direct"){ if(typing) typeText.finish(); else if(typeText.pending&&!busy) typeText.pending(); } };
