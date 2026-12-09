@@ -31,7 +31,8 @@ function setScene(pos, who, mood, pose, yaVisto){
   // fuera del juzgado (sin mueble delante) el personaje sale más cerca, como en Phoenix: llena la pantalla y el borde de abajo
   // corta el cuerpo (los dibujos llegan solo a la cintura; sin esto se veía el corte flotando en medio del lugar)
   st.classList.toggle("cerca", !!G.pos && !DESKIMG[G.pos] && !["negro","rayos"].includes(G.pos));
-  CERCA=st.classList.contains("cerca");                    // usa los dibujos de cerca (assets/cerca, herramientas/cerca.py)
+  CERCA=st.classList.contains("cerca") ? "cerca"          // usa los dibujos de cerca (assets/cerca, herramientas/cerca.py)
+      : ["defensa","fiscalia","estrado"].includes(G.pos) ? "juicio" : "";   // juzgado nuevo: personajes grandes como en Phoenix (assets/juicio)
   vidaVisible();
   const sp=$("sprite");
   if(who===undefined) return;
@@ -873,20 +874,21 @@ const off=document.createElement("canvas"); off.width=1024; off.height=768;
 const imTmp=document.createElement("canvas"); imTmp.width=256; imTmp.height=192;
 function putIm(c,data){ if(!HD) return c.putImageData(data,0,0); imTmp.getContext("2d").putImageData(data,0,0);
   c.clearRect(0,0,256,192); c.imageSmoothingEnabled=false; c.drawImage(imTmp,0,0,256,192); c.imageSmoothingEnabled=true; }
-let CERCA=false;
-function cercaDe(who,a){ return CERCA && a && typeof CERCA_ATLAS!=="undefined" && CERCA_ATLAS[who] && CERCA_ATLAS[who][a] ? who+"/"+a : null; }
+let CERCA="";
+function atlasGrande(){ return CERCA==="cerca" ? (typeof CERCA_ATLAS!=="undefined" ? CERCA_ATLAS : null) : CERCA==="juicio" ? (typeof JUICIO_ATLAS!=="undefined" ? JUICIO_ATLAS : null) : null; }
+function cercaDe(who,a){ const A=atlasGrande(); return A && a && A[who] && A[who][a] ? CERCA+"/"+who+"/"+a : null; }
 /* Dibujo de cerca: se recorta de la hoja del personaje a un lienzo de 256×192 (ya viene en su lugar de la pantalla) */
-const CHO={}, CHF={};
+const CHO={}, CHF={}, VER_GRANDE="?v=2";   // subir al rehacer las hojas grandes
 function cercaFrame(ref){
   if(CHF[ref]) return CHF[ref];
-  const [w,k]=ref.split("/"), r=CERCA_ATLAS[w][k], c=document.createElement("canvas");
+  const [modo,w,k]=ref.split("/"), r=(modo==="cerca"?CERCA_ATLAS:JUICIO_ATLAS)[w][k], c=document.createElement("canvas"), hw=modo+"/"+w;
   c.width=256; c.height=192; c.complete=false; c.listos=[]; CHF[ref]=c;
-  if(!CHO[w]){ CHO[w]=new Image(); CHO[w].src="assets/cerca/"+w+".png"; }
-  const im=CHO[w], pinta=()=>{ c.getContext("2d").drawImage(im,r[0],r[1],r[2],r[3],r[4],r[5],r[2],r[3]); c.complete=true; c.listos.forEach(f=>f()); c.listos=[]; };
+  if(!CHO[hw]){ CHO[hw]=new Image(); CHO[hw].src="assets/"+hw+".png"+VER_GRANDE; }
+  const im=CHO[hw], pinta=()=>{ c.getContext("2d").drawImage(im,r[0],r[1],r[2],r[3],r[4],r[5],r[2],r[3]); c.complete=true; c.listos.forEach(f=>f()); c.listos=[]; };
   if(im.complete&&im.naturalWidth) pinta(); else im.addEventListener("load",pinta);
   return c;
 }
-function fkey(who,mood,pose,m,b){ const a=artFor(who,mood,pose,m,b); if(cercaDe(who,a)) return who+"|cerca|"+a; return a ? who+"|art|"+a : [who,mood,pose,G.nocap,m,b].join("|"); }
+function fkey(who,mood,pose,m,b){ const a=artFor(who,mood,pose,m,b); if(cercaDe(who,a)) return who+"|cerca|"+CERCA+"|"+a; return a ? who+"|art|"+a : [who,mood,pose,G.nocap,m,b].join("|"); }
 function getFrame(who,mood,pose,m,b,cb){
   const key=fkey(who,mood,pose,m,b);
   let ent=SPR[key];
@@ -919,7 +921,7 @@ function renderSprite(){
   if(!cur || seqOn) return;
   getFrame(cur.who,cur.mood,cur.pose,talk,blink,(data,key)=>{
     if(cur && key===fkey(cur.who,cur.mood,cur.pose,talk,blink)) { const c=$("spr").getContext("2d");
-      $("sprite").dataset.cerca = key.includes("|cerca|") ? "1" : "";      // sin dibujo de cerca: el CSS lo baja hasta el borde
+      $("sprite").dataset.cerca = key.includes("|cerca|cerca|") ? "1" : key.includes("|cerca|juicio|") ? "2" : "";      // sin dibujo de cerca: el CSS lo baja hasta el borde
       if(data instanceof ImageData) putIm(c,data); else { c.clearRect(0,0,256,192); c.drawImage(data,0,0,256,192); } }
   });
 }
