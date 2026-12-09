@@ -28,3 +28,6 @@ Abre `index.html` en un navegador. No necesita instalación ni conexión.
 - Música compuesta de verdad.
 - El protagonista se parece demasiado a Phoenix Wright: cambiar antes de publicar.
 - Probar el caso con jugadores que no conozcan la solución.
+
+## ACTA Engine 0.2
+[Documentación](docs/acta-engine.md) · [Animation Studio](studio/animation.html) · pruebas: `node tests/acta.test.js`. Esta rama incluye Caída final y Dos disparos en Cerro Concepción.

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ACTA Animation Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101621;color:#e7edf7;font:15px system-ui,sans-serif}header{padding:20px 28px;border-bottom:1px solid #344052}h1{margin:0;font-size:24px;letter-spacing:.04em;color:#ffca73}header p{margin:7px 0 0;color:#b6c3d9}main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;padding:20px;max-width:1250px;margin:auto}section{border:1px solid #344052;border-radius:10px;padding:18px;background:#1b2534}h2{font-size:16px;margin:0 0 12px}label{display:block;margin:12px 0 5px;color:#d8e0ed}input,select,button,textarea{font:inherit;max-width:100%;color:#edf3ff;background:#111927;border:1px solid #46546c;border-radius:6px;padding:8px}input[type=number],input[type=text],textarea{width:100%}button{cursor:pointer;background:#344d70;border-color:#526f95}button:disabled{opacity:.4;cursor:default}button.primary{background:#e9b45e;color:#161b26;font-weight:700}button:hover:not(:disabled){filter:brightness(1.15)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.caption{color:#a8b7cc;font-size:13px;line-height:1.4}canvas{image-rendering:pixelated;background-color:#303b4e;background-image:conic-gradient(#49566b 25%,#303b4e 0 50%,#49566b 0 75%,#303b4e 0);background-size:20px 20px;border:1px solid #536278}#preview{display:block;width:min(100%,512px);height:auto;margin:12px auto}#thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}#thumbs button{background:#111927;padding:5px;font-size:12px}#thumbs button.active{border:2px solid #ffca73}#thumbs canvas{width:100%;height:auto;display:block}#status{min-height:40px;white-space:pre-wrap}textarea{font-family:monospace;min-height:110px}a{color:#ffca73}@media(max-width:760px){main{grid-template-columns:1fr;padding:10px}}
+</style></head><body>
+<header><h1>ACTA / ANIMATION STUDIO</h1><p>Procesamiento local de hojas de sprites · salida Nintendo DS 256 × 192</p></header>
+<main><section><h2>1. Importar hoja</h2><label for="file">Imagen original (PNG, WebP o JPG)</label><input id="file" type="file" accept="image/*">
+<div class="grid"><div><label for="cols">Columnas</label><input id="cols" type="number" min="1" max="16" value="4"></div><div><label for="rows">Filas</label><input id="rows" type="number" min="1" max="16" value="2"></div><div><label for="count">Cuadros usados</label><input id="count" type="number" min="1" max="256" value="8"></div><div><label for="ms">Duración (ms)</label><input id="ms" type="number" min="20" max="5000" value="120"></div></div>
+<label><input id="chroma" type="checkbox" checked> Quitar fondo verde</label><label for="threshold">Tolerancia del croma</label><input id="threshold" type="range" min="0" max="180" value="70">
+<label><input id="align" type="checkbox"> Alinear por centro y borde inferior (opcional)</label>
+<label for="scale">Escala global (%)</label><input id="scale" type="number" min="10" max="200" value="100">
+<div class="buttons"><button class="primary" id="process" disabled>Procesar hoja</button></div><p class="caption">La escala es común a todos los cuadros. No se deforma ni se redibuja al personaje. La alineación es aproximada: revísala especialmente en poses con brazos extendidos.</p>
+<h2>2. Exportar</h2><label for="who">ID de personaje</label><input id="who" value="fallas"><label for="clip">Nombre del clip</label><input id="clip" value="idle:normal"><label for="name">Nombre de la hoja (sin extensión)</label><input id="name" value="idle-sheet"><label><input id="loop" type="checkbox" checked> Repetir en bucle</label>
+<div class="buttons"><button id="png" disabled>Hoja PNG</button><button id="json" disabled>Config. JSON</button><button id="js" disabled>Registro JS</button></div><p class="caption">Los archivos se descargan localmente. Para integrar, coloca la hoja en la ruta indicada en el registro JS y añade ese registro a js/acta/clips.js. No se sube nada a GitHub desde esta página.</p><p id="status" role="status" class="caption">Selecciona una imagen.</p><a href="../index.html">Volver al juego</a></section>
+<section><h2>3. Vista previa y ajuste por cuadro</h2><canvas id="preview" width="256" height="192"></canvas>
+<div class="buttons"><button id="play" disabled>▶ Reproducir</button><button id="prev" disabled>◀</button><button id="next" disabled>▶</button><strong id="frameLabel">—</strong></div>
+<div class="grid"><div><label for="dx">Desplazamiento X (px)</label><input id="dx" type="number" min="-256" max="256" value="0"></div><div><label for="dy">Desplazamiento Y (px)</label><input id="dy" type="number" min="-192" max="192" value="0"></div></div><label for="dur">Duración de este cuadro (ms)</label><input id="dur" type="number" min="20" max="5000" value="120"><div class="buttons"><button id="apply" disabled>Aplicar ajuste</button></div>
+<p id="metrics" class="caption"></p><div id="thumbs"></div><h2 style="margin-top:20px">Registro para ACTA Engine</h2><textarea readonly id="output"></textarea></section></main>
+<script src="../js/acta/core.js"></script><script src="../js/acta/animation.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),mk=(w,h)=>Object.assign(document.createElement("canvas"),{width:w,height:h});
+let source=null,frames=[],index=0,timer=null;
+const number=(id,min,max)=>Math.max(min,Math.min(max,Math.round(Number($(id).value)||min)));
+function stop(){clearTimeout(timer);timer=null;$("play").textContent="▶ Reproducir";}
+function safe(s,fallback){return s.trim().replace(/[^a-zA-Z0-9_-]/g,"")||fallback;}
+function spec(){const who=safe($("who").value,"personaje"),name=safe($("name").value,"sprite-sheet"),clip=$("clip").value.trim()||"idle:normal",cols=Math.min(number("cols",1,16),frames.length||1),rows=Math.ceil(frames.length/cols);return {who,name,clip,columns:cols,rows,src:"assets/personajes/"+who+"/"+name+".png",spec:{frames:ACTA.sheetFrames("assets/personajes/"+who+"/"+name+".png",{columns:cols,rows,count:frames.length||1,durations:frames.map(f=>f.duration)}),loop:$("loop").checked}};}
+function config(){if(!frames.length)return;$("output").value="ACTA.registerClip("+JSON.stringify(spec().who)+", "+JSON.stringify(spec().clip)+", "+JSON.stringify(spec().spec,null,2)+");";}
+function status(t){$("status").textContent=t;}
+function enabled(v){["png","json","js","play","prev","next","apply"].forEach(id=>$(id).disabled=!v);}
+function bounds(canvas){const {width:w,height:h}=canvas,a=canvas.getContext("2d").getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(a[(y*w+x)*4+3]>32){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}return x1<0?null:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1};}
+function renderFrame(f){const c=mk(256,192),ctx=c.getContext("2d");ctx.imageSmoothingEnabled=false;ctx.drawImage(f.base,f.dx,f.dy);return c;}
+function show(){if(!frames.length)return;const f=frames[index],ctx=$("preview").getContext("2d");ctx.clearRect(0,0,256,192);ctx.drawImage(renderFrame(f),0,0);$("frameLabel").textContent=(index+1)+" / "+frames.length;$("dx").value=f.dx;$("dy").value=f.dy;$("dur").value=f.duration;[...$("thumbs").children].forEach((b,i)=>b.classList.toggle("active",i===index));}
+function thumbs(){const p=$("thumbs");p.replaceChildren();frames.forEach((f,i)=>{const b=document.createElement("button"),c=renderFrame(f);b.append(c,document.createTextNode((i+1)+" · "+f.duration+" ms"));b.onclick=()=>{stop();index=i;show();};p.append(b);});show();config();const ys=frames.map(f=>bounds(renderFrame(f))).filter(Boolean).map(b=>b.y+b.h);$("metrics").textContent=ys.length?"Variación del borde inferior: "+(Math.max(...ys)-Math.min(...ys))+" px (orientativo). Revisa visualmente los saltos.":"No se detectaron píxeles opacos.";}
+function process(){if(!source)return;stop();try{
+ const cols=number("cols",1,16),rows=number("rows",1,16),n=Math.min(cols*rows,number("count",1,256)),w=Math.floor(source.width/cols),h=Math.floor(source.height/rows);
+ if(w<1||h<1||source.width*source.height>32000000||n>128)throw Error("Usa hasta 128 cuadros y una imagen de hasta 32 megapíxeles.");
+ const scale=number("scale",10,200)/100,cut=number("threshold",0,180),raw=[];
+ for(let i=0;i<n;i++){const c=mk(w,h),ctx=c.getContext("2d");ctx.drawImage(source,i%cols*w,Math.floor(i/cols)*h,w,h,0,0,w,h);if($("chroma").checked){const d=ctx.getImageData(0,0,w,h),a=d.data;for(let j=0;j<a.length;j+=4)if(a[j+1]>90&&a[j+1]-Math.max(a[j],a[j+2])>cut)a[j+3]=0;ctx.putImageData(d,0,0);}raw.push({canvas:c,box:bounds(c)});}
+ const s=Math.min(256/w,192/h)*scale,align=$("align").checked;
+ frames=raw.map(({canvas,box})=>{const base=mk(256,192),ctx=base.getContext("2d");ctx.imageSmoothingEnabled=false;const dw=w*s,dh=h*s;let x=(256-dw)/2,y=192-dh;
+ if(align&&box){x=128-(box.x+box.w/2)*s;y=192-(box.y+box.h)*s;}
+ ctx.drawImage(canvas,Math.round(x),Math.round(y),Math.round(dw),Math.round(dh));return {base,dx:0,dy:0,duration:number("ms",20,5000)};});
+ index=0;enabled(true);thumbs();status(n+" fotogramas procesados. Revisa encuadre, boca y consistencia del dibujo.");
+ }catch(e){status(e.message);}}
+$("file").onchange=()=>{const f=$("file").files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(url);source=im;$("process").disabled=false;status(im.width+" × "+im.height+" px. Configura la cuadrícula.");};im.onerror=()=>{URL.revokeObjectURL(url);status("No se pudo abrir la imagen.");};im.src=url;};
+$("process").onclick=process;$("prev").onclick=()=>{stop();index=(index-1+frames.length)%frames.length;show();};$("next").onclick=()=>{stop();index=(index+1)%frames.length;show();};
+$("apply").onclick=()=>{stop();const f=frames[index];f.dx=number("dx",-256,256);f.dy=number("dy",-192,192);f.duration=number("dur",20,5000);thumbs();};
+$("play").onclick=()=>{if(timer){stop();return;}$("play").textContent="■ Detener";const step=()=>{show();timer=setTimeout(()=>{if(index===frames.length-1&&!$("loop").checked){stop();return;}index=(index+1)%frames.length;step();},frames[index].duration);};step();};
+["who","clip","name","loop","cols"].forEach(id=>$(id).addEventListener("change",config));
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+$("png").onclick=()=>{const d=spec(),c=mk(d.columns*256,d.rows*192),ctx=c.getContext("2d");frames.forEach((f,i)=>ctx.drawImage(renderFrame(f),i%d.columns*256,Math.floor(i/d.columns)*192));c.toBlob(b=>{if(b)download(b,d.name+".png");},"image/png");};
+$("json").onclick=()=>download(new Blob([JSON.stringify(spec(),null,2)],{type:"application/json"}),spec().name+".json");
+$("js").onclick=()=>{config();download(new Blob([$("output").value],{type:"text/javascript"}),spec().name+".js");};
+</script></body></html>

@@ -223,3 +223,6 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    la escena en B o C) → quiebre → absolución. Guardado `actacero_caso1_v3`. Pendiente del dueño: Toro (hoy dibujo por código), hoja de
    quiebre de Don Tito (hoy pasa por sus caras), animaciones de la corbata de Fallas, imágenes de la pelea (hoy texto sobre negro) e
    ilustraciones de las pruebas (hoy dibujos provisorios de `herramientas/pruebas_caso1.py`).
+
+## ACTA Engine 0.2 (integración)
+Consultar docs/acta-engine.md. Los dos casos usan ACTA.registerCase con el mismo contenido; CASOS sigue disponible. El orden actualizado está en index.html y prueba-final.html. Ejecutar node tests/acta.test.js antes de integrar. Animation Studio está en studio/animation.html. Mantener las pruebas visuales completas descritas arriba.

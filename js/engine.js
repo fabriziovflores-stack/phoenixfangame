@@ -275,12 +275,12 @@ function saveGame(manual){
        if(manual) toast("Partida guardada"); return true; }
   catch(e){ if(manual) toast("No se pudo guardar aquí"); return false; }
 }
-function loadSave(){ try{ const v=JSON.parse(localStorage.getItem(SAVEKEY)||"null"); return (v&&v.pc>0&&v.pc<SCRIPT.length)?v:null; }catch(e){ return null; } }
+function loadSave(){ try{ const v=JSON.parse(localStorage.getItem(SAVEKEY)||"null"); return (v&&Number.isInteger(v.pc)&&v.pc>=0&&v.pc<SCRIPT.length&&Number.isInteger(v.health)&&v.health>=1&&v.health<=MAXH&&Array.isArray(v.ev))?v:null; }catch(e){ return null; } }
 function clearSave(){ try{ localStorage.removeItem(SAVEKEY); }catch(e){} }
 function continueGame(){
   const sv=loadSave(); resetGame(); if(!sv){ run(); return; }
-  G.health=Math.max(1,sv.health||MAXH); G.notes=sv.notes||{}; G.nocap=!!sv.nocap; G.flags=sv.flags||{}; G.met=sv.met||{}; G.inv=sv.inv||null;
-  (sv.ev||[]).forEach(id=>{ if(EVX[id]) EVIDENCE.push(EVX[id]); });
+  G.health=sv.health; G.notes=sv.notes||{}; G.nocap=!!sv.nocap; G.flags=sv.flags||{}; G.met=sv.met||{}; G.inv=sv.inv||null;
+  new Set(sv.ev||[]).forEach(id=>{ if(EVX[id]&&!EVIDENCE.some(e=>e.id===id)) EVIDENCE.push(EVX[id]); });
   drawHealth(); pc=sv.pc; checkpoint=sv.pc; music(sv.music||null); run();
 }
 function run(){
@@ -927,7 +927,7 @@ const AMAP={
 /* Caras sin pareja de boca (solo reacción): al empezar la línea se ven un momento y luego el personaje
    sigue hablando con una cara que SÍ tiene boca cerrada/abierta. «pose:x» = la pose también se deja. */
 const REACT={ };   // ej.: chayo:{laugh:"happy"} si alguna vez vuelve a tener caras sin pareja
-function artFor(who,mood,pose,m,b){ const A=ART[who]; if(!A) return null; const M=AMAP[who];
+function artFor(who,mood,pose,m,b){ const A=ART[who]; if(!A) return null; const M=AMAP[who]; if(!M)return null;
   if(pose==="cafe"&&(mood==="shock"||mood==="sweat")) pose="";
   let e=(pose&&M["pose:"+pose])||M[mood]||M.normal; if(typeof e==="string") e=[e];
   let a=m?(e[1]||e[0]):((b&&e[2])||e[0]);
@@ -1010,8 +1010,9 @@ function getFrame(who,mood,pose,m,b,cb){
 }
 function renderSprite(){
   if(!cur || seqOn) return;
+  if(!talk&&!typing&&!blink&&!cur.pose){ const clip=ACTA.getClip(cur.who,"idle:"+cur.mood); if(clip&&paintActaFrame(cur.who,ACTA.sample(clip,Date.now()-idleStart).frame))return; }
   getFrame(cur.who,cur.mood,cur.pose,talk,blink,(data,key)=>{
-    if(cur && key===fkey(cur.who,cur.mood,cur.pose,talk,blink)) { const c=$("spr").getContext("2d");
+    if(cur && !seqOn && key===fkey(cur.who,cur.mood,cur.pose,talk,blink)) { const c=$("spr").getContext("2d");
       $("sprite").dataset.cerca = key.includes("|cerca|cerca|") ? "1" : key.includes("|cerca|juicio|") ? "2" : "";      // sin dibujo de cerca: el CSS lo baja hasta el borde
       if(data instanceof ImageData) putIm(c,data); else { c.clearRect(0,0,256,192); c.drawImage(data,0,0,256,192); } }
   });
@@ -1029,16 +1030,40 @@ const TRANS={ testigo:{ llaves:{in:["k2","k3","k4"], out:["k7","k8"], ms:90} },
 const RAW={}; function rawImg(who,k){ const key=who+"/"+k; if(!RAW[key] && esAtlas(ART[who][k])) RAW[key]=atlasFrame(ART[who][k]);
   if(!RAW[key]){ RAW[key]=respaldoHD(new Image()); RAW[key].src=ART[who][k]; } return RAW[key]; }
 Object.keys(TRANS).forEach(w=>Object.values(TRANS[w]).forEach(t=>t.in.concat(t.out).forEach(k=>rawImg(w,k))));
-let seqTimer=null, seqOn=false, seqUntil=0;
+/* Reproduce los clips con el reloj de ACTA Engine. Se conserva la resolución, el atlas y el encuadre del motor actual. */
+const SHEET_IMAGES=new Map();
+function paintActaFrame(who,f){
+  const c=$("spr").getContext("2d");
+  let im,cc=null;
+  if(f.src){
+    if(!SHEET_IMAGES.has(f.src)){im=new Image();im.src=f.src;SHEET_IMAGES.set(f.src,im);}else im=SHEET_IMAGES.get(f.src);
+    if(!im.complete||!im.naturalWidth)return false;
+    if(f.rect[0]+f.rect[2]>im.naturalWidth||f.rect[1]+f.rect[3]>im.naturalHeight)return false;
+    c.clearRect(0,0,256,192);c.drawImage(im,...f.rect,0,0,256,192);
+    $("sprite").dataset.cerca="";return true;
+  }
+  if(!ART[who]?.[f.key])return false;
+  cc=cercaDe(who,f.key);im=cc?cercaFrame(cc):rawImg(who,f.key);
+  if(!im?.complete||("naturalWidth" in im&&!im.naturalWidth))return false;
+  $("sprite").dataset.cerca=cc?(CERCA==="cerca"?"1":"2"):"";
+  c.clearRect(0,0,256,192);c.drawImage(im,0,0,256,192);return true;
+}
+let seqTimer=null,seqOn=false,seqUntil=0,idleStart=Date.now();
+function stopSeq(){clearInterval(seqTimer);seqTimer=null;seqOn=false;seqUntil=0;}
 function playSeq(who,frames,ms){
-  clearInterval(seqTimer); seqOn=true; seqUntil=Date.now()+frames.length*ms; let i=0; const c=$("spr").getContext("2d");
-  const draw=()=>{ if(i>=frames.length){ clearInterval(seqTimer); seqOn=false; renderSprite(); return; }
-    const f=frames[i++], cc=cercaDe(who,f), im=cc?cercaFrame(cc):rawImg(who,f); if(im.complete){ c.clearRect(0,0,256,192); c.drawImage(im,0,0,256,192); } };
-  draw(); seqTimer=setInterval(draw,ms);
+  stopSeq();if(!frames.length){renderSprite();return;}
+  const clip=ACTA.normalizeClip({frames,frameDuration:ms}),start=Date.now();let last=-1;
+  seqOn=true;seqUntil=start+clip.length;
+  const draw=()=>{
+    const state=ACTA.sample(clip,Date.now()-start);
+    if(state.ended){stopSeq();renderSprite();return;}
+    if(state.index!==last&&paintActaFrame(who,state.frame)){last=state.index;if(state.frame.sound&&typeof SFX[state.frame.sound]==="function")SFX[state.frame.sound]();}
+  };
+  draw();seqTimer=setInterval(draw,16);
 }
 function drawSprite(who,mood,pose){
   const c=$("spr").getContext("2d");
-  if(!who){ cur=null; clearInterval(seqTimer); seqOn=false; c.clearRect(0,0,256,192); return; }
+  if(!who){ cur=null; stopSeq(); c.clearRect(0,0,256,192); return; }
   const T=TRANS[who]||{}, antes=cur&&cur.who===who?cur.pose:null, ahora=pose||"";
   let seq=null;
   if(ahora!==antes){
@@ -1047,8 +1072,8 @@ function drawSprite(who,mood,pose){
   }
   if(!cur||cur.who!==who){ c.clearRect(0,0,256,192);          // entra un personaje nuevo: fundido (salvo corte de cámara)
     const cv=$("spr"); cv.classList.remove("fadein"); void cv.offsetWidth; if(!drawSprite.corte) cv.classList.add("fadein"); }
-  cur={who,mood:mood||"normal",pose:pose||""}; talk=0; blink=0;
-  if(seq && !drawSprite.sinAnim) playSeq(who,seq[0],seq[1]); else { clearInterval(seqTimer); seqOn=false; renderSprite(); }
+  cur={who,mood:mood||"normal",pose:pose||""}; talk=0; blink=0; idleStart=Date.now();
+  if(seq && !drawSprite.sinAnim) playSeq(who,seq[0],seq[1]); else { stopSeq(); renderSprite(); }
   getFrame(who,cur.mood,cur.pose,1,0); getFrame(who,cur.mood,cur.pose,0,1);
 }
 function setTalk(v){ v=v?1:0; if(!cur||talk===v) return; talk=v; renderSprite(); }
@@ -1058,6 +1083,7 @@ Object.keys(AMAP).forEach(who=>Object.keys(AMAP[who]).forEach(k=>{
   else { getFrame(who,k,"",0,0); getFrame(who,k,"",1,0); getFrame(who,k,"",0,1); }
 }));
 setInterval(()=>{ if(!cur||blink) return; blink=1; renderSprite(); setTimeout(()=>{ blink=0; renderSprite(); },140); },3400);
+setInterval(()=>{if(cur&&!seqOn&&!typing&&!talk&&!blink&&!cur.pose&&ACTA.getClip(cur.who,"idle:"+cur.mood))renderSprite();},60);
 
 /* entradas */
 $("box").onclick=()=>{ if(mode==="dialog"){ verdict.clear&&$("verdict").style.display==="flex"&&!busy&&verdict.clear(); advance(); } else if(mode==="cross"||mode==="direct"){ if(typing) typeText.finish(); else if(typeText.pending&&!busy) typeText.pending(); } };

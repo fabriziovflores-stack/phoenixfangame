@@ -9,7 +9,7 @@
    Marcas en los textos: [r]palabra[/r] = rojo. Un texto que empieza con "(" es pensamiento.
    ===================================================================== */
 
-CASOS.caso1 = (()=>{
+ACTA.registerCase("caso1", (()=>{
 const CHARS = {
   ines:    {name:"Justo",          skin:"#f0c39d", hair:"#3b2416", suit:"#1f3a6b", accent:"#e6c34a", style:"long",  voice:820, pos:"defensa"},
   chayo:   {name:"Chayo",          skin:"#f0c8a8", hair:"#6a3a22", suit:"#9a2a38", accent:"#f2a0b0", style:"long",  voice:980, pos:"defensa"},
@@ -409,4 +409,4 @@ return {titulo:"Caída final", numero:1, guardado:3,
   intro:"Noche de lucha libre en un gimnasio de barrio. En el intermedio, la estrella de la liga aparece muerta. Y un novato con el cinturón en la mano.",
   FISCAL:"fallas", CHARS, EVIDENCE, EV0, EVIMG, EVX, PROFILES, WRONG, FISCAL_PRESS, CROSS, OBJ_REASONS, DIRECT, DIRECT_LINES, SCRIPT,
   BGLABELS:{}};
-})();
+})());

@@ -4,7 +4,7 @@
    Diseño completo (la verdad, pistas, giros): docs/caso2-diseno.md
    Mismo formato que el Caso 1, más INV (investigación) y {cmd:"card"} (tarjetas de día).
    ===================================================================== */
-CASOS.caso2 = (()=>{
+ACTA.registerCase("caso2", (()=>{
 
 const CHARS = {
   ines:   {name:"Justo",          skin:"#f0c39d", hair:"#3b2416", suit:"#1f3a6b", accent:"#e6c34a", style:"long",  voice:820, pos:"defensa"},
@@ -1774,4 +1774,4 @@ const SCRIPT = [
 return {titulo:"Dos disparos en Cerro Concepción", numero:2,
   intro:"Dos disparos en la misma noche. Un mochilero dormido. Y Chayo en el hospital: esta vez, Justo está solo. (Borrador jugable.)",
   CHARS, BGLABELS, EVIDENCE, EVIMG, EVX, PROFILES, INV, CROSS, DIRECT, SCRIPT};
-})();
+})());
