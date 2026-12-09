@@ -29,6 +29,21 @@ CAMBIADOS = {"chayo": ["smug"], "fiscal": ["cross"]}
 BOCA = {"aurelio": (64, 127), "barbara": (52, 128), "chayo": (81, 137), "eduardo": (51, 122), "ines": (61, 104), "jueza": (81, 130),
         "malva": (51, 129), "rocky": (48, 128), "tadeo": (54, 128), "testigo": (45, 120), "tomas": (64, 123), "zoila": (70, 129), "fallas": (56, 152),
         "chispita": (82, 130), "tito": (94, 137), "plateado": (47, 140)}
+# personajes hechos con herramientas/hoja.py (BOCA=entero): NO se les recorta la boca aquí; el recorte fijo dejaba la mandíbula quieta
+HOJA_PY = {"fallas", "chispita", "tito", "plateado"}
+def contorno(a, vis):
+    """Borde limpio como el de Justo (personajes de HOJA_PY): se saca el pixel del borde (restos del fondo verde,
+    grisáceos y sueltos) y se dibuja un contorno de 1 pixel con el color de adentro oscurecido."""
+    import cv2
+    m = vis.astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))      # quita pelitos sueltos
+    dentro = cv2.erode(m, np.ones((3, 3), np.uint8)).astype(bool)
+    borde = cv2.dilate(dentro.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & ~dentro
+    col = a[..., :3].copy(); col[~dentro] = 0
+    suma = cv2.blur(col.astype(np.float32), (3, 3)); n = cv2.blur(dentro.astype(np.float32), (3, 3))[..., None]
+    vecino = suma / np.maximum(n, 1e-3)
+    a = a.copy(); a[borde, :3] = (vecino[borde] * .28).astype(np.int32)
+    return a, dentro | borde
 MODO = sys.argv[1] if len(sys.argv) > 1 else "cerca"
 if MODO == "ambos":
     import subprocess
@@ -66,6 +81,7 @@ for quien, cuadros in sorted(HD.items()):
         a = np.array(grande.resize((W, H), Image.LANCZOS)).astype(np.int32)
         a = np.clip(a, 0, 255)
         vis = a[..., 3] > 140
+        if quien in HOJA_PY: a, vis = contorno(a, vis)
         a[..., :3] &= 0xF8; a[..., 3] = np.where(vis, 255, 0); a[~vis] = 0
         sp = Image.fromarray(a.astype(np.uint8), "RGBA")
         pant = Image.new("RGBA", (256, 192))
@@ -85,6 +101,7 @@ for quien, cuadros in sorted(HD.items()):
         if quien == "fiscal": return (65, 130) if k.startswith("frente_") else (61, 136)
         return BOCA.get(quien, (60, 128))
     for t, c in pares.items():
+        if quien in HOJA_PY: break                         # hechos con herramientas/hoja.py: el cuadro de boca abierta ya viene completo y calzado
         if not c or c not in pant_de: continue
         A, B = lleno(c), lleno(t)
         ry, rx = ref_boca(c); ry, rx = round(dy + ry * ESCALA), round(px + rx * ESCALA)

@@ -917,13 +917,10 @@ const AMAP={
   tito:{normal:["base","talk"],smile:["happy","happyTalk"],happy:["happy","happyTalk"],proud:["proud","proudTalk"],smug:["proud","proudTalk"],sweat:["sweat","sweatTalk"],worried:["sweat","sweatTalk"],
          shock:["shock","shockTalk"],down:["sad","sadTalk"],sad:["sad","sadTalk"],cry:["cry","cryTalk"],think:["think","thinkTalk"]},
   plateado:{normal:["base","talk"],smug:["base","talk"],drama:["drama","dramaTalk"],shock:["shock","shockTalk"],down:["down","downTalk"]},
-  fallas:{normal:["v2altivo","v2altivoTalk"],serious:["v2serio","v2serioTalk"],angry:["v2furioso","v2furiosoTalk"],   // v2* = hojas fallas-v2-a/b.webp (herramientas/hoja.py)
-         smug:["cross","crossTalk"],disdain:["cross","crossTalk"],
-         proud:["tie","tieTalk"],laugh:["v2risa","v2risaTalk"],think:["think","think"],shock:["v2shock","v2shockTalk"],sweat:["v2nervioso","v2nerviosoTalk"],glare:["v2serio","v2serioTalk"],
-         lecture:["lecture","lecture"],glasses:["v2lentes","v2lentesTalk"],down:["v2serio","v2serioTalk"],derrota:["v2derrota","v2derrotaTalk"],
-         "pose:point":["point","point"],"pose:alto":["stop","stop"],"pose:corbata":["tie","tieTalk"],"pose:dedo":["lecture","lecture"],"pose:lentes":["v2lentes","v2lentesTalk"],
-         "pose:cuff":["tie","tieTalk"],"pose:pelo":["glasses","glasses"],
-         c1:["corbata1","corbata1"],c2:["corbata2","corbata2"],c3:["corbata3","corbata3"],c4:["corbata4","corbata4"],c5:["corbata5","corbata5"],c6:["corbata6","corbata6"],c7:["corbata7","corbata7"],c8:["corbata8","corbata8"]},
+  fallas:{normal:["v2altivo","v2altivoTalk"],smug:["v2altivo","v2altivoTalk"],disdain:["v2altivo","v2altivoTalk"],proud:["v2altivo","v2altivoTalk"],lecture:["v2altivo","v2altivoTalk"],   // solo las hojas fallas-v2-a/b.webp (herramientas/hoja.py, BOCA=entero)
+         serious:["v2serio","v2serioTalk"],glare:["v2serio","v2serioTalk"],down:["v2serio","v2serioTalk"],think:["v2serio","v2serioTalk"],sweat:["v2nervioso","v2nerviosoTalk"],angry:["v2furioso","v2furiosoTalk"],
+         shock:["v2shock","v2shockTalk"],glasses:["v2lentes","v2lentesTalk"],laugh:["v2risa","v2risaTalk"],derrota:["v2derrota","v2derrotaTalk"],
+         "pose:point":["v2serio","v2serioTalk"],"pose:alto":["v2furioso","v2furiosoTalk"],"pose:corbata":["v2altivo","v2altivoTalk"],"pose:cuff":["v2altivo","v2altivoTalk"],"pose:dedo":["v2altivo","v2altivoTalk"],"pose:lentes":["v2lentes","v2lentesTalk"],"pose:pelo":["v2lentes","v2lentesTalk"]},
   zoila:{normal:["base","talk"],smug:["smug","smugTalk"],smile:["happy","happyTalk"],sweat:["sweat","sweatTalk"],shock:["shock","shockTalk"],think:["think","thinkTalk"],serious:["serious","seriousTalk"],angry:["indignant","indignantTalk"]},
 };
 /* Caras sin pareja de boca (solo reacción): al empezar la línea se ven un momento y luego el personaje
@@ -939,7 +936,7 @@ const SPR={}; let cur=null, talk=0, blink=0, canTalk=false;
 
 /* Si una imagen HD no existe, se usa la normal (nunca queda un personaje o fondo en blanco) */
 /* Cuadros HD: se recortan de la hoja de cada personaje (una imagen por personaje) a un lienzo de 512×384 */
-const ATL={}, ATF={}, VER_PEQ="?v=3";   // hojas en .webp (herramientas/webp.py); subir VER_PEQ al rehacer las hojas chicas (peq_atlas.py y luego webp.py)
+const ATL={}, ATF={}, VER_PEQ="?v=4";   // hojas en .webp (herramientas/webp.py); subir VER_PEQ al rehacer las hojas chicas (peq_atlas.py y luego webp.py)
 const esAtlas=ref=>/^(atlas|peq):/.test(String(ref));
 function atlasFrame(ref){
   if(ATF[ref]) return ATF[ref];
@@ -961,7 +958,7 @@ let CERCA="";
 function atlasGrande(){ return CERCA==="cerca" ? (typeof CERCA_ATLAS!=="undefined" ? CERCA_ATLAS : null) : CERCA==="juicio" ? (typeof JUICIO_ATLAS!=="undefined" ? JUICIO_ATLAS : null) : null; }
 function cercaDe(who,a){ const A=atlasGrande(); return A && a && A[who] && A[who][a] ? CERCA+"/"+who+"/"+a : null; }
 /* Dibujo de cerca: se recorta de la hoja del personaje a un lienzo de 256×192 (ya viene en su lugar de la pantalla) */
-const CHO={}, CHF={}, VER_GRANDE="?v=6";   // hojas en .webp: subir al rehacer las hojas grandes (cerca.py y luego herramientas/webp.py)
+const CHO={}, CHF={}, VER_GRANDE="?v=7";   // hojas en .webp: subir al rehacer las hojas grandes (cerca.py y luego herramientas/webp.py)
 function cercaFrame(ref){
   if(CHF[ref]) return CHF[ref];
   const [modo,w,k]=ref.split("/"), r=(modo==="cerca"?CERCA_ATLAS:JUICIO_ATLAS)[w][k], c=document.createElement("canvas"), hw=modo+"/"+w;
