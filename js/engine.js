@@ -31,6 +31,7 @@ function setScene(pos, who, mood, pose, yaVisto){
   // fuera del juzgado (sin mueble delante) el personaje sale más cerca, como en Phoenix: llena la pantalla y el borde de abajo
   // corta el cuerpo (los dibujos llegan solo a la cintura; sin esto se veía el corte flotando en medio del lugar)
   st.classList.toggle("cerca", !!G.pos && !DESKIMG[G.pos] && !["negro","rayos"].includes(G.pos));
+  CERCA=st.classList.contains("cerca");                    // usa los dibujos de cerca (assets/cerca, herramientas/cerca.py)
   vidaVisible();
   const sp=$("sprite");
   if(who===undefined) return;
@@ -872,13 +873,28 @@ const off=document.createElement("canvas"); off.width=1024; off.height=768;
 const imTmp=document.createElement("canvas"); imTmp.width=256; imTmp.height=192;
 function putIm(c,data){ if(!HD) return c.putImageData(data,0,0); imTmp.getContext("2d").putImageData(data,0,0);
   c.clearRect(0,0,256,192); c.imageSmoothingEnabled=false; c.drawImage(imTmp,0,0,256,192); c.imageSmoothingEnabled=true; }
-function fkey(who,mood,pose,m,b){ const a=artFor(who,mood,pose,m,b); return a ? who+"|art|"+a : [who,mood,pose,G.nocap,m,b].join("|"); }
+let CERCA=false;
+function cercaDe(who,a){ return CERCA && a && typeof CERCA_ATLAS!=="undefined" && CERCA_ATLAS[who] && CERCA_ATLAS[who][a] ? who+"/"+a : null; }
+/* Dibujo de cerca: se recorta de la hoja del personaje a un lienzo de 256×192 (ya viene en su lugar de la pantalla) */
+const CHO={}, CHF={};
+function cercaFrame(ref){
+  if(CHF[ref]) return CHF[ref];
+  const [w,k]=ref.split("/"), r=CERCA_ATLAS[w][k], c=document.createElement("canvas");
+  c.width=256; c.height=192; c.complete=false; c.listos=[]; CHF[ref]=c;
+  if(!CHO[w]){ CHO[w]=new Image(); CHO[w].src="assets/cerca/"+w+".png"; }
+  const im=CHO[w], pinta=()=>{ c.getContext("2d").drawImage(im,r[0],r[1],r[2],r[3],r[4],r[5],r[2],r[3]); c.complete=true; c.listos.forEach(f=>f()); c.listos=[]; };
+  if(im.complete&&im.naturalWidth) pinta(); else im.addEventListener("load",pinta);
+  return c;
+}
+function fkey(who,mood,pose,m,b){ const a=artFor(who,mood,pose,m,b); if(cercaDe(who,a)) return who+"|cerca|"+a; return a ? who+"|art|"+a : [who,mood,pose,G.nocap,m,b].join("|"); }
 function getFrame(who,mood,pose,m,b,cb){
   const key=fkey(who,mood,pose,m,b);
   let ent=SPR[key];
   if(ent){ if(ent.data){ cb&&cb(ent.data,key); } else if(cb) ent.cbs.push(cb); return; }
   ent=SPR[key]={data:null,cbs:cb?[cb]:[]};
   const art=artFor(who,mood,pose,m,b);
+  if(key.includes("|cerca|")){ const c=cercaFrame(cercaDe(who,art)), fin=()=>{ ent.data=c; ent.cbs.forEach(f=>f(c,key)); ent.cbs=[]; };
+    if(c.complete) fin(); else c.listos.push(fin); return; }
   if(art && String(ART[who][art]).startsWith("atlas:")){
     const c=atlasFrame(ART[who][art]), fin=()=>{ ent.data=c; ent.cbs.forEach(f=>f(c,key)); ent.cbs=[]; };
     if(c.complete) fin(); else c.listos.push(fin); return;
@@ -903,6 +919,7 @@ function renderSprite(){
   if(!cur || seqOn) return;
   getFrame(cur.who,cur.mood,cur.pose,talk,blink,(data,key)=>{
     if(cur && key===fkey(cur.who,cur.mood,cur.pose,talk,blink)) { const c=$("spr").getContext("2d");
+      $("sprite").dataset.cerca = key.includes("|cerca|") ? "1" : "";      // sin dibujo de cerca: el CSS lo baja hasta el borde
       if(data instanceof ImageData) putIm(c,data); else { c.clearRect(0,0,256,192); c.drawImage(data,0,0,256,192); } }
   });
 }
@@ -922,7 +939,7 @@ let seqTimer=null, seqOn=false, seqUntil=0;
 function playSeq(who,frames,ms){
   clearInterval(seqTimer); seqOn=true; seqUntil=Date.now()+frames.length*ms; let i=0; const c=$("spr").getContext("2d");
   const draw=()=>{ if(i>=frames.length){ clearInterval(seqTimer); seqOn=false; renderSprite(); return; }
-    const im=rawImg(who,frames[i++]); if(im.complete){ c.clearRect(0,0,256,192); c.drawImage(im,0,0,256,192); } };
+    const f=frames[i++], cc=cercaDe(who,f), im=cc?cercaFrame(cc):rawImg(who,f); if(im.complete){ c.clearRect(0,0,256,192); c.drawImage(im,0,0,256,192); } };
   draw(); seqTimer=setInterval(draw,ms);
 }
 function drawSprite(who,mood,pose){

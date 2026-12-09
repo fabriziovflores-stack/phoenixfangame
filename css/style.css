@@ -16,9 +16,9 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pix
 #sprite{position:absolute;bottom:0;height:100%;width:100%;left:50%;transform:translateX(-50%)}
 #sprite canvas{width:100%;height:100%;display:block}
 #sprite.flip canvas{transform:scaleX(-1)}
-/* fuera del juzgado: el personaje baja hasta que el corte de su dibujo queda en el borde de abajo (sin agrandar: píxeles nítidos) */
-#stage.cerca #sprite canvas{transform:translateY(var(--baja,30%))}
-#stage.cerca #sprite.flip canvas{transform:translateY(var(--baja,30%)) scaleX(-1)}
+/* fuera del juzgado se usan los dibujos de cerca (assets/cerca). Si un cuadro no tiene, se baja el normal hasta el borde */
+#stage.cerca #sprite:not([data-cerca="1"]) canvas{transform:translateY(var(--baja,30%))}
+#stage.cerca #sprite.flip:not([data-cerca="1"]) canvas{transform:translateY(var(--baja,30%)) scaleX(-1)}
 #stage.cerca #sprite[data-who=aurelio]{--baja:30.2%}
 #stage.cerca #sprite[data-who=barbara]{--baja:30.2%}
 #stage.cerca #sprite[data-who=chayo]{--baja:13.5%}
