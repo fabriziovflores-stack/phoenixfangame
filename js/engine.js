@@ -63,9 +63,29 @@ function parseText(t){
   }
   return out;
 }
+/* Si una frase no cabe en los tres renglones del cuadro (letra al tamaño real de la DS), se parte en dos cuadros:
+   se corta en el último punto (o «!», «?», «…») que deje caber la primera parte; si no hay, en una coma; si no, en un espacio.
+   El jugador toca para ver la continuación, como en la DS. */
+function cabe(el,t){ el.textContent=plainText(t); return !(el.clientHeight>0 && el.scrollHeight>el.clientHeight+1); }
+function partirFrase(el,t){
+  if(cabe(el,t)) return null;
+  for(const re of [/[.!?…»)]\s+/g, /[,:;]\s+/g, /\s+/g]){
+    let mejor=-1, m; re.lastIndex=0;
+    while((m=re.exec(t))){ const corte=m.index+m[0].length; if(corte<t.length && cabe(el,t.slice(0,corte))) mejor=corte; }
+    if(mejor>0){
+      let a=t.slice(0,mejor).replace(/\s+$/,""), b=t.slice(mejor);
+      if(a.lastIndexOf("[r]")>a.lastIndexOf("[/r]")){ a+="[/r]"; b="[r]"+b; }   // un rojo que sigue en el cuadro siguiente
+      return [a,b];
+    }
+  }
+  return null;
+}
 function typeText(t, style, voice, done){
-  const el=$("text"); el.className=style||""; el.innerHTML="";
-  const all=parseText(t), chars=all.filter(c=>!c.ctl); el.style.fontSize=""; el.textContent=plainText(t); if(el.scrollHeight>el.clientHeight+2) el.style.fontSize="3.6cqw"; el.innerHTML=""; let i=0, span=null, spanCls=null; typing=true; $("next").classList.remove("on");
+  const el=$("text"); el.className=style||""; el.innerHTML=""; el.style.fontSize=""; typeText.pending=null;
+  const partes=partirFrase(el,t);
+  if(partes){ t=partes[0]; const fin=done;
+    done=()=>{ $("next").classList.add("on"); typeText.pending=()=>{ typeText.pending=null; typeText(partes[1], style, voice, fin); }; }; }
+  const all=parseText(t), chars=all.filter(c=>!c.ctl); el.innerHTML=""; let i=0, span=null, spanCls=null; typing=true; $("next").classList.remove("on");
   clearTimeout(tTimer);
   const ctlAt={}; let k=0; all.forEach(c=>{ if(c.ctl) (ctlAt[k]=ctlAt[k]||[]).push(c.ctl); else k++; });
   const runCtl=(c,quiet)=>{
@@ -197,6 +217,7 @@ function play(lines, done){ let i=0; const nx=()=>{ if(i>=lines.length){ done&&d
 function advance(){
   if(busy) return;
   if(typing){ typeText.finish(); return; }
+  if(typeText.pending){ typeText.pending(); return; }          // la frase sigue en el cuadro siguiente
   if(mode==="dialog" && waiting){ const w=waiting; waiting=null; w(); }
 }
 function showBubble(kind, then){
@@ -918,7 +939,7 @@ Object.keys(AMAP).forEach(who=>Object.keys(AMAP[who]).forEach(k=>{
 setInterval(()=>{ if(!cur||blink) return; blink=1; renderSprite(); setTimeout(()=>{ blink=0; renderSprite(); },140); },3400);
 
 /* entradas */
-$("box").onclick=()=>{ if(mode==="dialog"){ verdict.clear&&$("verdict").style.display==="flex"&&!busy&&verdict.clear(); advance(); } else if((mode==="cross"||mode==="direct")&&typing) typeText.finish(); };
+$("box").onclick=()=>{ if(mode==="dialog"){ verdict.clear&&$("verdict").style.display==="flex"&&!busy&&verdict.clear(); advance(); } else if(mode==="cross"||mode==="direct"){ if(typing) typeText.finish(); else if(typeText.pending&&!busy) typeText.pending(); } };
 $("recBtn").onclick=()=>{ if(busy) return; if(mode==="cross") openRecord("pruebas"); else if(mode==="present") openRecord(X.prompt.tab,X.prompt.prompt); else openRecord(); };
 $("muteBtn").onclick=()=>{ muted=!muted; if(master) master.gain.value=muted?0:.8; musicEls.forEach(m=>m.muted=muted); $("muteBtn").textContent=muted?"🔇":"🔊"; };
 document.addEventListener("keydown",e=>{

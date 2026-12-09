@@ -42,10 +42,11 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pix
 #health i.hit{animation:hit .5s steps(4)}
 @keyframes hit{0%,100%{transform:scale(1)}30%{transform:scale(1.7);filter:brightness(2)}}
 
-#box{position:absolute;left:0;right:0;bottom:0;height:33%;z-index:5;background:rgba(8,14,44,.86);border-top:.8cqw solid #e0e8f8;box-shadow:inset 0 .8cqw 0 #3050b8;padding:2.6cqw 3cqw 1cqw;cursor:pointer;display:flex}
-#name{position:absolute;bottom:100%;left:0;background:#2040c0;border:.7cqw solid #e0e8f8;border-bottom:none;border-left:none;padding:.3cqw 2.6cqw .1cqw;font-size:4.2cqw;font-weight:700}
+/* Cuadro de diálogo como en la DS: negro translúcido, borde blanco redondeado, letra de 16 px de la pantalla (1 cuadradito de la letra = 1 píxel) */
+#box{position:absolute;left:.8cqw;right:.8cqw;bottom:.8cqw;height:31.5%;z-index:5;background:rgba(0,0,0,.62);border:.8cqw solid #f0f0f0;border-radius:2cqw;box-shadow:0 0 0 .4cqw rgba(0,0,0,.55),inset 0 0 0 .4cqw rgba(0,0,0,.35);padding:2.2cqw 3.2cqw 0;cursor:pointer;display:flex}
+#name{position:absolute;bottom:calc(100% - .4cqw);left:1.2cqw;background:linear-gradient(#5078d0,#2a4aa8);border:.8cqw solid #f0f0f0;border-radius:1.6cqw 1.6cqw 0 0;padding:.4cqw 2.4cqw .2cqw;font-size:6.25cqw;line-height:1;text-shadow:.4cqw .4cqw 0 rgba(0,0,0,.45)}
 #name:empty{display:none}
-#text{flex:1;font-size:4.3cqw;line-height:1.22;overflow:hidden;white-space:pre-wrap;word-spacing:-.15em}
+#text{flex:1;font-size:6.25cqw;line-height:1;overflow:hidden;white-space:pre-wrap;word-spacing:-.125em;text-shadow:.4cqw .4cqw 0 rgba(0,0,0,.5)}
 #text .r{color:#f86838;font-weight:700}
 #text.think{color:var(--blue)}
 #text.cross{color:var(--green)}
