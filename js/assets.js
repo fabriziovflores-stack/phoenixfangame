@@ -30,7 +30,6 @@ const BGIMG={lobby:"assets/fondos/lobby.png?v=2",defensa:"assets/fondos/defensa.
 const DESKIMG={defensa:"assets/muebles/defensa.png?v=3",fiscalia:"assets/muebles/fiscalia.png?v=3",estrado:"assets/muebles/estrado.png?v=2",juez:"assets/muebles/juez.png",locutorio:"assets/muebles/locutorio.png?v=2"};
 
 /* Precarga de todas las ilustraciones (así los cortes de cámara son instantáneos) */
-Object.values(ART).forEach(a=>Object.values(a).forEach(src=>{ new Image().src=src; }));
 
 /* Blip de los diálogos (creado por el dueño). Cada personaje lo oye con su tono (voice en CHARS). */
 const BLIP_FILE = "assets/sonidos/blip.mp3";
@@ -90,3 +89,6 @@ if(HD){
   if(typeof HD_ATLAS!=="undefined") Object.keys(ART).forEach(w=>{ if(HD_ATLAS[w]) Object.keys(ART[w]).forEach(k=>{ if(HD_ATLAS[w][k]) ART[w][k]="atlas:"+w+"/"+k; }); });
   [BGIMG, DESKIMG].forEach(m=>Object.keys(m).forEach(k=>{ m[k]=hdSrc(m[k]); }));
 }
+/* Modo normal: los cuadros chicos están juntos en una hoja por personaje (assets/personajes/atlas/, índice en assets/personajes/atlas.js) */
+else if(typeof PEQ_ATLAS!=="undefined") Object.keys(ART).forEach(w=>{ if(PEQ_ATLAS[w]) Object.keys(ART[w]).forEach(k=>{ if(PEQ_ATLAS[w][k]) ART[w][k]="peq:"+w+"/"+k; }); });
+Object.values(ART).forEach(a=>Object.values(a).forEach(src=>{ if(!/^(atlas|peq):/.test(src)) new Image().src=src; }));   // precarga (lo que está en hojas se carga con su hoja)

@@ -877,13 +877,14 @@ const SPR={}; let cur=null, talk=0, blink=0, canTalk=false;
 
 /* Si una imagen HD no existe, se usa la normal (nunca queda un personaje o fondo en blanco) */
 /* Cuadros HD: se recortan de la hoja de cada personaje (una imagen por personaje) a un lienzo de 512×384 */
-const ATL={}, ATF={};
+const ATL={}, ATF={}, VER_PEQ="?v=1";   // subir VER_PEQ al rehacer las hojas chicas (herramientas/peq_atlas.py)
+const esAtlas=ref=>/^(atlas|peq):/.test(String(ref));
 function atlasFrame(ref){
   if(ATF[ref]) return ATF[ref];
-  const [w,k]=ref.slice(6).split("/"), r=HD_ATLAS[w][k], c=document.createElement("canvas");
-  c.width=512; c.height=384; c.complete=false; c.listos=[]; ATF[ref]=c;
-  if(!ATL[w]){ ATL[w]=new Image(); ATL[w].src="assets/hd/atlas/"+w+".png"; }
-  const im=ATL[w], pinta=()=>{ c.getContext("2d").drawImage(im,r[0],r[1],r[2],r[3],r[4],r[5],r[2],r[3]); c.complete=true; c.listos.forEach(f=>f()); c.listos=[]; };
+  const peq=ref.startsWith("peq:"), [w,k]=ref.slice(peq?4:6).split("/"), r=(peq?PEQ_ATLAS:HD_ATLAS)[w][k], c=document.createElement("canvas"), hw=(peq?"p/":"h/")+w;
+  c.width=peq?256:512; c.height=peq?192:384; c.complete=false; c.listos=[]; ATF[ref]=c;
+  if(!ATL[hw]){ ATL[hw]=new Image(); ATL[hw].src=peq ? "assets/personajes/atlas/"+w+".png"+VER_PEQ : "assets/hd/atlas/"+w+".png"; }
+  const im=ATL[hw], pinta=()=>{ c.getContext("2d").drawImage(im,r[0],r[1],r[2],r[3],r[4],r[5],r[2],r[3]); c.complete=true; c.listos.forEach(f=>f()); c.listos=[]; };
   if(im.complete&&im.naturalWidth) pinta(); else im.addEventListener("load",pinta);
   return c;
 }
@@ -917,7 +918,7 @@ function getFrame(who,mood,pose,m,b,cb){
   const art=artFor(who,mood,pose,m,b);
   if(key.includes("|cerca|")){ const c=cercaFrame(cercaDe(who,art)), fin=()=>{ ent.data=c; ent.cbs.forEach(f=>f(c,key)); ent.cbs=[]; };
     if(c.complete) fin(); else c.listos.push(fin); return; }
-  if(art && String(ART[who][art]).startsWith("atlas:")){
+  if(art && esAtlas(ART[who][art])){
     const c=atlasFrame(ART[who][art]), fin=()=>{ ent.data=c; ent.cbs.forEach(f=>f(c,key)); ent.cbs=[]; };
     if(c.complete) fin(); else c.listos.push(fin); return;
   }
@@ -954,7 +955,7 @@ const TRANS={ testigo:{ llaves:{in:["k2","k3","k4"], out:["k7","k8"], ms:90} },
   point:{in:["ap2","ap3","ap4","ap5","ap6","ap7","ap8"], out:["ap12","ap13","ap14","ap15","ap16"], ms:45},
   papel:{in:["ld1","ld2","ld3","ld4"], out:["ld4","ld3","ld2","ld1"], ms:170},
   papelThink:{in:["ld1","ld2","ld3","ld4"], out:["ld4","ld3","ld2","ld1"], ms:170} }};
-const RAW={}; function rawImg(who,k){ const key=who+"/"+k; if(!RAW[key] && String(ART[who][k]).startsWith("atlas:")) RAW[key]=atlasFrame(ART[who][k]);
+const RAW={}; function rawImg(who,k){ const key=who+"/"+k; if(!RAW[key] && esAtlas(ART[who][k])) RAW[key]=atlasFrame(ART[who][k]);
   if(!RAW[key]){ RAW[key]=respaldoHD(new Image()); RAW[key].src=ART[who][k]; } return RAW[key]; }
 Object.keys(TRANS).forEach(w=>Object.values(TRANS[w]).forEach(t=>t.in.concat(t.out).forEach(k=>rawImg(w,k))));
 let seqTimer=null, seqOn=false, seqUntil=0;
