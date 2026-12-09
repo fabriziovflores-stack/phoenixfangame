@@ -25,7 +25,9 @@ def guarda(a, ruta, espejo=False):
 for size, base in [((256, 192), OUT), ((512, 384), OUT + "/hd")]:
     if os.path.exists(SRC + "defensa-fondo.jpg"):
         d = fondo("defensa-fondo.jpg", size); guarda(d, f"{base}/fondos/defensa.png"); guarda(d, f"{base}/fondos/fiscalia.png", True)
-    if os.path.exists(SRC + "defensa-mesa-dibujada.png"):        # dibujada con herramientas/mesa_juzgado.py (solo el borde, como en Phoenix)
+    if os.path.exists(SRC + "defensa-mesa.jpg"):                 # la del dueño (solo el borde, como en Phoenix)
+        m = mueble("defensa-mesa.jpg", size); guarda(m, f"{base}/muebles/defensa.png"); guarda(m, f"{base}/muebles/fiscalia.png", True)
+    elif os.path.exists(SRC + "defensa-mesa-dibujada.png"):        # dibujada con herramientas/mesa_juzgado.py (solo el borde, como en Phoenix)
         m = np.array(Image.open(SRC + "defensa-mesa-dibujada.png").resize(size, Image.LANCZOS)).astype(np.int32); m[..., 3] = np.where(m[..., 3] > 128, 255, 0); guarda(m, f"{base}/muebles/defensa.png"); guarda(m, f"{base}/muebles/fiscalia.png", True)
     if os.path.exists(SRC + "estrado-fondo.jpg"): guarda(fondo("estrado-fondo.jpg", size), f"{base}/fondos/estrado.png")
     if os.path.exists(SRC + "estrado-mueble.jpg"): guarda(mueble("estrado-mueble.jpg", size), f"{base}/muebles/estrado.png")
