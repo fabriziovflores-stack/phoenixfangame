@@ -279,6 +279,32 @@ function run(){
   const st=SCRIPT[pc++]; if(!st) return;
   if(st.cmd) CMD[st.cmd](st, run); else say(st, run);
 }
+/* Mazo de la jueza: primer plano del mazo golpeando la base, tres veces (dibujo vectorial, 256×192) */
+const GAVEL_SVG=`<svg viewBox="0 0 256 192" preserveAspectRatio="xMidYMid slice"><defs>
+  <radialGradient id="gvBg" cx="50%" cy="55%" r="70%"><stop offset="0" stop-color="#6a2418"/><stop offset=".6" stop-color="#3a120c"/><stop offset="1" stop-color="#1c0806"/></radialGradient>
+  <linearGradient id="gvWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8823e"/><stop offset=".35" stop-color="#9a5a26"/><stop offset="1" stop-color="#5a2e12"/></linearGradient>
+  <linearGradient id="gvHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d89a52"/><stop offset=".3" stop-color="#a8642c"/><stop offset=".75" stop-color="#6e3a16"/><stop offset="1" stop-color="#4a2410"/></linearGradient>
+  <linearGradient id="gvGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".4" stop-color="#e8b840"/><stop offset="1" stop-color="#8a5a10"/></linearGradient>
+  <linearGradient id="gvTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b87038"/><stop offset="1" stop-color="#8a4c20"/></linearGradient></defs>
+  <rect width="256" height="192" fill="url(#gvBg)"/>
+  <g opacity=".22" stroke="#000" stroke-width="2">${[16,48,80,112,144,176,208,240].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="192"/>`).join("")}</g>
+  <ellipse cx="128" cy="176" rx="84" ry="10" fill="#000" opacity=".45"/>
+  <path d="M66 150 v16 a62 12 0 0 0 124 0 v-16 z" fill="url(#gvWood)"/>
+  <ellipse cx="128" cy="150" rx="62" ry="12" fill="url(#gvTop)"/>
+  <ellipse cx="128" cy="150" rx="48" ry="8.5" fill="none" stroke="#6a3612" stroke-width="1.2" opacity=".7"/>
+  <path d="M70 158 a58 9 0 0 0 116 0" fill="none" stroke="#e0a060" stroke-width="1" opacity=".5"/>
+  <g class="gvBurst" stroke="#fff6c8" stroke-width="3" stroke-linecap="round">
+    <line x1="60" y1="140" x2="40" y2="128"/><line x1="64" y1="130" x2="52" y2="108"/><line x1="196" y1="140" x2="216" y2="128"/><line x1="192" y1="130" x2="204" y2="108"/><line x1="128" y1="98" x2="128" y2="80"/></g>
+  <g class="gvHam">
+    <rect x="140" y="115" width="104" height="11" rx="5" fill="url(#gvHead)" stroke="#3a1a08" stroke-width="1.5"/>
+    <rect x="232" y="113.5" width="14" height="14" rx="6" fill="url(#gvHead)" stroke="#3a1a08" stroke-width="1.5"/>
+    <rect x="142" y="117" width="100" height="2.5" rx="1" fill="#f0b878" opacity=".6"/>
+    <rect x="88" y="100" width="64" height="42" rx="9" fill="url(#gvHead)" stroke="#3a1a08" stroke-width="2"/>
+    <rect x="82" y="102" width="10" height="38" rx="4" fill="url(#gvHead)" stroke="#3a1a08" stroke-width="2"/>
+    <rect x="148" y="102" width="10" height="38" rx="4" fill="url(#gvHead)" stroke="#3a1a08" stroke-width="2"/>
+    <rect x="94" y="99" width="7" height="44" fill="url(#gvGold)" stroke="#5a3a08" stroke-width="1"/>
+    <rect x="139" y="99" width="7" height="44" fill="url(#gvGold)" stroke="#5a3a08" stroke-width="1"/>
+    <rect x="104" y="104" width="32" height="5" rx="2" fill="#f4c890" opacity=".55"/></g></svg>`;
 const CMD = {
   music(st,done){ music(st.track); done(); },
   location(st,done){
@@ -287,8 +313,7 @@ const CMD = {
   },
   gavel(st,done){
     const o=$("gavel"); o.style.display="flex"; busy=true;
-    o.innerHTML=`<svg viewBox="0 0 400 260"><rect x="110" y="200" width="180" height="40" rx="8" fill="#6b4224"/><rect x="130" y="190" width="140" height="16" rx="6" fill="#8a5a30"/>
-      <g id="hammer"><rect x="236" y="40" width="14" height="150" rx="6" fill="#8a5a30" transform="rotate(-50 240 40)"/><rect x="150" y="120" width="110" height="48" rx="10" fill="#5a3418" transform="rotate(-50 240 40)"/></g></svg>`;
+    o.innerHTML=GAVEL_SVG;
     $("name").textContent=""; $("text").textContent=""; mode="loc"; renderControls();
     [0,300,600].forEach(ms=>setTimeout(SFX.knock,ms+230));
     setTimeout(()=>{ o.style.display="none"; busy=false; done(); },1300);
@@ -340,7 +365,7 @@ const CMD = {
     const show=im=>{
       if(G.pos!=="cine" && !st.sfx) SFX.flashback();          // al entrar a una cinemática: sonido de recuerdo
       G.pos="cine"; $("stage").className="pos-cine"; drawSprite(null); $("health").style.visibility="hidden";
-      const c=$("bg").getContext("2d"); if(im) c.drawImage(im,0,0,256,192); else R(c,0,0,256,192,"#000");
+      const c=bgRes("cine"); if(im) c.drawImage(im,0,0,256,192); else R(c,0,0,256,192,"#000");
       $("desk").getContext("2d").clearRect(0,0,256,192);
       if(st.flash) flash(); if(st.shake) shake(); if(st.sfx&&SFX[st.sfx]) SFX[st.sfx]();
       say({who:null,text:st.text||""}, done);
@@ -783,19 +808,28 @@ const SALA_POS={jueza:[128,27,128,56,.25], ines:[85,11,82,82,.28], fiscal:[150,2
 const SALA_FIG={ines:[58,154,1], fiscal:[196,150], jueza:[128,80]}; // figurita de cuerpo entero (assets/sala/fig-<quien>.png): centro x, pies y, 1 = su brazo va delante de la mesa (fig-<quien>-brazo.png)
 const SALA_IMG={};
 function salaImg(src){ if(!SALA_IMG[src]){ const im=new Image(); im.onload=()=>{ if(G.pos==="sala") drawBG("sala"); }; im.src=src; SALA_IMG[src]=im; } return SALA_IMG[src]; }
+/* La vista general se dibuja siempre con las capas grandes (assets/hd/sala, el doble): chica se veía borrosa */
+const SALA_V={capa:"?v=3", fig:"?v=7", brazo:"?v=6"};
 function drawSala(c){
-  const ok=im=>im.complete&&im.naturalWidth, capa=n=>{ const im=salaImg("assets/sala/"+n+".png?v=3"); if(ok(im)) c.drawImage(im,0,0,256,192); };
-  const fig=(w,x)=>{ if(SALA_FIG[w]){ const im=salaImg("assets/sala/fig-"+w+".png?v=7"), F=SALA_FIG[w]; if(ok(im)) c.drawImage(im,Math.round(F[0]-im.naturalWidth/2),F[1]-im.naturalHeight); return; }
+  const ok=im=>im.complete&&im.naturalWidth, H="assets/hd/sala/";
+  const capa=n=>{ const im=salaImg(H+n+".png"+SALA_V.capa); if(ok(im)) c.drawImage(im,0,0,256,192); };
+  const pon=(im,F)=>{ const w=im.naturalWidth/2, h=im.naturalHeight/2; c.drawImage(im,Math.round(F[0]*2-w)/2,(F[1]*2-im.naturalHeight)/2,w,h); };   // figuras al doble: medio píxel de precisión
+  const fig=(w,x)=>{ if(SALA_FIG[w]){ const im=salaImg(H+"fig-"+w+".png"+SALA_V.fig); if(ok(im)) pon(im,SALA_FIG[w]); return; }
     const P=SALA_POS[w]||SALA_POS.testigo, A=ART[w]; if(!A||!A.base) return; const im=rawImg(w,"base");
     if(!ok(im)&&!(im.complete&&im.width)){ if(im.addEventListener) im.addEventListener("load",()=>{ if(G.pos==="sala") drawBG("sala"); },{once:true}); return; }
     const s=P[4]; c.imageSmoothingEnabled=true; c.drawImage(im,0,0,im.width,im.height,Math.round((x??P[2])-P[0]*s),Math.round(P[3]-P[1]*s),Math.round(256*s),Math.round(192*s)); };
+  c.imageSmoothingEnabled=true; c.imageSmoothingQuality="high";
   capa("fondo"); capa("publico"); fig("jueza"); capa("jueza");
   fig("ines"); fig("fiscal"); if(G.salaTestigo) fig(G.salaTestigo,128);
   capa("delante");
-  for(const w in SALA_FIG){ const F=SALA_FIG[w]; if(!F[2]) continue; const im=salaImg("assets/sala/fig-"+w+"-brazo.png?v=6"); if(ok(im)) c.drawImage(im,Math.round(F[0]-im.naturalWidth/2),F[1]-im.naturalHeight); }
+  for(const w in SALA_FIG){ const F=SALA_FIG[w]; if(!F[2]) continue; const im=salaImg(H+"fig-"+w+"-brazo.png"+SALA_V.brazo); if(ok(im)) pon(im,F); }
 }
+/* El lienzo del fondo mide el doble en HD y en la vista general; el dibujo sigue en coordenadas 256×192 */
+function bgRes(pos){ const cv=$("bg"), want=(HD||pos==="sala")?512:256;
+  if(cv.width!==want){ cv.width=want; cv.height=want*3/4; }
+  const c=cv.getContext("2d"); c.setTransform(want/256,0,0,want/256,0,0); c.imageSmoothingEnabled=want>256; return c; }
 function drawBG(pos){
-  const c=$("bg").getContext("2d"), d=$("desk").getContext("2d");
+  const c=bgRes(pos), d=$("desk").getContext("2d");
   c.clearRect(0,0,256,192); d.clearRect(0,0,256,192);
   if(pos==="sala"){ drawSala(c); return; }
   if(pos==="rayos"){ rayos(c,0); return; }
@@ -876,13 +910,13 @@ const SPR={}; let cur=null, talk=0, blink=0, canTalk=false;
 
 /* Si una imagen HD no existe, se usa la normal (nunca queda un personaje o fondo en blanco) */
 /* Cuadros HD: se recortan de la hoja de cada personaje (una imagen por personaje) a un lienzo de 512×384 */
-const ATL={}, ATF={}, VER_PEQ="?v=1";   // subir VER_PEQ al rehacer las hojas chicas (herramientas/peq_atlas.py)
+const ATL={}, ATF={}, VER_PEQ="?v=1";   // hojas en .webp (herramientas/webp.py); subir VER_PEQ al rehacer las hojas chicas (peq_atlas.py y luego webp.py)
 const esAtlas=ref=>/^(atlas|peq):/.test(String(ref));
 function atlasFrame(ref){
   if(ATF[ref]) return ATF[ref];
   const peq=ref.startsWith("peq:"), [w,k]=ref.slice(peq?4:6).split("/"), r=(peq?PEQ_ATLAS:HD_ATLAS)[w][k], c=document.createElement("canvas"), hw=(peq?"p/":"h/")+w;
   c.width=peq?256:512; c.height=peq?192:384; c.complete=false; c.listos=[]; ATF[ref]=c;
-  if(!ATL[hw]){ ATL[hw]=new Image(); ATL[hw].src=peq ? "assets/personajes/atlas/"+w+".png"+VER_PEQ : "assets/hd/atlas/"+w+".png"; }
+  if(!ATL[hw]){ ATL[hw]=new Image(); ATL[hw].src=peq ? "assets/personajes/atlas/"+w+".webp"+VER_PEQ : "assets/hd/atlas/"+w+".png"; }
   const im=ATL[hw], pinta=()=>{ c.getContext("2d").drawImage(im,r[0],r[1],r[2],r[3],r[4],r[5],r[2],r[3]); c.complete=true; c.listos.forEach(f=>f()); c.listos=[]; };
   if(im.complete&&im.naturalWidth) pinta(); else im.addEventListener("load",pinta);
   return c;
@@ -898,12 +932,12 @@ let CERCA="";
 function atlasGrande(){ return CERCA==="cerca" ? (typeof CERCA_ATLAS!=="undefined" ? CERCA_ATLAS : null) : CERCA==="juicio" ? (typeof JUICIO_ATLAS!=="undefined" ? JUICIO_ATLAS : null) : null; }
 function cercaDe(who,a){ const A=atlasGrande(); return A && a && A[who] && A[who][a] ? CERCA+"/"+who+"/"+a : null; }
 /* Dibujo de cerca: se recorta de la hoja del personaje a un lienzo de 256×192 (ya viene en su lugar de la pantalla) */
-const CHO={}, CHF={}, VER_GRANDE="?v=4";   // subir al rehacer las hojas grandes
+const CHO={}, CHF={}, VER_GRANDE="?v=4";   // hojas en .webp: subir al rehacer las hojas grandes (cerca.py y luego herramientas/webp.py)
 function cercaFrame(ref){
   if(CHF[ref]) return CHF[ref];
   const [modo,w,k]=ref.split("/"), r=(modo==="cerca"?CERCA_ATLAS:JUICIO_ATLAS)[w][k], c=document.createElement("canvas"), hw=modo+"/"+w;
   c.width=256; c.height=192; c.complete=false; c.listos=[]; CHF[ref]=c;
-  if(!CHO[hw]){ CHO[hw]=new Image(); CHO[hw].src="assets/"+hw+".png"+VER_GRANDE; }
+  if(!CHO[hw]){ CHO[hw]=new Image(); CHO[hw].src="assets/"+hw+".webp"+VER_GRANDE; }
   const im=CHO[hw], pinta=()=>{ c.getContext("2d").drawImage(im,r[0],r[1],r[2],r[3],r[4],r[5],r[2],r[3]); c.complete=true; c.listos.forEach(f=>f()); c.listos=[]; };
   if(im.complete&&im.naturalWidth) pinta(); else im.addEventListener("load",pinta);
   return c;
@@ -912,11 +946,11 @@ function cercaFrame(ref){
    el personaje aparecía y tardaba en verse). Primero las del juicio, luego las de cerca y las chicas. */
 function precargarHojas(){
   const ws=Object.keys(CHARS), pide=(tabla,dic,clave,src)=>ws.forEach(w=>{ if(tabla&&tabla[w]&&!dic[clave(w)]){ const im=dic[clave(w)]=new Image(); im.src=src(w); if(im.decode) im.decode().catch(()=>{}); } });
-  if(typeof JUICIO_ATLAS!=="undefined") pide(JUICIO_ATLAS,CHO,w=>"juicio/"+w,w=>"assets/juicio/"+w+".png"+VER_GRANDE);
-  if(typeof CERCA_ATLAS!=="undefined") pide(CERCA_ATLAS,CHO,w=>"cerca/"+w,w=>"assets/cerca/"+w+".png"+VER_GRANDE);
-  ["fondo","publico","jueza","delante"].forEach(n=>salaImg("assets/sala/"+n+".png?v=3"));   // vista general del juzgado
-  Object.keys(SALA_FIG).forEach(w=>{ salaImg("assets/sala/fig-"+w+".png?v=7"); if(SALA_FIG[w][2]) salaImg("assets/sala/fig-"+w+"-brazo.png?v=6"); });
-  if(!HD && typeof PEQ_ATLAS!=="undefined") pide(PEQ_ATLAS,ATL,w=>"p/"+w,w=>"assets/personajes/atlas/"+w+".png"+VER_PEQ);
+  if(typeof JUICIO_ATLAS!=="undefined") pide(JUICIO_ATLAS,CHO,w=>"juicio/"+w,w=>"assets/juicio/"+w+".webp"+VER_GRANDE);
+  if(typeof CERCA_ATLAS!=="undefined") pide(CERCA_ATLAS,CHO,w=>"cerca/"+w,w=>"assets/cerca/"+w+".webp"+VER_GRANDE);
+  ["fondo","publico","jueza","delante"].forEach(n=>salaImg("assets/hd/sala/"+n+".png"+SALA_V.capa));   // vista general del juzgado
+  Object.keys(SALA_FIG).forEach(w=>{ salaImg("assets/hd/sala/fig-"+w+".png"+SALA_V.fig); if(SALA_FIG[w][2]) salaImg("assets/hd/sala/fig-"+w+"-brazo.png"+SALA_V.brazo); });
+  if(!HD && typeof PEQ_ATLAS!=="undefined") pide(PEQ_ATLAS,ATL,w=>"p/"+w,w=>"assets/personajes/atlas/"+w+".webp"+VER_PEQ);
 }
 function fkey(who,mood,pose,m,b){ const a=artFor(who,mood,pose,m,b); if(cercaDe(who,a)) return who+"|cerca|"+CERCA+"|"+a; return a ? who+"|art|"+a : [who,mood,pose,G.nocap,m,b].join("|"); }
 function getFrame(who,mood,pose,m,b,cb){
