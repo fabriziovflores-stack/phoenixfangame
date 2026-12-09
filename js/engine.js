@@ -30,7 +30,7 @@ function setScene(pos, who, mood, pose, yaVisto){
   }
   // fuera del juzgado (sin mueble delante) el personaje sale más cerca, como en Phoenix: llena la pantalla y el borde de abajo
   // corta el cuerpo (los dibujos llegan solo a la cintura; sin esto se veía el corte flotando en medio del lugar)
-  st.classList.toggle("cerca", !!G.pos && !DESKIMG[G.pos] && !["negro","rayos"].includes(G.pos));
+  st.classList.toggle("cerca", !!G.pos && !DESKIMG[G.pos] && !["negro","rayos","sala"].includes(G.pos));
   CERCA=st.classList.contains("cerca") ? "cerca"          // usa los dibujos de cerca (assets/cerca, herramientas/cerca.py)
       : ["defensa","fiscalia","estrado","locutorio"].includes(G.pos) ? "juicio" : "";   // juzgado nuevo: personajes grandes como en Phoenix (assets/juicio)
   vidaVisible();
@@ -351,8 +351,8 @@ const CMD = {
   negro(st,done){                                       // fundido a negro y vuelta (ej.: llamar a un testigo)
     const d=$("dim"), ms=st.ms||700; busy=true; d.style.transition="opacity "+(ms/2)+"ms"; d.classList.add("negro");
     $("name").textContent=""; $("text").textContent=""; mode="loc"; renderControls();
-    setTimeout(()=>{ if(st.pos){ vistos.clear(); setScene(st.pos,null); } d.classList.remove("negro");
-      setTimeout(()=>{ busy=false; d.style.transition=""; done(); }, ms/2); }, ms/2);
+    setTimeout(()=>{ if(st.pos){ vistos.clear(); G.salaTestigo=st.testigo||null; setScene(st.pos,null); } d.classList.remove("negro");
+      setTimeout(()=>{ busy=false; d.style.transition=""; done(); }, ms/2+(st.hold||0)); }, ms/2);   // hold = se queda mirando la escena antes de seguir
   },
   card(st,done){ vistos.clear(); titleCard(st.t1||"", st.t2||"", done); },     // tarjeta «Día N — Investigación»
   breakdown(st,done){
@@ -776,9 +776,24 @@ function rayos(c,t){
     c.lineTo(128+Math.cos(a-w)*220,96+Math.sin(a-w)*220); c.lineTo(128+Math.cos(a+w)*220,96+Math.sin(a+w)*220); c.fill(); }
 }
 setInterval(()=>{ if(G.pos==="rayos"){ rayos.t=(rayos.t||0)+1; rayos($("bg").getContext("2d"),rayos.t); } },90);
+/* Vista general del juzgado (capas del dueño, herramientas/sala.py): fondo → jueza → su mesa → Justo, Penna y el testigo → mesas,
+   estrado y cuerdas. Los personajes van chiquitos: [centro x del dibujo, arriba del dibujo, centro x en la sala, altura de la cabeza, tamaño] */
+const SALA_POS={jueza:[128,27,128,56,.25], ines:[85,11,82,82,.28], fiscal:[150,20,176,76,.28], testigo:[129,0,128,92,.26]};
+const SALA_IMG={};
+function salaImg(src){ if(!SALA_IMG[src]){ const im=new Image(); im.onload=()=>{ if(G.pos==="sala") drawBG("sala"); }; im.src=src; SALA_IMG[src]=im; } return SALA_IMG[src]; }
+function drawSala(c){
+  const ok=im=>im.complete&&im.naturalWidth, capa=n=>{ const im=salaImg("assets/sala/"+n+".png?v=1"); if(ok(im)) c.drawImage(im,0,0,256,192); };
+  const fig=(w,x)=>{ const P=SALA_POS[w]||SALA_POS.testigo, A=ART[w]; if(!A||!A.base) return; const im=rawImg(w,"base");
+    if(!ok(im)&&!(im.complete&&im.width)){ if(im.addEventListener) im.addEventListener("load",()=>{ if(G.pos==="sala") drawBG("sala"); },{once:true}); return; }
+    const s=P[4]; c.imageSmoothingEnabled=true; c.drawImage(im,0,0,im.width,im.height,Math.round((x??P[2])-P[0]*s),Math.round(P[3]-P[1]*s),Math.round(256*s),Math.round(192*s)); };
+  capa("fondo"); fig("jueza"); capa("jueza");
+  fig("ines"); fig("fiscal"); if(G.salaTestigo) fig(G.salaTestigo,128);
+  capa("delante");
+}
 function drawBG(pos){
   const c=$("bg").getContext("2d"), d=$("desk").getContext("2d");
   c.clearRect(0,0,256,192); d.clearRect(0,0,256,192);
+  if(pos==="sala"){ drawSala(c); return; }
   if(pos==="rayos"){ rayos(c,0); return; }
   if(pos==="defensa"||pos==="fiscalia"){
     const df=pos==="defensa";

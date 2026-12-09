@@ -361,7 +361,7 @@ const SCRIPT = [
   {who:"chayo",pos:L,mood:"worried",wait:900,text:"Quién... es... ese hombre."},
   {who:"ines",pos:L,mood:"serious",text:"Una piedra en un zapato nuevo. Vamos, que podemos."},
   // ===== JUICIO =====
-  {cmd:"negro", ms:1000, pos:"juez"},
+  {cmd:"negro", ms:1000, pos:"sala", hold:1400},
   {cmd:"gavel"},
   {cmd:"music", track:"corte"},
   {who:"jueza",mood:"gavel",text:"Se abre el juicio contra Tomás Pincheira."},
