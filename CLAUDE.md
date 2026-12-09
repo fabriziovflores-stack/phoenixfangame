@@ -226,3 +226,4 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
 
 ## ACTA Engine 0.2 (integración)
 Consultar docs/acta-engine.md. Los dos casos usan ACTA.registerCase con el mismo contenido; CASOS sigue disponible. El orden actualizado está en index.html y prueba-final.html. Ejecutar node tests/acta.test.js antes de integrar. Animation Studio está en studio/animation.html. Mantener las pruebas visuales completas descritas arriba.
+Un clip `idle:<emoción>` (js/acta/clips.js) reemplaza al personaje mientras está quieto: sus cuadros deben calzar con la cara de esa emoción o el personaje salta al dejar de hablar. La corbata de Fallas (corbata1–8) está a otra escala: quedó como clip `corbata` (no idle) hasta que el dueño haga una hoja de idle desde `base.png`.
