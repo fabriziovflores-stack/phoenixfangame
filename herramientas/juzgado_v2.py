@@ -1,0 +1,32 @@
+"""Juzgado nuevo (arte-original/juzgado-v2): fondos y muebles a 256×192 con color de 15 bits.
+Muebles: se quita el verde croma (y el reflejo verde de los bordes). La fiscalía = la defensa en espejo.
+Uso: python3 herramientas/juzgado_v2.py [carpeta_salida]   (por defecto escribe en assets/)"""
+import sys, os
+from PIL import Image
+import numpy as np
+OUT = sys.argv[1] if len(sys.argv) > 1 else "assets"
+SRC = "arte-original/juzgado-v2/"
+def q15(a): a = a.copy(); a[..., :3] &= 0xF8; return a
+def fondo(f, size):
+    return np.array(Image.open(SRC + f).convert("RGB").resize(size, Image.LANCZOS).convert("RGBA")).astype(np.int32)
+def mueble(f, size):
+    im = np.array(Image.open(SRC + f).convert("RGB")).astype(np.int32)
+    r, g, b = im[..., 0], im[..., 1], im[..., 2]
+    verde = (g > 120) & (g > r * 1.25) & (g > b * 1.25)
+    im[..., 1] = np.minimum(g, np.maximum(r, b))           # quita el reflejo verde de los bordes
+    rgba = np.dstack([im, np.where(verde, 0, 255)]).astype(np.uint8)
+    small = np.array(Image.fromarray(rgba, "RGBA").resize(size, Image.LANCZOS)).astype(np.int32)
+    small[..., 3] = np.where(small[..., 3] > 128, 255, 0)
+    return small
+def guarda(a, ruta, espejo=False):
+    im = Image.fromarray(q15(a).astype(np.uint8), "RGBA")
+    if espejo: im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    os.makedirs(os.path.dirname(ruta), exist_ok=True); im.save(ruta, optimize=True)
+for size, base in [((256, 192), OUT), ((512, 384), OUT + "/hd")]:
+    if os.path.exists(SRC + "defensa-fondo.jpg"):
+        d = fondo("defensa-fondo.jpg", size); guarda(d, f"{base}/fondos/defensa.png"); guarda(d, f"{base}/fondos/fiscalia.png", True)
+    if os.path.exists(SRC + "defensa-mesa.jpg"):
+        m = mueble("defensa-mesa.jpg", size); guarda(m, f"{base}/muebles/defensa.png"); guarda(m, f"{base}/muebles/fiscalia.png", True)
+    if os.path.exists(SRC + "estrado-fondo.jpg"): guarda(fondo("estrado-fondo.jpg", size), f"{base}/fondos/estrado.png")
+    if os.path.exists(SRC + "estrado-mueble.jpg"): guarda(mueble("estrado-mueble.jpg", size), f"{base}/muebles/estrado.png")
+print("listo:", OUT)
