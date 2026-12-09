@@ -914,6 +914,8 @@ function precargarHojas(){
   const ws=Object.keys(CHARS), pide=(tabla,dic,clave,src)=>ws.forEach(w=>{ if(tabla&&tabla[w]&&!dic[clave(w)]){ const im=dic[clave(w)]=new Image(); im.src=src(w); if(im.decode) im.decode().catch(()=>{}); } });
   if(typeof JUICIO_ATLAS!=="undefined") pide(JUICIO_ATLAS,CHO,w=>"juicio/"+w,w=>"assets/juicio/"+w+".png"+VER_GRANDE);
   if(typeof CERCA_ATLAS!=="undefined") pide(CERCA_ATLAS,CHO,w=>"cerca/"+w,w=>"assets/cerca/"+w+".png"+VER_GRANDE);
+  ["fondo","publico","jueza","delante"].forEach(n=>salaImg("assets/sala/"+n+".png?v=3"));   // vista general del juzgado
+  Object.keys(SALA_FIG).forEach(w=>{ salaImg("assets/sala/fig-"+w+".png?v=7"); if(SALA_FIG[w][2]) salaImg("assets/sala/fig-"+w+"-brazo.png?v=6"); });
   if(!HD && typeof PEQ_ATLAS!=="undefined") pide(PEQ_ATLAS,ATL,w=>"p/"+w,w=>"assets/personajes/atlas/"+w+".png"+VER_PEQ);
 }
 function fkey(who,mood,pose,m,b){ const a=artFor(who,mood,pose,m,b); if(cercaDe(who,a)) return who+"|cerca|"+CERCA+"|"+a; return a ? who+"|art|"+a : [who,mood,pose,G.nocap,m,b].join("|"); }
