@@ -753,7 +753,7 @@ function renderControls(){
     X.list.forEach((_,i)=>{ const d=document.createElement("div"); d.className="dot"+(i===X.idx?" cur":""); dots.appendChild(d); }); b.appendChild(dots);
     add("▶","nav",()=>move(1),b);
   } else if(mode==="direct"){
-    const a=row("rowA"); add("Dejar pasar ▶","hold",letPass,a); add("¡Protestar!","obj",objectQuestion,a);
+    const a=row("rowA"); add("Dejar pasar","hold",letPass,a); add("¡Protestar!","obj",objectQuestion,a);
   } else if(mode==="reason"){
     OBJ_REASONS.forEach((o,i)=>add(o.t,"opt",()=>X.pick&&X.pick(i)));
   } else if(mode==="choice"){

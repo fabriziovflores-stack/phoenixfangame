@@ -399,3 +399,62 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 #stage #sprite[data-cerca="2"]{left:50%}
 #stage.pos-defensa #sprite[data-cerca="2"]{left:39.0625%}
 #stage.pos-fiscalia #sprite[data-cerca="2"]{left:60.9375%}
+
+/* ================= Pantalla de abajo v2 (estilo DS, dibujada con código; el panel anterior sigue en assets/hud/) ================= */
+#botS{--bA:#2c3850;--bB:#1b2234;--crema1:#fbf7ea;--crema2:#d9d0b6;--tinta:#262a36;--rojo1:#f06a3e;--rojo2:#b83418;
+  background:
+    radial-gradient(ellipse at 50% 55%,rgba(120,150,210,.18),transparent 65%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1.2cqw,transparent 1.2cqw 2.4cqw),
+    linear-gradient(180deg,var(--bA),var(--bB))!important;
+  position:relative}
+#botS::before{content:"";position:absolute;inset:16cqw 22cqw 6cqw;pointer-events:none;opacity:.08;
+  background:radial-gradient(circle at 50% 50%,transparent 46%,#fff 47% 50%,transparent 51%),
+             radial-gradient(circle at 50% 50%,transparent 34%,#fff 35% 36.5%,transparent 37.5%)}
+#bar,#controls{position:relative}
+#bar{background:linear-gradient(180deg,#141a28,#0f1420);border-bottom:.5cqw solid #4a5a7c;padding:1.6cqw 2.5cqw!important;min-height:0!important}
+#hudlabel{font:700 3.4cqw 'Pixelify Sans',sans-serif!important;color:#e8eefc!important;letter-spacing:.3cqw;border:0!important;padding:0!important;min-width:0!important}
+#hudlabel:not(:empty)::before{content:"● "!important;color:var(--rojo1)!important}
+#botS #bar #muteBtn,#botS #bar #saveBtn{width:9cqw!important;height:9cqw;padding:0!important;font-size:4cqw!important;border-radius:50%!important;
+  background:linear-gradient(180deg,#46557a,#2a3452)!important;border:.5cqw solid #8b9cc4!important;box-shadow:0 .5cqw 0 #0a0e18!important}
+#botS #recBtn{width:auto!important;aspect-ratio:auto!important;height:9cqw;padding:0 3.2cqw!important;font:700 3.8cqw 'Pixelify Sans',sans-serif!important;color:var(--tinta)!important;
+  background:linear-gradient(180deg,#ffe9a8,#e0b452)!important;border:.6cqw solid var(--tinta)!important;border-radius:2cqw!important;box-shadow:0 .6cqw 0 #0a0e18!important}
+#botS #recBtn::before{content:"Expediente"}
+#botS #recBtn:active{transform:translateY(.5cqw)!important;box-shadow:0 .1cqw 0 #0a0e18!important}
+
+/* todos los botones: crema con borde oscuro, como teclas grandes */
+#botS #controls button:not(.letra){font:700 5cqw 'Pixelify Sans',sans-serif!important;color:var(--tinta)!important;text-shadow:none!important;
+  background:linear-gradient(180deg,var(--crema1),var(--crema2))!important;border:.7cqw solid var(--tinta)!important;border-radius:3cqw!important;
+  box-shadow:inset 0 -1cqw 0 rgba(0,0,0,.12),0 1cqw 0 #0a0e18!important;filter:none!important;clip-path:none!important;transition:transform .05s}
+#botS #controls button:not(.letra):active{transform:translateY(.8cqw)!important;box-shadow:inset 0 -1cqw 0 rgba(0,0,0,.12),0 .2cqw 0 #0a0e18!important}
+#botS #controls button.obj,#botS #controls button.hudimg.k3{background:linear-gradient(180deg,var(--rojo1),var(--rojo2))!important;color:#fff!important;text-shadow:0 .4cqw 0 rgba(0,0,0,.35)!important}
+#botS #controls button.gold{background:linear-gradient(180deg,#ffe9a8,#e0b452)!important}
+#botS #controls button.back{background:linear-gradient(180deg,#5a6888,#3a4562)!important;color:#fff!important}
+#botS #controls button.opt{font-size:4.2cqw!important;border-radius:2cqw!important;width:86cqw}
+#botS #controls button.hudimg{font-size:5.4cqw!important;width:42cqw!important;aspect-ratio:auto!important;height:17cqw}
+#botS #controls button.hudimg::after{content:none!important}
+#botS .rowA button:not(.hudimg){width:42cqw!important;aspect-ratio:auto!important;height:22cqw;font-size:6cqw!important}
+#botS .rowA button.hudimg{height:22cqw;font-size:6cqw!important}
+#botS #controls button.nav{width:16cqw;height:13cqw;font-size:6cqw!important;padding:0!important}
+.rowB{align-items:center;gap:3cqw}
+.dot{width:2.4cqw;height:2.4cqw;background:#4a5a7c!important;border:.4cqw solid #c8d2ea!important}
+.dot.cur{background:var(--rojo1)!important;border-color:#fff!important}
+
+/* continuar: toda la pantalla sirve; al centro, un botón redondo grande */
+#botS #controls button.adv{position:absolute;inset:0;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;
+  display:flex;align-items:center;justify-content:center;padding:0!important}
+#botS #controls button.adv:active{transform:none!important;box-shadow:none!important}
+#botS button.adv .dlgimg{width:30cqw!important;height:30cqw;aspect-ratio:auto!important;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,var(--crema1),var(--crema2))!important;border:.8cqw solid var(--tinta);box-shadow:0 1.2cqw 0 #0a0e18,0 0 0 1.6cqw rgba(255,255,255,.08);position:relative}
+#botS button.adv .dlgimg::after{content:"";position:absolute;left:38%;top:28%;border-style:solid;border-width:7cqw 0 7cqw 11cqw;border-color:transparent transparent transparent var(--rojo2)}
+#botS button.adv:active .dlgimg{transform:translateY(1cqw);box-shadow:0 .2cqw 0 #0a0e18,0 0 0 1.6cqw rgba(255,255,255,.08)}
+#botS button.adv:hover .dlgimg{background-position:0 0}
+.senalaAyuda{color:#e8eefc}
+#hudlabel{white-space:nowrap}
+#hudlabel.largo{font-size:2.7cqw!important;letter-spacing:.1cqw}
+#botS #controls .rowA button{width:42cqw!important;height:22cqw!important;font-size:5.4cqw!important;line-height:1.15}
+/* misma letra que los diálogos (Igiari): 6.25cqw = un píxel de la letra por píxel de la DS; 4.6875cqw = 3/4 */
+#botS #controls button:not(.letra),#botS #controls .rowA button,#botS #controls button.hudimg{font-family:'Igiari','Pixelify Sans',monospace!important;font-weight:normal!important;font-size:6.25cqw!important;-webkit-font-smoothing:none}
+#botS #controls button.opt{font-size:4.6875cqw!important}
+#botS #recBtn{font-family:'Igiari','Pixelify Sans',monospace!important;font-weight:normal!important;font-size:4.6875cqw!important}
+#hudlabel,#hudlabel.largo{font-family:'Igiari','Pixelify Sans',monospace!important;font-weight:normal!important;font-size:4.6875cqw!important;letter-spacing:0!important;text-transform:none!important}
+#hudlabel.largo{font-size:3.6cqw!important}

@@ -143,7 +143,8 @@ Hablar = el cuadro de boca abierta completo, alineado. Todas sus emociones del g
 `camara`/`foto`/`lentes` hoy no tienen dibujo propio (la cámara ya cuelga en su diseño). Voz femenina.
 
 ## Pantalla de abajo (HUD)
-Diseño del dueño en `assets/hud/` (originales en `arte-original/hud/`): `panel.jpg` (fondo 4:3 armado del panel), `botones.png`
+**Hoy se usa la versión 2** (pedido del dueño: el panel anterior le disgustaba): estilo DS dibujado con código al final de `css/style.css` («Pantalla de abajo v2»): fondo azul con rayas finas, barra oscura arriba (letrero con punto naranja, sonido, guardar y «Expediente» dorado), botones grandes color crema con borde oscuro (Presentar/Protestar en naranja-rojo), al avanzar un botón redondo ▶ al centro (toda la pantalla sirve). Letra Igiari, la misma de los diálogos (6.25cqw los botones, 4.6875cqw lo chico). El diseño anterior sigue en los archivos de abajo por si se quiere volver.
+Diseño anterior del dueño en `assets/hud/` (originales en `arte-original/hud/`): `panel.jpg` (fondo 4:3 armado del panel), `botones.png`
 (Examinar/Mover/Hablar/Presentar × normal/encima/apretado/apagado; clase `hudimg k0..k3`), `brillo.png` (8 cuadros), `expediente.png`,
 `dialogo.png` (recuadro de continuar), `flecha.png`. El letrero de arriba a la izquierda (`#hudlabel`) dice Investigación / Juicio / etc.
 
