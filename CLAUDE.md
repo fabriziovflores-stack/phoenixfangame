@@ -33,6 +33,7 @@ tarjeta de día 1100; mazo del inicio del juicio 1300. Una línea puede forzar `
 El dueño quiere el juego **pausado**. Al llegar por primera vez a un lugar
 (cada día) sale el letrero de fecha · hora · lugar escrito letra por letra (`locCard`; `fecha`, `hora`, `paso` en INV.diaN).
 El tecleo puede reemplazarse en «Mi música» (`sfx_lugar`).
+**Letra:** «Igiari» de Caveras (la de Ace Attorney DS, con tildes, ñ, ¿ ¡ « »), en `assets/fuentes/igiari/` (licencia CC BY-NC-SA: sin fines de lucro y con crédito, ver docs/creditos.md; redistribuir la carpeta completa). Es la letra de todo el juego salvo los botones; `#text` lleva `word-spacing:-.15em` para que ninguna línea de ~120 letras pase de tres renglones.
 Capas de la pantalla superior: fondo (`#bg`) → personaje (`#spr`) → mueble (`#desk`) → caja de texto.
 
 ## Formato del guion (`casos/caso1.js`, `casos/caso2.js`)
