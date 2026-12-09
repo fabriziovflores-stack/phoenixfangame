@@ -54,7 +54,7 @@ const EVX = {
   cinturon: {id:"cinturon", icon:"🏆", name:"Cinturón de campeón", tipo:"Objeto", origen:"Carabineros", ver:"assets/pruebas/cinturon-grande.png",
              desc:"Cinturón de la liga. Placa metálica rectangular de 20 × 14 cm, de esquinas rectas.\nSangre de la víctima en la placa. Huellas del acusado. Al reverso, los nombres de los campeones."},
   martillo: {id:"martillo", icon:"🔨", name:"Martillo de la campana", tipo:"Objeto", origen:"Tribunal (receso)",
-             desc:"Martillo de bronce, cabeza redonda de 4 cm.\nHallado bajo el faldón del ring, junto a la caja de herramientas. Sangre en la cabeza del martillo."},
+             desc:"Martillo de bronce, cabeza redonda de 4 cm.\nHallado bajo el faldón del ring, junto a la caja de herramientas. Sangre del mismo grupo que la víctima en la cabeza del martillo."},
 };
 const PROFILES = [
   {id:"ines",     who:"ines",     name:"Justo Valdivia", desc:"Defensor penal público, 27 años. Once días en el cargo. Fanático secreto de la lucha libre."},
@@ -90,6 +90,8 @@ const T1_OK = [
   {who:"ines",pose:"point",text:"Si le hubieran pegado con esto, la herida tendría bordes rectos."},
   {who:"tito",mood:"shock",anim:"hit",text:"¡Ay! Bueno..."},
   {who:"tito",mood:"sweat",text:"Yo vi el cinturón en su mano, m'hijo. Lo demás... lo junté yo en la cabeza. Con el susto."},
+  {who:"fallas",mood:"serious",text:"¿Y la sangre en la placa, Valdivia?"},
+  {who:"ines",mood:"serious",text:"El cinturón cayó al suelo junto a él. Tiene su sangre porque estaba ahí, no porque lo golpeara."},
   {who:"jueza",mood:"serious",read:["cinturon","No es el arma: su placa no coincide con la herida."],text:"Se deja constancia: el testigo no vio el golpe y el cinturón no causó la herida."},
   {who:"chispita",pos:"defensa",pose:"rayo",text:"¡Rayo que no—!"},
   {who:"jueza",mood:"serious",text:"Acusado."},
@@ -155,7 +157,8 @@ const CROSS = {
               {who:"tito",mood:"sad",text:"Cuando empecé en la campana. Fue bueno conmigo. Tenía sus razones."}]},
       {id:"b", text:"El martillo nunca sale del bolsillo de mi delantal. Nadie más lo toca. Es como mi mano.",
        press:[{who:"ines",text:"¿Nunca sale? ¿Ni para ir al baño?"},
-              {who:"tito",mood:"proud",text:"Ni al baño, m'hijo. Va conmigo en el delantal."},
+              {who:"tito",mood:"proud",text:"Ni al baño, m'hijo. Va en su bolsillo, con presilla y botón."},
+              {who:"tito",mood:"happy",text:"No se cae ni haciendo la vertical. Y yo hacía la vertical, antes."},
               {who:"ines",mood:"think",text:"(«Nadie más lo toca».)"}]},
       {id:"c", mood:"smile", text:"Esa noche toqué todas las campanadas con mi martillito, desde la primera hasta la última.",
        press:[{who:"ines",text:"¿También la de las diez y media, cuando pidieron calma?"},
@@ -199,7 +202,7 @@ const CROSS = {
   },
   t4: {
     who:"tito", title:"El intermedio", music:"allegro", fiscal:false,
-    loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(Fíjate en el termo. Dónde está, con qué, y a qué hora. Hay dos fotos que hablan de eso.)"}],
+    loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(¿Que no entró? Mira de nuevo la foto de la escena. Junto a la banca, Justo.)"}],
     statements:[
       {id:"a", text:"Fui al baño con mi termo. A mi edad, el café va conmigo a todas partes.",
        press:[{who:"ines",text:"¿Al baño, con el termo?"},
@@ -242,7 +245,7 @@ const SCRIPT = [
   {cmd:"cine", img:null, sfx:"slam", shake:true, text:"¡Tunc!"},
   {cmd:"cine", img:null, text:"Una taza roja rueda por el suelo de un camarín. El café se derrama despacio."},
   // ===== I-1 · LA FUNCIÓN =====
-  {cmd:"cine", img:null, sfx:"publico", text:"Una hora antes..."},
+  {cmd:"cine", img:null, sfx:"publico", text:"Un rato antes..."},
   {cmd:"music", track:"investigacion"},
   {cmd:"location", text:"Sábado 2 de noviembre de 2030 · 21:28\nGimnasio del Club Los Halcones\nNoche de lucha libre", pos:GYM},
   {who:"ines",pos:GYM,mood:"smile",text:"(Justo Valdivia. Defensor público. Once días en el cargo.)"},
@@ -302,7 +305,8 @@ const SCRIPT = [
   {who:"ines",pos:L,mood:"sweat",text:"(Mi primer juicio es un homicidio. Y el acusado pidió un defensor en particular.)"},
   {who:"chispita",pos:L,mood:"surprise",text:"¡Usted! ¡Es usted! ¡El del «dale, Chispita»!"},
   {who:"ines",pos:L,mood:"sweat",text:"Baja la voz, por favor."},
-  {who:"chispita",pos:L,mood:"beg",text:"Cuando me preguntaron si tenía abogado, dije: «el flaco de la fila tres». Y resultó que era defensor. ¡Es una señal!"},
+  {who:"chispita",pos:L,mood:"beg",text:"Cuando me preguntaron si tenía abogado, dije: «el flaco de la fila tres»."},
+  {who:"chispita",pos:L,mood:"happy",text:"¡Y resultó que era defensor! ¡Es una señal!"},
   {who:"ines",pos:L,text:"Es una coincidencia. Cuéntame qué pasó en el intermedio."},
   {who:"chispita",pos:L,mood:"down",text:"Me fui a la ducha del camarín de visita. Solo. A las diez y veinticinco me mandaron a buscar al maestro."},
   {who:"chispita",pos:L,mood:"cry",text:"Estaba en el suelo. El cinturón al lado. Lo levanté... no sé por qué. Como cuando uno levanta algo que se cayó."},
@@ -347,8 +351,10 @@ const SCRIPT = [
   {who:"fallas",mood:"serious",evidence:"autopsia",text:"Durante el intermedio de una función de lucha libre, Rubén Bustos fue golpeado en la nuca en el camarín."},
   {who:"fallas",mood:"serious",evidence:"escena",text:"Esta es la escena, tal como la encontró Carabineros."},
   {who:"fallas",mood:"serious",evidence:"plano",text:"Y este, el plano del gimnasio."},
-  {who:"fallas",pose:"point",evidence:"cinturon",text:"A las 22:25, el acusado fue encontrado sobre el cuerpo con este cinturón en la mano. Sangre de la víctima en la placa. Sus huellas."},
-  {who:"fallas",text:"Esa misma tarde la víctima lo humilló delante de todos. El acusado no tiene coartada para el intermedio. Y un testigo lo vio."},
+  {who:"fallas",pose:"point",evidence:"cinturon",text:"A las 22:25, el acusado fue encontrado sobre el cuerpo con este cinturón en la mano."},
+  {who:"fallas",pose:"point",text:"Sangre de la víctima en la placa. Huellas del acusado en la correa."},
+  {who:"fallas",text:"Esa misma noche, la víctima lo despreció delante del público. Y el acusado no tiene coartada para el intermedio."},
+  {who:"fallas",pose:"point",text:"Además, un testigo lo vio."},
   {who:"fallas",pose:"cuff",text:"En doce años he visto cien casos así, joven. Todos terminan igual."},
   {who:"ines",mood:"think",text:"(Arma, motivo, oportunidad y un testigo. Lo dijo todo en treinta segundos.)"},
   {who:"fallas",text:"Llamo a Héctor Badajo."},
@@ -375,7 +381,8 @@ const SCRIPT = [
   {cmd:"music", track:"suspenso"},
   {who:"fallas",pose:"cuff",text:"Bien, bien. Le concedo el cinturón, joven, para que no se vaya con las manos vacías."},
   {who:"fallas",pose:"point",text:"Eso significa que hay otra arma. Y que alguien la hizo desaparecer."},
-  {who:"fallas",pose:"point",text:"El acusado estuvo solo desde las diez hasta las diez y veinticinco. Veinte minutos para esconder un objeto en un gimnasio lleno de rincones."},
+  {who:"fallas",pose:"point",text:"El acusado estuvo solo desde las diez hasta las diez y veinticinco."},
+  {who:"fallas",pose:"point",text:"Veinticinco minutos para esconder un objeto en un gimnasio lleno de rincones."},
   {cmd:"choice", who:"jueza", mood:"serious", text:"Abogado. ¿Puede decir dónde estuvo su cliente entre las diez y las diez y veinticinco?",
    options:[
     {t:"Estaba en la ducha. Hay testigos.", w:[
@@ -413,6 +420,9 @@ const SCRIPT = [
   {who:"fallas",pose:"point",text:"Se le perdió en el intermedio. Cualquiera pudo encontrarlo. El acusado incluido."},
   {cmd:"choice", who:"jueza", mood:"serious", text:"Abogado. Según lo declarado, ¿quién pudo tener ese martillo durante el intermedio?",
    options:[
+    {t:"Cualquiera: se le pudo caer en el pasillo.", w:[
+      {who:"tito",mood:"proud",text:"¿Caérseme? ¡Si tiene presilla y botón, m'hijo!"},
+      {who:"jueza",mood:"disappoint",damage:true,text:"El testigo acaba de explicar que eso no es posible, abogado."}]},
     {t:"Cualquiera: estaba en la mesa, a la vista.", w:[
       {who:"tito",mood:"proud",text:"¿En la mesa? ¡Nunca, m'hijo! El martillo va en el delantal."},
       {who:"jueza",mood:"disappoint",damage:true,text:"El propio testigo acaba de decir lo contrario, abogado."}]},
@@ -423,12 +433,10 @@ const SCRIPT = [
    ],
    ok:[
     {who:"ines",pose:"slam",anim:"slam",text:"El testigo lo declaró hace un minuto: el martillo [r]nunca sale de su delantal[/r]. Ni para ir al baño."},
-    {who:"ines",pose:"point",text:"«Nadie más lo toca». Si ese martillo dejó el delantal en el intermedio, fue porque [r]él lo sacó[/r]."},
+    {who:"ines",pose:"point",text:"Con presilla y botón: no se cae solo. Si ese martillo dejó el delantal en el intermedio, [r]él lo sacó[/r]."},
     {who:"tito",mood:"sweat",wait:600,text:"..."},
    ]},
-  {who:"fallas",mood:"serious",bubble:"objecion",text:"¡Objeción! Las fotografías de la señorita Catalán no fueron ofrecidas en la audiencia de preparación."},
-  {who:"jueza",mood:"serious",text:"Se admitieron esta mañana, fiscal, y usted no se opuso. Responda el punto."},
-  {who:"fallas",pose:"cuff",mood:"sweat",text:"...Por supuesto. Era una precisión técnica. Solo el testigo pudo tener ese martillo. Lo concedo. Por ahora."},
+  {who:"fallas",mood:"serious",wait:500,text:"...Concedo el punto. Solo el testigo pudo tener ese martillo. Por ahora."},
   {who:"fallas",pose:"point",text:"Pero sin martillo no hay arma. Y sin arma, esto es la foto de una llave inglesa. ¿Dónde está?"},
 
   // ===== C-5 · SEÑALAR =====
@@ -444,7 +452,8 @@ const SCRIPT = [
    ],
    wrong:[{who:"jueza",mood:"serious",text:"Indique un lugar concreto, abogado. ¿Dónde pudo dejarlo el testigo sin que nadie lo viera?"}]},
   {who:"ines",pose:"slam",anim:"slam",music:null,cut:true,text:"¡Debajo del ring! ¡Junto a la Clotilde!"},
-  {who:"ines",pose:"papel",music:"persecucion",text:"Después del intermedio, el testigo se quedó en su silla. Lo dijo él. No podía pasearse por el gimnasio con el martillo."},
+  {who:"ines",pose:"papel",music:"persecucion",text:"Después del intermedio, el testigo se quedó en su silla. Lo dijo él."},
+  {who:"ines",pose:"papel",text:"No podía pasearse por el gimnasio con el martillo. Tenía que dejarlo al alcance de la mano."},
   {who:"ines",pose:"papel",text:"El faldón del ring llega al suelo. Y bajo el faldón, junto a su silla, está la caja de herramientas."},
   {who:"ines",pose:"point",text:"A las 22:31 tocó la campana con una llave inglesa. ¿De dónde la sacó? De esa caja. Y al lado de la llave..."},
   {who:"tito",mood:"shock",anim:"hit",text:"..."},
@@ -454,8 +463,9 @@ const SCRIPT = [
   // ===== REANUDACIÓN =====
   {cmd:"music", track:null},
   {cmd:"location", text:"11:10\nReanudación", pos:"juez"},
-  {who:"jueza",mood:"serious",text:"Bajo el faldón del ring, junto a la caja de herramientas, se encontró un martillo de bronce con cabeza redonda de cuatro centímetros."},
-  {who:"jueza",mood:"serious",evidence:"martillo",text:"Tiene sangre."},
+  {who:"jueza",mood:"serious",text:"Bajo el faldón del ring, junto a la caja de herramientas, se encontró un martillo de bronce."},
+  {who:"jueza",mood:"serious",text:"Cabeza redonda. Cuatro centímetros."},
+  {who:"jueza",mood:"serious",evidence:"martillo",text:"Y sangre del mismo grupo que la víctima."},
   {who:"tito",mood:"sad",wait:600,text:"..."},
   {who:"fallas",mood:"serious",text:"La fiscalía reconoce el arma, Su Señoría. Y reconoce que el testigo mintió sobre su martillo."},
   {who:"fallas",pose:"point",text:"Pero un hombre que miente por miedo no es un asesino. Trabajó treinta y un años para esa familia."},
@@ -471,7 +481,8 @@ const SCRIPT = [
   {who:"fallas",pose:"point",text:"Y después de eso trabajó treinta y un años para esa familia. Sin un solo incidente."},
   {who:"fallas",pose:"point",text:"Si quería venganza, tuvo once mil noches. ¿Por qué justo esta?"},
   {who:"ines",mood:"sweat",text:"(...Tiene razón. Que fuera campeón explica un rencor. No explica esta noche.)"},
-  {who:"ines",mood:"think",text:"(2 de noviembre de 1999. Esta noche se cumplían treinta y un años exactos. Pero los otros treinta aniversarios no pasó nada.)"},
+  {who:"ines",mood:"think",text:"(2 de noviembre de 1999. Esa noche se cumplían treinta y un años exactos.)"},
+  {who:"ines",mood:"sweat",text:"(Pero en los otros treinta aniversarios no pasó nada. ¿Qué fue distinto esta vez?)"},
   {who:"ines",mood:"serious",text:"Su Señoría. Pido que el testigo declare qué hizo en el intermedio. Paso a paso."},
   {who:"jueza",mood:"serious",text:"Concedido. Testigo: el intermedio. Exactamente."},
 
@@ -499,6 +510,8 @@ const SCRIPT = [
   {who:"tito",mood:"cry",text:"Y se dio vuelta. Yo tenía el martillo en el delantal. No me acuerdo de sacarlo. Me acuerdo del ruido."},
   {who:"tito",mood:"sad",text:"La taza se me cayó. No la recogí. Volví a mi silla y dejé el martillo abajo, al lado de la caja."},
   {who:"tito",mood:"cry",text:"Y cuando el cabro levantó el cinturón... yo no dije nada. Le di café mientras se lo llevaban."},
+  {who:"ines",mood:"down",text:"(Lo que juró haber visto a las diez y cinco lo vio a las diez y veinticinco. Como todos.)"},
+  {who:"ines",mood:"down",text:"(Y el ¡tunc! de las diez y cinco no lo oyó desde el baño. Lo hizo él.)"},
   {cmd:"breakdown", who:"tito", frames:["shock","sweat","sad","sad","cry","cry","sad"], ms:320, cae:4},
   {cmd:"music", track:"tristeza"},
   {who:"tito",mood:"sad",wait:700,text:"..."},
@@ -507,7 +520,7 @@ const SCRIPT = [
   {who:null,text:"Don Tito se saca el delantal y lo deja doblado sobre el estrado."},
   {who:"chispita",pos:"defensa",mood:"down",text:"Don Tito..."},
   {who:"tito",mood:"cry",text:"Perdóname, cabro. Esa noche ganaste tu primera pelea, y yo te dejé perder todo lo demás."},
-  {who:"fallas",pose:"cuff",mood:"sweat",wait:900,text:"Su Señoría... la fiscalía, por razones estrictamente técnicas, y atendida la prueba incorporada durante la audiencia..."},
+  {who:"fallas",pose:"cuff",mood:"sweat",wait:900,text:"Su Señoría... la fiscalía, por razones estrictamente técnicas, y atendida la prueba incorporada..."},
   {who:"fallas",pose:"cuff",text:"...solicita la absolución de Cristóbal Leiva."},
   {who:"jueza",mood:"serious",text:"Se remitirán los antecedentes sobre el testigo al Ministerio Público."},
   {who:"jueza",mood:"gavel",text:"Respecto del acusado, este tribunal dicta veredicto [r]absolutorio[/r]."},
