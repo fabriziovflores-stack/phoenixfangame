@@ -6,7 +6,7 @@ Uso: python3 herramientas/sala_figuras.py"""
 import glob, os
 from PIL import Image
 import numpy as np
-ALTO = {"ines": 54}
+ALTO = {"ines": 62}
 NOMBRE = {"justo": "ines", "penna": "fiscal"}  # nombre del archivo → clave del juego
 for ruta in glob.glob("arte-original/sala-figuras/*.*"):
     quien = os.path.splitext(os.path.basename(ruta))[0]
