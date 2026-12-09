@@ -141,3 +141,51 @@ STYLE: late-1990s / early-2000s pre-rendered 3D CGI background for a Nintendo DS
 STYLE: late-1990s / early-2000s pre-rendered 3D CGI background for a Nintendo DS courtroom adventure game. Simple clean low-poly 3D render with smooth shading, glossy specular highlights and soft gradients, very few textures, NOT photorealistic, NOT a painting, NO outlines, NO anime line art. PALETTE: saturated golden-yellow wood (#E0B020) with darker gold shading, terracotta reddish-brown polished wood (#B85A30), creamy white walls and ceiling (#F2EBDD), white marble columns, brass posts with silver ball tops and red velvet ropes. Bright, warm, even light. FORMAT: 4:3 (1024x768). Empty room: no people, no characters, no text, no letters, no logos, no watermark. SCENE: overview of the whole courtroom from the central aisle, symmetrical one-point perspective, camera at standing eye level. LAYOUT: far center, raised on a platform, the judge's bench in terracotta reddish-brown wood under a golden arch with a round silver medallion of the scales of justice; behind it, a creamy white wall with tall windows and a white vaulted ceiling. In the center middle ground, the round reddish-brown witness stand. To the left, the defense desk; to the right, the prosecution desk, both facing the center. Along both sides, low golden-yellow wooden walls of the public gallery, and in the foreground on both sides, rows of brass posts with silver ball tops and sagging red velvet ropes. White and pale gray marble floor tiles in the center aisle.
 ```
 
+
+---
+
+## Figuritas para la vista general del juzgado (sala)
+
+Figuras chicas de cuerpo entero, como las que se ven desde el público. En el juego se dibujan muy chicas
+(30 a 45 píxeles de alto), así que lo importante es la silueta y los colores, no la cara.
+Pedir **una figura por imagen** (salen más parejas). Todas con la misma frase de estilo al inicio.
+
+**Estilo (va al inicio de cada prompt):**
+```
+Small full-body character sprite for the courtroom overview of a 2000s Nintendo DS courtroom adventure game, anime style, clean dark outline, flat cel shading, simple readable silhouette and strong colors (it will be shown only 40 pixels tall). Seen from the back at three-quarter view, as if the viewer sits in the public gallery behind him. Single character, centered, full body from head to shoes, standing on nothing, solid pure chroma green background (#00FF00), no shadow on the background, no text, no border, no desk, no furniture.
+```
+
+**Justo (defensa, a la izquierda, mira hacia el centro/derecha):**
+```
+CHARACTER: Justo, a 26-year-old Chilean public defender. Spiky reddish-brown hair, white long-sleeved shirt, navy double-breasted vest with gold buttons, dark red tie, dark gray trousers, brown shoes. Seen from behind at three-quarter view, body turned to the RIGHT toward the judge, both hands resting forward as if on a desk in front of him, confident posture. We see the back of his spiky hair and a bit of his right cheek.
+```
+
+**Chayo (junto a Justo, un poco más atrás y a su izquierda):**
+```
+CHARACTER: Rosario "Chayo", a 24-year-old Chilean law intern. Long wavy brown hair down her back, dark red beret, pink-framed glasses (barely visible from behind), burgundy blazer, black skirt, black tights, brown shoes, brown leather camera strap across her back. Seen from behind at three-quarter view, body turned to the RIGHT toward the judge, hands holding a small notebook against her chest, standing slightly leaning forward, attentive. Slightly shorter than a grown man.
+```
+
+**Penna (fiscalía, a la derecha, mira hacia el centro/izquierda):**
+```
+CHARACTER: Máximo Penna, a 55-year-old Chilean prosecutor. Slicked-back light brown hair, thick brown mustache (visible from the side), burgundy three-piece suit, gold pocket-watch chain, black shoes. Seen from behind at three-quarter view, body turned to the LEFT toward the judge, upright stern posture, one hand behind his back, the other resting forward as if on a desk.
+```
+
+**Tomás (acusado, Caso 1, en el estrado, de espaldas):**
+```
+CHARACTER: Tomás, a 19-year-old Chilean muralist. Messy black curly hair, tan skin, yellow paint-splattered hoodie with the hood down, black jeans, worn sneakers. Seen from directly behind, facing the judge, shoulders hunched and head slightly down, nervous, hands holding the edge of a stand in front of him.
+```
+
+**Tadeo (acusado, Caso 2, en el estrado, de espaldas):**
+```
+CHARACTER: Tadeo, a 23-year-old backpacker from southern Chile. Lean, gray knitted wool beanie, patched green waterproof jacket over a black hoodie (hood down), dark cargo pants, hiking boots. Seen from directly behind, facing the judge, tired posture, hands at his sides.
+```
+
+**Si se quieren todos juntos en una sola hoja** (después se recortan):
+```
+[frase de estilo] Character lineup sheet: five separate small full-body characters in a row with wide green space between them, all at the same scale, all seen from behind as from the public gallery: (1) Justo, turned right [descripción]; (2) Chayo, turned right [descripción]; (3) Penna, turned left [descripción]; (4) Tomás from directly behind [descripción]; (5) Tadeo from directly behind [descripción].
+```
+
+Notas:
+- Que **no traigan mesa**: el juego ya pone las mesas y el estrado delante (capa `delante` de la sala).
+- Justo y Chayo miran a la derecha, Penna a la izquierda: si sale al revés, se voltea al procesar.
+- Para que no se vean «mochos», mejor cuerpo entero aunque la mesa tape las piernas.
