@@ -152,23 +152,23 @@ const INV = {
                {who:"eduardo",mood:"smile",text:"Soy Edu Estuardo, equipo forense de la Brigada de Investigación."},
                {who:"ines",mood:"sweat",text:"Estuardo... (¿Y qué son esos ropajes?)"}],
         examine:[
-          {id:"puerta", t:"La puerta", area:[0,0,28,172], req:{not:["pasar"]}, lines:[
+          {id:"puerta", t:"La puerta", area:[2,14,24,150], req:{not:["pasar"]}, lines:[
             {who:"ines",mood:"think",text:"(Cinta policial. Y en el marco... algo brilla. Desde aquí no alcanzo a verlo.)"}]},
-          {id:"calle", t:"La calle", area:[28,10,36,120], lines:[
+          {id:"calle", t:"La calle", area:[26,30,36,100], lines:[
             {who:"ines",mood:"think",text:"(Cerro Concepción. Adoquines, casas de colores, una escalera que baja al plan.)"},
             {who:"ines",mood:"shock",flag:"vio_cortina",text:"(Al frente, en el segundo piso, una cortina se movió. Alguien está mirando.)"},
             {who:"ines",mood:"think",text:"(Si ese vecino mira todo el día, quizás vio algo esa noche.)"}]},
-          {id:"pasillo", t:"El pasillo", area:[112,8,72,124], req:{flags:["pasar"]}, lines:[
+          {id:"pasillo", t:"El pasillo", area:[206,10,50,120], req:{flags:["pasar"]}, lines:[
             {who:"ines",mood:"think",text:"(Largo y oscuro, justo detrás de la puerta. Aunque afuera haya luz, aquí no llega.)"},
             {who:"ines",mood:"think",flag:"vio_pasillo",text:"(Al fondo, la pieza de Tadeo. A un lado, una puerta con un cartel: «Oficina».)"},
             {who:"ines",mood:"think",text:"(Se oye a alguien adentro. ¿Será la familia?)"}]},
-          {id:"mostrador", t:"El mostrador", area:[186,78,70,84], req:{flags:["pasar"]}, lines:[
+          {id:"mostrador", t:"El mostrador", area:[104,62,76,58], req:{flags:["pasar"]}, lines:[
             {who:"ines",mood:"think",evidence:"libro",text:"(El libro de huéspedes. Esa noche había dos: T. Fuegos... y B. Plusvalía.)"},
             {who:"ines",mood:"think",text:"(¿Plusvalía? Otra huésped esa noche. Tengo que saber quién es.)"}]},
-          {id:"perchero", t:"El perchero", area:[72,36,30,98], req:{flags:["pasar"]}, lines:[
+          {id:"perchero", t:"El perchero", area:[72,40,32,80], req:{flags:["pasar"]}, lines:[
             {who:"ines",mood:"down",text:"(Una chaqueta de hombre, gastada. La de don Leonel. La colgó para abrir la puerta.)"}]},
-          {id:"flores", t:"Las flores", area:[204,54,28,30], lines:[
-            {who:"ines",mood:"think",text:"(Hortensias frescas. Alguien las cambió hoy. En una casa donde anoche mataron a un hombre.)"}]},
+          {id:"flores", t:"Las flores", area:[160,50,22,34], lines:[
+            {who:"ines",mood:"think",text:"(Lirios frescos. Alguien los cambió hoy. En una casa donde anoche mataron a un hombre.)"}]},
         ],
         talk:[
           {id:"e_escena", who:"eduardo", t:"¿Qué pasó aquí?", lines:[
@@ -210,17 +210,17 @@ const INV = {
                   {who:"malva",mood:"smile",text:"Usted es el abogado del muchacho, ¿no? ¿Le sirvo un tecito? Es lo único que me tiene en pie."}],
            back:[{who:"malva",mood:"smile",text:"Abogado. ¿Otro tecito?"}]}],
         examine:[
-          {id:"cajon1", t:"El cajón abierto", area:[28,96,66,40], lines:[
+          {id:"cajon1", t:"El cajón abierto", area:[148,140,70,42], lines:[
             {who:"ines",mood:"think",evidence:"cajon",text:"(Un cajón con la cerradura forzada. Vacío.)"},
             {who:"malva",mood:"sweat",text:"Ahí mi papá guardaba la plata de la caja. Y algunos registros de sus préstamos."}]},
-          {id:"reservas1", t:"El libro abierto", area:[16,58,66,34], lines:[
+          {id:"reservas1", t:"El libro abierto", area:[128,96,58,20], lines:[
             {who:"ines",mood:"think",text:"(El libro de reservas. Letra ordenada, todo anotado al centavo.)"},
             {who:"malva",mood:"smile",text:"Llevo las cuentas de la casa desde los veinte años."}]},
-          {id:"cuadro1", t:"El cuadro", area:[10,0,48,46], lines:[
-            {who:"ines",mood:"think",text:"(Un grabado antiguo del ascensor Concepción.)"},
-            {who:"malva",mood:"smile",text:"Lo dibujó mi abuelo. Él construyó esta casa."}]},
-          {id:"ventana1", t:"La ventana", area:[96,0,100,94], lines:[
-            {who:"ines",mood:"think",text:"(Vista a la bahía. Desde aquí no se ve ni la entrada ni el pasillo.)"}]},
+          {id:"cuadro1", t:"El cuadro", area:[180,12,52,50], lines:[
+            {who:"ines",mood:"think",text:"(Una pintura antigua del puerto.)"},
+            {who:"malva",mood:"smile",text:"La pintó mi abuelo. Él construyó esta casa."}]},
+          {id:"ventana1", t:"La ventana", area:[16,0,64,96], lines:[
+            {who:"ines",mood:"think",text:"(Vista al cerro. Desde aquí no se ve ni la entrada ni el pasillo.)"}]},
         ],
         talk:[
           {id:"m_casa", who:"malva", t:"La casona", lines:[
@@ -266,25 +266,25 @@ const INV = {
 
       pieza:{name:"Pieza de Tadeo", req:{flags:["pasar"]}, moves:["casona"],
         examine:[
-          {id:"plano", t:"El plano de la pared", area:[74,30,64,34], lines:[{who:"ines",mood:"think",evidence:"plano",text:"(Plano de evacuación. Esta pieza no tiene ventana a la calle. Y la cocina no da al pasillo.)"}]},
-          {id:"taza", t:"La taza del velador", area:[88,80,17,22], lines:[{who:"ines",mood:"think",evidence:"taza",text:"(Una taza con restos de té. Huele a hierbas...)"}]},
-          {id:"pastillas", t:"La caja de pastillas", area:[105,80,18,22], lines:[{who:"ines",mood:"think",evidence:"pastillas",text:"(Pastillas para el mareo. Suaves. Falta solo una.)"}]},
-          {id:"mochila", t:"La mochila", area:[198,84,58,80], lines:[
+          {id:"plano", t:"El plano de la pared", area:[202,36,46,40], lines:[{who:"ines",mood:"think",evidence:"plano",text:"(Plano de evacuación. Esta pieza no tiene ventana a la calle. Y la cocina no da al pasillo.)"}]},
+          {id:"taza", t:"La taza del velador", area:[200,84,13,14], lines:[{who:"ines",mood:"think",evidence:"taza",text:"(Una taza con restos de té. Huele a hierbas...)"}]},
+          {id:"pastillas", t:"La caja de pastillas", area:[213,84,12,14], lines:[{who:"ines",mood:"think",evidence:"pastillas",text:"(Pastillas para el mareo. Suaves. Falta solo una.)"}]},
+          {id:"mochila", t:"La mochila", area:[212,94,42,58], lines:[
             {who:"ines",mood:"think",text:"(Enorme. Ropa, un saco de dormir, un mapa de la Patagonia lleno de anotaciones.)"},
             {who:"ines",mood:"think",evidence:"fotomadre",text:"(Y una foto vieja en el bolsillo. Al reverso: «L—— y yo, 2002». El primer nombre está tachado.)"}]},
-          {id:"cama", t:"La cama", area:[0,76,88,116], lines:[{who:"ines",mood:"think",text:"(Deshecha, pero casi ni movida. Durmió como tronco. Demasiado como tronco.)"}]},
-          {id:"puertap", t:"La puerta", area:[144,24,56,112], lines:[{who:"ines",mood:"think",text:"(La puerta. Malva la abrió con su llave maestra. ¿Dónde estaba la llave de Tadeo?)"},{who:"ines",mood:"think",text:"(Sin esa llave, alguien encerrado no puede salir. ¿Por qué habría una sola sobre la mesa?)"}]},
+          {id:"cama", t:"La cama", area:[112,78,84,52], lines:[{who:"ines",mood:"think",text:"(Deshecha, pero casi ni movida. Durmió como tronco. Demasiado como tronco.)"}]},
+          {id:"puertap", t:"La puerta", area:[0,16,44,146], lines:[{who:"ines",mood:"think",text:"(La puerta. Malva la abrió con su llave maestra. ¿Dónde estaba la llave de Tadeo?)"},{who:"ines",mood:"think",text:"(Sin esa llave, alguien encerrado no puede salir. ¿Por qué habría una sola sobre la mesa?)"}]},
         ]},
 
       aurelio:{name:"Casa de Aurelio Mirón", req:{flags:["vio_cortina"]}, moves:["casona"],
         examine:[
-          {id:"a_ventana", t:"La ventana", area:[70,0,170,100], lines:[
+          {id:"a_ventana", t:"La ventana", area:[168,10,72,98], lines:[
             {who:"ines",mood:"think",text:"(La Casona Ferrada, justo enfrente. Se ve la puerta perfecta.)"},
             {who:"ines",mood:"think",text:"(Pero el pasillo queda adentro, en penumbra. Y la pieza del fondo no se ve.)"}]},
-          {id:"a_cuaderno", t:"El cuaderno de la mesita", area:[34,84,48,24], lines:[
+          {id:"a_cuaderno", t:"El cuaderno de la mesita", area:[196,108,28,16], lines:[
             {who:"ines",mood:"think",text:"(Un cuaderno lleno de patentes de autos y horas. «Martes: el cartero llegó tarde».)"},
             {who:"aurelio",mood:"sweat",text:"¡Eso es privado! Es... es un diario. De vida."}]},
-          {id:"a_sillon", t:"El sillón", area:[0,76,64,104], lines:[
+          {id:"a_sillon", t:"El sillón", area:[112,80,60,56], lines:[
             {who:"ines",mood:"think",text:"(Hundido justo en la forma de una persona. Apuntando a la ventana.)"}]},
         ],
         people:[{who:"aurelio", back:[{who:"aurelio",mood:"smile",text:"¡Volvió! ¿Quiere mirar por los binoculares? Se ve todo, ah."}]}],
