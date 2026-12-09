@@ -9,6 +9,8 @@ Uso: python3 herramientas/hoja.py <hoja> <quien> <GX>x<GY> <escala> <x_centro> <
   x_centro = dónde queda el centro de la celda en la pantalla; y_arriba = dónde queda el borde de arriba de la celda
   nombres  = cuadros numerados desde 1, de izquierda a derecha y de arriba abajo; «nombre:5» = sin boca que mover;
              el que tiene boca abierta crea también nombreTalk (o talk para base).
+  BOCA=grande = toma la mancha que más cambia en la mitad delantera de la cara (si el hablar sale igual al cerrado).
+  BOCA=entero = usa el cuadro de boca abierta completo (calzado), cuando la mano u otra cosa también cambia.
   FACE=1 hace face.png (la carita del expediente) desde el cuadro base.
 Ej.: python3 herramientas/hoja.py arte-original/tito.jpg tito 4x4 .45 128 51 "base:1/2,happy:3/4"
 """
@@ -65,6 +67,13 @@ def hablar(a, b):
     n, lab, st, cen = cv2.connectedComponentsWithStats(d8, 8)
     if n < 2: return a
     xs = np.where(al[t:t + hh].any(0))[0]; ex, ey = (xs.min() + xs.max()) / 2, t + hh * .62
+    if os.environ.get("BOCA") == "entero": return b                 # el cuadro de boca abierta completo, ya calzado con el cerrado
+    if os.environ.get("BOCA") == "grande":      # la mancha más grande en la mitad delantera de la cara (perfil mirando a la derecha)
+        x0h, x1h = xs.min(), xs.max(); ok = [i for i in range(1, n) if cen[i][0] > x0h + (x1h - x0h) * .45 and cen[i][1] > t + hh * .2]
+        if not ok: return a
+        k = max(ok, key=lambda i: st[i, 4])
+        x, y, w, h = st[k, :4]; box = np.zeros(d.shape, bool); box[max(y - 3, 0):y + h + 3, max(x - 3, 0):x + w + 3] = True
+        o = a.copy(); o[box] = b[box]; return o
     k = min(range(1, n), key=lambda i: ((cen[i][0] - ex) ** 2 + (cen[i][1] - ey) ** 2) ** .5 / max(st[i, 4], 1) ** .5)
     x, y, w, h = st[k, :4]; u = a.shape[0] // 12
     box = np.zeros(d.shape, bool); box[max(y - 2, 0):y + h + 2, max(x - 2, 0):x + w + 2] = True
