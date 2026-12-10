@@ -58,6 +58,8 @@ const SFX_FILES = {
   breakdown:"assets/sonidos/grito.mp3",       // quiebre del culpable
   objection:"assets/sonidos/objecion.wav",    // «¡Objeción!» con el globo
   testimony:"assets/sonidos/testimonio.wav",  // letrero de «Testimonio»
+  justoObj: "assets/sonidos/justo-protesto.mp3", // voz de Justo: «¡Protesto!» (burbuja de objeción cuando habla él)
+  justoHold:"assets/sonidos/justo-momento.mp3",  // voz de Justo: «¡Un momento!»
 };
 Object.values(SFX_FILES).forEach(f=>{ const a=new Audio(); a.preload="auto"; a.src=f; });   // precarga
 

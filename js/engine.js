@@ -219,7 +219,7 @@ function say(l, done){
     const pre=/^\[(m|a)=/.test(l.text)?"":"[p]";
     l=Object.assign({},l,{text:pre+"[m="+(rk.startsWith("pose:")?"np:":"")+R[rk]+"]"+l.text});
   }
-  if(l.bubble) showBubble(l.bubble, go); else go();
+  if(l.bubble) showBubble(l.bubble, go, l.who); else go();
 }
 /* Barrido rápido de cámara (como en la DS cuando alguien interrumpe). PAN_MS=0 lo apaga: todo vuelve a ser corte directo. */
 const PAN_MS=420, PAN_POS={defensa:0, estrado:1, fiscalia:2};
@@ -238,11 +238,18 @@ function advance(){
   if(typeText.pending){ typeText.pending(); return; }          // la frase sigue en el cuadro siguiente
   if(mode==="dialog" && waiting){ const w=waiting; waiting=null; w(); }
 }
-function showBubble(kind, then){
+function showBubble(kind, then, who){
   busy=true; const b=$("bubble"); b.innerHTML=bubbleSVG(kind); b.style.display="flex";
-  kind==="momento"?SFX.hold():SFX.objection(); shake(1,500); flash();
+  if(!(who==="ines" && vozJusto(kind))) kind==="momento"?SFX.hold():SFX.objection();   // Justo grita con su propia voz shake(1,500); flash();
   const bx=$("box"); bx.style.visibility="hidden";          // como en la consola: mientras está la burbuja no hay cuadro de texto
   setTimeout(()=>{ b.style.display="none"; bx.style.visibility=""; subeCuadro(); busy=false; then(); }, 1050);
+}
+/* voz grabada de Justo para la burbuja: «¡Protesto!» o «¡Un momento!»; si falla, vuelve el sonido de siempre */
+function vozJusto(kind){
+  const f = typeof SFX_FILES!=="undefined" && SFX_FILES[kind==="momento"?"justoHold":"justoObj"];
+  if(!f || muted) return !!f;
+  try{ const a=new Audio(f); a.volume=1; a.addEventListener("error",()=>{ kind==="momento"?SFX.hold():SFX.objection(); }); a.play().catch(()=>{}); return true; }
+  catch(e){ return false; }
 }
 /* el cuadro de texto entra deslizándose desde abajo (como en la consola tras una objeción) */
 function subeCuadro(){ const bx=$("box"); bx.classList.remove("sube"); void bx.offsetWidth; bx.classList.add("sube"); }
