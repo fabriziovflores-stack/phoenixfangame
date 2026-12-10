@@ -236,7 +236,7 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
 4. Caso 3 = **«El último acto»** (v3 del dueño, 10 de diciembre de 2026; verdad y cronología al inicio de `casos/caso3.js`). Teatro El Telón de Aquiles,
    «Romío y Tuyeta». Acusado Estrella Fugaz (`estrella`, habla en tercera persona), víctima Fausto Galán (sin dibujo: solo perfil), culpable Rosa
    Espina (`rosa`, **dibujo provisorio por código** hasta que llegue su hoja), Telmo (`telmo`, habla en acotaciones «[...]»), Pío (`pio`, susurra),
-   Atilio (`atilio`, utilero), Penna fiscal. Día 1 investigación (entrada → platea → escenario → sala verde → locutorio → comisaría) · Día 2: Estuardo
+   Atilio (`atilio`, utilero), Penna fiscal. Día 1 investigación (**empieza en el locutorio del centro de detención** con Estrella y Chayo → hall → platea → escenario → sala verde → comisaría) · Día 2: Estuardo
    «murió a las 22:41» (autopsia → cuchillo) → Atilio: sepulcro hueco sobre el escotillón → Telmo «la puesta en escena» (presionar el final:
    escenario vacío 20 s; `endsAfterLoop`) → presentar el paramédico → elegir «el Romío del último acto no era Fausto» → café al suelo · Día 3
    investigación (concha: cuaderno de Pío; archivo: libreto; camarín de Fausto: plato y alfombra; camarín de Rosa: baúl con menta; locutorio: el beso)
@@ -248,10 +248,11 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    y luego `BOCA=entero FACE=1 hoja.py` (telmo .34 y 18, pio .34 y 18, atilio .33 y 21). Estrella venía en cuadros sueltos con fondo transparente:
    `herramientas/estrella_hoja.py` los junta (la hoja que arma no se sube a git: correrlo antes) y `ALFA=1 BOCA=entero FACE=1 hoja.py arte-original/caso3/estrella-hoja.png estrella 8x4 .20 128 32 …`
    (poses `abanico` y `beso` con animación en `TRANS.estrella`). Fondos: `herramientas/fondos_caso3.py` (escenario, concha, camarinrosa, salaverde,
-   archivo, hall, foso; faltan platea y camarín de Fausto → `BGLABELS`). Pruebas: `herramientas/pruebas_caso3.py` (las fotos de Chayo son provisorias).
+   archivo, hall, foso, platea, camarinfausto; ya no hay `BGLABELS` salvo la oficina). Pruebas: `herramientas/pruebas_caso3.py` (las fotos de Chayo son provisorias).
+   **Apertura:** primero la pausa del intermedio (sala verde: Chayo entrevista a Estrella; siembra que Fausto nunca usó la máscara en los ensayos y que el Romío de los ensayos era otro; se oye a Rosa y a Telmo), y recién después el último acto y la muerte. **Pauta del dueño para todos los casos: el primer contacto de Justo con el caso es siempre el centro de detención, hablando con el acusado junto a Chayo; ahí empieza la investigación.**
    **Cinemática de apertura** (dibujos del dueño en `arte-original/cine-caso3/`, `python3 herramientas/cine_caso3.py` → `assets/cine/caso3/`: teatro, Tuyeta dormida, danza, beso, daga, telón, hallazgo); **mostrar, no contar** (pauta del dueño): sin narrador, solo imagen, música, sonido y lo que se dice en la obra (Romío susurra «...mía», Tuyeta, el grito del público, que tienen `CHARS` sin dibujo). Como en el Caso 1 (pedido del dueño: nada de cámara suave): cortes entre dibujos (máscara, ojos, mano) y tiras cuadro a cuadro del dueño sobre verde (`llama.png` = solo la llama, puesta sobre cada vela de los dibujos; `mancha.png` = la sangre que crece bajo Romío) y el telón que cae y sube (`cortina`). El motor también tiene `camara`, `niebla`, `haz` y `cuadros` (ver `cine` en engine.js), hoy sin usar. En toda cinemática, una toma muda (`text:""` + `auto`) esconde el cuadro de texto.
    Pendiente del dueño: hoja de Rosa y su quiebre, Fausto (llegó como imagen, falta el archivo), Romío enmascarado, recuerdos de la reconstrucción (plato, zurcido, flores), las dos fotos de Chayo,
-   fondos de platea y camarín de Fausto, sonidos (telón, aplausos, niebla, abanico, susurro, balanza, caja de música).
+   sonidos (telón, aplausos, niebla, abanico, susurro, balanza, caja de música).
 
 ## ACTA Engine 0.2 (integración)
 Consultar docs/acta-engine.md. Los dos casos usan ACTA.registerCase con el mismo contenido; CASOS sigue disponible. El orden actualizado está en index.html y prueba-final.html. Ejecutar node tests/acta.test.js antes de integrar. Animation Studio está en studio/animation.html. Mantener las pruebas visuales completas descritas arriba.

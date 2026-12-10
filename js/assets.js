@@ -37,7 +37,7 @@ atilio:{balanza:"assets/personajes/atilio/balanza.png",balanzaTalk:"assets/perso
 const BGIMG={lobby:"assets/fondos/lobby.png?v=2",defensa:"assets/fondos/defensa.png?v=2",fiscalia:"assets/fondos/fiscalia.png?v=2",estrado:"assets/fondos/estrado.png?v=2",
   oficina:"assets/fondos/oficina.png",hospital:"assets/fondos/hospital.png?v=3",locutorio:"assets/fondos/locutorio.png?v=2",casona:"assets/fondos/casona.png?v=2",pieza:"assets/fondos/pieza.png?v=2",
   aurelio:"assets/fondos/aurelio.png?v=2",comisaria:"assets/fondos/comisaria.png",oficinahostal:"assets/fondos/oficinahostal.png?v=2",mirador:"assets/fondos/mirador.png",gimnasio:"assets/fondos/gimnasio.png",
-  escenario:"assets/fondos/escenario.png",concha:"assets/fondos/concha.png",camarinrosa:"assets/fondos/camarinrosa.png",salaverde:"assets/fondos/salaverde.png",
+  escenario:"assets/fondos/escenario.png",platea:"assets/fondos/platea.png",camarinfausto:"assets/fondos/camarinfausto.png",concha:"assets/fondos/concha.png",camarinrosa:"assets/fondos/camarinrosa.png",salaverde:"assets/fondos/salaverde.png",
   archivo:"assets/fondos/archivo.png",hall:"assets/fondos/hall.png",foso:"assets/fondos/foso.png"};   // Caso 3 (teatro), dibujos del dueño: herramientas/fondos_caso3.py
 const DESKIMG={defensa:"assets/muebles/defensa.png?v=3",fiscalia:"assets/muebles/fiscalia.png?v=3",estrado:"assets/muebles/estrado.png?v=2",juez:"assets/muebles/juez.png",locutorio:"assets/muebles/locutorio.png?v=2"};
 

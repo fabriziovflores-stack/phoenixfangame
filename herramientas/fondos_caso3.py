@@ -3,7 +3,7 @@ Escribe assets/fondos/<lugar>.png (256×192, color de 15 bits) y assets/hd/fondo
 Uso: python3 herramientas/fondos_caso3.py"""
 import numpy as np
 from PIL import Image
-L = {"01_escenario_sepulcro": "escenario", "03_concha_apuntador": "concha", "05_camarin_actriz": "camarinrosa",
+L = {"01_escenario_sepulcro": "escenario", "02_platea": "platea", "04_camarin_fausto": "camarinfausto", "03_concha_apuntador": "concha", "05_camarin_actriz": "camarinrosa",
      "06_sala_verde": "salaverde", "07_archivo_director": "archivo", "08_hall_entrada": "hall", "09_foso_escenario": "foso"}
 for src, dst in L.items():
     im = Image.open(f"arte-original/caso3/fondos/{src}.png").convert("RGB")

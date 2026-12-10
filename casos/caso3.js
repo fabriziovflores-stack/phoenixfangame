@@ -39,7 +39,7 @@ const CHARS = {
   guardia: {name:"Gendarme",     skin:"#d6a27a", hair:"#2a2420", suit:"#3a4a3a", accent:"#c8c8c8", style:"slick", voice:380, pos:"negro"},
 };
 /* Lugares sin fondo dibujado todavía: se ve un cartel provisorio con este nombre */
-const BGLABELS = {platea:"PLATEA DEL TEATRO", camarinfausto:"CAMARÍN DE FAUSTO GALÁN", oficina:"OFICINA DE JUSTO"};
+const BGLABELS = {oficina:"OFICINA DE JUSTO"};
 
 const EVIDENCE = [
   {id:"credencial", icon:"🪪", name:"Credencial", desc:"Credencial de defensor penal público. Dos casos ganados.", read:"Mi tercer caso."},
@@ -87,7 +87,7 @@ const PROFILES = [
 const INV = {
   /* ===================== DÍA 1 ===================== */
   dia1: {
-    start:"hall", music:"investigacion", fecha:"13 de junio", hora:9*60+30, paso:25,
+    start:"locutorio", music:"investigacion", fecha:"13 de junio", hora:9*60, paso:25,
     done:{ev:["fotos","programa","autopsia","paramedico","daga"], flags:["rosa_queque","habla_telmo","habla_estrella","habla_penna"]},
     hints:{
       fotos:"(Chayo estaba en la platea con su cámara. Tengo que verla.)",
@@ -97,14 +97,14 @@ const INV = {
       daga:"(La carpeta de investigación la tiene Estuardo, en el escenario.)",
       rosa_queque:"(La señora Rosa me invitó a la sala verde. Queda queque, dijo.)",
       habla_telmo:"(El director anda por la entrada atendiendo a la prensa. Debería hablar con él.)",
-      habla_estrella:"(Todavía no hablo con mi cliente. Está en el locutorio.)",
+      habla_estrella:"(Estrella todavía no me cuenta qué pasó en el último acto.)",
       habla_penna:"(Penna está en la comisaría. Debería escuchar lo que tiene.)"},
     end:[{cmd:"negro", ms:900, pos:"negro"},
          {who:"ines",pos:"negro",mood:"think",text:"(Trescientos testigos vieron a Tuyeta clavar la daga.)"},
          {who:"ines",pos:"negro",mood:"think",text:"(Y la autopsia dice que Romío ya estaba muerto media hora antes.)"},
          {who:"ines",pos:"negro",mood:"serious",text:"(Mañana es el juicio.)"}],
     places:{
-      hall:{name:"Teatro El Telón de Aquiles — entrada", moves:["platea"],
+      hall:{name:"Teatro El Telón de Aquiles — entrada", req:{flags:["habla_estrella"]}, moves:["platea","locutorio"],
         people:[{who:"rosa", req:{not:["rosa_sala"]},
                  hello:[{who:"rosa",name:"???",text:"..."},
                         {who:null,text:"(Una señora de cofia blanca le cambia el agua a un florero, frente al tablero de avisos.)"},
@@ -116,7 +116,7 @@ const INV = {
                         {who:"ines",mood:"sweat",text:"No soy periodista. Soy el abogado de Estrella Fugaz."},
                         {who:"telmo",mood:"drama",text:"[Se ilumina] ¡Ah! El abogado de mi Tuyeta. Pase, pase."}],
                  back:[{who:"telmo",mood:"solemn",text:"[Vuelve el abogado. El director suspira.]"}]}],
-        enter:[{who:"chayo",phone:true,text:"Justo, estoy en la platea. Entra nomás, la puerta está abierta."},
+        enter:[{who:"chayo",voz:true,text:"Yo me adelanto a la platea, Justo. Ahí dejé mis cosas anoche."},
                {who:"ines",mood:"think",text:"(Un teatro antiguo de Valparaíso. Alfombra roja, taquilla de madera, olor a encierro.)"}],
         examine:[
           {id:"tablero", t:"El tablero", area:[96,30,72,80], lines:[
@@ -163,16 +163,16 @@ const INV = {
 
       platea:{name:"Platea", req:{flags:["r_quien"]}, moves:["hall","escenario"],
         people:[{who:"chayo",
-           hello:[{who:"chayo",mood:"worried",text:"Justo. Llegaste."},
+           hello:[{who:"chayo",mood:"worried",text:"Aquí me senté anoche. Fila doce."},
                   {who:"chayo",mood:"down",text:"Vine a sacar fotos del estreno. Para el diario de la universidad. Y mira lo que saqué."}],
            back:[{who:"chayo",mood:"think",text:"Sigo aquí. No me puedo sacar esa escena de la cabeza."}]}],
         examine:[
-          {id:"butaca", t:"La butaca", area:[100,120,60,50], lines:[
+          {id:"butaca", t:"La butaca", area:[56,146,40,36], lines:[
             {who:"ines",mood:"think",evidence:"programa",text:"(Un programa de mano olvidado en una butaca.)"},
             {who:"chayo",mood:"smug",text:"El intermedio, la hora del último acto, el reparto entero. Te lo regalo. Yo tengo diez."}]},
-          {id:"telon", t:"El telón", area:[30,0,196,110], lines:[
+          {id:"telon", t:"El telón", area:[57,0,199,124], lines:[
             {who:"ines",mood:"think",text:"(Rojo, pesado, cerrado. Anoche cayó sobre un muerto.)"}]},
-          {id:"palco", t:"Los palcos", area:[0,10,40,120], lines:[
+          {id:"palco", t:"Los palcos", area:[0,0,55,134], lines:[
             {who:"ines",mood:"think",text:"(Palcos dorados. Desde ahí arriba, con la niebla, solo se verían siluetas.)"}]},
         ],
         talk:[
@@ -273,10 +273,16 @@ const INV = {
           daga:[{who:"rosa",mood:"down",text:"Guarde eso, mijito. Esas cosas no se le muestran a una vieja."}],
           default:[{who:"rosa",mood:"smile",text:"Yo de esas cosas no entiendo, mijito. Coma."}]}}},
 
-      locutorio:{name:"Locutorio de la comisaría", req:{flags:["rosa_queque"]}, music:"detencion", moves:["salaverde","comisaria"],
+      locutorio:{name:"Centro de detención — locutorio", music:"detencion", moves:["hall","comisaria"],
+        enter:[{who:"chayo",voz:true,mood:"worried",text:"Gracias por venir tan temprano, Justo. No pegué un ojo en toda la noche."},
+               {who:"chayo",voz:true,mood:"down",text:"Anoche estaba en el teatro. Vi morir a un actor en pleno escenario. Frente a trescientas personas."},
+               {who:"chayo",voz:true,mood:"worried",text:"Y se llevaron detenido a Estrella. Lo entrevisté en el intermedio... Justo, no es un asesino."},
+               {who:"ines",mood:"serious",text:"(Un muerto con trescientos testigos. Y mi cliente es el que tenía la daga.)"}],
         people:[{who:"estrella",
-           hello:[{who:"estrella",name:"???",mood:"down",text:"..."},
-                  {who:"ines",text:"¿Estrella Fugaz? Soy Justo Valdivia, su abogado."},
+           hello:[{who:"estrella",mood:"down",text:"..."},
+                  {who:"estrella",mood:"surprise",text:"¿La chica del flash? ¿Qué hace aquí?"},
+                  {who:"chayo",voz:true,mood:"worried",text:"Le traje un abogado. El mejor que conozco. Bueno... el único."},
+                  {who:"ines",text:"Justo Valdivia. Vengo a defenderlo."},
                   {who:"estrella",mood:"down",meet:"estrella",text:"Estrella mató a alguien, abogado."},
                   {who:"estrella",mood:"cry",text:"La daga falló. Estrella lo sintió entrar. Estrella lo mató."}],
            back:[{who:"estrella",mood:"down",text:"Volvió. Estrella pensó que no volvería."}]}],
@@ -289,7 +295,9 @@ const INV = {
             {who:"estrella",mood:"think",text:"Tuyeta duerme sobre el sepulcro. Estrella tiene los ojos cerrados toda la escena."},
             {who:"estrella",mood:"think",text:"Romío baila. No se ve nada; solo se oye la música y la niebla."},
             {who:"estrella",mood:"sweat",text:"Al final, Tuyeta despierta y clava la daga. Estrella lo ha hecho cien veces."},
-            {who:"estrella",mood:"fear",flag:"habla_estrella",text:"Pero anoche Romío no se levantó. Y Estrella... Estrella sintió algo raro. Nervios, nada más."}]},
+            {who:"estrella",mood:"fear",flag:"habla_estrella",text:"Pero anoche Romío no se levantó. Y Estrella... Estrella sintió algo raro. Nervios, nada más."},
+            {who:"chayo",voz:true,mood:"serious",text:"Justo, vamos al teatro. Te muestro dónde pasó todo."},
+            {who:"ines",mood:"serious",text:"(Primero, el lugar. Después, la comisaría: Penna ya debe tener su versión.)"}]},
           {id:"s_fausto", who:"estrella", t:"Fausto Galán", req:{flags:["s_quien"]}, lines:[
             {who:"estrella",mood:"angry",text:"«Tuyeta con nuez». Así le decía a Estrella. Todos los días."},
             {who:"estrella",mood:"down",text:"Pero Estrella no lo odiaba tanto. No para... esto."}]},
@@ -404,13 +412,15 @@ const INV = {
       camarinfausto:{name:"Camarín de Fausto Galán", req:{ev:["libreto"]}, moves:["archivo","camarinrosa"],
         enter:[{who:"ines",mood:"think",text:"(Espejo con ampolletas. Fotos de Fausto pegadas en el marco. Todas de Fausto.)"}],
         examine:[
-          {id:"alfombra", t:"La alfombra", area:[40,140,180,52], lines:[
+          {id:"alfombra", t:"La alfombra", area:[10,141,246,51], lines:[
             {who:"ines",mood:"think",text:"(Recién lavada. Todavía está húmeda. Huele a cloro.)"},
             {who:"ines",mood:"think",flag:"vio_alfombra",text:"(¿Quién lava una alfombra la noche de un estreno?)"}]},
-          {id:"plato", t:"El plato", area:[150,90,50,30], lines:[
+          {id:"plato", t:"El plato", area:[212,86,44,36], lines:[
             {who:"ines",mood:"think",text:"(Sobre la mesa, un plato con un trozo de queque con manjar. Sin tocar.)"},
             {who:"ines",mood:"think",flag:"vio_plato",text:"(Alguien le trajo queque a Fausto. Y él nunca alcanzó a comerlo.)"}]},
-          {id:"perchero", t:"El perchero", area:[0,20,50,120], lines:[
+          {id:"espejo", t:"Las fotos del espejo", area:[68,14,130,62], lines:[
+            {who:"ines",mood:"think",text:"(Fausto sonriendo. Fausto de traje. Fausto en la playa. Ni una sola foto del elenco.)"}]},
+          {id:"perchero", t:"El perchero", area:[0,4,57,164], lines:[
             {who:"ines",mood:"think",text:"(Vacío. El traje de Romío lo tenía puesto él. Ahora lo tiene la policía.)"}]},
         ]},
 
@@ -458,7 +468,7 @@ const INV = {
             {who:"ines",mood:"think",text:"(Polvo y aserrín. Y una marca larga, como de algo pesado que arrastraron.)"}]},
         ]},
 
-      locutorio:{name:"Locutorio de la comisaría", req:{flags:["vio_baul"]}, music:"detencion", moves:["camarinrosa"],
+      locutorio:{name:"Centro de detención — locutorio", req:{flags:["vio_baul"]}, music:"detencion", moves:["camarinrosa"],
         people:[{who:"estrella",
            hello:[{who:"estrella",mood:"down",text:"Abogado. Estrella no durmió. Cada vez que cierra los ojos, sube el telón."}],
            back:[{who:"estrella",mood:"down",text:"Estrella sigue aquí. ¿Adónde iría?"}]}],
@@ -590,10 +600,33 @@ const CROSS = {
 /* ---------- Guion ---------- */
 const SCRIPT = [
   // ===== CINEMÁTICA (dibujos del dueño: arte-original/cine-caso3/ → herramientas/cine_caso3.py) =====
-  {cmd:"music", track:"suspenso"},
   // Mostrar, no contar (pauta del dueño): sin narrador; solo imagen, música, sonido y lo que se dice en la obra.
   // Como en el Caso 1: cortes entre dibujos y tiras cuadro a cuadro encima (llamas de las velas, la mancha que crece).
-  {cmd:"cine", img:"assets/cine/caso3/teatro.jpg", recuerdo:false, text:"", auto:3000},
+  {cmd:"cine", img:"assets/cine/caso3/teatro.jpg", recuerdo:false, sfx:"murmullo", text:"", auto:3000},
+  // El intermedio (pedido del dueño): Chayo entrevista a Estrella antes del último acto. Siembra: Fausto nunca quiso la máscara,
+  // el Romío de los ensayos era otro (Tomás) y la nodriza reparte queque en la sala verde (la coartada de Rosa del Día 4).
+  {cmd:"music", track:"espera"},
+  {cmd:"location", text:"12 de junio · 22:00\nTeatro El Telón de Aquiles\nSala verde · Intermedio", pos:"salaverde"},
+  {who:"chayo",pos:"salaverde",mood:"happy",text:"¡Estrella Fugaz! Chayo Catalán, del diario de la universidad. ¿Dos minutos? Prometo no usar flash."},
+  {who:"estrella",pos:"salaverde",pose:"abanico",mood:"diva",text:"Estrella siempre tiene dos minutos para la prensa. Y el flash... Estrella lo perdona."},
+  {who:"chayo",pos:"salaverde",mood:"think",text:"Tuyeta es una mujer. ¿Por qué la hace un hombre?"},
+  {who:"estrella",pos:"salaverde",mood:"smug",text:"Tradición de la compañía, cariño. Y porque Estrella es la mejor Tuyeta que ha pisado estas tablas."},
+  {who:"chayo",pos:"salaverde",mood:"smug",text:"¿Y su Romío? Dicen que Fausto Galán es más lindo en la tele que en persona."},
+  {who:"estrella",pos:"salaverde",mood:"angry",text:"Fausto Galán no ensaya. Llega, se mira al espejo y pide aplausos."},
+  {who:"estrella",pos:"salaverde",mood:"disdain",text:"En el último acto, Romío lleva una máscara de duelo. Él nunca quiso ponérsela. «Mi cara es la que vende»."},
+  {who:"chayo",pos:"salaverde",mood:"surprise",text:"¿Nunca?"},
+  {who:"estrella",pos:"salaverde",mood:"angry",text:"Ni una vez en dos meses de ensayo. Hoy tampoco se la va a poner. Ya verá."},
+  {who:"chayo",pos:"salaverde",mood:"think",text:"¿Y antes de él? ¿Romío siempre fue Fausto?"},
+  {who:"estrella",pos:"salaverde",mood:"down",wait:400,text:"...No. El Romío de los ensayos era otro."},
+  {who:"estrella",pos:"salaverde",mood:"down",text:"Era mejor. Mucho mejor."},
+  {who:"rosa",name:"???",voz:true,pos:"salaverde",text:"¡Queque con manjar, chiquillos! ¡Sírvanse, que hay para todos!"},
+  {who:"estrella",pos:"salaverde",mood:"happy",text:"Esa es la nodriza. Hace el mejor queque de Valparaíso. Estrella engorda solo de olerlo."},
+  {who:"telmo",name:"???",voz:true,pos:"salaverde",text:"[Desde la cabina] ¡Veinte minutos para el último acto! ¡Tuyeta, a su sepulcro!"},
+  {who:"estrella",pos:"salaverde",mood:"smile",text:"El deber llama. Estrella tiene que ir a morirse... digo, a dormirse."},
+  {who:"chayo",pos:"salaverde",mood:"happy",sfx:"foto",flash:true,text:"¡Clic! ¡Ay, perdón! Se me escapó el flash."},
+  {who:"estrella",pos:"salaverde",mood:"wink",text:"Estrella lo sabía. Nadie se resiste."},
+  {cmd:"negro", ms:900, pos:"negro"},
+  {cmd:"music", track:"suspenso"},
   {cmd:"cine", img:"assets/cine/caso3/tuyeta.jpg", anims:[{src:"assets/cine/caso3/llama.png", n:4, x:35.2, y:106.5, w:7.7, h:7, ms:110, loop:true, delay:0}, {src:"assets/cine/caso3/llama.png", n:4, x:42.0, y:104, w:7.7, h:7, ms:147, loop:true, delay:53}, {src:"assets/cine/caso3/llama.png", n:4, x:82.7, y:114.5, w:7.7, h:7, ms:124, loop:true, delay:106}, {src:"assets/cine/caso3/llama.png", n:4, x:86.7, y:113.5, w:7.7, h:7, ms:161, loop:true, delay:159}, {src:"assets/cine/caso3/llama.png", n:4, x:89.5, y:111, w:7.7, h:7, ms:138, loop:true, delay:12}, {src:"assets/cine/caso3/llama.png", n:4, x:178.5, y:107, w:7.7, h:7, ms:115, loop:true, delay:65}, {src:"assets/cine/caso3/llama.png", n:4, x:183.7, y:110, w:7.7, h:7, ms:152, loop:true, delay:118}, {src:"assets/cine/caso3/llama.png", n:4, x:208.3, y:100.5, w:7.7, h:7, ms:129, loop:true, delay:171}], text:"", auto:3200},
   {cmd:"cine", img:"assets/cine/caso3/danza.jpg", text:"", auto:2600},
   {cmd:"cine", img:"assets/cine/caso3/mascara.jpg", text:"", auto:1900},
@@ -610,13 +643,7 @@ const SCRIPT = [
   {cmd:"cine", img:"assets/cine/caso3/hallazgo.jpg", anims:[{src:"assets/cine/caso3/llama.png", n:4, x:35.1, y:92.5, w:7.7, h:7, ms:110, loop:true, delay:0}, {src:"assets/cine/caso3/llama.png", n:4, x:41.0, y:89, w:7.7, h:7, ms:147, loop:true, delay:53}, {src:"assets/cine/caso3/llama.png", n:4, x:80.8, y:96.5, w:7.7, h:7, ms:124, loop:true, delay:106}, {src:"assets/cine/caso3/llama.png", n:4, x:84.9, y:95, w:7.7, h:7, ms:161, loop:true, delay:159}, {src:"assets/cine/caso3/llama.png", n:4, x:87.4, y:95.3, w:7.7, h:7, ms:138, loop:true, delay:12}, {src:"assets/cine/caso3/llama.png", n:4, x:180.2, y:92.5, w:7.7, h:7, ms:115, loop:true, delay:65}, {src:"assets/cine/caso3/llama.png", n:4, x:185.2, y:94, w:7.7, h:7, ms:152, loop:true, delay:118}, {src:"assets/cine/caso3/llama.png", n:4, x:208.8, y:86.5, w:7.7, h:7, ms:129, loop:true, delay:171}, {src:"assets/cine/caso3/mancha.png", n:4, x:94, y:143, w:46, h:14, ms:1, delay:0}], who:"grito", sfx:"badum", shake:2, text:"¡AAAAH!"},
   // ===== DÍA 1 =====
   {cmd:"card", t1:"— Día 1 —", t2:"Investigación"},
-  {cmd:"location", text:"12 de junio · 23:30\nOficina de Justo", pos:"oficina"},
-  {who:"ines",pos:"oficina",mood:"think",text:"(Medianoche menos media. El teléfono.)"},
-  {who:"chayo",pos:"oficina",phone:true,mood:"worried",text:"Justo. Estoy en el teatro El Telón de Aquiles."},
-  {who:"chayo",pos:"oficina",phone:true,text:"Mataron a un actor. En pleno escenario. Frente a mí. Frente a trescientas personas."},
-  {who:"ines",pos:"oficina",mood:"shock",anim:"hit",text:"¡¿Qué?!"},
-  {who:"chayo",pos:"oficina",phone:true,text:"Y se llevaron detenida a Tuyeta. O sea, a Estrella Fugaz. O sea... es largo. Ven mañana temprano."},
-  {who:"ines",pos:"oficina",mood:"serious",text:"(Un muerto con trescientos testigos. Eso no lo tiene ni Penna.)"},
+  // Pauta del dueño: el primer contacto de Justo con el caso es siempre el centro de detención, con el acusado (y Chayo).
   {cmd:"invest", ref:"dia1"},
 
   // ===== DÍA 2: JUICIO =====
