@@ -186,6 +186,7 @@ function say(l, done){
       else sg.classList.remove("zoomIn"); }
     if(l.music!==undefined) music(l.music, !!(l.bubble || l.cut));   // con burbuja (protesta) el cambio es en seco
     else if(l.autoMusic) musicaAuto(l.autoMusic);              // la música de la objeción entra en la segunda frase
+    $("sprite").classList.remove("tremble");                // el tiriteo dura solo la frase que lo pide (si no, quedaba pegado a todos)
     if(l.anim) anim(l.anim);
     tickEv(l);
     if(l.damage) takeDamage();
