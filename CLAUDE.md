@@ -249,7 +249,7 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    `herramientas/estrella_hoja.py` los junta (la hoja que arma no se sube a git: correrlo antes) y `ALFA=1 BOCA=entero FACE=1 hoja.py arte-original/caso3/estrella-hoja.png estrella 8x4 .20 128 32 …`
    (poses `abanico` y `beso` con animación en `TRANS.estrella`). Fondos: `herramientas/fondos_caso3.py` (escenario, concha, camarinrosa, salaverde,
    archivo, hall, foso; faltan platea y camarín de Fausto → `BGLABELS`). Pruebas: `herramientas/pruebas_caso3.py` (las fotos de Chayo son provisorias).
-   **Cinemática de apertura** (dibujos del dueño en `arte-original/cine-caso3/`, `python3 herramientas/cine_caso3.py` → `assets/cine/caso3/`: teatro, Tuyeta dormida, danza, beso, daga, telón, hallazgo).
+   **Cinemática de apertura** (dibujos del dueño en `arte-original/cine-caso3/`, `python3 herramientas/cine_caso3.py` → `assets/cine/caso3/`: teatro, Tuyeta dormida, danza, beso, daga, telón, hallazgo); **mostrar, no contar** (pauta del dueño): sin narrador, solo imagen, música, sonido y lo que se dice en la obra (Romío susurra «...mía», Tuyeta, el grito del público, que tienen `CHARS` sin dibujo). Como los dibujos son quietos, el movimiento lo pone el motor: `camara`, `niebla`, `haz`, `cortina` (ver `cine` en engine.js). En toda cinemática, una toma muda (`text:""` + `auto`) esconde el cuadro de texto.
    Pendiente del dueño: hoja de Rosa y su quiebre, Fausto (llegó como imagen, falta el archivo), Romío enmascarado, recuerdos de la reconstrucción (plato, zurcido, flores), las dos fotos de Chayo,
    fondos de platea y camarín de Fausto, sonidos (telón, aplausos, niebla, abanico, susurro, balanza, caja de música).
 

@@ -162,6 +162,7 @@ function evBeat(it,by,done){
 }
 function say(l, done){
   if(l.cmd && CMD[l.cmd]) return CMD[l.cmd](l, done);        // un comando simple dentro de una lista de líneas (ej. negro)
+  $("box").classList.toggle("mudo", l.pos==="cine" && !l.text && !!l.auto);   // toma muda de una cinemática: sin cuadro de texto
   if(l.evidence && EVX[l.evidence] && !EVIDENCE.find(e=>e.id===l.evidence)){
     const d0=done, it=EVX[l.evidence], by=l.who?CHARS[l.who].name:""; done=()=>evBeat(it,by,d0);
   }
@@ -399,7 +400,11 @@ const CMD = {
      anims:[{src, n, x, y, w, h, ms, loop, delay}] = tiras de cuadros lado a lado dibujadas encima (chorro, taza que rueda...);
      parpadeo:true = tubo fluorescente que titila; gris:true = recuerdo (blanco y negro, viñeta y grano);
      who/mood = alguien habla sobre la imagen (no se le ve; ej. Justo en la reconstrucción); recuerdo:false = sin el sonido de recuerdo;
-     auto:ms = la frase pasa sola. El cuadro se sigue animando hasta que cambie la escena o empiece otra cinemática. */
+     auto:ms = la frase pasa sola. El cuadro se sigue animando hasta que cambie la escena o empiece otra cinemática.
+     Para imágenes quietas (Caso 3): camara:{ms, de:[escala,cx,cy], a:[escala,cx,cy]} = la cámara se acerca o recorre la imagen
+     (cx, cy de 0 a 1 = punto que queda al centro); niebla:true = niebla azul que corre por el suelo; haz:x = el foco de luz
+     de arriba titila (x de 0 a 1); cortina:"baja" = la imagen nueva cae sobre la anterior (telón), "sube" = la anterior sube y
+     deja ver la nueva. Si la imagen es la misma que la frase anterior, la animación sigue sin cortarse (y hereda camara/niebla/haz). */
   cine(st,done){
     const tok=CINE.tok=(CINE.tok||0)+1;
     const carga=src=>new Promise(r=>{ if(!src) return r(null); const im=new Image(); im.onload=()=>r(im);
@@ -407,17 +412,36 @@ const CMD = {
     Promise.all([carga(st.img)].concat((st.anims||[]).map(a=>carga(a.src)))).then(([im,...sp])=>{
       if(tok!==CINE.tok) return;
       const entra=G.pos!=="cine";
+      const misma=!entra && st.img && st.img===CINE.img;                  // misma imagen: la animación sigue
+      if(misma){ ["niebla","haz"].forEach(k=>{ if(st[k]===undefined) st=Object.assign({},st,{[k]:CINE.st[k]}); });
+        if(st.camara===undefined) st=Object.assign({},st,{camara:CINE.st.camara}); }
+      const prev=entra?null:CINE.im, cort=st.cortina&&prev?st.cortina:null;
+      CINE.img=st.img; CINE.im=im; CINE.st=st;
       if(entra && !st.sfx && st.recuerdo!==false) SFX.flashback();          // al entrar a una cinemática: sonido de recuerdo
       if(st.gris && (entra || !CINE.gris)) flash();                                               // entrar al recuerdo: destello blanco
       CINE.gris=!!st.gris;
       G.pos="cine"; $("stage").className="pos-cine"; drawSprite(null); $("health").style.visibility="hidden";
       $("desk").getContext("2d").clearRect(0,0,256,192);
-      const t0=performance.now(), H=im?256*im.height/im.width:192, P=st.pan, mueve=!!(P||st.anims||st.parpadeo||st.gris);
+      const ahora=performance.now(), t0=misma&&!(st.camara&&st.camara!==CINE.camT)?CINE.t0:ahora; CINE.t0=t0; if(st.camara) CINE.camT=st.camara;
+      const H=im?256*im.height/im.width:192, P=st.pan, Cm=st.camara, mueve=!!(P||st.anims||st.parpadeo||st.gris||Cm||st.niebla||st.haz!=null||cort);
+      const suave=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      const dibuja=(c,img,t)=>{ if(!Cm){ c.drawImage(img,0,0,256,192); return; }       // cámara sobre imagen 4:3
+        const k=suave(Math.min(1,t/(Cm.ms||4000))), d=Cm.de||[1,.5,.5], a=Cm.a||d, z=d[0]+(a[0]-d[0])*k,
+          cx=d[1]+(a[1]-d[1])*k, cy=d[2]+(a[2]-d[2])*k, w=256*z, h=192*z;
+        const x=Math.min(0,Math.max(256-w,128-cx*w)), y=Math.min(0,Math.max(192-h,96-cy*h)); c.drawImage(img,x,y,w,h); };
       const pinta=now=>{
         if(tok!==CINE.tok || G.pos!=="cine") return;
         const t=now-t0, c=bgRes("cine"); c.filter=st.gris?"grayscale(1) contrast(1.15) brightness(.95)":"none";
         R(c,0,0,256,192,"#000");
-        if(im){ let y=0;
+        if(im && !P && H<=193){ dibuja(c,im,t);
+          if(cort){ const k=suave(Math.min(1,t/(st.cortinaMs||(cort==="baja"?650:1300))));   // telón: cae la nueva o sube la anterior
+            const borde=cort==="baja"?192*k:192*(1-k);                                   // borde inferior del telón
+            c.save(); c.beginPath(); c.rect(0,borde,256,192); c.clip();
+            if(cort==="baja") c.drawImage(prev,0,0,256,192); else dibuja(c,im,t); c.restore();
+            if(cort==="sube"){ c.save(); c.beginPath(); c.rect(0,0,256,borde); c.clip(); c.drawImage(prev,0,0,256,192); c.restore(); }
+            if(k<1){ const g=c.createLinearGradient(0,borde,0,borde+8); g.addColorStop(0,"rgba(0,0,0,.55)"); g.addColorStop(1,"rgba(0,0,0,0)");
+              c.fillStyle=g; c.fillRect(0,borde,256,8); } } }
+        else if(im){ let y=0;
           if(H>192){ const d=P?P.desde??0:0, h=P?P.hasta??1:0, k=P?Math.min(1,t/(P.ms||1400)):0, e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
             y=-(H-192)*(d+(h-d)*e); }
           c.drawImage(im,0,y,256,H); }
@@ -425,6 +449,13 @@ const CMD = {
           const n=a.n||4; let f=Math.floor(ta/(a.ms||150)); f=a.loop?f%n:Math.min(f,n-1); const fw=s.width/n;
           c.drawImage(s,f*fw,0,fw,s.height,a.x,a.y,a.w,a.h); });
         c.filter="none";
+        if(st.haz!=null){ const T=now/1000, al=.07+.04*Math.sin(T*2.3)+.03*Math.sin(T*7.1), hx=256*st.haz;   // el foco de arriba respira
+          const g=c.createLinearGradient(0,0,0,150); g.addColorStop(0,"rgba(150,190,255,"+al+")"); g.addColorStop(1,"rgba(150,190,255,0)");
+          c.fillStyle=g; c.beginPath(); c.moveTo(hx-22,0); c.lineTo(hx+22,0); c.lineTo(hx+70,150); c.lineTo(hx-70,150); c.fill(); }
+        if(st.niebla){ const T=now/1000;                                     // niebla que corre por el suelo, en dos capas
+          for(let i=0;i<9;i++){ const v=i%2?7:-5, x=((i*61+T*v*(1+i%3))%420+420)%420-82, y=132+(i*23)%52+4*Math.sin(T*.7+i), r=46+(i*17)%30;
+            const g=c.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,"rgba(185,205,255,.20)"); g.addColorStop(1,"rgba(185,205,255,0)");
+            c.fillStyle=g; c.fillRect(x-r,y-r,2*r,2*r); } }
         if(st.parpadeo){ const z=Math.floor(t/90); if((z*7919)%23<3) R(c,0,0,256,192,"rgba(0,0,0,.45)"); else if((z*104729)%31<2) R(c,0,0,256,192,"rgba(0,0,0,.25)"); }
         if(st.gris){ const g=c.createRadialGradient(128,96,60,128,96,170); g.addColorStop(0,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(0,0,0,.6)");
           c.fillStyle=g; c.fillRect(0,0,256,192);

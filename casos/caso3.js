@@ -32,6 +32,10 @@ const CHARS = {
   /* Rosa todavía no tiene dibujo del dueño: se ve el dibujo provisorio hecho con código */
   rosa:    {name:"Rosa",         skin:"#f2c8aa", hair:"#b8b8b8", suit:"#c89a2a", accent:"#fbf3f6", style:"bun",   voice:860, pos:"estrado",
             look:{eye:"#5a4a3a",outfit:"cardigan",fem:1}},
+  /* Solo se oyen en la cinemática de apertura (no tienen dibujo) */
+  romio:   {name:"Romío",        skin:"#f0c8a8", hair:"#2a2420", suit:"#1f2a5a", accent:"#c8c8d8", style:"long",  voice:560, pos:"negro"},
+  tuyeta:  {name:"Tuyeta",       skin:"#f4dcc8", hair:"#1a1418", suit:"#f4ecd8", accent:"#f4ecd8", style:"long",  voice:700, pos:"negro"},
+  grito:   {name:"Público",      skin:"#f0c8a8", hair:"#2a2420", suit:"#3a3a3a", accent:"#c8c8c8", style:"slick", voice:880, pos:"negro"},
   guardia: {name:"Gendarme",     skin:"#d6a27a", hair:"#2a2420", suit:"#3a4a3a", accent:"#c8c8c8", style:"slick", voice:380, pos:"negro"},
 };
 /* Lugares sin fondo dibujado todavía: se ve un cartel provisorio con este nombre */
@@ -587,18 +591,19 @@ const CROSS = {
 const SCRIPT = [
   // ===== CINEMÁTICA (dibujos del dueño: arte-original/cine-caso3/ → herramientas/cine_caso3.py) =====
   {cmd:"music", track:"suspenso"},
-  {cmd:"cine", img:"assets/cine/caso3/teatro.jpg", recuerdo:false, text:"12 de junio. Teatro El Telón de Aquiles, Valparaíso. 22:20."},
-  {cmd:"cine", img:"assets/cine/caso3/tuyeta.jpg", text:"«Romío y Tuyeta». Último acto. Niebla, y una sola luz azul."},
-  {cmd:"cine", img:"assets/cine/caso3/tuyeta.jpg", text:"Sobre el sepulcro duerme Tuyeta."},
-  {cmd:"cine", img:"assets/cine/caso3/danza.jpg", text:"Romío, con una máscara blanca de duelo, danza en silencio alrededor del sepulcro."},
-  {cmd:"cine", img:"assets/cine/caso3/beso.jpg", text:"Romío se arrodilla junto a ella. Le besa la frente. Le susurra algo que nadie entiende."},
-  {cmd:"cine", img:"assets/cine/caso3/daga.jpg", text:"Tuyeta despierta. Levanta la daga."},
-  {cmd:"cine", img:"assets/cine/caso3/daga.jpg", sfx:"drama", flash:true, shake:true, text:"¡ZAS!"},
-  {cmd:"cine", img:"assets/cine/caso3/telon.jpg", sfx:"murmullo", text:"Cae el telón. Aplausos."},
-  {cmd:"cine", img:"assets/cine/caso3/telon.jpg", wait:900, text:"Sube el telón."},
-  {cmd:"cine", img:"assets/cine/caso3/hallazgo.jpg", text:"Romío no se levanta."},
+  // Mostrar, no contar (pauta del dueño): sin narrador; solo imagen, música, sonido y lo que se dice en la obra.
+  {cmd:"cine", img:"assets/cine/caso3/teatro.jpg", recuerdo:false, camara:{ms:7000, de:[1.18,.62,.35], a:[1,.5,.5]}, text:"", auto:3400},
+  {cmd:"cine", img:"assets/cine/caso3/tuyeta.jpg", niebla:true, haz:.5, camara:{ms:6000, de:[1,.5,.5], a:[1.22,.5,.42]}, text:"", auto:3600},
+  {cmd:"cine", img:"assets/cine/caso3/danza.jpg", niebla:true, haz:.55, camara:{ms:5500, de:[1.2,.62,.45], a:[1.08,.4,.5]}, text:"", auto:3800},
+  {cmd:"cine", img:"assets/cine/caso3/beso.jpg", niebla:true, camara:{ms:6500, de:[1,.5,.5], a:[1.25,.4,.3]}, text:"", auto:2600},
+  {cmd:"cine", img:"assets/cine/caso3/beso.jpg", who:"romio", speed:"drama", text:"...[p]...[p]...mía."},
+  {cmd:"cine", img:"assets/cine/caso3/daga.jpg", niebla:true, camara:{ms:4000, de:[1.06,.5,.6], a:[1,.5,.5]}, who:"tuyeta", text:"¡Ay, Romío! Si no puedo tenerte en vida...[p] ¡que esta daga nos case en la muerte!"},
+  {cmd:"cine", img:"assets/cine/caso3/daga.jpg", camara:{ms:140, de:[1,.5,.5], a:[1.35,.66,.22]}, sfx:"drama", flash:true, shake:true, text:"", auto:1100},
+  {cmd:"cine", img:"assets/cine/caso3/telon.jpg", cortina:"baja", sfx:"publico", camara:{ms:5000, de:[1,.5,.5], a:[1.06,.5,.6]}, text:"", auto:3000},
+  {cmd:"cine", img:"assets/cine/caso3/hallazgo.jpg", cortina:"sube", sfx:"publico", niebla:true, haz:.5, text:"", auto:2600},
   {cmd:"music", track:null},
-  {cmd:"cine", img:"assets/cine/caso3/hallazgo.jpg", sfx:"badum", shake:2, text:"«¡AAAAH!»"},
+  {cmd:"cine", img:"assets/cine/caso3/hallazgo.jpg", camara:{ms:5000, de:[1,.5,.5], a:[1.35,.42,.72]}, text:"", auto:3400},
+  {cmd:"cine", img:"assets/cine/caso3/hallazgo.jpg", who:"grito", sfx:"badum", shake:2, text:"¡AAAAH!"},
   // ===== DÍA 1 =====
   {cmd:"card", t1:"— Día 1 —", t2:"Investigación"},
   {cmd:"location", text:"12 de junio · 23:30\nOficina de Justo", pos:"oficina"},
