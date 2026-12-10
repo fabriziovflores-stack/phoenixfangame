@@ -216,12 +216,13 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    Lucha libre: «El Toro» Bustos muere en el intermedio; acusado Chispita (encontrado con el cinturón); testigo y culpable Don Tito = Héctor
    «El Badajo» Badajo, ex campeón al que el Toro le quebró la rodilla el 2-XI-1999 (Tito creía que fue accidente; cada aniversario le llevaba
    café en su taza roja; esa noche el Toro le dijo «yo sabía dónde pisar»). La verdad completa está al inicio de casos/caso1.js.
-   Gimnasio y sala de espera → «Lo que vi en el intermedio» (autopsia o cinturón) → elección de la jueza → «La Clotilde» (fotos de Chayo:
+   Gimnasio (Justo vuelve por primera vez desde que murió su abuelo; Chayo = compañera de curso desde primero básico, la única que sabe
+   su secreto; a las 22:40, cuando esposan a Chispita y nadie se le acerca, Justo se ofrece como defensor) y sala de espera (pidió el caso a su jefa) → «Lo que vi en el intermedio» (autopsia o cinturón) → elección de la jueza → «La Clotilde» (fotos de Chayo:
    llave inglesa) → elección «¿quién pudo tener el martillo?» → tocar bajo el ring en el plano → receso: martillo → «El Toro era mi amigo»
    (reverso del cinturón: placas de campeones) → «El intermedio» (foto de la escena: taza roja) → presentar las fotos de Chayo (la taza
    estaba en su mesa y desapareció; clímax con ¡Objeción! en silencio y Cornered Variation con zoom) → contraataque de Tito y Fallas
    (uno sesenta contra uno noventa y dos, golpe de arriba hacia abajo: Suspense) → presentar la foto de la escena → la jueza no entiende («¿Dónde? Apúnteme») → tocar en la foto la bota
-   sin amarrar (`senalar`; estaba sentado) → Telling the Truth entra con la explicación de Justo y sigue hasta el veredicto → Tito y Fallas: «un café no es un crimen, falta el motivo» → presentar el cinturón (2 de noviembre: aniversario de la rodilla, 31 años exactos) → «¿Para quién era ese café?» → confesión y quiebre → absolución. Guardado `actacero_caso1_v4`. Pendiente del dueño: hoja de
+   sin amarrar (`senalar`; estaba sentado) → Telling the Truth entra con la explicación de Justo y sigue hasta el veredicto → Tito y Fallas: «un café no es un crimen, falta el motivo» → presentar el cinturón (2 de noviembre: aniversario de la rodilla, 31 años exactos) → «¿Para quién era ese café?» → confesión y quiebre → absolución. Guardado `actacero_caso1_v5`. Pendiente del dueño: hoja de
    quiebre de Don Tito (hoy pasa por sus caras; prompt entregado el 10-XII-2026: 4×4, t1–t16), imágenes de la pelea (hoy texto sobre negro) e ilustraciones de las pruebas (hoy dibujos provisorios de `herramientas/pruebas_caso1.py`).
 
 ## ACTA Engine 0.2 (integración)
