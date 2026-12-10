@@ -694,6 +694,10 @@ function conMusica(lines, track){
   if(lines[0].music!==undefined || lines[0].cmd) return lines;
   if(curTrack===track) return lines;                            // ya suena: no se reinicia
   if(!MUSICA_TENSA.includes(curTrack)) music(null, true);      // ¡Objeción!: la música se corta en seco; la primera frase va en silencio
+  const golpe0 = lines[0].anim==="slam" || /\[a=slam\]/.test(lines[0].text||"");
+  if(golpe0){                                                  // Justo golpea la mesa en la primera frase: «Objection!» entra justo después del golpe
+    if(lines[1] && lines[1].music!==undefined) return lines;    // salvo que la frase siguiente traiga su propia canción (clímax): ahí sigue el silencio
+    const out=lines.slice(); out[0]=Object.assign({}, out[0], {autoMusic:track}); return out; }
   if(lines.length<2){ musicaAuto(track); return lines; }
   const out=lines.slice(); out[1]=Object.assign({}, out[1], {autoMusic:track}); return out;
 }

@@ -85,7 +85,7 @@ const WRONG = [
 
 /* ---------- T-1: la herida contra la placa (sirve la autopsia o el cinturón) ---------- */
 const T1_OK = [
-  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",music:null,cut:true,text:"¡Ese cinturón no pudo causar la herida!"},
+  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡Ese cinturón no pudo causar la herida!"},
   {who:"ines",pose:"papel",show:"autopsia",text:"La herida es [r]circular, de cuatro centímetros[/r]. Sin bordes rectos."},
   {who:"ines",pose:"papel",show:"cinturon",text:"Y la placa del cinturón es [r]rectangular, con esquinas[/r]."},
   {who:"ines",pose:"point",text:"Si le hubieran pegado con esto, la herida tendría bordes rectos."},
@@ -101,7 +101,7 @@ const T1_OK = [
 
 /* ---------- T-3: «nunca fui luchador» contra el reverso del cinturón ---------- */
 const T3_OK = [
-  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",music:null,cut:true,text:"¡Usted sí subió a un ring, Don Tito! ¡Y no como campanero!"},
+  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡Usted sí subió a un ring, Don Tito! ¡Y no como campanero!"},
   {who:"ines",pose:"papel",show:"cinturon",text:"Al reverso del cinturón están grabados los campeones de la liga."},
   {who:"ines",pose:"papel",sfx:"badum",text:"[r]Héctor «El Badajo» Badajo[/r]. Campeón desde 1991 hasta el [r]2 de noviembre de 1999[/r]."},
   {who:"tito",mood:"shock",anim:"hit",sfx:"murmullo",text:"..."},
@@ -114,7 +114,7 @@ const T3_OK = [
 
 /* ---------- T-4: «al camarín no entré» contra la taza roja de la escena ---------- */
 const T4_OK = [
-  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",music:null,cut:true,text:"¡Usted sí entró a ese camarín, Don Tito!"},
+  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡Usted sí entró a ese camarín, Don Tito!"},
   {who:"ines",pose:"papel",show:"escena",text:"Junto a la banca, al lado del cuerpo, Carabineros fotografió esto: [r]una taza roja de termo, volcada[/r]."},
   {who:"tito",mood:"shock",anim:"hit",text:"..."},
   {who:"fallas",mood:"disdain",text:"Una taza roja. En este país hay un millón de tazas rojas, Valdivia."},
@@ -167,7 +167,7 @@ const CROSS = {
               {who:"ines",mood:"think",text:"(Esa noche sonó rara.)"}],
        contra:"fotochayo",
        contraLines:[
-        {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",music:null,cut:true,text:"¡Esa campanada no la tocó con su martillo!"},
+        {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡Esa campanada no la tocó con su martillo!"},
         {who:"ines",pose:"papel",show:"fotochayo",text:"A las 21:30 usted toca la Clotilde con su martillo de bronce."},
         {who:"ines",pose:"papel",sfx:"badum",text:"Y a las [r]22:31[/r]... con una [r]llave inglesa[/r]."},
         {who:"tito",mood:"shock",anim:"hit",sfx:"murmullo",text:"...!"},

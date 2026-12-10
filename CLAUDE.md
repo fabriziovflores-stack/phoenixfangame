@@ -173,8 +173,8 @@ En una línea, `zoom:true` (con `pos:"rayos"`) = primer plano que se acerca de g
 `{cmd:"zoom", who, mood, pose, music, ms}` = primer plano de golpe sobre rayos con la música que entra en ese instante (sin texto, no se salta).
 **Pauta del dueño:** primer testimonio de cada testigo = Moderato; cuando sube la tensión = Allegro; el testimonio suena con su canción
 desde la primera lectura. **Sistema de música del dueño (estilo Ace Attorney):** la música no cambia por cada clic (presionar, expediente o prueba equivocada no la tocan;
-si se pide la que ya suena, no se reinicia). **Objeción acertada:** la música se corta EN SECO, Justo dice su primera frase en silencio y en la
-segunda entra Objection! (`conMusica`; si la primera frase trae su propia `music`, se respeta). Cambio con burbuja o `cut:true` = corte seco;
+si se pide la que ya suena, no se reinicia). **Objeción acertada:** la música se corta EN SECO; si Justo golpea la mesa en la primera frase, Objection! entra justo después del golpe (pedido del dueño), y si no, Justo dice su primera frase en silencio y en la
+segunda entra Objection! (`conMusica`; no poner `music:null` en esa primera frase: impide que entre Objection!; si la primera frase trae su propia `music`, se respeta). Cambio con burbuja o `cut:true` = corte seco;
 cambios de escena = fundido. **Penna contraataca** = corte + Suspense (o silencio). **Cornered** solo como premio (las pruebas encajan);
 **Cornered Variation** solo en la escalada final (la lona). `investigacion` = Investigation ~ Opening (Caso 2). Todas las canciones son versiones con instrumentos originales de DS (SSEQ) que aportó el dueño. **Cornered, Cornered Variation y Telling the Truth no se interrumpen**: mientras suenan, Objection!/Logic and Trick no entran (`MUSICA_TENSA`).
 `present` acepta `music` (null = silencio) y `choice` acepta `pickMusic` (al elegir bien); `breakdown` con `keepMusic:true` no corta la música.
