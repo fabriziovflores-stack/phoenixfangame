@@ -51,18 +51,18 @@ Capas de la pantalla superior: fondo (`#bg`) → personaje (`#spr`) → mueble (
   `ends:true` (presionar esa declaración cierra el contrainterrogatorio), `mood`, `fiscal:[líneas]` (lo que dice Penna tras presionar
   esa declaración; si no hay, sale una del repertorio `FISCAL_PRESS` del caso, por turno: Penna interrumpe en cada presión).
   `early:{ids,lines}`: prueba correcta pero antes de tiempo; se muestran esas líneas sin castigo (hoy no se usa).
-  `endsAfterLoop:true` en un testimonio sin contradicción = termina al completar la vuelta, pero solo cuando ya salieron sus declaraciones ocultas (hoy: Ricky, Bárbara «oficina» y Bárbara final, Día 4). **Pauta del dueño:** todo testimonio debe tener algo que encontrar; si no hay contradicción, una declaración oculta que sale al presionar (Ricky: «el segundo disparo sonó detrás de Leonel»; Bárbara oficina: «le expliqué qué pasa con una propiedad cuando su dueño muere»). `trampa:{ids,lines}` en una declaración = prueba tentadora pero equivocada, con castigo y líneas propias (hoy: contrato a Bárbara). `loopHint`: pista de Chayo al completar la primera vuelta (o la vuelta N con `hintLoops:N` en el testimonio); una línea con `ifHidden:"id"` solo sale si esa declaración sigue oculta.
+  `endsAfterLoop:true` en un testimonio sin contradicción = termina al completar la vuelta, pero solo cuando ya salieron sus declaraciones ocultas (hoy no se usa). **Pauta del dueño:** todo testimonio debe tener algo que encontrar; si no hay contradicción, una declaración oculta que sale al presionar (Ricky: «el segundo disparo sonó detrás de Leonel»; Bárbara oficina: «le expliqué qué pasa con una propiedad cuando su dueño muere»). `trampa:{ids,lines}` en una declaración = prueba tentadora pero equivocada, con castigo y líneas propias (hoy: contrato a Bárbara). `loopHint`: pista de Chayo al completar la primera vuelta (o la vuelta N con `hintLoops:N` en el testimonio); una línea con `ifHidden:"id"` solo sale si esa declaración sigue oculta.
 - `DIRECT`: interrogatorios directos (la fiscalía pregunta, el jugador puede objetar). Cada pregunta: `text`,
   `a` (respuesta), `bad` (id del motivo en `OBJ_REASONS` si es tramposa), `ok` (objeción acertada), `miss`
   (pista si la deja pasar; la pregunta se repite sin castigo), `noObj` (comentario si objeta una pregunta limpia). `coach` = consejo que se muestra una sola vez después de la pregunta (tutorial).
   Motivo equivocado u objetar una pregunta limpia = penalización (`DIRECT_LINES`).
-  **Pauta del dueño (como en Phoenix):** equivocarse en los momentos clave del juicio (presentar, elegir) quita vida (`damage:true`); `soft` solo fuera del juicio o en momentos íntimos (la carta a Tadeo).
+  **Pauta del dueño (como en Phoenix):** equivocarse en los momentos clave del juicio (presentar, elegir) quita vida (`damage:true`); `soft` solo fuera del juicio o en momentos íntimos.
 - `SCRIPT`: lista de pasos. Una línea es `{who, mood, pose, anim, text}`. Comandos: `music`, `location`,
   `gavel`, `cross`, `direct`, `choice` (elegir respuesta, sin penalización; una opción con `then:[líneas]` es un camino propio y no se repite; con `pierde:true` se pierde el juicio de una vez y «Reintentar» vuelve a esa pregunta), `reacciones` (`list:[[quién,emoción],…]`, `ms`: se ve a cada uno sin texto, uno tras otro), `present` (presentar prueba o perfil),
   `breakdown`, `verdict`, `end`, `negro` (fundido a negro y vuelta, `ms`, `pos` = escena vacía al volver; sirve para llamar
   a un testigo: jueza «Llamaremos a…» → negro → el testigo aparece con `wait:ms` y saluda), `cine` (`img`, `text`, opcional `sfx`/`flash`/`shake`: imagen 256×192 a pantalla completa,
   en `assets/cine/`; originales en `arte-original/cine/`), `senalar` (`img`, `area:[x,y,ancho,alto]`, `ayuda`, `wrong`: la imagen ocupa la pantalla de arriba
-  y hay que tocar el punto exacto; fallar quita vida; `zonas:[{area,wrong}]` da una respuesta propia según dónde tocó; hoy: tocar la bodega en el plano grande de la galería, `assets/pruebas/plano-galeria-grande.png`, dibujado con `herramientas/plano_galeria.py`). `present` con `soft:true` no castiga: al fallar muestra `wrong` y repite. `ordenar` (`palabra`, `extra` = letras de relleno; todo se mezcla al azar, `molde` con `{}`, `titulo`, `ayuda`, `wrong`): arriba el reverso de una foto a contraluz y abajo letras para tocar en orden; fallar no castiga (hoy: «LEONEL y yo, 2002» con Chayo, Caso 2, tarde del día 2).
+  y hay que tocar el punto exacto; fallar quita vida; `zonas:[{area,wrong}]` da una respuesta propia según dónde tocó; hoy: tocar la bodega en el plano grande de la galería, `assets/pruebas/plano-galeria-grande.png`, dibujado con `herramientas/plano_galeria.py`). `present` con `soft:true` no castiga: al fallar muestra `wrong` y repite. `ordenar` (`palabra`, `extra` = letras de relleno; todo se mezcla al azar, `molde` con `{}`, `titulo`, `ayuda`, `wrong`): arriba el reverso de una foto a contraluz y abajo letras para tocar en orden; fallar no castiga (hoy: «LEONEL y yo, 2002» con el flash de Chayo, Caso 2, Día 4).
 - **Ritmo como en la DS** (ver el video de referencia del dueño): dentro del texto, `[p]` = pausa, `[m=emoción]` = cambia la cara
   a mitad de frase, `[a=slam|hit|tremble]` = animación, `[s]` = temblor, `[f]` = destello. Los «...» se escriben lento.
   Cuando alguien interrumpe (burbuja o golpe en la mesa) y cambia la cámara entre defensa/estrado/fiscalía, hay un **barrido**
@@ -208,9 +208,15 @@ No hay tests en el repo. Antes de entregar: recorrer el caso completo (ruta gana
 una respuesta equivocada y la derrota) con un navegador automatizado y confirmar que no hay errores de consola.
 
 ## Siguientes pasos sugeridos
-1. Caso 2: días 1 a 4 con el guion del dueño (guion completo v11 del dueño, sin pruebas nuevas; carta solo a Tadeo, Bárbara queda bajo investigación). Antes era un **esqueleto jugable con textos de borrador** (diseño en `docs/caso2-diseno.md`). Falta: que el
-   dueño escriba los diálogos y la cinemática (7 imágenes). Personajes y fondos del Caso 2: completos
-   (prompts en `docs/caso2-prompts.md`).
+1. Caso 2 = **v14 «versión simple»** del dueño (10 de diciembre de 2026; la v11 está en el historial de git). La verdad, la cronología y las
+   cuatro vueltas están al inicio de `casos/caso2.js`. Día 1 investigación (locutorio → casona → oficina/pieza/vecino → comisaría) · Día 2 juicio:
+   Estuardo «tiroteo de frente» (autopsia: nuca) → Penna interroga a Tadeo → Aurelio «ventana» (plano) → «melena» (perfil de Tadeo: rapado)
+   → todos miran a Bárbara → «¡Yo lo maté!» · Día 3 investigación (Tadeo confiesa; Chayo y el flash; bala en el marco, Ricky y la llave de cruz,
+   Malva con el termo y la frazada; contrato en Hoteles Mirador) · Día 4: Tadeo «confiesa mal» (autopsia, luego pistola; Penna protesta junto
+   con Justo) → Ricky (llave de cruz; tacitas en el espejo; perfil de Chayo) → ¿quién disparó primero? → Bárbara (video) → presentar el libro de
+   cuentas → Malva (perfil/plano: tacitas; plano: el fondo) → foto + flash (`ordenar` LEONEL) → libro (S. F.) → quiebre → Bárbara (contrato dos veces).
+   Contradicciones en varios pasos con `sigue`/`revela`/`requiere`. Guardado `actacero_caso2_v2`. Pendiente del dueño: ilustraciones (cinemática,
+   espejo con destello, Malva tapando a Tadeo, página del libro de cuentas, lapicera de oro, revólver, llave de cruz).
 2. Fondo de detrás de la jueza (Caso 1).
 3. Caso 1 = «Caída final» (reescrito al estilo Takumi con el dueño, 9 de diciembre de 2026; la versión anterior, con la chicharra, está en el historial de git).
    Lucha libre: «El Toro» Bustos muere en el intermedio; acusado Chispita (**en el juicio siempre habla desde el estrado**, `pos:"estrado"`: pedido del dueño) (encontrado con el cinturón); testigo y culpable Don Tito = Héctor
