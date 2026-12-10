@@ -71,7 +71,7 @@ const EVX = {
 const PROFILES = [
   {id:"ines",    who:"ines",    name:"Justo Valdivia",  desc:"Defensor penal público. Su tercer caso."},
   {id:"chayo",   who:"chayo",   name:"Rosario «Chayo» Catalán", desc:"Fotógrafa. Estaba en la platea la noche del estreno, con su cámara."},
-  {id:"estrella",who:"estrella",name:"Estrella Fugaz",  desc:"El acusado. Nombre artístico. Actor, 24 años. Hace de Tuyeta. Habla de sí mismo en tercera persona."},
+  {id:"estrella",who:"estrella",name:"Estrella Fugaz",  desc:"Nombre artístico. 24 años. Hace de Tuyeta. Habla de sí en tercera persona."},
   {id:"fausto",  icon:"🕯️",     name:"Fausto Galán",    desc:"La víctima. Actor de teleseries y dueño del teatro. Hacía de Romío. Mide 1,88 m."},
   {id:"eduardo", who:"eduardo", name:"Eduardo Estuardo",desc:"Investigador de la Brigada. A cargo del caso."},
   {id:"fiscal",  who:"fiscal",  name:"Máximo Penna",    desc:"Fiscal. Le ganó Justo una vez. No piensa dejar que pase de nuevo."},
@@ -88,11 +88,10 @@ const INV = {
   /* ===================== DÍA 1 ===================== */
   dia1: {
     start:"locutorio", music:"investigacion", fecha:"13 de junio", hora:9*60, paso:25,
-    done:{ev:["fotos","programa","autopsia","paramedico","daga"], flags:["rosa_queque","habla_telmo","habla_estrella","habla_penna"]},
+    done:{ev:["fotos","programa","paramedico","daga"], flags:["rosa_queque","habla_telmo","habla_estrella","habla_penna"]},
     hints:{
       fotos:"(Chayo estaba en la platea con su cámara. Tengo que verla.)",
       programa:"(En la platea quedaron cosas de anoche. Debería mirar las butacas.)",
-      autopsia:"(La carpeta de investigación la tiene Estuardo, en el escenario.)",
       paramedico:"(La carpeta de investigación la tiene Estuardo, en el escenario.)",
       daga:"(La carpeta de investigación la tiene Estuardo, en el escenario.)",
       rosa_queque:"(La señora Rosa me invitó a la sala verde. Queda queque, dijo.)",
@@ -101,7 +100,7 @@ const INV = {
       habla_penna:"(Penna está en la comisaría. Debería escuchar lo que tiene.)"},
     end:[{cmd:"negro", ms:900, pos:"negro"},
          {who:"ines",pos:"negro",mood:"think",text:"(Trescientos testigos vieron a Tuyeta clavar la daga.)"},
-         {who:"ines",pos:"negro",mood:"think",text:"(Y la autopsia dice que Romío ya estaba muerto media hora antes.)"},
+         {who:"ines",pos:"negro",mood:"think",text:"(Pero Estrella dice que sintió «algo raro». Y una daga de utilería no mata a nadie.)"},
          {who:"ines",pos:"negro",mood:"serious",text:"(Mañana es el juicio.)"}],
     places:{
       hall:{name:"Teatro El Telón de Aquiles — entrada", req:{flags:["habla_estrella"]}, moves:["platea","locutorio"],
@@ -144,7 +143,7 @@ const INV = {
             {who:null,sale:true,text:"(Se fue por el pasillo, con el florero vacío.)"}]},
           {id:"t_obra", who:"telmo", t:"La obra", lines:[
             {who:"telmo",mood:"drama",text:"«Romío y Tuyeta». Un amor imposible entre los Montoya y los Capuchino de Valparaíso."},
-            {who:"telmo",mood:"solemn",text:"Por tradición de la compañía, a Tuyeta la hace un hombre. Nadie se extraña."},
+            {who:"telmo",mood:"solemn",text:"Por tradición de la compañía, a Tuyeta la hace un hombre. Y el público jamás se entera."},
             {who:"telmo",mood:"drama",flag:"t_obra",text:"[Brazo al cielo] Y Estrella es la mejor Tuyeta que ha tenido este teatro."}]},
           {id:"t_fausto", who:"telmo", t:"Fausto Galán", req:{flags:["t_obra"]}, lines:[
             {who:"telmo",mood:"solemn",text:"[Elige las palabras] Un actor de televisión. Y dueño del teatro."},
@@ -189,6 +188,7 @@ const INV = {
           {id:"c_estrella", who:"chayo", t:"Estrella Fugaz", req:{flags:["c_escena"]}, lines:[
             {who:"chayo",mood:"worried",text:"Lo vi salir esposado por la entrada de artistas. Todavía con el vestido de Tuyeta."},
             {who:"chayo",mood:"serious",text:"Justo, ese cabro no mató a nadie. Lo vi en la cara. Defiéndelo."},
+            {who:"chayo",mood:"annoyed",text:"Y no me mires así. Con el vestido y la peluca, cualquiera se equivoca."},
             {who:"ines",mood:"serious",text:"(Primero, la escena del crimen. El escenario.)"}]},
         ],
         present:{chayo:{
@@ -218,8 +218,7 @@ const INV = {
         talk:[
           {id:"e_carpeta", who:"eduardo", t:"La carpeta de investigación", lines:[
             {who:"eduardo",mood:"write",text:"Fausto Galán, 38 años. Herida de arma blanca en el pecho. Lo encontraron aquí, junto al sepulcro."},
-            {who:"eduardo",evidence:"autopsia",text:"La autopsia llegó en la mañana. Esto ya lo tiene el fiscal."},
-            {who:"ines",mood:"shock",text:"(¿Entre las 21:50 y las 22:10? Pero la escena de la daga fue mucho después...)"},
+            {who:"eduardo",mood:"sweat",text:"La autopsia todavía no llega. Los forenses andan con pega atrasada."},
             {who:"eduardo",evidence:"paramedico",text:"El informe del paramédico de turno. Llegó a las 22:45."},
             {who:"eduardo",evidence:"daga",text:"Y la daga de utilería. La que usó el acusado."},
             {who:"eduardo",mood:"sweat",text:"Huela, huela. Huele a menta. No me pregunte por qué."},
@@ -276,13 +275,13 @@ const INV = {
       locutorio:{name:"Centro de detención — locutorio", music:"detencion", moves:["hall","comisaria"],
         enter:[{who:"chayo",voz:true,mood:"worried",text:"Gracias por venir tan temprano, Justo. No pegué un ojo en toda la noche."},
                {who:"chayo",voz:true,mood:"down",text:"Anoche estaba en el teatro. Vi morir a un actor en pleno escenario. Frente a trescientas personas."},
-               {who:"chayo",voz:true,mood:"worried",text:"Y se llevaron detenido a Estrella. Lo entrevisté en el intermedio... Justo, no es un asesino."},
+               {who:"chayo",voz:true,mood:"worried",text:"Y se llevaron detenida a Estrella. La entrevisté en el intermedio... Justo, no es una asesina."},
                {who:"ines",mood:"serious",text:"(Un muerto con trescientos testigos. Y mi cliente es el que tenía la daga.)"}],
         people:[{who:"estrella",
            hello:[{who:"estrella",mood:"down",text:"..."},
                   {who:"estrella",mood:"surprise",text:"¿La chica del flash? ¿Qué hace aquí?"},
                   {who:"chayo",voz:true,mood:"worried",text:"Le traje un abogado. El mejor que conozco. Bueno... el único."},
-                  {who:"ines",text:"Justo Valdivia. Vengo a defenderlo."},
+                  {who:"ines",text:"Justo Valdivia. Vengo a defenderla."},
                   {who:"estrella",mood:"down",meet:"estrella",text:"Estrella mató a alguien, abogado."},
                   {who:"estrella",mood:"cry",text:"La daga falló. Estrella lo sintió entrar. Estrella lo mató."}],
            back:[{who:"estrella",mood:"down",text:"Volvió. Estrella pensó que no volvería."}]}],
@@ -290,8 +289,8 @@ const INV = {
           {id:"s_quien", who:"estrella", t:"¿Quién es usted?", lines:[
             {who:"estrella",mood:"diva",text:"Estrella Fugaz. Nombre artístico. El verdadero... es de pueblo. No importa."},
             {who:"estrella",mood:"down",text:"Estrella llegó a Valparaíso a los dieciocho. Con una maleta y un abanico."},
-            {who:"ines",mood:"think",flag:"s_quien",text:"(Habla de sí mismo en tercera persona. Pero hoy le tiembla la voz.)"}]},
-          {id:"s_noche", who:"estrella", t:"El último acto", req:{flags:["s_quien"]}, lines:[
+            {who:"ines",mood:"think",flag:"s_quien",text:"(Habla de sí en tercera persona. Y hoy le tiembla la voz.)"}]},
+          {id:"s_noche", who:"estrella", t:"El último acto", req:{flags:["s_fausto"]}, lines:[
             {who:"estrella",mood:"think",text:"Tuyeta duerme sobre el sepulcro. Estrella tiene los ojos cerrados toda la escena."},
             {who:"estrella",mood:"think",text:"Romío baila. No se ve nada; solo se oye la música y la niebla."},
             {who:"estrella",mood:"sweat",text:"Al final, Tuyeta despierta y clava la daga. Estrella lo ha hecho cien veces."},
@@ -299,8 +298,16 @@ const INV = {
             {who:"chayo",voz:true,mood:"serious",text:"Justo, vamos al teatro. Te muestro dónde pasó todo."},
             {who:"ines",mood:"serious",text:"(Primero, el lugar. Después, la comisaría: Penna ya debe tener su versión.)"}]},
           {id:"s_fausto", who:"estrella", t:"Fausto Galán", req:{flags:["s_quien"]}, lines:[
-            {who:"estrella",mood:"angry",text:"«Tuyeta con nuez». Así le decía a Estrella. Todos los días."},
-            {who:"estrella",mood:"down",text:"Pero Estrella no lo odiaba tanto. No para... esto."}]},
+            {who:"estrella",mood:"angry",text:"«Tuyeta con nuez». Así le decía a Estrella. Todos los días. Delante de todos."},
+            {who:"chayo",voz:true,mood:"think",text:"¿Con nuez? ¿Qué nuez?"},
+            {who:"estrella",mood:"down",wait:500,text:"..."},
+            {who:"estrella",mood:"diva",text:"Esta, cariño. [p]La del cuello. [p]La nuez de Adán."},
+            {who:"chayo",voz:true,mood:"surprise",sfx:"badum",shake:1,text:"¡¿Q-qué?! ¡¿Eres... hombre?!"},
+            {who:"chayo",voz:true,mood:"surprise",text:"¡Te entrevisté! ¡Te dije «señorita» como cinco veces!"},
+            {who:"estrella",mood:"wink",text:"Y Estrella no te corrigió ninguna. Es el secreto de la compañía. El público nunca lo sabe."},
+            {who:"estrella",mood:"down",text:"Fausto sí lo sabía. Y lo gritaba en los ensayos. Para que doliera."},
+            {who:"ines",mood:"sweat",desc:["estrella","El acusado. Actor, 24 años. Hace de Tuyeta; en la compañía lo saben, el público no. Habla de sí mismo en tercera persona."],text:"(Defenderlo, entonces. Anotado.)"},
+            {who:"estrella",mood:"down",flag:"s_fausto",text:"Pero Estrella no lo odiaba tanto. No para... esto."}]},
           {id:"s_tomas", who:"estrella", t:"El muchacho de la foto", req:{flags:["vio_foto","s_quien"]}, lines:[
             {who:"estrella",mood:"down",wait:500,text:"..."},
             {who:"estrella",mood:"cry",text:"Tomás. Era el Romío de los ensayos. El mejor amigo de Estrella."},
@@ -321,9 +328,10 @@ const INV = {
           {id:"p_caso", who:"fiscal", t:"El caso", lines:[
             {who:"fiscal",pose:"point",text:"Trescientas personas vieron a Tuyeta clavarle una daga a Romío. Romío no se levantó."},
             {who:"fiscal",pose:"bigote",text:"Trescientos testigos, Valdivia. ¿Cuántos tiene usted?"},
-            {who:"ines",mood:"serious",text:"Una autopsia que dice que murió media hora antes."},
-            {who:"fiscal",pose:"cafe",flag:"habla_penna",text:"Las autopsias tienen margen. Los trescientos testigos, no. *sorbo*"},
-            {who:"ines",mood:"sweat",text:"(No se inmutó. Ya lo sabía. Y ya tiene la respuesta.)"}]},
+            {who:"ines",mood:"serious",text:"La daga era de utilería. Una hoja que se esconde en el mango."},
+            {who:"fiscal",pose:"cafe",flag:"habla_penna",text:"Y aun así, Romío no se levantó. Mañana le explico por qué. *sorbo*"},
+            {who:"fiscal",mood:"smug",text:"Ah, y la autopsia llega esta noche. La va a ver en el juicio, como todos."},
+            {who:"ines",mood:"sweat",text:"(Está demasiado tranquilo. Ya tiene su versión armada.)"}]},
         ],
         present:{fiscal:{default:[{who:"fiscal",pose:"cafe",text:"Guárdelo para mañana, Valdivia. Me gusta ganar con público."}]}}},
     }},
@@ -603,22 +611,20 @@ const SCRIPT = [
   // Mostrar, no contar (pauta del dueño): sin narrador; solo imagen, música, sonido y lo que se dice en la obra.
   // Como en el Caso 1: cortes entre dibujos y tiras cuadro a cuadro encima (llamas de las velas, la mancha que crece).
   {cmd:"cine", img:"assets/cine/caso3/teatro.jpg", recuerdo:false, sfx:"murmullo", text:"", auto:3000},
-  // El intermedio (pedido del dueño): Chayo entrevista a Estrella antes del último acto. Siembra: Fausto nunca quiso la máscara,
-  // el Romío de los ensayos era otro (Tomás) y la nodriza reparte queque en la sala verde (la coartada de Rosa del Día 4).
+  // El intermedio (pedido del dueño): Chayo entrevista a Estrella antes del último acto. Sin adelantar nada (pedido del dueño):
+  // Chayo cree que Estrella es mujer (le dice «señorita»; Estrella no la corrige) y la nodriza reparte queque (coartada del Día 4).
   {cmd:"music", track:"espera"},
   {cmd:"location", text:"12 de junio · 22:00\nTeatro El Telón de Aquiles\nSala verde · Intermedio", pos:"salaverde"},
   {who:"chayo",pos:"salaverde",mood:"happy",text:"¡Estrella Fugaz! Chayo Catalán, del diario de la universidad. ¿Dos minutos? Prometo no usar flash."},
   {who:"estrella",pos:"salaverde",pose:"abanico",mood:"diva",text:"Estrella siempre tiene dos minutos para la prensa. Y el flash... Estrella lo perdona."},
-  {who:"chayo",pos:"salaverde",mood:"think",text:"Tuyeta es una mujer. ¿Por qué la hace un hombre?"},
-  {who:"estrella",pos:"salaverde",mood:"smug",text:"Tradición de la compañía, cariño. Y porque Estrella es la mejor Tuyeta que ha pisado estas tablas."},
+  {who:"chayo",pos:"salaverde",mood:"think",text:"Señorita Estrella, ¿cómo se prepara una para morir en escena todas las noches?"},
+  {who:"estrella",pos:"salaverde",mood:"smug",text:"...[p]Señorita.[p] Qué amable, cariño."},
+  {who:"estrella",pos:"salaverde",mood:"diva",text:"Estrella no se prepara. Respira hondo, cierra los ojos... y es Tuyeta."},
   {who:"chayo",pos:"salaverde",mood:"smug",text:"¿Y su Romío? Dicen que Fausto Galán es más lindo en la tele que en persona."},
   {who:"estrella",pos:"salaverde",mood:"angry",text:"Fausto Galán no ensaya. Llega, se mira al espejo y pide aplausos."},
-  {who:"estrella",pos:"salaverde",mood:"disdain",text:"En el último acto, Romío lleva una máscara de duelo. Él nunca quiso ponérsela. «Mi cara es la que vende»."},
-  {who:"chayo",pos:"salaverde",mood:"surprise",text:"¿Nunca?"},
-  {who:"estrella",pos:"salaverde",mood:"angry",text:"Ni una vez en dos meses de ensayo. Hoy tampoco se la va a poner. Ya verá."},
-  {who:"chayo",pos:"salaverde",mood:"think",text:"¿Y antes de él? ¿Romío siempre fue Fausto?"},
-  {who:"estrella",pos:"salaverde",mood:"down",wait:400,text:"...No. El Romío de los ensayos era otro."},
-  {who:"estrella",pos:"salaverde",mood:"down",text:"Era mejor. Mucho mejor."},
+  {who:"estrella",pos:"salaverde",mood:"disdain",text:"Pero el público lo adora. Y el teatro es suyo. Así que Romío es él."},
+  {who:"chayo",pos:"salaverde",mood:"surprise",text:"Uy. ¿No se llevan bien?"},
+  {who:"estrella",pos:"salaverde",mood:"wink",text:"Estrella se lleva bien con todo el mundo, cariño. Con algunos, desde lejos."},
   {who:"rosa",name:"???",voz:true,pos:"salaverde",text:"¡Queque con manjar, chiquillos! ¡Sírvanse, que hay para todos!"},
   {who:"estrella",pos:"salaverde",mood:"happy",text:"Esa es la nodriza. Hace el mejor queque de Valparaíso. Estrella engorda solo de olerlo."},
   {who:"telmo",name:"???",voz:true,pos:"salaverde",text:"[Desde la cabina] ¡Veinte minutos para el último acto! ¡Tuyeta, a su sepulcro!"},
@@ -651,7 +657,7 @@ const SCRIPT = [
   {cmd:"music", track:"espera"},
   {cmd:"location", text:"14 de junio · 9:30\nJuzgado de Garantía de Valparaíso\nSala de espera", pos:"lobby"},
   {who:"chayo",pos:"lobby",mood:"serious",text:"Esta vez llego entera. Sin muletas y con cámara. ¿Listo?"},
-  {who:"ines",pos:"lobby",mood:"serious",text:"Listo. Penna tiene trescientos testigos. Yo tengo una autopsia."},
+  {who:"ines",pos:"lobby",mood:"serious",text:"Listo. Penna tiene trescientos testigos. Yo tengo una daga que huele a menta."},
   {who:"chayo",pos:"lobby",mood:"smug",text:"Y a mí. Que valgo por doscientos."},
   {cmd:"music", track:null},
   {cmd:"negro", ms:1000, pos:"sala", hold:1400},
@@ -661,7 +667,9 @@ const SCRIPT = [
   {who:"fiscal",pose:"bigote",text:"Máximo Penna, por la fiscalía. Vengo a cerrar un caso que se cierra solo."},
   {who:"fiscal",pose:"point",text:"Trescientas personas vieron al acusado clavar un arma en el pecho de la víctima."},
   {who:"ines",mood:"sweat",text:"(Lo dice como si leyera el diario.)"},
-  {who:"fiscal",pose:"cafe",text:"Llamo al investigador Eduardo Estuardo. *sorbo*"},
+  {who:"fiscal",pose:"cafe",evidence:"autopsia",text:"Para el expediente: el informe de autopsia. Llegó anoche. *sorbo*"},
+  {who:"ines",pos:"defensa",mood:"think",text:"(Por fin. Tengo que leerlo con calma.)"},
+  {who:"fiscal",pos:"fiscalia",pose:"cafe",text:"Llamo al investigador Eduardo Estuardo. *sorbo*"},
   {cmd:"negro", ms:800, pos:"estrado"},
   {who:"eduardo",pos:"estrado",wait:400,text:"Eduardo Estuardo, Brigada de Investigación. Tercera vez que me toca con el abogado Valdivia."},
   {who:"fiscal",pos:"fiscalia",mood:"disdain",text:"Nadie le preguntó."},
@@ -925,6 +933,6 @@ const SCRIPT = [
 ];
 
 return {titulo:"El último acto", numero:3, guardado:1,
-  intro:"Frente a trescientas personas, Tuyeta le clava una daga a Romío. Pero Romío llevaba media hora muerto.",
+  intro:"Frente a trescientas personas, Tuyeta le clava una daga de utilería a Romío. Cae el telón. Romío no se levanta.",
   FISCAL:"fiscal", CHARS, BGLABELS, EVIDENCE, EVIMG, EVX, PROFILES, INV, CROSS, SCRIPT};
 })());
