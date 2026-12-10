@@ -1036,15 +1036,15 @@ const AMAP={
          cry:["llanto","llantoTalk"],sweat:["miedo","miedoTalk"],worried:["miedo","miedoTalk"],fear:["miedo","miedoTalk"],panic:["miedo","miedoTalk"],
          shock:["sorpresa","sorpresaTalk"],surprise:["sorpresa","sorpresaTalk"],angry:["ofendido","ofendidoTalk"],proud:["ofendido","ofendidoTalk"],disdain:["ofendido","ofendidoTalk"],
          think:["pensativo","pensativoTalk"],down:["quebrado","quebradoTalk"],sad:["quebrado","quebradoTalk"],broken:["quebrado","quebradoTalk"],serious:["pensativo","pensativoTalk"],
-         "pose:abanico":["abanico4","abanico4"],"pose:beso":["beso6","beso6"]},
+         "pose:abanico":["base","talk"],"pose:beso":["guino","guinoTalk"]},
   telmo:{normal:["base","talk"],solemn:["base","talk"],proud:["base","talk"],drama:["drama","dramaTalk"],happy:["drama","dramaTalk"],smile:["drama","dramaTalk"],
          angry:["ofendido","ofendidoTalk"],disdain:["ofendido","ofendidoTalk"],think:["leyendo","leyendoTalk"],serious:["leyendo","leyendoTalk"],read:["leyendo","leyendoTalk"],
-         shock:["sorpresa","sorpresaTalk"],sweat:["sorpresa","sorpresaTalk"],down:["tapado","tapadoTalk"],sad:["tapado","tapadoTalk"],shame:["tapado","tapadoTalk"],"pose:cuaderno":["leyendo","leyendoTalk"]},
+         shock:["sorpresa","sorpresaTalk"],sweat:["sorpresa","sorpresaTalk"],down:["tapado","tapadoTalk"],sad:["tapado","tapadoTalk"],shame:["tapado","tapadoTalk"],"pose:cuaderno":["leyendo","leyendoTalk"],glasses:["lentes","lentesTalk"],"pose:lentes":["lentes","lentesTalk"],laugh:["risa","risaTalk"]},
   pio:{normal:["base","talk"],whisper:["base","talk"],sweat:["timido","timidoTalk"],shy:["timido","timidoTalk"],worried:["timido","timidoTalk"],smile:["timido","timidoTalk"],
          think:["anotando","anotandoTalk"],write:["anotando","anotandoTalk"],shock:["escondido","escondidoTalk"],fear:["escondido","escondidoTalk"],
-         down:["triste","tristeTalk"],sad:["triste","tristeTalk"],cry:["triste","tristeTalk"],serious:["firme","firmeTalk"],angry:["firme","firmeTalk"],firm:["firme","firmeTalk"]},
+         down:["triste","tristeTalk"],sad:["triste","tristeTalk"],cry:["triste","tristeTalk"],serious:["firme","firmeTalk"],angry:["molesto","molestoTalk"],annoyed:["molesto","molestoTalk"],firm:["firme","firmeTalk"],listen:["escucha","escuchaTalk"],"pose:escucha":["escucha","escuchaTalk"]},
   atilio:{normal:["base","talk"],proud:["base","talk"],smug:["base","talk"],happy:["frasco","frascoTalk"],smile:["frasco","frascoTalk"],smell:["frasco","frascoTalk"],
-         think:["balanza","balanzaTalk"],angry:["ofendido","ofendidoTalk"],shock:["sorpresa","sorpresaTalk"],sweat:["sorpresa","sorpresaTalk"],serious:["trapo","trapoTalk"],"pose:balanza":["balanza","balanzaTalk"]},
+         think:["balanza","balanzaTalk"],angry:["ofendido","ofendidoTalk"],shock:["sorpresa","sorpresaTalk"],sweat:["sorpresa","sorpresaTalk"],serious:["trapo","trapoTalk"],"pose:balanza":["balanza","balanzaTalk"],"pose:nariz":["nariz","narizTalk"],write:["anota","anotaTalk"],"pose:anota":["anota","anotaTalk"]},
   rosa:{normal:["base","talk"],smile:["base","talk"],happy:["base","talk"],laugh:["risa","risaTalk"],giggle:["risa","risaTalk"],
          sly:["secreto","secretoTalk"],smug:["secreto","secretoTalk"],whisper:["secreto","secretoTalk"],queque:["queque","quequeTalk"],"pose:queque":["queque","quequeTalk"],
          angry:["enojo","enojoTalk"],shock:["miedo","miedoTalk"],sweat:["miedo","miedoTalk"],worried:["miedo","miedoTalk"],fear:["miedo","miedoTalk"],
@@ -1064,7 +1064,7 @@ const SPR={}; let cur=null, talk=0, blink=0, canTalk=false;
 
 /* Si una imagen HD no existe, se usa la normal (nunca queda un personaje o fondo en blanco) */
 /* Cuadros HD: se recortan de la hoja de cada personaje (una imagen por personaje) a un lienzo de 512×384 */
-const ATL={}, ATF={}, VER_PEQ="?v=10";   // hojas en .webp (herramientas/webp.py); subir VER_PEQ al rehacer las hojas chicas (peq_atlas.py y luego webp.py)
+const ATL={}, ATF={}, VER_PEQ="?v=11";   // hojas en .webp (herramientas/webp.py); subir VER_PEQ al rehacer las hojas chicas (peq_atlas.py y luego webp.py)
 const esAtlas=ref=>/^(atlas|peq):/.test(String(ref));
 function atlasFrame(ref){
   if(ATF[ref]) return ATF[ref];
@@ -1086,7 +1086,7 @@ let CERCA="";
 function atlasGrande(){ return CERCA==="cerca" ? (typeof CERCA_ATLAS!=="undefined" ? CERCA_ATLAS : null) : CERCA==="juicio" ? (typeof JUICIO_ATLAS!=="undefined" ? JUICIO_ATLAS : null) : null; }
 function cercaDe(who,a){ const A=atlasGrande(); return A && a && A[who] && A[who][a] ? CERCA+"/"+who+"/"+a : null; }
 /* Dibujo de cerca: se recorta de la hoja del personaje a un lienzo de 256×192 (ya viene en su lugar de la pantalla) */
-const CHO={}, CHF={}, VER_GRANDE="?v=14";   // hojas en .webp: subir al rehacer las hojas grandes (cerca.py y luego herramientas/webp.py)
+const CHO={}, CHF={}, VER_GRANDE="?v=15";   // hojas en .webp: subir al rehacer las hojas grandes (cerca.py y luego herramientas/webp.py)
 function cercaFrame(ref){
   if(CHF[ref]) return CHF[ref];
   const [modo,w,k]=ref.split("/"), r=(modo==="cerca"?CERCA_ATLAS:JUICIO_ATLAS)[w][k], c=document.createElement("canvas"), hw=modo+"/"+w;
@@ -1154,7 +1154,6 @@ function renderSprite(){
 for(let i=1;i<=16;i++){ AMAP.testigo["b"+i]=["b"+i,"b"+i]; AMAP.testigo["k"+i]=["k"+i,"k"+i]; }   // cuadros sueltos de Llavín (colapso y gestos)
 const TRANS={ testigo:{ llaves:{in:["k2","k3","k4"], out:["k7","k8"], ms:90} },
   chispita:{ rayo:{in:["rayo1","rayo2","rayo3","rayo4","rayo5","rayo6","rayo7","rayo8","rayo9","rayo10","rayo11"], out:["rayo14","rayo15","rayo16"], ms:70} },   // la pose del rayo
-  estrella:{ abanico:{in:["abanico1","abanico2","abanico3"], out:[], ms:140}, beso:{in:["beso1","beso2","beso3","beso4","beso5"], out:[], ms:420} },   // Caso 3: abre el abanico · recuerda el beso en la frente
   tadeo:{ carta:{in:["c1","c2","c3","c4","c5","c6","c7","c8","c9","c10","c11","c12"], out:[], ms:160} },   // saca la carta del gorro
   ines:{
   point:{in:["ap2","ap3","ap4","ap5","ap6","ap7","ap8"], out:["ap12","ap13","ap14","ap15","ap16"], ms:45},
