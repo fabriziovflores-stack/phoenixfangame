@@ -29,9 +29,7 @@ const CHARS = {
   telmo:   {name:"Telmo",        skin:"#e8c8a8", hair:"#d8d8d8", suit:"#2a1a22", accent:"#8a3aa8", style:"messy", voice:420, pos:"estrado"},
   pio:     {name:"Pío",          skin:"#f0c8a8", hair:"#e8e8e8", suit:"#5a4a32", accent:"#8a8a6a", style:"slick", voice:900, pos:"estrado"},
   atilio:  {name:"Atilio",       skin:"#e0a880", hair:"#3a3430", suit:"#2a3050", accent:"#c8a070", style:"messy", voice:330, pos:"estrado"},
-  /* Rosa todavía no tiene dibujo del dueño: se ve el dibujo provisorio hecho con código */
-  rosa:    {name:"Rosa",         skin:"#f2c8aa", hair:"#b8b8b8", suit:"#c89a2a", accent:"#fbf3f6", style:"bun",   voice:860, pos:"estrado",
-            look:{eye:"#5a4a3a",outfit:"cardigan",fem:1}},
+  rosa:    {name:"Rosa",         skin:"#f2c8aa", hair:"#b8b8b8", suit:"#c89a2a", accent:"#fbf3f6", style:"bun",   voice:860, pos:"estrado"},
   /* Solo se oyen en la cinemática de apertura (no tienen dibujo) */
   romio:   {name:"Romío",        skin:"#f0c8a8", hair:"#2a2420", suit:"#1f2a5a", accent:"#c8c8d8", style:"long",  voice:560, pos:"negro"},
   tuyeta:  {name:"Tuyeta",       skin:"#f4dcc8", hair:"#1a1418", suit:"#f4ecd8", accent:"#f4ecd8", style:"long",  voice:700, pos:"negro"},
@@ -131,7 +129,7 @@ const INV = {
             {who:"rosa",mood:"smile",meet:"rosa",text:"Rosa Espina, mijito. La nodriza. La que cuida a Tuyeta en la obra."},
             {who:"rosa",mood:"smile",text:"Y fuera de la obra también. A Estrella le coso los vestidos desde que llegó."},
             {who:"ines",text:"Soy el abogado de Estrella. Justo Valdivia."},
-            {who:"rosa",mood:"smile",flag:"r_quien",text:"¿Abogado? ¡Tan jovencito! Coma algo, mijito, está muy flaco."}]},
+            {who:"rosa",mood:"laugh",flag:"r_quien",text:"¿Abogado? ¡Tan jovencito! Coma algo, mijito, está muy flaco."}]},
           {id:"r_foto", who:"rosa", t:"La foto", req:{flags:["vio_foto"]}, lines:[
             {who:"rosa",mood:"down",wait:400,text:"..."},
             {who:"rosa",mood:"smile",text:"Mi niño."},
@@ -242,9 +240,9 @@ const INV = {
         people:[{who:"rosa",
            hello:[{who:"rosa",mood:"smile",text:"¡Mijito! Llegó justo. Siéntese."},
                   {who:null,text:"(Toma el cuchillo con la mano izquierda y corta un trozo de queque con manjar.)"},
-                  {who:"rosa",mood:"smile",flag:"rosa_queque",text:"Coma, coma. Que ese fiscal de bigote no lo agarre con la guatita vacía."},
+                  {who:"rosa",mood:"queque",flag:"rosa_queque",text:"Coma, coma. Que ese fiscal de bigote no lo agarre con la guatita vacía."},
                   {who:"ines",mood:"think",text:"(Corta con la izquierda. Y el queque está buenísimo.)"}],
-           back:[{who:"rosa",mood:"smile",text:"¿Otro pedacito, mijito?"}]}],
+           back:[{who:"rosa",mood:"queque",text:"¿Otro pedacito, mijito?"}]}],
         examine:[
           {id:"mesa", t:"La mesa", area:[70,110,120,50], lines:[
             {who:"ines",mood:"think",text:"(Restos de queque con manjar, tazas, servilletas. El intermedio quedó congelado aquí.)"}]},
@@ -255,7 +253,7 @@ const INV = {
         ],
         talk:[
           {id:"r_estrella", who:"rosa", t:"Estrella", lines:[
-            {who:"rosa",mood:"smile",text:"Mi niña. Bueno, mi niño. Usted me entiende."},
+            {who:"rosa",mood:"sly",text:"Mi niña. Bueno, mi niño. Usted me entiende."},
             {who:"rosa",mood:"smile",text:"Le coso los vestidos. Y antes de cada función le doy un beso en la frente. Para la suerte."},
             {who:"rosa",mood:"down",text:"Anoche la suerte no alcanzó."}]},
           {id:"r_fausto", who:"rosa", t:"Fausto Galán", lines:[
@@ -270,7 +268,7 @@ const INV = {
         present:{rosa:{
           fotos:[{who:"rosa",mood:"smile",text:"¡Ay, qué lindas! Pero con tanta niebla no se ve nada, mijito."}],
           daga:[{who:"rosa",mood:"down",text:"Guarde eso, mijito. Esas cosas no se le muestran a una vieja."}],
-          default:[{who:"rosa",mood:"smile",text:"Yo de esas cosas no entiendo, mijito. Coma."}]}}},
+          default:[{who:"rosa",mood:"queque",text:"Yo de esas cosas no entiendo, mijito. Coma."}]}}},
 
       locutorio:{name:"Centro de detención — locutorio", music:"detencion", moves:["hall","comisaria"],
         enter:[{who:"chayo",voz:true,mood:"worried",text:"Gracias por venir tan temprano, Justo. No pegué un ojo en toda la noche."},

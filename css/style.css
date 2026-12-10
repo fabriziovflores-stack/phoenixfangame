@@ -19,6 +19,9 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pix
 /* fuera del juzgado se usan los dibujos de cerca (assets/cerca). Si un cuadro no tiene, se baja el normal hasta el borde */
 #stage.cerca #sprite:not([data-cerca="1"]) canvas{transform:translateY(var(--baja,30%))}
 #stage.cerca #sprite.flip:not([data-cerca="1"]) canvas{transform:translateY(var(--baja,30%)) scaleX(-1)}
+/* Pedido del dueño: fuera del juzgado los personajes van más arriba y el borde de abajo se difumina (así no se ve el corte de la cintura) */
+#stage.cerca #sprite[data-cerca="1"] canvas{transform:translateY(var(--sube,-9%));-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 99%);mask-image:linear-gradient(to bottom,#000 78%,transparent 99%)}
+#stage.cerca #sprite.flip[data-cerca="1"] canvas{transform:translateY(var(--sube,-9%)) scaleX(-1)}
 #stage.cerca #sprite[data-who=aurelio]{--baja:30.2%}
 #stage.cerca #sprite[data-who=barbara]{--baja:30.2%}
 #stage.cerca #sprite[data-who=chayo]{--baja:13.5%}
@@ -61,7 +64,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pix
 @keyframes hit{0%,100%{transform:scale(1)}30%{transform:scale(1.7);filter:brightness(2)}}
 
 /* Cuadro de diálogo como en la DS: negro translúcido, borde blanco redondeado, letra de 16 px de la pantalla (1 cuadradito de la letra = 1 píxel) */
-#box{position:absolute;left:.4cqw;right:.4cqw;bottom:1.2cqw;height:34%;z-index:5;background:rgba(14,12,22,.58);border:.5cqw solid rgba(215,215,228,.9);border-radius:1cqw;box-shadow:0 0 0 .3cqw rgba(0,0,0,.35);padding:3cqw 3.2cqw 0;cursor:pointer;display:flex}
+#box{position:absolute;left:.4cqw;right:.4cqw;bottom:1.2cqw;height:34%;z-index:5;background:rgba(10,9,16,.72);border:.5cqw solid rgba(215,215,228,.9);border-radius:1cqw;box-shadow:0 0 0 .3cqw rgba(0,0,0,.35);padding:3cqw 3.2cqw 0;cursor:pointer;display:flex}
 #name{position:absolute;bottom:calc(100% - 1cqw);left:.6cqw;background:#4e50a6;border:.4cqw solid #dcdcee;border-radius:.9cqw;padding:.5cqw 1.8cqw .2cqw;font-size:4.7cqw;line-height:1;color:#fff}
 #name:empty{display:none}
 #text{flex:1;font-size:6.25cqw;line-height:1;overflow:hidden;white-space:pre-wrap;word-spacing:-.125em}

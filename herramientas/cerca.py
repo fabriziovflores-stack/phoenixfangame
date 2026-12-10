@@ -19,7 +19,7 @@ ESCALA = 1.3
 ALTURA = {"chayo": 40, "barbara": 12, "fiscal": 10, "ines": 20, "eduardo": 18, "testigo": 18,
           "malva": 30, "tadeo": 28, "aurelio": 30, "rocky": 32, "tomas": 40, "zoila": 42, "jueza": 50, "fallas": 22,
           "chispita": 30, "tito": 44, "plateado": 8, "toro": 8,
-          "estrella": 30, "telmo": 8, "pio": 40, "atilio": 22}
+          "estrella": 30, "telmo": 8, "pio": 40, "atilio": 22, "rosa": 32}
 # juicio: cabeza bien arriba (como Phoenix y Edgeworth). MESA = y del borde del mueble de cada personaje en su puesto
 ALTURA_JUICIO = {"ines": 12, "fiscal": 10, "fallas": 12, "chayo": 22, "tadeo": 28, "chispita": 22}
 MESA = {"ines": 160, "fiscal": 160, "fallas": 160, "chayo": 160, "chispita": 160, "tadeo": 168}   # Tadeo: sus cuadros de la carta suben; así no queda un hueco sobre el mesón del locutorio
@@ -30,9 +30,9 @@ CAMBIADOS = {"chayo": ["smug"], "fiscal": ["cross"]}
 BOCA = {"aurelio": (64, 127), "barbara": (52, 128), "chayo": (81, 137), "eduardo": (51, 122), "ines": (61, 104), "jueza": (81, 130),
         "malva": (51, 129), "rocky": (48, 128), "tadeo": (54, 128), "testigo": (45, 120), "tomas": (64, 123), "zoila": (70, 129), "fallas": (56, 152),
         "chispita": (82, 130), "tito": (94, 137), "plateado": (47, 140), "toro": (60, 134),
-        "estrella": (95, 127), "telmo": (92, 128), "pio": (93, 126), "atilio": (94, 125)}
+        "estrella": (95, 127), "telmo": (92, 128), "pio": (93, 126), "atilio": (94, 125), "rosa": (96, 127)}
 # personajes hechos con herramientas/hoja.py (BOCA=entero): NO se les recorta la boca aquí; el recorte fijo dejaba la mandíbula quieta
-HOJA_PY = {"fallas", "chispita", "tito", "plateado", "toro", "estrella", "telmo", "pio", "atilio"}
+HOJA_PY = {"fallas", "chispita", "tito", "plateado", "toro", "estrella", "telmo", "pio", "atilio", "rosa"}
 def contorno(a, vis):
     """Borde limpio como el de Justo (personajes de HOJA_PY): se saca el pixel del borde (restos del fondo verde,
     grisáceos y sueltos) y se dibuja un contorno de 1 pixel con el color de adentro oscurecido."""

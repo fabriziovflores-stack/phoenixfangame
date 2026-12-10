@@ -1045,6 +1045,10 @@ const AMAP={
          down:["triste","tristeTalk"],sad:["triste","tristeTalk"],cry:["triste","tristeTalk"],serious:["firme","firmeTalk"],angry:["firme","firmeTalk"],firm:["firme","firmeTalk"]},
   atilio:{normal:["base","talk"],proud:["base","talk"],smug:["base","talk"],happy:["frasco","frascoTalk"],smile:["frasco","frascoTalk"],smell:["frasco","frascoTalk"],
          think:["balanza","balanzaTalk"],angry:["ofendido","ofendidoTalk"],shock:["sorpresa","sorpresaTalk"],sweat:["sorpresa","sorpresaTalk"],serious:["trapo","trapoTalk"],"pose:balanza":["balanza","balanzaTalk"]},
+  rosa:{normal:["base","talk"],smile:["base","talk"],happy:["base","talk"],laugh:["risa","risaTalk"],giggle:["risa","risaTalk"],
+         sly:["secreto","secretoTalk"],smug:["secreto","secretoTalk"],whisper:["secreto","secretoTalk"],queque:["queque","quequeTalk"],"pose:queque":["queque","quequeTalk"],
+         angry:["enojo","enojoTalk"],shock:["miedo","miedoTalk"],sweat:["miedo","miedoTalk"],worried:["miedo","miedoTalk"],fear:["miedo","miedoTalk"],
+         down:["triste","tristeTalk"],sad:["triste","tristeTalk"],cry:["triste","tristeTalk"],serious:["firme","firmeTalk"],firm:["firme","firmeTalk"]},   // Caso 3 (hoja.py, BOCA=entero)
   zoila:{normal:["base","talk"],smug:["smug","smugTalk"],smile:["happy","happyTalk"],sweat:["sweat","sweatTalk"],shock:["shock","shockTalk"],think:["think","thinkTalk"],serious:["serious","seriousTalk"],angry:["indignant","indignantTalk"]},
 };
 /* Caras sin pareja de boca (solo reacción): al empezar la línea se ven un momento y luego el personaje
@@ -1060,7 +1064,7 @@ const SPR={}; let cur=null, talk=0, blink=0, canTalk=false;
 
 /* Si una imagen HD no existe, se usa la normal (nunca queda un personaje o fondo en blanco) */
 /* Cuadros HD: se recortan de la hoja de cada personaje (una imagen por personaje) a un lienzo de 512×384 */
-const ATL={}, ATF={}, VER_PEQ="?v=9";   // hojas en .webp (herramientas/webp.py); subir VER_PEQ al rehacer las hojas chicas (peq_atlas.py y luego webp.py)
+const ATL={}, ATF={}, VER_PEQ="?v=10";   // hojas en .webp (herramientas/webp.py); subir VER_PEQ al rehacer las hojas chicas (peq_atlas.py y luego webp.py)
 const esAtlas=ref=>/^(atlas|peq):/.test(String(ref));
 function atlasFrame(ref){
   if(ATF[ref]) return ATF[ref];
@@ -1082,7 +1086,7 @@ let CERCA="";
 function atlasGrande(){ return CERCA==="cerca" ? (typeof CERCA_ATLAS!=="undefined" ? CERCA_ATLAS : null) : CERCA==="juicio" ? (typeof JUICIO_ATLAS!=="undefined" ? JUICIO_ATLAS : null) : null; }
 function cercaDe(who,a){ const A=atlasGrande(); return A && a && A[who] && A[who][a] ? CERCA+"/"+who+"/"+a : null; }
 /* Dibujo de cerca: se recorta de la hoja del personaje a un lienzo de 256×192 (ya viene en su lugar de la pantalla) */
-const CHO={}, CHF={}, VER_GRANDE="?v=12";   // hojas en .webp: subir al rehacer las hojas grandes (cerca.py y luego herramientas/webp.py)
+const CHO={}, CHF={}, VER_GRANDE="?v=14";   // hojas en .webp: subir al rehacer las hojas grandes (cerca.py y luego herramientas/webp.py)
 function cercaFrame(ref){
   if(CHF[ref]) return CHF[ref];
   const [modo,w,k]=ref.split("/"), r=(modo==="cerca"?CERCA_ATLAS:JUICIO_ATLAS)[w][k], c=document.createElement("canvas"), hw=modo+"/"+w;
