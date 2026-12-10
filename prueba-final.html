@@ -80,6 +80,7 @@ if($("finBtn")) $("finBtn").onclick=()=>{
 /* Atajos: saltar a un momento del Caso 1 para mirarlo (con el expediente que corresponde a ese punto) */
 const SALTOS=[
   // Caso 1 «Caída final»
+  {caso:"caso1", t:"🎬 Caso 1: Cinemática de apertura", musica:null, ev:[], paso:()=>0},
   {caso:"caso1", t:"🪑 Caso 1: Sala de espera", musica:"espera", ev:[], paso:()=>SCRIPT.findIndex(s=>s.cmd==="location"&&/08:40/.test(s.text||""))},
   {caso:"caso1", t:"🔔 Caso 1: Lo que vi en el intermedio", ev:["fotochayo","autopsia","escena","plano","cinturon"], paso:()=>SCRIPT.findIndex(s=>s.cmd==="cross"&&s.ref==="t1")},
   {caso:"caso1", t:"🛎️ Caso 1: La Clotilde", ev:["fotochayo","autopsia","escena","plano","cinturon"], paso:()=>SCRIPT.findIndex(s=>s.cmd==="cross"&&s.ref==="t2")},

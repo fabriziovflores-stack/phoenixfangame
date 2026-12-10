@@ -240,12 +240,21 @@ const DIRECT_LINES = {
 /* ---------- Guion principal ---------- */
 const L="lobby", GYM="gimnasio";
 const SCRIPT = [
-  // ===== PRÓLOGO · EN NEGRO =====
+  // ===== PRÓLOGO · CINEMÁTICA (dibujos del dueño: arte-original/cine-caso1 → herramientas/cine_caso1.py) =====
+  // No se le ve la cara a quien lleva el café. Pistas a la vista: la taza roja y la bota sin amarrar.
   {cmd:"music", track:null},
-  {cmd:"cine", img:null, text:"Sábado 2 de noviembre. 22:05."},
-  {cmd:"cine", img:null, sfx:"slam", shake:true, text:"¡Tunc!"},
-  {cmd:"cine", img:null, text:"Una taza roja rueda por el suelo de un camarín. El café se derrama despacio."},
-  // ===== I-1 · LA FUNCIÓN =====
+  {cmd:"cine", img:"assets/cine/caso1/afuera.jpg", recuerdo:false, sfx:"murmullo", text:"Sábado 2 de noviembre. 22:03."},
+  {cmd:"cine", img:"assets/cine/caso1/pasillo.jpg", parpadeo:true, text:"", auto:1800},
+  {cmd:"cine", img:"assets/cine/caso1/cafe.jpg", anims:[{src:"assets/cine/caso1/chorro.png", n:4, x:84, y:70, w:21, h:43, ms:110, loop:true}], text:"«Tu café, Rubén. Como todos los años.»"},
+  {cmd:"cine", img:"assets/cine/caso1/toro.jpg", text:"«¿Otra vez con su cafecito, viejo? Treinta y un años...»"},
+  {cmd:"cine", img:"assets/cine/caso1/cara1.jpg", text:"«¡Ja, ja, ja! Usted todavía no entiende nada, ¿cierto?»"},
+  {cmd:"cine", img:"assets/cine/caso1/cara2.jpg", sfx:"hit", text:"«...¿Viejo?»"},
+  {cmd:"cine", img:"assets/cine/caso1/cara3.jpg", sfx:"badum", text:"", auto:900},
+  {cmd:"cine", img:"assets/cine/caso1/golpe.jpg", pan:{ms:1400}, text:"", auto:1700},
+  {cmd:"cine", img:null, sfx:"slam", flash:true, shake:2, text:"¡Tunc!"},
+  {cmd:"cine", img:"assets/cine/caso1/suelo.jpg", anims:[{src:"assets/cine/caso1/charco.png", n:4, x:30, y:122, w:84, h:32, ms:550, delay:600},
+     {src:"assets/cine/caso1/taza.png", n:4, x:16, y:84, w:58, h:52, ms:170}], text:"", auto:2800},
+  {cmd:"cine", img:"assets/cine/caso1/bota.jpg", text:"", auto:2200},
   {cmd:"cine", img:null, sfx:"publico", text:"Un rato antes..."},
   {cmd:"music", track:"investigacion"},
   {cmd:"location", text:"Sábado 2 de noviembre de 2030 · 21:28\nGimnasio del Club Los Halcones\nNoche de lucha libre", pos:GYM},
@@ -594,15 +603,19 @@ const SCRIPT = [
   {who:"jueza",mood:"serious",text:"Adelante, abogado. Y cada paso, con su prueba."},
   // RECONSTRUCCIÓN (Justo, con las pruebas; Tito solo reacciona)
   {who:"ines",pose:"papel",show:"fotochayo",text:"21:30. La foto de Chayo. Usted toca la Clotilde con su martillo. En la mesa, el termo y [r]la taza roja[/r]."},
-  {who:"ines",pose:"papel",text:"22:00, intermedio. Usted toma el termo y se va por el pasillo del fondo. Despacio. Cojeando."},
-  {who:"ines",pose:"papel",show:"escena",text:"22:05. Camarín principal. El Toro, sentado en la banca, se amarra las botas para la estelar."},
-  {who:"ines",pose:"papel",show:"cinturon",text:"Usted le sirve café en la taza roja. Como cada 2 de noviembre desde 1999."},
+  // De aquí en adelante, la reconstrucción se ve en blanco y negro sobre los dibujos de la cinemática (recuerdo)
+  {cmd:"cine", img:"assets/cine/caso1/pasillo.jpg", gris:true, who:"ines", text:"22:00, intermedio. Usted toma el termo y se va por el pasillo del fondo. Despacio. Cojeando."},
+  {cmd:"cine", img:"assets/cine/caso1/toro.jpg", gris:true, who:"ines", show:"escena", text:"22:05. Camarín principal. El Toro, sentado en la banca. Con [r]una bota sin amarrar[/r]."},
+  {cmd:"cine", img:"assets/cine/caso1/cafe.jpg", gris:true, who:"ines", show:"cinturon", anims:[{src:"assets/cine/caso1/chorro.png", n:4, x:84, y:70, w:21, h:43, ms:110, loop:true}],
+   text:"Usted le sirve café en la taza roja. Como cada 2 de noviembre desde 1999."},
   {who:"tito",mood:"sweat",wait:400,text:"..."},
-  {who:"ines",mood:"serious",text:"Algo pasó en ese camarín. Algo que solo oyeron ustedes dos. Eso no lo dice ninguna prueba."},
-  {who:"ines",pose:"papel",show:"autopsia",text:"Lo que sí dicen: el Toro se agacha a amarrar la otra bota. Un golpe en la nuca. [r]De arriba hacia abajo[/r]."},
-  {who:"ines",pose:"papel",show:"martillo",text:"Una cabeza redonda de 4 cm. Su martillo. El que «nunca sale del bolsillo de su delantal»."},
+  {cmd:"cine", img:"assets/cine/caso1/cara1.jpg", gris:true, who:"ines", text:"Algo pasó en ese camarín. Algo que solo oyeron ustedes dos. Eso no lo dice ninguna prueba."},
+  {cmd:"cine", img:"assets/cine/caso1/golpe.jpg", gris:true, who:"ines", show:"autopsia", pan:{ms:1400}, text:"Lo que sí dicen: él sentado, usted de pie. Un golpe en la nuca, [r]de arriba hacia abajo[/r]."},
+  {cmd:"cine", img:"assets/cine/caso1/golpe.jpg", gris:true, who:"ines", show:"martillo", pan:{desde:0,hasta:0}, text:"Una cabeza redonda de 4 cm. Su martillo. El que «nunca sale del bolsillo de su delantal»."},
   {who:"tito",mood:"shock",anim:"hit",text:"...!"},
-  {who:"ines",pose:"point",sfx:"slam",shake:true,text:"¡Tunc! La taza se le cae junto a la banca. El café se derrama. Usted no la recoge."},
+  {cmd:"cine", img:null, who:"ines", sfx:"slam", flash:true, shake:2, text:"¡Tunc!"},
+  {cmd:"cine", img:"assets/cine/caso1/suelo.jpg", gris:true, who:"ines", anims:[{src:"assets/cine/caso1/charco.png", n:4, x:30, y:122, w:84, h:32, ms:550, delay:600},
+     {src:"assets/cine/caso1/taza.png", n:4, x:16, y:84, w:58, h:52, ms:170}], text:"La taza se le cae junto a la banca. El café se derrama. Usted no la recoge."},
   {who:"ines",pose:"papel",show:"plano",text:"Vuelve a su silla y esconde el martillo bajo el faldón del ring, al lado de la caja de herramientas."},
   {who:"ines",pose:"papel",text:"22:25. Chispita encuentra al Toro y levanta el cinturón. Eso vio usted. Lo mismo que vio todo el gimnasio."},
   {who:"ines",pose:"papel",show:"fotochayo",text:"22:31. Le piden que toque la campana. Pero el martillo está escondido. Toca con la llave inglesa. [r]¡CLANK![/r]"},

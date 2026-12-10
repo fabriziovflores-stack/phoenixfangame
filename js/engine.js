@@ -173,6 +173,7 @@ function say(l, done){
       go.panned=1; busy=true; return swipe(PAN_POS[pos0]>PAN_POS[G.pos], ()=>{ busy=false; go(); });
     }
     $("tag").textContent = X&&X.tag ? X.tag : "";
+    $("box").style.visibility = (l.pos==="cine" && !l.text) ? "hidden" : "";   // toma muda de la cinemática: sin cuadro de texto
     const enInv = G.inv && X && X.inv;                   // en la investigación todos hablan en el lugar donde está Justo
     const pos=l.pos || (enInv ? invBg() : (ch?ch.pos:G.pos));
     const prevWho=cur&&cur.who, prevPos=G.pos;
@@ -317,6 +318,7 @@ const GAVEL_SVG=`<svg viewBox="0 0 256 192" preserveAspectRatio="xMidYMid slice"
     <rect x="94" y="99" width="7" height="44" fill="url(#gvGold)" stroke="#5a3a08" stroke-width="1"/>
     <rect x="139" y="99" width="7" height="44" fill="url(#gvGold)" stroke="#5a3a08" stroke-width="1"/>
     <rect x="104" y="104" width="32" height="5" rx="2" fill="#f4c890" opacity=".55"/></g></svg>`;
+const CINE={tok:0, gris:false};
 const CMD = {
   music(st,done){ music(st.track); done(); },
   location(st,done){
@@ -373,17 +375,47 @@ const CMD = {
       play(def.tutorial||[], showQuestion);
     }, true);
   },
-  cine(st,done){                       // cinemática: imagen a pantalla completa + texto (sin imagen: pantalla negra)
-    const show=im=>{
-      if(G.pos!=="cine" && !st.sfx) SFX.flashback();          // al entrar a una cinemática: sonido de recuerdo
+  /* Cinemática: imagen a pantalla completa + texto (sin imagen: pantalla negra). Opciones (todas en coordenadas 256×192):
+     pan:{ms, desde:0, hasta:1} = imagen más alta que la pantalla: la cámara la recorre de arriba (0) hacia abajo (1);
+     anims:[{src, n, x, y, w, h, ms, loop, delay}] = tiras de cuadros lado a lado dibujadas encima (chorro, taza que rueda...);
+     parpadeo:true = tubo fluorescente que titila; gris:true = recuerdo (blanco y negro, viñeta y grano);
+     who/mood = alguien habla sobre la imagen (no se le ve; ej. Justo en la reconstrucción); recuerdo:false = sin el sonido de recuerdo;
+     auto:ms = la frase pasa sola. El cuadro se sigue animando hasta que cambie la escena o empiece otra cinemática. */
+  cine(st,done){
+    const tok=CINE.tok=(CINE.tok||0)+1;
+    const carga=src=>new Promise(r=>{ if(!src) return r(null); const im=new Image(); im.onload=()=>r(im);
+      im.onerror=()=>{ if(im.src.includes("/assets/hd/")) im.src=src; else r(null); }; im.src=hdSrc(src); });
+    Promise.all([carga(st.img)].concat((st.anims||[]).map(a=>carga(a.src)))).then(([im,...sp])=>{
+      if(tok!==CINE.tok) return;
+      const entra=G.pos!=="cine";
+      if(entra && !st.sfx && st.recuerdo!==false) SFX.flashback();          // al entrar a una cinemática: sonido de recuerdo
+      if(st.gris && (entra || !CINE.gris)) flash();                                               // entrar al recuerdo: destello blanco
+      CINE.gris=!!st.gris;
       G.pos="cine"; $("stage").className="pos-cine"; drawSprite(null); $("health").style.visibility="hidden";
-      const c=bgRes("cine"); if(im) c.drawImage(im,0,0,256,192); else R(c,0,0,256,192,"#000");
       $("desk").getContext("2d").clearRect(0,0,256,192);
-      if(st.flash) flash(); if(st.shake) shake(); if(st.sfx&&SFX[st.sfx]) SFX[st.sfx]();
-      say({who:null,text:st.text||""}, done);
-    };
-    if(!st.img) return show(null);
-    const im=new Image(); im.onload=()=>show(im); im.onerror=()=>{ if(im.src.includes("/assets/hd/")) im.src=st.img; else show(null); }; im.src=hdSrc(st.img);
+      const t0=performance.now(), H=im?256*im.height/im.width:192, P=st.pan, mueve=!!(P||st.anims||st.parpadeo||st.gris);
+      const pinta=now=>{
+        if(tok!==CINE.tok || G.pos!=="cine") return;
+        const t=now-t0, c=bgRes("cine"); c.filter=st.gris?"grayscale(1) contrast(1.15) brightness(.95)":"none";
+        R(c,0,0,256,192,"#000");
+        if(im){ let y=0;
+          if(H>192){ const d=P?P.desde??0:0, h=P?P.hasta??1:0, k=P?Math.min(1,t/(P.ms||1400)):0, e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+            y=-(H-192)*(d+(h-d)*e); }
+          c.drawImage(im,0,y,256,H); }
+        (st.anims||[]).forEach((a,i)=>{ const s=sp[i]; if(!s) return; const ta=t-(a.delay||0); if(ta<0) return;
+          const n=a.n||4; let f=Math.floor(ta/(a.ms||150)); f=a.loop?f%n:Math.min(f,n-1); const fw=s.width/n;
+          c.drawImage(s,f*fw,0,fw,s.height,a.x,a.y,a.w,a.h); });
+        c.filter="none";
+        if(st.parpadeo){ const z=Math.floor(t/90); if((z*7919)%23<3) R(c,0,0,256,192,"rgba(0,0,0,.45)"); else if((z*104729)%31<2) R(c,0,0,256,192,"rgba(0,0,0,.25)"); }
+        if(st.gris){ const g=c.createRadialGradient(128,96,60,128,96,170); g.addColorStop(0,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(0,0,0,.6)");
+          c.fillStyle=g; c.fillRect(0,0,256,192);
+          for(let i=0;i<140;i++){ c.fillStyle=Math.random()<.5?"rgba(255,255,255,.10)":"rgba(0,0,0,.14)"; c.fillRect(Math.random()*256,Math.random()*192,1,1); } }
+        if(mueve) requestAnimationFrame(pinta);
+      };
+      pinta(t0);
+      if(st.flash) flash(); if(st.shake) shake(st.shake===true?1:st.shake); if(st.sfx&&SFX[st.sfx]) SFX[st.sfx]();
+      say({who:st.who||null, mood:st.mood, voz:!!st.who, pos:"cine", text:st.text||"", auto:st.auto, wait:st.wait, speed:st.speed, show:st.show, music:st.music}, done);
+    });
   },
   negro(st,done){                                       // fundido a negro y vuelta (ej.: llamar a un testigo)
     const d=$("dim"), ms=st.ms||700; busy=true; d.style.transition="opacity "+(ms/2)+"ms"; d.classList.add("negro");
@@ -850,7 +882,7 @@ function drawSala(c){
   for(const w in SALA_FIG){ const F=SALA_FIG[w]; if(!F[2]) continue; const im=salaImg(H+"fig-"+w+"-brazo.png"+SALA_V.brazo); if(ok(im)) pon(im,F); }
 }
 /* El lienzo del fondo mide el doble en HD y en la vista general; el dibujo sigue en coordenadas 256×192 */
-function bgRes(pos){ const cv=$("bg"), want=(HD||pos==="sala")?512:256;
+function bgRes(pos){ const cv=$("bg"), want=(HD||pos==="sala"||pos==="cine")?512:256;   // la cinemática también al doble: los dibujos tienen mucho detalle
   if(cv.width!==want){ cv.width=want; cv.height=want*3/4; }
   const c=cv.getContext("2d"); c.setTransform(want/256,0,0,want/256,0,0); c.imageSmoothingEnabled=want>256; return c; }
 function drawBG(pos){
@@ -1123,7 +1155,7 @@ function selectCase(id){
   $("casoSub").textContent="CASO "+(c.numero||"")+" · "+(c.titulo||"").toUpperCase(); $("casoIntro").textContent=c.intro||"";
   $("contBtn").style.display=loadSave()?"":"none";
   document.querySelectorAll("#casoSel button").forEach(b=>b.classList.toggle("on",b.dataset.c===CASO_ID));
-  SCRIPT.forEach(s=>{ if(s.cmd==="cine"&&s.img) new Image().src=hdSrc(s.img); });   // precarga de la cinemática
+  SCRIPT.forEach(s=>{ if(s.cmd==="cine"){ if(s.img) new Image().src=hdSrc(s.img); (s.anims||[]).forEach(a=>new Image().src=hdSrc(a.src)); } });   // precarga de la cinemática
   precargarHojas();
   try{ localStorage.setItem("actacero_caso",CASO_ID); }catch(e){}
   resetGame();
