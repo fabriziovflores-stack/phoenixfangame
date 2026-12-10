@@ -524,7 +524,9 @@ const CMD = {
     senalar.tap=(x,y)=>{ const [ax,ay,aw,ah]=st.area, ok=x>=ax&&x<ax+aw&&y>=ay&&y<ay+ah;
       const m=$("mira"); m.style.left=(x/256*100)+"%"; m.style.top=(y/192*100)+"%"; m.style.display="block"; busy=true;
       setTimeout(()=>{ m.style.display="none"; busy=false; o.style.display="none"; $("topS").classList.remove("carta"); X=prevX;
-        if(ok){ SFX.realize&&SFX.realize(); senalar.tap=null; done(); }
+        if(ok){ senalar.tap=null;
+          if(!G.inv && st.grito!==false) showBubble("tomaya", done, "ines");   // en el juicio, al acertar, Justo grita «¡Toma ya!» (grito:false lo evita)
+          else { SFX.realize&&SFX.realize(); done(); } }
         else { const z=(st.zonas||[]).find(z=>{ const [zx,zy,zw,zh]=z.area; return x>=zx&&x<zx+zw&&y>=zy&&y<zy+zh; });   // zona con respuesta propia
           SFX.whoops(); play((z&&z.wrong)||st.wrong||[{who:"jueza",mood:"disappoint",damage:true,text:"¿Ahí? No veo nada que contradiga al testigo, abogado."}],
                  ()=>{ if(G.health<=0) return gameOver(); abrir(); }); }
