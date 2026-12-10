@@ -203,7 +203,7 @@ Los artefactos publicados tienen un tope de 512 archivos: los cuadros chicos de 
 ## Cómo probar
 **Siempre antes de publicar**, aunque el cambio sea mínimo: `for f in js/*.js casos/*.js; do node --check $f; done` y abrir el
 juego tocando «Nueva partida» (un error de sintaxis en un archivo deja el juego sin arrancar).
-`prueba-final.html` = el juego con atajos (`SALTOS`) a momentos clave de los dos casos (Caso 1 «Caída final»: sala de espera, los cuatro testimonios, tocar el plano, clímax, las botas y la verdad); no toca la partida guardada. Al cambiar el guion, revisar que cada atajo siga cayendo donde dice.
+`prueba-final.html` = el juego con atajos (`SALTOS`) a momentos clave de los dos casos (Caso 1 «Caída final»: sala de espera, los cuatro testimonios, tocar el plano, clímax, las botas, «Apúnteme» (tocar la bota) y la verdad); no toca la partida guardada. Al cambiar el guion, revisar que cada atajo siga cayendo donde dice.
 No hay tests en el repo. Antes de entregar: recorrer el caso completo (ruta ganadora, una prueba equivocada,
 una respuesta equivocada y la derrota) con un navegador automatizado y confirmar que no hay errores de consola.
 
@@ -220,8 +220,8 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    llave inglesa) → elección «¿quién pudo tener el martillo?» → tocar bajo el ring en el plano → receso: martillo → «El Toro era mi amigo»
    (reverso del cinturón: placas de campeones) → «El intermedio» (foto de la escena: taza roja) → presentar las fotos de Chayo (la taza
    estaba en su mesa y desapareció; clímax con ¡Objeción! en silencio y Cornered Variation con zoom) → contraataque de Tito y Fallas
-   (uno sesenta contra uno noventa y dos, golpe de arriba hacia abajo: Suspense) → presentar la foto de la escena (botas: una sin
-   amarrar, estaba sentado) → Telling the Truth hasta el veredicto: confesión y quiebre → absolución. Guardado `actacero_caso1_v4`. Pendiente del dueño: hoja de
+   (uno sesenta contra uno noventa y dos, golpe de arriba hacia abajo: Suspense) → presentar la foto de la escena → la jueza no entiende («¿Dónde? Apúnteme») → tocar en la foto la bota
+   sin amarrar (`senalar`; estaba sentado) → Telling the Truth entra con la explicación de Justo y sigue hasta el veredicto: confesión y quiebre → absolución. Guardado `actacero_caso1_v4`. Pendiente del dueño: hoja de
    quiebre de Don Tito (hoy pasa por sus caras), imágenes de la pelea (hoy texto sobre negro) e ilustraciones de las pruebas (hoy dibujos provisorios de `herramientas/pruebas_caso1.py`).
 
 ## ACTA Engine 0.2 (integración)
