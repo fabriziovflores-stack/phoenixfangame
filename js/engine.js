@@ -240,7 +240,8 @@ function advance(){
 }
 function showBubble(kind, then, who){
   busy=true; const b=$("bubble"); b.innerHTML=bubbleSVG(kind); b.style.display="flex";
-  if(!(who==="ines" && vozJusto(kind))) kind==="momento"?SFX.hold():SFX.objection();   // Justo grita con su propia voz shake(1,500); flash();
+  if(!(who==="ines" && vozJusto(kind))) kind==="momento"?SFX.hold():SFX.objection();   // Justo grita con su propia voz
+  else if(kind!=="momento") SFX.objection();                 // y detrás de su «¡Protesto!» suena el golpe de objeción del dueño shake(1,500); flash();
   const bx=$("box"); bx.style.visibility="hidden";          // como en la consola: mientras está la burbuja no hay cuadro de texto
   setTimeout(()=>{ b.style.display="none"; bx.style.visibility=""; subeCuadro(); busy=false; then(); }, 1050);
 }

@@ -191,7 +191,7 @@ daño, golpe, prueba nueva, recuerdo (cinemática), revelación (nueva lectura),
 y `badum` (golpe dramático: se pone a mano en una línea con `sfx:"badum"`), `drama` (Dramapound, más fuerte: `sfx:"drama"`), `knock` (mazo de la jueza), `foto` (cámara de Chayo, `sfx:"foto"`); `hit` (anim:"hit") usa `shock.mp3`.
 Voz de los diálogos: `assets/sonidos/blip.mp3` (creado por el dueño; `BLIP_FILE`), con el tono de `voice` de cada personaje.
 Voces femeninas (`VOCES_FEM` en audio.js: Chayo, Zoila, jueza, Malva, Bárbara) usan `assets/sonidos/blip_f.wav` (`BLIP_F_FILE`).
-Objeción y testimonio: `objecion.wav` y `testimonio.wav`. **Voz de Justo** (ElevenLabs, del dueño): cuando la burbuja es de Justo (`who:"ines"`) suena `justo-protesto.mp3` (objeción y «¡Mire esto!») o `justo-momento.mp3` («¡Un momento!») (`SFX_FILES.justoObj`/`justoHold`, `vozJusto` en engine.js); los demás siguen con `objecion.wav`. Estos tres son recreaciones del dueño, que declara tener permiso
+Objeción y testimonio: `objecion.wav` y `testimonio.wav`. **Voz de Justo** (ElevenLabs, del dueño): cuando la burbuja es de Justo (`who:"ines"`) suena `justo-protesto.mp3` (objeción y «¡Mire esto!») o `justo-momento.mp3` («¡Un momento!») (`SFX_FILES.justoObj`/`justoHold`, `vozJusto` en engine.js); detrás del «¡Protesto!» de Justo suena también `objecion.wav` (al mismo tiempo); los demás solo con `objecion.wav`. Estos tres son recreaciones del dueño, que declara tener permiso
 (ver docs/creditos.md). Todo se puede reemplazar desde «Mi música».
 El tecleo de los letreros sigue sintetizado (el archivo que se ofreció era el de Ace Attorney; se usa solo vía «Mi música»).
 Orden: archivo elegido por el jugador en «Mi música» → archivo del juego → sonido sintetizado.
