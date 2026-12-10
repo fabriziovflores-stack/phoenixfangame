@@ -399,12 +399,17 @@ const CMD = {
     if(st.frames){                                        // colapso dibujado cuadro a cuadro (frames, ms por cuadro, cae = cuadro donde se desploma)
       const ms=st.ms||170, sp=$("sprite"); setScene("estrado",W,st.frames[0]); $("name").textContent=""; $("text").textContent="";
       SFX.breakdown(); shake(2,600); flash();
+      // dur:[ms por cuadro] (opcional) · golpes:[cuadros con golpe seco] · tiembla:[desde,hasta] (cuadros con tiriteo)
+      const t0=[]; let acc=0; st.frames.forEach((m,i)=>{ t0.push(acc); acc+=(st.dur&&st.dur[i])||ms; });
+      const tb=st.tiembla||[4,(st.cae||10)-1];
       st.frames.forEach((m,i)=>setTimeout(()=>{ drawSprite(W,m);
-        if(i===2||i===6) { shake(); SFX.hit(); }
-        if(i===4) sp.classList.add("tremble");
+        if(!st.golpes && (i===2||i===6)) { shake(); SFX.hit(); }
+        if(i===tb[0]) sp.classList.add("tremble");
+        if(i===tb[1]+1) sp.classList.remove("tremble");
         if(i===(st.cae||10)){ sp.classList.remove("tremble"); SFX.thud(); shake(2,500); flash(); }
-      }, i*ms));
-      setTimeout(()=>{ sp.classList.remove("tremble"); busy=false; done(); }, st.frames.length*ms+700);
+        else if(st.golpes && st.golpes.includes(i)){ SFX.thud(); shake(i===st.golpes[st.golpes.length-1]?0:1,300); }
+      }, t0[i]));
+      setTimeout(()=>{ sp.classList.remove("tremble"); busy=false; done(); }, acc+700);
       return;
     }
     setScene("estrado",W,"break");
@@ -919,7 +924,9 @@ const AMAP={
          sweat:["sweat","sweatTalk"],worried:["sweat","sweatTalk"],down:["down","downTalk"],sad:["down","downTalk"],cry:["cry","cryTalk"],beg:["beg","begTalk"],angry:["angry","angryTalk"],serious:["angry","angryTalk"],
          ring:["ring","ringTalk"],"pose:rayo":["rayo12","rayo12"],"pose:puno":["ringFist","ringFistTalk"],"pose:apunta":["ringPoint","ringPointTalk"],"pose:ring":["ring","ringTalk"]},
   tito:{normal:["base","talk"],smile:["happy","happyTalk"],happy:["happy","happyTalk"],proud:["proud","proudTalk"],smug:["proud","proudTalk"],sweat:["sweat","sweatTalk"],worried:["sweat","sweatTalk"],
-         shock:["shock","shockTalk"],down:["sad","sadTalk"],sad:["sad","sadTalk"],cry:["cry","cryTalk"],think:["think","thinkTalk"]},
+         shock:["shock","shockTalk"],down:["sad","sadTalk"],sad:["sad","sadTalk"],cry:["cry","cryTalk"],think:["think","thinkTalk"],
+         vencido:["q16","q16"],rendido:["q15","q15"],
+         q1:["q1","q1"],q2:["q2","q2"],q3:["q3","q3"],q4:["q4","q4"],q5:["q5","q5"],q6:["q6","q6"],q7:["q7","q7"],q8:["q8","q8"],q9:["q9","q9"],q10:["q10","q10"],q11:["q11","q11"],q12:["q12","q12"],q13:["q13","q13"],q14:["q14","q14"],q15:["q15","q15"],q16:["q16","q16"]},   // quiebre «La cuenta de tres» (cuadros sueltos)
   toro:{normal:["base","talk"],smug:["base","talk"],proud:["base","talk"],serious:["serious","seriousTalk"],angry:["serious","seriousTalk"],laugh:["laugh","laughTalk"],happy:["laugh","laughTalk"],smile:["laugh","laughTalk"]},
   plateado:{normal:["base","talk"],smug:["base","talk"],drama:["drama","dramaTalk"],shock:["shock","shockTalk"],down:["down","downTalk"]},
   fallas:{normal:["v2altivo","v2altivoTalk"],smug:["v2altivo","v2altivoTalk"],disdain:["v2altivo","v2altivoTalk"],proud:["v2altivo","v2altivoTalk"],lecture:["v2altivo","v2altivoTalk"],   // solo las hojas fallas-v2-a/b.webp (herramientas/hoja.py, BOCA=entero)
@@ -933,7 +940,7 @@ const AMAP={
 const REACT={ };   // ej.: chayo:{laugh:"happy"} si alguna vez vuelve a tener caras sin pareja
 function artFor(who,mood,pose,m,b){ const A=ART[who]; if(!A) return null; const M=AMAP[who]; if(!M)return null;
   if(pose==="cafe"&&(mood==="shock"||mood==="sweat")) pose="";
-  let e=(pose&&M["pose:"+pose])||M[mood]||M.normal; if(typeof e==="string") e=[e];
+  let e=(pose&&M["pose:"+pose])||M[mood]||(mood&&A[mood]?[mood]:M.normal);   // un cuadro suelto por su nombre (ej. q7 del quiebre de Tito) if(typeof e==="string") e=[e];
   let a=m?(e[1]||e[0]):((b&&e[2])||e[0]);
   if(A["frente_"+a] && G.pos!=="fiscalia") a="frente_"+a;     // de frente fuera de su puesto (Penna: de perfil en la fiscalía, de frente en la sala de espera)
   return a; }
@@ -941,7 +948,7 @@ const SPR={}; let cur=null, talk=0, blink=0, canTalk=false;
 
 /* Si una imagen HD no existe, se usa la normal (nunca queda un personaje o fondo en blanco) */
 /* Cuadros HD: se recortan de la hoja de cada personaje (una imagen por personaje) a un lienzo de 512×384 */
-const ATL={}, ATF={}, VER_PEQ="?v=7";   // hojas en .webp (herramientas/webp.py); subir VER_PEQ al rehacer las hojas chicas (peq_atlas.py y luego webp.py)
+const ATL={}, ATF={}, VER_PEQ="?v=8";   // hojas en .webp (herramientas/webp.py); subir VER_PEQ al rehacer las hojas chicas (peq_atlas.py y luego webp.py)
 const esAtlas=ref=>/^(atlas|peq):/.test(String(ref));
 function atlasFrame(ref){
   if(ATF[ref]) return ATF[ref];
@@ -963,7 +970,7 @@ let CERCA="";
 function atlasGrande(){ return CERCA==="cerca" ? (typeof CERCA_ATLAS!=="undefined" ? CERCA_ATLAS : null) : CERCA==="juicio" ? (typeof JUICIO_ATLAS!=="undefined" ? JUICIO_ATLAS : null) : null; }
 function cercaDe(who,a){ const A=atlasGrande(); return A && a && A[who] && A[who][a] ? CERCA+"/"+who+"/"+a : null; }
 /* Dibujo de cerca: se recorta de la hoja del personaje a un lienzo de 256×192 (ya viene en su lugar de la pantalla) */
-const CHO={}, CHF={}, VER_GRANDE="?v=10";   // hojas en .webp: subir al rehacer las hojas grandes (cerca.py y luego herramientas/webp.py)
+const CHO={}, CHF={}, VER_GRANDE="?v=11";   // hojas en .webp: subir al rehacer las hojas grandes (cerca.py y luego herramientas/webp.py)
 function cercaFrame(ref){
   if(CHF[ref]) return CHF[ref];
   const [modo,w,k]=ref.split("/"), r=(modo==="cerca"?CERCA_ATLAS:JUICIO_ATLAS)[w][k], c=document.createElement("canvas"), hw=modo+"/"+w;
