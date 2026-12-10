@@ -20,8 +20,8 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pix
 #stage.cerca #sprite:not([data-cerca="1"]) canvas{transform:translateY(var(--baja,30%))}
 #stage.cerca #sprite.flip:not([data-cerca="1"]) canvas{transform:translateY(var(--baja,30%)) scaleX(-1)}
 /* Pedido del dueño: fuera del juzgado los personajes van más arriba y el borde de abajo se difumina (así no se ve el corte de la cintura) */
-#stage.cerca #sprite[data-cerca="1"] canvas{transform:translateY(var(--sube,-9%));-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 99%);mask-image:linear-gradient(to bottom,#000 78%,transparent 99%)}
-#stage.cerca #sprite.flip[data-cerca="1"] canvas{transform:translateY(var(--sube,-9%)) scaleX(-1)}
+#stage.cerca #sprite[data-cerca="1"] canvas{transform:translateY(var(--sube,-7%));-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,#000 88%,transparent 100%)}
+#stage.cerca #sprite.flip[data-cerca="1"] canvas{transform:translateY(var(--sube,-7%)) scaleX(-1)}
 #stage.cerca #sprite[data-who=aurelio]{--baja:30.2%}
 #stage.cerca #sprite[data-who=barbara]{--baja:30.2%}
 #stage.cerca #sprite[data-who=chayo]{--baja:13.5%}
