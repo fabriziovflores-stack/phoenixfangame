@@ -944,7 +944,6 @@ const SCRIPT = [
   {who:"chayo",pos:"defensa",mood:"happy",sfx:"foto",text:"[f]¡CLICK! Para el álbum."},
   // ===== EPÍLOGO =====
   {cmd:"location", text:"Juzgado de Garantía de Valparaíso\nSala de espera", pos:"lobby"},
-  {cmd:"music", track:"espera"},
   {who:"tadeo",pos:"lobby",mood:"down",text:"Abogado. Hay algo que no le mostré."},
   {who:"tadeo",pos:"lobby",pose:"carta",evidence:"carta",text:"La carta de mi mamá. La traía en el gorro."},
   {who:"ines",pos:"lobby",mood:"down",text:"«Es tu padre. Perdóname por no decírtelo antes.»"},
@@ -956,7 +955,7 @@ const SCRIPT = [
   {who:"barbara",pos:"lobby",mood:"smug",text:"Valdivia."},
   {who:"ines",pos:"lobby",mood:"serious",text:"...Señora Plusvalía. Linda pulsera."},
   {who:"barbara",pos:"lobby",mood:"smile",text:"Las esposas pasan, joven. Los abogados también."},
-  {who:"barbara",pos:"lobby",mood:"smug",music:null,cut:true,text:"Su padre era taxista, ¿verdad?"},
+  {who:"barbara",pos:"lobby",mood:"smug",text:"Su padre era taxista, ¿verdad?"},
   {who:"ines",pos:"lobby",mood:"shock",anim:"hit",sfx:"badum",text:"¡...!"},
   {who:"barbara",pos:"lobby",mood:"smile",text:"Qué pequeña es esta ciudad. Nos vemos."},
   {cmd:"negro", ms:1200, pos:"negro"},

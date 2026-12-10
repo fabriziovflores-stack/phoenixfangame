@@ -41,3 +41,5 @@ Capcom por correo para usarlas en este proyecto personal y sin fines de lucro; c
 Licencia Creative Commons Atribución-NoComercial-CompartirIgual 3.0 (https://creativecommons.org/licenses/by-nc-sa/3.0/).
 Se puede usar gratis en este juego mientras no se venda, dando este crédito. La carpeta guarda todos los archivos del paquete
 original (incluidos `readme.txt` y `license.txt`), como pide el autor al redistribuirla. Fuente: http://fontstruct.com/fontstructors/caveras
+
+- `assets/musica/victoria.mp3`: tema de victoria compuesto por el dueño del proyecto.

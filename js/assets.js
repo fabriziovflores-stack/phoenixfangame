@@ -70,6 +70,7 @@ Object.values(SFX_FILES).forEach(f=>{ const a=new Audio(); a.preload="auto"; a.s
    Esa carpeta NO se sube a GitHub. Los temas sin archivo siguen con la melodía propia. */
 /* Música del juego en archivo (recreaciones del dueño, ver docs/creditos.md). Prioridad: «Mi música» del jugador → esta → melodía sintetizada. */
 const MUSIC_GAME = {
+  victoria:       "assets/musica/victoria.mp3",     // tema de victoria compuesto por el dueño: desde «No culpable» hasta el final del caso
   interrogatorio: "assets/musica/moderato.mp3",     // testimonios y contrainterrogatorios
   allegro:        "assets/musica/allegro.mp3",      // contrainterrogatorios más tensos
   logica:         "assets/musica/logica.mp3",       // cuando Justo deduce (preguntas de la jueza)

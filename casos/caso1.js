@@ -649,7 +649,6 @@ const SCRIPT = [
   {who:"chispita",pos:"estrado",pose:"rayo",confetti:true,text:"¡RAYO QUE NO AVISA!"},
 
   // ===== C-8 · EPÍLOGO =====
-  {cmd:"music", track:"espera"},
   {cmd:"location", text:"Lunes 11 de noviembre · 12:30\nTribunal\nSala de espera", pos:L},
   {who:"chispita",pos:L,mood:"happy",text:"¡Don Justo! ¡Le debo una! ¡Le debo veinte! ¡Venga a la próxima función, en primera fila!"},
   {who:"ines",pos:L,mood:"sweat",text:"Prefiero la fila tres. Es más discreta."},
@@ -670,7 +669,6 @@ const SCRIPT = [
   {who:"chayo",pos:L,mood:"smile",text:"Mi editor va a querer las fotos ahora."},
   {who:"ines",pos:L,text:"¿Se las vas a dar?"},
   {who:"chayo",pos:L,mood:"smile",text:"La de la llave inglesa no. Esa es tuya."},
-  {cmd:"music", track:null},
   {who:null,pos:L,text:"FIN DEL CASO 1 — «Caída final»."},
   {cmd:"end"},
 ];
