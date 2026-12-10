@@ -128,7 +128,9 @@ function fadeOut(e){
   e._fade=setInterval(()=>{ const k=(Date.now()-t0)/FADE_MS;
     if(k>=1){ clearInterval(e._fade); e._fade=null; e.pause(); e.volume=MUSIC_VOL; } else e.volume=Math.max(0,v0*(1-k)); }, 40);
 }
+let MUS_VUELVE=null;                                // canción cortada por un «¡Protesto!» de Justo (engine.js, vuelveMusica)
 function music(name, corte){                       // corte=true: se detiene en seco (protestas, revelaciones); si no, fundido
+  if(name) MUS_VUELVE=null;
   if(curTrack===name) return;
   if(musTimer){ clearInterval(musTimer); musTimer=null; }
   if(musicFile && !musicEl.paused && !corte) fadeOut(musicEl); else { clearInterval(musicEl._fade); musicEl.pause(); }     // la canción que termina se apaga con un fundido

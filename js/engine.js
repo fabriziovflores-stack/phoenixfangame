@@ -240,11 +240,14 @@ function advance(){
 }
 function showBubble(kind, then, who){
   busy=true; const b=$("bubble"); b.innerHTML=bubbleSVG(kind); b.style.display="flex";
-  if(!(who==="ines" && vozJusto(kind))) kind==="momento"?SFX.hold():SFX.objection();   // Justo grita con su propia voz
-  else if(kind!=="momento") SFX.objection();                 // y detrás de su «¡Protesto!» suena el golpe de objeción del dueño shake(1,500); flash();
+  if(who==="ines" && kind!=="momento" && curTrack && !MUSICA_TENSA.includes(curTrack)){   // «¡Protesto!» de Justo: la música se corta en seco
+    const t=curTrack; music(null,true); MUS_VUELVE=t; }                                   // y vuelve sola si nadie pone otra (ver vuelveMusica)
+  if(!(who==="ines" && vozJusto(kind))) kind==="momento"?SFX.hold():SFX.objection();   // Justo grita con su propia voz (ya mezclada con la objeción) shake(1,500); flash();
   const bx=$("box"); bx.style.visibility="hidden";          // como en la consola: mientras está la burbuja no hay cuadro de texto
   setTimeout(()=>{ b.style.display="none"; bx.style.visibility=""; subeCuadro(); busy=false; then(); }, 1050);
 }
+/* tras un «¡Protesto!» que cortó la música: si al volver al testimonio o a la pregunta nadie puso otra canción, vuelve la de antes */
+function vuelveMusica(){ if(MUS_VUELVE && !curTrack) music(MUS_VUELVE); MUS_VUELVE=null; }
 /* voz grabada de Justo para la burbuja: «¡Protesto!» o «¡Un momento!»; si falla, vuelve el sonido de siempre */
 function vozJusto(kind){
   const f = typeof SFX_FILES!=="undefined" && SFX_FILES[kind==="momento"?"justoHold":"justoObj"];
@@ -581,6 +584,7 @@ function verdict(text, good, done){
 
 /* contrainterrogatorio */
 function showStatement(){
+  vuelveMusica();
   mode="cross";
   const s=X.list[X.idx];
   const W=X.def.who||"testigo";
@@ -591,6 +595,7 @@ function showStatement(){
 }
 /* interrogatorio directo: la fiscalía pregunta, la defensa puede objetar */
 function showQuestion(){
+  vuelveMusica();
   const q=X.dir.questions[X.qi];
   if(!q){ const done=X.done; const end=X.dir.end||[]; X=null; play(end, done); return; }
   mode="direct";
