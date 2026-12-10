@@ -48,7 +48,7 @@ const SFX_FILES = {
   ding:     "assets/sonidos/prueba.mp3",      // prueba nueva / presentar prueba
   flashback:"assets/sonidos/recuerdo.mp3",    // al entrar a una cinemática
   realize:  "assets/sonidos/revelacion.mp3",  // nueva lectura de una prueba
-  slam:     "assets/sonidos/golpe.mp3",       // golpe en la mesa (anim:"slam")
+  slam:     "assets/sonidos/deskslam.mp3",    // golpe en la mesa (anim:"slam"; Desk Slam del dueño)
   badum:    "assets/sonidos/badum.mp3",       // golpe dramático (sfx:"badum" en una línea)
   drama:    "assets/sonidos/dramapound.mp3",  // golpe dramático fuerte (sfx:"drama" en una línea)
   knock:    "assets/sonidos/mazo.mp3",        // mazo de la jueza
@@ -60,6 +60,7 @@ const SFX_FILES = {
   testimony:"assets/sonidos/testimonio.wav",  // letrero de «Testimonio»
   justoObj: "assets/sonidos/justo-protesto-mix.mp3", // voz de Justo «¡Protesto!» con la objeción del dueño debajo (mezcla ecualizada)
   justoHold:"assets/sonidos/justo-momento-mix.mp3",  // voz de Justo «¡Un momento!» con la objeción debajo
+  justoTake:"assets/sonidos/justo-tomaya-mix.mp3",   // voz de Justo «¡Toma ya!» (al presentar una prueba) con la objeción debajo
 };
 Object.values(SFX_FILES).forEach(f=>{ const a=new Audio(); a.preload="auto"; a.src=f; });   // precarga
 

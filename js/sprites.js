@@ -138,7 +138,7 @@ const CAP_SVG=`<svg viewBox="40 30 120 70"><path d="M54 84 Q56 38 100 38 Q144 38
 
 /* burbuja de exclamación */
 /* img = globo dibujado (assets/burbujas); si no hay imagen, se dibuja el texto */
-const BUBBLES={objecion:{t:"¡OBJECIÓN!",c:"#e8262e",img:"assets/burbujas/objecion.png"},momento:{t:"¡ALGO NO CUADRA!",c:"#2f6bd6",img:"assets/burbujas/algo-no-cuadra.png"},mire:{t:"¡MIRE ESTO!",c:"#e8262e"}};
+const BUBBLES={objecion:{t:"¡PROTESTO!",c:"#e8262e",img:"assets/burbujas/protesto.png"},momento:{t:"¡UN MOMENTO!",c:"#e8262e",img:"assets/burbujas/un-momento.png"},tomaya:{t:"¡TOMA YA!",c:"#e8262e",img:"assets/burbujas/toma-ya.png"},mire:{t:"¡TOMA YA!",c:"#e8262e",img:"assets/burbujas/toma-ya.png"}};   // burbujas dibujadas por el dueño
 Object.values(BUBBLES).forEach(b=>{ if(b.img) new Image().src=b.img; });   // precarga
 function bubbleSVG(kind){
   const b=BUBBLES[kind]; if(b.img) return `<img src="${b.img}" alt="${b.t}">`; let pts=[]; const N=22;

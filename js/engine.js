@@ -49,7 +49,8 @@ function anim(name){
   const clip=cur&&ACTA.getClip(cur.who,"action:"+name);if(clip&&Number.isFinite(clip.loops)){playActaClip(cur.who,clip);return;}
   const sp=$("sprite"), st=$("stage");
   sp.classList.remove("slam","jump","jumpL","tremble"); void sp.offsetWidth;
-  if(name==="slam"){ sp.classList.add("slam"); SFX.slam(); shake(); }
+  if(name==="slam"){ sp.classList.add("slam"); SFX.slam(); shake();
+    if(MUS_TRAS_GOLPE){ const f=MUS_TRAS_GOLPE; MUS_TRAS_GOLPE=null; setTimeout(f, GOLPE_MUS_MS); } }
   if(name==="hit"){ sp.classList.add(G.pos==="fiscalia"?"jumpL":"jump"); SFX.hit(); shake(); flash(); }
   if(name==="jump"){ sp.classList.add("jump"); SFX.hit(); }
   if(name==="tremble"){ sp.classList.add("tremble"); shake(0,600); }
@@ -185,8 +186,11 @@ function say(l, done){
     { const sg=$("stage");                                  // zoom:true = primer plano que se acerca de golpe (sigue si la línea anterior también era zoom)
       if(l.zoom){ if(!sg.classList.contains("zoomIn")){ void sg.offsetWidth; sg.classList.add("zoomIn"); flash(); shake(); } }
       else sg.classList.remove("zoomIn"); }
-    if(l.music!==undefined) music(l.music, !!(l.bubble || l.cut));   // con burbuja (protesta) el cambio es en seco
-    else if(l.autoMusic) musicaAuto(l.autoMusic);              // la música de la objeción entra en la segunda frase
+    sueltaMusica();
+    const ponMusica=()=>{ if(l.music!==undefined) music(l.music, !!(l.bubble || l.cut)); else if(l.autoMusic) musicaAuto(l.autoMusic); };   // la música de la objeción entra en la segunda frase
+    const golpe = l.anim==="slam" || /\[a=slam\]/.test(l.text||"");
+    if(golpe && l.music!==null && (l.music!==undefined || l.autoMusic)) MUS_TRAS_GOLPE=ponMusica;   // si Justo golpea la mesa, la música entra después del golpe
+    else ponMusica();
     $("sprite").classList.remove("tremble");                // el tiriteo dura solo la frase que lo pide (si no, quedaba pegado a todos)
     if(l.anim) anim(l.anim);
     tickEv(l);
@@ -247,16 +251,20 @@ function showBubble(kind, then, who){
   setTimeout(()=>{ b.style.display="none"; bx.style.visibility=""; subeCuadro(); busy=false; then(); }, 1050);
 }
 /* tras un «¡Protesto!» que cortó la música: si al volver al testimonio o a la pregunta nadie puso otra canción, vuelve la de antes */
-function vuelveMusica(){ if(MUS_VUELVE && !curTrack) music(MUS_VUELVE); MUS_VUELVE=null; }
+function vuelveMusica(){ sueltaMusica(); if(MUS_VUELVE && !curTrack) music(MUS_VUELVE); MUS_VUELVE=null; }
+/* música que espera el golpe en la mesa de Justo (anim:"slam" o [a=slam]); si el golpe no llegó (texto saltado), entra igual en la frase siguiente */
+let MUS_TRAS_GOLPE=null; const GOLPE_MUS_MS=380;
+function sueltaMusica(){ if(MUS_TRAS_GOLPE){ const f=MUS_TRAS_GOLPE; MUS_TRAS_GOLPE=null; f(); } }
 /* voz grabada de Justo para la burbuja: «¡Protesto!» o «¡Un momento!»; si falla, vuelve el sonido de siempre */
 function vozJusto(kind){
-  const f = typeof SFX_FILES!=="undefined" && SFX_FILES[kind==="momento"?"justoHold":"justoObj"];
+  const f = typeof SFX_FILES!=="undefined" && SFX_FILES[kind==="momento"?"justoHold":(kind==="tomaya"||kind==="mire")?"justoTake":"justoObj"];
   if(!f || muted) return !!f;
   try{ const a=new Audio(f); a.volume=1; a.addEventListener("error",()=>{ kind==="momento"?SFX.hold():SFX.objection(); }); a.play().catch(()=>{}); return true; }
   catch(e){ return false; }
 }
 /* el cuadro de texto entra deslizándose desde abajo (como en la consola tras una objeción) */
-function subeCuadro(){ const bx=$("box"); bx.classList.remove("sube"); void bx.offsetWidth; bx.classList.add("sube"); }
+function subeCuadro(){ const bx=$("box"); bx.classList.remove("sube"); void bx.offsetWidth; bx.classList.add("sube");
+  bx.onanimationend=()=>bx.classList.remove("sube"); }   // se quita al terminar: si quedaba puesta, el cuadro volvía a subir solo al reaparecer
 /* letrero de lugar: fecha/hora y lugar escritos letra por letra (también al llegar a un lugar nuevo en la investigación) */
 function locCard(text, done){
   const o=$("loc"), d=o.querySelector("div"); o.style.display="flex"; d.textContent="";
@@ -687,14 +695,16 @@ function conMusica(lines, track){
   if(lines.length<2){ musicaAuto(track); return lines; }
   const out=lines.slice(); out[1]=Object.assign({}, out[1], {autoMusic:track}); return out;
 }
+/* al presentar una prueba (no en el contrainterrogatorio) Justo no dice «¡Protesto!» sino «¡Toma ya!» */
+function tomaYa(lines){ return (lines||[]).map(l=>l && l.who==="ines" && l.bubble==="objecion" ? Object.assign({},l,{bubble:"tomaya"}) : l); }
 function presentItem(id){
   closeRecord(); setTimeout(()=>showEvBox(id,5), 950);          // primero el «¡Objeción!», después la prueba en el recuadro
   if(typeof invPresent==="function" && invPresent(id)) return;     // investigación (js/investigacion.js)
   if(mode==="present"){
     const p=X.prompt;
-    if([].concat(p.answer).includes(id)){ const d=X.done; if(p.music!==undefined){ music(p.music, true); play(p.ok, d); } else play(p.soft ? p.ok : conMusica(p.ok,"objecion"), d); }
+    if([].concat(p.answer).includes(id)){ const d=X.done, ok=tomaYa(p.ok); if(p.music!==undefined){ music(p.music, true); play(ok, d); } else play(p.soft ? ok : conMusica(ok,"objecion"), d); }
     else if(p.soft) play(p.wrong||[], ()=>{ pc=checkpoint; run(); });     // sin castigo (fuera del juicio)
-    else if(p.wrong) SFX.whoops(), play(p.wrong, ()=>{ if(G.health<=0) return gameOver(); pc=checkpoint; run(); });   // error propio (con damage)
+    else if(p.wrong) SFX.whoops(), play(tomaYa(p.wrong), ()=>{ if(G.health<=0) return gameOver(); pc=checkpoint; run(); });   // error propio (con damage)
     else SFX.whoops(), play([{who:"ines",bubble:"mire",pose:"point",anim:"slam",text:"¡Mire esto, Su Señoría!"},
                {who:"jueza",mood:"serious",text:"...¿Y eso qué tiene que ver, abogado?"},
                (FISCAL==="fiscal"?{who:"fiscal",mood:"smug",pose:"cafe",text:"Hmph. Novato. *sorbo*"}:{who:FISCAL,mood:"smug",text:"Hmph. Novato."}),
