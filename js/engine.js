@@ -451,7 +451,8 @@ const CMD = {
           if(H>192){ const d=P?P.desde??0:0, h=P?P.hasta??1:0, k=P?Math.min(1,t/(P.ms||1400)):0, e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
             y=-(H-192)*(d+(h-d)*e); }
           c.drawImage(im,0,y,256,H); }
-        (st.anims||[]).forEach((a,i)=>{ const s=sp[i]; if(!s) return; const ta=t-(a.delay||0); if(ta<0) return;
+        const telonMs=st.cortinaMs||(cort==="baja"?650:1300);
+        (st.anims||[]).forEach((a,i)=>{ const s=sp[i]; if(!s || (cort && t<telonMs)) return; const ta=t-(a.delay||0); if(ta<0) return;   // con telón: las tiras esperan a que termine
           const n=a.n||4; let f=Math.floor(ta/(a.ms||150)); f=a.loop?f%n:Math.min(f,n-1); const fw=s.width/n;
           c.drawImage(s,f*fw,0,fw,s.height,a.x,a.y,a.w,a.h); });
         c.filter="none";
