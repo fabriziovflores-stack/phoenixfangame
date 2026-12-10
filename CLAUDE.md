@@ -213,7 +213,7 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    (prompts en `docs/caso2-prompts.md`).
 2. Fondo de detrás de la jueza (Caso 1).
 3. Caso 1 = «Caída final» (reescrito al estilo Takumi con el dueño, 9 de diciembre de 2026; la versión anterior, con la chicharra, está en el historial de git).
-   Lucha libre: «El Toro» Bustos muere en el intermedio; acusado Chispita (encontrado con el cinturón); testigo y culpable Don Tito = Héctor
+   Lucha libre: «El Toro» Bustos muere en el intermedio; acusado Chispita (**en el juicio siempre habla desde el estrado**, `pos:"estrado"`: pedido del dueño) (encontrado con el cinturón); testigo y culpable Don Tito = Héctor
    «El Badajo» Badajo, ex campeón al que el Toro le quebró la rodilla el 2-XI-1999 (Tito creía que fue accidente; cada aniversario le llevaba
    café en su taza roja; esa noche el Toro le dijo «yo sabía dónde pisar»). La verdad completa está al inicio de casos/caso1.js.
    Gimnasio (**mostrar, no contar** — pedido del dueño: la entrada vieja del abuelo de Justo, Chayo lo molesta con recuerdos de primero básico,
