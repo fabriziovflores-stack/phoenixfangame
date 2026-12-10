@@ -404,12 +404,15 @@ const CMD = {
      Para imágenes quietas (Caso 3): camara:{ms, de:[escala,cx,cy], a:[escala,cx,cy]} = la cámara se acerca o recorre la imagen
      (cx, cy de 0 a 1 = punto que queda al centro); niebla:true = niebla azul que corre por el suelo; haz:x = el foco de luz
      de arriba titila (x de 0 a 1); cortina:"baja" = la imagen nueva cae sobre la anterior (telón), "sube" = la anterior sube y
-     deja ver la nueva. Si la imagen es la misma que la frase anterior, la animación sigue sin cortarse (y hereda camara/niebla/haz). */
+     deja ver la nueva. Todo eso avanza a saltos, como stop motion (paso:ms, 125 por defecto). cuadros:[img,…] = versiones completas
+     de la misma imagen que se turnan (cuadroMs, por defecto 250; cuadrosUna:true = se queda en la última). Si la imagen es la misma que la frase anterior, la animación sigue sin cortarse (y hereda camara/niebla/haz). */
   cine(st,done){
     const tok=CINE.tok=(CINE.tok||0)+1;
     const carga=src=>new Promise(r=>{ if(!src) return r(null); const im=new Image(); im.onload=()=>r(im);
       im.onerror=()=>{ if(im.src.includes("/assets/hd/")) im.src=src; else r(null); }; im.src=hdSrc(src); });
-    Promise.all([carga(st.img)].concat((st.anims||[]).map(a=>carga(a.src)))).then(([im,...sp])=>{
+    const nAn=(st.anims||[]).length;
+    Promise.all([carga(st.img)].concat((st.anims||[]).map(a=>carga(a.src)),(st.cuadros||[]).map(carga))).then(([im,...rs])=>{
+      const sp=rs.slice(0,nAn), cq=rs.slice(nAn).filter(Boolean);
       if(tok!==CINE.tok) return;
       const entra=G.pos!=="cine";
       const misma=!entra && st.img && st.img===CINE.img;                  // misma imagen: la animación sigue
@@ -423,9 +426,12 @@ const CMD = {
       G.pos="cine"; $("stage").className="pos-cine"; drawSprite(null); $("health").style.visibility="hidden";
       $("desk").getContext("2d").clearRect(0,0,256,192);
       const ahora=performance.now(), t0=misma&&!(st.camara&&st.camara!==CINE.camT)?CINE.t0:ahora; CINE.t0=t0; if(st.camara) CINE.camT=st.camara;
-      const H=im?256*im.height/im.width:192, P=st.pan, Cm=st.camara, mueve=!!(P||st.anims||st.parpadeo||st.gris||Cm||st.niebla||st.haz!=null||cort);
-      const suave=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-      const dibuja=(c,img,t)=>{ if(!Cm){ c.drawImage(img,0,0,256,192); return; }       // cámara sobre imagen 4:3
+      const H=im?256*im.height/im.width:192, P=st.pan, Cm=st.camara, mueve=!!(P||st.anims||st.parpadeo||st.gris||Cm||st.niebla||st.haz!=null||cort||cq.length);
+      const suave=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, PASO=st.paso||125;   // stop motion: lo que se mueve avanza a saltos (8 por segundo)
+      const salto=v=>Math.floor(v/PASO)*PASO;
+      const dibuja=(c,img,t)=>{ t=salto(t);
+        if(cq.length && img===im){ const f=Math.floor(t/(st.cuadroMs||250)); img=cq[st.cuadrosUna?Math.min(f,cq.length-1):f%cq.length]; }   // cuadros completos que se turnan
+        if(!Cm){ c.drawImage(img,0,0,256,192); return; }       // cámara sobre imagen 4:3
         const k=suave(Math.min(1,t/(Cm.ms||4000))), d=Cm.de||[1,.5,.5], a=Cm.a||d, z=d[0]+(a[0]-d[0])*k,
           cx=d[1]+(a[1]-d[1])*k, cy=d[2]+(a[2]-d[2])*k, w=256*z, h=192*z;
         const x=Math.min(0,Math.max(256-w,128-cx*w)), y=Math.min(0,Math.max(192-h,96-cy*h)); c.drawImage(img,x,y,w,h); };
@@ -434,7 +440,7 @@ const CMD = {
         const t=now-t0, c=bgRes("cine"); c.filter=st.gris?"grayscale(1) contrast(1.15) brightness(.95)":"none";
         R(c,0,0,256,192,"#000");
         if(im && !P && H<=193){ dibuja(c,im,t);
-          if(cort){ const k=suave(Math.min(1,t/(st.cortinaMs||(cort==="baja"?650:1300))));   // telón: cae la nueva o sube la anterior
+          if(cort){ const k=suave(Math.min(1,salto(t)/(st.cortinaMs||(cort==="baja"?650:1300))));   // telón: cae la nueva o sube la anterior
             const borde=cort==="baja"?192*k:192*(1-k);                                   // borde inferior del telón
             c.save(); c.beginPath(); c.rect(0,borde,256,192); c.clip();
             if(cort==="baja") c.drawImage(prev,0,0,256,192); else dibuja(c,im,t); c.restore();
@@ -449,10 +455,10 @@ const CMD = {
           const n=a.n||4; let f=Math.floor(ta/(a.ms||150)); f=a.loop?f%n:Math.min(f,n-1); const fw=s.width/n;
           c.drawImage(s,f*fw,0,fw,s.height,a.x,a.y,a.w,a.h); });
         c.filter="none";
-        if(st.haz!=null){ const T=now/1000, al=.07+.04*Math.sin(T*2.3)+.03*Math.sin(T*7.1), hx=256*st.haz;   // el foco de arriba respira
+        if(st.haz!=null){ const T=salto(now)/1000, al=.07+.04*Math.sin(T*2.3)+.03*Math.sin(T*7.1), hx=256*st.haz;   // el foco de arriba respira
           const g=c.createLinearGradient(0,0,0,150); g.addColorStop(0,"rgba(150,190,255,"+al+")"); g.addColorStop(1,"rgba(150,190,255,0)");
           c.fillStyle=g; c.beginPath(); c.moveTo(hx-22,0); c.lineTo(hx+22,0); c.lineTo(hx+70,150); c.lineTo(hx-70,150); c.fill(); }
-        if(st.niebla){ const T=now/1000;                                     // niebla que corre por el suelo, en dos capas
+        if(st.niebla){ const T=salto(now)/1000;                                     // niebla que corre por el suelo, en dos capas
           for(let i=0;i<9;i++){ const v=i%2?7:-5, x=((i*61+T*v*(1+i%3))%420+420)%420-82, y=132+(i*23)%52+4*Math.sin(T*.7+i), r=46+(i*17)%30;
             const g=c.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,"rgba(185,205,255,.20)"); g.addColorStop(1,"rgba(185,205,255,0)");
             c.fillStyle=g; c.fillRect(x-r,y-r,2*r,2*r); } }
