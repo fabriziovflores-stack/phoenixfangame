@@ -585,20 +585,20 @@ const CROSS = {
 
 /* ---------- Guion ---------- */
 const SCRIPT = [
-  // ===== CINEMÁTICA (imágenes pendientes del dueño: por ahora pantalla negra con texto) =====
+  // ===== CINEMÁTICA (dibujos del dueño: arte-original/cine-caso3/ → herramientas/cine_caso3.py) =====
   {cmd:"music", track:"suspenso"},
-  {cmd:"cine", img:null, text:"12 de junio. Teatro El Telón de Aquiles, Valparaíso. 22:20."},
-  {cmd:"cine", img:null, text:"«Romío y Tuyeta». Último acto. Niebla, y una sola luz azul."},
-  {cmd:"cine", img:null, text:"Romío, con una máscara blanca de duelo, danza en silencio alrededor de un sepulcro."},
-  {cmd:"cine", img:null, text:"Sobre el sepulcro duerme Tuyeta."},
-  {cmd:"cine", img:null, text:"Romío se arrodilla junto a ella. Le besa la frente. Le susurra algo que nadie entiende."},
-  {cmd:"cine", img:null, text:"Tuyeta despierta. Levanta la daga."},
-  {cmd:"cine", img:null, sfx:"drama", flash:true, shake:true, text:"¡ZAS!"},
-  {cmd:"cine", img:null, sfx:"murmullo", text:"Cae el telón. Aplausos."},
-  {cmd:"cine", img:null, wait:900, text:"Sube el telón."},
-  {cmd:"cine", img:null, text:"Romío no se levanta."},
+  {cmd:"cine", img:"assets/cine/caso3/teatro.jpg", recuerdo:false, text:"12 de junio. Teatro El Telón de Aquiles, Valparaíso. 22:20."},
+  {cmd:"cine", img:"assets/cine/caso3/tuyeta.jpg", text:"«Romío y Tuyeta». Último acto. Niebla, y una sola luz azul."},
+  {cmd:"cine", img:"assets/cine/caso3/tuyeta.jpg", text:"Sobre el sepulcro duerme Tuyeta."},
+  {cmd:"cine", img:"assets/cine/caso3/danza.jpg", text:"Romío, con una máscara blanca de duelo, danza en silencio alrededor del sepulcro."},
+  {cmd:"cine", img:"assets/cine/caso3/beso.jpg", text:"Romío se arrodilla junto a ella. Le besa la frente. Le susurra algo que nadie entiende."},
+  {cmd:"cine", img:"assets/cine/caso3/daga.jpg", text:"Tuyeta despierta. Levanta la daga."},
+  {cmd:"cine", img:"assets/cine/caso3/daga.jpg", sfx:"drama", flash:true, shake:true, text:"¡ZAS!"},
+  {cmd:"cine", img:"assets/cine/caso3/telon.jpg", sfx:"murmullo", text:"Cae el telón. Aplausos."},
+  {cmd:"cine", img:"assets/cine/caso3/telon.jpg", wait:900, text:"Sube el telón."},
+  {cmd:"cine", img:"assets/cine/caso3/hallazgo.jpg", text:"Romío no se levanta."},
   {cmd:"music", track:null},
-  {cmd:"cine", img:null, sfx:"badum", shake:2, text:"«¡AAAAH!»"},
+  {cmd:"cine", img:"assets/cine/caso3/hallazgo.jpg", sfx:"badum", shake:2, text:"«¡AAAAH!»"},
   // ===== DÍA 1 =====
   {cmd:"card", t1:"— Día 1 —", t2:"Investigación"},
   {cmd:"location", text:"12 de junio · 23:30\nOficina de Justo", pos:"oficina"},
