@@ -6,7 +6,7 @@ sin jerga, y prueba siempre el juego completo antes de dar algo por terminado.
 ## Qué es
 Juego de juicios en HTML/JS sin dependencias ni build. Se abre `index.html` y funciona.
 Los scripts son clásicos (no módulos) y comparten ámbito global; **el orden de carga importa**:
-`js/casos.js` → `casos/caso1.js` → `casos/caso2.js` → `js/audio.js` → `js/sprites.js` → `js/assets.js` → `js/engine.js`
+`js/casos.js` → `casos/caso1.js` → `casos/caso2.js` → `casos/caso3.js` → `js/audio.js` → `js/sprites.js` → `js/assets.js` → `js/engine.js`
 → `js/investigacion.js` → `js/musica.js`.
 
 **Varios casos:** cada `casos/casoN.js` se registra como `CASOS.casoN = (()=>{ ...; return {titulo, numero, intro, CHARS, ...}; })()`.
@@ -233,6 +233,24 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    `arte-original/tito-quiebre.png` → `q1`…`q16` con `python3 herramientas/hoja.py arte-original/tito-quiebre.png tito 4x4 .378 128 15.3 "q1:1,…,q16:16"`
    (cuadros sueltos: van también en `ART.tito` de js/assets.js y en `AMAP.tito`; `vencido` = q16). `breakdown` acepta `dur` (ms por cuadro),
    `golpes` (cuadros con golpe seco: rodilla y las tres palmadas) y `tiembla:[desde,hasta]`. Pendiente del dueño, imágenes de la pelea (hoy texto sobre negro) e ilustraciones de las pruebas (hoy dibujos provisorios de `herramientas/pruebas_caso1.py`).
+4. Caso 3 = **«El último acto»** (v3 del dueño, 10 de diciembre de 2026; verdad y cronología al inicio de `casos/caso3.js`). Teatro El Telón de Aquiles,
+   «Romío y Tuyeta». Acusado Estrella Fugaz (`estrella`, habla en tercera persona), víctima Fausto Galán (sin dibujo: solo perfil), culpable Rosa
+   Espina (`rosa`, **dibujo provisorio por código** hasta que llegue su hoja), Telmo (`telmo`, habla en acotaciones «[...]»), Pío (`pio`, susurra),
+   Atilio (`atilio`, utilero), Penna fiscal. Día 1 investigación (entrada → platea → escenario → sala verde → locutorio → comisaría) · Día 2: Estuardo
+   «murió a las 22:41» (autopsia → cuchillo) → Atilio: sepulcro hueco sobre el escotillón → Telmo «la puesta en escena» (presionar el final:
+   escenario vacío 20 s; `endsAfterLoop`) → presentar el paramédico → elegir «el Romío del último acto no era Fausto» → café al suelo · Día 3
+   investigación (concha: cuaderno de Pío; archivo: libreto; camarín de Fausto: plato y alfombra; camarín de Rosa: baúl con menta; locutorio: el beso)
+   · Día 4: Pío (cuaderno) → libreto (verso borrado) → libreto (planilla) → descartar a Telmo (fotos: pantalón) y a Pío (cuaderno: 2 apuntes) → Rosa
+   (fotos: mano izquierda) → la taza de Penna → el beso de Estrella → Telmo «cuaderno de dirección» (presionar: 22:05; cuchillo) → ¿dónde quedó la
+   sangre falsa? → ¿dónde está el traje? (baúl; Cornered Variation) → traje con menta → quiebre de Rosa (`tristeza`, falta la caja de música) → Penna
+   retira la acusación. Guardado `actacero_caso3_v1`.
+   **Arte del Caso 3** (`arte-original/caso3/`): Telmo, Pío y Atilio venían sobre blanco: `python3 herramientas/blanco_a_verde.py <hoja> 4x3 <salida>`
+   y luego `BOCA=entero FACE=1 hoja.py` (telmo .34 y 18, pio .34 y 18, atilio .33 y 21). Estrella venía en cuadros sueltos con fondo transparente:
+   `herramientas/estrella_hoja.py` los junta (la hoja que arma no se sube a git: correrlo antes) y `ALFA=1 BOCA=entero FACE=1 hoja.py arte-original/caso3/estrella-hoja.png estrella 8x4 .20 128 32 …`
+   (poses `abanico` y `beso` con animación en `TRANS.estrella`). Fondos: `herramientas/fondos_caso3.py` (escenario, concha, camarinrosa, salaverde,
+   archivo, hall, foso; faltan platea y camarín de Fausto → `BGLABELS`). Pruebas: `herramientas/pruebas_caso3.py` (las fotos de Chayo son provisorias).
+   Pendiente del dueño: hoja de Rosa y su quiebre, Fausto (llegó como imagen, falta el archivo), Romío enmascarado, cinemáticas, las dos fotos de Chayo,
+   fondos de platea y camarín de Fausto, sonidos (telón, aplausos, niebla, abanico, susurro, balanza, caja de música).
 
 ## ACTA Engine 0.2 (integración)
 Consultar docs/acta-engine.md. Los dos casos usan ACTA.registerCase con el mismo contenido; CASOS sigue disponible. El orden actualizado está en index.html y prueba-final.html. Ejecutar node tests/acta.test.js antes de integrar. Animation Studio está en studio/animation.html. Mantener las pruebas visuales completas descritas arriba.

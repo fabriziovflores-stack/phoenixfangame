@@ -11,6 +11,7 @@ Uso: python3 herramientas/hoja.py <hoja> <quien> <GX>x<GY> <escala> <x_centro> <
              el que tiene boca abierta crea también nombreTalk (o talk para base).
   BOCA=grande = toma la mancha que más cambia en la mitad delantera de la cara (si el hablar sale igual al cerrado).
   BOCA=entero = usa el cuadro de boca abierta completo (calzado), cuando la mano u otra cosa también cambia.
+  ALFA=1 = la hoja ya trae fondo transparente (PNG con alfa): no se usa el croma.
   FACE=1 hace face.png (la carita del expediente) desde el cuadro base.
 Ej.: python3 herramientas/hoja.py arte-original/tito.jpg tito 4x4 .45 128 51 "base:1/2,happy:3/4"
 """
@@ -19,12 +20,16 @@ from PIL import Image
 
 hoja, quien, grid, esc, xc, ytop, spec = sys.argv[1:8]
 GX, GY = map(int, grid.split("x")); ESC = float(esc); XC = float(xc); YT = float(ytop)
-im = np.array(Image.open(hoja).convert("RGB")).astype(int)
-H0, W0 = im.shape[:2]; r, g, b = im[..., 0], im[..., 1], im[..., 2]
-key = (g > 140) & (g > r * 1.45) & (g > b * 1.45)
-spill = (g > r * 1.15) & (g > b * 1.15) & ~key
-im[..., 1] = np.where(spill, np.maximum(r, b), g)
-A = np.where(key, 0, 255).astype(np.uint8); RGB = im.clip(0, 255).astype(np.uint8)
+if os.environ.get("ALFA") == "1":     # la hoja ya trae fondo transparente (Estrella): se usa su transparencia, sin croma
+    im4 = np.array(Image.open(hoja).convert("RGBA")); H0, W0 = im4.shape[:2]
+    A = np.where(im4[..., 3] > 128, 255, 0).astype(np.uint8); RGB = im4[..., :3].copy()
+else:
+    im = np.array(Image.open(hoja).convert("RGB")).astype(int)
+    H0, W0 = im.shape[:2]; r, g, b = im[..., 0], im[..., 1], im[..., 2]
+    key = (g > 140) & (g > r * 1.45) & (g > b * 1.45)
+    spill = (g > r * 1.15) & (g > b * 1.15) & ~key
+    im[..., 1] = np.where(spill, np.maximum(r, b), g)
+    A = np.where(key, 0, 255).astype(np.uint8); RGB = im.clip(0, 255).astype(np.uint8)
 cw, ch = W0 / GX, H0 / GY
 
 def celda(k):

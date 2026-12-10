@@ -1,0 +1,894 @@
+/* =====================================================================
+   ACTA CERO — CASO 3: «EL ÚLTIMO ACTO»
+   Versión 3 del dueño (10 de diciembre de 2026). Teatro «El Telón de Aquiles», Valparaíso. Obra: «Romío y Tuyeta».
+
+   LA VERDAD (no se muestra en el juego):
+   Hace dos meses, Fausto Galán (dueño del teatro, 1,88 m) empujó del andamio del balcón a Tomás Espina (22 años, hijo de
+   Rosa), el Romío de los ensayos. Mintió: dijo que estaba en los camarines. Se quedó con el papel y borró del libreto el
+   verso que Tomás había improvisado: «Por ti, Tuyeta, hasta la muerte es mía». La semana pasada se le escapó frente a
+   Rosa: «Tu hijo se cayó solito, vieja. Yo lo vi desde arriba». Pío, en la concha, también lo oyó.
+   La noche del estreno: 21:50 intermedio, Rosa reparte queque en la sala verde · 22:05 sale con un plato y el cuchillo
+   · 22:07 apuñala a Fausto en su camarín y deja el plato · 22:10 por el foso lo mete en el sepulcro hueco (sobre el
+   escotillón) con el cuchillo · 22:15 se pone el traje de ensayo de Tomás y la máscara · 22:20 último acto: danza muda;
+   besa a Tuyeta en la frente y susurra el verso de Tomás · 22:41 la daga retráctil revienta su cápsula: la sangre falsa
+   nueva (menta) mancha el traje de Tomás · 22:42 telón: cambia el cuerpo y baja por el escotillón · 22:45 el paramédico
+   encuentra la sangre seca y ninguna sangre falsa · 23:00 el traje va al baúl de Rosa.
+   Vueltas: (1) fin del Día 2: el Romío del último acto no era Fausto; (2) Día 4: Penna se burla de la mano y derrumba todo
+   con la coartada del queque; (3) el hueco de cinco minutos; (4) ¿dónde quedó la sangre falsa? En el traje de Tomás.
+   Regla: ninguna prueba nombra a la culpable; cada conclusión cruza al menos dos piezas.
+   ===================================================================== */
+ACTA.registerCase("caso3", (()=>{
+
+const CHARS = {
+  ines:    {name:"Justo",        skin:"#f0c39d", hair:"#3b2416", suit:"#1f3a6b", accent:"#e6c34a", style:"long",  voice:820, pos:"defensa"},
+  chayo:   {name:"Chayo",        skin:"#f0c8a8", hair:"#6a3a22", suit:"#9a2a38", accent:"#f2a0b0", style:"long",  voice:980, pos:"defensa"},
+  fiscal:  {name:"Fiscal Penna", skin:"#f2cfac", hair:"#7a5230", suit:"#6b1d2a", accent:"#e2b23c", style:"slick", voice:300, pos:"fiscalia"},
+  jueza:   {name:"Jueza",        skin:"#dba97f", hair:"#d9d9d9", suit:"#17171c", accent:"#f2f2f2", style:"bun",   voice:620, pos:"juez"},
+  eduardo: {name:"Estuardo",     skin:"#d6a27a", hair:"#3a2e26", suit:"#c8a878", accent:"#b8502a", style:"messy", voice:360, pos:"estrado"},
+  estrella:{name:"Estrella",     skin:"#f4dcc8", hair:"#1a1418", suit:"#6a1a2a", accent:"#f4ecd8", style:"long",  voice:700, pos:"estrado"},
+  telmo:   {name:"Telmo",        skin:"#e8c8a8", hair:"#d8d8d8", suit:"#2a1a22", accent:"#8a3aa8", style:"messy", voice:420, pos:"estrado"},
+  pio:     {name:"Pío",          skin:"#f0c8a8", hair:"#e8e8e8", suit:"#5a4a32", accent:"#8a8a6a", style:"slick", voice:900, pos:"estrado"},
+  atilio:  {name:"Atilio",       skin:"#e0a880", hair:"#3a3430", suit:"#2a3050", accent:"#c8a070", style:"messy", voice:330, pos:"estrado"},
+  /* Rosa todavía no tiene dibujo del dueño: se ve el dibujo provisorio hecho con código */
+  rosa:    {name:"Rosa",         skin:"#f2c8aa", hair:"#b8b8b8", suit:"#c89a2a", accent:"#fbf3f6", style:"bun",   voice:860, pos:"estrado",
+            look:{eye:"#5a4a3a",outfit:"cardigan",fem:1}},
+  guardia: {name:"Gendarme",     skin:"#d6a27a", hair:"#2a2420", suit:"#3a4a3a", accent:"#c8c8c8", style:"slick", voice:380, pos:"negro"},
+};
+/* Lugares sin fondo dibujado todavía: se ve un cartel provisorio con este nombre */
+const BGLABELS = {platea:"PLATEA DEL TEATRO", camarinfausto:"CAMARÍN DE FAUSTO GALÁN", oficina:"OFICINA DE JUSTO"};
+
+const EVIDENCE = [
+  {id:"credencial", icon:"🪪", name:"Credencial", desc:"Credencial de defensor penal público. Dos casos ganados.", read:"Mi tercer caso."},
+];
+const EVIMG = {credencial:"assets/pruebas/credencial.png", autopsia:"assets/pruebas/autopsia.png", paramedico:"assets/pruebas/paramedico.png",
+  programa:"assets/pruebas/programa.png", daga:"assets/pruebas/daga.png", fotos:"assets/pruebas/fotos3.png", cuchillo:"assets/pruebas/cuchillo.png",
+  cuaderno:"assets/pruebas/cuaderno.png", libreto:"assets/pruebas/libreto.png", traje:"assets/pruebas/traje.png"};
+/* Las fichas dan datos, no conclusiones (pauta del dueño) */
+const EVX = {
+  autopsia:  {id:"autopsia", icon:"📄", name:"Informe de autopsia", tipo:"Documento", origen:"Carpeta de investigación",
+              desc:"Fausto Galán. Herida de arma blanca en el pecho. Muerte entre las 21:50 y las 22:10."},
+  paramedico:{id:"paramedico", icon:"🩺", name:"Informe del paramédico", tipo:"Documento", origen:"Carpeta de investigación",
+              desc:"Llegada: 22:45. Sangre de la herida, seca. En el traje, solo sangre de la herida."},
+  programa:  {id:"programa", icon:"🎭", name:"Programa de mano", tipo:"Impreso", origen:"Butaca de la platea",
+              desc:"«Romío y Tuyeta». Intermedio: 21:50 a 22:10. Último acto: 22:20. Romío: Fausto Galán. Tuyeta: Estrella Fugaz. Nodriza: Rosa Espina."},
+  daga:      {id:"daga", icon:"🗡️", name:"Daga de utilería", tipo:"Utilería", origen:"Escenario",
+              desc:"Hoja retráctil. Cápsula de sangre falsa reventada. Olor a menta."},
+  fotos:     {id:"fotos", icon:"📷", name:"Fotos de Chayo", tipo:"Fotografías", origen:"Cámara de Chayo, desde la platea",
+              desc:"Primer acto: Romío levanta una copa con la derecha. Último acto: Romío, con máscara, sostiene un frasco con la izquierda. El pantalón le arrastra. La manga izquierda tiene un zurcido."},
+  cuchillo:  {id:"cuchillo", icon:"🔪", name:"Cuchillo", tipo:"Arma", origen:"Dentro del sepulcro de utilería",
+              desc:"Cuchillo de cocina. Restos de manjar en la base de la hoja."},
+  cuaderno:  {id:"cuaderno", icon:"📓", name:"Cuaderno del apuntador", tipo:"Cuaderno", origen:"Concha del apuntador · letra de Pío",
+              desc:"Apuntes por función. Estreno, acto V: Tuyeta, 2 apuntes. Al margen, a lápiz: «Romío no dijo la línea final. Dijo otra: \"Por ti, Tuyeta, hasta la muerte es mía\"»."},
+  libreto:   {id:"libreto", icon:"📒", name:"Libreto de ensayo", tipo:"Libreto", origen:"Archivo del director",
+              desc:"Ensayos de septiembre. La escena final trae un verso que no está en el libreto del estreno: «Por ti, Tuyeta, hasta la muerte es mía». Contratapa, planilla de lecturas: Romío, T. Espina (casi todos los días); R. Espina (días 9 y 21); T. Bambalina (día 30)."},
+  traje:     {id:"traje", icon:"🧥", name:"Traje de Romío (baúl)", tipo:"Vestuario", origen:"Baúl del camarín de Rosa Espina",
+              desc:"Jubón azul de Romío, de talla más chica que el de Fausto. Manga izquierda zurcida. Mancha roja en el pecho, con olor a menta."},
+};
+const PROFILES = [
+  {id:"ines",    who:"ines",    name:"Justo Valdivia",  desc:"Defensor penal público. Su tercer caso."},
+  {id:"chayo",   who:"chayo",   name:"Rosario «Chayo» Catalán", desc:"Fotógrafa. Estaba en la platea la noche del estreno, con su cámara."},
+  {id:"estrella",who:"estrella",name:"Estrella Fugaz",  desc:"El acusado. Nombre artístico. Actor, 24 años. Hace de Tuyeta. Habla de sí mismo en tercera persona."},
+  {id:"fausto",  icon:"🕯️",     name:"Fausto Galán",    desc:"La víctima. Actor de teleseries y dueño del teatro. Hacía de Romío. Mide 1,88 m."},
+  {id:"eduardo", who:"eduardo", name:"Eduardo Estuardo",desc:"Investigador de la Brigada. A cargo del caso."},
+  {id:"fiscal",  who:"fiscal",  name:"Máximo Penna",    desc:"Fiscal. Le ganó Justo una vez. No piensa dejar que pase de nuevo."},
+  {id:"jueza",   who:"jueza",   name:"Prudencia Fallo", desc:"Jueza. Exige prueba para cada afirmación."},
+  {id:"rosa",    who:"rosa",    name:"Rosa Espina",     desc:"Actriz, 70 años. Hace de la nodriza. Mide 1,68 m. Le dice «mijito» a todo el mundo. Reparte queque.", hidden:true},
+  {id:"tomasE",  icon:"🖼️",     name:"El muchacho de la foto", desc:"Foto en el tablero de la entrada del teatro. Alguien le cambia las flores todos los días.", hidden:true},
+  {id:"telmo",   who:"telmo",   name:"Telmo Bambalina", desc:"Director de la compañía. Mide 1,92 m. Habla en acotaciones. Anota todo en su «cuaderno de dirección».", hidden:true},
+  {id:"atilio",  who:"atilio",  name:"Atilio Trezzo",   desc:"Utilero. Lo pesa todo. Estrenó una receta de sangre falsa esa noche.", hidden:true},
+  {id:"pio",     who:"pio",     name:"Pío Susurro",     desc:"Apuntador. Mide 1,55 m. Solo susurra. Anota cada apunte en un cuaderno desde 1990.", hidden:true},
+];
+
+/* ---------- INVESTIGACIÓN (formato en js/investigacion.js) ---------- */
+const INV = {
+  /* ===================== DÍA 1 ===================== */
+  dia1: {
+    start:"hall", music:"investigacion", fecha:"13 de junio", hora:9*60+30, paso:25,
+    done:{ev:["fotos","programa","autopsia","paramedico","daga"], flags:["rosa_queque","habla_telmo","habla_estrella","habla_penna"]},
+    hints:{
+      fotos:"(Chayo estaba en la platea con su cámara. Tengo que verla.)",
+      programa:"(En la platea quedaron cosas de anoche. Debería mirar las butacas.)",
+      autopsia:"(La carpeta de investigación la tiene Estuardo, en el escenario.)",
+      paramedico:"(La carpeta de investigación la tiene Estuardo, en el escenario.)",
+      daga:"(La carpeta de investigación la tiene Estuardo, en el escenario.)",
+      rosa_queque:"(La señora Rosa me invitó a la sala verde. Queda queque, dijo.)",
+      habla_telmo:"(El director anda por la entrada atendiendo a la prensa. Debería hablar con él.)",
+      habla_estrella:"(Todavía no hablo con mi cliente. Está en el locutorio.)",
+      habla_penna:"(Penna está en la comisaría. Debería escuchar lo que tiene.)"},
+    end:[{cmd:"negro", ms:900, pos:"negro"},
+         {who:"ines",pos:"negro",mood:"think",text:"(Trescientos testigos vieron a Tuyeta clavar la daga.)"},
+         {who:"ines",pos:"negro",mood:"think",text:"(Y la autopsia dice que Romío ya estaba muerto media hora antes.)"},
+         {who:"ines",pos:"negro",mood:"serious",text:"(Mañana es el juicio.)"}],
+    places:{
+      hall:{name:"Teatro El Telón de Aquiles — entrada", moves:["platea"],
+        people:[{who:"rosa", req:{not:["rosa_sala"]},
+                 hello:[{who:"rosa",name:"???",text:"..."},
+                        {who:null,text:"(Una señora de cofia blanca le cambia el agua a un florero, frente al tablero de avisos.)"},
+                        {who:"rosa",name:"???",mood:"smile",text:"Mi niño."},
+                        {who:"ines",mood:"think",text:"(No dijo nada más. Ni me miró.)"}]},
+                {who:"telmo", req:{flags:["rosa_sala"]},
+                 hello:[{who:"telmo",name:"???",mood:"drama",text:"[Entra el director. Se lleva la mano al pecho.]"},
+                        {who:"telmo",mood:"solemn",meet:"telmo",text:"Telmo Bambalina, director. [Pausa larga] Ya no hay más entrevistas."},
+                        {who:"ines",mood:"sweat",text:"No soy periodista. Soy el abogado de Estrella Fugaz."},
+                        {who:"telmo",mood:"drama",text:"[Se ilumina] ¡Ah! El abogado de mi Tuyeta. Pase, pase."}],
+                 back:[{who:"telmo",mood:"solemn",text:"[Vuelve el abogado. El director suspira.]"}]}],
+        enter:[{who:"chayo",phone:true,text:"Justo, estoy en la platea. Entra nomás, la puerta está abierta."},
+               {who:"ines",mood:"think",text:"(Un teatro antiguo de Valparaíso. Alfombra roja, taquilla de madera, olor a encierro.)"}],
+        examine:[
+          {id:"tablero", t:"El tablero", area:[96,30,72,80], lines:[
+            {who:"ines",mood:"think",text:"(Avisos del elenco. Horarios de ensayo. Y en el centro, la foto de un muchacho sonriente.)"},
+            {who:"ines",mood:"think",meet:"tomasE",flag:"vio_foto",text:"(Debajo, un ramo de flores frescas. Alguien las cambia todos los días.)"}]},
+          {id:"taquilla", t:"La taquilla", area:[0,40,70,110], lines:[
+            {who:"ines",mood:"think",text:"(Un letrero escrito a mano: «Funciones suspendidas hasta nuevo aviso».)"}]},
+          {id:"alfombra", t:"La alfombra", area:[70,140,120,52], lines:[
+            {who:"ines",mood:"think",text:"(Gastada en el centro. Cien años de gente entrando a ver morir a Romío.)"}]},
+        ],
+        talk:[
+          {id:"r_quien", who:"rosa", t:"¿Quién es usted?", lines:[
+            {who:"rosa",mood:"smile",meet:"rosa",text:"Rosa Espina, mijito. La nodriza. La que cuida a Tuyeta en la obra."},
+            {who:"rosa",mood:"smile",text:"Y fuera de la obra también. A Estrella le coso los vestidos desde que llegó."},
+            {who:"ines",text:"Soy el abogado de Estrella. Justo Valdivia."},
+            {who:"rosa",mood:"smile",flag:"r_quien",text:"¿Abogado? ¡Tan jovencito! Coma algo, mijito, está muy flaco."}]},
+          {id:"r_foto", who:"rosa", t:"La foto", req:{flags:["vio_foto"]}, lines:[
+            {who:"rosa",mood:"down",wait:400,text:"..."},
+            {who:"rosa",mood:"smile",text:"Mi niño."},
+            {who:"ines",mood:"think",text:"(Lo mismo de antes. Y otra vez nada más.)"}]},
+          {id:"r_noche", who:"rosa", t:"La noche del estreno", req:{flags:["r_quien"]}, lines:[
+            {who:"rosa",mood:"down",text:"Ay, mijito. Qué noche. Pobre Estrella."},
+            {who:"rosa",mood:"smile",text:"Yo hice queque con manjar para todo el elenco. Quedó un poco, en la sala verde."},
+            {who:"rosa",mood:"smile",flag:"rosa_sala",text:"Vaya después. Le guardo un pedazo. Ahora voy a ver si queda agua caliente."},
+            {who:null,sale:true,text:"(Se fue por el pasillo, con el florero vacío.)"}]},
+          {id:"t_obra", who:"telmo", t:"La obra", lines:[
+            {who:"telmo",mood:"drama",text:"«Romío y Tuyeta». Un amor imposible entre los Montoya y los Capuchino de Valparaíso."},
+            {who:"telmo",mood:"solemn",text:"Por tradición de la compañía, a Tuyeta la hace un hombre. Nadie se extraña."},
+            {who:"telmo",mood:"drama",flag:"t_obra",text:"[Brazo al cielo] Y Estrella es la mejor Tuyeta que ha tenido este teatro."}]},
+          {id:"t_fausto", who:"telmo", t:"Fausto Galán", req:{flags:["t_obra"]}, lines:[
+            {who:"telmo",mood:"solemn",text:"[Elige las palabras] Un actor de televisión. Y dueño del teatro."},
+            {who:"telmo",mood:"angry",text:"[Se da vuelta] Le pagaba el sueldo a todos. Así que hacía de Romío. Así de simple."},
+            {who:"ines",mood:"think",text:"(No dijo «buen actor». Ni «buena persona».)"}]},
+          {id:"t_noche", who:"telmo", t:"Esa noche", req:{flags:["t_obra"]}, lines:[
+            {who:"telmo",mood:"read",text:"[Abre un cuaderno gastado] Yo anoto todo lo que pasa en mis funciones. Todo."},
+            {who:"telmo",mood:"read",text:"[Lee] «Último acto: impecable. Telón. Silencio. Aplausos. El público aún no sabe.»"},
+            {who:"telmo",mood:"shame",text:"[Se tapa la cara con la bufanda] Mi estreno. Mi obra. Y en el piso, un muerto de verdad."},
+            {who:"ines",mood:"think",flag:"habla_telmo",text:"(Su «cuaderno de dirección». Anota todo, dice.)"}]},
+        ],
+        present:{
+          rosa:{default:[{who:"rosa",mood:"smile",text:"Ay, mijito, yo de esas cosas no entiendo. ¿Le traigo un tecito?"}]},
+          telmo:{fotos:[{who:"telmo",mood:"drama",text:"[Mira las fotos] La luz azul... la niebla... [Suspira] Es hermoso."}],
+                 default:[{who:"telmo",mood:"disdain",text:"[El director mira el objeto sin interés.]"}]}}},
+
+      platea:{name:"Platea", req:{flags:["r_quien"]}, moves:["hall","escenario"],
+        people:[{who:"chayo",
+           hello:[{who:"chayo",mood:"worried",text:"Justo. Llegaste."},
+                  {who:"chayo",mood:"down",text:"Vine a sacar fotos del estreno. Para el diario de la universidad. Y mira lo que saqué."}],
+           back:[{who:"chayo",mood:"think",text:"Sigo aquí. No me puedo sacar esa escena de la cabeza."}]}],
+        examine:[
+          {id:"butaca", t:"La butaca", area:[100,120,60,50], lines:[
+            {who:"ines",mood:"think",evidence:"programa",text:"(Un programa de mano olvidado en una butaca.)"},
+            {who:"chayo",mood:"smug",text:"El intermedio, la hora del último acto, el reparto entero. Te lo regalo. Yo tengo diez."}]},
+          {id:"telon", t:"El telón", area:[30,0,196,110], lines:[
+            {who:"ines",mood:"think",text:"(Rojo, pesado, cerrado. Anoche cayó sobre un muerto.)"}]},
+          {id:"palco", t:"Los palcos", area:[0,10,40,120], lines:[
+            {who:"ines",mood:"think",text:"(Palcos dorados. Desde ahí arriba, con la niebla, solo se verían siluetas.)"}]},
+        ],
+        talk:[
+          {id:"c_fotos", who:"chayo", t:"Tus fotos", lines:[
+            {who:"chayo",mood:"think",text:"Saqué una en el primer acto y otra en el último. Con flash. Me retaron."},
+            {who:"chayo",mood:"smug",evidence:"fotos",text:"Las imprimí anoche. Toma."},
+            {who:"ines",mood:"think",text:"(En la segunda, Romío lleva una máscara blanca. Entre la niebla casi no se ve nada más.)"},
+            {who:"chayo",mood:"annoyed",text:"El acomodador me quiso quitar la cámara. Le dije que era periodismo. Mentí a medias."}]},
+          {id:"c_escena", who:"chayo", t:"El último acto", lines:[
+            {who:"chayo",mood:"think",text:"Niebla, una luz azul. Tuyeta dormida sobre un sepulcro. Romío bailaba alrededor, en silencio."},
+            {who:"chayo",mood:"think",text:"Se arrodilló junto a ella. Le susurró algo. No se entendió."},
+            {who:"chayo",mood:"down",text:"Tuyeta despertó y le clavó la daga. Telón. Aplausos. Y cuando subió el telón..."},
+            {who:"chayo",mood:"down",flag:"c_escena",text:"Romío no se levantó. Alguien gritó. Y ahí se acabó la obra."}]},
+          {id:"c_estrella", who:"chayo", t:"Estrella Fugaz", req:{flags:["c_escena"]}, lines:[
+            {who:"chayo",mood:"worried",text:"Lo vi salir esposado por la entrada de artistas. Todavía con el vestido de Tuyeta."},
+            {who:"chayo",mood:"serious",text:"Justo, ese cabro no mató a nadie. Lo vi en la cara. Defiéndelo."},
+            {who:"ines",mood:"serious",text:"(Primero, la escena del crimen. El escenario.)"}]},
+        ],
+        present:{chayo:{
+          fotos:[{who:"chayo",mood:"smug",text:"Mis obras maestras. Bueno. Mis obras regulares. Había mucha niebla."}],
+          default:[{who:"chayo",mood:"think",text:"¿Y eso? No me dice nada, Justo."}]}}},
+
+      escenario:{name:"Escenario", req:{flags:["c_escena"], ev:["fotos"]}, moves:["platea","salaverde"],
+        people:[{who:"eduardo", req:{not:["edu_fue"]},
+                 back:[{who:"eduardo",mood:"sweat",text:"¿Otra vez, Valdivia? Mire, pero no toque. Y no pise la niebla. Bueno, ya no hay."}]},
+                {who:"atilio", req:{flags:["edu_fue"]},
+                 hello:[{who:"atilio",name:"???",mood:"think",text:"Trescientos cuarenta gramos. Ni uno más."},
+                        {who:"atilio",mood:"proud",meet:"atilio",text:"Atilio Trezzo, utilero. Estaba pesando la copa del primer acto. Nunca se sabe."}],
+                 back:[{who:"atilio",mood:"think",text:"Abogado. ¿Me trae algo para pesar?"}]}],
+        enter:[{who:"eduardo",name:"???",mood:"serious",text:"¡Alto! Escena del crimen. No pasa n..."},
+               {who:"eduardo",mood:"shock",text:"¡Valdivia! ¡El de la lucha libre y el de Cerro Concepción!"},
+               {who:"eduardo",mood:"smile",text:"Edu Estuardo. Me tocó otra vez. Parece que usted y yo estamos destinados."},
+               {who:"ines",mood:"sweat",text:"(Ojalá no.)"}],
+        examine:[
+          {id:"sepulcro", t:"El sepulcro", area:[88,90,84,60], lines:[
+            {who:"ines",mood:"think",text:"(Un sepulcro de piedra de utilería, enorme. Ahí dormía Tuyeta en el último acto.)"},
+            {who:"ines",mood:"think",text:"(Flores marchitas, velas. Y una cinta policial alrededor.)"}]},
+          {id:"concha", t:"La concha", area:[112,160,40,32], lines:[
+            {who:"ines",mood:"think",text:"(Una concha de apuntador, al borde del escenario. Adentro hay un cojín gastado y nadie.)"}]},
+          {id:"luces", t:"La luz azul", area:[90,0,80,50], lines:[
+            {who:"ines",mood:"think",text:"(Un solo foco azul, colgado sobre el sepulcro. Con la niebla, debía verse como un sueño.)"}]},
+        ],
+        talk:[
+          {id:"e_carpeta", who:"eduardo", t:"La carpeta de investigación", lines:[
+            {who:"eduardo",mood:"write",text:"Fausto Galán, 38 años. Herida de arma blanca en el pecho. Lo encontraron aquí, junto al sepulcro."},
+            {who:"eduardo",evidence:"autopsia",text:"La autopsia llegó en la mañana. Esto ya lo tiene el fiscal."},
+            {who:"ines",mood:"shock",text:"(¿Entre las 21:50 y las 22:10? Pero la escena de la daga fue mucho después...)"},
+            {who:"eduardo",evidence:"paramedico",text:"El informe del paramédico de turno. Llegó a las 22:45."},
+            {who:"eduardo",evidence:"daga",text:"Y la daga de utilería. La que usó el acusado."},
+            {who:"eduardo",mood:"sweat",text:"Huela, huela. Huele a menta. No me pregunte por qué."},
+            {who:"eduardo",mood:"sweat",flag:"edu_fue",text:"Ah, y el utilero quería hablar con usted. Yo me voy al juzgado. ¡Suerte, Valdivia!"}]},
+          {id:"a_daga", who:"atilio", t:"La daga", lines:[
+            {who:"atilio",mood:"smell",text:"¿Siente? Menta. Mi receta nueva. La estrené anoche."},
+            {who:"atilio",mood:"proud",text:"La sangre falsa de antes olía a jarabe. El elenco vomitaba. Ahora, frescura."},
+            {who:"atilio",mood:"think",text:"La hoja se esconde en el mango y la cápsula revienta. Funcionó perfecto. Como siempre."},
+            {who:"ines",mood:"think",flag:"a_daga",text:"(Si la cápsula reventó, la sangre falsa tuvo que caer en algún lado.)"}]},
+          {id:"a_sepulcro", who:"atilio", t:"El sepulcro", req:{flags:["a_daga"]}, lines:[
+            {who:"atilio",mood:"proud",text:"Utilería de una obra antigua. Ochenta y dos kilos. Lo pesé con una balanza de feria."},
+            {who:"atilio",mood:"angry",text:"Los carabineros no me dejan tocarlo. ¡A mí! Que lo conozco por dentro."},
+            {who:"ines",mood:"think",text:"(¿Por dentro?)"}]},
+        ],
+        present:{
+          eduardo:{default:[{who:"eduardo",text:"No me muestre cosas, Valdivia. Yo trabajo para la fiscalía. Más o menos."}]},
+          atilio:{daga:[{who:"atilio",mood:"smell",text:"Mi niña. Revienta la cápsula, se esconde la hoja. Ni un rasguño. Huela."}],
+                  default:[{who:"atilio",mood:"think",text:"Mmm. Eso no lo pesé. Déjeme ver... no. No es mío."}]}}},
+
+      salaverde:{name:"Sala verde", req:{flags:["edu_fue"]}, moves:["escenario","locutorio"],
+        people:[{who:"rosa",
+           hello:[{who:"rosa",mood:"smile",text:"¡Mijito! Llegó justo. Siéntese."},
+                  {who:null,text:"(Toma el cuchillo con la mano izquierda y corta un trozo de queque con manjar.)"},
+                  {who:"rosa",mood:"smile",flag:"rosa_queque",text:"Coma, coma. Que ese fiscal de bigote no lo agarre con la guatita vacía."},
+                  {who:"ines",mood:"think",text:"(Corta con la izquierda. Y el queque está buenísimo.)"}],
+           back:[{who:"rosa",mood:"smile",text:"¿Otro pedacito, mijito?"}]}],
+        examine:[
+          {id:"mesa", t:"La mesa", area:[70,110,120,50], lines:[
+            {who:"ines",mood:"think",text:"(Restos de queque con manjar, tazas, servilletas. El intermedio quedó congelado aquí.)"}]},
+          {id:"reloj", t:"El reloj", area:[110,10,40,40], lines:[
+            {who:"ines",mood:"think",text:"(Un reloj de pared. Anda dos minutos adelantado, como todos los relojes de teatro.)"}]},
+          {id:"afiches", t:"Los afiches", area:[0,20,70,90], lines:[
+            {who:"ines",mood:"think",text:"(Obras viejas de la compañía. En una, «Hamlet», el sepulcro de anoche sale en la foto.)"}]},
+        ],
+        talk:[
+          {id:"r_estrella", who:"rosa", t:"Estrella", lines:[
+            {who:"rosa",mood:"smile",text:"Mi niña. Bueno, mi niño. Usted me entiende."},
+            {who:"rosa",mood:"smile",text:"Le coso los vestidos. Y antes de cada función le doy un beso en la frente. Para la suerte."},
+            {who:"rosa",mood:"down",text:"Anoche la suerte no alcanzó."}]},
+          {id:"r_fausto", who:"rosa", t:"Fausto Galán", lines:[
+            {who:"rosa",mood:"smile",text:"Ay, mijito. Era como era. Encantador con el público."},
+            {who:"rosa",mood:"down",text:"Y con nosotros... bueno. A Estrella le decía «Tuyeta con nuez». Delante de todos."},
+            {who:"ines",mood:"think",text:"(Lo dijo sin dejar de sonreír.)"}]},
+          {id:"r_intermedio", who:"rosa", t:"El intermedio", lines:[
+            {who:"rosa",mood:"smile",text:"Repartí el queque aquí, a todo el elenco. Media hora de risas."},
+            {who:"rosa",mood:"smile",text:"Después me fui a mi camarín. La nodriza muere en el cuarto acto; en el último no salgo."},
+            {who:"ines",mood:"think",text:"(La nodriza no sale en el final.)"}]},
+        ],
+        present:{rosa:{
+          fotos:[{who:"rosa",mood:"smile",text:"¡Ay, qué lindas! Pero con tanta niebla no se ve nada, mijito."}],
+          daga:[{who:"rosa",mood:"down",text:"Guarde eso, mijito. Esas cosas no se le muestran a una vieja."}],
+          default:[{who:"rosa",mood:"smile",text:"Yo de esas cosas no entiendo, mijito. Coma."}]}}},
+
+      locutorio:{name:"Locutorio de la comisaría", req:{flags:["rosa_queque"]}, music:"detencion", moves:["salaverde","comisaria"],
+        people:[{who:"estrella",
+           hello:[{who:"estrella",name:"???",mood:"down",text:"..."},
+                  {who:"ines",text:"¿Estrella Fugaz? Soy Justo Valdivia, su abogado."},
+                  {who:"estrella",mood:"down",meet:"estrella",text:"Estrella mató a alguien, abogado."},
+                  {who:"estrella",mood:"cry",text:"La daga falló. Estrella lo sintió entrar. Estrella lo mató."}],
+           back:[{who:"estrella",mood:"down",text:"Volvió. Estrella pensó que no volvería."}]}],
+        talk:[
+          {id:"s_quien", who:"estrella", t:"¿Quién es usted?", lines:[
+            {who:"estrella",mood:"diva",text:"Estrella Fugaz. Nombre artístico. El verdadero... es de pueblo. No importa."},
+            {who:"estrella",mood:"down",text:"Estrella llegó a Valparaíso a los dieciocho. Con una maleta y un abanico."},
+            {who:"ines",mood:"think",flag:"s_quien",text:"(Habla de sí mismo en tercera persona. Pero hoy le tiembla la voz.)"}]},
+          {id:"s_noche", who:"estrella", t:"El último acto", req:{flags:["s_quien"]}, lines:[
+            {who:"estrella",mood:"think",text:"Tuyeta duerme sobre el sepulcro. Estrella tiene los ojos cerrados toda la escena."},
+            {who:"estrella",mood:"think",text:"Romío baila. No se ve nada; solo se oye la música y la niebla."},
+            {who:"estrella",mood:"sweat",text:"Al final, Tuyeta despierta y clava la daga. Estrella lo ha hecho cien veces."},
+            {who:"estrella",mood:"fear",flag:"habla_estrella",text:"Pero anoche Romío no se levantó. Y Estrella... Estrella sintió algo raro. Nervios, nada más."}]},
+          {id:"s_fausto", who:"estrella", t:"Fausto Galán", req:{flags:["s_quien"]}, lines:[
+            {who:"estrella",mood:"angry",text:"«Tuyeta con nuez». Así le decía a Estrella. Todos los días."},
+            {who:"estrella",mood:"down",text:"Pero Estrella no lo odiaba tanto. No para... esto."}]},
+          {id:"s_tomas", who:"estrella", t:"El muchacho de la foto", req:{flags:["vio_foto","s_quien"]}, lines:[
+            {who:"estrella",mood:"down",wait:500,text:"..."},
+            {who:"estrella",mood:"cry",text:"Tomás. Era el Romío de los ensayos. El mejor amigo de Estrella."},
+            {who:"estrella",mood:"down",text:"Se cayó del andamio del balcón, hace dos meses. Ahí Fausto se quedó con el papel."},
+            {who:"ines",mood:"down",desc:["tomasE","Tomás. Era el Romío de los ensayos y el mejor amigo de Estrella. Murió al caer del andamio del balcón, hace dos meses."],text:"(Un muchacho que se cayó. Y un papel que cambió de dueño.)"}]},
+        ],
+        present:{estrella:{
+          daga:[{who:"estrella",mood:"fear",text:"¡Aleje eso! Estrella no quiere verla nunca más."}],
+          fotos:[{who:"estrella",mood:"think",text:"Estrella nunca se ve desde afuera. Qué triste se ve la escena."}],
+          default:[{who:"estrella",mood:"down",text:"Estrella no sabe nada de eso, abogado."}]}}},
+
+      comisaria:{name:"Comisaría", req:{flags:["habla_estrella"]}, moves:["locutorio"],
+        people:[{who:"fiscal",
+           hello:[{who:"fiscal",pose:"cafe",text:"Valdivia. Lo esperaba. *sorbo*"},
+                  {who:"fiscal",mood:"smug",text:"Esta vez, nada de casonas con pasillos oscuros. Esta vez tengo trescientos testigos."}],
+           back:[{who:"fiscal",pose:"cafe",text:"¿Todavía aquí? Vaya a dormir, Valdivia. Mañana lo necesito despierto. *sorbo*"}]}],
+        talk:[
+          {id:"p_caso", who:"fiscal", t:"El caso", lines:[
+            {who:"fiscal",pose:"point",text:"Trescientas personas vieron a Tuyeta clavarle una daga a Romío. Romío no se levantó."},
+            {who:"fiscal",pose:"bigote",text:"Trescientos testigos, Valdivia. ¿Cuántos tiene usted?"},
+            {who:"ines",mood:"serious",text:"Una autopsia que dice que murió media hora antes."},
+            {who:"fiscal",pose:"cafe",flag:"habla_penna",text:"Las autopsias tienen margen. Los trescientos testigos, no. *sorbo*"},
+            {who:"ines",mood:"sweat",text:"(No se inmutó. Ya lo sabía. Y ya tiene la respuesta.)"}]},
+        ],
+        present:{fiscal:{default:[{who:"fiscal",pose:"cafe",text:"Guárdelo para mañana, Valdivia. Me gusta ganar con público."}]}}},
+    }},
+
+  /* ===================== DÍA 3 ===================== */
+  dia3: {
+    start:"escenario", music:"investigacion", fecha:"15 de junio", hora:9*60+50, paso:25,
+    done:{ev:["cuaderno","libreto"], flags:["vio_plato","vio_baul","beso_recuerdo"]},
+    hints:{
+      cuaderno:"(El apuntador estaba en la concha durante toda la función. Tiene que haber oído algo.)",
+      libreto:"(Telmo guarda todo en su archivo. ¿Habrá algo de los ensayos?)",
+      vio_plato:"(El camarín de Fausto. Ahí murió, si la autopsia tiene razón.)",
+      vio_baul:"(La señora Rosa me invitó a su camarín. Debería pasar.)",
+      beso_recuerdo:"(Estrella dijo que sintió «algo raro». Tengo que preguntarle qué.)"},
+    end:[{cmd:"negro", ms:900, pos:"negro"},
+         {who:"ines",pos:"negro",mood:"think",text:"(Un verso borrado. Un plato intacto. Un baúl que huele a menta.)"},
+         {who:"ines",pos:"negro",mood:"down",text:"(Y una señora que se ríe mientras cose.)"},
+         {who:"ines",pos:"negro",mood:"serious",text:"(Mañana termina la obra.)"}],
+    places:{
+      escenario:{name:"Escenario", moves:["concha","archivo","foso"],
+        enter:[{who:"ines",mood:"think",text:"(Sin niebla y sin luz azul, el escenario es solo un piso de tablas viejas.)"}],
+        examine:[
+          {id:"sepulcro3", t:"El sepulcro", area:[88,90,84,60], lines:[
+            {who:"ines",mood:"think",text:"(Ahora sé que está hueco. Por dentro, alguien podría acostarse.)"},
+            {who:"ines",mood:"think",text:"(Y debajo, el escotillón. Una trampa que baja al foso.)"}]},
+          {id:"concha3", t:"La concha", area:[112,160,40,32], lines:[
+            {who:"ines",mood:"think",flag:"vio_concha",text:"(Hoy hay luz adentro. Alguien está en la concha.)"}]},
+        ]},
+      concha:{name:"Concha del apuntador", moves:["escenario"],
+        people:[{who:"pio",
+           hello:[{who:"pio",name:"???",mood:"whisper",text:"(Susurra) ...¿Sí?"},
+                  {who:"ines",text:"Buenos días. Soy el abogado de Estrella Fugaz."},
+                  {who:"pio",mood:"shy",meet:"pio",text:"(Susurra) Pío Susurro. Apuntador. No hable tan fuerte, que hay eco."},
+                  {who:"ines",mood:"sweat",text:"(No hay nadie más en el teatro.)"}],
+           back:[{who:"pio",mood:"whisper",text:"(Susurra) Shh. Volvió."}]}],
+        examine:[
+          {id:"atril", t:"El atril", area:[90,90,80,50], lines:[
+            {who:"ines",mood:"think",text:"(Un atril, una lámpara chica. Desde aquí se ven las tablas a la altura de los ojos.)"}]},
+          {id:"abertura", t:"La abertura", area:[40,20,180,60], lines:[
+            {who:"ines",mood:"think",text:"(Por la abertura se ve la base del sepulcro. A menos de dos metros.)"}]},
+        ],
+        talk:[
+          {id:"pi_cuaderno", who:"pio", t:"Su trabajo", lines:[
+            {who:"pio",mood:"write",text:"(Susurra) Le soplo el texto al que se le olvida. Y lo anoto. Todo."},
+            {who:"pio",mood:"smile",evidence:"cuaderno",text:"(Susurra) Anoto todo desde 1990. Tome. Mi cuaderno de esta temporada."},
+            {who:"ines",mood:"think",text:"(Rayitas a lápiz, función por función. Y algo escrito al margen, en el estreno.)"},
+            {who:"pio",mood:"shy",flag:"pi_cuaderno",text:"(Susurra) Devuélvamelo después. Sin él no sé quién soy."}]},
+          {id:"pi_estreno", who:"pio", t:"El estreno", req:{flags:["pi_cuaderno"]}, lines:[
+            {who:"pio",mood:"whisper",text:"(Susurra) Desde aquí no se ve nada con la niebla. Pero se oye todo."},
+            {who:"pio",mood:"down",text:"(Susurra) Romío pasó muy cerca. Me dio... no sé. Un escalofrío."}]},
+          {id:"pi_tomas", who:"pio", t:"Tomás", req:{flags:["pi_cuaderno","vio_foto"]}, lines:[
+            {who:"pio",mood:"sad",text:"(Susurra) El niño Tomás. Nunca necesitó un apunte. Ni uno."},
+            {who:"pio",mood:"sad",text:"(Susurra) A veces cambiaba una línea. Le salían mejor que las del libreto."},
+            {who:"ines",mood:"think",text:"(Pío aprieta el cuaderno contra el pecho.)"}]},
+        ],
+        present:{pio:{
+          cuaderno:[{who:"pio",mood:"shy",text:"(Susurra) Mi cuaderno. Cuídemelo, por favor."}],
+          default:[{who:"pio",mood:"fear",text:"(Susurra) No sé. No sé. No me pregunte a mí."}]}}},
+
+      archivo:{name:"Archivo del director", req:{ev:["cuaderno"]}, moves:["escenario","camarinfausto"],
+        people:[{who:"telmo",
+           hello:[{who:"telmo",mood:"read",text:"[El director revisa cajas viejas. No levanta la vista.]"},
+                  {who:"telmo",mood:"solemn",text:"Abogado. [Pausa] Aquí guardo cuarenta años de teatro."}],
+           back:[{who:"telmo",mood:"solemn",text:"[Sale el polvo. Entra el abogado.]"}]}],
+        examine:[
+          {id:"mascaras", t:"Las máscaras", area:[160,20,90,70], lines:[
+            {who:"ines",mood:"think",text:"(Máscaras colgadas. Una de duelo, blanca y lisa, igual a la de la foto de Chayo.)"},
+            {who:"telmo",mood:"solemn",text:"La de repuesto. La otra la tiene la policía. Estaba junto al cuerpo."}]},
+          {id:"cajon", t:"El cajón", area:[80,120,90,40], lines:[
+            {who:"ines",mood:"think",flag:"vio_cajon",text:"(Un cajón con llave, entreabierto. Adentro, un libreto anillado.)"}]},
+        ],
+        talk:[
+          {id:"t_libreto", who:"telmo", t:"El cajón con llave", req:{flags:["vio_cajon"]}, lines:[
+            {who:"telmo",mood:"shame",text:"[Baja la voz] Los ensayos de septiembre. Antes del accidente."},
+            {who:"telmo",mood:"solemn",evidence:"libreto",text:"[Se lo entrega con las dos manos] Llévelo. Ya no lo puedo leer."},
+            {who:"ines",mood:"think",text:"(Una escena final distinta a la del programa. Y una planilla en la contratapa.)"},
+            {who:"telmo",mood:"angry",flag:"t_libreto",text:"[Se da vuelta] Fausto borró ese verso antes del estreno. «Cursi», dijo."}]},
+          {id:"t_mascara", who:"telmo", t:"La máscara", lines:[
+            {who:"telmo",mood:"drama",text:"[Brazo al cielo] ¡La máscara de duelo! Fausto se negó en todos los ensayos."},
+            {who:"telmo",mood:"proud",text:"Y en el estreno, por fin, la usó. Lo anoté. Fue lo último bueno que hizo."}]},
+        ],
+        present:{telmo:{
+          cuaderno:[{who:"telmo",mood:"disdain",text:"[El director mira el cuaderno ajeno con celos.] Pío anota rayitas. Yo anoto arte."}],
+          default:[{who:"telmo",mood:"read",text:"[Lo mira por encima de los anteojos. No dice nada.]"}]}}},
+
+      camarinfausto:{name:"Camarín de Fausto Galán", req:{ev:["libreto"]}, moves:["archivo","camarinrosa"],
+        enter:[{who:"ines",mood:"think",text:"(Espejo con ampolletas. Fotos de Fausto pegadas en el marco. Todas de Fausto.)"}],
+        examine:[
+          {id:"alfombra", t:"La alfombra", area:[40,140,180,52], lines:[
+            {who:"ines",mood:"think",text:"(Recién lavada. Todavía está húmeda. Huele a cloro.)"},
+            {who:"ines",mood:"think",flag:"vio_alfombra",text:"(¿Quién lava una alfombra la noche de un estreno?)"}]},
+          {id:"plato", t:"El plato", area:[150,90,50,30], lines:[
+            {who:"ines",mood:"think",text:"(Sobre la mesa, un plato con un trozo de queque con manjar. Sin tocar.)"},
+            {who:"ines",mood:"think",flag:"vio_plato",text:"(Alguien le trajo queque a Fausto. Y él nunca alcanzó a comerlo.)"}]},
+          {id:"perchero", t:"El perchero", area:[0,20,50,120], lines:[
+            {who:"ines",mood:"think",text:"(Vacío. El traje de Romío lo tenía puesto él. Ahora lo tiene la policía.)"}]},
+        ]},
+
+      camarinrosa:{name:"Camarín de Rosa Espina", req:{flags:["vio_plato"]}, moves:["camarinfausto","locutorio"],
+        people:[{who:"rosa",
+           hello:[{who:"rosa",mood:"smile",text:"¡Mijito! Pase, pase. Estoy terminando un vestido para Estrella. Para cuando salga."},
+                  {who:null,text:"(Cose con la izquierda, rápido, sin mirar la aguja.)"}],
+           back:[{who:"rosa",mood:"smile",text:"Siéntese, mijito. Hay té."}]}],
+        examine:[
+          {id:"baul", t:"El baúl", area:[180,110,76,60], lines:[
+            {who:"ines",mood:"think",text:"(Un baúl antiguo de madera, con candado. Huele a algo fresco. ¿Menta?)"},
+            {who:"rosa",mood:"smile",flag:"vio_baul",text:"Ahí guardo cosas de mi niño, mijito. No se abre."},
+            {who:"ines",mood:"think",text:"(Lo dijo sonriendo. Y siguió cosiendo.)"}]},
+          {id:"foto", t:"El tocador", area:[90,40,60,60], lines:[
+            {who:"ines",mood:"think",text:"(Una foto enmarcada, boca abajo.)"}]},
+          {id:"maquina", t:"La máquina de coser", area:[20,90,80,60], lines:[
+            {who:"ines",mood:"think",text:"(Un vestido de volantes a medio hacer. Del tamaño de Estrella.)"}]},
+        ],
+        talk:[
+          {id:"r_cuento", who:"rosa", t:"Estrella", lines:[
+            {who:"rosa",mood:"smile",text:"¿Le cuento algo? En su primera función, Estrella se cayó del escenario. ¡A la platea!"},
+            {who:"rosa",mood:"smile",text:"Y siguió actuando desde la primera fila, sentado en la falda de un caballero."},
+            {who:"rosa",mood:"smile",text:"El caballero le dio la réplica. ¡Y se sabía el texto! Era el abonado más viejo del teatro."},
+            {who:"ines",mood:"smile",text:"Jajaja. ¿Y qué hizo Telmo?"},
+            {who:"rosa",mood:"smile",text:"Lo anotó en su cuaderno. «[Imprevisto. Funciona. Repetir]»."},
+            {who:"ines",mood:"think",text:"(Hace tiempo que no me reía así. Es la persona más cálida de este teatro.)"}]},
+          {id:"r_nino", who:"rosa", t:"Su niño", req:{flags:["vio_baul"]}, lines:[
+            {who:"rosa",mood:"down",wait:500,text:"..."},
+            {who:"rosa",mood:"smile",text:"Hay cosas que una no cuenta, mijito. Ni a los abogados buenos mozos."},
+            {who:"ines",mood:"think",text:"(Cortó el hilo con los dientes. Y se le cayó la aguja.)"}]},
+        ],
+        present:{rosa:{
+          libreto:[{who:"rosa",mood:"down",text:"Los ensayos de septiembre... Guárdelo, mijito. Eso es de otro tiempo."}],
+          cuaderno:[{who:"rosa",mood:"smile",text:"¡El cuaderno de Pío! Ese hombre anota hasta los estornudos."}],
+          default:[{who:"rosa",mood:"smile",text:"Ay, mijito, yo de esas cosas no entiendo."}]}}},
+
+      foso:{name:"Foso bajo el escenario", req:{flags:["vio_concha"]}, moves:["escenario"],
+        examine:[
+          {id:"escotillon", t:"El escotillón", area:[100,0,80,70], lines:[
+            {who:"ines",mood:"think",text:"(La trampa abierta. Justo encima está el sepulcro hueco.)"},
+            {who:"ines",mood:"think",text:"(Desde aquí abajo, alguien podría entrar al sepulcro sin que nadie lo viera.)"}]},
+          {id:"escalera", t:"La escalera", area:[10,40,60,140], lines:[
+            {who:"ines",mood:"think",text:"(Una escalera de mano. Al fondo, un pasillo que sale hacia los camarines.)"}]},
+          {id:"polvo", t:"El piso", area:[80,140,120,52], lines:[
+            {who:"ines",mood:"think",text:"(Polvo y aserrín. Y una marca larga, como de algo pesado que arrastraron.)"}]},
+        ]},
+
+      locutorio:{name:"Locutorio de la comisaría", req:{flags:["vio_baul"]}, music:"detencion", moves:["camarinrosa"],
+        people:[{who:"estrella",
+           hello:[{who:"estrella",mood:"down",text:"Abogado. Estrella no durmió. Cada vez que cierra los ojos, sube el telón."}],
+           back:[{who:"estrella",mood:"down",text:"Estrella sigue aquí. ¿Adónde iría?"}]}],
+        talk:[
+          {id:"s_raro", who:"estrella", t:"«Algo raro»", lines:[
+            {who:"estrella",mood:"think",text:"Estrella dijo que sintió algo raro. Es... una tontera."},
+            {who:"estrella",pose:"beso",text:"Romío me besó en la frente."},
+            {who:"estrella",mood:"cry",text:"Fausto nunca me besaba. Telmo marcó un beso en la mano. Uno solo. Y Fausto ni eso."},
+            {who:"estrella",mood:"cry",flag:"beso_recuerdo",text:"Estrella pensó que... que era el fantasma de Tomás."},
+            {who:"ines",mood:"down",text:"(Un beso en la frente.)"}]},
+        ],
+        present:{estrella:{
+          libreto:[{who:"estrella",mood:"cry",text:"Los ensayos con Tomás... Ese verso lo inventó él. A Estrella le daba risa. Y frío."}],
+          default:[{who:"estrella",mood:"down",text:"Estrella no sabe nada de eso, abogado."}]}}},
+    }},
+};
+
+/* ---------- CONTRAINTERROGATORIOS ---------- */
+const CROSS = {
+  /* ===== Día 2 ===== */
+  e1: {who:"eduardo", title:"La muerte de Romío", music:"interrogatorio",
+    loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(En voz baja) Justo. ¿A qué hora dice que murió? ¿Y qué decía la autopsia?"}],
+    statements:[
+      {id:"a", text:"El estreno empezó a las 20:30. Trescientas personas en la sala.",
+       press:[{who:"ines",text:"¿Y nadie salió en toda la función?"},{who:"eduardo",mood:"write",text:"Hubo un intermedio, de 21:50 a 22:10. Para ir al baño y esas cosas."}]},
+      {id:"b", text:"En la última escena, Tuyeta despierta y le clava la daga a Romío. Cae el telón.",
+       press:[{who:"ines",text:"Una daga de utilería."},{who:"eduardo",mood:"sweat",text:"Eso dice el programa. Yo digo que la daga es lo de menos."}]},
+      {id:"c", text:"Al subir el telón, Romío no se levantó. Tenía una herida real en el pecho.",
+       press:[{who:"ines",text:"¿Quién lo examinó?"},{who:"eduardo",text:"El paramédico de turno. Llegó a las 22:45."}]},
+      {id:"d", text:"Fausto Galán murió a las 22:41, por la puñalada del acusado.", contra:"autopsia",
+       press:[{who:"ines",text:"¿A las 22:41? ¿Está seguro?"},{who:"eduardo",mood:"sweat",text:"Trescientas personas lo vieron, Valdivia."}],
+       contraLines:[
+        {who:"ines",bubble:"objecion",pose:"point",anim:"slam",text:"¡A las 22:41 Fausto Galán ya estaba muerto!"},
+        {who:"ines",pose:"papel",show:"autopsia",text:"La autopsia: muerte [r]entre las 21:50 y las 22:10[/r]. Durante el intermedio."},
+        {who:"ines",pose:"point",text:"¡Media hora antes de la escena de la daga!"},
+        {who:"eduardo",mood:"shock",anim:"hit",text:"¡¿Media hora?!"},
+        {who:"fiscal",pos:"fiscalia",pose:"cafe",text:"*sorbo* Las autopsias tienen margen, Valdivia. Veinte minutos, media hora..."},
+        {who:"fiscal",pose:"point",text:"Investigador. Muéstrele a la defensa lo que encontró ayer."},
+        {who:"eduardo",pos:"estrado",mood:"write",evidence:"cuchillo",text:"Esto. Estaba dentro del sepulcro de utilería. Un cuchillo de cocina."},
+        {who:"ines",pos:"defensa",mood:"think",text:"(Restos de algo café en la base de la hoja. ¿Manjar?)"},
+        {who:"fiscal",pos:"fiscalia",pose:"bigote",text:"El acusado se acuesta sobre el sepulcro. Esconde un cuchillo de verdad. Y lo usa en vez de la daga."},
+        {who:"fiscal",pose:"cafe",text:"Simple. Como un buen final. *sorbo*"},
+        {who:"ines",pos:"defensa",mood:"sweat",text:"(¿Dentro del sepulcro? ¿Cómo entró un cuchillo ahí?)"}]},
+    ]},
+  t1: {who:"telmo", title:"La puesta en escena", music:"interrogatorio", endsAfterLoop:true,
+    loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(En voz baja) Habla como libro, pero algo se guarda. Presiónalo en lo del telón.",ifHidden:"f"}],
+    statements:[
+      {id:"a", mood:"solemn", text:"[Mano al pecho] El último acto es mi obra maestra. Niebla. Una sola luz azul.",
+       press:[{who:"ines",text:"¿Se veía bien desde la platea?"},{who:"telmo",mood:"drama",text:"[Ofendido] Se veía SUBLIME. Ver bien es para los noticieros."}]},
+      {id:"b", mood:"drama", text:"[Brazo al cielo] Romío danza en silencio alrededor del sepulcro. «La muerte no habla».",
+       press:[{who:"ines",text:"¿En silencio? ¿No dice nada?"},{who:"telmo",mood:"solemn",text:"Nada. Su cuerpo dice todo. Fue idea mía. [Pausa] Toda la escena."}]},
+      {id:"c", mood:"proud", text:"Esa noche Fausto, por fin, usó la máscara de duelo. Lo pedí en cada ensayo.",
+       press:[{who:"ines",text:"¿Por fin? ¿Antes no la usaba?"},
+              {who:"telmo",mood:"angry",text:"[Se da vuelta] «Nadie le tapa la cara a Fausto Galán». Eso decía. En todos los ensayos."},
+              {who:"telmo",mood:"proud",text:"Y en el estreno, sin decir nada, se la puso. [Se emociona] Al fin me escuchó."},
+              {who:"ines",mood:"think",text:"(Se negó todos los ensayos... y justo esa noche cambió de idea.)"}]},
+      {id:"d", text:"Y no habló hasta el final, como marqué. Una sola frase, en un susurro.",
+       press:[{who:"ines",text:"¿Qué frase?"},{who:"telmo",mood:"read",text:"[Lee] «Muero, y en tus ojos muero contento». Desde la cabina no se oye. Pero la dijo. Siempre la dice."}]},
+      {id:"e", mood:"drama", text:"Tuyeta despierta, la daga, ¡telón! Al subir, Romío yace. Aplausos.", adds:"f",
+       press:[{who:"ines",text:"Entre que cae el telón y que vuelve a subir... ¿qué pasa en el escenario?"},
+              {who:"telmo",mood:"sweat",text:"[Duda] ¿Qué va a pasar? Lo de siempre."}]},
+      {id:"f", hidden:true, mood:"read", text:"[Baja la voz] Al caer el telón, Tuyeta corre a cambiarse. El escenario queda vacío veinte segundos.",
+       press:[{who:"ines",text:"¿Vacío? ¿Nadie mira?"},{who:"telmo",mood:"shame",text:"[Se tapa con la bufanda] Los tramoyistas esperan en las patas. Con la niebla no ven ni sus zapatos."},
+              {who:"ines",mood:"think",text:"(Veinte segundos. Un escenario vacío. Y un sepulcro hueco.)"}]},
+    ]},
+
+  /* ===== Día 4 ===== */
+  p1: {who:"pio", title:"La última línea", music:"interrogatorio",
+    loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(En voz baja) Pío anota todo. ¿Qué anotó al margen en el estreno?"}],
+    statements:[
+      {id:"a", mood:"whisper", text:"(Susurra) Pío Susurro. Apuntador. Treinta y seis años en la concha.",
+       press:[{who:"ines",text:"Más fuerte, por favor."},{who:"pio",mood:"fear",text:"(Susurra) No puedo. No me sale. Nunca me ha salido."},
+              {who:"jueza",mood:"confused",text:"El tribunal... lo escucha. Más o menos."}]},
+      {id:"b", mood:"write", text:"(Susurra) En el último acto estuve atento, como siempre. Con el cuaderno abierto.",
+       press:[{who:"ines",text:"¿Veía la escena?"},{who:"pio",mood:"whisper",text:"(Susurra) Con la niebla, no. Pero la oía. Una concha sirve para oír."}]},
+      {id:"c", text:"(Susurra) Romío dijo la línea final como siempre: «Muero, y en tus ojos muero contento».", contra:"cuaderno",
+       press:[{who:"ines",text:"¿Está seguro?"},{who:"pio",mood:"shy",text:"(Susurra) Es la línea. Siempre es la línea."}],
+       contraLines:[
+        {who:"ines",bubble:"objecion",pose:"point",anim:"slam",text:"¡Señor Susurro, usted mismo anotó otra cosa!"},
+        {who:"ines",pose:"papel",show:"cuaderno",text:"Al margen, en el estreno: «[r]Romío no dijo la línea final. Dijo otra[/r]»."},
+        {who:"ines",pose:"point",text:"Y la copió: «Por ti, Tuyeta, hasta la muerte es mía»."},
+        {who:"pio",mood:"fear",anim:"hit",text:"(Susurra) ¡Ay!"},
+        {who:"pio",mood:"sad",text:"(Susurra) Lo anoté... y se me olvidó. Tanto alboroto después."},
+        {who:"fiscal",pos:"fiscalia",pose:"cafe",text:"*sorbo* Un actor cambió una línea. Qué escándalo. Fausto improvisaba siempre."}]},
+    ]},
+  r1: {who:"rosa", title:"La nodriza no sale en el final", music:"allegro",
+    loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(En voz baja) Justo. Mira mis fotos. ¿Con qué mano tiene el frasco Romío en la segunda?"}],
+    statements:[
+      {id:"a", mood:"smile", text:"Ay, mijito, ¿queque? Traje para la señora jueza también.",
+       press:[{who:"ines",text:"Señora Espina, por favor, conteste."},{who:"jueza",mood:"smile",text:"...Está muy bueno, abogado. Siga."}]},
+      {id:"b", text:"La nodriza muere de pena en el cuarto acto. En el quinto no salgo.",
+       press:[{who:"ines",text:"¿Y dónde estaba durante el quinto?"},{who:"rosa",mood:"smile",text:"A eso voy, mijito. No me apure, que tengo setenta años."}]},
+      {id:"c", text:"Durante el último acto estaba en mi camarín, cosiendo un vestido para Estrella.", contra:"fotos",
+       press:[{who:"ines",text:"¿Alguien la vio?"},{who:"rosa",mood:"smile",text:"La aguja y el hilo, mijito. Y la virgencita."}],
+       contraLines:[
+        {who:"ines",bubble:"objecion",pose:"point",anim:"slam",text:"¡Señora Espina, hay algo que no calza en el último acto!"},
+        {who:"ines",pose:"papel",show:"fotos",text:"En el primer acto, Romío levanta la copa con la [r]derecha[/r]."},
+        {who:"ines",pose:"papel",show:"fotos",text:"En el último, Romío sostiene el frasco con la [r]izquierda[/r]."},
+        {who:"ines",pose:"point",text:"Y usted, señora, corta el queque y cose con la izquierda. Usted es [r]zurda[/r]."},
+        {who:"rosa",mood:"shock",anim:"hit",text:"¡Ay, mijito!"},
+        {who:"jueza",mood:"shock",text:"¿La defensa insinúa que esta señora hizo de Romío?"}]},
+      {id:"d", mood:"smile", text:"Además, mijito, yo no le haría daño ni a una mosca. Pregúntele a cualquiera.",
+       press:[{who:"ines",text:"¿Ni a Fausto Galán?"},{who:"rosa",mood:"down",wait:400,text:"...Ni a Fausto Galán, mijito."}]},
+    ]},
+  t2: {who:"telmo", title:"Cuaderno de dirección", music:"allegro",
+    loopHint:[{who:"chayo",pos:"defensa",mood:"worried",text:"(En voz baja) Ese cuaderno lo anota TODO. Presiónalo: algo más tiene que decir del intermedio.",ifHidden:"c"}],
+    statements:[
+      {id:"a", mood:"read", text:"[Lee] 21:50. Baja el telón del cuarto acto. Intermedio. El elenco va a la sala verde.",
+       press:[{who:"ines",text:"¿Usted también?"},{who:"telmo",mood:"read",text:"[Lee] «El director come queque. Dos trozos. Delicioso». [Pausa] Lo anoto todo."}]},
+      {id:"b", mood:"read", text:"[Lee] 21:50 a 22:10. La nodriza reparte queque en la sala verde. Veinte testigos.", adds:"c",
+       press:[{who:"ines",text:"¿Todo el intermedio? ¿No salió ni un minuto?"},
+              {who:"telmo",mood:"read",text:"[Hojea] Un momento... [Ajusta los anteojos] Aquí hay algo más."}]},
+      {id:"c", hidden:true, mood:"read", text:"[Lee] 22:05. La nodriza sale con un plato «para el niño de la tele».", contra:"cuchillo",
+       press:[{who:"ines",text:"¿«El niño de la tele»?"},{who:"telmo",mood:"solemn",text:"Así le decía a Fausto. [Pausa] Ella. Solo ella."}],
+       contraLines:[
+        {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡La coartada tiene un hueco, Su Señoría!"},
+        {who:"ines",pose:"papel",show:"cuchillo",text:"Este cuchillo estaba dentro del sepulcro. En la base de la hoja: [r]manjar[/r]."},
+        {who:"ines",pose:"point",text:"El cuchillo del queque. El que la señora Espina usó en la sala verde."},
+        {who:"ines",pose:"papel",show:"autopsia",text:"A las 22:05 salió con un plato y el cuchillo. La autopsia permite la muerte hasta las [r]22:10[/r]."},
+        {who:"ines",pose:"point",text:"Y en el camarín de Fausto quedó un plato con queque con manjar. [r]Sin tocar[/r]."},
+        {who:"ines",pos:"rayos",zoom:true,sfx:"drama",shake:2,text:"¡Cinco minutos, Su Señoría! ¡Suficientes para matar a un hombre!"},
+        {who:"rosa",pos:"estrado",voz:true,name:"Rosa",text:"..."},
+        {who:"fiscal",pos:"fiscalia",mood:"shock",anim:"hit",text:"¡...!"}]},
+      {id:"d", mood:"drama", text:"[Lee] 22:20. Último acto. Fausto con la máscara, al fin. ¡Bravo!",
+       press:[{who:"ines",text:"¿Usted vio a Fausto ponerse la máscara?"},{who:"telmo",mood:"sweat",text:"[Duda] Lo vi... con ella puesta. Ya en escena. Desde la cabina."}]},
+    ]},
+};
+
+/* ---------- Guion ---------- */
+const SCRIPT = [
+  // ===== CINEMÁTICA (imágenes pendientes del dueño: por ahora pantalla negra con texto) =====
+  {cmd:"music", track:"suspenso"},
+  {cmd:"cine", img:null, text:"12 de junio. Teatro El Telón de Aquiles, Valparaíso. 22:20."},
+  {cmd:"cine", img:null, text:"«Romío y Tuyeta». Último acto. Niebla, y una sola luz azul."},
+  {cmd:"cine", img:null, text:"Romío, con una máscara blanca de duelo, danza en silencio alrededor de un sepulcro."},
+  {cmd:"cine", img:null, text:"Sobre el sepulcro duerme Tuyeta."},
+  {cmd:"cine", img:null, text:"Romío se arrodilla junto a ella. Le besa la frente. Le susurra algo que nadie entiende."},
+  {cmd:"cine", img:null, text:"Tuyeta despierta. Levanta la daga."},
+  {cmd:"cine", img:null, sfx:"drama", flash:true, shake:true, text:"¡ZAS!"},
+  {cmd:"cine", img:null, sfx:"murmullo", text:"Cae el telón. Aplausos."},
+  {cmd:"cine", img:null, wait:900, text:"Sube el telón."},
+  {cmd:"cine", img:null, text:"Romío no se levanta."},
+  {cmd:"music", track:null},
+  {cmd:"cine", img:null, sfx:"badum", shake:2, text:"«¡AAAAH!»"},
+  // ===== DÍA 1 =====
+  {cmd:"card", t1:"— Día 1 —", t2:"Investigación"},
+  {cmd:"location", text:"12 de junio · 23:30\nOficina de Justo", pos:"oficina"},
+  {who:"ines",pos:"oficina",mood:"think",text:"(Medianoche menos media. El teléfono.)"},
+  {who:"chayo",pos:"oficina",phone:true,mood:"worried",text:"Justo. Estoy en el teatro El Telón de Aquiles."},
+  {who:"chayo",pos:"oficina",phone:true,text:"Mataron a un actor. En pleno escenario. Frente a mí. Frente a trescientas personas."},
+  {who:"ines",pos:"oficina",mood:"shock",anim:"hit",text:"¡¿Qué?!"},
+  {who:"chayo",pos:"oficina",phone:true,text:"Y se llevaron detenida a Tuyeta. O sea, a Estrella Fugaz. O sea... es largo. Ven mañana temprano."},
+  {who:"ines",pos:"oficina",mood:"serious",text:"(Un muerto con trescientos testigos. Eso no lo tiene ni Penna.)"},
+  {cmd:"invest", ref:"dia1"},
+
+  // ===== DÍA 2: JUICIO =====
+  {cmd:"card", t1:"— Día 2 —", t2:"Juicio"},
+  {cmd:"music", track:"espera"},
+  {cmd:"location", text:"14 de junio · 9:30\nJuzgado de Garantía de Valparaíso\nSala de espera", pos:"lobby"},
+  {who:"chayo",pos:"lobby",mood:"serious",text:"Esta vez llego entera. Sin muletas y con cámara. ¿Listo?"},
+  {who:"ines",pos:"lobby",mood:"serious",text:"Listo. Penna tiene trescientos testigos. Yo tengo una autopsia."},
+  {who:"chayo",pos:"lobby",mood:"smug",text:"Y a mí. Que valgo por doscientos."},
+  {cmd:"music", track:null},
+  {cmd:"negro", ms:1000, pos:"sala", hold:1400},
+  {cmd:"gavel"},
+  {cmd:"music", track:"corte"},
+  {who:"jueza",mood:"gavel",text:"Se abre la audiencia. Causa contra Estrella Fugaz, por el homicidio de Fausto Galán."},
+  {who:"fiscal",pose:"bigote",text:"Máximo Penna, por la fiscalía. Vengo a cerrar un caso que se cierra solo."},
+  {who:"fiscal",pose:"point",text:"Trescientas personas vieron al acusado clavar un arma en el pecho de la víctima."},
+  {who:"ines",mood:"sweat",text:"(Lo dice como si leyera el diario.)"},
+  {who:"fiscal",pose:"cafe",text:"Llamo al investigador Eduardo Estuardo. *sorbo*"},
+  {cmd:"negro", ms:800, pos:"estrado"},
+  {who:"eduardo",pos:"estrado",wait:400,text:"Eduardo Estuardo, Brigada de Investigación. Tercera vez que me toca con el abogado Valdivia."},
+  {who:"fiscal",pos:"fiscalia",mood:"disdain",text:"Nadie le preguntó."},
+  {cmd:"cross", ref:"e1"},
+  {who:"jueza",mood:"think",text:"¿Dentro del sepulcro? ¿Cómo puede haber algo dentro de una piedra?"},
+  {who:"fiscal",pose:"point",text:"Pregúntele al utilero, Su Señoría. La fiscalía lo llama al estrado."},
+  {cmd:"negro", ms:800, pos:"estrado"},
+  {who:"atilio",pos:"estrado",mood:"proud",meet:"atilio",text:"Atilio Trezzo, utilero. Cincuenta años. Ochenta y cuatro kilos. Lo pesé esta mañana."},
+  {who:"jueza",mood:"confused",text:"...Gracias por el dato."},
+  {who:"atilio",pos:"estrado",mood:"think",text:"El sepulcro es de utilería, de una obra vieja. Es una caja hueca. Cabe una persona acostada."},
+  {who:"atilio",mood:"proud",text:"Y está construido justo encima del escotillón. Una trampa que baja al foso. Era para que el muerto desapareciera."},
+  {who:"ines",pos:"defensa",mood:"shock",text:"(¿Un sepulcro hueco... con una trampa al foso?)"},
+  {who:"fiscal",pos:"fiscalia",pose:"bigote",text:"Un escondite perfecto para el cuchillo del acusado. Gracias, señor Trezzo."},
+  {who:"jueza",mood:"serious",text:"Fiscal. ¿Quién puede contarle a este tribunal cómo era esa escena?"},
+  {who:"fiscal",pose:"cruzado",text:"El que la inventó, Su Señoría. El director, Telmo Bambalina."},
+  {cmd:"negro", ms:800, pos:"estrado"},
+  {who:"telmo",pos:"estrado",mood:"drama",meet:"telmo",text:"[Entra el director. Se detiene. Mira al público. Hace una reverencia.]"},
+  {who:"jueza",mood:"confused",text:"...Su nombre, por favor."},
+  {who:"telmo",pos:"estrado",mood:"solemn",text:"Telmo Bambalina. Director. Sesenta años. [Pausa] Cuarenta en el teatro."},
+  {cmd:"cross", ref:"t1"},
+  {who:"jueza",mood:"think",text:"Una máscara. Silencio. Niebla. Y veinte segundos con el escenario vacío."},
+  {who:"fiscal",pos:"fiscalia",bubble:"objecion",pose:"alto",anim:"slam",text:"¡Basta de teatro!"},
+  {who:"fiscal",pose:"point",text:"A las 22:41, frente a trescientas personas, el acusado le clavó un arma a Fausto Galán."},
+  {who:"fiscal",pose:"bigote",text:"Margen de la autopsia aparte, ¡ese hombre cayó y no se levantó! ¿Qué más quiere, Valdivia?"},
+  {cmd:"present", who:"fiscal", pos:"fiscalia", mood:"smug", tab:"pruebas", answer:"paramedico",
+   text:"Muéstreme una prueba de que la herida no es de las 22:41. Una sola.",
+   prompt:"¿Qué prueba que la herida no era de las 22:41?",
+   wrong:[{who:"fiscal",pose:"cafe",text:"Eso no dice nada de la herida. *sorbo*"},
+          {who:"jueza",mood:"disappoint",damage:true,text:"Abogado, el fiscal le pidió algo concreto."}],
+   ok:[
+    {who:"ines",bubble:"objecion",pose:"point",anim:"slam",text:"¡Aquí está!"},
+    {who:"ines",pose:"papel",show:"paramedico",text:"El paramédico llegó a las 22:45. La sangre de la herida estaba [r]seca[/r]."},
+    {who:"ines",pose:"point",text:"Cuatro minutos no secan una herida en el pecho. ¡Esa herida tenía media hora!"},
+    {who:"fiscal",pos:"fiscalia",mood:"shock",anim:"hit",text:"¡...!"},
+    {who:"ines",pos:"defensa",pose:"papel",show:"paramedico",text:"Y hay más: «En el traje, solo sangre de la herida»."},
+    {who:"ines",pose:"papel",show:"daga",text:"La daga reventó su cápsula de sangre falsa. ¡Y en el traje de Fausto no hay ni una gota!"},
+    {who:"jueza",mood:"shock",text:"Entonces... ¿qué quiere decir eso, abogado?"}]},
+  {cmd:"choice", who:"jueza", mood:"think", text:"Romío murió en el intermedio. Pero a las 22:41 recibió la daga. ¿Cómo se explica?",
+   options:[
+    {t:"El paramédico se equivocó", w:[
+      {who:"fiscal",pos:"fiscalia",pose:"cafe",text:"¿Ahora la defensa acusa al paramédico? *sorbo* Encantador."},
+      {who:"jueza",mood:"disappoint",damage:true,text:"La defensa presentó ese informe hace un minuto, abogado."}]},
+    {t:"El Romío del último acto no era Fausto", ok:true},
+    {t:"Estrella usó un cuchillo de verdad", w:[
+      {who:"chayo",pos:"defensa",mood:"annoyed",text:"¡Justo! ¡Es tu cliente!"},
+      {who:"jueza",mood:"disappoint",damage:true,text:"La defensa le hace el trabajo al fiscal. Lo anoto, abogado."}]},
+   ],
+   ok:[
+    {who:"ines",pose:"point",text:"Fausto murió en el intermedio. Pero en el último acto, alguien danzó, se arrodilló y recibió la daga."},
+    {who:"ines",pose:"papel",show:"autopsia",text:"Con máscara, en silencio, entre la niebla. La máscara que Fausto se negó a usar en todos los ensayos."},
+    {who:"ines",pos:"rayos",zoom:true,sfx:"drama",shake:2,text:"¡El Romío del último acto [r]no era Fausto Galán[/r]!"},
+    {who:"ines",pos:"rayos",zoom:true,text:"El cuerpo esperaba en el sepulcro hueco. Al caer el telón, en esos veinte segundos... ¡alguien lo cambió!"},
+    {who:"fiscal",pos:"fiscalia",pose:"cafe",wait:300,text:"*sorb...*"},
+    {who:"fiscal",mood:"shock",anim:"hit",sfx:"hit",text:"*¡CRASH!*"},
+    {who:"ines",pos:"defensa",mood:"sweat",text:"(A Penna se le cayó el café. Otra vez.)"},
+    {who:"fiscal",pos:"fiscalia",mood:"sweat",text:"¿Entonces quién? ¿Quién estaba bajo esa máscara, Valdivia? ¿Un fantasma?"},
+    {who:"estrella",pos:"estrado",mood:"think",text:"..."},
+    {who:"ines",pos:"defensa",mood:"think",text:"(Estrella se llevó la mano a la frente. Sin saber por qué.)"},
+    {who:"jueza",mood:"serious",text:"Este tribunal necesita saber quién hizo de Romío esa noche. Se suspende la audiencia por un día."}]},
+  {cmd:"gavel"},
+  {cmd:"music", track:"suspenso"},
+  {cmd:"location", text:"Juzgado de Garantía de Valparaíso\nSala de espera", pos:"lobby"},
+  {who:"chayo",pos:"lobby",mood:"surprise",text:"Justo... ¡lo diste vuelta entero!"},
+  {who:"ines",pos:"lobby",mood:"serious",text:"Todavía no. Alguien bailó con un muerto en el sepulcro. Hay que saber quién."},
+  {who:"fiscal",pos:"lobby",mood:"serious",text:"Valdivia."},
+  {who:"fiscal",pos:"lobby",pose:"cruzado",text:"Un impostor con máscara es una buena historia. Pero una historia no es una prueba."},
+  {who:"fiscal",pos:"lobby",pose:"bigote",text:"Tráigame un nombre. Y algo que lo amarre. O mañana su cliente vuelve a ser Tuyeta... con nuez."},
+
+  // ===== DÍA 3 =====
+  {cmd:"card", t1:"— Día 3 —", t2:"Investigación"},
+  {cmd:"invest", ref:"dia3"},
+
+  // ===== DÍA 4: JUICIO FINAL =====
+  {cmd:"card", t1:"— Día 4 —", t2:"Juicio final"},
+  {cmd:"music", track:"espera"},
+  {cmd:"location", text:"16 de junio · 9:30\nJuzgado de Garantía de Valparaíso\nSala de espera", pos:"lobby"},
+  {who:"chayo",pos:"lobby",mood:"happy",sfx:"foto",text:"[f]¡CLICK! Para la suerte."},
+  {who:"ines",pos:"lobby",mood:"smile",text:"Pensé que la foto de la suerte era antes de entrar a la sala."},
+  {who:"chayo",pos:"lobby",mood:"serious",text:"Esta es extra. Hoy la necesitas doble."},
+  {cmd:"music", track:null},
+  {cmd:"negro", ms:1000, pos:"sala", hold:1200},
+  {cmd:"gavel"},
+  {cmd:"music", track:"corte"},
+  {who:"jueza",mood:"serious",text:"Se reanuda la audiencia. La pregunta sigue en pie: ¿quién hizo de Romío en el último acto?"},
+  {who:"ines",mood:"serious",text:"Su Señoría, la defensa llama al apuntador de la compañía. Pío Susurro."},
+  {who:"fiscal",pos:"fiscalia",pose:"cafe",text:"Un apuntador. *sorbo* Adelante. Me encanta el suspenso."},
+  {cmd:"negro", ms:800, pos:"estrado"},
+  {who:"pio",pos:"estrado",mood:"fear",meet:"pio",text:"(Susurra) ..."},
+  {who:"jueza",mood:"confused",text:"¿Perdón?"},
+  {cmd:"cross", ref:"p1"},
+  {cmd:"present", who:"fiscal", pos:"fiscalia", mood:"smug", tab:"pruebas", answer:"libreto",
+   text:"Fausto improvisaba. Un actor de teleseries cambia líneas como cambia de bronceado. ¿Y?",
+   prompt:"¿Qué prueba que ese verso no era una improvisación de Fausto?",
+   wrong:[{who:"fiscal",pose:"bigote",text:"Eso no tiene nada que ver con un verso."},
+          {who:"jueza",mood:"disappoint",damage:true,text:"Abogado, el fiscal le hizo una pregunta precisa."}],
+   ok:[
+    {who:"ines",bubble:"objecion",pose:"point",anim:"slam",text:"¡Ese verso no lo improvisó nadie esa noche!"},
+    {who:"ines",pose:"papel",show:"libreto",text:"El libreto de los ensayos de septiembre: «Por ti, Tuyeta, hasta la muerte es mía»."},
+    {who:"ines",pose:"point",text:"El verso existía. Y [r]se borró antes del estreno[/r]. Fausto mismo lo borró. «Cursi», dijo."},
+    {who:"ines",pos:"rayos",zoom:true,text:"¡Quien dijo ese verso se sabía la [r]versión de los ensayos[/r]!"},
+    {who:"fiscal",pos:"fiscalia",mood:"think",text:"...Bien. Pero en esos ensayos había treinta personas. Actores, técnicos, el que barre."},
+    {who:"fiscal",pose:"point",text:"Cualquiera de ellos pudo oír ese verso. ¿Va a acusar a todo el elenco, Valdivia?"}]},
+  {cmd:"present", who:"jueza", mood:"serious", tab:"pruebas", answer:"libreto",
+   text:"Abogado. ¿Puede probar quién se sabía esa versión? Saberse un verso no es oírlo una vez.",
+   prompt:"¿Qué muestra quién leyó la escena final en los ensayos?",
+   wrong:[{who:"jueza",mood:"disappoint",damage:true,text:"Eso no dice quién se sabía el verso, abogado."}],
+   ok:[
+    {who:"ines",pose:"papel",show:"libreto",text:"La contratapa del libreto. La planilla de lecturas de la escena final."},
+    {who:"ines",pose:"point",text:"Romío: «T. Espina», casi todos los días. Pero además, dos nombres más."},
+    {who:"ines",pose:"papel",text:"«[r]R. Espina[/r]», días 9 y 21. «[r]T. Bambalina[/r]», día 30."},
+    {who:"ines",pose:"point",text:"Y el apuntador, que se sabe todas las líneas de memoria."},
+    {who:"jueza",mood:"think",text:"T. Espina... ¿quién es?"},
+    {who:"ines",mood:"down",text:"Tomás Espina. El Romío de los ensayos. Murió hace dos meses al caer de un andamio."},
+    {who:"fiscal",pos:"fiscalia",mood:"serious",text:"Entonces quedan tres: la nodriza, el director y el apuntador."},
+    {who:"fiscal",pose:"cruzado",text:"Y la fiscalía va a defender a cada uno. Empecemos por el director."}]},
+  {cmd:"present", who:"fiscal", pos:"fiscalia", mood:"smug", tab:"pruebas", answer:"fotos",
+   text:"Telmo Bambalina inventó la danza, la máscara y la niebla. ¿Quién mejor que él para bailarla?",
+   prompt:"¿Qué prueba que Telmo Bambalina no hizo de Romío?",
+   wrong:[{who:"fiscal",pose:"bigote",text:"Con eso no descarta a nadie, Valdivia."},
+          {who:"jueza",mood:"disappoint",damage:true,text:"Abogado, eso no excluye al director."}],
+   ok:[
+    {who:"ines",bubble:"objecion",pose:"point",anim:"slam",text:"¡El director es demasiado alto!"},
+    {who:"ines",pose:"papel",show:"fotos",text:"En la foto del último acto, a Romío [r]le arrastra el pantalón[/r]."},
+    {who:"ines",pose:"point",text:"El traje era para Fausto, de 1,88. El impostor era más bajo. Y Telmo Bambalina mide 1,92."},
+    {who:"telmo",voz:true,name:"Telmo",text:"[Se endereza, ofendido.] Uno noventa y dos y medio."},
+    {who:"fiscal",pos:"fiscalia",mood:"think",text:"...Hmph. Entonces el apuntador. Bajito, se sabe todas las líneas y estaba a dos metros del sepulcro."}]},
+  {cmd:"present", who:"fiscal", pos:"fiscalia", mood:"smug", tab:"pruebas", answer:"cuaderno",
+   text:"El apuntador mide 1,55. El pantalón le arrastraría hasta la rodilla. ¿Qué tiene contra eso?",
+   prompt:"¿Qué prueba que Pío Susurro no hizo de Romío?",
+   wrong:[{who:"fiscal",pose:"cafe",text:"Eso no saca a nadie de la concha. *sorbo*"},
+          {who:"jueza",mood:"disappoint",damage:true,text:"Abogado, eso no excluye al apuntador."}],
+   ok:[
+    {who:"ines",bubble:"objecion",pose:"point",anim:"slam",text:"¡Pío Susurro no se movió de la concha!"},
+    {who:"ines",pose:"papel",show:"cuaderno",text:"Su cuaderno: «Estreno, acto V: [r]Tuyeta, 2 apuntes[/r]»."},
+    {who:"ines",pose:"point",text:"En el último acto le sopló el texto a Tuyeta dos veces. Desde la concha. No pudo estar bailando."},
+    {who:"estrella",voz:true,name:"Estrella",text:"Es verdad. Estrella se trabó dos veces. Qué vergüenza."},
+    {who:"fiscal",pos:"fiscalia",mood:"sweat",text:"..."},
+    {who:"jueza",mood:"serious",text:"Entonces queda una sola persona en esa planilla."},
+    {who:"ines",mood:"serious",text:"La defensa llama a declarar a Rosa Espina. La nodriza."}]},
+  {cmd:"negro", ms:900, pos:"estrado"},
+  {who:"rosa",pos:"estrado",mood:"smile",text:"Rosa Espina, mijito. Setenta años. Actriz. Traje queque para todos."},
+  {who:"jueza",mood:"smile",text:"...Qué amable."},
+  {who:"chayo",pos:"defensa",mood:"worried",text:"(En voz baja) Justo... es la señora más buena del teatro."},
+  {who:"ines",pos:"defensa",mood:"down",text:"(Lo sé.)"},
+  {cmd:"cross", ref:"r1"},
+  {who:"fiscal",pos:"fiscalia",pose:"cafe",text:"*sorbo* Valdivia. ¿Podría tomar esta taza, por favor?"},
+  {who:"ines",pos:"defensa",mood:"confused",text:"...¿Para qué?"},
+  {who:"fiscal",pos:"fiscalia",mood:"smug",text:"Tómela. Por favor."},
+  {who:null,pos:"defensa",text:"(Justo toma la taza. Con la izquierda: en la derecha tiene sus papeles.)"},
+  {who:"fiscal",pos:"fiscalia",pose:"bigote",text:"¡Magnífico! Acaba de demostrar que usted es una actriz de setenta años."},
+  {who:null,sfx:"murmullo",text:"(Risas en la galería.)"},
+  {who:"ines",pos:"defensa",mood:"sweat",anim:"hit",text:"¡...!"},
+  {who:"fiscal",pos:"fiscalia",pose:"point",text:"Cualquiera toma algo con la izquierda si tiene la otra mano ocupada. Romío tenía una capa. Y una daga cerca."},
+  {who:"fiscal",pose:"alto",text:"Si va a acusar a una señora que reparte queque, traiga algo mejor que una mano."},
+  {who:"jueza",mood:"serious",text:"El fiscal tiene razón, abogado. Una mano no basta."},
+  {who:"ines",mood:"serious",text:"Su Señoría. Pido que declare el acusado. Una sola cosa."},
+  {cmd:"negro", ms:800, pos:"estrado"},
+  {who:"estrella",pos:"estrado",mood:"down",text:"..."},
+  {who:"ines",pos:"defensa",mood:"serious",text:"Estrella. Dijiste que esa noche sentiste algo raro. Dilo aquí."},
+  {who:"estrella",pos:"estrado",pose:"beso",text:"Romío me besó en la frente."},
+  {who:"estrella",mood:"cry",text:"Fausto nunca me besaba. Telmo marcó un beso en la mano. Y Romío me besó en la frente."},
+  {who:"estrella",mood:"cry",wait:500,text:"Solo una persona me besa así. Antes de cada función. Para la suerte."},
+  {who:null,pos:"estrado",text:"(Estrella mira a Rosa. Rosa baja la vista.)"},
+  {who:"fiscal",pos:"fiscalia",mood:"serious",text:"Un beso no es una prueba, joven."},
+  {who:"fiscal",pose:"cruzado",text:"Y la fiscalía tiene algo que sí lo es. Llamo de nuevo al director. Con su cuaderno."},
+  {cmd:"negro", ms:800, pos:"estrado"},
+  {who:"telmo",pos:"estrado",mood:"read",text:"[El director abre su cuaderno de dirección. Se pone los anteojos. Carraspea.]"},
+  {who:"fiscal",pos:"fiscalia",pose:"point",text:"La víctima murió en el intermedio. Y la señora pasó todo el intermedio frente a veinte personas."},
+  {who:"fiscal",pose:"bigote",text:"Si no estaba con Fausto cuando murió, no lo mató. Fin."},
+  {who:"ines",pos:"defensa",mood:"sweat",text:"(La coartada del queque. Si es cierta, se cae todo.)"},
+  {cmd:"cross", ref:"t2"},
+  {who:"fiscal",pos:"fiscalia",mood:"sweat",text:"...Cinco minutos."},
+  {who:"fiscal",pose:"cruzado",text:"Bien. Cinco minutos, un cuchillo de cocina, una mano izquierda, un beso. Todo indirecto, Valdivia."},
+  {who:"fiscal",pose:"point",text:"¿Tiene una sola prueba de que esa señora estaba bajo la máscara cuando el acusado clavó la daga?"},
+  {cmd:"choice", who:"jueza", mood:"think", text:"Abogado. La cápsula de la daga reventó a las 22:41. ¿Dónde quedó esa sangre falsa?",
+   options:[
+    {t:"En el traje de Fausto", w:[
+      {who:"fiscal",pos:"fiscalia",pose:"cafe",text:"El paramédico dice lo contrario. Usted mismo lo presentó. *sorbo*"},
+      {who:"jueza",mood:"disappoint",damage:true,text:"En el traje de la víctima solo había sangre de la herida, abogado."}]},
+    {t:"En el traje de quien hizo de Romío", ok:true},
+    {t:"En el piso del escenario", w:[
+      {who:"atilio",voz:true,name:"Atilio",text:"¡Imposible! La cápsula revienta contra el pecho. Lo calculé al gramo."},
+      {who:"jueza",mood:"disappoint",damage:true,text:"El utilero parece saber más que la defensa, abogado."}]},
+   ],
+   ok:[
+    {who:"ines",pose:"papel",show:"daga",text:"La daga revienta contra el pecho de Romío. La sangre falsa mancha su traje."},
+    {who:"ines",pose:"papel",show:"paramedico",text:"Pero en el traje de Fausto no había. Entonces hay [r]otro traje de Romío[/r]. El del impostor."},
+    {who:"ines",pose:"papel",show:"fotos",text:"Más chico que el de Fausto. Con un [r]zurcido en la manga izquierda[/r]. Como en la foto."},
+    {who:"fiscal",pos:"fiscalia",mood:"shock",text:"¡...!"}]},
+  {cmd:"choice", who:"jueza", mood:"serious", text:"Si ese traje existe... ¿dónde está, abogado?",
+   pickMusic:"variacion",
+   options:[
+    {t:"En el camarín de Fausto", w:[
+      {who:"ines",mood:"think",text:"(No. El perchero de Fausto estaba vacío. Lo vi yo mismo.)"},
+      {who:"jueza",mood:"disappoint",damage:true,text:"La policía revisó ese camarín, abogado. No había nada."}]},
+    {t:"En el foso", w:[
+      {who:"eduardo",voz:true,name:"Estuardo",text:"Revisamos el foso entero. Polvo, cuerdas y una escalera."},
+      {who:"jueza",mood:"disappoint",damage:true,text:"Ya se revisó el foso, abogado."}]},
+    {t:"En el baúl del camarín de Rosa", ok:true},
+   ],
+   ok:[
+    {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡En el baúl del camarín de Rosa Espina!"},
+    {who:"ines",pos:"rayos",zoom:true,text:"Un baúl con candado. «Cosas de mi niño». ¡Y huele a [r]menta[/r]!"},
+    {who:"rosa",pos:"estrado",mood:"shock",anim:"hit",text:"¡Mijito, no!"},
+    {who:"jueza",mood:"serious",anim:"slam",text:"Investigador Estuardo. Traiga ese baúl. Ahora."}]},
+  {cmd:"negro", ms:1400, pos:"estrado"},
+  {who:"eduardo",pos:"estrado",mood:"sweat",text:"*uf* *uf* El baúl, Su Señoría. Lo abrimos con un alicate."},
+  {who:"eduardo",mood:"write",evidence:"traje",text:"Adentro había esto. Un traje de Romío."},
+  {who:"ines",pos:"defensa",pose:"papel",show:"fotos",text:"Más chico que el de Fausto. La manga izquierda, zurcida. Igual que en la foto del último acto."},
+  {who:"ines",pose:"point",text:"Y en el pecho, una mancha roja. Señor Trezzo, ¿puede acercarse?"},
+  {who:"atilio",pos:"estrado",mood:"serious",text:"*snif* *snif*"},
+  {who:"atilio",mood:"shock",text:"Menta. Mi receta."},
+  {who:"atilio",mood:"serious",sfx:"badum",text:"No existía antes de anoche. Solo hay una cápsula en el mundo con esta sangre. Y reventó a las 22:41."},
+  {who:"fiscal",pos:"fiscalia",mood:"shock",anim:"hit",text:"¡...!"},
+  {who:"ines",pos:"rayos",zoom:true,sfx:"drama",shake:2,text:"¡Quien llevaba este traje recibió la daga a las 22:41! ¡Y estaba en el baúl de [r]Rosa Espina[/r]!"},
+  {cmd:"negro", ms:800, pos:"estrado"},
+  {who:"rosa",pos:"estrado",mood:"down",wait:600,text:"..."},
+  {who:"rosa",mood:"down",text:"Démelo, mijito. Por favor."},
+  {cmd:"breakdown", who:"rosa"},
+  {cmd:"music", track:"tristeza"},
+  {who:null,pos:"estrado",text:"(Rosa abraza el traje. Se saca la cofia. El pelo gris le cae suelto.)"},
+  {who:"rosa",pos:"estrado",mood:"serious",speed:"drama",text:"«Por ti, Tuyeta... hasta la muerte es mía.»"},
+  {who:"estrella",voz:true,name:"Estrella",text:"Esa voz... Esa es la voz."},
+  {who:"rosa",pos:"estrado",mood:"cry",text:"Era de mi Tomás. Yo le zurcí esta manga después de la caída."},
+  {who:"rosa",mood:"cry",text:"Fausto dijo que esa tarde estaba en los camarines. Que no vio nada."},
+  {who:"rosa",mood:"serious",text:"La semana pasada se le escapó: «Tu hijo se cayó solito, vieja. Yo lo vi desde arriba»."},
+  {who:"rosa",mood:"serious",text:"Desde arriba, mijito. Desde el andamio. Donde dijo que nunca estuvo."},
+  {cmd:"negro", ms:700, pos:"estrado"},
+  {who:"pio",pos:"estrado",mood:"firm",text:"Yo también lo oí."},
+  {who:"jueza",mood:"shock",text:"¡¿El apuntador habló fuerte?!"},
+  {who:"pio",pos:"estrado",mood:"firm",text:"Lo oí desde la concha. Y no dije nada. Treinta y seis años anotando todo... y eso no lo anoté."},
+  {cmd:"negro", ms:700, pos:"estrado"},
+  {who:"rosa",pos:"estrado",mood:"down",text:"A lo mejor no quiso empujarlo. A lo mejor fue un arrebato."},
+  {who:"rosa",mood:"serious",text:"Pero mintió dos meses mirándome a la cara. Comiéndose mi queque."},
+  {who:"rosa",mood:"cry",text:"Estrella. Mi niño."},
+  {who:"rosa",mood:"cry",text:"Te besé en la frente como lo besaba a él. Nunca quise que te culparan."},
+  {who:"rosa",mood:"cry",wait:500,text:"Perdóname, mi niño."},
+  {who:"estrella",voz:true,name:"Estrella",text:"..."},
+  {who:"ines",pos:"defensa",mood:"down",text:"(Nadie en la sala dijo nada. Ni el público. Ni Penna.)"},
+  {who:"fiscal",pos:"fiscalia",mood:"respect",wait:500,text:"..."},
+  {who:"fiscal",mood:"respect",text:"Su Señoría. La fiscalía retira la acusación contra Estrella Fugaz."},
+  {who:"ines",pos:"defensa",mood:"think",text:"(Dejó el café sobre la mesa. Y por una vez, no dijo nada ingenioso.)"},
+  {who:"jueza",mood:"serious",text:"Así se ordena. Rosa Espina quedará detenida. En cuanto al acusado..."},
+  {cmd:"verdict", text:"NO CULPABLE", good:true},
+  {cmd:"music", track:"victoria"},
+  {who:"estrella",pos:"estrado",pose:"abanico",text:"Estrella... Estrella brilla otra vez."},
+  {who:"chayo",pos:"defensa",mood:"happy",sfx:"foto",text:"[f]¡CLICK! Para el álbum."},
+  // ===== EPÍLOGO =====
+  {cmd:"location", text:"Una semana después\nTeatro El Telón de Aquiles", pos:"hall"},
+  {who:"chayo",pos:"hall",mood:"smile",text:"Funciones de nuevo. Llenas. Hasta Penna compró entrada. Dijo que era «por trabajo»."},
+  {who:"telmo",pos:"hall",mood:"shame",text:"[Confiesa, ante la prensa] Se parece un poquito a una obra inglesa. Un poquito."},
+  {who:"ines",pos:"hall",mood:"sweat",text:"(Un poquito.)"},
+  {cmd:"location", text:"Escenario · Fin del último acto", pos:"escenario"},
+  {who:"estrella",pos:"escenario",pose:"abanico",text:"Esta noche, Tuyeta no está sola en el escenario."},
+  {who:"estrella",pos:"escenario",mood:"cry",text:"Esta función es para Tomás Espina. El mejor Romío que tuvo este teatro."},
+  {who:null,pos:"escenario",sfx:"murmullo",text:"(Aplausos. Larguísimos.)"},
+  {who:"pio",pos:"escenario",mood:"whisper",text:"(Le susurra a Justo) ...telón."},
+  {cmd:"negro", ms:1200, pos:"negro"},
+  {who:null,pos:"negro",text:"FIN DEL CASO 3 — «El último acto»."},
+  {cmd:"end"},
+];
+
+return {titulo:"El último acto", numero:3, guardado:1,
+  intro:"Frente a trescientas personas, Tuyeta le clava una daga a Romío. Pero Romío llevaba media hora muerto.",
+  FISCAL:"fiscal", CHARS, BGLABELS, EVIDENCE, EVIMG, EVX, PROFILES, INV, CROSS, SCRIPT};
+})());
