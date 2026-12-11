@@ -714,11 +714,11 @@ function press(){
   if(extra && X.def.fiscal!==false) lines=lines.concat(extra);
   play(lines, ()=>{
     if(G.health<=0) return gameOver();                    // una presión castigada puede dejar sin credibilidad
-    if(s.adds && !X.list.find(x=>x.id===s.adds)){
-      const ns=X.def.statements.find(x=>x.id===s.adds);
-      X.list.splice(X.idx+1,0,ns); X.idx++;
+    const nuevasA=[].concat(s.adds||[]).filter(a=>!X.list.find(x=>x.id===a)).map(a=>X.def.statements.find(x=>x.id===a)).filter(Boolean);   // `adds` = id o lista de ids
+    if(nuevasA.length){
+      X.list.splice(X.idx+1,0,...nuevasA); X.idx++;
       SFX.ding();
-      play([{who:null,text:"Se agregó una nueva declaración al testimonio."}], showStatement);
+      play([{who:null,text:nuevasA.length>1?"Se agregaron nuevas declaraciones al testimonio.":"Se agregó una nueva declaración al testimonio."}], showStatement);
     } else showStatement();
   });
 }
@@ -770,7 +770,7 @@ function presentItem(id){
       if(nuevas.length){ cx.idx=cx.list.indexOf(nuevas[0]); SFX.ding(); play([{who:null,text:"El testimonio continúa.",music:cx.def.music||"interrogatorio"}], showStatement); }   // vuelve la canción del testimonio
       else showStatement(); });
   }
-  if(s.contra && [].concat(s.contra).includes(id)){ const done=X.done; X=null; play(conMusica(s.contraLines,"objecion"), done); }   // contradicción acertada: suena «Objeción»
+  if(s.contra && [].concat(s.contra).includes(id)){ const done=X.done; X=null; play(conMusica((s.contraPor&&s.contraPor[id])||s.contraLines,"objecion"), done); }   // `contraPor:{id:líneas}` = explicación propia de cada prueba correcta   // contradicción acertada: suena «Objeción»
   else if(s.early && [].concat(s.early.ids).includes(id)) play(s.early.lines, showStatement);
   else if(s.trampa && [].concat(s.trampa.ids).includes(id)){ SFX.whoops(); play(s.trampa.lines, ()=>{ if(G.health<=0) return gameOver(); showStatement(); }); }   // prueba tentadora pero equivocada: castigo con líneas propias   // correcta, pero antes de tiempo: sin castigo
   else if(X.def.firstWrong && !G.tutErr){ G.tutErr=1; SFX.whoops(); play(X.def.firstWrong, showStatement); }   // tutorial: el primer error no cuesta
@@ -1044,7 +1044,7 @@ const AMAP={
          think:["anotando","anotandoTalk"],write:["anotando","anotandoTalk"],shock:["escondido","escondidoTalk"],fear:["escondido","escondidoTalk"],
          down:["triste","tristeTalk"],sad:["triste","tristeTalk"],cry:["triste","tristeTalk"],serious:["firme","firmeTalk"],angry:["molesto","molestoTalk"],annoyed:["molesto","molestoTalk"],firm:["firme","firmeTalk"],listen:["escucha","escuchaTalk"],"pose:escucha":["escucha","escuchaTalk"]},
   atilio:{normal:["base","talk"],proud:["base","talk"],smug:["base","talk"],happy:["frasco","frascoTalk"],smile:["frasco","frascoTalk"],smell:["frasco","frascoTalk"],
-         think:["balanza","balanzaTalk"],angry:["ofendido","ofendidoTalk"],shock:["sorpresa","sorpresaTalk"],sweat:["sorpresa","sorpresaTalk"],serious:["trapo","trapoTalk"],"pose:balanza":["balanza","balanzaTalk"],"pose:nariz":["nariz","narizTalk"],write:["anota","anotaTalk"],"pose:anota":["anota","anotaTalk"]},
+         think:["balanza","balanzaTalk"],angry:["ofendido","ofendidoTalk"],shock:["sorpresa","sorpresaTalk"],sweat:["sorpresa","sorpresaTalk"],serious:["trapo","trapoTalk"],"pose:balanza":["balanza","balanzaTalk"],"pose:nariz":["nariz","narizTalk"],write:["anota","anotaTalk"],offended:["ofendido","ofendidoTalk"],surprise:["sorpresa","sorpresaTalk"],"pose:anota":["anota","anotaTalk"]},
   rosa:{normal:["base","talk"],smile:["base","talk"],happy:["base","talk"],laugh:["risa","risaTalk"],giggle:["risa","risaTalk"],
          sly:["secreto","secretoTalk"],smug:["secreto","secretoTalk"],whisper:["secreto","secretoTalk"],queque:["queque","quequeTalk"],"pose:queque":["queque","quequeTalk"],
          angry:["enojo","enojoTalk"],shock:["miedo","miedoTalk"],sweat:["miedo","miedoTalk"],worried:["miedo","miedoTalk"],fear:["miedo","miedoTalk"],

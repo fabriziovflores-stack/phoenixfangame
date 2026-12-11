@@ -242,11 +242,15 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    → la jueza: ¿dónde estaba el cuerpo? (cuchillo dentro del sepulcro) → Atilio: hueco y sobre el escotillón → Telmo: veinte segundos vacíos
    → Justo arma el cambio (Cornered) → **Penna lo da vuelta**: el cuerpo estuvo bajo Tuyeta; llega la autopsia (21:50–22:10); Chayo: «la entrevisté...
    dos minutos» → la jueza: mañana un nombre o decide con lo que hay · Día 3
-   investigación (concha: cuaderno de Pío; archivo: libreto; camarín de Fausto: plato y alfombra; camarín de Rosa: baúl con menta; locutorio: el beso)
-   · Día 4: Pío (cuaderno) → libreto (verso borrado) → libreto (planilla) → descartar a Telmo (ya fuera por la altura, sin presentar) y a Pío (cuaderno: 2 apuntes) → Rosa
-   (fotos: mano izquierda) → la taza de Penna → el beso de Estrella → Telmo «cuaderno de dirección» (presionar: 22:05; cuchillo) → ¿dónde quedó la
-   sangre falsa? → ¿dónde está el traje? (baúl; Cornered Variation) → traje con menta → quiebre de Rosa (`tristeza`, falta la caja de música) → Penna
-   retira la acusación. Guardado `actacero_caso3_v2`.
+   investigación (concha: cuaderno de Pío, con «22:03 Tuyeta en su puesto · 22:06 ronca»; foso: Atilio y su carro con cloro, vio a Tuyeta desde las 22:03; archivo: libreto y
+   la carta de venta del teatro (motivo de Telmo); camarín de Fausto: prueba `plato` y alfombra; camarín de Rosa: baúl con menta; locutorio: el beso)
+   · Día 4 (**v4**, diseño y guion en `docs/caso3-v4-diseno.md` y `docs/caso3-v4-guion.md`): Pío (cuaderno) → libreto (verso borrado) → **tocar la planilla**
+   (`assets/pruebas/planilla-grande.png`, `herramientas/pruebas_caso3_v4.py`) → descartar a Telmo (altura) y a Pío (cuaderno: 2 apuntes) → Rosa (fotos: mano izquierda)
+   → la taza de Penna → el beso: presentar el **perfil de Rosa** → Telmo «cuaderno de dirección» (presionar «no se movió» agrega 22:04 el grito de Fausto, 22:05 sale con
+   plato y cuchillo, 22:12 «se lo dejé en la puerta»; **plato**) → sangre falsa → baúl (Cornered Variation) → la llave → Penna: «bailó para encubrir al acusado» →
+   **cuaderno** (Estrella en el sepulcro desde las 22:03; Atilio lo confirma) → ¿por qué? **perfil de Tomás** (o el libreto) → quiebre de Rosa (`tristeza`) → Penna
+   retira la acusación. Motivos falsos: Telmo (venta del teatro), Atilio (despedido). Día 2: la contradicción de Telmo vale con fotos o paramédico (`contraPor`).
+   Motor: `adds` acepta una lista; `contraPor:{id:líneas}` da explicación propia a cada prueba correcta. Guardado `actacero_caso3_v3`.
    **Arte del Caso 3 v2 (hojas «con más cuerpo» del dueño, `arte-original/caso3/<quien>-v2.png`, 4×4 sobre verde):** `BOCA=entero FACE=1 hoja.py` con escala pio .40, atilio .385, telmo .365, rosa .355, estrella .435 (la y calza la cabeza con el `base.png` anterior). Caras nuevas: Pío `escucha`/`molesto`, Atilio `nariz`/`anota`, Telmo `lentes`/`risa`. Las animaciones viejas de Estrella (abanico, beso) se borraron: las poses caen en `base`/`guino`. Lo de abajo es la versión anterior.
    **Arte del Caso 3** (`arte-original/caso3/`): Telmo, Pío y Atilio venían sobre blanco: `python3 herramientas/blanco_a_verde.py <hoja> 4x3 <salida>`
    y luego `BOCA=entero FACE=1 hoja.py` (telmo .34 y 18, pio .34 y 18, atilio .33 y 21; Rosa: `rosa.png` 4x4 .32 128 34 "base:1/2,risa:3/4,secreto:5/6,queque:7/8,enojo:9/10,miedo:11/12,triste:13/14,firme:15/16"; emociones en `AMAP.rosa`: smile, laugh, sly, queque, angry, shock, down, serious). Estrella venía en cuadros sueltos con fondo transparente:
