@@ -233,23 +233,22 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    `arte-original/tito-quiebre.png` → `q1`…`q16` con `python3 herramientas/hoja.py arte-original/tito-quiebre.png tito 4x4 .378 128 15.3 "q1:1,…,q16:16"`
    (cuadros sueltos: van también en `ART.tito` de js/assets.js y en `AMAP.tito`; `vencido` = q16). `breakdown` acepta `dur` (ms por cuadro),
    `golpes` (cuadros con golpe seco: rodilla y las tres palmadas) y `tiembla:[desde,hasta]`. Pendiente del dueño, imágenes de la pelea (hoy texto sobre negro) e ilustraciones de las pruebas (hoy dibujos provisorios de `herramientas/pruebas_caso1.py`).
-4. Caso 3 = **«El último acto»** (**v10**, rehecho entero con la skill v9 el 11 de diciembre de 2026; expediente completo — verdad, cronología,
-   pruebas, hipótesis, mapa de deducciones y auditoría — en `docs/caso3-v10-expediente.md`; la v9 está en el historial de git). Teatro El Telón de Aquiles,
-   «Romío y Tuyeta». Acusado Estrella Fugaz (`estrella`, habla en tercera persona), víctima Fausto Galán (sin dibujo), culpable Rosa Espina (`rosa`, la nodriza;
-   mató sin planearlo con el cuchillo del queque y bailó el último acto con el traje de su hijo Tomás para que pareciera un accidente de la daga),
-   Telmo (`telmo`, acotaciones «[...]»), Pío (`pio`, susurra), Atilio (`atilio`, todo en kilos), Penna fiscal. Mecánica: carro de Atilio + rampa al foso +
-   montacargas de contrapeso («Hamlet») bajo el sepulcro sin fondo con tapa lateral.
-   Día 1 investigación (locutorio → entrada → platea → escenario → sala verde → comisaría) · Día 2: Estuardo `e1` (paramédico) → Penna: ¿bailó un muerto? →
-   Telmo `t1` (fotos: el pantalón arrastra) → Telmo contraataca `t1b` (cuchillo: el sepulcro es hueco) → Atilio `a1` (dice la verdad: presionar «clavado» agrega el
-   escotillón, que cierra) → **desafíos de Penna y de Telmo** (`choice` con `who:"fiscal"`/`"telmo"`: cuándo / por dónde; Cornered) → Penna da vuelta todo contra Estrella
-   (dormía sobre el cuerpo) → autopsia 21:50–22:10 → Chayo oyó el grito sin hora · Día 3 investigación (concha: cuaderno de Pío; archivo: libreto, carta de venta;
-   camarín de Fausto: plato y mancha de cloro; camarín de Rosa: baúl con menta, llave al cuello; foso: carro lavado, montacargas, Atilio vio a Tuyeta desde 22:03;
-   locutorio: el beso) · Día 4 = **duelo con la culpable** (pauta: el culpable pelea y cada derrota lo obliga a una versión peor): Pío `p1` (cuaderno) → libreto →
-   tocar la planilla → Penna descarta a Telmo y acusa a Pío → cuaderno → Rosa `r1` «no estaba» (fotos: zurda; Penna lo rebate con la taza) → Rosa reta a Justo y el beso
-   (presentar el perfil de Rosa) → `r2` «busquen el traje» (daga: menta) → baúl (Cornered; pruebas `traje` y `candado`) → Rosa: «¡cualquiera pudo!» (presentar
-   `candado`) → «Está bien. Yo bailé» → `r3` «Por la función» (presionar «veinte personas me vieron» hace que Telmo lea su cuaderno y entra la prueba `direccion`;
-   luego `plato`) → Rosa culpa a Estrella (Suspense) → cuaderno de Pío + `direccion` (Cornered Variation) → `r4` «Yo no tenía por qué» (perfil de Tomás o libreto:
-   «T. Espina») → «Démelo, mijito» → quiebre y confesión (Pío habla fuerte una vez). Guardado `actacero_caso3_v4`.
+4. Caso 3 = **«El último acto»** (**v11**, misterio nuevo de punta a punta con la skill v9, 11 de diciembre de 2026, porque la v10 repetía la premisa;
+   expediente — verdad, sospechosos por turno, deducciones, pistas y auditoría — en `docs/caso3-v11-expediente.md`; v10 y anteriores en el historial de git).
+   Teatro El Telón de Aquiles, «Romío y Tuyeta», última temporada antes de la venta (todos pierden su lugar el 30). Acusado Estrella Fugaz (`estrella`,
+   tercera persona); víctima Fausto Galán (vivo en la cinemática: él baila y besa); **culpable Pío** (`pio`, el apuntador que susurra y vive escondido en el
+   foso): en el apagón del telón, sin salir de la concha (a ras de las tablas, a un palmo de la cabeza de Romío), le clava su punzón de coser cuadernos.
+   Penna lo usa como **testigo estrella**. Herramienta del plano: `python3 herramientas/plano_teatro.py` (`assets/pruebas/plano-teatro-grande.png`, zonas en el script).
+   **Pedido del dueño: que se sospeche de todos y que el hilo lo lleve Estuardo.** Día 1 investigación (locutorio → entrada/Telmo → platea/Chayo → escenario/Estuardo
+   y Atilio → concha/Pío, sala verde/Rosa → fiscalía) · Día 2: Estuardo `e1` (daga/paramédico) → Pío `p1` (presionar «nadie las pisó» → «Tuyeta bajó» → fotos) →
+   autopsia (paralela al piso, desde la cabeza) → Telmo `t1` (autopsia) → desafío de Penna «¿desde dónde?» → «desde debajo del piso» → Telmo acusa al utilero ·
+   Día 3 investigación (escenario/Atilio → foso/Estuardo: catre de 70 kg, punzón en el colchón, escalerilla de la concha → concha/Pío cose con un clavo →
+   archivo/Telmo: cuaderno de dirección → camarín de Fausto: agenda «el Ratón» → camarín de Rosa: papeles quemados, cajas mojadas → locutorio/Estrella: el despido,
+   «Romío habló en lo oscuro») · Día 4: Estuardo `e2` acusa a Atilio (catre) → Penna sospecha de Rosa → Rosa `r1` (dirección o fotos) → quemó el contrato →
+   Atilio: el escotillón se traba por arriba (Estuardo lo escribió en su informe y no lo leyó) → Penna vuelve contra Estrella → Rosa: el catre es de Pío →
+   Pío `p2` (lámpara: dirección) → desafío de Penna «nadie se movió» → «no hacía falta moverse» → señalar la concha en el plano (Cornered Variation) →
+   Estrella recuerda «Sóplame esta, Ratón» → Penna: «el punzón se le perdió hace una semana» → presentar el cuaderno (la hoja del 12, cosida con el punzón) →
+   Estuardo calza el punzón en los agujeros → quiebre: Pío habla fuerte por primera vez. Guardado `actacero_caso3_v5`.
    **Pauta del dueño (como en el Samurái): los testigos se pasan la pelota** — cada contradicción deja una pregunta que el mismo testigo (o al que él señala) responde en un testimonio nuevo; cada acierto tiene su golpe. **Los desafíos los lanza el rival (Penna, el testigo o la culpable), no la jueza.**
    **Arte del Caso 3 v2 (hojas «con más cuerpo» del dueño, `arte-original/caso3/<quien>-v2.png`, 4×4 sobre verde):** `BOCA=entero FACE=1 hoja.py` con escala pio .40, atilio .385, telmo .365, rosa .355, estrella .435 (la y calza la cabeza con el `base.png` anterior). Caras nuevas: Pío `escucha`/`molesto`, Atilio `nariz`/`anota`, Telmo `lentes`/`risa`. Las animaciones viejas de Estrella (abanico, beso) se borraron: las poses caen en `base`/`guino`. Lo de abajo es la versión anterior.
    **Arte del Caso 3** (`arte-original/caso3/`): Telmo, Pío y Atilio venían sobre blanco: `python3 herramientas/blanco_a_verde.py <hoja> 4x3 <salida>`
@@ -257,9 +256,9 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    `herramientas/estrella_hoja.py` los junta (la hoja que arma no se sube a git: correrlo antes) y `ALFA=1 BOCA=entero FACE=1 hoja.py arte-original/caso3/estrella-hoja.png estrella 8x4 .20 128 32 …`
    (poses `abanico` y `beso` con animación en `TRANS.estrella`). Fondos: `herramientas/fondos_caso3.py` (escenario, concha, camarinrosa, salaverde,
    archivo, hall, foso, platea, camarinfausto; ya no hay `BGLABELS` salvo la oficina). Pruebas: `herramientas/pruebas_caso3.py` (las fotos de Chayo son provisorias).
-   **Apertura:** primero la pausa del intermedio (sala verde: Chayo entrevista a Estrella; se oye a Rosa y a Telmo), y recién después el último acto y la muerte. **Dos secretos que no se adelantan (pauta del dueño):** que Fausto llevaba media hora muerto se descubre recién en el juicio (la autopsia la entrega Penna al abrir el Día 2; el Día 1 no la menciona) y que Estrella es hombre: Chayo lo cree mujer («señorita») hasta que en el locutorio Estrella explica «Tuyeta con nuez» (tema «Fausto Galán», que abre «El último acto»). **Pauta del dueño para todos los casos: el primer contacto de Justo con el caso es siempre el centro de detención, hablando con el acusado junto a Chayo; ahí empieza la investigación.**
+   **Apertura:** primero la pausa del intermedio (sala verde: Chayo entrevista a Estrella; pasa Pío sin hablar; se oye a Rosa, a Telmo «¡Pío, esa lamparita!» y a Fausto gritando «¡se acabó!»), y recién después el último acto y la muerte. **Secretos que no se adelantan (pauta del dueño):** la autopsia llega en medio del Día 2 (la trae Estuardo) y que Estrella es hombre: Chayo lo cree mujer («señorita») hasta que en el locutorio Estrella explica «Tuyeta con nuez». **Pauta del dueño para todos los casos: el primer contacto de Justo con el caso es siempre el centro de detención, hablando con el acusado junto a Chayo; ahí empieza la investigación.**
    **Cinemática de apertura** (dibujos del dueño en `arte-original/cine-caso3/`, `python3 herramientas/cine_caso3.py` → `assets/cine/caso3/`: teatro, Tuyeta dormida, danza, beso, daga, telón, hallazgo); **mostrar, no contar** (pauta del dueño): sin narrador, solo imagen, música, sonido y lo que se dice en la obra (Romío susurra «...mía», Tuyeta, el grito del público, que tienen `CHARS` sin dibujo). Como en el Caso 1 (pedido del dueño: nada de cámara suave): cortes entre dibujos (máscara, ojos, mano) y tiras cuadro a cuadro del dueño sobre verde (`llama.png` = solo la llama, puesta sobre cada vela de los dibujos; `mancha.png` = la sangre que crece bajo Romío) y el telón que cae y sube (`cortina`). El motor también tiene `camara`, `niebla`, `haz` y `cuadros` (ver `cine` en engine.js), hoy sin usar. En toda cinemática, una toma muda (`text:""` + `auto`) esconde el cuadro de texto.
-   Pendiente del dueño: el quiebre de Rosa, Fausto (llegó como imagen, falta el archivo), Romío enmascarado, recuerdos de la reconstrucción (plato, zurcido, flores), las dos fotos de Chayo,
+   Pendiente del dueño: el quiebre de Pío (hoy usa el genérico), dibujos del punzón, el catre y el cuaderno cosido, Fausto (llegó como imagen, falta el archivo), las dos fotos de Chayo,
    sonidos (telón, aplausos, niebla, abanico, susurro, balanza, caja de música).
 
 ## ACTA Engine 0.2 (integración)
