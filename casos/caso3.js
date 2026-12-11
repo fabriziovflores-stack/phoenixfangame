@@ -560,7 +560,7 @@ const INV = {
 /* Final común de la contradicción de Telmo (Día 2): vale con las fotos o con el informe del paramédico */
 const T1_FIN = [
   {who:"telmo",pos:"estrado",mood:"shock",anim:"hit",text:"[Se le cae la bufanda.]"},
-  {who:"ines",pos:"defensa",mood:"serious",text:"Por eso la herida estaba seca. Fausto no bailó esos veinte minutos."},
+  {who:"ines",pos:"defensa",mood:"serious",text:"El que bailó era otro. Y eso explica la herida seca: Fausto no bailó esos veinte minutos."},
   {who:"ines",pos:"rayos",zoom:true,sfx:"drama",shake:2,text:"¡Cuando empezó el último acto, Fausto Galán [r]ya estaba muerto[/r]!"},
   {who:"ines",pos:"rayos",zoom:true,text:"¡Y el Romío que bailó con su máscara, el que recibió la daga... era otra persona!"},
   {who:"fiscal",pos:"fiscalia",pose:"cafe",wait:300,text:"*sorb...*"},
@@ -582,7 +582,7 @@ const CROSS = {
        contraLines:[
         {who:"ines",bubble:"objecion",pose:"point",anim:"slam",text:"¿«Recién apuñalado»? ¡Imposible!"},
         {who:"ines",pose:"papel",show:"paramedico",text:"El paramédico llegó a las 22:45. Y anotó: sangre de la herida, [r]seca[/r]."},
-        {who:"ines",pose:"point",text:"Una herida en el pecho no se seca en cuatro minutos. ¡Esa herida era mucho más vieja!"},
+        {who:"ines",pose:"point",text:"Una herida en el pecho no se seca en cuatro minutos. ¡A Fausto lo apuñalaron mucho antes!"},
         {who:"eduardo",mood:"shock",anim:"hit",text:"¡¿S-seca?!"},
         {who:"fiscal",pos:"fiscalia",mood:"shock",text:"¡...!"},
         {who:"fiscal",pose:"cafe",wait:400,text:"...*sorbo* Muy bien. Supongamos que la herida es vieja."},
@@ -590,8 +590,11 @@ const CROSS = {
         {who:"fiscal",pose:"alto",anim:"slam",text:"¿Con el pecho abierto? ¿Trescientas personas aplaudieron a un muerto que bailaba?"},
         {who:"ines",pos:"defensa",mood:"sweat",anim:"hit",text:"¡...!"},
         {who:"jueza",mood:"serious",text:"Abogado. O la herida es vieja, o Romío bailó. Las dos cosas no pueden ser ciertas."},
-        {who:"ines",pos:"defensa",mood:"think",text:"(Pero las dos lo son. Entonces algo en esa escena no es lo que parece.)"},
-        {who:"fiscal",pos:"fiscalia",pose:"bigote",text:"La fiscalía llama al director, Telmo Bambalina. Que él le cuente quién bailó, Valdivia."}]},
+        {who:"ines",pos:"defensa",mood:"think",text:"(La herida no miente. Entonces lo que miente es el baile.)"},
+        {who:"ines",pos:"defensa",mood:"think",text:"(Romío llevaba máscara. Nadie le vio la cara en todo el último acto...)"},
+        {who:"ines",pos:"defensa",mood:"serious",text:"Su Señoría. ¿Y si el Romío que bailó... no era Fausto Galán?"},
+        {who:"fiscal",pos:"fiscalia",mood:"smug",text:"¿Otro? ¿Con su traje y su máscara? Ja. Eso se resuelve rápido."},
+        {who:"fiscal",pose:"bigote",text:"La fiscalía llama al director, Telmo Bambalina. Él vistió a Fausto. Que diga quién bailó."}]},
     ]},
   t1: {who:"telmo", title:"La puesta en escena", music:"allegro",
     loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(En voz baja) Justo, mis fotos. Mira bien al Romío de la segunda. De la cabeza a los pies."}],
