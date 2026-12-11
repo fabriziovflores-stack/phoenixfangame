@@ -233,24 +233,24 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    `arte-original/tito-quiebre.png` → `q1`…`q16` con `python3 herramientas/hoja.py arte-original/tito-quiebre.png tito 4x4 .378 128 15.3 "q1:1,…,q16:16"`
    (cuadros sueltos: van también en `ART.tito` de js/assets.js y en `AMAP.tito`; `vencido` = q16). `breakdown` acepta `dur` (ms por cuadro),
    `golpes` (cuadros con golpe seco: rodilla y las tres palmadas) y `tiembla:[desde,hasta]`. Pendiente del dueño, imágenes de la pelea (hoy texto sobre negro) e ilustraciones de las pruebas (hoy dibujos provisorios de `herramientas/pruebas_caso1.py`).
-4. Caso 3 = **«El último acto»** (v3 del dueño, 10 de diciembre de 2026; verdad y cronología al inicio de `casos/caso3.js`). Teatro El Telón de Aquiles,
-   «Romío y Tuyeta». Acusado Estrella Fugaz (`estrella`, habla en tercera persona), víctima Fausto Galán (sin dibujo: solo perfil), culpable Rosa
-   Espina (`rosa`, la nodriza; hoja del dueño `arte-original/caso3/rosa-original.jpg`, 4×4 sobre blanco), Telmo (`telmo`, habla en acotaciones «[...]»), Pío (`pio`, susurra),
-   Atilio (`atilio`, utilero), Penna fiscal. Día 1 investigación (**empieza en el locutorio del centro de detención** con Estrella y Chayo → hall → platea → escenario → sala verde → comisaría) · Día 2 (reescrito con el dueño: una sola línea de razonamiento, cada paso nace del reto anterior): Estuardo
-   «recién apuñalado a las 22:41» (paramédico: sangre seca) → Penna: «¿bailó un muerto?» → Telmo «el traje le calzaba como un guante»
-   (fotos: el pantalón arrastra) → **«ya estaba muerto»** (deducción del jugador; la autopsia NO dice la hora al principio: Penna dice que está atrasada)
-   → Telmo se rebela («¿y dónde estaba Fausto?») y declara «Entre telón y telón» (`t1b`: «el sepulcro es macizo» → cuchillo: es hueco; él mismo manda a preguntarle al utilero) → Atilio declara «El sepulcro de Hamlet» (testimonio `a1`, dice la verdad: presionar «clavado al piso» agrega el escotillón y presionarlo cierra) → la jueza: ¿cuándo quedó el cuerpo donde cayó Romío? (cuando cayó el telón) → ¿por dónde salió el que bailó? (el escotillón; entra Cornered)
-   → Justo arma el cambio → **Penna lo da vuelta**: el cuerpo estuvo bajo Tuyeta; llega la autopsia (21:50–22:10); Chayo: «la entrevisté...
-   dos minutos» → la jueza: mañana un nombre o decide con lo que hay · Día 3
-   investigación (concha: cuaderno de Pío, con «22:03 Tuyeta en su puesto · 22:06 ronca»; foso: Atilio y su carro con cloro, vio a Tuyeta desde las 22:03; archivo: libreto y
-   la carta de venta del teatro (motivo de Telmo); camarín de Fausto: prueba `plato` y alfombra; camarín de Rosa: baúl con menta; locutorio: el beso)
-   · Día 4 (**v4**, diseño y guion en `docs/caso3-v4-diseno.md` y `docs/caso3-v4-guion.md`): Pío (cuaderno) → libreto (verso borrado) → **tocar la planilla**
-   (`assets/pruebas/planilla-grande.png`, `herramientas/pruebas_caso3_v4.py`) → descartar a Telmo (altura) y a Pío (cuaderno: 2 apuntes) → Rosa (fotos: mano izquierda)
-   → la taza de Penna → el beso: presentar el **perfil de Rosa** → sangre falsa → Rosa declara «Cosas de mi niño» (`r2`: «el baúl huele a naftalina» → daga: menta) → el baúl (Cornered) → la llave (queda probado que Rosa bailó) → Penna: «bailar no es matar» → Telmo «cuaderno de dirección» (presionar «no se movió» agrega 22:04 el grito de Fausto, 22:05 sale con
-   plato y cuchillo, 22:12 «se lo dejé en la puerta»; **plato**) → Penna (Suspense): «lo encontró muerto y bailó para encubrir al acusado» →
-   **cuaderno** (entra Cornered Variation) (Estrella en el sepulcro desde las 22:03; Atilio lo confirma) → ¿por qué? **perfil de Tomás** (o el libreto) → quiebre de Rosa (`tristeza`) → Penna
-   retira la acusación. Motivos falsos: Telmo (venta del teatro), Atilio (despedido). Día 2: la contradicción de Telmo vale con fotos o paramédico (`contraPor`).
-   Motor: `adds` acepta una lista; `contraPor:{id:líneas}` da explicación propia a cada prueba correcta. Guardado `actacero_caso3_v3`. **Pauta del dueño (como en el Samurái): los testigos se pasan la pelota** — cada contradicción deja una pregunta que el mismo testigo (o al que él señala) responde en un testimonio nuevo; cada acierto tiene su golpe (testigo dañado, Penna afectado, la jueza dice qué quedó probado).
+4. Caso 3 = **«El último acto»** (**v10**, rehecho entero con la skill v9 el 11 de diciembre de 2026; expediente completo — verdad, cronología,
+   pruebas, hipótesis, mapa de deducciones y auditoría — en `docs/caso3-v10-expediente.md`; la v9 está en el historial de git). Teatro El Telón de Aquiles,
+   «Romío y Tuyeta». Acusado Estrella Fugaz (`estrella`, habla en tercera persona), víctima Fausto Galán (sin dibujo), culpable Rosa Espina (`rosa`, la nodriza;
+   mató sin planearlo con el cuchillo del queque y bailó el último acto con el traje de su hijo Tomás para que pareciera un accidente de la daga),
+   Telmo (`telmo`, acotaciones «[...]»), Pío (`pio`, susurra), Atilio (`atilio`, todo en kilos), Penna fiscal. Mecánica: carro de Atilio + rampa al foso +
+   montacargas de contrapeso («Hamlet») bajo el sepulcro sin fondo con tapa lateral.
+   Día 1 investigación (locutorio → entrada → platea → escenario → sala verde → comisaría) · Día 2: Estuardo `e1` (paramédico) → Penna: ¿bailó un muerto? →
+   Telmo `t1` (fotos: el pantalón arrastra) → Telmo contraataca `t1b` (cuchillo: el sepulcro es hueco) → Atilio `a1` (dice la verdad: presionar «clavado» agrega el
+   escotillón, que cierra) → **desafíos de Penna y de Telmo** (`choice` con `who:"fiscal"`/`"telmo"`: cuándo / por dónde; Cornered) → Penna da vuelta todo contra Estrella
+   (dormía sobre el cuerpo) → autopsia 21:50–22:10 → Chayo oyó el grito sin hora · Día 3 investigación (concha: cuaderno de Pío; archivo: libreto, carta de venta;
+   camarín de Fausto: plato y mancha de cloro; camarín de Rosa: baúl con menta, llave al cuello; foso: carro lavado, montacargas, Atilio vio a Tuyeta desde 22:03;
+   locutorio: el beso) · Día 4 = **duelo con la culpable** (pauta: el culpable pelea y cada derrota lo obliga a una versión peor): Pío `p1` (cuaderno) → libreto →
+   tocar la planilla → Penna descarta a Telmo y acusa a Pío → cuaderno → Rosa `r1` «no estaba» (fotos: zurda; Penna lo rebate con la taza) → Rosa reta a Justo y el beso
+   (presentar el perfil de Rosa) → `r2` «busquen el traje» (daga: menta) → baúl (Cornered; pruebas `traje` y `candado`) → Rosa: «¡cualquiera pudo!» (presentar
+   `candado`) → «Está bien. Yo bailé» → `r3` «Por la función» (presionar «veinte personas me vieron» hace que Telmo lea su cuaderno y entra la prueba `direccion`;
+   luego `plato`) → Rosa culpa a Estrella (Suspense) → cuaderno de Pío + `direccion` (Cornered Variation) → `r4` «Yo no tenía por qué» (perfil de Tomás o libreto:
+   «T. Espina») → «Démelo, mijito» → quiebre y confesión (Pío habla fuerte una vez). Guardado `actacero_caso3_v4`.
+   **Pauta del dueño (como en el Samurái): los testigos se pasan la pelota** — cada contradicción deja una pregunta que el mismo testigo (o al que él señala) responde en un testimonio nuevo; cada acierto tiene su golpe. **Los desafíos los lanza el rival (Penna, el testigo o la culpable), no la jueza.**
    **Arte del Caso 3 v2 (hojas «con más cuerpo» del dueño, `arte-original/caso3/<quien>-v2.png`, 4×4 sobre verde):** `BOCA=entero FACE=1 hoja.py` con escala pio .40, atilio .385, telmo .365, rosa .355, estrella .435 (la y calza la cabeza con el `base.png` anterior). Caras nuevas: Pío `escucha`/`molesto`, Atilio `nariz`/`anota`, Telmo `lentes`/`risa`. Las animaciones viejas de Estrella (abanico, beso) se borraron: las poses caen en `base`/`guino`. Lo de abajo es la versión anterior.
    **Arte del Caso 3** (`arte-original/caso3/`): Telmo, Pío y Atilio venían sobre blanco: `python3 herramientas/blanco_a_verde.py <hoja> 4x3 <salida>`
    y luego `BOCA=entero FACE=1 hoja.py` (telmo .34 y 18, pio .34 y 18, atilio .33 y 21; Rosa: `rosa.png` 4x4 .32 128 34 "base:1/2,risa:3/4,secreto:5/6,queque:7/8,enojo:9/10,miedo:11/12,triste:13/14,firme:15/16"; emociones en `AMAP.rosa`: smile, laugh, sly, queque, angry, shock, down, serious). Estrella venía en cuadros sueltos con fondo transparente:
