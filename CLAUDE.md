@@ -236,14 +236,17 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
 4. Caso 3 = **«El último acto»** (v3 del dueño, 10 de diciembre de 2026; verdad y cronología al inicio de `casos/caso3.js`). Teatro El Telón de Aquiles,
    «Romío y Tuyeta». Acusado Estrella Fugaz (`estrella`, habla en tercera persona), víctima Fausto Galán (sin dibujo: solo perfil), culpable Rosa
    Espina (`rosa`, la nodriza; hoja del dueño `arte-original/caso3/rosa-original.jpg`, 4×4 sobre blanco), Telmo (`telmo`, habla en acotaciones «[...]»), Pío (`pio`, susurra),
-   Atilio (`atilio`, utilero), Penna fiscal. Día 1 investigación (**empieza en el locutorio del centro de detención** con Estrella y Chayo → hall → platea → escenario → sala verde → comisaría) · Día 2: Estuardo
-   «murió a las 22:41» (autopsia → cuchillo) → Atilio: sepulcro hueco sobre el escotillón → Telmo «la puesta en escena» (presionar el final:
-   escenario vacío 20 s; `endsAfterLoop`) → presentar el paramédico → elegir «el Romío del último acto no era Fausto» → café al suelo · Día 3
+   Atilio (`atilio`, utilero), Penna fiscal. Día 1 investigación (**empieza en el locutorio del centro de detención** con Estrella y Chayo → hall → platea → escenario → sala verde → comisaría) · Día 2 (reescrito con el dueño: una sola línea de razonamiento, cada paso nace del reto anterior): Estuardo
+   «recién apuñalado a las 22:41» (paramédico: sangre seca) → Penna: «¿bailó un muerto?» → Telmo «el traje le calzaba como un guante»
+   (fotos: el pantalón arrastra) → **«ya estaba muerto»** (deducción del jugador; la autopsia NO dice la hora al principio: Penna dice que está atrasada)
+   → la jueza: ¿dónde estaba el cuerpo? (cuchillo dentro del sepulcro) → Atilio: hueco y sobre el escotillón → Telmo: veinte segundos vacíos
+   → Justo arma el cambio (Cornered) → **Penna lo da vuelta**: el cuerpo estuvo bajo Tuyeta; llega la autopsia (21:50–22:10); Chayo: «la entrevisté...
+   dos minutos» → la jueza: mañana un nombre o decide con lo que hay · Día 3
    investigación (concha: cuaderno de Pío; archivo: libreto; camarín de Fausto: plato y alfombra; camarín de Rosa: baúl con menta; locutorio: el beso)
-   · Día 4: Pío (cuaderno) → libreto (verso borrado) → libreto (planilla) → descartar a Telmo (fotos: pantalón) y a Pío (cuaderno: 2 apuntes) → Rosa
+   · Día 4: Pío (cuaderno) → libreto (verso borrado) → libreto (planilla) → descartar a Telmo (ya fuera por la altura, sin presentar) y a Pío (cuaderno: 2 apuntes) → Rosa
    (fotos: mano izquierda) → la taza de Penna → el beso de Estrella → Telmo «cuaderno de dirección» (presionar: 22:05; cuchillo) → ¿dónde quedó la
    sangre falsa? → ¿dónde está el traje? (baúl; Cornered Variation) → traje con menta → quiebre de Rosa (`tristeza`, falta la caja de música) → Penna
-   retira la acusación. Guardado `actacero_caso3_v1`.
+   retira la acusación. Guardado `actacero_caso3_v2`.
    **Arte del Caso 3 v2 (hojas «con más cuerpo» del dueño, `arte-original/caso3/<quien>-v2.png`, 4×4 sobre verde):** `BOCA=entero FACE=1 hoja.py` con escala pio .40, atilio .385, telmo .365, rosa .355, estrella .435 (la y calza la cabeza con el `base.png` anterior). Caras nuevas: Pío `escucha`/`molesto`, Atilio `nariz`/`anota`, Telmo `lentes`/`risa`. Las animaciones viejas de Estrella (abanico, beso) se borraron: las poses caen en `base`/`guino`. Lo de abajo es la versión anterior.
    **Arte del Caso 3** (`arte-original/caso3/`): Telmo, Pío y Atilio venían sobre blanco: `python3 herramientas/blanco_a_verde.py <hoja> 4x3 <salida>`
    y luego `BOCA=entero FACE=1 hoja.py` (telmo .34 y 18, pio .34 y 18, atilio .33 y 21; Rosa: `rosa.png` 4x4 .32 128 34 "base:1/2,risa:3/4,secreto:5/6,queque:7/8,enojo:9/10,miedo:11/12,triste:13/14,firme:15/16"; emociones en `AMAP.rosa`: smile, laugh, sly, queque, angry, shock, down, serious). Estrella venía en cuadros sueltos con fondo transparente:
