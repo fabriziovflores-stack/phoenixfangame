@@ -239,12 +239,12 @@ const INV = {
                {who:"eduardo",mood:"shock",text:"¡Valdivia! ¡El de la lucha libre y el de la casona!"},
                {who:"eduardo",mood:"smile",text:"Edu Estuardo. Otra vez juntos. A este paso me va a tener que invitar a su matrimonio."}],
         examine:[
-          {id:"sepulcro", t:"El sepulcro", area:[88,88,84,44], lines:[
+          {id:"sepulcro", t:"El sepulcro", area:[88,88,84,38], lines:[
             {who:"ines",mood:"think",text:"(Un sepulcro de cartón piedra con flores y velas. Arriba durmió Tuyeta todo el último acto.)"}]},
-          {id:"marca", t:"La marca de tiza", area:[96,130,64,20], lines:[
+          {id:"marca", t:"La marca de tiza", area:[72,127,112,9], lines:[
             {who:"ines",mood:"think",text:"(La silueta de Romío en tiza, al pie del sepulcro. La cabeza, hacia el público. Los pies, hacia el sepulcro.)"},
             {who:"ines",mood:"think",flag:"vio_marca",text:"(Justo delante de la cabeza, una tapa cuadrada en el piso. Y más allá, al borde, la concha.)"}]},
-          {id:"concha1", t:"La concha", area:[112,134,32,20], lines:[
+          {id:"concha1", t:"La concha", area:[112,136,32,16], lines:[
             {who:"ines",mood:"think",text:"(Una concha de madera al borde del escenario, a ras de las tablas. Adentro, una lucecita.)"}]},
           {id:"luces", t:"La luz azul", area:[90,0,80,50], lines:[
             {who:"ines",mood:"think",text:"(Un foco que alumbra el sepulcro y nada más. El resto del escenario queda en penumbra.)"}]},
