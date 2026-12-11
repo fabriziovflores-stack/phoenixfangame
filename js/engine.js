@@ -408,8 +408,13 @@ const CMD = {
      de la misma imagen que se turnan (cuadroMs, por defecto 250; cuadrosUna:true = se queda en la última). Si la imagen es la misma que la frase anterior, la animación sigue sin cortarse (y hereda camara/niebla/haz). */
   cine(st,done){
     const tok=CINE.tok=(CINE.tok||0)+1;
-    const carga=src=>new Promise(r=>{ if(!src) return r(null); const im=new Image(); im.onload=()=>r(im);
-      im.onerror=()=>{ if(im.src.includes("/assets/hd/")) im.src=src; else r(null); }; im.src=hdSrc(src); });
+    /* Si una imagen no llega (celular con mala señal: en un iPhone quedó esperando para siempre), a los 4 s se pide de nuevo
+       y a los 9 s se sigue sin ella: la cinemática nunca deja el juego trabado. */
+    const carga=src=>new Promise(r=>{ if(!src) return r(null); let listo=false; const fin=v=>{ if(!listo){ listo=true; r(v); } };
+      const im=new Image(); im.onload=()=>fin(im);
+      im.onerror=()=>{ if(im.src.includes("/assets/hd/")) im.src=src; else fin(null); }; im.src=hdSrc(src);
+      setTimeout(()=>{ if(listo) return; const im2=new Image(); im2.onload=()=>fin(im2); im2.onerror=()=>{}; im2.src=src+(src.includes("?")?"&":"?")+"r="+Date.now(); }, 4000);
+      setTimeout(()=>fin(null), 9000); });
     const nAn=(st.anims||[]).length;
     Promise.all([carga(st.img)].concat((st.anims||[]).map(a=>carga(a.src)),(st.cuadros||[]).map(carga))).then(([im,...rs])=>{
       const sp=rs.slice(0,nAn), cq=rs.slice(nAn).filter(Boolean);
