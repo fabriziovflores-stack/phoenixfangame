@@ -67,7 +67,7 @@ const PROFILES = [
   {id:"toro",     who:"toro",     name:"«El Toro» Rubén Bustos", desc:"La víctima. 49 años. Campeón y dueño de la liga."},
 ];
 
-/* Fallas interviene solo donde el guion lo dice (fiscal:false en cada testimonio). */
+/* Fallas interviene solo donde el guion lo dice (fiscal:[...] en la declaración); FISCAL_PRESS vacío. */
 const FISCAL_PRESS = [];
 
 const WRONG = [
@@ -86,14 +86,16 @@ const WRONG = [
 /* ---------- T-1: la herida contra la placa (sirve la autopsia o el cinturón) ---------- */
 const T1_OK = [
   {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡Ese cinturón no pudo causar la herida!"},
-  {who:"ines",pose:"papel",show:"autopsia",text:"La herida es [r]circular, de cuatro centímetros[/r]. Sin bordes rectos."},
-  {who:"ines",pose:"papel",show:"cinturon",text:"Y la placa del cinturón es [r]rectangular, con esquinas[/r]."},
-  {who:"ines",pose:"point",text:"Si le hubieran pegado con esto, la herida tendría bordes rectos."},
-  {who:"tito",mood:"shock",anim:"hit",text:"¡Ay! Bueno..."},
-  {who:"tito",mood:"sweat",text:"Yo vi el cinturón en su mano, m'hijo. Lo demás... lo junté yo en la cabeza. Con el susto."},
+  {who:"fallas",mood:"laugh",text:"¿Ah, no? Tiene la sangre de la víctima, joven."},
+  {who:"ines",pose:"papel",show:"autopsia",text:"La autopsia: una herida [r]redonda, de cuatro centímetros[/r]."},
+  {who:"ines",pose:"papel",show:"cinturon",text:"Y esta placa es [r]rectangular[/r]. Con esquinas."},
+  {who:"jueza",mood:"confused",text:"¿Y eso qué significa, abogado?"},
+  {who:"ines",pose:"point",text:"¡Que una placa con esquinas deja una herida con esquinas!"},
+  {who:"tito",mood:"shock",anim:"hit",text:"¡Ay! B-bueno..."},
+  {who:"tito",mood:"sweat",text:"Yo vi el cinturón en su mano, m'hijo. Lo demás... lo junté yo en la cabeza."},
   {who:"fallas",mood:"serious",text:"¿Y la sangre en la placa, Valdivia?"},
-  {who:"ines",mood:"serious",text:"El cinturón cayó al suelo junto a él. Tiene su sangre porque estaba ahí, no porque lo golpeara."},
-  {who:"jueza",mood:"serious",read:["cinturon","No es el arma: su placa no coincide con la herida."],text:"Se deja constancia: el testigo no vio el golpe y el cinturón no causó la herida."},
+  {who:"ines",mood:"serious",text:"Se cayó junto al cuerpo. Se manchó ahí. No le pegó a nadie."},
+  {who:"jueza",mood:"serious",read:["cinturon","No es el arma: su placa no coincide con la herida."],text:"Se deja constancia: el testigo no vio el golpe. Y el cinturón no es el arma."},
   {who:"chispita",pos:"estrado",pose:"rayo",text:"¡Rayo que no—!"},
   {who:"jueza",mood:"serious",text:"Acusado."},
   {who:"chispita",pos:"estrado",mood:"sweat",text:"Perdón."},
@@ -124,8 +126,9 @@ const T4_OK = [
 
 const CROSS = {
   t1: {
-    who:"tito", title:"Lo que vi en el intermedio", music:"interrogatorio", fiscal:false,
-    loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(Justo... ¿Vio el golpe, o vio el cinturón? Fíjate en la forma de las cosas.)"}],
+    who:"tito", title:"Lo que vi en el intermedio", music:"interrogatorio",
+    loopHint:[{who:"ines",mood:"think",text:"(Dice que vio el golpe. ¿Lo vio de verdad... o vio otra cosa?)"},
+              {who:"chayo",pos:"defensa",mood:"think",text:"(Y la autopsia describe la herida, Justo. ¿Calza con lo que él dice?)"}],
     statements:[
       {id:"a", text:"En el intermedio fui al baño. El que queda al lado del camarín grande.",
        press:[{who:"ines",text:"¿Fue solo al baño?"},
@@ -138,6 +141,7 @@ const CROSS = {
       {id:"c", mood:"sad", text:"Me asomé a la puerta y vi al cabro pegarle al Toro con el cinturón.",
        press:[{who:"ines",text:"¿Vio el golpe?"},
               {who:"tito",mood:"sad",text:"Lo vi con el cinturón arriba, así, con las dos manos. Y el Toro en el suelo."},
+              {who:"fallas",pose:"alto",text:"Cinturón en alto, el Toro en el suelo. No hace falta ver la película entera, Valdivia."},
               {who:"ines",mood:"think",text:"(¿Lo vio golpear, o lo vio con el cinturón en la mano?)"}],
        contra:["autopsia","cinturon"], contraLines:T1_OK},
       {id:"d", text:"El Toro quedó al lado de la banca. No se movió más.",
@@ -149,8 +153,8 @@ const CROSS = {
     ]
   },
   t2: {
-    who:"tito", title:"La Clotilde", music:"allegro", fiscal:false,
-    loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(La campanada de las diez y media... Dijiste que sonó rara. Y yo la fotografié. Mírala en grande.)"}],
+    who:"tito", title:"La Clotilde", music:"allegro",
+    loopHint:[{who:"ines",mood:"think",text:"(«Todas las campanadas». ¿Todas? Esa noche hubo una que sonó distinta...)"}],
     statements:[
       {id:"a", mood:"smile", text:"Treinta y un años con la Clotilde y con mi martillito de bronce. Me lo regaló el papá del Toro.",
        press:[{who:"ines",text:"¿Cómo es el martillo?"},
@@ -169,13 +173,16 @@ const CROSS = {
        contra:"fotochayo",
        contraLines:[
         {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡Esa campanada no la tocó con su martillo!"},
-        {who:"ines",pose:"papel",show:"fotochayo",text:"A las 21:30 usted toca la Clotilde con su martillo de bronce."},
+        {who:"tito",mood:"proud",text:"¿Cómo que no? ¡Si la Clotilde y yo...!"},
+        {who:"ines",pose:"papel",show:"fotochayo",text:"21:30. Usted toca la Clotilde con su martillo de bronce."},
         {who:"ines",pose:"papel",sfx:"badum",text:"Y a las [r]22:31[/r]... con una [r]llave inglesa[/r]."},
         {who:"tito",mood:"shock",anim:"hit",sfx:"murmullo",text:"...!"},
-        {who:"tito",mood:"sweat",text:"Eso... eso es que... se me perdió. En el intermedio. Lo andaba buscando."},
+        {who:"fallas",mood:"sweat",text:"¿Una llave inglesa? ¿En la campana?"},
+        {who:"tito",mood:"sweat",text:"Es que... se me perdió. En el intermedio. L-lo andaba buscando."},
         {who:"ines",pose:"point",text:"Su martillo tiene la cabeza redonda. ¿De qué tamaño, Don Tito?"},
         {who:"tito",mood:"sad",wait:600,text:"..."},
         {who:"ines",pose:"papel",show:"autopsia",read:["fotochayo","El martillo de la campana desapareció durante el intermedio."],text:"La herida mide [r]cuatro centímetros[/r]. Y es redonda."},
+        {who:"jueza",mood:"shock",text:"¡¿Cuatro centímetros?!"},
        ]},
       {id:"d", text:"Después me quedé en mi silla, al lado de la Clotilde, hasta que llegó Carabineros.",
        press:[{who:"ines",text:"¿No se movió de ahí?"},
@@ -183,8 +190,8 @@ const CROSS = {
     ]
   },
   t3: {
-    who:"tito", title:"El Toro era mi amigo", music:"tristeza", fiscal:false,
-    loopHint:[{who:"chayo",pos:"defensa",mood:"worried",text:"(Justo. El cinturón tiene algo atrás. Dice la ficha. ¿Lo miraste en grande?)"}],
+    who:"tito", title:"El Toro era mi amigo", music:"tristeza",
+    loopHint:[{who:"ines",mood:"think",text:"(«Nunca fui luchador». Mi tata hablaba de un tal Badajo... ¿Dónde vi ese nombre?)"}],
     statements:[
       {id:"a", mood:"sad", text:"Al Rubén lo conozco desde que era un cabro de diez años, colgado de las cuerdas.",
        press:[{who:"ines",text:"¿Y quién le enseñó a luchar?"},
@@ -192,7 +199,8 @@ const CROSS = {
       {id:"b", text:"Yo nunca fui luchador, Su Señoría m'hija. Siempre fui el de la campana.",
        press:[{who:"ines",text:"Chispita dice que usted le enseñó a caer."},
               {who:"tito",mood:"sweat",text:"De palabra nomás, desde la silla. Treinta años mirando, uno aprende."},
-              {who:"chispita",pos:"estrado",mood:"down",text:"(Pero me corrigió los pies. Con la mano. Como si...)"}],
+              {who:"chispita",pos:"estrado",mood:"down",text:"(Pero me corrigió los pies. Con la mano. Como si...)"},
+              {who:"fallas",pose:"cuff",text:"Un campanero que sabe de caídas. Qué sorpresa. ¿Seguimos?"}],
        contra:"cinturon", contraLines:T3_OK},
       {id:"c", mood:"sad", text:"Nunca tuve una razón para hacerle daño. Él mandaba y yo tocaba.",
        press:[{who:"ines",text:"¿Ninguna razón? ¿Nunca discutieron?"},
@@ -203,8 +211,8 @@ const CROSS = {
     ]
   },
   t4: {
-    who:"tito", title:"El intermedio", music:"allegro", fiscal:false,
-    loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(¿Que no entró? Si entró, algo suyo tuvo que quedar adentro. ¿Qué hay en la escena?)"}],
+    who:"tito", title:"El intermedio", music:"allegro",
+    loopHint:[{who:"ines",mood:"think",text:"(«Al camarín no entré». Si hubiera entrado... algo suyo habría quedado adentro.)"}],
     statements:[
       {id:"a", text:"Fui al baño con mi termo. A mi edad, el café va conmigo a todas partes.",
        press:[{who:"ines",text:"¿Al baño, con el termo?"},
@@ -212,7 +220,8 @@ const CROSS = {
               {who:"jueza",mood:"confused",text:"(...)"}]},
       {id:"b", text:"Al camarín no entré. Me asomé desde la puerta, nomás.",
        press:[{who:"ines",text:"¿Seguro que no entró?"},
-              {who:"tito",mood:"sweat",text:"Con esta rodilla, ¿para qué voy a entrar donde no me llaman?"}],
+              {who:"tito",mood:"sweat",text:"Con esta rodilla, ¿para qué voy a entrar donde no me llaman?"},
+              {who:"fallas",mood:"serious",text:"El testigo ya respondió, Valdivia. No entró. Siguiente."}],
        contra:"escena", contraLines:T4_OK},
       {id:"c", mood:"sad", text:"Esa noche ni hablé con el Rubén. Hacía años que casi no hablábamos.",
        press:[{who:"ines",text:"¿Desde cuándo?"},
@@ -391,9 +400,12 @@ const SCRIPT = [
   {who:"fallas",mood:"serious",evidence:"escena",text:"Esta es la escena, tal como la encontró Carabineros."},
   {who:"fallas",mood:"serious",evidence:"plano",text:"Y este, el plano del gimnasio."},
   {who:"fallas",pose:"point",evidence:"cinturon",text:"A las 22:25, el acusado fue encontrado sobre el cuerpo con este cinturón en la mano."},
+  {who:"chispita",pos:"estrado",mood:"cry",text:"¡Yo solo lo levanté!"},
+  {who:"jueza",mood:"serious",text:"Silencio, acusado."},
   {who:"fallas",pose:"point",text:"Sangre de la víctima en la placa. Huellas del acusado en la correa."},
   {who:"fallas",text:"Esa misma noche, la víctima lo despreció delante del público. Y el acusado no tiene coartada para el intermedio."},
   {who:"fallas",pose:"point",text:"Además, un testigo lo vio."},
+  {who:"ines",mood:"sweat",anim:"hit",text:"(¡¿Un testigo?!)"},
   {who:"fallas",pose:"lentes",text:"He visto cien casos así, joven. Todos terminan igual."},
   {who:"ines",mood:"think",text:"(Arma, motivo, oportunidad y un testigo. Lo dijo todo en treinta segundos.)"},
   {who:"fallas",text:"Llamo a Héctor Badajo."},
@@ -422,7 +434,7 @@ const SCRIPT = [
   {who:"fallas",pose:"point",text:"Eso significa que hay otra arma. Y que alguien la hizo desaparecer."},
   {who:"fallas",pose:"point",text:"El acusado estuvo solo desde las diez hasta las diez y veinticinco."},
   {who:"fallas",pose:"point",text:"Veinticinco minutos para esconder un objeto en un gimnasio lleno de rincones."},
-  {cmd:"choice", who:"jueza", mood:"serious", text:"Abogado. ¿Puede decir dónde estuvo su cliente entre las diez y las diez y veinticinco?",
+  {cmd:"choice", who:"fallas", pose:"point", text:"Dígame, Valdivia. ¿Dónde estuvo su cliente entre las diez y las diez y veinticinco?",
    options:[
     {t:"Estaba en la ducha. Hay testigos.", w:[
       {who:"fallas",mood:"disdain",text:"¿Testigos? Su cliente declaró que estaba solo. Está en la primera hoja de la carpeta, Valdivia. La primera."},
@@ -458,7 +470,7 @@ const SCRIPT = [
   {cmd:"music", track:"suspenso"},
   {who:"fallas",pose:"alto",text:"Joven, joven. Un martillo perdido no es un arma. En doce años he visto perderse cosas más grandes que un martillo."},
   {who:"fallas",pose:"point",text:"Se le perdió en el intermedio. Cualquiera pudo encontrarlo. El acusado incluido."},
-  {cmd:"choice", who:"jueza", mood:"serious", text:"Abogado. Según lo declarado, ¿quién pudo tener ese martillo durante el intermedio?",
+  {cmd:"choice", who:"fallas", pose:"dedo", text:"A ver, Valdivia. Según lo declarado, ¿quién pudo tener ese martillo en el intermedio?",
    options:[
     {t:"Cualquiera: se le pudo caer en el pasillo.", w:[
       {who:"tito",mood:"proud",text:"¿Caérseme? ¡Si tiene presilla y botón, m'hijo!"},
@@ -472,8 +484,9 @@ const SCRIPT = [
     {t:"Solo el testigo: el martillo va abrochado en su delantal.", ok:true},
    ],
    ok:[
-    {who:"ines",pose:"slam",anim:"slam",text:"El testigo lo declaró hace un minuto: el martillo [r]va en su delantal y nadie más lo toca[/r]. Ni al baño lo suelta."},
-    {who:"ines",pose:"point",text:"Con presilla y botón: no se cae solo. Si ese martillo dejó el delantal en el intermedio, [r]él lo sacó[/r]."},
+    {who:"ines",pose:"slam",anim:"slam",text:"Él mismo lo dijo: [r]nadie más lo toca[/r]. Ni al baño lo suelta."},
+    {who:"tito",mood:"sweat",text:"¡E-eso es...!"},
+    {who:"ines",pose:"point",text:"Con presilla y botón no se cae solo. Si salió del delantal, [r]usted lo sacó[/r]."},
     {who:"tito",mood:"sweat",wait:600,text:"..."},
    ]},
   {who:"fallas",mood:"serious",wait:500,text:"...Concedo el punto. Solo el testigo pudo tener ese martillo. Por ahora."},
@@ -481,7 +494,7 @@ const SCRIPT = [
   {who:"fallas",pose:"alto",text:"Carabineros dio vuelta el camarín, el pasillo y el baño esa misma noche. Nada."},
 
   // ===== C-5 · SEÑALAR =====
-  {who:"jueza",mood:"serious",text:"Abogado. Indique en el plano dónde debería buscarse."},
+  {who:"fallas",pose:"dedo",text:"¿Dónde está, entonces? Indíquelo en el plano, joven. Si puede."},
   {cmd:"senalar", img:"assets/pruebas/plano-gimnasio-grande.png", area:[160,120,50,30],
    ayuda:"Toca en el plano (pantalla de arriba) el lugar donde debería buscarse el martillo.",
    zonas:[
@@ -493,10 +506,12 @@ const SCRIPT = [
    ],
    wrong:[{who:"jueza",mood:"serious",text:"Indique un lugar concreto, abogado. ¿Dónde pudo dejarlo el testigo sin que nadie lo viera?"}]},
   {who:"ines",pose:"slam",anim:"slam",music:null,cut:true,text:"¡Debajo del ring! ¡Junto a la Clotilde!"},
-  {who:"ines",pose:"papel",music:"persecucion",text:"Después del intermedio, el testigo se quedó en su silla. Lo dijo él."},
-  {who:"ines",pose:"papel",text:"No podía pasearse por el gimnasio con el martillo. Tenía que dejarlo al alcance de la mano."},
-  {who:"ines",pose:"papel",text:"El faldón del ring llega al suelo. Y bajo el faldón, junto a su silla, está la caja de herramientas."},
-  {who:"ines",pose:"point",text:"A las 22:31 tocó la campana con una llave inglesa. ¿De dónde la sacó? De esa caja. Y al lado de la llave..."},
+  {who:"fallas",mood:"laugh",music:"persecucion",text:"¿Debajo del ring? ¿Y por qué ahí, si se puede saber?"},
+  {who:"ines",pose:"papel",text:"Después del intermedio, él no se movió de su silla. Lo dijo él."},
+  {who:"ines",pose:"papel",text:"El martillo tenía que quedar al alcance de la mano. Y donde nadie lo viera."},
+  {who:"tito",mood:"sweat",wait:300,text:"..."},
+  {who:"ines",pose:"papel",text:"El faldón llega al suelo. Y debajo, junto a su silla, está la caja de herramientas."},
+  {who:"ines",pose:"point",text:"A las 22:31 sacó de esa caja una llave inglesa. Y al lado de la llave..."},
   {who:"tito",mood:"shock",anim:"hit",text:"..."},
   {who:"jueza",mood:"gavel",text:"Se ordena revisar bajo el ring. Receso de veinte minutos."},
   {cmd:"gavel"},
@@ -528,8 +543,8 @@ const SCRIPT = [
 
   // ===== C-7 · EL INTERMEDIO =====
   {cmd:"cross", ref:"t4"},
-  {cmd:"present", who:"jueza", mood:"serious", tab:"pruebas", answer:"fotochayo", music:null,
-   text:"La pregunta del fiscal es justa. Abogado: ¿puede demostrar que esa taza es del testigo?",
+  {cmd:"present", who:"fallas", pose:"alto", tab:"pruebas", answer:"fotochayo", music:null,
+   text:"¿Esa taza es del testigo? Demuéstrelo, Valdivia. Si puede.",
    prompt:"Presenta la prueba que une esa taza roja con Don Tito.",
    wrong:[{who:"fallas",mood:"disdain",text:"¿Eso es lo que une la taza con el testigo? Yo veo vajilla, Valdivia. Vajilla y nervios."},
           {who:"jueza",mood:"disappoint",damage:true,text:"Eso no responde la pregunta, abogado."}],
@@ -539,7 +554,9 @@ const SCRIPT = [
        {who:"ines",pose:"papel",show:"fotochayo",text:"Foto 1, a las 21:30: en la mesa, el termo del testigo. [r]Y su taza roja al lado[/r]."},
        {who:"ines",pose:"papel",text:"Foto 2, a las 22:31: el mismo termo, [r]destapado[/r]. La taza ya no está."},
        {who:"tito",mood:"shock",anim:"hit",text:"¡...!"},
-       {who:"ines",pose:"point",text:"Entre una foto y la otra, esa taza viajó de su mesa al camarín. Y usted solo dejó su mesa en el intermedio."},
+       {who:"ines",pose:"point",text:"Entre una foto y la otra, esa taza viajó de su mesa al camarín."},
+       {who:"tito",mood:"sweat",text:"¡Y-yo no...!"},
+       {who:"ines",pose:"point",text:"¡Y usted solo dejó su mesa en el intermedio!"},
        {who:"fallas",mood:"golpeado",anim:"hit",text:"¡N-no puede ser...!"},
        {who:"ines",pos:"rayos",zoom:true,pose:"point",text:"Usted entró a ese camarín con café, Don Tito. Y salió sin su taza. ¡Y sin su martillo!"},
        {who:"tito",mood:"cry",anim:"tremble",shake:true,text:"¡Aaah...!"}]},
@@ -555,12 +572,12 @@ const SCRIPT = [
   {who:"chispita",pos:"estrado",mood:"cry",text:"¿Don Justo...?"},
   {who:"ines",mood:"sweat",anim:"tremble",text:"(Tiene sentido. De pie, el Toro le saca más de treinta centímetros...)"},
   {who:"ines",mood:"sweat",text:"(¿De pie?)"},
-  {cmd:"present", who:"jueza", mood:"serious", tab:"pruebas", answer:"escena", music:null,
-   text:"Abogado. Si fue el testigo, ¿cómo alcanzó la nuca de un hombre de uno noventa y dos?",
+  {cmd:"present", who:"tito", mood:"proud", tab:"pruebas", answer:"escena", music:null,
+   text:"¡A ver, m'hijo! ¿Cómo le pego yo en la nuca a un hombre de uno noventa y dos? ¡Demuéstrelo!",
    prompt:"Presenta la prueba que muestra cómo estaba el Toro cuando lo golpearon.",
    wrong:[{who:"fallas",mood:"disdain",text:"Eso no le baja la cabeza a nadie, Valdivia."},
           {who:"jueza",mood:"disappoint",damage:true,text:"No responde la pregunta, abogado."},
-          {who:"chayo",pos:"defensa",mood:"worried",text:"(Justo... ¿el Toro estaba de pie? Mira la foto de la escena en grande. Mírale los pies.)"}],
+          {who:"ines",mood:"sweat",text:"(¿Y si el Toro no estaba de pie? ¿Qué estaba haciendo cuando lo golpearon?)"}],
    ok:[{who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡El Toro no estaba de pie!"},
        {who:"fallas",mood:"disdain",text:"¿Ah, no? En esa foto está tirado en el suelo, Valdivia. Como todos los muertos."},
        {who:"jueza",mood:"think",text:"No le entiendo muy bien, abogado. Yo veo a un hombre en el suelo."},
@@ -572,12 +589,13 @@ const SCRIPT = [
           {area:[34,145,24,20], wrong:[{who:"fallas",mood:"smug",text:"La taza otra vez. Ya nos quedó claro que el testigo es descuidado con la loza."},
                                        {who:"ines",mood:"sweat",text:"(La taza ya hizo su parte. Lo que importa ahora es cómo estaba el Toro.)"}]}],
    wrong:[{who:"jueza",mood:"disappoint",damage:true,text:"Ahí no veo nada que me diga cómo estaba la víctima, abogado."},
-          {who:"chayo",pos:"defensa",mood:"worried",text:"(Justo... mírale los pies.)"}]},
+          {who:"ines",mood:"sweat",text:"(¿Qué estaba haciendo el Toro antes de la pelea estelar?)"}]},
   {who:"ines",pose:"point",music:"verdad",text:"Aquí, Su Señoría. [r]La bota derecha, con los cordones a medio pasar[/r]. La izquierda, bien amarrada."},
   {who:"fallas",mood:"disdain",text:"Los cordones se sueltan al caer, Valdivia. Cualquier luchador lo sabe."},
   {who:"ines",pose:"point",text:"Se desamarran, fiscal. No se salen solos de los ojales. Esa bota [r]nunca se terminó de amarrar[/r]."},
   {who:"ines",pose:"point",text:"El Toro se la estaba amarrando cuando lo golpearon. Y nadie se amarra una bota en medio de una llave."},
   {who:"ines",pose:"point",text:"Estaba sentado en la banca, agachado, con la cabeza hacia adelante."},
+  {who:"jueza",mood:"think",text:"Sentado... y agachado."},
   {who:"ines",pose:"point",text:"Así, su nuca queda más abajo que la mano de un hombre de pie. Aunque mida uno sesenta. Aunque cojee."},
   {who:"fallas",mood:"golpeado",anim:"hit",text:"..."},
   {who:"fallas",mood:"sweat",wait:600,text:"...De arriba hacia abajo. Sí. Así también calza."},
@@ -588,12 +606,12 @@ const SCRIPT = [
   {who:"tito",mood:"sweat",text:"¡Un café no es un crimen! Se lo llevo a todos los cabros. Pregúntele a cualquiera."},
   {who:"fallas",mood:"serious",text:"Tiene razón en eso, Su Señoría. La defensa probó dónde estaba la taza. No por qué."},
   {who:"fallas",mood:"glare",text:"Sin un motivo, esto es un viejo con un café. No un asesino."},
-  {cmd:"present", who:"jueza", mood:"serious", tab:"pruebas", answer:"cinturon",
-   text:"El fiscal tiene un punto, abogado. ¿Por qué ese café, esa noche? ¿Qué tenía de distinto el 2 de noviembre?",
+  {cmd:"present", who:"fallas", mood:"glare", tab:"pruebas", answer:"cinturon",
+   text:"¿Por qué ese café, Valdivia? ¿Por qué esa noche y no otra? Pruébelo.",
    prompt:"Presenta la prueba que muestra qué significaba esa noche para Don Tito.",
    wrong:[{who:"fallas",mood:"disdain",text:"Eso ya lo vimos, Valdivia. Le pregunté por qué esa noche."},
           {who:"jueza",mood:"disappoint",damage:true,text:"Eso no responde por qué, abogado."},
-          {who:"chayo",pos:"defensa",mood:"worried",text:"(Justo... ¿qué pasó otro 2 de noviembre? Lo leíste en voz alta.)"}],
+          {who:"ines",mood:"sweat",text:"(¿Qué fecha era esa noche? ¿Pasó algo más en esa misma fecha?)"}],
    ok:[{who:"ines",bubble:"objecion",pose:"point",text:"¡Porque esa noche era un aniversario, Su Señoría!"},
        {who:"ines",pose:"papel",show:"cinturon",text:"El reverso del cinturón. [r]«El Badajo», campeón hasta el 2 de noviembre de 1999[/r]."},
        {who:"ines",pose:"papel",text:"Esa noche el Toro le quebró la rodilla y se quedó con este cinturón."},
@@ -679,7 +697,7 @@ const SCRIPT = [
   {cmd:"end"},
 ];
 
-return {titulo:"Caída final", numero:1, guardado:6,
+return {titulo:"Caída final", numero:1, guardado:7,
   intro:"Noche de lucha libre en un gimnasio de barrio. En el intermedio, la estrella de la liga aparece muerta. Y un novato con el cinturón en la mano.",
   FISCAL:"fallas", CHARS, EVIDENCE, EV0, EVIMG, EVX, PROFILES, WRONG, FISCAL_PRESS, CROSS, OBJ_REASONS, DIRECT, DIRECT_LINES, SCRIPT,
   BGLABELS:{}};
