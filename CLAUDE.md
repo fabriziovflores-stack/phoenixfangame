@@ -241,12 +241,12 @@ una respuesta equivocada y la derrota) con un navegador automatizado y confirmar
    el montacargas al sepulcro hueco y bailó él con su traje y máscara del 86; la cápsula nueva de Atilio (betarraga y menta, mancha una semana) le reventó en el pecho.
    **Penna nunca cambia de acusado** (siempre Estrella; después, «con un cómplice»): la sospecha sobre otros la levantan la defensa, los testigos y el jugador.
    Día 1 (locutorio → entrada/Telmo → platea/Chayo → escenario/Estuardo y Atilio → concha/Pío, sala verde/Rosa → fiscalía) · Día 2: Estuardo `e1` (fotos: la cápsula
-   revienta; paramédico: sangre seca) → elección «el muerto no recibió la daga» → autopsia (21:55–22:10) → Penna: lo mató antes y un cómplice bailó → Rosa `r1`
+   revienta) y `e1b` (paramédico: sangre seca) → elección «el muerto no recibió la daga» → autopsia (21:55–22:10) → Penna: lo mató antes y un cómplice bailó → Rosa `r1`
    (grabación: el grito no era para Estrella; contestó una voz grave) → señalar el sepulcro en el plano → montacargas → se suspende · Día 3 (escenario/Atilio:
    montacargas → foso/Estuardo: catre, traje bajo el catre → concha/Pío: silencio traje → cuaderno = hoja del 12 → archivo/Telmo: cuaderno de dirección; camarín de Fausto:
    libreto; sala verde/Rosa → locutorio: naftalina y la foto del flash) · Día 4: Atilio `a1` (vanidad: «el traje me queda» → traje o perfil) → Pío `p1` («Yo... pausa»
-   → perfil de Estrella u hoja) → Telmo `t1` (apagón de 20 s; el verso que nadie pudo oír → plano) → presentar daga o traje (la bufanda: mancha rosada) → flash
-   (Estrella en la sala verde mientras bajan Fausto y la bufanda) → «fue el apuntador» → perfil de Pío u hoja → reconstrucción de Justo → quiebre. Guardado `actacero_caso3_v6`.
+   → perfil de Estrella u hoja) → Telmo `t1` (apagón de 20 s) y `t2` (el verso que nadie pudo oír → plano) → presentar daga o traje (la bufanda: mancha rosada) → flash
+   (Estrella en la sala verde mientras bajan Fausto y la bufanda) → «fue el apuntador» → perfil de Pío u hoja → reconstrucción de Justo → quiebre. Guardado `actacero_caso3_v6`. **Pauta del dueño: una sola contradicción por testimonio** (como en Phoenix: el testigo se corrige y da un testimonio nuevo); nada de «todavía no» (`requiere`).
    Pruebas provisorias hechas con código en `herramientas/pruebas_caso3.py` (grabadora, hoja del 12, flash; la daga de 1986 usa el cuchillo). Plano: `herramientas/plano_teatro.py`.
    Pendiente del dueño (arte): quiebre de Telmo (hoy usa el genérico), foto del flash, hoja del 12, daga de 1986, grabadora.
    **Pauta del dueño (como en el Samurái): los testigos se pasan la pelota** — cada contradicción deja una pregunta que el mismo testigo (o al que él señala) responde en un testimonio nuevo; cada acierto tiene su golpe. **Los desafíos los lanza el rival (Penna, el testigo o la culpable), no la jueza.**

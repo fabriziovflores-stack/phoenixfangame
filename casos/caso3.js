@@ -647,17 +647,15 @@ const INV = {
 /* ---------- CONTRAINTERROGATORIOS ---------- */
 const CROSS = {
   /* ===== Día 2 ===== */
-  /* e1 — Estuardo cuenta la versión de la fiscalía sin haber leído su propio informe. Dos golpes: la foto (la cápsula revienta:
-     era la daga de utilería) y la hoja 2 del paramédico (sangre seca, nada de sangre falsa). De ahí sale «el muerto no bailó». */
+  /* e1 — Estuardo cuenta la versión de la fiscalía sin haber leído su propio informe. Cae con la foto: la cápsula revienta, era la daga de utilería. */
   e1: {who:"eduardo", title:"El cambiazo de la daga", music:"interrogatorio",
-    loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(En voz baja) Justo. Mi primera foto marca la hora al segundo. ¿Qué le pasa a Romío en el pecho?"},
-              {who:"chayo",pos:"defensa",mood:"think",ifHidden:"c",text:"(En voz baja) Y el informe del paramédico tiene dos hojas. Él leyó una."}],
+    loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(En voz baja) Justo. Mi primera foto marca la hora al segundo. ¿Qué le pasa a Romío en el pecho?"}],
     statements:[
       {id:"a", mood:"smile", text:"Mire, Valdivia, esto es fácil. 22:41. Trescientas personas ven a Tuyeta clavarle la daga a Romío.",
        press:[{who:"ines",text:"¿Usted estaba en la función?"},
               {who:"eduardo",mood:"write",text:"No. Pero tengo trescientos testigos y un programa. Me sobra."}]},
       {id:"b", mood:"serious", text:"Antes de salir a escena, el acusado cambió la daga de utilería por la de 1986. La de acero.",
-       contra:"fotos", sigue:true, revela:["c"],
+       contra:"fotos",
        press:[{who:"ines",text:"¿Cómo sabe que la cambió?"},
               {who:"eduardo",mood:"smile",text:"Porque la de 1986 tiene sangre. Y la de utilería no corta ni un queque. Lo probé. Con un queque."}],
        contraLines:[
@@ -665,14 +663,21 @@ const CROSS = {
         {who:"ines",pose:"papel",show:"fotos",text:"Foto 1, 22:41:03. La daga entra en el pecho de Romío... y revienta una mancha roja."},
         {who:"ines",pose:"point",text:"¡Es la cápsula de sangre falsa! Solo la daga de utilería tiene cápsula. ¡Tuyeta usó la de utilería!"},
         {who:"atilio",voz:true,name:"Atilio",text:"¡Mi cápsula! ¡Betarraga y menta! ¡Revisada a las ocho!"},
-        {who:"eduardo",mood:"sweat",text:"B-bueno... entonces no la cambió antes. ¡La cambió después! ¡En el apagón!"},
-        {who:"fiscal",pos:"fiscalia",pose:"cafe",text:"Que se agregue, investigador. Y esta vez, despacio."}]},
-      {id:"c", hidden:true, mood:"serious", text:"En el apagón sacó la de 1986, que tenía escondida en el sepulcro hueco. Y lo remató. Por eso estaba adentro.",
+        {who:"eduardo",mood:"sweat",text:"B-bueno... entonces no la cambió antes. ¡La cambió después! ¡En el apagón!"}]},
+      {id:"e", mood:"normal", text:"Y cuando subió el telón, el acusado dijo «lo maté». Llorando. Lo anoté con letra clarita.",
+       press:[{who:"ines",text:"Lo dijo convencido de que la daga de utilería había fallado."},
+              {who:"eduardo",mood:"write",text:"Llorando o no, lo anoté. Uno anota. Leer es otra etapa."}]},
+    ]},
+
+  /* e1b — Estuardo corrige: «la cambió en el apagón». Cae con la hoja 2 del paramédico (sangre seca, nada de sangre falsa). */
+  e1b: {who:"eduardo", title:"El apagón", music:"interrogatorio",
+    loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(En voz baja) El informe del paramédico tiene dos hojas, Justo. Él leyó una."}],
+    statements:[
+      {id:"a", mood:"serious", text:"En el apagón sacó la de 1986, que tenía escondida en el sepulcro hueco. Y lo remató en lo oscuro.",
        press:[{who:"ines",text:"¿Alguien la vio?"},
               {who:"eduardo",mood:"write",text:"Estaba oscuro, Valdivia. Para eso son los apagones. Pero la daga estaba adentro. Eso no lo inventé yo."}]},
-      {id:"d", mood:"smile", text:"Por eso el traje de Romío estaba empapado. Sangre fresca y sangre falsa, todo revuelto. Lo dice el paramédico.",
-       contra:"paramedico", requiere:"b",
-       antes:[{who:"ines",mood:"think",text:"(Todavía no. Primero tengo que saber qué daga usó Tuyeta en escena.)"}],
+      {id:"b", mood:"smile", text:"Por eso el traje de Romío estaba empapado. Sangre fresca y sangre falsa, todo revuelto. Lo dice el paramédico.",
+       contra:"paramedico",
        press:[{who:"ines",text:"¿Eso dice el informe?"},
               {who:"eduardo",mood:"smile",text:"Clarito. Hoja 1: «Una herida en el pecho». Y lo demás se deduce. Soy investigador."}],
        contraLines:[
@@ -682,9 +687,9 @@ const CROSS = {
         {who:"ines",pose:"point",text:"El paramédico llegó a las 22:45. Cuatro minutos después de la daga. ¡Y la sangre ya estaba seca!"},
         {who:"fiscal",pos:"fiscalia",mood:"facepalm",wait:400,text:"..."},
         {who:"jueza",mood:"confused",text:"¿Seca en cuatro minutos? ¿Y sin sangre falsa, si la cápsula reventó en su pecho?"}]},
-      {id:"e", mood:"normal", text:"Y cuando subió el telón, el acusado dijo «lo maté». Llorando. Lo anoté con letra clarita.",
-       press:[{who:"ines",text:"Lo dijo convencido de que la daga de utilería había fallado."},
-              {who:"eduardo",mood:"write",text:"Llorando o no, lo anoté. Uno anota. Leer es otra etapa."}]},
+      {id:"c", mood:"write", text:"Después metió la daga de vuelta al sepulcro y se acostó encima. Como Tuyeta. Ahí la encontré yo.",
+       press:[{who:"ines",text:"¿Y la daga de utilería?"},
+              {who:"eduardo",mood:"smile",text:"Tirada en el escenario, inocente. Como un queque."}]},
     ]},
 
   /* r1 — Rosa, testigo de Penna (de buena fe): oyó a Fausto gritar «¡se acabó!» y cree que le gritaba a Estrella. La grabación de Chayo
@@ -794,25 +799,18 @@ const CROSS = {
         {who:"atilio",voz:true,name:"Atilio",text:"¡Y la mía! ¡Treinta y seis minutos de calambre! ¡No se movió ni un pelo!"}]}},
     ]},
 
-  /* t1 — Telmo exige declarar «para cerrar el telón». Dos golpes: el apagón (fotos/cuaderno de dirección/hoja: 20 s, nadie apretó)
-     y el verso completo que dice haber oído desde la cabina (plano: 20 m; Tuyeta, a 5 cm, oyó «...mía»; libreto: Romío no habla). */
+  /* t1 — Telmo exige declarar «para cerrar el telón». Cae con el apagón: duró 20 s (fotos / cuaderno de dirección / hoja del 12), nadie lo apretó. */
   t1: {who:"telmo", title:"Desde mi cabina", music:"allegro",
-    loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(En voz baja) Cinco segundos de apagón, dice. Mis fotos tienen la hora al segundo, Justo."},
-              {who:"chayo",pos:"defensa",mood:"think",ifHidden:"c2",text:"(En voz baja) Y dice que oyó a Romío. ¿Qué le oyó? Pregúntale."}],
+    loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(En voz baja) Cinco segundos de apagón, dice. Mis fotos tienen la hora al segundo, Justo."}],
     statements:[
       {id:"a", mood:"proud", text:"[Se inclina] Desde las diez y cuarto, en mi cabina. Al fondo de la sala. Con trescientas nucas delante.",
        press:[{who:"ines",text:"¿Alguien lo vio en la cabina?"},
               {who:"telmo",mood:"disdain",text:"Las nucas no miran para atrás, joven. Por eso son nucas."}]},
-      {id:"b", mood:"drama", text:"[Brazo al cielo] Romío bailó como nunca. Por fin entendió mi escena. ¡Así se baila Romío!",
-       press:[{who:"ines",text:"Usted decía que Fausto no ensayaba."},
-              {who:"telmo",mood:"solemn",text:"[Pausa] Esa noche ensayó con el alma. A veces el alma llega tarde. Pero llega."}]},
-      {id:"c", mood:"solemn", text:"La besó. Y le susurró el verso al oído. Como debe ser. Como en el 86.", adds:"c2",
-       press:[{who:"ines",text:"¿Qué verso?"},
-              {who:"telmo",mood:"drama",speed:"drama",text:"[Se lleva la mano al pecho] «Por ti, Tuyeta,[p] hasta la muerte es mía.»"},
-              {who:"telmo",mood:"sad",text:"Lo oí. Clarito. Se me cayó una lágrima en el tablero."},
-              {who:"fiscal",pos:"fiscalia",mood:"think",wait:400,text:"...Que se agregue al testimonio, Su Señoría."}]},
-      {id:"d", mood:"proud", text:"22:41. Daga. Telón. Y apagón: cinco segundos. Lo apreté yo, a mano. Como siempre. Ni uno más.",
-       contra:["fotos","direccion","hoja12"], sigue:true, revela:["e"],
+      {id:"b", mood:"drama", text:"Cada luz de esa escena la manejo yo. A mano. Cuarenta años. El tablero me obedece como un perro viejo.",
+       press:[{who:"ines",text:"¿Y el tablero nuevo?"},
+              {who:"telmo",mood:"disdain",text:"Nuevo, viejo... Un tablero es un tablero, joven. Lo que importa es la mano."}]},
+      {id:"c", mood:"proud", text:"22:41. Daga. Telón. Y apagón: cinco segundos. Lo apreté yo, a mano. Como siempre. Ni uno más.",
+       contra:["fotos","direccion","hoja12"],
        press:[{who:"ines",text:"¿Está seguro de que fueron cinco?"},
               {who:"telmo",mood:"angry",text:"¡Cuarenta años contando! Uno, Romío. Dos, Romío. Tres... ¡Joven, yo soy el reloj de este teatro!"}],
        contraLines:[
@@ -822,13 +820,27 @@ const CROSS = {
         {who:"ines",pose:"point",text:"El apagón duró veinte segundos porque [r]nadie lo apretó[/r]. ¡Esa cabina estaba vacía!"},
         {who:"telmo",mood:"shock",anim:"hit",text:"[El director abre la boca. No sale ninguna acotación.]"},
         {who:"telmo",mood:"sweat",wait:500,text:"[Tose] ...Bueno. Salí un minuto. Un minutito."}]},
-      {id:"e", hidden:true, mood:"shame", text:"Salí un minuto a buscar mi bufanda. Hacía frío en la cabina. Volví y ya había subido el telón.",
+    ]},
+
+  /* t2 — Telmo corrige: salió a buscar su bufanda, pero «lo vio y lo oyó todo». Al presionar el beso recita el verso entero:
+     nadie pudo oírlo desde la cabina (plano: 20 m; Tuyeta, a 5 cm, oyó «...mía»; libreto: Romío no habla). */
+  t2: {who:"telmo", title:"Lo que oí", music:"allegro",
+    loopHint:[{who:"chayo",pos:"defensa",mood:"think",text:"(En voz baja) Dice que oyó a Romío. ¿Qué le oyó? Pregúntale."}],
+    statements:[
+      {id:"a", mood:"shame", text:"Salí un minuto a buscar mi bufanda. Hacía frío en la cabina. Volví y ya había subido el telón.",
        press:[{who:"ines",text:"¿Su bufanda? Si nunca se la saca."},
               {who:"telmo",mood:"sweat",text:"[Se la ajusta hasta la barbilla] Esta es otra. Tengo tres. Iguales."},
               {who:"ines",mood:"think",text:"(Tres bufandas iguales en el cajón del archivo. Sin usar.)"}]},
+      {id:"x", mood:"drama", text:"[Brazo al cielo] Pero antes de salir lo vi todo. Romío bailó como nunca. ¡Así se baila Romío!",
+       press:[{who:"ines",text:"Usted decía que Fausto no ensayaba."},
+              {who:"telmo",mood:"solemn",text:"[Pausa] Esa noche ensayó con el alma. A veces el alma llega tarde. Pero llega."}]},
+      {id:"b", mood:"solemn", text:"La besó. Y le susurró el verso al oído. Como debe ser. Como en el 86.", adds:"c2",
+       press:[{who:"ines",text:"¿Qué verso?"},
+              {who:"telmo",mood:"drama",speed:"drama",text:"[Se lleva la mano al pecho] «Por ti, Tuyeta,[p] hasta la muerte es mía.»"},
+              {who:"telmo",mood:"sad",text:"Lo oí. Clarito. Se me cayó una lágrima en el tablero."},
+              {who:"fiscal",pos:"fiscalia",mood:"think",wait:400,text:"...Que se agregue al testimonio, Su Señoría."}]},
       {id:"c2", hidden:true, mood:"drama", text:"«Por ti, Tuyeta, hasta la muerte es mía». Mi verso. Lo oí clarito desde la cabina.",
-       contra:"plano", requiere:"d",
-       antes:[{who:"ines",mood:"think",text:"(Todavía no. Primero tengo que saber si él estaba en esa cabina.)"}],
+       contra:"plano",
        press:[{who:"ines",text:"¿Clarito? ¿Desde la cabina?"},
               {who:"telmo",mood:"proud",text:"Tengo oído de director, joven. Oigo hasta lo que el actor piensa decir."}],
        contraLines:[
@@ -919,6 +931,9 @@ const SCRIPT = [
   {who:"fiscal",pos:"fiscalia",mood:"disdain",text:"Nadie le preguntó eso."},
   {who:"eduardo",pos:"estrado",mood:"sweat",text:"...Perdón. Le cuento lo que pasó, entonces."},
   {cmd:"cross", ref:"e1"},
+  {who:"fiscal",pos:"fiscalia",pose:"cafe",text:"*sorbo* Bien. La daga de utilería en escena, la de acero en el apagón. Investigador: de nuevo. Despacio."},
+  {who:"eduardo",pos:"estrado",mood:"sweat",text:"S-sí, fiscal. Versión corregida. Esta vez con el apagón."},
+  {cmd:"cross", ref:"e1b"},
   // Penna, competente, plantea la pregunta exacta. La respuesta es del jugador.
   {who:"fiscal",pos:"fiscalia",mood:"think",wait:500,text:"..."},
   {who:"fiscal",pose:"cruzado",text:"Una cápsula que revienta en el pecho de Romío. Y un muerto sin una gota de sangre falsa. Con sangre seca."},
@@ -1056,6 +1071,9 @@ const SCRIPT = [
   {who:"jueza",mood:"serious",text:"Adelante, señor Bambalina. Y le pido que no actúe."},
   {who:"telmo",mood:"proud",text:"[Se ajusta la bufanda] Nunca actúo, Su Señoría. Dirijo."},
   {cmd:"cross", ref:"t1"},
+  {who:"fiscal",pos:"fiscalia",mood:"think",wait:400,text:"La cabina estaba vacía. Bien. ¿Y dónde estaba usted, señor Bambalina?"},
+  {who:"telmo",pos:"estrado",mood:"solemn",text:"[Se ajusta la bufanda] Le cuento, fiscal. Y le cuento lo que oí. Porque oí, Su Señoría. Oí lo más hermoso."},
+  {cmd:"cross", ref:"t2"},
   // Penna, competente: un verso que escribió él y un botón no prueban que bailó.
   {who:"fiscal",pos:"fiscalia",mood:"think",wait:500,text:"..."},
   {who:"fiscal",pose:"cafe",text:"Un verso que escribió él mismo. Un botón que no apretó. *sorbo* Indicios, Valdivia. Buenos. Pero indicios."},
