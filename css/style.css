@@ -400,6 +400,11 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 #stage #sprite[data-cerca="2"]{left:50%}
 #stage.pos-defensa #sprite[data-cerca="2"]{left:39.0625%}
 #stage.pos-fiscalia #sprite[data-cerca="2"]{left:60.9375%}
+/* Justo en el juicio: su dibujo va 28 px más a la izquierda en el lienzo (herramientas/cerca.py, CORRE_JUICIO) para que el brazo al apuntar
+   llegue hasta el borde de la pantalla; aquí se corre lo mismo de vuelta (28/256 = 10.9375 %) */
+#stage #sprite[data-cerca="2"][data-who=ines]{left:60.9375%}
+#stage.pos-defensa #sprite[data-cerca="2"][data-who=ines]{left:50%}
+#stage.pos-fiscalia #sprite[data-cerca="2"][data-who=ines]{left:71.875%}
 
 /* ================= Pantalla de abajo v2 (estilo DS, dibujada con código; el panel anterior sigue en assets/hud/) ================= */
 #botS{--bA:#2c3850;--bB:#1b2234;--crema1:#fbf7ea;--crema2:#d9d0b6;--tinta:#262a36;--rojo1:#f06a3e;--rojo2:#b83418;

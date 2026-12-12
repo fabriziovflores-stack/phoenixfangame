@@ -24,6 +24,9 @@ ALTURA = {"chayo": 40, "barbara": 12, "fiscal": 10, "ines": 20, "eduardo": 18, "
 ALTURA_JUICIO = {"ines": 12, "fiscal": 10, "fallas": 12, "chayo": 22, "tadeo": 28, "chispita": 22}
 MESA = {"ines": 160, "fiscal": 160, "fallas": 160, "chayo": 160, "chispita": 160, "tadeo": 168}   # Tadeo: sus cuadros de la carta suben; así no queda un hueco sobre el mesón del locutorio
 MESA_ESTRADO = 159; ALTURA_ESTRADO = 20
+# Justo en el juicio va dibujado 28 px más a la izquierda en su lienzo y el CSS lo devuelve a su lugar (style.css, «Justo en el juicio»):
+# así el borde del lienzo coincide con el borde de la pantalla y el brazo al apuntar no se corta antes (herramientas/justo_brazo.py)
+CORRE_JUICIO = {"ines": 28}
 ANCHO_MAX = 4096
 CAMBIADOS = {"chayo": ["smug"], "fiscal": ["cross"]}
 # boca de cada personaje en su dibujo chico (y, x), para que al hablar se mueva solo la boca
@@ -70,7 +73,7 @@ for quien, cuadros in sorted(HD.items()):
     else:
         borde = MESA.get(quien, MESA_ESTRADO) + 3
         y_cab = max(ALTURA_JUICIO.get(quien, ALTURA_ESTRADO), round(borde - (bot - top) * ESCALA))
-        px = round(128 - cx * ESCALA)                         # centrado: el CSS lo pone en su puesto
+        px = round(128 - cx * ESCALA) - CORRE_JUICIO.get(quien, 0)   # centrado: el CSS lo pone en su puesto
     dy = y_cab - top * ESCALA
     hoja_src = Image.open(f"assets/hd/atlas/{quien}.png").convert("RGBA") if os.path.exists(f"assets/hd/atlas/{quien}.png") else None
     sueltos = f"assets/hd/personajes/{quien}/"                # cuadros grandes que deja herramientas/hoja.py (sin pasar por la hoja HD)
