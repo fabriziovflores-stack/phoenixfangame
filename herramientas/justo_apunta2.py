@@ -36,6 +36,7 @@ _,s,ox,oy=best
 # hablar = cuadro de boca cerrada + SOLO la mancha de la boca abierta (labios, dientes y lengua), recortada con su forma:
 # nada de cuadrado (se notaba el parche) y el contorno de la cara queda el del cuadro cerrado
 ZONA_BOCA=(54,70,88,108)                                        # y0,y1,x0,x1 donde buscar la boca (pantalla de 256×192)
+CORRE_BOCA=1                                                    # px a la derecha (pedido del dueño)
 def con_boca(P,T,k):
     from scipy import ndimage as nd
     y0,y1,x0,x1=[v*k for v in ZONA_BOCA]
@@ -44,7 +45,8 @@ def con_boca(P,T,k):
     m=lab==(np.argmax(nd.sum(m,lab,range(1,n+1)))+1)             # la mancha más grande = la boca
     m=nd.binary_fill_holes(nd.binary_closing(m,iterations=k))
     m|=nd.binary_dilation(m,iterations=k)&z&(d>40)&(T[...,3]>0)  # el borde de los labios
-    o=P.copy(); o[m]=T[m]; return o
+    dx=CORRE_BOCA*k; T2=np.roll(T,dx,1); m2=np.roll(m,dx,1)&(P[...,3]>0)
+    o=P.copy(); o[m2]=T2[m2]; return o
 if os.environ.get('X2')=='1':                                  # al doble, mismo encuadre
     D=os.environ['OUT']; os.makedirs(D,exist_ok=True)
     def colocar2(cell):
