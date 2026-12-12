@@ -33,11 +33,18 @@ for s in np.arange(0.40,0.70,0.005):
         if best is None or sc>best[0]: best=(sc,s,ox,oy)
 print('calce', best)
 _,s,ox,oy=best
-# hablar = cuadro de boca cerrada + toda la parte baja de la cara (boca y mentón) del de boca abierta,
-# así la boca grande del grito queda entera y el pelo/cuerpo no tiemblan (antes se pegaba una boca chica corrida)
-CAJA_BOCA=(53,74,86,112)                                        # y0,y1,x0,x1 en la pantalla de 256×192
+# hablar = cuadro de boca cerrada + SOLO la mancha de la boca abierta (labios, dientes y lengua), recortada con su forma:
+# nada de cuadrado (se notaba el parche) y el contorno de la cara queda el del cuadro cerrado
+ZONA_BOCA=(54,70,88,108)                                        # y0,y1,x0,x1 donde buscar la boca (pantalla de 256×192)
 def con_boca(P,T,k):
-    y0,y1,x0,x1=[v*k for v in CAJA_BOCA]; o=P.copy(); o[y0:y1,x0:x1]=T[y0:y1,x0:x1]; return o
+    from scipy import ndimage as nd
+    y0,y1,x0,x1=[v*k for v in ZONA_BOCA]
+    d=np.abs(P.astype(int)-T.astype(int))[...,:3].sum(2); z=np.zeros(d.shape,bool); z[y0:y1,x0:x1]=True
+    m=(d>150)&z&(T[...,3]>0); lab,n=nd.label(m)
+    m=lab==(np.argmax(nd.sum(m,lab,range(1,n+1)))+1)             # la mancha más grande = la boca
+    m=nd.binary_fill_holes(nd.binary_closing(m,iterations=k))
+    m|=nd.binary_dilation(m,iterations=k)&z&(d>40)&(T[...,3]>0)  # el borde de los labios
+    o=P.copy(); o[m]=T[m]; return o
 if os.environ.get('X2')=='1':                                  # al doble, mismo encuadre
     D=os.environ['OUT']; os.makedirs(D,exist_ok=True)
     def colocar2(cell):
