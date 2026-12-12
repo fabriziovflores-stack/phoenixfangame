@@ -1,7 +1,9 @@
 :root{--gold:#f8d048;--green:#58f070;--blue:#68c8f8;--w:min(100vw,calc((100vh - 10px)*2/3))}
 @supports(height:100dvh){:root{--w:min(100vw,calc((100dvh - 10px)*2/3))}}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#16181d;color:#fff;font-family:'Pixelify Sans',monospace}
+/* Letra de los diálogos: Igiari, de Caveras (CC BY-NC-SA 3.0; ver assets/fuentes/igiari/license.txt y docs/creditos.md) */
+@font-face{font-family:'Igiari';src:url('../assets/fuentes/igiari/Igiari.woff') format('woff'),url('../assets/fuentes/igiari/Igiari.ttf') format('truetype');font-weight:normal;font-style:normal;font-display:block}
+html,body{height:100%;background:#16181d;color:#fff;font-family:'Igiari','Pixelify Sans',monospace;font-synthesis:none;-webkit-font-smoothing:none}
 body{display:flex;justify-content:center;align-items:center;user-select:none;-webkit-user-select:none}
 #ds{position:relative;width:var(--w);display:flex;flex-direction:column;gap:10px}
 .screen{position:relative;width:var(--w);height:calc(var(--w)*.75);overflow:hidden;background:#000;container-type:size}
@@ -14,6 +16,22 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pix
 #sprite{position:absolute;bottom:0;height:100%;width:100%;left:50%;transform:translateX(-50%)}
 #sprite canvas{width:100%;height:100%;display:block}
 #sprite.flip canvas{transform:scaleX(-1)}
+/* fuera del juzgado se usan los dibujos de cerca (assets/cerca). Si un cuadro no tiene, se baja el normal hasta el borde */
+#stage.cerca #sprite:not([data-cerca="1"]) canvas{transform:translateY(var(--baja,30%))}
+#stage.cerca #sprite.flip:not([data-cerca="1"]) canvas{transform:translateY(var(--baja,30%)) scaleX(-1)}
+#stage.cerca #sprite[data-who=aurelio]{--baja:30.2%}
+#stage.cerca #sprite[data-who=barbara]{--baja:30.2%}
+#stage.cerca #sprite[data-who=chayo]{--baja:13.5%}
+#stage.cerca #sprite[data-who=eduardo]{--baja:30.2%}
+#stage.cerca #sprite[data-who=fiscal]{--baja:18.2%}
+#stage.cerca #sprite[data-who=ines]{--baja:26.6%}
+#stage.cerca #sprite[data-who=jueza]{--baja:30.7%}
+#stage.cerca #sprite[data-who=malva]{--baja:30.2%}
+#stage.cerca #sprite[data-who=rocky]{--baja:30.2%}
+#stage.cerca #sprite[data-who=tadeo]{--baja:30.2%}
+#stage.cerca #sprite[data-who=testigo]{--baja:30.2%}
+#stage.cerca #sprite[data-who=tomas]{--baja:30.7%}
+#stage.cerca #sprite[data-who=zoila]{--baja:30.2%}
 .pos-defensa #sprite{left:40%}
 .pos-fiscalia #sprite{left:60%}
 /* cambio de cámara: corte directo, sin transición */
@@ -34,16 +52,20 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pix
 #flash.red{background:#f81818}
 @keyframes fl{0%{opacity:.95}100%{opacity:0}}
 
-#health{position:absolute;top:1.5cqw;right:1.5cqw;z-index:6;display:flex;gap:.6cqw}
-#health i{width:4.6cqw;height:5.6cqw;background:#e82020;border:.6cqw solid #fff;outline:.4cqw solid #000;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:4cqw;line-height:1}
-#health i.off{background:#303038;border-color:#585868;color:#585868}
-#health i.hit{animation:hit .5s steps(4)}
+/* Vida como en la DS: cinco «!» azules; al perder una, parpadea y desaparece */
+#health{position:absolute;top:1.2cqw;right:1.2cqw;z-index:6;display:flex;gap:.4cqw}
+#health i{width:4.7cqw;height:7cqw;background:url(../assets/hud/vida.svg) center/contain no-repeat;font-size:0;color:transparent}
+#health i.off{visibility:hidden}
+#health i.off.hit{visibility:visible;animation:vidaSale .7s steps(7) forwards}
+@keyframes vidaSale{0%,28%,56%{opacity:1;filter:brightness(2.2)}14%,42%,70%{opacity:.2}100%{opacity:0;transform:translateY(-2cqw) scale(1.3)}}
 @keyframes hit{0%,100%{transform:scale(1)}30%{transform:scale(1.7);filter:brightness(2)}}
 
-#box{position:absolute;left:0;right:0;bottom:0;height:33%;z-index:5;background:rgba(8,14,44,.86);border-top:.8cqw solid #e0e8f8;box-shadow:inset 0 .8cqw 0 #3050b8;padding:2.6cqw 3cqw 1cqw;cursor:pointer;display:flex}
-#name{position:absolute;bottom:100%;left:0;background:#2040c0;border:.7cqw solid #e0e8f8;border-bottom:none;border-left:none;padding:.3cqw 2.6cqw .1cqw;font-size:4.2cqw;font-weight:700}
+/* Cuadro de diálogo como en la DS: negro translúcido, borde blanco redondeado, letra de 16 px de la pantalla (1 cuadradito de la letra = 1 píxel) */
+#box{position:absolute;left:.4cqw;right:.4cqw;bottom:1.2cqw;height:34%;z-index:5;background:rgba(10,9,16,.72);border:.5cqw solid rgba(215,215,228,.9);border-radius:1cqw;box-shadow:0 0 0 .3cqw rgba(0,0,0,.35);padding:3cqw 3.2cqw 0;cursor:pointer;display:flex}
+#name{position:absolute;bottom:calc(100% - 1cqw);left:.6cqw;background:#4e50a6;border:.4cqw solid #dcdcee;border-radius:.9cqw;padding:.5cqw 1.8cqw .2cqw;font-size:4.7cqw;line-height:1;color:#fff}
 #name:empty{display:none}
-#text{flex:1;font-size:4.3cqw;line-height:1.22;overflow:hidden;white-space:pre-wrap}
+#text{flex:1;font-size:6.25cqw;line-height:1;overflow:hidden;white-space:pre-wrap;word-spacing:-.125em}
+#text.titulo{color:#f08a3c;text-align:center;padding-top:5.5cqw}
 #text .r{color:#f86838;font-weight:700}
 #text.think{color:var(--blue)}
 #text.cross{color:var(--green)}
@@ -54,13 +76,55 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pix
 
 /* overlays */
 .ov{position:absolute;inset:0;display:none;pointer-events:none;z-index:8}
-#bubble{align-items:center;justify-content:center}
-#bubble svg{width:92%;animation:bub .9s steps(12) forwards}
-@keyframes bub{0%{transform:scale(.2) rotate(-12deg);opacity:0}12%{transform:scale(1.12) rotate(-4deg);opacity:1}22%{transform:scale(1) rotate(-4deg)}85%{opacity:1}100%{opacity:0}}
+#bubble{align-items:center;justify-content:center;padding:0}
+#bubble svg,#bubble img{width:92%;max-height:88%;object-fit:contain;animation:none}   /* firme, sin moverse (como en la DS) */
+#bubble::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:bubFl .3s linear}   /* doble destello blanco al aparecer (como en la DS) */
+@keyframes bubFl{0%,20%{opacity:1}20.1%,52%{opacity:0}52.1%,72%{opacity:1}100%{opacity:0}}
 #tcard{align-items:center;justify-content:center;flex-direction:column;background:rgba(0,0,0,.35)}
 #tcard .band{width:100%;text-align:center;background:#081428;border-top:.8cqw solid #f87838;border-bottom:.8cqw solid #f87838;padding:2.5cqw 0;animation:band 1.8s steps(24) forwards}
 #tcard .t1{font-size:9cqw;font-weight:700;color:#f87838;text-shadow:.6cqw .6cqw 0 #000}
 #tcard .t2{font-size:5.4cqw;color:#fff}
+#tcard.logo{display:block;background:none}
+#tcard.logo .lg{position:absolute;left:6%;width:88%;top:40%;transform:translateY(-50%)}
+#tcard.logo .lg img{display:block;width:100%;image-rendering:auto}
+#tcard.logo .lg .h2,#tcard.logo .lg .brillo{position:absolute;left:0;top:0;width:100%;height:100%}
+#tcard.logo .dos .h1{clip-path:inset(0 0 50% 0)} #tcard.logo .dos .h2{clip-path:inset(50% 0 0 0)}
+#tcard.logo .uno .h1{clip-path:inset(0 50% 0 0)} #tcard.logo .uno .h2{clip-path:inset(0 0 0 50%)}
+#tcard.logo .h1{animation:lgInL .32s cubic-bezier(.2,.9,.3,1) both}
+#tcard.logo .h2{animation:lgInR .32s cubic-bezier(.2,.9,.3,1) both}
+#tcard.logo .brillo{-webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(100deg,transparent 36%,rgba(255,255,255,.95) 50%,transparent 64%);
+  background-size:300% 100%;animation:brillo .9s .35s linear both}
+#tcard.logo.sale .h1{animation:lgOutL .4s ease-in forwards}
+#tcard.logo.sale .h2{animation:lgOutR .4s ease-in forwards}
+#tcard.logo.sale .brillo{display:none}
+#tcard.logo .sub{position:absolute;left:0;right:0;top:70%;height:19%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;
+  color:#f6c890;font-size:5cqw;letter-spacing:.2cqw;animation:subIn .25s .15s both}
+@keyframes lgInL{from{transform:translateX(-115%)}to{transform:none}}
+@keyframes lgInR{from{transform:translateX(115%)}to{transform:none}}
+@keyframes lgOutL{to{transform:translate(-30%,-90%);opacity:0}}
+@keyframes lgOutR{to{transform:translate(30%,90%);opacity:0}}
+@keyframes brillo{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes subIn{from{opacity:0}to{opacity:1}}
+#vsS.fin::after{content:"";position:absolute;inset:0;z-index:5;background:radial-gradient(circle at 50% 50%,#ff9a4a 0,#ffd6a8 12%,#fff 38%);animation:vsFin .45s both}
+@keyframes vsFin{0%{opacity:0}25%{opacity:1}100%{opacity:.85}}
+#vsS.fin{animation:vsGone .3s .15s forwards}
+@keyframes vsGone{to{opacity:0}}
+#vsS{display:none;position:absolute;inset:0;z-index:60;background:#fff;overflow:hidden}
+#vsS .vsb{position:absolute;left:0;width:100%;height:29%;overflow:hidden;border-top:1cqw solid #000;border-bottom:1cqw solid #000;box-sizing:border-box;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 3px),linear-gradient(#3fd6b8,#2fbfa6)}
+#vsS .vsb::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 5px,rgba(255,255,255,.85) 5px 7px,transparent 7px 13px,rgba(255,255,255,.5) 13px 14px,transparent 14px 21px);
+  -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 18%,transparent 18% 31%,#000 31% 38%,transparent 38% 60%);mask-image:repeating-linear-gradient(90deg,#000 0 18%,transparent 18% 31%,#000 31% 38%,transparent 38% 60%);
+  -webkit-mask-size:70% 100%;mask-size:70% 100%;animation:vsLines .3s linear infinite}
+#vsS .vsb.b::before{animation-direction:reverse}
+#vsS .vsb.a{top:9%} #vsS .vsb.b{top:62%}
+#vsS .vsb img{position:absolute;top:0;height:100%;width:auto;image-rendering:pixelated}
+#vsS .vsb.a img{left:0;animation:vsInL .4s cubic-bezier(.2,.9,.3,1) both}
+#vsS .vsb.b img{right:0;animation:vsInR .4s cubic-bezier(.2,.9,.3,1) both}
+#vsS .vsm{position:absolute;left:0;width:100%;top:38%;height:24%;background:radial-gradient(ellipse at center,#fff6d0 0,#ffd38a 35%,#fff 70%);animation:vsFlash .5s .35s both}
+@keyframes vsLines{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:-70% 0;mask-position:-70% 0}}
+@keyframes vsInL{from{transform:translateX(-70%)}to{transform:none}}
+@keyframes vsInR{from{transform:translateX(70%)}to{transform:none}}
+@keyframes vsFlash{0%{opacity:0}30%{opacity:1;filter:brightness(1.6)}100%{opacity:1}}
 @keyframes band{0%{transform:translateX(-100%)}18%{transform:translateX(0)}82%{transform:translateX(0);opacity:1}100%{transform:translateX(100%);opacity:0}}
 #loc{align-items:flex-start;justify-content:flex-start;padding:4cqw;background:rgba(0,0,0,.55)}
 #loc div{font-weight:700;color:var(--green);font-size:4.8cqw;line-height:1.5;white-space:pre-line;text-shadow:.5cqw .5cqw 0 #000}
@@ -68,12 +132,17 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pix
 #verdict span{font-size:17cqw;font-weight:700;line-height:1;color:#fff;text-shadow:.8cqw .8cqw 0 #000,-.5cqw 0 0 #000,.5cqw 0 0 #000,0 -.5cqw 0 #000,0 .5cqw 0 #000;animation:drop .3s steps(4) both}
 #verdict.bad span{color:#f84848}
 @keyframes drop{0%{transform:translateY(-120%) scale(1.6);opacity:0}100%{transform:none;opacity:1}}
+#confe{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 .conf{position:absolute;top:-6%;width:2cqw;height:3cqw;animation:conf 2.6s steps(26) forwards}
 @keyframes conf{to{transform:translateY(90cqw) rotate(720deg)}}
 #gavel{align-items:center;justify-content:center;background:#280c0c}
-#gavel svg{width:55%}
-#hammer{transform-origin:240px 40px;animation:gav .3s steps(4) 3}
-@keyframes gav{0%{transform:rotate(-35deg)}80%{transform:rotate(0)}100%{transform:rotate(-5deg)}}
+#gavel svg{width:100%;height:100%;display:block}
+#gavel .gvHam{transform-origin:240px 120px;animation:gav .3s cubic-bezier(.6,0,1,1) 3 both}
+@keyframes gav{0%{transform:rotate(38deg)}78%{transform:rotate(0)}100%{transform:rotate(6deg)}}
+#gavel .gvBurst{opacity:0;animation:gvB .3s linear 3}
+@keyframes gvB{0%,74%{opacity:0}80%{opacity:1}100%{opacity:0}}
+#gavel svg{animation:gvSh .3s linear 3}
+@keyframes gvSh{0%,76%,100%{transform:none}82%{transform:translateY(1.5%)}90%{transform:translateY(-.5%)}}
 #cap{position:absolute;left:50%;top:4%;width:22%;z-index:7;display:none;animation:capfly 1.4s steps(14) forwards}
 @keyframes capfly{0%{transform:translate(-50%,0) rotate(0)}100%{transform:translate(160%,-260%) rotate(900deg);opacity:0}}
 
@@ -136,3 +205,266 @@ button.opt{width:100%;font-size:4.3cqw;text-align:left;padding:2.2cqw 3cqw;line-
 #evbox.on{opacity:1;transform:none}
 #evbox.R{right:4cqw} #evbox.L{left:4cqw}
 #title .hint{opacity:.6;font-size:13px}
+
+/* Mi música */
+#musBtn{font-size:16px;padding:8px 18px;background:#405078}
+#musPanel{position:absolute;inset:0;display:none;flex-direction:column;gap:10px;padding:16px;background:#101c3c;overflow:auto;text-align:left;z-index:2}
+#musPanel h2{color:var(--gold);font-size:24px}
+#musPanel p{font-size:14px;line-height:1.35;max-width:none}
+.mrow{display:flex;align-items:center;gap:8px;background:#1c2c58;border:3px solid #101830;padding:8px}
+.mtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mtx b{font-size:15px}
+.mtx small{font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#musPanel .mbtn{position:relative;overflow:hidden;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:14px;color:#fff;background:#3058c8;border:3px solid #101830;padding:6px 10px;cursor:pointer;flex:none}
+#musPanel .mbtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:40px}   /* en iPhone el selector debe recibir el toque directo */
+#musPanel .mok{color:var(--green);font-size:13px;font-weight:700}
+#musPanel .mbtn.del{background:#804050}
+#musClose{align-self:center;margin-top:6px}
+
+/* portada: elegir caso */
+#casoSel{display:flex;gap:10px;justify-content:center}
+#casoSel button{font-size:15px;padding:6px 14px;background:#405078;border-width:3px}
+#casoSel button.on{background:var(--gold);color:#201800}
+button.back{background:#283458!important}
+
+/* personaje que entra: fundido suave (el cambio de cámara sigue siendo corte directo) */
+#spr.fadein{animation:sprin .3s ease-out}
+@keyframes sprin{from{opacity:0}to{opacity:1}}
+
+/* examinar tocando el lugar (pantalla de arriba) */
+#topS.examinando #stage{cursor:crosshair}
+#mira{position:absolute;display:none;z-index:9;width:9cqw;height:9cqw;margin:-4.5cqw 0 0 -4.5cqw;border:.7cqw solid #ffe040;border-radius:50%;pointer-events:none;
+  box-shadow:0 0 0 .4cqw #000,inset 0 0 0 .4cqw #000;animation:mira .26s steps(3)}
+#mira::before,#mira::after{content:"";position:absolute;background:#ffe040;left:50%;top:50%;transform:translate(-50%,-50%)}
+#mira::before{width:13cqw;height:.7cqw} #mira::after{width:.7cqw;height:13cqw}
+@keyframes mira{from{transform:scale(1.8);opacity:.3}to{transform:scale(1);opacity:1}}
+.examhint{color:#203060;font-weight:700;font-size:5cqw;text-align:center;line-height:1.35;flex:1;display:flex;align-items:center;justify-content:center}
+#musPanel h3{color:var(--gold);font-size:18px;margin-top:6px}
+
+/* prueba en grande (pantalla de arriba) */
+#verPrueba{position:absolute;inset:0;z-index:11;display:none;flex-direction:column;align-items:center;justify-content:center;background:#0a0e20;cursor:pointer}
+#verPrueba img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+#verPrueba div{position:absolute;top:1.5cqw;right:2cqw;font-size:3.4cqw;color:#fff;background:rgba(0,0,0,.6);padding:.5cqw 1.5cqw}
+#mver{display:block;margin:0 0 1.5cqw;font-size:3.8cqw;padding:1cqw 2.5cqw;background:#405078}
+
+/* barrido de cámara (momentos tensos) */
+#stage.swR{animation:swR .13s ease-in forwards}
+#stage.swL{animation:swL .13s ease-in forwards}
+#stage.swInR{animation:swInR .13s ease-out}
+#stage.swInL{animation:swInL .13s ease-out}
+@keyframes swR{to{transform:translateX(-40%);filter:blur(1.4cqw)}}
+@keyframes swL{to{transform:translateX(40%);filter:blur(1.4cqw)}}
+@keyframes swInR{from{transform:translateX(40%);filter:blur(1.4cqw)}to{transform:none;filter:none}}
+@keyframes swInL{from{transform:translateX(-40%);filter:blur(1.4cqw)}to{transform:none;filter:none}}
+/* oscurecer la escena */
+#dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:5;transition:opacity .35s}
+#dim.on{opacity:.7}
+/* etiqueta de esquina: Testimonio / Contrainterrogatorio / Interrogatorio */
+#tag{position:absolute;top:1.5cqw;left:1.5cqw;z-index:6;font-size:3.6cqw;font-weight:700;color:#58f070;
+  text-shadow:.25cqw 0 0 #031,-.25cqw 0 0 #031,0 .25cqw 0 #031,0 -.25cqw 0 #031,.25cqw .25cqw 0 #031;pointer-events:none}
+#tag:empty{display:none}
+.pos-rayos #sprite{left:50%}
+/* Justo: sus cuadros vienen corridos a la izquierda para que el brazo al apuntar quepa entero en la pantalla */
+#sprite[data-who=ines]{left:66.4%}
+.pos-defensa #sprite[data-who=ines]{left:50%}
+
+/* ================= Pantalla de abajo: HUD del dueño (assets/hud/, originales en arte-original/hud/) ================= */
+#botS{background:#0e1a2e url(../assets/hud/panel.jpg) 0 0/100% 100% no-repeat}
+#bar{align-items:center;padding:2.6cqw 3cqw 0 4.5cqw;min-height:11cqw}
+#hudlabel{font:700 3.4cqw Georgia,'Times New Roman',serif;color:#edcd8e;letter-spacing:.15cqw;text-transform:uppercase;
+  border-bottom:.3cqw solid #b8506e;padding:0 1cqw .4cqw 0;min-width:22cqw}
+#hudlabel:not(:empty)::before{content:"⚖ ";color:#edcd8e}
+#hudlabel:empty{border:0}
+#barR{display:flex;gap:1.4cqw;align-items:center}
+#botS #bar #muteBtn,#botS #bar #saveBtn{font-size:3.6cqw;padding:.8cqw 1.6cqw;width:auto}
+#botS #recBtn{width:27cqw;aspect-ratio:300/84;padding:0;border:0;box-shadow:none;clip-path:none;font-size:0;color:transparent;
+  background:url(../assets/hud/expediente.png) 0 0/400% 100% no-repeat}
+#botS #recBtn:hover{background-position:33.333% 0;filter:none}
+#botS #recBtn:active{background-position:66.666% 0;transform:none;filter:none}
+
+/* botones dibujados (Examinar, Moverse, Hablar, Presentar): 4 filas × 4 estados */
+#botS button.hudimg{position:relative;flex:none;width:44cqw;aspect-ratio:420/124;height:auto;padding:0;border:0;box-shadow:none;clip-path:none;
+  font-size:0;color:transparent;background:url(../assets/hud/botones.png) 0 0/400% 400% no-repeat}
+#botS button.hudimg.k0{background-position-y:0}
+#botS button.hudimg.k1{background-position-y:33.333%}
+#botS button.hudimg.k2{background-position-y:66.666%}
+#botS button.hudimg.k3{background-position-y:100%}
+#botS button.hudimg:hover{background-position-x:33.333%}
+#botS button.hudimg:active{background-position-x:66.666%;transform:translateY(.4cqw);filter:none}
+#botS button.hudimg:disabled{background-position-x:100%}
+#botS button.hudimg::after{content:"";position:absolute;inset:0;background:url(../assets/hud/brillo.png) 0 0/800% 100% no-repeat;
+  mix-blend-mode:screen;opacity:0;pointer-events:none}
+#botS button.hudimg:hover::after{opacity:.45;animation:brillo .8s steps(8) infinite}
+@keyframes brillo{to{background-position-x:114.2857%}}
+.rowI{display:flex;gap:2.5cqw;justify-content:center;width:100%}
+.rowA button.hudimg{align-self:center}
+
+/* el resto de los botones, con el mismo estilo: azul noche, borde dorado, esquinas cortadas */
+#botS button:not(.hudimg):not(#recBtn){font-family:Georgia,'Times New Roman',serif;font-weight:700;color:#f4e6c4;
+  background:linear-gradient(180deg,#24456f,#13243e);border:.45cqw solid #d9b878;border-radius:1.6cqw;
+  box-shadow:inset 0 .5cqw 0 rgba(255,255,255,.12),0 .6cqw 0 rgba(0,0,0,.35);text-shadow:0 .3cqw 0 #0a1424}
+#botS button:not(.hudimg):not(#recBtn):hover{filter:brightness(1.15)}
+#botS button.obj:not(.hudimg){background:linear-gradient(180deg,#8a2a4c,#561630)!important}
+#botS button.gold{background:linear-gradient(180deg,#f4d99a,#d6b067)!important;color:#1b2134!important;text-shadow:none!important}
+#botS .tabs button.on{background:linear-gradient(180deg,#f4d99a,#d6b067);color:#1b2134;text-shadow:none}
+#botS button.opt{font-size:4cqw}
+#botS button.back{background:linear-gradient(180deg,#1a2c48,#101c30)!important}
+.dot{background:#3a4c6c;border-color:#d9b878;border-radius:50%}
+.dot.cur{background:#edcd8e}
+/* continuar: el recuadro de diálogo del HUD (toda la pantalla de abajo sirve para avanzar) */
+#botS button.adv{background:none!important;border:0!important;box-shadow:none!important;display:flex;align-items:flex-end;justify-content:center;padding:0 0 2cqw}
+#botS button.adv .dlgimg{display:block;width:94cqw;aspect-ratio:940/182;background:url(../assets/hud/dialogo.png) 0 0/200% 200% no-repeat}
+#botS button.adv:hover .dlgimg{background-position:100% 0}
+#botS button.adv:active .dlgimg{background-position:0 100%}
+#controls:empty::before{content:none}
+#modal{background:#0e1a2e;border-top:.5cqw solid #d9b878}
+#mhead h2{font-family:Georgia,serif;color:#edcd8e}
+.card{background:#1a2f50;border-color:#3d5577}
+.card.sel{border-color:#edcd8e;background:#24456f}
+#mdesc{background:#081322;border-color:#3d5577}
+#hudlabel.largo{font-size:2.6cqw}
+/* filas de dos botones: mismo tamaño que los botones dibujados */
+#botS .rowA{flex:none;align-items:center;justify-content:center;gap:2.5cqw}
+#botS .rowA button:not(.hudimg){flex:none;width:44cqw;aspect-ratio:420/124;height:auto;padding:0 2cqw;font-size:5.4cqw;line-height:1.05}
+#botS #controls{justify-content:center;gap:4cqw}
+.card .ic{height:9.5cqw}
+.card .ic img{height:100%;width:auto;max-width:100%;image-rendering:pixelated}
+/* Penna: sus cuadros vienen corridos a la derecha para que el dedo al apuntar no se corte */
+#sprite[data-who=fiscal]{left:42.2%}
+.pos-fiscalia #sprite[data-who=fiscal]{left:50%}
+#dim.negro{opacity:1}
+
+.senalaAyuda{margin:auto 6cqw;padding:3cqw 4cqw;font-size:4.4cqw;color:#fff;text-align:center;background:rgba(8,20,40,.85);border:.6cqw solid #ffe040;border-radius:2cqw}
+#topS.carta #verPrueba{cursor:crosshair}
+
+/* Zoom a un personaje (cmd:"zoom"): se acerca de golpe a la cara sobre los rayos */
+#stage.zoomIn #sprite{animation:zoomIn .28s cubic-bezier(.2,.9,.3,1) forwards;transform-origin:50% 18%}
+#stage.zoomIn #bg{animation:zoomBg .28s ease-out forwards}
+@keyframes zoomIn{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.75)}}
+@keyframes zoomBg{from{transform:scale(1)}to{transform:scale(1.25)}}
+
+/* Modo HD: sin píxeles marcados */
+html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
+#calidad{display:flex;gap:2cqw;justify-content:center;margin:1.5cqw 0}
+#calidad button{font-size:3.6cqw;padding:1cqw 3cqw;opacity:.6}
+#calidad button.on{opacity:1;outline:.5cqw solid #ffe040}
+
+/* ===== Expediente al estilo DS (pantalla de abajo) ===== */
+#mbox{gap:1.2cqw;padding:2cqw 2.4cqw}
+#rhead{display:flex;justify-content:space-between;align-items:center}
+#rhead .obj{padding:1cqw 3cqw;font-size:3.8cqw}
+#rname{background:#081322;border:.5cqw solid #3d5577;border-radius:1cqw;color:#edcd8e;text-align:center;font-size:4cqw;padding:.8cqw;font-weight:700}
+#rgrid{display:flex;align-items:center;gap:1.2cqw}
+.rcells{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:1.2cqw}
+.rcell{aspect-ratio:1;background:#1a2f50;border:.6cqw solid #3d5577;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:.6cqw}
+.rcell.sel{border-color:#edcd8e;background:#24456f;box-shadow:0 0 0 .4cqw #edcd8e55}
+.rcell.vacia{background:#101c34;border-style:dashed;cursor:default}
+.rcell img,.ric img{max-width:100%;max-height:100%;image-rendering:pixelated}
+.rcell .emo{font-size:8cqw} .ric .emo{font-size:11cqw}
+.rcell svg{width:100%;height:100%}
+.rarrow{flex:none;width:6cqw;height:16cqw;padding:0;font-size:4cqw;background:#5a1e2a;color:#edcd8e;border:.5cqw solid #edcd8e}
+.rarrow:disabled{opacity:.25}
+#rhint{text-align:center;font-size:2.8cqw;color:#8aa0c8}
+#rdet{display:flex;align-items:center;gap:1.2cqw}
+#rdet.desdeDer .rcard{animation:fichaDer .22s ease-out}
+#rdet.desdeIzq .rcard{animation:fichaIzq .22s ease-out}
+@keyframes fichaDer{from{transform:translateX(30%);opacity:0}to{transform:none;opacity:1}}
+@keyframes fichaIzq{from{transform:translateX(-30%);opacity:0}to{transform:none;opacity:1}}
+.rcard{flex:1;display:flex;gap:1.6cqw;background:#1a2f50;border:.6cqw solid #3d5577;padding:1.2cqw}
+.ric{flex:none;width:20cqw;height:20cqw;background:#101c34;border:.5cqw solid #3d5577;display:flex;align-items:center;justify-content:center;padding:.8cqw}
+.rinfo{flex:1;display:flex;flex-direction:column;gap:1cqw;min-width:0}
+.rnm{background:#081322;color:#edcd8e;font-weight:700;font-size:3.8cqw;padding:.6cqw 1.2cqw;border:.4cqw solid #d9b878}
+.rtipo{flex:1;background:#24456f;color:#e8f0ff;font-size:3.2cqw;line-height:1.35;padding:.8cqw 1.2cqw}
+#rdesc{flex:1;min-height:14cqw;overflow:auto;background:#081322;border:.5cqw solid #3d5577;padding:1.4cqw 1.8cqw;font-size:3.6cqw;line-height:1.35;white-space:pre-line}
+.rnota{margin-top:1cqw;color:#8fd0ff}
+#mver{margin-top:1cqw;font-size:3.2cqw}
+/* Minijuego de ordenar letras (reverso de una foto a contraluz) */
+#verPrueba .reverso{position:static;inset:auto;background:#efe4c6;color:#3a2a18;padding:4cqw 5cqw;border:.6cqw solid #c9b48a;box-shadow:0 0 6cqw rgba(255,240,190,.55);text-align:center;font-size:inherit}
+#verPrueba .reverso div{position:static;background:none;color:inherit;padding:0}
+#verPrueba .reverso .rv1{font-size:3.4cqw;opacity:.7;margin-bottom:2cqw}
+#verPrueba .reverso .rv2{font-size:6cqw;letter-spacing:.3cqw;font-style:italic}
+#controls .rowL{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2cqw;width:100%;max-width:70cqw;margin:0 auto}
+#controls .rowL button.letra{flex:0 0 auto;width:10cqw;height:10cqw;padding:0;font-size:5.4cqw;font-weight:bold;color:#3a2a18;background:#efe4c6;border:.5cqw solid #c9b48a;border-radius:1cqw}
+#controls .rowL button.letra:disabled{opacity:.25}
+
+/* Investigación: Moverse con miniatura del lugar (como «Ir a» en Phoenix) y temas ya conversados con ✔ */
+#botS button.opt.lugar{display:flex;align-items:center;gap:3cqw;padding:.8cqw 2cqw}
+#botS button.opt.lugar img{width:14cqw;height:10.5cqw;object-fit:cover;image-rendering:pixelated;border:.5cqw solid #d8d8ea;border-radius:.6cqw;flex:none}
+#botS button.opt .visto{color:#6dff8e}
+#controls.muchos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2cqw;align-content:center;align-items:stretch}
+#controls.muchos button.opt.lugar{flex-direction:column;gap:.6cqw;padding:.8cqw;font-size:2.9cqw;line-height:1.1;text-align:center;margin:0}
+#controls.muchos button.opt.lugar img{width:100%;height:13cqw}
+#controls.muchos button.opt.back{grid-column:1/-1;margin:0}
+/* Juzgado nuevo (como en Phoenix): dibujos grandes del juicio (assets/juicio), centrados en su hoja; aquí se ponen en su puesto.
+   Los % son píxeles enteros de la pantalla de 256 (x/256) para que no se deformen. */
+#stage #sprite[data-cerca="2"]{left:50%}
+#stage.pos-defensa #sprite[data-cerca="2"]{left:39.0625%}
+#stage.pos-fiscalia #sprite[data-cerca="2"]{left:60.9375%}
+
+/* ================= Pantalla de abajo v2 (estilo DS, dibujada con código; el panel anterior sigue en assets/hud/) ================= */
+#botS{--bA:#2c3850;--bB:#1b2234;--crema1:#fbf7ea;--crema2:#d9d0b6;--tinta:#262a36;--rojo1:#f06a3e;--rojo2:#b83418;
+  background:
+    radial-gradient(ellipse at 50% 55%,rgba(120,150,210,.18),transparent 65%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1.2cqw,transparent 1.2cqw 2.4cqw),
+    linear-gradient(180deg,var(--bA),var(--bB))!important;
+  position:relative}
+#botS::before{content:"";position:absolute;inset:16cqw 22cqw 6cqw;pointer-events:none;opacity:.08;
+  background:radial-gradient(circle at 50% 50%,transparent 46%,#fff 47% 50%,transparent 51%),
+             radial-gradient(circle at 50% 50%,transparent 34%,#fff 35% 36.5%,transparent 37.5%)}
+#bar,#controls{position:relative}
+#bar{background:linear-gradient(180deg,#141a28,#0f1420);border-bottom:.5cqw solid #4a5a7c;padding:1.6cqw 2.5cqw!important;min-height:0!important}
+#hudlabel{font:700 3.4cqw 'Pixelify Sans',sans-serif!important;color:#e8eefc!important;letter-spacing:.3cqw;border:0!important;padding:0!important;min-width:0!important}
+#hudlabel:not(:empty)::before{content:"● "!important;color:var(--rojo1)!important}
+#botS #bar #muteBtn,#botS #bar #saveBtn{width:9cqw!important;height:9cqw;padding:0!important;font-size:4cqw!important;border-radius:50%!important;
+  background:linear-gradient(180deg,#46557a,#2a3452)!important;border:.5cqw solid #8b9cc4!important;box-shadow:0 .5cqw 0 #0a0e18!important}
+#botS #recBtn{width:auto!important;aspect-ratio:auto!important;height:9cqw;padding:0 3.2cqw!important;font:700 3.8cqw 'Pixelify Sans',sans-serif!important;color:var(--tinta)!important;
+  background:linear-gradient(180deg,#ffe9a8,#e0b452)!important;border:.6cqw solid var(--tinta)!important;border-radius:2cqw!important;box-shadow:0 .6cqw 0 #0a0e18!important}
+#botS #recBtn::before{content:"Expediente"}
+#botS #recBtn:active{transform:translateY(.5cqw)!important;box-shadow:0 .1cqw 0 #0a0e18!important}
+
+/* todos los botones: crema con borde oscuro, como teclas grandes */
+#botS #controls button:not(.letra){font:700 5cqw 'Pixelify Sans',sans-serif!important;color:var(--tinta)!important;text-shadow:none!important;
+  background:linear-gradient(180deg,var(--crema1),var(--crema2))!important;border:.7cqw solid var(--tinta)!important;border-radius:3cqw!important;
+  box-shadow:inset 0 -1cqw 0 rgba(0,0,0,.12),0 1cqw 0 #0a0e18!important;filter:none!important;clip-path:none!important;transition:transform .05s}
+#botS #controls button:not(.letra):active{transform:translateY(.8cqw)!important;box-shadow:inset 0 -1cqw 0 rgba(0,0,0,.12),0 .2cqw 0 #0a0e18!important}
+#botS #controls button.obj,#botS #controls button.hudimg.k3{background:linear-gradient(180deg,var(--rojo1),var(--rojo2))!important;color:#fff!important;text-shadow:0 .4cqw 0 rgba(0,0,0,.35)!important}
+#botS #controls button.gold{background:linear-gradient(180deg,#ffe9a8,#e0b452)!important}
+#botS #controls button.back{background:linear-gradient(180deg,#5a6888,#3a4562)!important;color:#fff!important}
+#botS #controls button.opt{font-size:4.2cqw!important;border-radius:2cqw!important;width:86cqw}
+#botS #controls button.hudimg{font-size:5.4cqw!important;width:42cqw!important;aspect-ratio:auto!important;height:17cqw}
+#botS #controls button.hudimg::after{content:none!important}
+#botS .rowA button:not(.hudimg){width:42cqw!important;aspect-ratio:auto!important;height:22cqw;font-size:6cqw!important}
+#botS .rowA button.hudimg{height:22cqw;font-size:6cqw!important}
+#botS #controls button.nav{width:16cqw;height:13cqw;font-size:6cqw!important;padding:0!important}
+.rowB{align-items:center;gap:3cqw}
+.dot{width:2.4cqw;height:2.4cqw;background:#4a5a7c!important;border:.4cqw solid #c8d2ea!important}
+.dot.cur{background:var(--rojo1)!important;border-color:#fff!important}
+
+/* continuar: toda la pantalla sirve; al centro, un botón redondo grande */
+#botS #controls button.adv{position:absolute;inset:0;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;
+  display:flex;align-items:center;justify-content:center;padding:0!important}
+#botS #controls button.adv:active{transform:none!important;box-shadow:none!important}
+#botS button.adv .dlgimg{width:30cqw!important;height:30cqw;aspect-ratio:auto!important;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,var(--crema1),var(--crema2))!important;border:.8cqw solid var(--tinta);box-shadow:0 1.2cqw 0 #0a0e18,0 0 0 1.6cqw rgba(255,255,255,.08);position:relative}
+#botS button.adv .dlgimg::after{content:"";position:absolute;left:38%;top:28%;border-style:solid;border-width:7cqw 0 7cqw 11cqw;border-color:transparent transparent transparent var(--rojo2)}
+#botS button.adv:active .dlgimg{transform:translateY(1cqw);box-shadow:0 .2cqw 0 #0a0e18,0 0 0 1.6cqw rgba(255,255,255,.08)}
+#botS button.adv:hover .dlgimg{background-position:0 0}
+.senalaAyuda{color:#e8eefc}
+#hudlabel{white-space:nowrap}
+#hudlabel.largo{font-size:2.7cqw!important;letter-spacing:.1cqw}
+#botS #controls .rowA button{width:42cqw!important;height:22cqw!important;font-size:5.4cqw!important;line-height:1.15}
+/* misma letra que los diálogos (Igiari): 6.25cqw = un píxel de la letra por píxel de la DS; 4.6875cqw = 3/4 */
+#botS #controls button:not(.letra),#botS #controls .rowA button,#botS #controls button.hudimg{font-family:'Igiari','Pixelify Sans',monospace!important;font-weight:normal!important;font-size:6.25cqw!important;-webkit-font-smoothing:none}
+#botS #controls button.opt{font-size:4.6875cqw!important}
+#botS #recBtn{font-family:'Igiari','Pixelify Sans',monospace!important;font-weight:normal!important;font-size:4.6875cqw!important}
+#hudlabel,#hudlabel.largo{font-family:'Igiari','Pixelify Sans',monospace!important;font-weight:normal!important;font-size:4.6875cqw!important;letter-spacing:0!important;text-transform:none!important}
+#hudlabel.largo{font-size:3.6cqw!important}
+#health.entra{animation:vidaEntra .32s steps(8) both}
+@keyframes vidaEntra{from{transform:translateX(130%)}to{transform:none}}
+/* como en la consola: el cuadro de texto sube deslizándose; la flecha de seguir rebota rápido; el veredicto cae letra por letra desde grande */
+#box.sube{animation:cuadroSube .3s steps(6) both}
+#box.mudo{visibility:hidden}
+@keyframes cuadroSube{from{transform:translateY(110%)}to{transform:none}}
+#next{animation:bob .36s steps(3) infinite!important}
+#verdict span{animation:letraVeredicto .3s steps(6) both!important}
+@keyframes letraVeredicto{0%{transform:scale(2.5);opacity:0}15%{opacity:1}100%{transform:scale(1);opacity:1}}

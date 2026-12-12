@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ACTA CERO — Caso 1</title>
+<title>ACTA CERO</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=209">
 </head>
 <body>
 <div id="ds">
@@ -15,12 +15,16 @@
       <div id="sprite"><canvas id="spr" width="256" height="192"></canvas></div>
       <canvas id="desk" width="256" height="192"></canvas>
       <div id="cap"></div>
+      <div id="dim"></div>
+      <div id="tag"></div>
       <div id="flash"></div>
       <div class="ov" id="bubble"></div>
       <div class="ov" id="tcard"></div>
       <div class="ov" id="loc"><div></div></div>
       <div class="ov" id="verdict"></div>
       <div class="ov" id="gavel"></div>
+      <div id="mira"></div>
+      <div id="verPrueba"></div>
     </div>
     <div id="health"></div>
     <div id="evpanel"><div class="pic"></div><div class="tx"><div class="nm"></div><div class="ds"></div></div></div>
@@ -28,23 +32,38 @@
     <div id="box"><div id="name"></div><div id="text"></div><div id="next">▼</div></div>
   </div>
   <div class="screen" id="botS">
-    <div id="bar"><div style="display:flex;gap:1.5cqw"><button id="muteBtn">🔊</button><button id="saveBtn">💾 Guardar</button></div><button id="recBtn">📁 Expediente</button></div>
+    <div id="bar"><div id="hudlabel"></div><div id="barR"><button id="muteBtn" title="Sonido">🔊</button><button id="saveBtn" title="Guardar">💾</button><button id="recBtn" aria-label="Expediente" title="Expediente"></button></div></div>
     <div id="toast"></div>
     <div id="controls"></div>
     <div id="modal"><div id="mbox"></div></div>
   </div>
   <div id="title">
-    <h1><small>CASO 1 · LA SIRENA DEL PUERTO</small>ACTA CERO</h1>
-    <p>Valparaíso. Un defensor en su primer juicio. Y un cuadro de casi dos metros que habría salido por una ventana de sesenta centímetros.</p>
+    <h1><small id="casoSub">CASO 1 · LA SIRENA DEL PUERTO</small>ACTA CERO</h1>
+    <div id="casoSel"></div>
+    <p id="casoIntro">Valparaíso. Un defensor en su primer juicio. Y un cuadro de casi dos metros que habría salido por una ventana de sesenta centímetros.</p>
     <button class="gold" id="contBtn" style="display:none">▶ Continuar partida</button>
     <button class="gold" id="startBtn">▶ Nueva partida</button>
+    <button id="musBtn">🎵 Mi música</button>
+    <div id="musPanel"></div>
     <div class="hint">Activa el sonido · toca la pantalla de abajo para avanzar</div>
   </div>
 </div>
-<script src="casos/caso1.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/sprites.js"></script>
-<script src="js/assets.js"></script>
-<script src="js/engine.js"></script>
+<script src="js/acta/core.js?v=209"></script>
+<script src="js/acta/animation.js?v=209"></script>
+<script src="js/casos.js?v=209"></script>
+<script src="casos/caso1.js?v=209"></script>
+<script src="casos/caso2.js?v=209"></script>
+<script src="casos/caso3.js?v=209"></script>
+<script src="js/audio.js?v=209"></script>
+<script src="js/sprites.js?v=209"></script>
+<script src="assets/hd/atlas.js?v=209"></script>
+<script src="assets/cerca/atlas.js?v=209"></script>
+<script src="assets/juicio/atlas.js?v=209"></script>
+<script src="assets/personajes/atlas.js?v=209"></script>
+<script src="js/assets.js?v=209"></script>
+<script src="js/acta/clips.js?v=209"></script>
+<script src="js/engine.js?v=209"></script>
+<script src="js/investigacion.js?v=209"></script>
+<script src="js/musica.js?v=209"></script>
 </body>
 </html>
