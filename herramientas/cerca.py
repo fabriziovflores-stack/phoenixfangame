@@ -26,6 +26,7 @@ MESA = {"ines": 160, "fiscal": 160, "fallas": 160, "chayo": 160, "chispita": 160
 MESA_ESTRADO = 159; ALTURA_ESTRADO = 20
 # Justo en el juicio va dibujado 28 px más a la izquierda en su lienzo y el CSS lo devuelve a su lugar (style.css, «Justo en el juicio»):
 # así el borde del lienzo coincide con el borde de la pantalla y el brazo al apuntar no se corta antes (herramientas/justo_brazo.py)
+BOCA_ENTERA = {("ines", "pointTalk")}
 CORRE_JUICIO = {"ines": 28}
 ANCHO_MAX = 4096
 CAMBIADOS = {"chayo": ["smug"], "fiscal": ["cross"]}
@@ -118,6 +119,7 @@ for quien, cuadros in sorted(HD.items()):
     for t, c in pares.items():
         if quien in HOJA_PY: break                         # hechos con herramientas/hoja.py: el cuadro de boca abierta ya viene completo y calzado
         if not c or c not in pant_de: continue
+        if (quien, t) in BOCA_ENTERA: continue                 # ya viene con la boca pegada a mano (justo_apunta2.py)
         A, B = lleno(c), lleno(t)
         ry, rx = ref_boca(c); ry, rx = round(dy + ry * ESCALA), round(px + rx * ESCALA)
         dif = np.abs(A - B).sum(2) > 90

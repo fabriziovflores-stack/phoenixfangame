@@ -33,6 +33,11 @@ for s in np.arange(0.40,0.70,0.005):
         if best is None or sc>best[0]: best=(sc,s,ox,oy)
 print('calce', best)
 _,s,ox,oy=best
+# hablar = cuadro de boca cerrada + toda la parte baja de la cara (boca y mentón) del de boca abierta,
+# así la boca grande del grito queda entera y el pelo/cuerpo no tiemblan (antes se pegaba una boca chica corrida)
+CAJA_BOCA=(53,74,86,112)                                        # y0,y1,x0,x1 en la pantalla de 256×192
+def con_boca(P,T,k):
+    y0,y1,x0,x1=[v*k for v in CAJA_BOCA]; o=P.copy(); o[y0:y1,x0:x1]=T[y0:y1,x0:x1]; return o
 if os.environ.get('X2')=='1':                                  # al doble, mismo encuadre
     D=os.environ['OUT']; os.makedirs(D,exist_ok=True)
     def colocar2(cell):
@@ -41,9 +46,11 @@ if os.environ.get('X2')=='1':                                  # al doble, mismo
         a=np.array(out); m=a[...,3]>150; a[...,3]=np.where(m,255,0); a[~m]=0
         return Image.fromarray(a)
     for k,c in enumerate(cells): colocar2(c).save(f'{D}/ap{k+1}.png')
-    colocar2(cells[9]).save(f'{D}/point.png'); colocar2(alineado(cells[9],cells[8])).save(f'{D}/pointTalk.png')
+    P=np.array(colocar2(cells[9])); T=np.array(colocar2(alineado(cells[9],cells[8])))
+    Image.fromarray(P).save(f'{D}/point.png'); Image.fromarray(con_boca(P,T,2)).save(f'{D}/pointTalk.png')
     sys.exit()
 fr=[colocar(c,s,ox,oy) for c in cells]
 for k,f in enumerate(fr): f.save(f'{OUT}/ap{k+1}.png',optimize=True)
 fr[9].save(f'{OUT}/point.png',optimize=True)
-B=alineado(cells[9],cells[8]); boca(fr[9],colocar(B,s,ox,oy)).save(f'{OUT}/pointTalk.png',optimize=True)
+B=colocar(alineado(cells[9],cells[8]),s,ox,oy)
+Image.fromarray(con_boca(np.array(fr[9]),np.array(B),1)).save(f'{OUT}/pointTalk.png',optimize=True)
