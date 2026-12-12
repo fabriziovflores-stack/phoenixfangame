@@ -1,13 +1,15 @@
-"""Hoja nueva de Justo apuntando (arte-original/justo-apunta-v2.jpg, 4x4) -> ap1..ap16, point, pointTalk.
+"""Hoja nueva de Justo apuntando (hoy arte-original/justo-apunta-v3.png; antes -v2.jpg; 4x4) -> ap1..ap16, point, pointTalk.
+SHEET=<hoja> para usar otra. X2=1 OUT=<carpeta>: los mismos cuadros al doble (512×384), para los dibujos grandes del juicio
+(luego SOLO=ines HD_EXTRA=<carpeta> python3 herramientas/cerca.py ambos).
 Se calza a los cuadros actuales: escala y posición que mejor coinciden con la silueta de base.png (una sola para toda la hoja)."""
-import sys, numpy as np
+import sys, os, numpy as np
 from PIL import Image
 H='herramientas/'
 s1=open(H+'01_croma_y_utilidades.py').read(); exec(s1[:s1.index("def sheet(")])
 s2=open(H+'02_pares_de_boca.py').read(); exec(s2[s2.index("from PIL"):s2.index("def sheet(")])
 src=open(H+'justo.py').read(); exec(src[src.index("def boca("):src.index("def save(")])
 OUT='assets/personajes/ines'
-im=load('arte-original/justo-apunta-v2.jpg'); W,Hh=im.size; cw=W/4; ch=Hh/4; iw=int(cw)-2; ih=int(ch)-2
+im=load(os.environ.get('SHEET','arte-original/justo-apunta-v3.png')); W,Hh=im.size; cw=W/4; ch=Hh/4; iw=int(cw)-2; ih=int(ch)-2
 cells=[im.crop((round((k%4)*cw)+1,round((k//4)*ch)+1,round((k%4)*cw)+1+iw,round((k//4)*ch)+1+ih)) for k in range(16)]
 ref=np.array(Image.open(OUT+'/base.png').convert('RGBA'))[...,3]>0
 rt=np.nonzero(ref.any(1))[0][0]
@@ -31,6 +33,16 @@ for s in np.arange(0.40,0.70,0.005):
         if best is None or sc>best[0]: best=(sc,s,ox,oy)
 print('calce', best)
 _,s,ox,oy=best
+if os.environ.get('X2')=='1':                                  # al doble, mismo encuadre
+    D=os.environ['OUT']; os.makedirs(D,exist_ok=True)
+    def colocar2(cell):
+        w=round(iw*s*2); h=round(ih*s*2); sm=cell.resize((w,h),Image.LANCZOS)
+        out=Image.new('RGBA',(512,384),(0,0,0,0)); out.paste(sm,(ox*2,oy*2))
+        a=np.array(out); m=a[...,3]>150; a[...,3]=np.where(m,255,0); a[~m]=0
+        return Image.fromarray(a)
+    for k,c in enumerate(cells): colocar2(c).save(f'{D}/ap{k+1}.png')
+    colocar2(cells[9]).save(f'{D}/point.png'); colocar2(alineado(cells[9],cells[8])).save(f'{D}/pointTalk.png')
+    sys.exit()
 fr=[colocar(c,s,ox,oy) for c in cells]
 for k,f in enumerate(fr): f.save(f'{OUT}/ap{k+1}.png',optimize=True)
 fr[9].save(f'{OUT}/point.png',optimize=True)

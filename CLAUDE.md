@@ -118,7 +118,7 @@ Proceso (scripts en `herramientas/`, escritos para un entorno puntual: adaptar r
 Pruebas del Caso 1 con ilustración del dueño (`arte-original/pruebas-caso1/`: fotos de Chayo, martillo, cinturón y su reverso, escena): `python3 herramientas/pruebas_caso1_arte.py` (lo llama también `pruebas_caso1.py`).
 Los PNG de `assets/` ya están procesados: se dibujan tal cual.
 Justo (**siempre mira a la derecha**): base/smug/sweat/shock/think/point de `arte-original/justo-perfil-b.png` (+ `justo-apunta.png`,
-cuadros `ap1`…`ap16` para levantar el brazo; hoy salen de la hoja nueva `arte-original/justo-apunta-v2.jpg` con `herramientas/justo_apunta2.py`, que también arma `point`/`pointTalk`). Hojas nuevas 4×2 en pares exactos:
+cuadros `ap1`…`ap16` para levantar el brazo; hoy salen de la hoja `arte-original/justo-apunta-v3.png` (la v2 era `justo-apunta-v2.jpg`) con `herramientas/justo_apunta2.py`, que también arma `point`/`pointTalk`; su versión grande: `X2=1 OUT=<carpeta> python3 herramientas/justo_apunta2.py` y luego `SOLO=ines HD_EXTRA=<carpeta> python3 herramientas/cerca.py ambos`, con la misma carpeta de las caras E y F. En el juicio el brazo estirado es más ancho que la pantalla: la mano queda fuera del borde, igual que con la hoja anterior). Hojas nuevas 4×2 en pares exactos:
 `justo-v2-b.png` (cruzado, serious, sad, confused), `justo-v2-c.png` (slam, hit, relieved, angry2), `justo-v2-d.png` (ld1–ld4 =
 animación de ponerse los lentes y tomar el papel; papel y papelThink en pares). Se procesan con
 `ANCHOR=cell REFK=<1|5> FACER=1 SHEET=… GX=4 GY=2 TABLA=justoB|C|D HH=110 HEADY=… python3 herramientas/penna4.py CARPETA <tam> 0 -45`
