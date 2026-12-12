@@ -11,7 +11,9 @@ const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspe
   anim:250,               // animación previa a hablar (golpe en la mesa, salto...)
   revelacion:650,         // silencio antes de una revelación (sfx badum o primer plano de rayos)
   lugar:750,              // cambio de ubicación (fundido a negro, ida y vuelta)
-  dia:1100 };             // tarjeta de cambio de día
+  dia:1100,               // tarjeta de cambio de día
+  trasBurbuja:450,        // tras ¡Protesto!: el personaje queda en pose, sin cuadro de texto (medido del video del dueño)
+  trasGolpe:500 };        // tras el golpe en la mesa que sigue a la burbuja: la prueba aparece en la esquina y recién sube el cuadro             // tarjeta de cambio de día
 let G={}, pc=0, checkpoint=0, mode="idle", waiting=null, typing=false, tTimer=null, X=null, busy=false;
 
 function resetGame(){ hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
@@ -175,7 +177,8 @@ function say(l, done){
       go.panned=1; busy=true; return swipe(PAN_POS[pos0]>PAN_POS[G.pos], ()=>{ busy=false; go(); });
     }
     $("tag").textContent = X&&X.tag ? X.tag : "";
-    $("box").style.visibility = (l.pos==="cine" && !l.text) ? "hidden" : "";   // toma muda de la cinemática: sin cuadro de texto
+    const tras = !!l.bubble || TRAS_BURBUJA; TRAS_BURBUJA=false; CAJA_ESPERA=tras;   // venimos de un ¡Protesto!: el cuadro sigue escondido hasta el golpe
+    $("box").style.visibility = (tras || (l.pos==="cine" && !l.text)) ? "hidden" : "";   // toma muda de la cinemática: sin cuadro de texto
     const enInv = G.inv && X && X.inv;                   // en la investigación todos hablan en el lugar donde está Justo
     const pos=l.pos || (enInv ? invBg() : (ch?ch.pos:G.pos));
     const prevWho=cur&&cur.who, prevPos=G.pos;
@@ -193,8 +196,12 @@ function say(l, done){
     if(golpe && l.music!==null && (l.music!==undefined || l.autoMusic)) MUS_TRAS_GOLPE=ponMusica;   // si Justo golpea la mesa, la música entra después del golpe
     else ponMusica();
     $("sprite").classList.remove("tremble");                // el tiriteo dura solo la frase que lo pide (si no, quedaba pegado a todos)
-    if(l.anim) anim(l.anim);
+    const golpeTarde = tras && (l.anim==="slam" || /^(\[p\]|\[m=[^\]]*\])*\[a=slam\]/.test(l.text||""));   // tras la burbuja, el golpe en la mesa espera su momento
+    if(golpeTarde && l.anim!=="slam") l=Object.assign({},l,{text:l.text.replace("[a=slam]","")});
+    if(l.anim && !golpeTarde) anim(l.anim);
+    if(l.sacudon){ flash(); SFX.hit(); shake(1,350); }       // el testigo recibe la contradicción: destello y sacudón (como en la DS)
     tickEv(l);
+    if(!tras) muestraEvPend();
     if(l.damage) takeDamage();
     if(l.confetti) confetti();
     if(l.sfx && SFX[l.sfx]) SFX[l.sfx]();                   // sonido puntual: sfx:"badum", etc.
@@ -215,6 +222,12 @@ function say(l, done){
     const start=()=>typeText(l.text, style, ch?ch.voice:(l.who===null?700:700), ()=>{ if(mode==="dialog") $("next").classList.add("on");
       if(l.auto) setTimeout(()=>{ if(mode==="dialog" && waiting===done && !busy && !typing) advance(); }, l.auto); });   // auto:ms = pasa sola, sin tocar
     const anima=Math.max(0, seqUntil-Date.now());          // el texto espera a que termine la animación (apuntar, lentes...)
+    if(tras){                                               // ritmo de la DS tras ¡Protesto!: pose quieta → ¡golpe! + prueba en la esquina → sube el cuadro → habla
+      $("text").textContent=""; busy=true;
+      setTimeout(()=>{ if(golpeTarde) anim("slam"); muestraEvPend();
+        setTimeout(()=>{ CAJA_ESPERA=false; $("box").style.visibility=""; subeCuadro(); setTimeout(()=>{ busy=false; start(); }, 220); }, golpeTarde?T.trasGolpe:0);
+      }, Math.max(T.trasBurbuja, anima));
+      return; }
     const camara = pos!==prevPos && prevPos!=="negro" && ["defensa","fiscalia","estrado","juez"].includes(pos);
     const espera=Math.max(entra?ENTRADA_MS+T.trasAparecer:0, anima, l.anim?T.anim:0, camara?T.camara:0, reveal?T.revelacion:0)+(l.wait||0);
     if(espera>0){ $("text").textContent=""; busy=true; setTimeout(()=>{ busy=false; start(); }, espera); } else start();
@@ -227,7 +240,7 @@ function say(l, done){
   if(l.bubble) showBubble(l.bubble, go, l.who); else go();
 }
 /* Barrido rápido de cámara (como en la DS cuando alguien interrumpe). PAN_MS=0 lo apaga: todo vuelve a ser corte directo. */
-const PAN_MS=420, PAN_POS={defensa:0, estrado:1, fiscalia:2};
+const PAN_MS=260, PAN_POS={defensa:0, estrado:1, fiscalia:2};
 function swipe(derecha, done){
   const st=$("stage"), cls=derecha?"swR":"swL";
   st.classList.remove("swR","swL","swInR","swInL"); void st.offsetWidth; st.classList.add(cls); SFX.whoosh&&SFX.whoosh();
@@ -243,18 +256,27 @@ function advance(){
   if(typeText.pending){ typeText.pending(); return; }          // la frase sigue en el cuadro siguiente
   if(mode==="dialog" && waiting){ const w=waiting; waiting=null; w(); }
 }
-function showBubble(kind, then, who){
+function showBubble(kind, then, who, solo){   // solo = la burbuja no viene de una línea (al acertar un señalar): el cuadro vuelve de inmediato
   busy=true; const b=$("bubble"); b.innerHTML=bubbleSVG(kind); b.style.display="flex";
   if(who==="ines" && kind!=="momento" && curTrack && !MUSICA_TENSA.includes(curTrack)){   // «¡Protesto!» de Justo: la música se corta en seco
     const t=curTrack; music(null,true); MUS_VUELVE=t; }                                   // y vuelve sola si nadie pone otra (ver vuelveMusica)
-  if(!(who==="ines" && vozJusto(kind))) kind==="momento"?SFX.hold():SFX.objection();   // Justo grita con su propia voz (ya mezclada con la objeción) shake(1,500); flash();
-  const bx=$("box"); bx.style.visibility="hidden";          // como en la consola: mientras está la burbuja no hay cuadro de texto
-  setTimeout(()=>{ b.style.display="none"; bx.style.visibility=""; subeCuadro(); busy=false; then(); }, 1050);
+  if(!(who==="ines" && vozJusto(kind))) kind==="momento"?SFX.hold():SFX.objection();   // Justo grita con su propia voz (ya mezclada con la objeción)
+  clearTimeout(EV_PEND_T);                                  // la prueba presentada aparece después, con el golpe en la mesa
+  const bx=$("box"); bx.style.visibility="hidden"; CAJA_ESPERA=true;   // como en la consola: mientras está la burbuja no hay cuadro de texto (vuelve tras el golpe)
+  setTimeout(()=>{ b.style.display="none"; if(solo){ CAJA_ESPERA=false; bx.style.visibility=""; subeCuadro(); } else TRAS_BURBUJA=true;   // un instante sobre la escena vacía y después el barrido
+    setTimeout(()=>{ busy=false; then(); }, 70); }, 1000);
 }
 /* tras un «¡Protesto!» que cortó la música: si al volver al testimonio o a la pregunta nadie puso otra canción, vuelve la de antes */
 function vuelveMusica(){ sueltaMusica(); if(MUS_VUELVE && !curTrack) music(MUS_VUELVE); MUS_VUELVE=null; }
 /* música que espera el golpe en la mesa de Justo (anim:"slam" o [a=slam]); si el golpe no llegó (texto saltado), entra igual en la frase siguiente */
 let MUS_TRAS_GOLPE=null; const GOLPE_MUS_MS=380;
+/* tras una burbuja, la línea siguiente arranca con el cuadro escondido; la prueba presentada espera el golpe en la mesa */
+let CAJA_ESPERA=false, TRAS_BURBUJA=false, EV_PEND=null, EV_PEND_T=null;
+function muestraEvPend(){ clearTimeout(EV_PEND_T); if(EV_PEND){ const id=EV_PEND; EV_PEND=null; showEvBox(id,5); } }
+/* contradicción acertada: la primera reacción del testigo lleva destello y sacudón */
+function sacudeTestigo(lines){ let hecho=false;
+  return (lines||[]).map(l=>{ if(hecho || !l || l.cmd || !l.who || l.who==="ines" || l.who==="jueza" || l.who===FISCAL || l.voz || l.phone || l.anim) return l;
+    hecho=true; return Object.assign({},l,{sacudon:true}); }); }
 function sueltaMusica(){ if(MUS_TRAS_GOLPE){ const f=MUS_TRAS_GOLPE; MUS_TRAS_GOLPE=null; f(); } }
 /* voz grabada de Justo para la burbuja: «¡Protesto!» o «¡Un momento!»; si falla, vuelve el sonido de siempre */
 function vozJusto(kind){
@@ -568,7 +590,7 @@ const CMD = {
       const m=$("mira"); m.style.left=(x/256*100)+"%"; m.style.top=(y/192*100)+"%"; m.style.display="block"; busy=true;
       setTimeout(()=>{ m.style.display="none"; busy=false; o.style.display="none"; $("topS").classList.remove("carta"); X=prevX;
         if(ok){ senalar.tap=null;
-          if(!G.inv && st.grito!==false) showBubble("tomaya", done, "ines");   // en el juicio, al acertar, Justo grita «¡Toma ya!» (grito:false lo evita)
+          if(!G.inv && st.grito!==false) showBubble("tomaya", done, "ines", true);   // en el juicio, al acertar, Justo grita «¡Toma ya!» (grito:false lo evita)
           else { SFX.realize&&SFX.realize(); done(); } }
         else { const z=(st.zonas||[]).find(z=>{ const [zx,zy,zw,zh]=z.area; return x>=zx&&x<zx+zw&&y>=zy&&y<zy+zh; });   // zona con respuesta propia
           SFX.whoops(); play((z&&z.wrong)||st.wrong||[{who:"jueza",mood:"disappoint",damage:true,text:"¿Ahí? No veo nada que contradiga al testigo, abogado."}],
@@ -747,7 +769,7 @@ function conMusica(lines, track){
 /* al presentar una prueba (no en el contrainterrogatorio) Justo no dice «¡Protesto!» sino «¡Toma ya!» */
 function tomaYa(lines){ return (lines||[]).map(l=>l && l.who==="ines" && l.bubble==="objecion" ? Object.assign({},l,{bubble:"tomaya"}) : l); }
 function presentItem(id){
-  closeRecord(); setTimeout(()=>showEvBox(id,5), 950);          // primero el «¡Objeción!», después la prueba en el recuadro
+  closeRecord(); clearTimeout(EV_PEND_T); EV_PEND=id; EV_PEND_T=setTimeout(muestraEvPend, 950);   // primero el «¡Objeción!», la prueba aparece con el golpe en la mesa
   if(typeof invPresent==="function" && invPresent(id)) return;     // investigación (js/investigacion.js)
   if(mode==="present"){
     const p=X.prompt;
@@ -769,13 +791,13 @@ function presentItem(id){
     X.resueltas=X.resueltas||new Set();
     if(X.resueltas.has(s.id)) return play([{who:"ines",mood:"think",text:"(Eso ya quedó demostrado. Hay que seguir.)"}], showStatement);
     X.resueltas.add(s.id); const cx=X;
-    return play(conMusica(s.contraLines,"objecion"), ()=>{ X=cx;
+    return play(conMusica(sacudeTestigo(s.contraLines),"objecion"), ()=>{ X=cx;
       const nuevas=(s.revela||[]).map(n=>cx.def.statements.find(z=>z.id===n)).filter(z=>z && !cx.list.includes(z));
       nuevas.forEach(z=>cx.list.push(z));
       if(nuevas.length){ cx.idx=cx.list.indexOf(nuevas[0]); SFX.ding(); play([{who:null,text:"El testimonio continúa.",music:cx.def.music||"interrogatorio"}], showStatement); }   // vuelve la canción del testimonio
       else showStatement(); });
   }
-  if(s.contra && [].concat(s.contra).includes(id)){ const done=X.done; X=null; play(conMusica((s.contraPor&&s.contraPor[id])||s.contraLines,"objecion"), done); }   // `contraPor:{id:líneas}` = explicación propia de cada prueba correcta   // contradicción acertada: suena «Objeción»
+  if(s.contra && [].concat(s.contra).includes(id)){ const done=X.done; X=null; play(conMusica(sacudeTestigo((s.contraPor&&s.contraPor[id])||s.contraLines),"objecion"), done); }   // `contraPor:{id:líneas}` = explicación propia de cada prueba correcta   // contradicción acertada: suena «Objeción»
   else if(s.early && [].concat(s.early.ids).includes(id)) play(s.early.lines, showStatement);
   else if(s.trampa && [].concat(s.trampa.ids).includes(id)){ SFX.whoops(); play(s.trampa.lines, ()=>{ if(G.health<=0) return gameOver(); showStatement(); }); }   // prueba tentadora pero equivocada: castigo con líneas propias   // correcta, pero antes de tiempo: sin castigo
   else if(X.def.firstWrong && !G.tutErr){ G.tutErr=1; SFX.whoops(); play(X.def.firstWrong, showStatement); }   // tutorial: el primer error no cuesta
@@ -863,7 +885,7 @@ function closeRecord(){ if($("modal").style.display!=="none") SFX.atras&&SFX.atr
 function renderControls(){
   const c=$("controls"); c.innerHTML=""; c.classList.remove("muchos");
   // investigación como en Phoenix: con el menú, las listas o examinando, la escena queda limpia (sin cuadro de texto)
-  $("box").style.visibility = ["invexam","invmenu","invlist"].includes(mode) ? "hidden" : "";
+  $("box").style.visibility = (CAJA_ESPERA || ["invexam","invmenu","invlist"].includes(mode)) ? "hidden" : "";
   // la vida solo se ve en el juicio; en la investigación, solo mientras alguien guarda silencio (se puede perder)
   vidaVisible();
   $("topS").classList.toggle("examinando", mode==="invexam");
