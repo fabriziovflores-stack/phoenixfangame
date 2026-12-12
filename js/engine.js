@@ -1227,12 +1227,16 @@ function playActaClip(who,clip){
   };
   draw();seqTimer=setInterval(draw,16);
 }
+const ULTIMA_POSE={};   // última pose de cada personaje en la escena (se borra al pasar a negro o a una cinemática)
 function drawSprite(who,mood,pose){
   const c=$("spr").getContext("2d");
-  if(!who){ cur=null; stopSeq(); c.clearRect(0,0,256,192); return; }
-  const T=TRANS[who]||{}, antes=cur&&cur.who===who?cur.pose:null, ahora=pose||"";
+  if(!who){ cur=null; stopSeq(); c.clearRect(0,0,256,192); for(const k in ULTIMA_POSE) delete ULTIMA_POSE[k]; return; }
+  // Si la cámara vuelve a alguien que ya estaba en esa pose (Justo apuntando, otro habla, Justo sigue apuntando),
+  // no se repite la animación de entrada: queda con el brazo estirado. Al volver sin pose, tampoco baja el brazo.
+  const mismo=cur&&cur.who===who, T=TRANS[who]||{}, antes=mismo?cur.pose:(ULTIMA_POSE[who]??null), ahora=pose||"";
+  ULTIMA_POSE[who]=ahora;
   let seq=null;
-  if(ahora!==antes){
+  if(ahora!==antes && (mismo || T[ahora])){
     if(T[ahora] && !(T[antes] && T[antes].in===T[ahora].in)) seq=[T[ahora].in,T[ahora].ms];          // entra a la pose: animación de entrada
     else if(antes && T[antes] && !T[ahora]) seq=[T[antes].out,T[antes].ms];                           // sale de la pose: animación de salida
   }
