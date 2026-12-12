@@ -122,7 +122,7 @@ cuadros `ap1`…`ap16` para levantar el brazo; hoy salen de la hoja nueva `arte-
 `justo-v2-b.png` (cruzado, serious, sad, confused), `justo-v2-c.png` (slam, hit, relieved, angry2), `justo-v2-d.png` (ld1–ld4 =
 animación de ponerse los lentes y tomar el papel; papel y papelThink en pares). Se procesan con
 `ANCHOR=cell REFK=<1|5> FACER=1 SHEET=… GX=4 GY=2 TABLA=justoB|C|D HH=110 HEADY=… python3 herramientas/penna4.py CARPETA <tam> 0 -45`
-(tamaño/posición igualados al `base.png` actual: cabeza arriba en y=13, ancho ~58). Emociones: ver `AMAP.ines` (think = brazos
+(tamaño/posición igualados al `base.png` actual: cabeza arriba en y=13, ancho ~58). Sus dibujos grandes (juicio y de cerca) sin pasar por la versión HD: el mismo comando con `X2=1` y otra carpeta (sale al doble, 512×384) y luego `SOLO=ines HD_EXTRA=<esa carpeta> python3 herramientas/cerca.py ambos` (hoy así se hicieron las hojas E y F: nuca, decidido, sombra, desesperado, frente, farol, idea, conmovido). Sin dibujo grande, una cara sale más chica en el juzgado. Emociones: ver `AMAP.ines` (think = brazos
 cruzados, confused, serious, sad, relieved, hit = golpeado por la objeción); poses `point`, `papel`, `papelThink`, `slam`.
 Los cuadros vienen corridos a la izquierda para que el brazo al apuntar salga entero; el CSS (`#sprite[data-who=ines]`) compensa.
 Penna (mira a la izquierda): cinco hojas 4×2 en pares exactos, `arte-original/penna-v6-a…e.jpg`:

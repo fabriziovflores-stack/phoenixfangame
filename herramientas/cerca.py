@@ -81,7 +81,9 @@ for quien, cuadros in sorted(HD.items()):
         k = f[:-4]
         if f.endswith(".png") and k not in todos and k != "face": todos[k] = None
     for k, r in todos.items():
-        if SOLO and os.path.exists(sueltos + k + ".png"):
+        if SOLO and os.environ.get("HD_EXTRA") and os.path.exists(os.environ["HD_EXTRA"] + f"/{k}.png"):   # cuadros grandes hechos aparte (penna4.py X2=1)
+            grande = Image.open(os.environ["HD_EXTRA"] + f"/{k}.png").convert("RGBA")
+        elif SOLO and quien in HOJA_PY and os.path.exists(sueltos + k + ".png"):
             grande = Image.open(sueltos + k + ".png").convert("RGBA")
         elif r:
             x, y, w, h, ox, oy = r

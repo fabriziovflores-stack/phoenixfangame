@@ -1,5 +1,5 @@
 """Penna (hoja 8×5 de 40 cuadros): filas 1-3 de perfil (mira a la izquierda), filas 4-5 de frente.
-Uso: python3 herramientas/penna.py CARPETA_SALIDA TARGET BOT DX
+Uso: python3 herramientas/penna.py CARPETA_SALIDA TARGET BOT DX   (X2=1: lo mismo al doble, 512×384)
 Cada cuadro se recorta con margen y se queda solo con la figura del centro (así el dedo que sobresale de su celda no se corta)."""
 import sys, os, numpy as np, cv2
 from PIL import Image
@@ -63,6 +63,8 @@ def match(c,T):
 # dónde queda la cabeza en pantalla (igual para perfil y frente)
 AX=128+DX; AY=BOT-round(PROF['bb'][3]*SC)+PROF['top']*SC
 if os.environ.get('HEADY'): AY=float(os.environ['HEADY'])        # dónde queda lo alto del pelo en pantalla
+X2=os.environ.get('X2')=='1'                                       # X2=1: mismo encuadre al doble (512×384), para los dibujos grandes del juicio
+if X2: AX,AY,SC,CW=AX*2,AY*2,SC*2,CW*2
 REF={}
 def head_anchor(c,front):
     """Punto fijo de la cabeza: arriba del pelo y la nuca (perfil) o el centro del pelo (frente).
@@ -86,7 +88,7 @@ def place(k,T):
         cx0,cy0=REF['cell']; mx,my=cx0+(-off),cy0
     s=SC/f; sm=c.resize((round(c.width*s),round(c.height*s)),Image.LANCZOS)
     hw=T['tpl'].shape[1]*SC                                      # ancho de la cabeza en pantalla
-    out=Image.new('RGBA',(CW,192)); out.paste(sm,(round(AX-hw/2-mx*s),round(AY-my*s)),sm)
+    out=Image.new('RGBA',(CW,CW*3//4)); out.paste(sm,(round(AX-hw/2-mx*s),round(AY-my*s)),sm)
     a=np.array(out); m=a[...,3]>140; a[...,:3]&=0xF8; a[...,3]=np.where(m,255,0); a[~m]=0
     return Image.fromarray(a),round(float(sc),2)
 F={}; log=[]
