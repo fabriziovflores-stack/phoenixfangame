@@ -74,7 +74,7 @@ const WRONG = [
   [{who:"ines",bubble:"objecion",pose:"point",anim:"slam",text:"¡Esta prueba contradice esa declaración!"},
    {who:"jueza",mood:"confused",text:"¿En qué punto, abogado?"},
    {who:"ines",mood:"sweat",text:"(...En ninguno, parece.)"},
-   {who:"fallas",pose:"cuff",text:"Doce años, joven. En doce años nunca vi una objeción tan corta de piernas."},
+   {who:"fallas",pose:"dedo",text:"Doce años, joven. En doce años nunca vi una objeción tan corta de piernas."},
    {who:"jueza",mood:"disappoint",damage:true,text:"Lo anoto como una objeción infundada."}],
   [{who:"ines",bubble:"objecion",pose:"point",anim:"slam",text:"¡Su Señoría, mire esto!"},
    {who:"jueza",mood:"confused",text:"Lo estoy mirando. No veo la relación."},
@@ -118,7 +118,7 @@ const T4_OK = [
   {who:"ines",pose:"papel",show:"escena",text:"Junto a la banca, al lado del cuerpo, Carabineros fotografió esto: [r]una taza roja de termo, volcada[/r]."},
   {who:"tito",mood:"shock",anim:"hit",text:"..."},
   {who:"fallas",mood:"disdain",text:"Una taza roja. En este país hay un millón de tazas rojas, Valdivia."},
-  {who:"fallas",pose:"cuff",text:"¿Va a acusar a un anciano por la vajilla?"},
+  {who:"fallas",pose:"alto",text:"¿Va a acusar a un anciano por la vajilla?"},
 ];
 
 const CROSS = {
@@ -368,7 +368,7 @@ const SCRIPT = [
   {who:"fallas",pos:L,mood:"serious",text:"Lucha libre. Teatro con sudor. Yo he llevado homicidios de verdad, joven."},
   {who:"fallas",pos:L,mood:"serious",text:"Este se resuelve antes del almuerzo: su cliente estaba sobre el cuerpo con el arma en la mano."},
   {who:"ines",pos:L,mood:"serious",text:"Con un cinturón en la mano, fiscal. Todavía no sabemos si es el arma."},
-  {who:"fallas",pos:L,pose:"cuff",text:"Qué tierno. Yo también distinguía cinturones de armas en mi primer juicio. Después crecí."},
+  {who:"fallas",pos:L,pose:"corbata",text:"Qué tierno. Yo también distinguía cinturones de armas en mi primer juicio. Después crecí."},
   {who:"fallas",pos:L,pose:"cuff",wait:500,sale:true,text:"..."},
   {who:"chispita",pos:L,mood:"surprise",text:"¿Ese es el fiscal? Da más miedo que el Toro."},
   {who:"chayo",pos:L,mood:"smug",text:"Y no usa máscara."},
@@ -384,7 +384,7 @@ const SCRIPT = [
   {who:"jueza",mood:"confused",text:"Y otra cosa. ¿El acusado tiene que hacer eso con los brazos?"},
   {who:"chispita",pos:"estrado",pose:"rayo",text:"...Perdón. Es la pose del rayo. Me sale sola cuando me pongo nervioso."},
   {who:"jueza",mood:"serious",text:"Que se le pase. Fiscal."},
-  {who:"fallas",pose:"cuff",text:"Su Señoría, seré breve, por consideración a la defensa, que es nueva."},
+  {who:"fallas",pose:"corbata",text:"Su Señoría, seré breve, por consideración a la defensa, que es nueva."},
   {who:"fallas",mood:"serious",evidence:"autopsia",text:"Durante el intermedio de una función de lucha libre, Rubén Bustos fue golpeado en la nuca en el camarín."},
   {who:"fallas",mood:"serious",evidence:"escena",text:"Esta es la escena, tal como la encontró Carabineros."},
   {who:"fallas",mood:"serious",evidence:"plano",text:"Y este, el plano del gimnasio."},
@@ -392,7 +392,7 @@ const SCRIPT = [
   {who:"fallas",pose:"point",text:"Sangre de la víctima en la placa. Huellas del acusado en la correa."},
   {who:"fallas",text:"Esa misma noche, la víctima lo despreció delante del público. Y el acusado no tiene coartada para el intermedio."},
   {who:"fallas",pose:"point",text:"Además, un testigo lo vio."},
-  {who:"fallas",pose:"cuff",text:"En doce años he visto cien casos así, joven. Todos terminan igual."},
+  {who:"fallas",pose:"lentes",text:"En doce años he visto cien casos así, joven. Todos terminan igual."},
   {who:"ines",mood:"think",text:"(Arma, motivo, oportunidad y un testigo. Lo dijo todo en treinta segundos.)"},
   {who:"fallas",text:"Llamo a Héctor Badajo."},
   {who:"ines",mood:"think",text:"(Badajo... ¿Dónde he oído eso?)"},
@@ -431,7 +431,7 @@ const SCRIPT = [
    ],
    ok:[
     {who:"ines",mood:"serious",text:"No puedo, Su Señoría. Estaba solo. Pero estar solo no es estar en el camarín con un arma."},
-    {who:"fallas",pose:"cuff",text:"Bonita frase. Anótela, le servirá en su próximo juicio."},
+    {who:"fallas",pose:"dedo",text:"Bonita frase. Anótela, le servirá en su próximo juicio."},
     {who:"fallas",pose:"point",text:"En este, su cliente sigue sin coartada. Y el arma sigue perdida."},
    ]},
   {cmd:"music", track:null},
@@ -453,7 +453,7 @@ const SCRIPT = [
   // ===== C-4 · LA CLOTILDE =====
   {cmd:"cross", ref:"t2"},
   {cmd:"music", track:"suspenso"},
-  {who:"fallas",pose:"cuff",text:"Joven, joven. Un martillo perdido no es un arma. En doce años he visto perderse cosas más grandes que un martillo."},
+  {who:"fallas",pose:"alto",text:"Joven, joven. Un martillo perdido no es un arma. En doce años he visto perderse cosas más grandes que un martillo."},
   {who:"fallas",pose:"point",text:"Se le perdió en el intermedio. Cualquiera pudo encontrarlo. El acusado incluido."},
   {cmd:"choice", who:"jueza", mood:"serious", text:"Abogado. Según lo declarado, ¿quién pudo tener ese martillo durante el intermedio?",
    options:[
@@ -506,7 +506,7 @@ const SCRIPT = [
   {who:"tito",mood:"sad",wait:600,text:"..."},
   {who:"fallas",mood:"serious",text:"La fiscalía reconoce el arma, Su Señoría. Y reconoce que el testigo mintió sobre su martillo."},
   {who:"fallas",pose:"point",text:"Pero un hombre que miente por miedo no es un asesino. Trabajó treinta y un años para esa familia."},
-  {who:"fallas",pose:"point",text:"Sin una razón, el tribunal tiene a un anciano con un martillo perdido y a un joven encontrado sobre el cuerpo."},
+  {who:"fallas",pose:"slam",anim:"slam",text:"Sin una razón, el tribunal tiene a un anciano con un martillo perdido y a un joven encontrado sobre el cuerpo."},
   {who:"tito",mood:"cry",anim:"tremble",text:"¡El Rubén era como mi hijo!"},
   {who:"jueza",mood:"serious",text:"Testigo. Dígalo en su declaración."},
 
@@ -537,7 +537,7 @@ const SCRIPT = [
        {who:"ines",pose:"papel",text:"Foto 2, a las 22:31: el mismo termo, [r]destapado[/r]. La taza ya no está."},
        {who:"tito",mood:"shock",anim:"hit",text:"¡...!"},
        {who:"ines",pose:"point",text:"Entre una foto y la otra, esa taza viajó de su mesa al camarín. Y usted solo dejó su mesa en el intermedio."},
-       {who:"fallas",mood:"shock",anim:"hit",text:"¡N-no puede ser...!"},
+       {who:"fallas",mood:"golpeado",anim:"hit",text:"¡N-no puede ser...!"},
        {who:"ines",pos:"rayos",zoom:true,pose:"point",text:"Usted entró a ese camarín con café, Don Tito. Y salió sin su taza. ¡Y sin su martillo!"},
        {who:"tito",mood:"cry",anim:"tremble",shake:true,text:"¡Aaah...!"}]},
   // CONTRAATAQUE: el testigo acorrala a Justo (la música se corta)
@@ -548,7 +548,7 @@ const SCRIPT = [
   {cmd:"music", track:"suspenso"},
   {who:"fallas",mood:"serious",text:"El testigo tiene razón, Valdivia. Lea su propia autopsia."},
   {who:"fallas",pose:"point",show:"autopsia",text:"Un metro noventa y dos. Golpe en la nuca, [r]de arriba hacia abajo[/r]. Eso pide un brazo más alto que la víctima."},
-  {who:"fallas",pose:"cuff",text:"El acusado mide uno ochenta y cinco y es luchador. El testigo cojea. Haga la cuenta."},
+  {who:"fallas",pose:"lentes",text:"El acusado mide uno ochenta y cinco y es luchador. El testigo cojea. Haga la cuenta."},
   {who:"chispita",pos:"estrado",mood:"cry",text:"¿Don Justo...?"},
   {who:"ines",mood:"sweat",anim:"tremble",text:"(Tiene sentido. De pie, el Toro le saca más de treinta centímetros...)"},
   {who:"ines",mood:"sweat",text:"(¿De pie?)"},
@@ -574,7 +574,7 @@ const SCRIPT = [
   {who:"ines",pose:"point",text:"Nadie sube al ring con una bota suelta. El Toro se la estaba amarrando cuando lo golpearon."},
   {who:"ines",pose:"point",text:"Estaba sentado en la banca, agachado, con la cabeza hacia adelante."},
   {who:"ines",pose:"point",text:"Así, su nuca queda más abajo que la mano de un hombre de pie. Aunque mida uno sesenta. Aunque cojee."},
-  {who:"fallas",mood:"shock",anim:"hit",text:"..."},
+  {who:"fallas",mood:"golpeado",anim:"hit",text:"..."},
   {who:"fallas",mood:"sweat",wait:600,text:"...De arriba hacia abajo. Sí. Así también calza."},
   {who:"tito",mood:"shock",wait:500,text:"..."},
   // ÚLTIMO EMPUJÓN: por qué esa noche (el cinturón: 2 de noviembre, el aniversario)

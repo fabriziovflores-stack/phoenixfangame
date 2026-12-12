@@ -7,7 +7,7 @@ También hace los dibujos del JUICIO (defensa, fiscalía, estrado; juzgado nuevo
 en x=128 (el CSS los corre a su puesto) y con la cabeza en ALTURA_JUICIO; la cintura queda siempre bajo el borde del mueble.
 Van en assets/juicio/<quien>.png + assets/juicio/atlas.js (JUICIO_ATLAS).
 Los cuadros sin original HD (gestos y colapso de Llavín) se hacen desde el cuadro chico al doble (sin suavizar).
-Uso: python3 herramientas/cerca.py
+Uso: python3 herramientas/cerca.py [cerca|juicio|ambos]   (SOLO=fallas,telmo: solo esos, desde los cuadros grandes sueltos de hoja.py)
 """
 import os, json, sys
 from PIL import Image
@@ -19,7 +19,7 @@ ESCALA = 1.3
 ALTURA = {"chayo": 40, "barbara": 12, "fiscal": 10, "ines": 20, "eduardo": 18, "testigo": 18,
           "malva": 30, "tadeo": 28, "aurelio": 30, "rocky": 32, "tomas": 40, "zoila": 42, "jueza": 50, "fallas": 22,
           "chispita": 30, "tito": 44, "plateado": 8, "toro": 8,
-          "estrella": 30, "telmo": 8, "pio": 40, "atilio": 22, "rosa": 32}
+          "estrella": 30, "telmo": 8, "pio": 40, "atilio": 22, "rosa": 32, "fausto": 22}
 # juicio: cabeza bien arriba (como Phoenix y Edgeworth). MESA = y del borde del mueble de cada personaje en su puesto
 ALTURA_JUICIO = {"ines": 12, "fiscal": 10, "fallas": 12, "chayo": 22, "tadeo": 28, "chispita": 22}
 MESA = {"ines": 160, "fiscal": 160, "fallas": 160, "chayo": 160, "chispita": 160, "tadeo": 168}   # Tadeo: sus cuadros de la carta suben; así no queda un hueco sobre el mesón del locutorio
@@ -30,9 +30,9 @@ CAMBIADOS = {"chayo": ["smug"], "fiscal": ["cross"]}
 BOCA = {"aurelio": (64, 127), "barbara": (52, 128), "chayo": (81, 137), "eduardo": (51, 122), "ines": (61, 104), "jueza": (81, 130),
         "malva": (51, 129), "rocky": (48, 128), "tadeo": (54, 128), "testigo": (45, 120), "tomas": (64, 123), "zoila": (70, 129), "fallas": (56, 152),
         "chispita": (82, 130), "tito": (94, 137), "plateado": (47, 140), "toro": (60, 134),
-        "estrella": (93, 129), "telmo": (78, 128), "pio": (87, 127), "atilio": (84, 128), "rosa": (95, 128)}
+        "estrella": (93, 129), "telmo": (78, 128), "pio": (87, 127), "atilio": (84, 128), "rosa": (95, 128), "fausto": (99, 135)}
 # personajes hechos con herramientas/hoja.py (BOCA=entero): NO se les recorta la boca aquí; el recorte fijo dejaba la mandíbula quieta
-HOJA_PY = {"fallas", "chispita", "tito", "plateado", "toro", "estrella", "telmo", "pio", "atilio", "rosa"}
+HOJA_PY = {"fallas", "chispita", "tito", "plateado", "toro", "estrella", "telmo", "pio", "atilio", "rosa", "fausto"}
 def contorno(a, vis):
     """Borde limpio como el de Justo (personajes de HOJA_PY): se saca el pixel del borde (restos del fondo verde,
     grisáceos y sueltos) y se dibuja un contorno de 1 pixel con el color de adentro oscurecido."""
@@ -55,7 +55,12 @@ CARPETA, VAR = ("assets/cerca", "CERCA_ATLAS") if MODO == "cerca" else ("assets/
 s = open("assets/hd/atlas.js").read(); HD = json.loads(s[s.index("{"):s.rindex("}") + 1])
 os.makedirs(CARPETA, exist_ok=True)
 indice = {}
+SOLO = [q for q in os.environ.get("SOLO", "").split(",") if q]   # SOLO=fallas,telmo rehace solo esos (los demás quedan como estaban)
+if SOLO:
+    t = open(f"{CARPETA}/atlas.js").read(); indice = json.loads(t[t.index("{"):t.rindex("}") + 1])
+    for q in SOLO: HD.setdefault(q, {})
 for quien, cuadros in sorted(HD.items()):
+    if SOLO and quien not in SOLO: continue
     base = Image.open(f"assets/personajes/{quien}/" + ("frente_base.png" if os.path.exists(f"assets/personajes/{quien}/frente_base.png") else "base.png")).convert("RGBA")
     bx0, top, bx1, bot = base.getbbox()
     cx = (bx0 + bx1) / 2                                     # se agranda alrededor del centro del personaje
@@ -67,7 +72,8 @@ for quien, cuadros in sorted(HD.items()):
         y_cab = max(ALTURA_JUICIO.get(quien, ALTURA_ESTRADO), round(borde - (bot - top) * ESCALA))
         px = round(128 - cx * ESCALA)                         # centrado: el CSS lo pone en su puesto
     dy = y_cab - top * ESCALA
-    hoja_src = Image.open(f"assets/hd/atlas/{quien}.png").convert("RGBA")
+    hoja_src = Image.open(f"assets/hd/atlas/{quien}.png").convert("RGBA") if os.path.exists(f"assets/hd/atlas/{quien}.png") else None
+    sueltos = f"assets/hd/personajes/{quien}/"                # cuadros grandes que deja herramientas/hoja.py (sin pasar por la hoja HD)
     W, H = round(256 * ESCALA), round(192 * ESCALA)
     lista = []
     todos = dict(cuadros)
@@ -75,7 +81,9 @@ for quien, cuadros in sorted(HD.items()):
         k = f[:-4]
         if f.endswith(".png") and k not in todos and k != "face": todos[k] = None
     for k, r in todos.items():
-        if r:
+        if SOLO and os.path.exists(sueltos + k + ".png"):
+            grande = Image.open(sueltos + k + ".png").convert("RGBA")
+        elif r:
             x, y, w, h, ox, oy = r
             grande = Image.new("RGBA", (512, 384)); grande.paste(hoja_src.crop((x, y, x + w, y + h)), (ox, oy))
         else:
@@ -129,4 +137,4 @@ for quien, cuadros in sorted(HD.items()):
 with open(f"{CARPETA}/atlas.js", "w") as f:
     f.write(f"/* Generado por herramientas/cerca.py {MODO}: dibujos grandes, uno por cuadro.\n"
             "   [x, y, ancho, alto, x_en_pantalla, y_en_pantalla] — la pantalla mide 256×192. */\n")
-    f.write(f"const {VAR} = " + json.dumps(indice, separators=(",", ":")) + ";\n")
+    f.write(f"const {VAR} = " + json.dumps(dict(sorted(indice.items())), separators=(",", ":")) + ";\n")

@@ -39,4 +39,8 @@ for size, base in [((256, 192), OUT), ((512, 384), OUT + "/hd")]:
         m = np.array(Image.open(SRC + "defensa-mesa-dibujada.png").resize(size, Image.LANCZOS)).astype(np.int32); m[..., 3] = np.where(m[..., 3] > 128, 255, 0); guarda(m, f"{base}/muebles/defensa.png"); guarda(m, f"{base}/muebles/fiscalia.png", True)
     if os.path.exists(SRC + "estrado-fondo.jpg"): guarda(fondo("estrado-fondo.jpg", size), f"{base}/fondos/estrado.png")
     if os.path.exists(SRC + "estrado-mueble.jpg"): guarda(mueble("estrado-mueble.jpg", size, BAJA_ESTRADO), f"{base}/muebles/estrado.png")
+# Jueza (fondo y mesa del dueño, 2026-12-12): solo a 256×192 (la versión HD está apagada)
+if os.path.exists(SRC + "jueza-fondo.webp"):
+    guarda(fondo("jueza-fondo.webp", (256, 192)), f"{OUT}/fondos/juez.png")
+    guarda(mueble("jueza-mesa.webp", (256, 192)), f"{OUT}/muebles/juez.png")
 print("listo:", OUT)
