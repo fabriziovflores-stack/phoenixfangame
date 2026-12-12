@@ -262,6 +262,7 @@ function showBubble(kind, then, who, solo){   // solo = la burbuja no viene de u
     const t=curTrack; music(null,true); MUS_VUELVE=t; }                                   // y vuelve sola si nadie pone otra (ver vuelveMusica)
   if(!(who==="ines" && vozJusto(kind))) kind==="momento"?SFX.hold():SFX.objection();   // Justo grita con su propia voz (ya mezclada con la objeción)
   clearTimeout(EV_PEND_T);                                  // la prueba presentada aparece después, con el golpe en la mesa
+  shake(2, 420);                                            // como en la DS: la pantalla entera (burbuja y fondo) tiembla fuerte ~0,4 s y luego queda quieta
   const bx=$("box"); bx.style.visibility="hidden"; CAJA_ESPERA=true;   // como en la consola: mientras está la burbuja no hay cuadro de texto (vuelve tras el golpe)
   setTimeout(()=>{ b.style.display="none"; if(solo){ CAJA_ESPERA=false; bx.style.visibility=""; subeCuadro(); } else TRAS_BURBUJA=true;   // un instante sobre la escena vacía y después el barrido
     setTimeout(()=>{ busy=false; then(); }, 70); }, 1000);
