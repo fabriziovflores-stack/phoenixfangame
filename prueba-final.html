@@ -52,7 +52,7 @@
 <script src="js/acta/core.js?v=223"></script>
 <script src="js/acta/animation.js?v=223"></script>
 <script src="js/casos.js?v=223"></script>
-<script src="casos/caso1.js?v=223"></script>
+<script src="casos/caso1.js?v=224"></script>
 <script src="casos/caso2.js?v=223"></script>
 <script src="casos/caso3.js?v=223"></script>
 <script src="js/audio.js?v=223"></script>
@@ -89,7 +89,8 @@ const SALTOS=[
   {caso:"caso1", t:"🏆 Caso 1: El Toro era mi amigo", ev:["fotochayo","autopsia","escena","plano","cinturon","martillo"], paso:()=>SCRIPT.findIndex(s=>s.cmd==="cross"&&s.ref==="t3")},
   {caso:"caso1", t:"☕ Caso 1: El intermedio", ev:["fotochayo","autopsia","escena","plano","cinturon","martillo"], paso:()=>SCRIPT.findIndex(s=>s.cmd==="cross"&&s.ref==="t4")},
   {caso:"caso1", t:"⚡ Caso 1: Clímax (las fotos de Chayo)", musica:"allegro", ev:["fotochayo","autopsia","escena","plano","cinturon","martillo"], paso:()=>SCRIPT.findIndex(s=>s.cmd==="present"&&s.answer==="fotochayo")},
-  {caso:"caso1", t:"👢 Caso 1: Acorralado (las botas)", musica:"suspenso", ev:["fotochayo","autopsia","escena","plano","cinturon","martillo"], paso:()=>SCRIPT.findIndex(s=>s.who==="fallas"&&/Lea su propia autopsia/.test(s.text||""))},
+  {caso:"caso1", t:"👢 Caso 1: Acorralado (las botas)", musica:"suspenso", ev:["fotochayo","autopsia","escena","plano","cinturon","martillo"], paso:()=>SCRIPT.findIndex(s=>s.who==="fallas"&&/primero hay que bajarlo/.test(s.text||""))},
+  {caso:"caso1", t:"⚖️ Caso 1: ¿Él o el acusado? (el arma)", musica:"verdad", ev:["fotochayo","autopsia","escena","plano","cinturon","martillo"], paso:()=>SCRIPT.findIndex(s=>s.cmd==="choice"&&/Qué une al testigo/.test(s.text||""))-3},
   {caso:"caso1", t:"👆 Caso 1: «Apúnteme» (tocar la bota)", musica:null, ev:["fotochayo","autopsia","escena","plano","cinturon","martillo"], paso:()=>SCRIPT.findIndex(s=>s.cmd==="senalar"&&/escena/.test(s.img||""))},
   {caso:"caso1", t:"📅 Caso 1: ¿Por qué esa noche? (el cinturón)", musica:"verdad", ev:["fotochayo","autopsia","escena","plano","cinturon","martillo"], paso:()=>SCRIPT.findIndex(s=>s.cmd==="present"&&s.answer==="cinturon")},
   {caso:"caso1", t:"🕯️ Caso 1: La reconstrucción y el veredicto", musica:"verdad", ev:["fotochayo","autopsia","escena","plano","cinturon","martillo"], paso:()=>SCRIPT.findIndex(s=>s.who==="ines"&&/permítame reconstruir/.test(s.text||""))},
