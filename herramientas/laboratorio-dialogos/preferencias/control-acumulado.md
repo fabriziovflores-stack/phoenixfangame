@@ -1,9 +1,9 @@
-# Control acumulado (ejercicios 001 a 007)
+# Control acumulado (ejercicios 001 a 008)
 
 ## De dónde salen los datos
 - **Qué letra era cada configuración:** `resultados/*/<id>/clave-privada.json`.
 - **Tu nota y tu elección:** `evaluacion.json`.
-- Las notas de las pruebas 19 a 29 son evaluaciones editoriales provisionales.
+- Las notas de las pruebas 19 a 33 son evaluaciones editoriales provisionales.
 
 ## Qué es cada configuración
 - **Referencia (base):** contexto común del juego + resumen de la skill. Es igual en todas las pruebas.
@@ -38,26 +38,31 @@
 | 007 | 27 | revelación: el martillo | B | 8,0 | 7,5 | +0,5 | calibrada | 1 |
 | 007 | 28 | revelación: El Badajo | B | 9,0 | 7,5 | +1,5 | calibrada | 1 |
 | 007 | 29 | revelación: el Toro sentado | A | 7,0 | 7,5 | −0,5 | referencia | 1 |
+| 008 | 30 | emoción: la confesión | A | 8,5 | 8,0 | +0,5 | calibrada | 1 |
+| 008 | 31 | emoción: Chispita | B | 9,0 | 8,0 | +1,0 | calibrada | 1 |
+| 008 | 32 | emoción: absolución y Fallas | B | 8,5 | 7,5 | +1,0 | calibrada | 1 |
+| 008 | 33 | emoción: epílogo | B | 8,5 | 8,0 | +0,5 | calibrada | 1 |
 
 **No entra en la cuenta:** la versión C de la prueba 01 (7,8). La escribí yo después de leer el original, así que no es una de las dos configuraciones.
 
 ## La cuenta
 | | Comparaciones | Ganó la calibrada | Ganó la referencia | Empate |
 |---|---|---|---|---|
-| **Todas** | 23 | 17 | 5 | 1 |
-| Grupo 1: controladas, con sorteo real de A/B (17–29) | 13 | 9 | 3 | 1 |
+| **Todas** | 27 | 21 | 5 | 1 |
+| Grupo 1: controladas, con sorteo real de A/B (17–33) | 17 | 13 | 3 | 1 |
 | Grupo 2: controladas, letra fija sin sortear (01, 02, 10–16) | 9 | 7 | 2 | 0 |
 | Grupo 3: otra condición, sin corpus (09) | 1 | 1 | 0 | 0 |
 
 **Si se cuentan como empate práctico las diferencias de medio punto o menos:**
-- Ganó la calibrada: 14.
+- Ganó la calibrada: 16.
 - Ganó la referencia: 1 (prueba 15).
-- Empates: 8 (02, 10, 16, 20, 24, 25, 27, 29).
+- Empates: 10 (02, 10, 16, 20, 24, 25, 27, 29, 30, 33).
 
 **Diferencia promedio:**
-- Las 23 comparaciones: +0,79.
-- Solo el grupo 1: +0,79.
+- Las 27 comparaciones: +0,79.
+- Solo el grupo 1: +0,78.
 - Solo el ejercicio 007: +0,50.
+- Solo el ejercicio 008: +0,75 (la calibrada ganó las cuatro, pero dos por medio punto).
 
 ## Qué significa «controlada» aquí
 **Dentro de cada comparación:**
@@ -66,18 +71,19 @@
 - Lo único distinto era la configuración.
 
 **Entre ejercicios:**
-- Cambiaron el escenario y el tipo de encargo: presentar a un testigo, conversar, examinar, objetar, transiciones, pensamientos sobre un texto fijo, reacciones con entrada y final fijos.
+- Cambiaron el escenario y el tipo de encargo: presentar a un testigo, conversar, examinar, objetar, transiciones, pensamientos sobre un texto fijo, reacciones con entrada y final fijos, escenas emocionales.
 - La calibrada también cambió: el corpus era distinto en cada prueba y tus observaciones crecían.
 - Por eso **las notas de un ejercicio no se comparan con las de otro**. Solo vale la diferencia dentro de cada pareja.
 
 **El grupo 2 tiene un problema de orden.** La letra no se sorteó: la calibrada salió como A en siete de las nueve pruebas.
 
 **En el grupo 1 aparece un posible efecto de posición, que no estaba claro antes.**
-- **Calibrada en la posición B** (18, 21, 23, 27, 28): ganó las cinco.
-- **Calibrada en la posición A** (17, 19, 20, 22, 24, 25, 26, 29): ganó 4, perdió 3 y empató 1.
-- **Contado por letra:** la versión B ganó 8 veces, la A ganó 4 y hubo 1 empate.
+- **Calibrada en la posición B** (18, 21, 23, 27, 28, 31, 32, 33): ganó las ocho.
+- **Calibrada en la posición A** (17, 19, 20, 22, 24, 25, 26, 29, 30): ganó 5, perdió 3 y empató 1.
+- **Contado por letra:** la versión B ganó 11 veces, la A ganó 5 y hubo 1 empate.
+- En el ejercicio 008 el sorteo puso la calibrada tres veces en B: eso favorece a la calibrada y hace que el 4 a 0 pese menos de lo que parece.
 - **Lectura:** puede haber una preferencia por la segunda versión leída. Aun así, la calibrada gana en las dos posiciones: por más en B, por menos en A.
-- **Propuesta para el estudio de ablación:** cambiar el orden de lectura o mostrar las versiones en orden distinto en cada prueba.
+- **En el estudio de ablación** se usa un cuadrado latino: cada configuración aparece una vez en cada posición de lectura.
 
 ## Por qué la subida general de notas no prueba nada
 Promedio por ronda:
@@ -93,15 +99,18 @@ Promedio por ronda:
 | 7 | 8,4 | 7,1 |
 | 8 | 8,5 | 7,8 |
 | 9 | 8,0 | 7,5 |
+| 10 | 8,6 | 7,9 |
 
 - La referencia sube y baja con el tipo de encargo, igual que la calibrada.
 - Que las notas mejoren en general dice algo del encargo y de cómo el director se va acostumbrando. No dice nada de la calibración.
 
 ## Límites de esta evidencia
-1. **Un solo evaluador y 23 comparaciones.**
-   - Si las dos configuraciones fueran igual de buenas y cada pareja se decidiera a cara o sello, 17 a 5 pasaría más o menos una vez cada 60 intentos.
-   - En el grupo 1 solo, 9 a 3 pasaría una vez cada 7: no alcanza.
+1. **Un solo evaluador y 27 comparaciones.**
+   - Si las dos configuraciones fueran igual de buenas y cada pareja se decidiera a cara o sello, 21 a 5 pasaría más o menos una vez cada 400 intentos.
+   - En el grupo 1 solo, 13 a 3 pasaría una vez cada 47.
+   - Pero la cuenta supone que el orden no influye, y en el grupo 1 la letra B ganó 11 de 17.
    - Además, el orden influye (ver arriba).
 2. **La calibrada incluye tus propias observaciones.** Mide cuánto se acerca a tu criterio, no una calidad general.
 3. **No sabemos qué parte ayuda.** Para separarlo está el estudio de ablación: referencia, base + corpus, base + aprendizajes, completa.
 4. **El ejercicio 007 fue el más parejo** (3 a 2, diferencia media +0,5). En encargos con entrada y final fijos, la ventaja de la calibrada se achica.
+5. **Diez de los 27 resultados se deciden por medio punto o menos.** Con un solo lector, medio punto puede ser ruido.

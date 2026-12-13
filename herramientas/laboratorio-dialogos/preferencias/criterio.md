@@ -123,3 +123,12 @@ Defectos pendientes, vistos al leer las cinco escenas seguidas. **No se eliminan
 5. Fallas repite una estructura argumentativa parecida (concede → «pero» → pregunta).
 
 Distinguir siempre entre posibilidad, indicio, inferencia y hecho demostrado.
+
+## Observaciones derivadas de las pruebas 30–33 (escenas emocionales y final, «Caída final»)
+Evaluación editorial provisional. Notas: 30 A 8,5 (calibrada) · B 8,0 (base) · 31 A 8,0 (base) · B 9,0 (calibrada) · 32 A 7,5 (base) · B 8,5 (calibrada) · 33 A 8,0 (base) · B 8,5 (calibrada).
+Estudio del corpus (finales y escenas emocionales) conservado en resultados/ronda10/ejercicio08/fase-B-analisis.md.
+
+Defecto principal pendiente:
+- **Repetición de recursos emocionales, humorísticos y audiovisuales entre escenas consecutivas.** Un buen recurso de una escena (el pensamiento sobre el tata, «once días», la música triste, el silencio largo) vuelve en la siguiente y pierde fuerza. No todos los buenos recursos de una escena deben reutilizarse en las siguientes.
+
+Continuidad: revisar siempre las horas y los días del canon antes de mencionar el tiempo transcurrido (ver las correcciones en candidatos.md, sección 30–33).

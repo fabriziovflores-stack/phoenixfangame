@@ -340,3 +340,58 @@ FALLAS [serious]: Lo reconozco. Pero fíjese en lo que acaba de lograr la defens
 **FALLAS [dedo]: Demostró que no hacía falta ser luchador. No que hiciera falta ser campanero.**
 FALLAS [smug]: Con el Toro agachado, el acusado tampoco necesitaba una llave. Le servía igual.
 Función: concede el hecho y muestra con precisión hasta dónde llega (posibilidad, no autoría).
+
+## Candidatos de las pruebas 30–33 (escenas emocionales y final, «Caída final»)
+Evaluación editorial provisional del director. Siguen siendo **candidatos, no aprobados**.
+
+### 30-A (calibrada) — Don Tito no quiere sentarse
+**JUEZA [serious]: Señor Badajo. ¿Necesita sentarse?**
+**DON TITO [down]: No, señora jueza. Si me siento, no me paro más.**
+Función: el cansancio y la decisión de terminar se dicen con algo físico, sin explicar lo que siente.
+
+### 30-A (calibrada) — El recuerdo del ruido
+DON TITO [think]: No me acuerdo de haber sacado el martillo. Lo he pensado toda la semana y no me acuerdo.
+**DON TITO [sad]: Me acuerdo del ruido. Eso sí.**
+**DON TITO [sad]: Un solo ruido. Y después el camarín quedó tan callado que me dio miedo moverme.**
+Función: la confesión recuerda una sensación, no relata el crimen paso a paso.
+(Corrección de continuidad: «toda la semana» → son nueve días; ver la nota de continuidad abajo.)
+
+### 31-B (calibrada) — Chispita y «disfraz de pila»
+**CHISPITA [down]: El maestro me dijo «disfraz de pila» esa tarde. Me fui del camarín con rabia.**
+**CHISPITA [down]: Pensaba ganarle algún día a él. Para que se tragara lo de la pila.**
+**CHISPITA [cry]: Ahora no se lo voy a poder ganar nunca.**
+Función: el duelo sale de una cuenta pendiente pequeña y concreta, ya establecida en el canon.
+
+### 32-B (calibrada) — Fallas: «La prueba cambió» / «No me ayude»
+**FALLAS [smug]: Yo no perdí ese juicio. La prueba cambió.**
+FALLAS [serious]: La fiscalía pidió lo que la prueba permitía pedir. Eso es hacer el trabajo.
+JUSTO [awkward]: Claro. Yo tampoco diría que gané, si es por eso.
+**FALLAS [glare]: No me ayude.**
+Función: el rival guarda su orgullo con una idea defendible y rechaza el gesto amable del novato.
+
+### 32-B (calibrada) — Fallas ayuda con la mochila
+FALLAS [disdain]: Siéntese, Leiva. Usted ya no es asunto mío.
+**FALLAS [pose: lentes]: Y su mochila no está en esa ventanilla. Está en custodia, segundo piso.**
+**FALLAS [normal]: Allá le van a decir que es aquí. No les crea.**
+CHISPITA [surprise]: ...Gracias.
+Función: la ayuda llega disfrazada de desdén y de conocimiento práctico del tribunal.
+
+### 33-B (calibrada) — Las fotos, el editor y el almuerzo
+CHAYO [normal]: Que le mando la de las 21:30.
+JUSTO [confused]: ¿Y la de la llave?
+CHAYO [serious]: Esa no.
+JUSTO [sweat]: Chayo, es la que quiere. Es la que salió en el juicio.
+CHAYO [normal]: Por eso.
+CHAYO [smile]: Esa es tuya.
+(…)
+CHAYO [normal]: ¿Almorzamos? Pagas tú. Ya tienes sueldo.
+JUSTO [sweat]: Me pagan a fin de mes.
+CHAYO [smug]: Entonces me debes dos cosas.
+Función: el cambio en la relación se muestra con una decisión práctica (qué foto entrega) y se cierra con una broma cotidiana.
+(Corrección de continuidad: la línea «Tú te quedaste mirándola hasta las tres de la mañana» contradice el canon; ver abajo.)
+
+### Correcciones de continuidad registradas (008)
+- **Hora en que Justo recibió las fotos:** Chayo se las entrega el **lunes 11 de noviembre a las 08:40, en la sala de espera del tribunal** («Toma. A lo mejor a ti te sirven», casos/caso1.js). Justo no pudo mirarlas «hasta las tres de la mañana» (33-B). Cualquier referencia a haberlas estudiado la noche anterior es un error.
+- **Tiempo transcurrido:** del crimen (sábado 2 de noviembre) al juicio (lunes 11 de noviembre) pasan **nueve días**. «Ya me callé una semana» y «Lo he pensado toda la semana» (30-A) son imprecisos: corresponde «nueve días» o una forma sin cifra.
+- **Fechas posteriores al juicio:** el epílogo ocurre el mismo lunes 11 a las 12:30. «Mañana va a estar con un titular» (33-A) es posible, pero no debe dar por hecho una publicación que nadie confirmó.
+- **Repetición de «once días» entre escenas seguidas:** aparece en 32-A, 32-B, 33-A y en el canon del brief. Es un dato correcto, pero usarlo como remate en dos escenas consecutivas es un ejemplo del defecto principal de 008.
