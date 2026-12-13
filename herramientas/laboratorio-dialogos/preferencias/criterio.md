@@ -77,3 +77,16 @@ Defectos pendientes:
 4. Confundir la falta de coartada con la demostración de culpa.
 5. Acotaciones que quizá no corresponden a las animaciones que existen.
 6. Revelar antes de tiempo pruebas necesarias para el contrainterrogatorio siguiente.
+
+## Observaciones derivadas de la prueba 18 (de la comedia a la tensión, «El Toro era mi amigo»)
+Observaciones, no reglas fijas. Notas: A 7,1 (base) · B 8,4 (calibrada). Preferencia general B. Candidatos en preferencias/candidatos.md.
+
+- El cambio emocional puede verse en la desaparición de hábitos verbales («¡Ding!», «m'hija»), en cambios de trato, en pausas y en respuestas más reservadas.
+- La brevedad y el silencio no son requisitos universales.
+
+Defectos a corregir:
+1. Una contradicción de hechos sigue siendo una contradicción aunque no demuestre el homicidio (no hacer que nadie la minimice como «biografía» si el testigo mintió bajo juramento).
+2. No explicar con pensamientos lo que el jugador puede ver.
+3. No introducir información que altere sin querer el misterio.
+4. Conservar las actualizaciones del expediente (p. ej., la nueva lectura del cinturón tras la contradicción).
+5. Comprobar que las animaciones existen en el motor.

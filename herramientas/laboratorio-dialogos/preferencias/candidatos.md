@@ -54,7 +54,7 @@ Por qué funciona (director): la interacción entre personalidades, la actuació
 
 Por qué funcionan (según los aprendizajes del director): el carácter sale de una actividad cotidiana (la foto); el recuerdo compartido muestra la relación sin explicarla; cada fragmento es a la vez cómico, emotivo y práctico (la foto se toma justo cuando él se olvida de posar); la actuación visual (los hombros que bajan, la sonrisa a medias) completa el sentido; B1 cierra en emoción sin chiste final.
 
-## Prueba 10 — versión A (el sacapuntas), condición calibrada
+## Prueba 10 — versión A (el sacapuntas), condición base
 Contexto: Justo y Chayo encuentran un sacapuntas de manivela atornillado al mesón de una conserjería.
 > [Justo se agacha a la altura del sacapuntas. Se acomoda la corbata.]
 > Justo: Muy bien. Testigo, diga su nombre para el acta.
@@ -203,3 +203,65 @@ Está preguntando. Lo que oyó en la fila tres no es prueba.
 
 **OSSANDÓN** [mira a Don Tito]
 Pero el testigo estaba a cargo de esa campana. Y eso sí lo puede contar él.
+
+## Prueba 18 — de la comedia a la tensión, «El Toro era mi amigo» (A base 7,1 · B calibrada 8,4)
+Literales de resultados/ronda7/18/. Contraste del corpus: resultados/ronda7/ejercicio05/fase-B-contraste.md.
+
+### 18-B1 (calibrada): la demostración de cómo se aprende a caer
+**Justo** [papel]: ¡Un momento! ¿Nunca? ¿Ni una vez se subió a ese ring?
+
+**Don Tito** [proud]: Treinta y un años en la mesa, m'hijo. La campana y yo. Somos un matrimonio.
+
+**Chispita** [surprise]: ¡Pero usted me enseñó a caer!
+
+**Ossandón** [serious]: Acusado.
+
+**Chispita** [sweat]: …Perdón. Pero me enseñó.
+
+**Don Tito** [smile]: De palabra nomás, m'hijo. Uno mira harto desde abajo. Se aprende.
+
+**Justo** [confused]: ¿De palabra? ¿Y qué le decía?
+
+**Don Tito** [normal]: Lo básico. La pera al pecho, pa' no pegarse en la nuca. Y el brazo estirado, que pegue antes que la espalda. Así.
+
+*[Animación: slam — Don Tito golpea la baranda con el antebrazo plano]*
+*[Sonido: badum]*
+
+*[Silencio de música — 1 segundo]*
+
+**Chispita** [surprise]: …
+
+**Justo** [shock]: (Eso sonó a ring.)
+
+**Fallas** [think]: …
+
+**Don Tito** [sweat]: …Treinta años mirando, pues. Algo se pega.
+
+**Ossandón** [think]: Que conste que la baranda sigue entera.
+
+**Don Tito** [smile]: Es de buena madera, Su Señoría m'hija.
+
+### 18-B2 (calibrada)
+**Don Tito** [down]: Es así.
+
+**Ossandón** [serious]: Entonces, ¿por qué dijo que nunca fue luchador?
+
+**Don Tito** [sad]: Porque ese no era yo, Su Señoría.
+
+**Don Tito** [down]: Ese era otro.
+
+### 18-A1 (base)
+…Todos le discutimos alguna vez. Los luchadores, el del sonido, la señora de las sopaipillas. El Rubén era así: mandaba. Y uno tocaba la campana cuando él decía.
+
+**Don Tito** [down]
+A mí me pagaba la campana. No me pagaba pa' opinar.
+
+### 18-A2 (base): Chispita pregunta por qué nunca le contó
+**Chispita** [down]
+Don Tito… ¿por qué no me contó nunca?
+
+**Don Tito** [sad]
+…
+
+**Don Tito** [down]
+Porque tú tenías que aprender a caer, m'hijo. No a mirar pa' atrás.

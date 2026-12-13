@@ -2,7 +2,7 @@ id,preferida,motivo,cita_o_momento,correccion,aprobada
 01,C (sobre A y B),"Notas A 6,1 · B 5,3 · C 7,8. Más economía; humor desde las relaciones; Justo reacciona; la jueza resuelve con una decisión.",,,candidata (pendiente)
 09,A (sobre B),"Notas A 7,8 · B 5,9. Candidatos: «¿El tribunal no sabe quién soy?»/«Por eso le estamos preguntando»; juramento por el paladar.",,,"fragmentos candidatos (pendiente)"
 02,A general / B cierre emocional,"Notas A 8,4 (base) · B 8,0 (calibrada). Ver preferencias/candidatos.md",,,"fragmentos candidatos (pendiente)"
-10,B (7,0) ≈ A (6,9),"Ninguna aprobada; exceso de largo. Candidato: Justo interroga al sacapuntas.",,,"fragmento candidato (pendiente)"
+10,B calibrada 7,0 ≈ A base 6,9,"Ninguna aprobada; exceso de largo. Candidato: Justo interroga al sacapuntas.",,,"fragmento candidato (pendiente)"
 11,A calibrada 8,0 / B base 6,5,ventilador,,,
 12,A calibrada 9,0 / B base 7,0,máquina expendedora,,,candidato 12-A (pendiente)
 13,A calibrada 8,0 / B base 7,0,retrato,,,
@@ -10,3 +10,4 @@ id,preferida,motivo,cita_o_momento,correccion,aprobada
 15,B base 8,0 / A calibrada 7,0,planta,,,candidato 15-B fragmento (pendiente)
 16,A calibrada 6,5 / B base 6,0,teléfono; ninguna aprobada,,,
 17,A calibrada 7,9 / B base 5,9,"objeciones; ver candidatos 17-A1 a A3",,,"fragmentos candidatos (pendiente)"
+18,B calibrada 8,4 / A base 7,1,"transición comedia-tensión; candidatos 18-B1, B2, A1, A2",,,"fragmentos candidatos (pendiente)"
