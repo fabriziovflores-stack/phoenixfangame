@@ -31,3 +31,15 @@ Lo que todavía falla:
 4. Cambios al canon: Fallas tiene doce años de carrera, no veinte (corregido en contexto-comun.md).
 
 Ejercicio 001 cerrado provisionalmente.
+
+## Observaciones derivadas de la prueba 02 (Justo y Chayo, la foto de la credencial)
+Observaciones, **no fórmulas obligatorias**. Notas: A 8,4 (base) · B 8,0 (calibrada). Preferencia general A; para el cierre emocional, B.
+Fragmentos candidatos (literales) en preferencias/candidatos.md, pendientes de aprobación definitiva. Los detalles nuevos de la infancia no son canon.
+
+1. La caracterización puede surgir de una actividad cotidiana.
+2. Los recuerdos compartidos permiten transmitir relaciones sin exposición directa.
+3. Un diálogo puede tener a la vez una función cómica, emocional y práctica.
+4. La actuación visual puede completar el significado de una intervención.
+5. Un momento emocional no necesita terminar con un chiste.
+6. La inseguridad del protagonista puede manifestarse con pequeñas acciones.
+7. Las relaciones deben ser recíprocas: evitar que Justo sea siempre el torpe y Chayo siempre la que lo corrige.
