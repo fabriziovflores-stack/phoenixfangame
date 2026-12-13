@@ -267,5 +267,5 @@ Un clip `idle:<emoción>` (js/acta/clips.js) reemplaza al personaje mientras est
 
 ## Laboratorio de diálogos (herramienta del dueño)
 `herramientas/laboratorio-dialogos/` (ver su README): ejercicios y pruebas A/B para juzgar escenas escritas; `python3 lab.py run|review|report`.
-No toca el juego ni la skill. `referencias/` y `ejercicios/` traen extractos en inglés de Ace Attorney: están en `.gitignore` (solo locales, no se suben).
+No toca el juego ni la skill. `referencias/` y `ejercicios/` traen extractos en inglés de Ace Attorney, solo como referencia (permitido por el dueño: proyecto personal sin fines de lucro, autorización por correo; ver docs/creditos.md). Se suben al repo; los `resultados/` quedan locales.
 Las preferencias (`preferencias/criterio.md`, `aprobadas.jsonl`) las aprueba solo el dueño; no anotar ahí juicios propios.

@@ -43,3 +43,7 @@ Se puede usar gratis en este juego mientras no se venda, dando este crédito. La
 original (incluidos `readme.txt` y `license.txt`), como pide el autor al redistribuirla. Fuente: http://fontstruct.com/fontstructors/caveras
 
 - `assets/musica/victoria.mp3`: tema de victoria compuesto por el dueño del proyecto.
+
+
+## Material de referencia
+Extractos en inglés de guiones de Ace Attorney (© Capcom) en `herramientas/laboratorio-dialogos/referencias/` y `ejercicios/`, usados solo como referencia de escritura, no dentro del juego. El dueño declara contar con autorización de Capcom por correo para este proyecto personal y sin fines de lucro.

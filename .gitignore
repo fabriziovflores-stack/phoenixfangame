@@ -4,7 +4,5 @@ assets/hd/personajes/
 shots/
 arte-original/caso3/estrella-hoja.png
 
-# Laboratorio de diálogos: los extractos en inglés de Ace Attorney (Capcom) quedan solo en local, nunca en el repo
-herramientas/laboratorio-dialogos/referencias/
-herramientas/laboratorio-dialogos/ejercicios/
+# Laboratorio de diálogos: los resultados de cada ronda quedan solo en local
 herramientas/laboratorio-dialogos/resultados/
