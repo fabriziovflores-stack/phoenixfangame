@@ -1,7 +1,7 @@
-# «Caída final» v10 — Recursos audiovisuales necesarios
+# «Caída final» v10.1 — Recursos audiovisuales necesarios
 
 ## Estrictamente necesarios que todavía no existen: **ninguno**
-El guion v10 se escribió solo con lo que ya está en el juego:
+El guion v10 (y su revisión v10.1, que no pide nada nuevo) se escribió solo con lo que ya está en el juego:
 - **Dibujos:** caras y poses del `AMAP` de `js/engine.js`; quiebre de Don Tito `q1`…`q16`; entrada del rayo de Chispita.
 - **Cinemáticas:** las diez imágenes de `assets/cine/caso1/` y sus tiras (`chorro`, `charco`, `taza`).
 - **Pruebas:** autopsia, escena, plano, cinturón (con reverso), fotos de Chayo, martillo y credencial.

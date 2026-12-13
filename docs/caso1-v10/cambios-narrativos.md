@@ -1,4 +1,6 @@
-# «Caída final» v10 — Cambios respecto del guion actual
+# «Caída final» v10.1 — Cambios respecto del guion actual
+
+*La sección 7 resume lo que cambió de v10 a v10.1 (revisión quirúrgica).*
 
 Comparación con `casos/caso1.js` (guardado `actacero_caso1_v10`), con la razón de cada cambio.
 Los cambios marcados con **⚑** tocan lo que un personaje sabe o un dato del canon: necesitan aprobación del director.
@@ -14,7 +16,7 @@ Los cambios marcados con **⚑** tocan lo que un personaje sabe o un dato del ca
 |---|---|---|---|
 | Prólogo | Mostraba el café en la taza roja, la espalda de un hombre de pelo blanco, el martillo y la frase «¿Otra vez con su cafecito, viejo? Treinta y un años…» | Solo el pasillo, las tres caras del Toro, ¡Tunc! y la bota. El Toro no dice quién lo visita | Antes el jugador sabía quién era el culpable desde el primer minuto, y Don Tito no podía ser «entrañable y aparentemente inofensivo». Ahora sus primeras escenas se pueden releer después. Las imágenes guardadas se ven por primera vez en la reconstrucción: el final muestra lo que el principio escondió |
 | Receso | Corte directo a la reanudación | Escena breve en la sala de espera | Un momento de calma antes de la segunda mitad. Siembra la caída de Chispita (lo que Tito le enseñó) y el dilema de Chayo con su editor |
-| Después de la bota | «Un café no es un crimen» → fecha | Antes, Fallas plantea «agachado, también su cliente» y se elige el martillo abrochado (dilema) | Corrige el problema 7 del informe: la bota no distinguía entre Tito y Chispita. Además le da a Fallas un contraataque fundado justo cuando parece derrotado |
+| Después de la bota | «Un café no es un crimen» → fecha | Antes, Fallas plantea «agachado, también su cliente» y se elige qué une al testigo con el golpe: el arma (v10.1) | Corrige el problema 7 del informe: la bota no distinguía entre Tito y Chispita. Además le da a Fallas un contraataque fundado justo cuando parece derrotado |
 | Final | Fallas pide la absolución «por razones técnicas»; la jueza remite los antecedentes | Fallas pide la absolución **y** un juicio aparte con el ADN; la jueza separa la absolución de la condena | Pedido del director: la absolución no equivale a condenar a Tito. Muestra a Fallas como fiscal serio |
 
 ## 2. Personajes
@@ -78,7 +80,7 @@ Los cambios marcados con **⚑** tocan lo que un personaje sabe o un dato del ca
 - «Gimnasio Victoria» pasa a «Club Los Halcones».
 - «El único que se acercó» pasa a «el primero». Tito le dio café después, en la puerta.
 - A las 22:31, Chayo está junto al ring, no en el pasillo.
-- «Cada 2 de noviembre desde 1999» se dice como inferencia («todo indica», «según indica la fecha»).
+- «Cada 2 de noviembre desde 1999» se dice como inferencia («según indica la fecha»; Fallas: «ya no es una coincidencia que la fiscalía pueda defender»).
 - Se eliminó `anim:"jump"`, que el motor no tiene, y `tito confused`, que cae en `normal`.
 
 ## 5. Lo que no se tocó y podría discutirse
@@ -94,5 +96,25 @@ Los cambios marcados con **⚑** tocan lo que un personaje sabe o un dato del ca
 
 ## 6. Para pasar este guion al juego (cuando el director lo apruebe)
 - Subir el número de guardado del Caso 1, porque cambia el orden de los pasos.
-- Revisar los atajos de `prueba-final.html`: se agrega un bloque (receso) y una elección (dilema).
+- Revisar los atajos de `prueba-final.html`: se agrega un bloque (receso) y una elección («¿qué une al testigo con el golpe?»).
 - Actualizar `docs/caso1-guion-actual.*` y la sección del Caso 1 en `CLAUDE.md` (cinemática, receso, Fallas que no sabía).
+
+## 7. De v10 a v10.1 (revisión quirúrgica)
+No cambian personajes, culpable, móvil, pruebas, los cuatro contrainterrogatorios, el quiebre ni el epílogo. El detalle lógico (hallazgo, efecto, corrección y verificación de cada castigo) está en `auditoria-logica.md`, sección 12.
+
+| Qué | v10 | v10.1 | Por qué |
+|---|---|---|---|
+| ¿Él o el acusado? | «Elija, fiscal: o el martillo era solo suyo, o su testimonio no vale». Fallas: «La fiscalía no tiene una» | «¿Qué une al testigo con ese golpe, y no a su cliente?» → el arma, por acumulación. Fallas: «Indicios». La jueza: se juzga al acusado, y contra él solo queda que estuvo solo | Era una falsa dicotomía. Ahora el argumento es el de la regla del primer minuto: la defensa no prueba quién fue; muestra que la acusación no se sostiene |
+| Hora del golpe | «22:05» como hecho en la reconstrucción y en el remate | Franja de la autopsia (22:00–22:15). «Las diez y cinco» queda como dicho de Tito | La hora exacta solo la dio el testigo |
+| Remate | Dos cuadros: «¡A las diez y cinco usted no oyó ningún golpe desde el baño!» / «¡Usted lo dio!» | Uno: «¡Usted no oyó ese golpe desde la puerta, Don Tito! ¡Usted lo dio!» | Sin hora inventada, y un zoom menos |
+| Fotos de Chayo | La convence a Fallas con su palabra | Tarjeta original para peritaje + Tito se reconoce en la foto, «esa noche». Fallas retira «por ahora» | Chayo no es testigo juramentada |
+| Lecturas del expediente | «No es el arma» / «El martillo dejó de estar con el testigo» | «Su placa no pudo causar esa herida» / «A las 22:31 tocó con una llave inglesa. El testigo dice que lo perdió en el intermedio» | Datos, no conclusiones (pauta del dueño) |
+| T2, declaración b | «el martillo va en el bolsillo del delantal» | «va **abrochado** en el bolsillo del delantal» | La elección siguiente castigaba «se le pudo caer» con un dato que solo salía al presionar |
+| T4, declaración a2 | «La tacita… volvió conmigo a mi silla» | «La tacita anduvo conmigo: en la puerta y en el baño. A ese camarín no entró» | Las fotos de Chayo también contradecían la versión v10 y se castigaban. Ahora solo la escena contradice; las fotos en a2 dan pista sin castigo |
+| Plano | Castigo solo en el camarín de visita | Castigo en las cuatro zonas que Fallas acaba de nombrar como revisadas; otra parte del ring da pista sin castigo | Coherencia: mismo error, mismo trato |
+| Foto de la escena | — | Zona nueva «banca», sin castigo | Tocar la banca es razonable; se responde con una pista |
+| Clímax de la taza | «¡No volvió! ¡Se quedó en el camarín!» / «salió sin su taza y sin su martillo» | «¡No está! ¡Y en el camarín, junto al Toro, hay una igual!» / «¡Y volvió sin su taza!» | Lo demostrado es la ausencia y la taza igual; la admisión de Tito hace el resto. El martillo no quedó en el camarín |
+| Veredicto | «Este tribunal juzga hoy al acusado, no al testigo» | «Contra el acusado quedaban un cinturón que no es el arma y un testimonio que el testigo retiró» | El veredicto dice por qué basta, sin apoyarse en la confesión |
+| Largo | 511 cuadros obligatorios | 411 (−19,6 %) | Pedido del dueño: un 20 % menos sin perder humor ni emoción |
+
+**Para pasar al juego:** además de lo de la sección 6, cambian los textos de dos declaraciones (`t2` b y `t4` a2), se agrega `early` con las fotos en `t4` a2, y el `senalar` del plano y el de la escena tienen zonas nuevas.
