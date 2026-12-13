@@ -1,5 +1,7 @@
 # Tabla acumulada: configuración calibrada contra configuración de referencia
 
+> Reemplazada por `control-acumulado.md` (incluye el ejercicio 006 y separa las comparaciones por grupo).
+
 Todos los datos salen de `resultados/*/clave-privada.json` (qué letra era cada configuración) y `evaluacion.json` (tu nota y tu elección).
 Notas y candidatos son tuyos; yo solo los ordené.
 

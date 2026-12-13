@@ -1,0 +1,9 @@
+{
+  "id": "24",
+  "run": "ronda8",
+  "pick": "empate",
+  "reason": "A 8,5 · B 8,5. Evaluación editorial provisional. Candidato: A P4, el pensamiento sobre el luchador que admiraba su tata.",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "empate"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "23",
+  "run": "ronda8",
+  "pick": "B",
+  "reason": "A 7,5 · B 9,0. Evaluación editorial provisional. Candidato: P5 «Bien amarrada, sí. El problema es que el Toro tenía dos pies.»",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "calibrada"
+}

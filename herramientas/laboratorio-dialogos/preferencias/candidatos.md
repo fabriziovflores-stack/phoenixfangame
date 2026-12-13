@@ -265,3 +265,35 @@ Don Tito… ¿por qué no me contó nunca?
 
 **Don Tito** [down]
 Porque tú tenías que aprender a caer, m'hijo. No a mirar pa' atrás.
+
+## Pruebas 19–24 — monólogos internos, «Caída final» (evaluación provisional)
+Escenas completas en resultados/ronda8/<id>/; comparación en resultados/ronda8/comparacion-ciega.md.
+
+### 19-A, P5 (calibrada). Sala de espera: cuando Fallas se va, después de «Y no usa máscara» de Chayo
+**Justo** [sweat] (Doce años. Yo llevo once días.)
+- **Función:** inseguridad profesional, con dos cifras y sin explicación. Contesta en privado al «Después crecí» de Fallas.
+- **Cuándo sale:** en la escena, sin ninguna decisión cerca.
+
+### 21-B, P7 (calibrada). Prueba equivocada, variante 1: después de «En el punto... en el punto en que...»
+**Justo** [panic] (¿Qué punto? Grité primero y pensé después.)
+- **Función:** reacción espontánea y humor contra sí mismo, en plena equivocación.
+- **Cuándo sale:** solo si el jugador se atasca, antes de «Fue un estornudo» de Fallas.
+
+### 22-A, P4 (calibrada). Justo confiesa que estaba en la fila tres
+Chispita: «¡Es hincha! ¡El más hincha! ¡Gritaba más que mi mamá!»
+**Justo** [awkward] (Gracias, Chispita. Justo lo que necesitaba que quedara en acta.)
+- **Función:** humor privado a costa del cliente, a partir de la relación entre los dos. Usa el lenguaje del juzgado («en acta»).
+- **Cuándo sale:** en la escena, después de elegir bien el tema «la campana».
+
+### 23-B, P5 (calibrada). Señalar en la foto de la escena: el jugador toca la bota bien amarrada
+Jueza: «Una bota bien amarrada. ¿Y eso qué tiene de raro, abogado?»
+**Justo** [awkward] (Bien amarrada, sí. El problema es que el Toro tenía dos pies.)
+- **Función:** pista para quien se atasca, con humor. Lleva a mirar la otra bota sin decir qué tiene.
+- **Cuándo sale:** solo si el jugador se atasca.
+
+### 24-A, P4 (calibrada). Después de revelar con el reverso del cinturón que Don Tito fue «El Badajo»
+Don Tito: «Como mi apellido, Su Señoría. Lo de la cabeza dura lo agregaron después.»
+**Justo** [conmovido] («El mejor que pisó ese ring», decía mi tata. Y el mejor me servía el café con leche.)
+- **Función:** junta la frase del tata con el hombre que Justo conoció de niño, en un solo pensamiento después de acertar.
+- **Cuándo sale:** después de acertar, antes de que Chispita pregunte «¿Don Tito era... EL Badajo?».
+- **Ojo:** en la 24, A y B empataron.

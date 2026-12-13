@@ -90,3 +90,23 @@ Defectos a corregir:
 3. No introducir información que altere sin querer el misterio.
 4. Conservar las actualizaciones del expediente (p. ej., la nueva lectura del cinturón tras la contradicción).
 5. Comprobar que las animaciones existen en el motor.
+
+## Observaciones derivadas de las pruebas 19–24 (monólogos internos, «Caída final»)
+Evaluación editorial provisional. Observaciones, no reglas fijas.
+Notas (configuración revelada):
+- 19: A 8,5 (calibrada) · B 7,0 (base).
+- 20: A 8,0 (calibrada) · B 8,5 (base).
+- 21: A 7,5 (base) · B 8,5 (calibrada).
+- 22: A 8,5 (calibrada) · B 7,5 (base).
+- 23: A 7,5 (base) · B 9,0 (calibrada).
+- 24: A 8,5 (calibrada) · B 8,5 (base), empate.
+
+Candidatos en preferencias/candidatos.md.
+La brevedad, el sarcasmo y el silencio no son fórmulas obligatorias.
+
+Defectos a corregir:
+1. Se repiten demasiado los recuerdos del café y de la taza roja.
+2. Metáforas temáticas demasiado evidentes.
+3. Tendencia ocasional al heroísmo grandilocuente.
+4. Riesgo de anticipar deducciones que le corresponden al jugador.
+5. Se confunden los pensamientos espontáneos con las explicaciones del tutorial.
