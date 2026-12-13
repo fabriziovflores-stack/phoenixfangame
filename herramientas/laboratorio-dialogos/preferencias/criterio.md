@@ -43,3 +43,11 @@ Fragmentos candidatos (literales) en preferencias/candidatos.md, pendientes de a
 5. Un momento emocional no necesita terminar con un chiste.
 6. La inseguridad del protagonista puede manifestarse con pequeñas acciones.
 7. Las relaciones deben ser recíprocas: evitar que Justo sea siempre el torpe y Chayo siempre la que lo corrige.
+
+## Observaciones derivadas de la prueba 10 (Justo y Chayo examinan un objeto)
+Observaciones, no reglas fijas. Notas: A 6,9 · B 7,0; ninguna escena completa aprobada. Candidato en preferencias/candidatos.md.
+
+1. El análisis del corpus fue correcto, pero no se aplicó: 64 intervenciones para un sacapuntas y 49 para una lonchera.
+2. El problema principal ahora es la economía dramática: reconocer cuándo una escena ya cumplió su propósito.
+3. Funciona que Justo tome la iniciativa cómica.
+4. Evitar que Justo y Chayo caigan siempre en la misma fórmula: recuerdos infantiles, discusión y cierre sentimental.

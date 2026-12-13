@@ -53,3 +53,14 @@ Por qué funciona (director): la interacción entre personalidades, la actuació
 > Chayo: Eres abogado, Justo.
 
 Por qué funcionan (según los aprendizajes del director): el carácter sale de una actividad cotidiana (la foto); el recuerdo compartido muestra la relación sin explicarla; cada fragmento es a la vez cómico, emotivo y práctico (la foto se toma justo cuando él se olvida de posar); la actuación visual (los hombros que bajan, la sonrisa a medias) completa el sentido; B1 cierra en emoción sin chiste final.
+
+## Prueba 10 — versión A (el sacapuntas), condición calibrada
+Contexto: Justo y Chayo encuentran un sacapuntas de manivela atornillado al mesón de una conserjería.
+> [Justo se agacha a la altura del sacapuntas. Se acomoda la corbata.]
+> Justo: Muy bien. Testigo, diga su nombre para el acta.
+> Chayo: Ay, no.
+> Justo: ¿Se niega a declarar? Que conste que el testigo guarda silencio. Y que tiene viruta en el bolsillo.
+> Chayo: No tiene bolsillo. Es un cajoncito.
+> Justo: Un bolsillo metálico, Chayo. No me corrijas delante del testigo.
+
+Por qué funciona (director): Justo toma la iniciativa cómica.
