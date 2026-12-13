@@ -1,0 +1,9 @@
+{
+  "id": "14",
+  "run": "ronda5",
+  "pick": "A",
+  "reason": "Paraguas: A 8,0 sobre B 6,5. Candidato positivo (14-A completa).",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "calibrada"
+}

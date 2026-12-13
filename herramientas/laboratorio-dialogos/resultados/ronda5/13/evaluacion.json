@@ -1,0 +1,9 @@
+{
+  "id": "13",
+  "run": "ronda5",
+  "pick": "A",
+  "reason": "Retrato antiguo: A 8,0 sobre B 7,0.",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "calibrada"
+}

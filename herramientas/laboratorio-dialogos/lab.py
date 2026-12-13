@@ -23,7 +23,7 @@ def make_prompt(i,variant):
 def run(args):
     i=args.id; runid=args.run; d=ROOT/'resultados'/runid/i
     if d.exists(): raise SystemExit('Esa ejecución ya existe. Usa otro --run.')
-    rng=random.Random(args.seed+int(i)); order=['base','aprendizajes' if args.sin_referencia else 'calibrada'];rng.shuffle(order)
+    seed=args.seed if args.seed is not None else random.SystemRandom().randrange(10**9); args.seed=seed; rng=random.Random(seed+int(i)); order=['base','aprendizajes' if args.sin_referencia else 'calibrada'];rng.shuffle(order)
     mp={letter:v for letter,v in zip('AB',order)}
     prompts={a:make_prompt(i,v) for a,v in mp.items()}
     d.mkdir(parents=True); write(d/'clave-privada.json',jd({'id':i,'mapping':mp,'model':args.model,'seed':args.seed,'timestamp':datetime.now(timezone.utc).isoformat(),'mode':'mock' if args.mock else 'manual' if args.manual else 'claude-cli','sha256':{a:hashlib.sha256(t.encode()).hexdigest() for a,t in prompts.items()}}))
@@ -68,7 +68,7 @@ def report(args):
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(); s=ap.add_subparsers(dest='cmd',required=True)
-    r=s.add_parser('run');r.add_argument('--id',required=True);r.add_argument('--sin-referencia',action='store_true',help='Condición «aprendizajes»: base + observaciones del director, sin escena de referencia');r.add_argument('--run',required=True);r.add_argument('--model',required=True);r.add_argument('--seed',type=int,default=42);m=r.add_mutually_exclusive_group();m.add_argument('--manual',action='store_true');m.add_argument('--mock',action='store_true');r.set_defaults(fn=run)
+    r=s.add_parser('run');r.add_argument('--id',required=True);r.add_argument('--sin-referencia',action='store_true',help='Condición «aprendizajes»: base + observaciones del director, sin escena de referencia');r.add_argument('--run',required=True);r.add_argument('--model',required=True);r.add_argument('--seed',type=int,default=None,help='Sin --seed, el sorteo de A/B es al azar en cada ronda');m=r.add_mutually_exclusive_group();m.add_argument('--manual',action='store_true');m.add_argument('--mock',action='store_true');r.set_defaults(fn=run)
     q=s.add_parser('review');q.add_argument('--id',required=True);q.add_argument('--run',required=True);q.add_argument('--pick',choices=['A','B','empate'],required=True);q.add_argument('--reason',required=True);q.add_argument('--accept',action='store_true');q.add_argument('--reject',action='store_true',help='Fallo de hechos, lógica o jugabilidad en la opción elegida');q.add_argument('--revision');q.set_defaults(fn=review)
     t=s.add_parser('report');t.add_argument('--run',required=True);t.set_defaults(fn=report)
     args=ap.parse_args()

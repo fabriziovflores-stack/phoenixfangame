@@ -1,0 +1,9 @@
+{
+  "id": "16",
+  "run": "ronda5",
+  "pick": "A",
+  "reason": "Teléfono fijo: A 6,5 y B 6,0. Ninguna aprobada.",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "calibrada"
+}

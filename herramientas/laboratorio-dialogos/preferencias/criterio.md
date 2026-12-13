@@ -51,3 +51,17 @@ Observaciones, no reglas fijas. Notas: A 6,9 · B 7,0; ninguna escena completa a
 2. El problema principal ahora es la economía dramática: reconocer cuándo una escena ya cumplió su propósito.
 3. Funciona que Justo tome la iniciativa cómica.
 4. Evitar que Justo y Chayo caigan siempre en la misma fórmula: recuerdos infantiles, discusión y cierre sentimental.
+
+## Observaciones derivadas de la ronda 5 (seis interacciones opcionales, máximo doce cuadros)
+Observaciones editoriales, no prohibiciones absolutas.
+Notas (calibrada = A en las seis): ventilador A 8,0 / B 6,5 · máquina A 9,0 / B 7,0 · retrato A 8,0 / B 7,0 · paraguas A 8,0 / B 6,5 · planta B 8,0 / A 7,0 · teléfono A 6,5 / B 6,0 (ninguna aprobada).
+Candidatos: 12-A, 14-A y 15-B (fragmento), en preferencias/candidatos.md.
+
+Defectos detectados:
+1. Abuso de recuerdos infantiles.
+2. Repetición de referencias a la abuela de Chayo.
+3. Repetición del gesto de levantar la cámara y no disparar.
+4. Tendencia a cerrar conversaciones triviales con reflexiones sentimentales.
+5. Tendencia a convertir a Chayo en una enciclopedia.
+
+Una conversación no necesita ser profunda, emotiva ni ingeniosa para ser entretenida.

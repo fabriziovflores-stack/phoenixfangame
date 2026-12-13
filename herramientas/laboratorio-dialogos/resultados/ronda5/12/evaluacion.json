@@ -1,0 +1,9 @@
+{
+  "id": "12",
+  "run": "ronda5",
+  "pick": "A",
+  "reason": "Máquina expendedora: A 9,0 sobre B 7,0. Candidato positivo (12-A completa).",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "calibrada"
+}

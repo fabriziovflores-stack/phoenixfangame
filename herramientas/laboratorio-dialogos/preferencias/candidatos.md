@@ -64,3 +64,98 @@ Contexto: Justo y Chayo encuentran un sacapuntas de manivela atornillado al mes�
 > Justo: Un bolsillo metálico, Chayo. No me corrijas delante del testigo.
 
 Por qué funciona (director): Justo toma la iniciativa cómica.
+
+## Ronda 5 — interacciones opcionales (máximo doce cuadros)
+Las tres son literales; ver resultados/ronda5/.
+
+### 12-A — máquina expendedora (calibrada, 9,0)
+**[Andén de la estación Bellavista. Una máquina expendedora zumba junto a la escalera. Adentro, una bolsa de ramitas cuelga de la espiral, a medio caer.]**
+
+---
+
+**Justo**
+*(Una máquina expendedora. Hay una bolsa de ramitas colgando de la espiral. Por el polvo, lleva días así.)*
+
+---
+
+**Chayo**
+No.
+
+---
+
+**Justo**
+No he dicho nada.
+
+---
+
+**Chayo**
+Llevai como un minuto mirándola con cara de ingeniero.
+
+---
+
+*[Justo se guarda una moneda en el bolsillo, sin mirarla.]*
+
+**Justo**
+...Era pa' la micro.
+
+---
+
+**Chayo**
+Vinimos en metro, Justo.
+
+---
+
+*[Justo echa a andar. Chayo no lo sigue: se queda frente al vidrio.]*
+
+**Chayo**
+...Aunque igual está cerquita.
+
+---
+
+**Justo**
+Chayo.
+
+---
+
+**Chayo**
+Ya, ya. Vamos.
+
+
+### 14-A — paraguas (calibrada, 8,0)
+*[Estación inferior de un ascensor porteño. Junto a la boletería, un paraguas negro cuelga de la reja con un papel amarrado al mango.]*
+
+**JUSTO**
+*(«Encontrado el martes. Consultar en boletería».)*
+
+**CHAYO**
+¿El martes? Si el martes no llovió.
+
+**JUSTO**
+Por eso mismo. Llovió el lunes en la noche. El martes salió el sol y se le olvidó que lo andaba trayendo.
+
+**CHAYO**
+*[Pasa los dedos por la tela.]*
+Está seco y sin una varilla torcida. Con el viento que corre acá, eso ya es raro.
+
+**JUSTO**
+*[Lo deja colgado como estaba y endereza el papel.]*
+Mejor no moverlo. La señora de la boletería dice que la gente vuelve a buscarlos.
+
+**CHAYO**
+¿Y vuelven?
+
+**JUSTO**
+…
+*[Mira más allá en la reja: hay otros dos paraguas colgados, con papeles más amarillos.]*
+
+
+### 15-B — planta artificial (base, 8,0), desde el descubrimiento hasta «Bueno, la luz era de verdad»
+> CHAYO: Está precioso. Alguien lo riega harto, mira lo brillantes que tiene las hojas.
+> JUSTO (Frota una hoja entre los dedos.): Chayo, es de plástico. Tiene hasta la costura en el borde.
+> CHAYO: ¿En serio? Pucha… y yo le saqué tres fotos cuando entramos. Por la luz que le llegaba.
+> JUSTO: Bueno, la luz era de verdad.
+
+### Por qué funcionan (análisis del asistente, para que el director lo confirme o corrija)
+- **12-A, cambios de iniciativa:** Chayo se adelanta con un «No» a lo que Justo ni ha dicho; él niega, pero un gesto lo delata (se guarda la moneda sin mirarla) y su excusa se cae sola («Vinimos en metro»). Después la iniciativa se da vuelta: es Chayo la que se queda pegada al vidrio y Justo el que le dice «Chayo.», con la misma economía que ella usó al principio. Nadie explica nada; cierra con un «Ya, ya. Vamos» sin moraleja.
+- **14-A, remate visual:** Justo razona como abogado (lluvia del lunes, sol del martes) y Chayo observa con las manos; los dos aportan, ninguno es la enciclopedia. La pregunta «¿Y vuelven?» no se contesta con palabras: se contesta con lo que Justo ve (otros dos paraguas con papeles más amarillos). La melancolía queda en la imagen, sin reflexión.
+- **15-B, reversión pequeña:** esta vez se equivoca Chayo, con entusiasmo y por su oficio (las fotos por la luz). Justo la corrige con un detalle concreto (la costura) y después la consuela con un remate amable que no la deja en ridículo («la luz era de verdad»). La reversión dura dos cuadros y se va.
