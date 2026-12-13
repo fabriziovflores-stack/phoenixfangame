@@ -16,3 +16,18 @@ Notas: A 6,1 · B 5,3 · C 7,8 (C, candidata positiva pendiente de aprobación d
 Diagnóstico de A y B (ronda 1): estiraban una situación sencilla; frases demasiado elaboradas; Fallas y Ossandón
 sonaban a escritores buscando ingenio; los pensamientos de Justo explicaban lo que debería verse; acotaciones
 literarias, poco pensadas para sprites; la conversación tardaba en avanzar.
+
+## Observaciones derivadas de la prueba 09 (transferencia: presentación de un sumiller)
+Observaciones, **no prohibiciones universales**. Notas: A 7,8 (condición con las observaciones de la prueba 01) · B 5,9 (base).
+
+Fragmentos de A guardados como candidatos positivos (funcionan por la interacción entre personalidades, la actuación visual y la economía):
+- El testigo: «¿El tribunal no sabe quién soy?» — Ossandón: «No. Por eso le estamos preguntando.» — Fallas evita su mirada.
+- El testigo jura «por mi paladar» y Ossandón le pide limitarse a «lo juro».
+
+Lo que todavía falla:
+1. Monólogos internos de Justo que explican chistes que el jugador ya entendió.
+2. Tendencia a que Ossandón cargue con todos los remates.
+3. Exceso de explicaciones psicológicas.
+4. Cambios al canon: Fallas tiene doce años de carrera, no veinte (corregido en contexto-comun.md).
+
+Ejercicio 001 cerrado provisionalmente.
