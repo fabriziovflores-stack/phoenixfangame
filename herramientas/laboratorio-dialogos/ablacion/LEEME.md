@@ -55,3 +55,9 @@ python3 ablacion.py preparar --model claude-opus-5-5   # ya ejecutado (no se vue
 python3 ablacion.py generar --paralelo 4               # ya ejecutado
 python3 ablacion.py armar
 ```
+
+## Incidente durante la generación
+- **IV-D:** el primer intento no devolvió ningún texto, porque la sesión se cortó cuando se reinició el entorno.
+- Se volvió a lanzar **ese único prompt**, sin cambios.
+- No hubo dos versiones entre las cuales elegir: la que se entrega es la única que existe.
+- Las otras 15 salieron al primer intento.
