@@ -112,5 +112,28 @@ Promedio por ronda:
    - Además, el orden influye (ver arriba).
 2. **La calibrada incluye tus propias observaciones.** Mide cuánto se acerca a tu criterio, no una calidad general.
 3. **No sabemos qué parte ayuda.** Para separarlo está el estudio de ablación: referencia, base + corpus, base + aprendizajes, completa.
+   - **Resultado del estudio de ablación** (ver la sección siguiente): los aprendizajes explican la mayor parte de la ventaja; el corpus aporta poco y de forma irregular.
 4. **El ejercicio 007 fue el más parejo** (3 a 2, diferencia media +0,5). En encargos con entrada y final fijos, la ventaja de la calibrada se achica.
 5. **Diez de los 27 resultados se deciden por medio punto o menos.** Con un solo lector, medio punto puede ser ruido.
+
+## Estudio de ablación (después del ejercicio 008)
+Son cuatro encargos inéditos, con las cuatro configuraciones (C0 a C3) leídas en cuadrado latino. Notas globales a ciegas del director.
+
+| | I | II | III | IV | Promedio | Primeros puestos | Posición media |
+|---|---|---|---|---|---|---|---|
+| C0 base | 7,2 | 7,2 | 7,8 | 7,7 | 7,48 | 0 | 3,75 |
+| C1 + corpus | 7,7 | 7,6 | 7,7 | 8,2 | 7,80 | 0 | 3,00 |
+| C2 + aprendizajes | 8,4 | 8,6 | 8,7 | 8,0 | 8,43 | 2 | 1,75 |
+| C3 completa | 8,5 | 8,0 | 8,4 | 9,0 | 8,48 | 2 | 1,50 |
+
+**Efectos descriptivos:**
+- Corpus: +0,19. Cambia de signo según la prueba.
+- Aprendizajes: +0,81. Positivo en las cuatro pruebas.
+- Interacción: −0,28.
+
+**Cómo se relaciona con la tabla histórica:**
+- La «calibrada» de los ejercicios 001–008 equivale a C3, y la «referencia» a C0.
+- La ventaja histórica media fue de +0,79. Aquí C3 − C0 da +1,00.
+- Sigue siendo exploratorio: un evaluador, cuatro pruebas, una generación por casilla.
+
+Informe completo: `ablacion/resultados/informe-final.md`.

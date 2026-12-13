@@ -395,3 +395,99 @@ Función: el cambio en la relación se muestra con una decisión práctica (qué
 - **Tiempo transcurrido:** del crimen (sábado 2 de noviembre) al juicio (lunes 11 de noviembre) pasan **nueve días**. «Ya me callé una semana» y «Lo he pensado toda la semana» (30-A) son imprecisos: corresponde «nueve días» o una forma sin cifra.
 - **Fechas posteriores al juicio:** el epílogo ocurre el mismo lunes 11 a las 12:30. «Mañana va a estar con un titular» (33-A) es posible, pero no debe dar por hecho una publicación que nadie confirmó.
 - **Repetición de «once días» entre escenas seguidas:** aparece en 32-A, 32-B, 33-A y en el canon del brief. Es un dato correcto, pero usarlo como remate en dos escenas consecutivas es un ejemplo del defecto principal de 008.
+
+## Candidatos del estudio de ablación (encargos inéditos I–IV)
+Elegidos a ciegas por el director. Siguen siendo **candidatos, no aprobados**. Entre paréntesis, la configuración que los escribió (revelada después de evaluar).
+
+### I-B (C3) — El chiste ensayado de Baltazar sobre la Viuda
+BALTAZAR [annoyed]: La Mañosa centrifuga cuando se le antoja. Y la del fondo es la Viuda.
+JUSTO [confused]: ¿Por qué la Viuda?
+**BALTAZAR [think]: Porque se le murió el motor y nunca se recuperó.**
+JUSTO [awkward]: …
+**CHAYO [smug]: Ese chiste lo tiene ensayado.**
+**BALTAZAR [proud]: Desde agosto, señorita.**
+Función: el chiste malo se vuelve bueno porque el personaje lo trae preparado; Chayo lo delata y él lo admite con orgullo.
+
+### I-D (C2) — Justo da el pésame a la lavadora
+BALTAZAR [sweat]: Se le jubiló el técnico que la entendía. Desde entonces no quiere a nadie.
+[Justo se para frente a la máquina y se acomoda la corbata.]
+**JUSTO [serious]: Mis condolencias, señora.**
+BALTAZAR [annoyed]: No se burle.
+**JUSTO [sweat]: No me estoy burlando. Me tinca que es la única que me va a escuchar.**
+Función: humor que sale de la torpeza de Justo y de su soledad en el caso, no de un juego de palabras.
+
+### II-C (C2) — Justo se saca las manos de los bolsillos
+MARTA [angry]: ¿Con las manos en los bolsillos? ¿Quién va al baño así?
+**JUSTO [sweat]: …Yo, a veces.**
+**[Justo mira hacia abajo. Saca las manos de los bolsillos.]**
+FALLAS [dedo]: La defensa puede hablar de bolsillos toda la mañana. La plata sigue sin aparecer.
+Función: un gesto físico responde mejor que una frase; Fallas vuelve de inmediato a lo que importa.
+
+### II-C (C2) — «Entonces nos va a contar desde dónde»
+FALLAS [glare]: Eso le quita un testigo a la fiscalía. No le regala la inocencia al acusado.
+MARTA [angry]: ¡Pero yo lo vi entrar con la lata!
+**JUEZA [serious]: Entonces nos va a contar desde dónde.**
+JUEZA [gavel]: Señora Zúñiga, prestará un nuevo testimonio: dónde estaba entre las ocho y cinco y las ocho y veinte.
+Función: la jueza convierte la protesta de la testigo en la pregunta siguiente, sin resumir lo demostrado.
+
+### III-B (C2) — Fallas y Wilfredo: el turno 48
+WILFREDO [annoyed]: ¿Qué número tiene, señor fiscal?
+FALLAS [glasses]: ...Cuarenta y ocho.
+WILFREDO [proud]: Y el joven, cuarenta y siete.
+[Wilfredo golpea el dispensador con el nudillo, dos veces.]
+**WILFREDO [proud]: Cuarenta y siete, cuarenta y ocho. Eso no lo inventé yo. Viene así de fábrica.**
+**FALLAS [glare]: Don Wilfredo, llevo doce años en este tribunal.**
+**WILFREDO [normal]: Y el número le salió cuarenta y ocho igual.**
+JUSTO [smug]: Si quiere le guardo el puesto, fiscal. Atrás mío.
+FALLAS [glare]: ...
+Función: la autoridad de Fallas no sirve en un territorio donde manda otro.
+
+### III-B (C2) — Fallas arregla la fotocopiadora
+FALLAS [angry]: Permiso.
+WILFREDO [worried]: ¡Señor fiscal, no la toque! Es delicada.
+[Fallas abre la bandeja 2 de un tirón. Mete la mano hasta el codo. Gira algo adentro.]
+[sonido: clac]
+[Fallas saca una hoja arrugada como acordeón y cierra la bandeja con la rodilla.]
+[sonido: la fotocopiadora suspira y vuelve a andar]
+WILFREDO [worried]: ¿Cómo supo que era la bandeja dos?
+**FALLAS [normal]: Se nota.**
+[Fallas se baja la manga y se acomoda el puño de la camisa.]
+**CHAYO [smug]: ¿Se nota?**
+**FALLAS [glare]: Se nota.**
+Función: el pasado del personaje se insinúa con una acción, y él se niega a explicarlo.
+
+### III-B (C2) — El cierre de los cinco minutos
+[Letrero: «VUELVO EN 5 MINUTOS»]
+WILFREDO [smile]: Pórtese bien, Abuela.
+[Wilfredo cuelga el letrero en la puerta y sale.]
+[Silencio. Justo, Chayo y Fallas miran el letrero.]
+**JUSTO [normal]: ¿Cinco minutos?**
+**FALLAS [glasses]: Cuarenta y cinco.**
+**CHAYO [normal]: Cuarenta y cinco.**
+**JUSTO [awkward]: ...Cuarenta y cinco.**
+[sonido: la fotocopiadora tose una vez, bajito]
+Función: los tres rivales coinciden por única vez, en algo trivial.
+
+### IV-D (C3) — El contrato tiene anexos
+CHAYO [happy]: Fijo. Sueldo todos los meses, publiquen o no publiquen mis fotos.
+JUSTO [smile]: ¡Chayo! ¡Por fin alguien con ojo en ese diario!
+**CHAYO [happy]: Me mostraron el contrato. Tiene anexos, Justo. Yo nunca he tenido un anexo.**
+(…más adelante, tras enviar el correo…)
+JUSTO [smile]: Reportera gráfica de tribunales.
+**CHAYO [happy]: Con anexos.**
+Función: la alegría se dice con un detalle pequeño y concreto, que vuelve una sola vez al final.
+
+### IV-D (C3) — «Esto era mío igual»
+JUSTO [think]: ¿Y el lunes quién va a revisar las fotos del sitio, y los...?
+[Justo se detiene. Cierra el expediente.]
+JUSTO [awkward]: Nada. Eso lo veo yo.
+CHAYO [worried]: Te estoy dejando solo con esto, ¿cierto?
+**JUSTO [normal]: Esto era mío igual.**
+Función: Justo se corta a sí mismo y le quita la culpa a Chayo sin hacer un discurso.
+
+### IV-D (C3) — «Es tu correo, Chayo»
+[El cursor queda sobre «Enviar». Chayo no hace clic.]
+CHAYO [worried]: ¿Lo mando?
+**JUSTO [conmovido]: Es tu correo, Chayo.**
+[Chayo hace clic.]
+Función: la decisión queda en manos de ella; el apoyo es no decidir por ella.
