@@ -65,3 +65,15 @@ Defectos detectados:
 5. Tendencia a convertir a Chayo en una enciclopedia.
 
 Una conversación no necesita ser profunda, emotiva ni ingeniosa para ser entretenida.
+
+## Observaciones derivadas de la prueba 17 (objeciones y contraataques, «Caída final»)
+Observaciones, no reglas fijas. Notas: A 7,9 (calibrada) · B 5,9 (base). Ninguna escena completa aprobada.
+Candidatos (literales) en preferencias/candidatos.md; análisis del corpus en resultados/ronda6/ejercicio04/fase-B-contraste.md.
+
+Defectos pendientes:
+1. Monólogos deductivos que anticipan demasiado la respuesta del jugador.
+2. Explicaciones y sarcasmos innecesariamente largos.
+3. Errores de continuidad (p. ej., describir una prueba con algo que no tiene).
+4. Confundir la falta de coartada con la demostración de culpa.
+5. Acotaciones que quizá no corresponden a las animaciones que existen.
+6. Revelar antes de tiempo pruebas necesarias para el contrainterrogatorio siguiente.

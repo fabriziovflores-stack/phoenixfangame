@@ -159,3 +159,47 @@ Mejor no moverlo. La señora de la boletería dice que la gente vuelve a buscarl
 - **12-A, cambios de iniciativa:** Chayo se adelanta con un «No» a lo que Justo ni ha dicho; él niega, pero un gesto lo delata (se guarda la moneda sin mirarla) y su excusa se cae sola («Vinimos en metro»). Después la iniciativa se da vuelta: es Chayo la que se queda pegada al vidrio y Justo el que le dice «Chayo.», con la misma economía que ella usó al principio. Nadie explica nada; cierra con un «Ya, ya. Vamos» sin moraleja.
 - **14-A, remate visual:** Justo razona como abogado (lluvia del lunes, sol del martes) y Chayo observa con las manos; los dos aportan, ninguno es la enciclopedia. La pregunta «¿Y vuelven?» no se contesta con palabras: se contesta con lo que Justo ve (otros dos paraguas con papeles más amarillos). La melancolía queda en la imagen, sin reflexión.
 - **15-B, reversión pequeña:** esta vez se equivoca Chayo, con entusiasmo y por su oficio (las fotos por la luz). Justo la corrige con un detalle concreto (la costura) y después la consuela con un remate amable que no la deja en ridículo («la luz era de verdad»). La reversión dura dos cuadros y se va.
+
+## Prueba 17 — objeciones, «Caída final» después del cinturón (calibrada, A 7,9 · B 5,9)
+Literales de resultados/ronda6/17/A.md. El análisis del corpus está en resultados/ronda6/ejercicio04/fase-B-contraste.md.
+
+### 17-A1: de la celebración prematura de Justo a la aceptación de Fallas
+**JUSTO** [mano en el pecho, respira]
+(Sin cinturón no hay arma. Sin arma no hay caso.)
+
+**JUSTO** [sonrisa contenida]
+(Once días en el cargo. Primer juicio. Y ya está.)
+
+**JUSTO** [se endereza, golpecito suave en la mesa]
+Señoría, la fiscalía construyó toda su acusación sobre ese cinturón. Si el cinturón no es el arma, no queda nada que…
+
+**[Burbuja: ¡OBJECIÓN!]**
+
+**FALLAS** [brazos cruzados, sin levantar la vista de sus papeles]
+Queda bastante, abogado.
+
+**JUSTO** [se congela]
+…
+
+**FALLAS** [se pone de pie, se acomoda el puño de la camisa]
+El cinturón no es el arma. Lo acepto. La autopsia es clara y la defensa la leyó bien.
+
+### 17-A2: «¿Vamos bien?»
+**CHISPITA** [mira a Justo]
+¿Vamos bien?
+
+**JUSTO** [sonríe tenso]
+Vamos.
+
+**JUSTO** [la sonrisa se le cae]
+(No vamos bien.)
+
+### 17-A3: Ossandón distingue lo que sabe Justo de lo que puede declarar el testigo
+**FALLAS** [a la jueza]
+Señoría, no sé si el abogado está alegando o declarando.
+
+**OSSANDÓN** [lo piensa medio segundo]
+Está preguntando. Lo que oyó en la fila tres no es prueba.
+
+**OSSANDÓN** [mira a Don Tito]
+Pero el testigo estaba a cargo de esa campana. Y eso sí lo puede contar él.
