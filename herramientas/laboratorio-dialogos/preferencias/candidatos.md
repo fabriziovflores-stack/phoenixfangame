@@ -297,3 +297,46 @@ Don Tito: «Como mi apellido, Su Señoría. Lo de la cabeza dura lo agregaron de
 - **Función:** junta la frase del tata con el hombre que Justo conoció de niño, en un solo pensamiento después de acertar.
 - **Cuándo sale:** después de acertar, antes de que Chispita pregunte «¿Don Tito era... EL Badajo?».
 - **Ojo:** en la 24, A y B empataron.
+
+## Pruebas 25–29 — reacciones ante revelaciones, «Caída final» (evaluación provisional)
+Escenas completas en resultados/ronda9/<id>/. Análisis del corpus (diez revelaciones) en resultados/ronda9/ejercicio07/fase-B-analisis.md.
+
+### 26-A (calibrada) — Fallas objeta la hora de la foto 22:31
+Momento: revelación de la llave inglesa; justo después de la objeción de Fallas («la hora se cambia con dos botones»).
+DON TITO [sweat]: ¡Eso, Su Señoría m'hija! Esos aparatos se desordenan solos.
+JUSTO [sweat]: (Si la hora no vale, la foto dos no vale nada.)
+**Chayo [point]: La hora, sí. Lo que sale en la foto, no.**
+CHAYO [normal]: Mire al público: todos de pie, gritando. Y la foto está movida porque nadie estaba quieto.
+Función: la única persona que sabe cómo se sacó la foto contesta en una frase partida en dos, concediendo lo cierto antes de negar lo falso.
+
+### 27-B (calibrada) — Aparece el martillo; Justo lo llama «el arma»
+JUSTO [point]: Estaba bajo el ring, a un paso de la silla de la que el testigo dice que no se movió.
+**FALLAS [smug]: «El arma». Qué rápido asciende un martillo en este tribunal.**
+**FALLAS [dedo]: Del mismo grupo, Su Señoría. No de la misma persona.**
+FALLAS [disdain]: O positivo. Lo tiene media sala. Con suerte, la mitad del público de esa noche.
+FALLAS [normal]: El ADN tarda semanas. Hasta entonces, eso es un martillo con sangre. Nada más.
+Función: el rival espera el primer exceso de la defensa y marca el grado de certeza (indicio, no hecho demostrado).
+
+### 28-B (calibrada) — Chispita empieza a celebrar y se detiene
+Momento: justo después de que Don Tito admite «Era yo, Su Señoría».
+CHISPITA [surprise]: ¡Con razón esa caída de recién! ¡Eso no se aprende tocando una campana!
+CHISPITA [pose rayo]: ¡Don Tito, usted era un...!
+CHISPITA [down]: ...
+*[Chispita baja el brazo despacio.]*
+Función: la celebración se corta sola al ver la reacción del maestro; nadie lo reprende.
+
+### 28-B (calibrada) — Ossandón cuestiona a Fallas
+FALLAS [cuff]: Lo tengo en mi carpeta desde el primer día, Su Señoría.
+JUSTO [shock]: ¡¿Usted lo sabía?!
+**JUEZA [disappoint]: ¿Y no le pareció pertinente mencionarlo cuando el testigo juró lo contrario, señor fiscal?**
+FALLAS [sweat]: ...
+FALLAS [serious]: El testigo faltó a la verdad. Lo reconozco, y que quede en el acta.
+FALLAS [serious]: Pero la defensa no anda buscando a un mentiroso. Anda buscando a un asesino. Son cosas distintas.
+Función: la jueza nota una falta del fiscal; él la reconoce sin perder su línea.
+
+### 29-B (base) — Fallas acepta que el Toro estaba sentado
+FALLAS [lentes]: No, Su Señoría. Hombre sentado, agachado, alguien de pie al lado… Así también calza.
+FALLAS [serious]: Lo reconozco. Pero fíjese en lo que acaba de lograr la defensa.
+**FALLAS [dedo]: Demostró que no hacía falta ser luchador. No que hiciera falta ser campanero.**
+FALLAS [smug]: Con el Toro agachado, el acusado tampoco necesitaba una llave. Le servía igual.
+Función: concede el hecho y muestra con precisión hasta dónde llega (posibilidad, no autoría).

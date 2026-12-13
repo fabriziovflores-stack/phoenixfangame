@@ -1,0 +1,9 @@
+{
+  "id": "29",
+  "run": "ronda9",
+  "pick": "B",
+  "reason": "A 7,0 · B 7,5. Evaluación editorial provisional. Candidato: «Demostró que no hacía falta ser luchador. No que hiciera falta ser campanero».",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "base"
+}

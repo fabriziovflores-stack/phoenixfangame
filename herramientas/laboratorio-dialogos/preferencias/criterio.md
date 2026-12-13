@@ -110,3 +110,16 @@ Defectos a corregir:
 3. Tendencia ocasional al heroísmo grandilocuente.
 4. Riesgo de anticipar deducciones que le corresponden al jugador.
 5. Se confunden los pensamientos espontáneos con las explicaciones del tutorial.
+
+## Observaciones derivadas de las pruebas 25–29 (reacciones ante revelaciones, «Caída final»)
+Evaluación editorial provisional. Notas: 25 A 7,5 (calibrada) · B 8,0 (base) · 26 A 8,5 (calibrada) · B 7,0 (base) · 27 A 7,5 (base) · B 8,0 (calibrada) · 28 A 7,5 (base) · B 9,0 (calibrada) · 29 A 7,0 (calibrada) · B 7,5 (base).
+Estudio del corpus (diez revelaciones) conservado en resultados/ronda9/ejercicio07/fase-B-analisis.md.
+
+Defectos pendientes, vistos al leer las cinco escenas seguidas. **No se eliminan estos recursos: se distribuyen y se varían.**
+1. Chispita celebra antes de tiempo y lo reprenden.
+2. Chayo corrige constantemente las interpretaciones de Justo.
+3. Ossandón siempre resume las conclusiones.
+4. Don Tito muestra la tensión siempre con los mismos recursos.
+5. Fallas repite una estructura argumentativa parecida (concede → «pero» → pregunta).
+
+Distinguir siempre entre posibilidad, indicio, inferencia y hecho demostrado.

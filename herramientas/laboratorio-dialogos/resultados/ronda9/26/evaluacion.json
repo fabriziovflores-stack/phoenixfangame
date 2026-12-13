@@ -1,0 +1,9 @@
+{
+  "id": "26",
+  "run": "ronda9",
+  "pick": "A",
+  "reason": "A 8,5 · B 7,0. Evaluación editorial provisional. Candidato: Chayo «La hora, sí. Lo que sale en la foto, no».",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "calibrada"
+}
