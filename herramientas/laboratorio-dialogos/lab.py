@@ -11,6 +11,8 @@ def records(): return [json.loads(s) for s in read(ROOT/'preferencias/aprobadas.
 def make_prompt(i,variant):
     task=read(ROOT/'prueba'/f'{i}.md')
     base=read(ROOT/'contexto-comun.md')+'\n\nInstrucciones generales de la Skill v9 (solo su archivo principal, sin acceso al resto del corpus):\n'+read(ROOT/'skill-v9-contexto.md')
+    if variant=='aprendizajes':
+        base+='\n\nObservaciones del director (no son reglas fijas; úsalas con criterio):\n'+read(ROOT/'preferencias/criterio.md')
     if variant=='calibrada':
         base+='\n\nMaterial adicional de aprendizaje: analiza la función de esta escena de referencia, sin copiar sus expresiones ni su secuencia de chistes.\n'+read(ROOT/'referencias'/f'{i}.md')
         base+='\n\nPreferencias aprobadas:\n'+read(ROOT/'preferencias/criterio.md')
@@ -21,7 +23,7 @@ def make_prompt(i,variant):
 def run(args):
     i=args.id; runid=args.run; d=ROOT/'resultados'/runid/i
     if d.exists(): raise SystemExit('Esa ejecución ya existe. Usa otro --run.')
-    rng=random.Random(args.seed+int(i)); order=['base','calibrada'];rng.shuffle(order)
+    rng=random.Random(args.seed+int(i)); order=['base','aprendizajes' if args.sin_referencia else 'calibrada'];rng.shuffle(order)
     mp={letter:v for letter,v in zip('AB',order)}
     prompts={a:make_prompt(i,v) for a,v in mp.items()}
     d.mkdir(parents=True); write(d/'clave-privada.json',jd({'id':i,'mapping':mp,'model':args.model,'seed':args.seed,'timestamp':datetime.now(timezone.utc).isoformat(),'mode':'mock' if args.mock else 'manual' if args.manual else 'claude-cli','sha256':{a:hashlib.sha256(t.encode()).hexdigest() for a,t in prompts.items()}}))
@@ -59,17 +61,17 @@ def review(args):
     write(d/'evaluacion.json',jd(result));print(jd(result))
 
 def report(args):
-    counts={'base':0,'calibrada':0,'empate':0,'fallo crítico':0}; n=0
+    counts={'base':0,'calibrada':0,'aprendizajes':0,'empate':0,'fallo crítico':0}; n=0
     for path in sorted((ROOT/'resultados'/args.run).glob('*/evaluacion.json')):
         r=json.loads(read(path));n+=1;counts['fallo crítico' if r['critical_failure'] else r['condition']]+=1
     print(jd({'comparaciones':n,'preferencias':counts,'pares_aprobados_totales':len(records()),'nota':'Muestra descriptiva; no prueba estadística de mejora.'}))
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(); s=ap.add_subparsers(dest='cmd',required=True)
-    r=s.add_parser('run');r.add_argument('--id',choices=[f'{i:02}' for i in range(1,9)],required=True);r.add_argument('--run',required=True);r.add_argument('--model',required=True);r.add_argument('--seed',type=int,default=42);m=r.add_mutually_exclusive_group();m.add_argument('--manual',action='store_true');m.add_argument('--mock',action='store_true');r.set_defaults(fn=run)
+    r=s.add_parser('run');r.add_argument('--id',required=True);r.add_argument('--sin-referencia',action='store_true',help='Condición «aprendizajes»: base + observaciones del director, sin escena de referencia');r.add_argument('--run',required=True);r.add_argument('--model',required=True);r.add_argument('--seed',type=int,default=42);m=r.add_mutually_exclusive_group();m.add_argument('--manual',action='store_true');m.add_argument('--mock',action='store_true');r.set_defaults(fn=run)
     q=s.add_parser('review');q.add_argument('--id',required=True);q.add_argument('--run',required=True);q.add_argument('--pick',choices=['A','B','empate'],required=True);q.add_argument('--reason',required=True);q.add_argument('--accept',action='store_true');q.add_argument('--reject',action='store_true',help='Fallo de hechos, lógica o jugabilidad en la opción elegida');q.add_argument('--revision');q.set_defaults(fn=review)
     t=s.add_parser('report');t.add_argument('--run',required=True);t.set_defaults(fn=report)
     args=ap.parse_args()
     if not args.run.replace('-','').replace('_','').isalnum(): ap.error('--run debe ser alfanumérico, con guiones opcionales')
-    if hasattr(args,'id') and args.id not in [f'{i:02}' for i in range(1,9)]: ap.error('--id debe ser 01 a 08')
+    if hasattr(args,'id') and not (args.id.isdigit() and len(args.id)==2 and (ROOT/'prueba'/f'{args.id}.md').exists()): ap.error('--id debe ser de dos cifras y tener su archivo en prueba/')
     args.fn(args)
