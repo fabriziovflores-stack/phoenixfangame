@@ -1,0 +1,10 @@
+# ACTA CERO: prueba con motor comercial Nintendo DS
+
+Abrir native-nds/index.html mediante HTTP(S), seleccionar una copia legítima propia de Phoenix Wright: Ace Attorney DS. No se incluye ROM ni BIOS. Se eligió DeSmuME de EmulatorJS para no exigir los BIOS externos indicados para melonDS. Al jugar, se descarga el emulador desde su CDN; no se incorpora código del motor comercial en ACTA.
+
+## Primera intervención real
+La utilidad lee la tabla de archivos NitroFS y el archivo mes_all*.bin. Extrae un script LZ10/LZ11, muestra secuencias de glifos candidatos, y permite reemplazar una secuencia de igual número de glifos con verificación de offset y bytes. Solo acepta AGYE/AGYP/AGYX y la estructura reconocida. Los candidatos no son un desensamblado: confirmar el texto con PhoenixTools antes de usar un offset, porque los argumentos de comandos pueden parecer glifos. El script recomprimido tiene que caber en su bloque anterior. La tabla FAT, cabecera, ejecutables ARM y todo lo que está fuera del bloque permanecen idénticos. No se modifica el archivo original ni se sube al repositorio. La copia modificada es local; no redistribuirla.
+
+Fuentes: https://github.com/Missingmew/phoenixtools/blob/master/extract-mes_all-bin.c, https://github.com/Missingmew/phoenixtools/blob/master/scripting/charsets.c, https://emulatorjs.org/docs/systems/nintendo-ds/, https://emulatorjs.org/docs/cdn/. PhoenixTools cuenta con script-dis y script-as para examinar instrucciones y reconstruir scripts; no se han compilado ni incluido aquí. No se han convertido sprites, audio, contrainterrogatorios o casos completos de ACTA. No se ha hecho un parche distribuible de un caso.
+
+Pruebas: node tests/native-nds.test.js. Fixtures sintéticos verifican compresión/descompresión LZ10 y LZ11, búsqueda, modificación local y conservación del resto de bytes. No se ha ejecutado una ROM real ni el emulador en este entorno; se requiere una ROM aportada por el usuario. El emulador y la vista previa externa aún no se han comprobado de extremo a extremo.
