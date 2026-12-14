@@ -5,7 +5,12 @@ const $=id=>document.getElementById(id);
 const MAXH=5;
 /* ===== Tiempos del juego (pauta del dueño) ===== */
 const ENTRADA_MS=300;     // fundido cuando aparece un personaje nuevo en el mismo lugar
-const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspensivos:450, pausa:450,
+/* Referencia de comportamiento: Gyakuten Saiban GBA, script_main.c.
+   El GBA actualiza a ~59,7275 Hz; 3 actualizaciones por carácter por defecto.
+   No es código de Capcom portado ni emulación de hardware. */
+const GBA_FRAME_MS=1000/59.7275;
+const GBA_TEXT_FRAMES=ms=>Math.max(1,Math.round((Number.isFinite(ms)&&ms>0?ms:3*GBA_FRAME_MS)/GBA_FRAME_MS));
+const T={ letra:3*GBA_FRAME_MS, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspensivos:450, pausa:450,
   trasAparecer:120,       // empieza a hablar después de aparecer
   camara:150,             // cambio de cámara en el juicio (ej. de Justo a Penna)
   anim:250,               // animación previa a hablar (golpe en la mesa, salto...)
@@ -15,8 +20,27 @@ const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspe
   trasBurbuja:450,        // tras ¡Protesto!: el personaje queda en pose, sin cuadro de texto (medido del video del dueño)
   trasGolpe:500 };        // tras el golpe en la mesa que sigue a la burbuja: la prueba aparece en la esquina y recién sube el cuadro             // tarjeta de cambio de día
 let G={}, pc=0, checkpoint=0, mode="idle", waiting=null, typing=false, tTimer=null, X=null, busy=false;
+let gbaTextRAF=null,gbaTextEpoch=0;
+function cancelGbaText(){
+  clearTimeout(tTimer);tTimer=null;
+  if(gbaTextRAF!==null)cancelAnimationFrame(gbaTextRAF);
+  gbaTextRAF=null;gbaTextEpoch++;
+}
+function gbaTextWait(frames,callback){
+  // Frame countdown only for text. No burst of letters or sound after a tab stalls.
+  const epoch=gbaTextEpoch;let remaining=frames,last=performance.now(),fraction=0;
+  const tick=now=>{
+    if(epoch!==gbaTextEpoch)return;
+    fraction+=Math.min(GBA_FRAME_MS*2,Math.max(0,now-last));last=now;
+    const ticks=Math.floor(fraction/GBA_FRAME_MS);fraction-=ticks*GBA_FRAME_MS;
+    remaining-=ticks;
+    if(remaining<=0){gbaTextRAF=null;callback();}
+    else gbaTextRAF=requestAnimationFrame(tick);
+  };
+  gbaTextRAF=requestAnimationFrame(tick);
+}
 
-function resetGame(){ hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
+function resetGame(){ cancelGbaText();typing=false;typeText.pending=null;typeText.finish=()=>{};hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
 function drawHealth(hit){
   $("health").innerHTML=Array.from({length:MAXH},(_,i)=>`<i class="${i<G.health?"":"off"} ${hit&&i===G.health?"hit":""}">!</i>`).join("");
 }
@@ -105,7 +129,8 @@ function typeText(t, style, voice, done){
   if(partes){ t=partes[0]; const fin=done;
     done=()=>{ $("next").classList.add("on"); typeText.pending=()=>{ typeText.pending=null; typeText(partes[1], style, voice, fin); }; }; }
   const all=parseText(t), chars=all.filter(c=>!c.ctl); el.innerHTML=""; let i=0, span=null, spanCls=null; typing=true; $("next").classList.remove("on");
-  clearTimeout(tTimer);
+  cancelGbaText();
+  const epoch=gbaTextEpoch, speed=GBA_TEXT_FRAMES(typeText.vel);let cueSkip=0,finished=false;
   const ctlAt={}; let k=0; all.forEach(c=>{ if(c.ctl) (ctlAt[k]=ctlAt[k]||[]).push(c.ctl); else k++; });
   const runCtl=(c,quiet)=>{
     if(c==="s"){ if(!quiet) shake(); }
@@ -113,18 +138,20 @@ function typeText(t, style, voice, done){
     else if(c.startsWith("m=") && cur){ let v=c.slice(2); if(v.startsWith("np:")){ v=v.slice(3); cur.pose=""; } cur.mood=v; renderSprite(); }
     else if(c.startsWith("a=") && !quiet) anim(c.slice(2));
   };
-  const finish=()=>{ clearTimeout(tTimer); setTalk(0);
+  const finish=()=>{ if(finished||epoch!==gbaTextEpoch)return;finished=true;cancelGbaText();setTalk(0);
     Object.keys(ctlAt).forEach(n=>{ if(+n>=i) ctlAt[n].forEach(c=>{ if(c.startsWith("m=")) runCtl(c,true); }); }); i=chars.length+1; el.innerHTML=chars.map(c=>c.cls?`<span class="r">${esc(c.ch)}</span>`:esc(c.ch)).join(""); typing=false; renderSprite(); done&&done(); };
   typeText.finish=finish;
   const step=()=>{
     let pausa=0;
     if(ctlAt[i] && !ctlAt[i].done){ ctlAt[i].done=1; ctlAt[i].forEach(x=>{ if(x==="p") pausa+=450; else runCtl(x); }); }
-    if(pausa){ setTalk(0); tTimer=setTimeout(step,pausa*T.pausa/450); return; }
+    if(pausa){ setTalk(0); gbaTextWait(GBA_TEXT_FRAMES(pausa*T.pausa/450),step); return; }
     if(i>=chars.length){ finish(); return; }
     const c=chars[i];
     if(!span||spanCls!==c.cls){ span=document.createElement("span"); if(c.cls) span.className=c.cls; spanCls=c.cls; el.appendChild(span); }
     span.textContent+=c.ch;
-    if(c.ch!==" " && i%2===0) voice==="type"?SFX.type():SFX.blip(voice);
+    // GBA: a velocidad lenta se permite un blip en cada carácter audible;
+    // a velocidad normal alterna el contador. Conservamos las voces de ACTA.
+    if(c.ch.trim()){ if(voice==="type"||speed>4||cueSkip===0){voice==="type"?SFX.type():SFX.blip(voice);cueSkip=1;}else cueSkip--; }
     if(canTalk && i%3===0) setTalk((i/3)%2===0);
     i++;
     const nx=chars[i]&&chars[i].ch;
@@ -132,7 +159,7 @@ function typeText(t, style, voice, done){
     const d = c.ch==="…" || (c.ch==="." && pv==="." && nx!==".") ? T.suspensivos     // puntos suspensivos
             : c.ch==="." && nx==="." ? typeText.vel
             : ".!?".includes(c.ch) && (nx===" "||nx===undefined) ? T.punto : c.ch===","? T.coma : typeText.vel;
-    tTimer=setTimeout(step,d);
+    gbaTextWait(GBA_TEXT_FRAMES(d),step);
   };
   step();
 }
@@ -660,7 +687,7 @@ function verdict(text, good, done){
 
 /* contrainterrogatorio */
 function showStatement(){
-  vuelveMusica();
+  typeText.vel=T.letra;vuelveMusica();
   mode="cross";
   const s=X.list[X.idx];
   const W=X.def.who||"testigo";
@@ -671,7 +698,7 @@ function showStatement(){
 }
 /* interrogatorio directo: la fiscalía pregunta, la defensa puede objetar */
 function showQuestion(){
-  vuelveMusica();
+  typeText.vel=T.letra;vuelveMusica();
   const q=X.dir.questions[X.qi];
   if(!q){ const done=X.done; const end=X.dir.end||[]; X=null; play(end, done); return; }
   mode="direct";
