@@ -1,7 +1,7 @@
 /* node tests/pywright-timing.test.js. Deterministic integration with the real markup parser. */
 const fs=require("node:fs"),path=require("node:path");
 const read=p=>fs.readFileSync(path.join(__dirname,"..",p),"utf8");
-const engine=read("js/engine.js"),runtime=read("js/acta/pywright-runtime.js");
+const engine=read("js/engine.js"),runtime=read("js/acta/pywright-core.js")+"\n"+read("js/acta/pywright-runtime.js");
 const parser=engine.slice(engine.indexOf("const CODE_RE="),engine.indexOf("/* Si una frase"));
 new Function(`
 let now=0,id=0,typing=false,tTimer=null,seqOn=false,seqUntil=0,cur={mood:"normal",pose:""},canTalk=true,talk=0,blips=0,done=0,frames=[],sounds=[],available=true;

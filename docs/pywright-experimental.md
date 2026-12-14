@@ -15,3 +15,9 @@ Base: 5d8b4be46308f7d7f131abec8add2b8bf07b06e8. El juego habitual (index.html y 
 Referencias: https://github.com/crxtrdude/pywright/blob/master/core/core.py (sprite.update, portrait, textbox.add_character/update, play_sound); https://github.com/crxtrdude/pywright/blob/master/core/libengine.py (delta temporal). PyWright: Saluk, licencia BSD de 3 cláusulas. No es el motor oficial de Nintendo DS.
 
 Pruebas: node tests/acta.test.js y node tests/pywright-timing.test.js. Además, el runtime con hash FNV-1a eab050b3 se ejecutó en Chromium real con DOM, Canvas y Web Audio de prueba: texto, blips audibles en analizador, paginación, cancelación, tres cuadros y señal del segundo tras atasco artificial de 220 ms, recuperación de recurso ausente. El repositorio completo y los recursos originales no pudieron descargarse al entorno de navegador; no se ha probado una partida completa ni comparado su resultado con una ROM.
+
+## Port JS, segunda etapa
+
+Se porta la organización World (prioridad, orden, eliminación de objetos), Script (ejecución bloqueante, continuación única, cancelación) y caché Sound de PyWright a clases JavaScript. El adaptador ejecuta SCRIPT y play con los comandos del juego. El reloj de texto y acciones usa World. El audio corto reutiliza elementos HTMLAudio; se conserva SFX.blip original y el audio musical previo. Las partidas se separan con prefijo pywright_. Se incluye la licencia BSD original en docs/pywright-license.md.
+
+Validación: core FNV-1a 4824a798 probado en Chromium con DOM, requestAnimationFrame y reproducción real de un WAV de prueba. Pruebas deterministas de core y texto/acciones. El adaptador completo y los casos con sus recursos no han sido ejecutados en Chromium. No se ha portado WrightScript completo, macros, Pygame, editor ni todos los objetos de PyWright; los comandos, menús, CSS, cinemáticas, fondos y expedientes siguen usando ACTA CERO.

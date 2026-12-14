@@ -3,16 +3,9 @@
    Referencia: core/core.py y core/libengine.py de crxtrdude/pywright. */
 (function(){
   "use strict";
-  const tasks=new Map(), stats={characters:0,blips:0,frames:0,cues:0,missing:0,errors:[]};
-  let raf=null,last=null;
-  function wake(){if(raf===null&&tasks.size)raf=requestAnimationFrame(tick);}
-  function tick(now){
-    raf=null;const dt=last===null?0:Math.min(100,Math.max(0,now-last));last=now;
-    for(const [key,fn] of [...tasks])if(tasks.get(key)===fn)fn(dt);
-    if(tasks.size)wake();else last=null;
-  }
-  function add(key,fn){tasks.set(key,fn);wake();}
-  function remove(key){tasks.delete(key);if(!tasks.size&&raf!==null){cancelAnimationFrame(raf);raf=null;last=null;}}
+  const world=new PWJS.World(),stats={characters:0,blips:0,frames:0,cues:0,missing:0,errors:[]};
+  const add=(key,fn)=>world.add(key,fn,key==="action"?10:20);
+  const remove=key=>world.remove(key);
   const legacyText=typeText, legacyStop=stopSeq;
   function cue(fn){try{fn();}catch(e){stats.errors.push(String(e));console.warn("ACTA audio",e);}}
   function alternateText(t,style,voice,done){
@@ -74,5 +67,5 @@
   const statement=showStatement,question=showQuestion;
   showStatement=function(){typeText.vel=T.letra;return statement();};
   showQuestion=function(){typeText.vel=T.letra;return question();};
-  ACTA.pywrightTiming={stats,mode:"experimental",sources:["https://github.com/crxtrdude/pywright/blob/master/core/core.py","https://github.com/crxtrdude/pywright/blob/master/core/libengine.py"]};
+  ACTA.pywrightTiming={stats,world,mode:"experimental",sources:["https://github.com/crxtrdude/pywright/blob/master/core/core.py","https://github.com/crxtrdude/pywright/blob/master/core/libengine.py"]};
 })();
