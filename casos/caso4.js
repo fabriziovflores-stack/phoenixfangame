@@ -1,8 +1,8 @@
-/* ACTA CERO: En el aire. Caso 4 experimental. Arte provisional SVG. No modifica el motor. */
+/* ACTA CERO: En el aire. Revisión editorial 2. Arte provisional. Mismo motor y grafo deductivo. */
 ACTA.registerCase("caso4", {
   "titulo": "En el aire · experimental",
   "numero": 4,
-  "guardado": 1,
+  "guardado": 2,
   "intro": "Una voz al aire, una cabina cerrada y una artista de efectos sonoros acusada de homicidio.",
   "FISCAL": "fiscal",
   "FISCAL_PRESS": [],
@@ -287,11 +287,15 @@ ACTA.registerCase("caso4", {
       },
       {
         "who": "jueza",
-        "text": "¿En qué punto, abogado?"
+        "text": "¿Qué parte de la declaración?"
+      },
+      {
+        "who": "ines",
+        "text": "La parte que..."
       },
       {
         "who": "fiscal",
-        "text": "La defensa debe precisar qué hecho contradice."
+        "text": "Puede tomarse un momento. La prueba no se va a mover."
       },
       {
         "who": "jueza",
@@ -309,13 +313,18 @@ ACTA.registerCase("caso4", {
       },
       {
         "who": "jueza",
-        "text": "La estoy mirando. No contradice al testigo.",
-        "damage": true
+        "text": "Ya la vimos, abogado. ¿Qué demuestra?"
       },
       {
         "who": "ines",
-        "text": "(Tengo que comparar lo que dijo con la prueba.)",
+        "text": "(Nada sobre lo que acaba de decir. Genial.)",
         "mood": "sweat"
+      },
+      {
+        "who": "jueza",
+        "text": "Se lo descuento a la defensa.",
+        "damage": true,
+        "mood": "disappoint"
       }
     ]
   ],
@@ -327,7 +336,7 @@ ACTA.registerCase("caso4", {
       "loopHint": [
         {
           "who": "ines",
-          "text": "(La tos. ¿En qué otra grabación la escuchamos?)",
+          "text": "(La testigo habla de algo que oyó, no de algo que vio.)",
           "mood": "think"
         }
       ],
@@ -338,11 +347,19 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿No salió?"
+              "text": "¿No salió de recepción?"
             },
             {
               "who": "eliana",
-              "text": "Solo para preparar café."
+              "text": "A la cocina, por supuesto."
+            },
+            {
+              "who": "jueza",
+              "text": "Eso cuenta como salir, testigo."
+            },
+            {
+              "who": "eliana",
+              "text": "Ah. Entonces salí unas quince veces."
             }
           ]
         },
@@ -352,11 +369,27 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿Cómo sabe la hora?"
+              "text": "¿Cómo sabe que eran las siete?"
             },
             {
               "who": "eliana",
-              "text": "Por el aviso de la carnicería. Termina justo a las siete."
+              "text": "Terminó el aviso de la carnicería."
+            },
+            {
+              "who": "ines",
+              "text": "¿La vaca?"
+            },
+            {
+              "who": "eliana",
+              "text": "La vaca."
+            },
+            {
+              "who": "jueza",
+              "text": "¿Y la vaca da la hora?"
+            },
+            {
+              "who": "eliana",
+              "text": "Todos los días a las siete, señora jueza."
             }
           ]
         },
@@ -366,11 +399,19 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿Siempre el mismo?"
+              "text": "¿Nunca se equivocaba de saludo?"
             },
             {
               "who": "eliana",
-              "text": "Hasta cuando estaba de vacaciones."
+              "text": "Una vez dijo buenos días."
+            },
+            {
+              "who": "ines",
+              "text": "¿Y qué hizo?"
+            },
+            {
+              "who": "eliana",
+              "text": "Dijo que era para los que recién se estaban levantando."
             }
           ]
         },
@@ -380,26 +421,30 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿Desde dónde?"
+              "text": "¿Lo tenía a la vista?"
             },
             {
               "who": "eliana",
-              "text": "Desde la radio del mesón. No estaba mirando la cabina."
+              "text": "No, estaba contando las monedas de la caja."
+            },
+            {
+              "who": "ines",
+              "text": "¿Entonces lo oyó por el receptor?"
+            },
+            {
+              "who": "eliana",
+              "text": "Por la radio que tengo en el mesón."
             }
           ],
           "contra": "ensayo",
           "contraLines": [
             {
               "who": "ines",
-              "text": "¡Esa tos no ocurrió a las siete!",
+              "text": "¡Escuche otra vez esa tos, Su Señoría!",
               "bubble": "objecion",
               "pose": "point",
               "anim": "slam",
               "show": "ensayo"
-            },
-            {
-              "who": "ines",
-              "text": "Escuchemos ambos registros."
             },
             {
               "who": null,
@@ -413,40 +458,60 @@ ACTA.registerCase("caso4", {
             },
             {
               "who": "lola",
-              "text": "Le dije que esa parte no.",
-              "pos": "defensa",
-              "mood": "sweat"
-            },
-            {
-              "who": "ines",
-              "text": "¡Perdón!"
+              "text": "¡Esa era la tapa buena!",
+              "pos": "defensa"
             },
             {
               "who": "jueza",
-              "text": "Los sonidos son idénticos."
+              "text": "¿Cómo dice?"
+            },
+            {
+              "who": "lola",
+              "text": "La que se me cayó. La otra no suena así.",
+              "pos": "defensa"
             },
             {
               "who": "ines",
-              "text": "El saludo de las siete era una grabación."
+              "text": "El ensayo y la emisión contienen los mismos sonidos."
+            },
+            {
+              "who": "ines",
+              "text": "Incluso la pausa antes de que Ismael siga hablando."
+            },
+            {
+              "who": "jueza",
+              "text": "Pero en la emisión no se oye a la señorita Rojas."
+            },
+            {
+              "who": "ines",
+              "text": "¡Porque es el saludo del ensayo, no uno en directo!",
+              "pose": "point"
             },
             {
               "who": "eliana",
-              "text": "Pero yo le dije buenas noches."
+              "text": "..."
             },
             {
               "who": "eliana",
-              "text": "Ya. Entendí.",
-              "mood": "down"
+              "text": "¿Entonces él ya no me podía oír?"
             },
             {
               "who": "fiscal",
-              "text": "Una grabación no demuestra que el locutor estuviera muerto.",
+              "text": "Eso todavía no lo sabemos.",
               "bubble": "objecion",
               "pose": "point"
             },
             {
               "who": "fiscal",
-              "text": "Pudo estar vivo dentro de la cabina."
+              "text": "Un locutor puede estar vivo mientras se emite su grabación."
+            },
+            {
+              "who": "ines",
+              "text": "..."
+            },
+            {
+              "who": "fiscal",
+              "text": "Le quitó tres minutos a mi argumento, Valdivia. No una sospechosa."
             }
           ]
         },
@@ -456,11 +521,19 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿Llevaba algo?"
+              "text": "¿Vio que Lola llevara algo?"
             },
             {
               "who": "eliana",
-              "text": "Una bolsa de pan. Salió sin ella."
+              "text": "El pan. Lo había encargado yo."
+            },
+            {
+              "who": "ines",
+              "text": "¿Y cuando salió?"
+            },
+            {
+              "who": "eliana",
+              "text": "Nada. Ni siquiera me dijo qué había pasado. Me tiró del brazo."
             }
           ]
         }
@@ -477,11 +550,19 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿Y por qué no lo dijo ayer?"
+              "text": "Ayer me dijo que era en directo."
             },
             {
               "who": "ramiro",
-              "text": "Hablábamos del programa, no de sus primeros treinta segundos."
+              "text": "El programa, abogado. El saludo dura treinta segundos."
+            },
+            {
+              "who": "ines",
+              "text": "Me pudo haber dicho que esos treinta segundos eran distintos."
+            },
+            {
+              "who": "ramiro",
+              "text": "Llevamos más de treinta segundos hablando de ellos."
             }
           ]
         },
@@ -491,11 +572,27 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿De qué?"
+              "text": "¿Cuántas facturas?"
+            },
+            {
+              "who": "ramiro",
+              "text": "Una carpeta."
+            },
+            {
+              "who": "ines",
+              "text": "¿De qué eran?"
             },
             {
               "who": "ramiro",
               "text": "Mantenimiento."
+            },
+            {
+              "who": "ines",
+              "text": "¿Y qué tenía que decirle de ellas?"
+            },
+            {
+              "who": "ramiro",
+              "text": "Nada. Solo se las dejé."
             }
           ]
         },
@@ -505,27 +602,39 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
+              "text": "¿Le habló?"
+            },
+            {
+              "who": "ramiro",
+              "text": "Le dije que le había dejado las facturas."
+            },
+            {
+              "who": "ines",
+              "text": "¿Y qué respondió?"
+            },
+            {
+              "who": "ramiro",
+              "text": "No respondió."
+            },
+            {
+              "who": "ines",
               "text": "¿Le vio la cara?"
             },
             {
               "who": "ramiro",
-              "text": "No."
-            },
-            {
-              "who": "ines",
-              "text": "¿Se movió?"
-            },
-            {
-              "who": "ramiro",
-              "text": "No que yo recuerde."
+              "text": "Estaba de espaldas."
             },
             {
               "who": "jueza",
-              "text": "¿Puede afirmar que estaba vivo cuando salió?"
+              "text": "Señor Cifuentes. ¿Puede decir que lo vio vivo?"
             },
             {
               "who": "ramiro",
-              "text": "...No, Su Señoría."
+              "text": "..."
+            },
+            {
+              "who": "ramiro",
+              "text": "No, Su Señoría."
             }
           ],
           "ends": true
@@ -536,11 +645,19 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿Usted personalmente?"
+              "text": "¿Quién puso el archivo al aire?"
             },
             {
               "who": "ramiro",
-              "text": "Sí."
+              "text": "Yo."
+            },
+            {
+              "who": "ines",
+              "text": "¿Era parte de la programación habitual?"
+            },
+            {
+              "who": "ramiro",
+              "text": "Era un archivo de respaldo."
             }
           ]
         },
@@ -550,11 +667,19 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿Y cuando no habló?"
+              "text": "¿Qué hizo cuando no habló?"
             },
             {
               "who": "ramiro",
               "text": "Puse música."
+            },
+            {
+              "who": "ines",
+              "text": "¿No fue a buscarlo?"
+            },
+            {
+              "who": "ramiro",
+              "text": "No alcancé. Lola salió gritando."
             }
           ]
         }
@@ -562,7 +687,8 @@ ACTA.registerCase("caso4", {
       "loopHint": [
         {
           "who": "ines",
-          "text": "(No dice que lo viera vivo. Pregunta por lo que observó.)"
+          "text": "(¿Hasta dónde llega lo que Ramiro observó personalmente?)",
+          "mood": "think"
         }
       ]
     },
@@ -577,15 +703,23 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿De RC Servicios?"
+              "text": "¿Facturas de RC Servicios?"
             },
             {
               "who": "ramiro",
               "text": "Sí."
             },
             {
+              "who": "jueza",
+              "text": "¿Qué significa RC?"
+            },
+            {
+              "who": "ramiro",
+              "text": "Ramiro Cifuentes."
+            },
+            {
               "who": "fiscal",
-              "text": "La empresa está vinculada al testigo."
+              "text": "Es la empresa del testigo. La fiscalía verificó el vínculo."
             }
           ]
         },
@@ -595,11 +729,19 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿Ni para acomodarlos?"
+              "text": "¿No lo acomodó ni un poco?"
             },
             {
               "who": "ramiro",
-              "text": "Ismael era quisquilloso con sus cosas."
+              "text": "Ismael lo dejaba a su altura. Si alguien lo movía, se daba cuenta."
+            },
+            {
+              "who": "ines",
+              "text": "¿Tan cuidadoso era?"
+            },
+            {
+              "who": "ramiro",
+              "text": "Más que yo."
             }
           ]
         },
@@ -620,7 +762,7 @@ ACTA.registerCase("caso4", {
           "contraLines": [
             {
               "who": "ines",
-              "text": "¡El lunes a las 18:23 seguía en la cabina!",
+              "text": "¡El lunes todavía estaba en el micrófono!",
               "bubble": "objecion",
               "pose": "point",
               "anim": "slam",
@@ -628,27 +770,36 @@ ACTA.registerCase("caso4", {
             },
             {
               "who": "ramiro",
-              "text": "Hay más de un soporte."
+              "text": "Tenemos más de uno."
+            },
+            {
+              "who": "ines",
+              "text": "¿También les pintan la misma raya?"
             },
             {
               "who": "fiscal",
-              "text": "La pericia identifica la misma pieza. La muesca y la marca coinciden."
+              "text": "El informe confirma que la muesca y la marca corresponden a la pieza recuperada.",
+              "show": "pericia"
             },
             {
               "who": "ramiro",
-              "text": "Me habré confundido de día."
+              "text": "Entonces me confundí de día."
             },
             {
               "who": "jueza",
-              "text": "Corrija su declaración."
+              "text": "¿De día o de lugar?"
             },
             {
               "who": "ramiro",
-              "text": "Pudo retirarla Lola después del ensayo."
+              "text": "Bueno... Lola también estaba ahí. Pudo sacarla ella."
             },
             {
               "who": "fiscal",
-              "text": "Durante esos once minutos la acusada pudo moverla."
+              "text": "La grabación es de las seis veintitrés. Lola salió a las seis treinta y cuatro."
+            },
+            {
+              "who": "fiscal",
+              "text": "Son once minutos que la defensa aún debe explicar."
             }
           ],
           "sigue": true,
@@ -666,7 +817,16 @@ ACTA.registerCase("caso4", {
             },
             {
               "who": "ramiro",
-              "text": "Me estaban haciendo preguntas."
+              "text": "Su amiga empezó a hacerle fotos a todo."
+            },
+            {
+              "who": "chayo",
+              "text": "¿Le molestó la foto?",
+              "pos": "defensa"
+            },
+            {
+              "who": "ramiro",
+              "text": "¡Me molestó que me moviera la puerta!"
             }
           ]
         },
@@ -676,18 +836,26 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿Solo la carpeta?"
+              "text": "¿La carpeta en qué mano?"
             },
             {
               "who": "ramiro",
-              "text": "Solo eso."
+              "text": "¿Qué sé yo? En una de las dos."
+            },
+            {
+              "who": "ines",
+              "text": "¿Y en la otra?"
+            },
+            {
+              "who": "ramiro",
+              "text": "Nada."
             }
           ],
           "contra": "f54",
           "contraLines": [
             {
               "who": "ines",
-              "text": "¡Miremos la imagen de su salida!",
+              "text": "¡La cámara no dice lo mismo!",
               "bubble": "objecion",
               "pose": "point",
               "anim": "slam",
@@ -695,7 +863,7 @@ ACTA.registerCase("caso4", {
             },
             {
               "who": "jueza",
-              "text": "Señale qué contradice al testigo."
+              "text": "A ver, abogado. Muéstreme la parte de la imagen que contradice al testigo."
             }
           ],
           "requiere": "c"
@@ -706,11 +874,19 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿La vio hacerlo?"
+              "text": "¿La vio retirar esa pieza?"
             },
             {
               "who": "ramiro",
-              "text": "No. Es una posibilidad."
+              "text": "No."
+            },
+            {
+              "who": "ines",
+              "text": "¿Vio la pieza en otro lugar después del ensayo?"
+            },
+            {
+              "who": "ramiro",
+              "text": "Ya dije que no me acuerdo."
             }
           ],
           "hidden": true
@@ -719,7 +895,8 @@ ACTA.registerCase("caso4", {
       "loopHint": [
         {
           "who": "ines",
-          "text": "(Primero necesito demostrar dónde estaba la pieza el lunes.)"
+          "text": "(Dice que llevaba días en el control. ¿Qué sabemos de ese objeto antes del crimen?)",
+          "mood": "think"
         }
       ]
     },
@@ -734,15 +911,27 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿Descubrió algo de la empresa?"
+              "text": "¿Ismael descubrió que los trabajos no se hicieron?"
             },
             {
               "who": "ramiro",
-              "text": "¡Los trabajos se iban a hacer!"
+              "text": "¡Se iban a hacer!"
             },
             {
               "who": "fiscal",
-              "text": "Todavía no le preguntaron si se hicieron."
+              "text": "¿Cuándo?"
+            },
+            {
+              "who": "ramiro",
+              "text": "En enero."
+            },
+            {
+              "who": "fiscal",
+              "text": "Eso es lo que le iba a decir a Ismael, ¿verdad?"
+            },
+            {
+              "who": "ramiro",
+              "text": "..."
             }
           ]
         },
@@ -752,11 +941,19 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿Dónde estaba usted?"
+              "text": "¿En qué posición estaba usted?"
             },
             {
               "who": "ramiro",
               "text": "Frente a él."
+            },
+            {
+              "who": "ines",
+              "text": "¿Lo vio tropezar?"
+            },
+            {
+              "who": "ramiro",
+              "text": "Lo vi caer."
             }
           ]
         },
@@ -766,18 +963,26 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿Seguía instalado?"
+              "text": "¿La pieza estaba unida al soporte?"
             },
             {
               "who": "ramiro",
-              "text": "¡Absolutamente!"
+              "text": "¡Sí! La saqué después."
+            },
+            {
+              "who": "ines",
+              "text": "¿No al revés?"
+            },
+            {
+              "who": "ramiro",
+              "text": "¿Cómo se va a golpear contra algo que no está ahí?"
             }
           ],
           "contra": "pericia",
           "contraLines": [
             {
               "who": "ines",
-              "text": "¡Esa superficie no estaba expuesta!",
+              "text": "¡Señor Cifuentes, mire esta cara de la pieza!",
               "bubble": "objecion",
               "pose": "point",
               "anim": "slam",
@@ -785,27 +990,40 @@ ACTA.registerCase("caso4", {
             },
             {
               "who": "ines",
-              "text": "El informe identifica la cara de unión como la que produjo la lesión."
+              "text": "El peritaje dice que la lesión corresponde a la cara de unión."
+            },
+            {
+              "who": "jueza",
+              "text": "¿La que queda contra el soporte?"
             },
             {
               "who": "ines",
-              "text": "Esa cara queda cubierta cuando la pieza está instalada."
+              "text": "Exactamente. Si estaba instalada, esa superficie quedaba cubierta."
             },
             {
               "who": "ramiro",
-              "text": "¡No!"
+              "text": "..."
             },
             {
               "who": "ines",
-              "text": "¡La pieza ya estaba separada cuando se produjo la lesión!"
+              "text": "¡Su versión exige que la misma cara esté cubierta y expuesta a la vez!",
+              "pose": "point"
             },
             {
               "who": "ramiro",
-              "text": "¡Eso no demuestra que yo lo golpeara!"
+              "text": "¡Eso no significa que yo lo golpeara!"
             },
             {
               "who": "fiscal",
-              "text": "Por sí solo, no. Pero sí desmonta su explicación."
+              "text": "No. Significa que no pudo caerse de la forma que acaba de describir."
+            },
+            {
+              "who": "fiscal",
+              "text": "¿Tiene otra explicación, señor Cifuentes?"
+            },
+            {
+              "who": "ramiro",
+              "text": "..."
             }
           ]
         },
@@ -815,11 +1033,27 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿Por qué no pidió ayuda?"
+              "text": "¿Lo ayudó a ponerse de pie?"
             },
             {
               "who": "ramiro",
-              "text": "Pensé que era una herida pequeña."
+              "text": "Sí."
+            },
+            {
+              "who": "ines",
+              "text": "¿Y no llamó a nadie?"
+            },
+            {
+              "who": "ramiro",
+              "text": "No pensé que fuera grave."
+            },
+            {
+              "who": "jueza",
+              "text": "¿Le preguntó si necesitaba un médico?"
+            },
+            {
+              "who": "ramiro",
+              "text": "No."
             }
           ]
         },
@@ -829,11 +1063,19 @@ ACTA.registerCase("caso4", {
           "press": [
             {
               "who": "ines",
-              "text": "¿Le dijo algo?"
+              "text": "¿Qué fue lo último que le dijo?"
             },
             {
               "who": "ramiro",
               "text": "Que lo dejara tranquilo."
+            },
+            {
+              "who": "ines",
+              "text": "¿Con esas palabras?"
+            },
+            {
+              "who": "ramiro",
+              "text": "¡Sí!"
             }
           ]
         }
@@ -841,7 +1083,8 @@ ACTA.registerCase("caso4", {
       "loopHint": [
         {
           "who": "ines",
-          "text": "(Compara la superficie indicada por la pericia con la versión del testigo.)"
+          "text": "(El informe distingue dos posiciones de la misma pieza.)",
+          "mood": "think"
         }
       ]
     }
@@ -884,7 +1127,12 @@ ACTA.registerCase("caso4", {
       "end": [
         {
           "who": "ines",
-          "text": "(Mañana tendré que explicar una voz que no debería haber sonado.)",
+          "text": "(Mañana será el juicio.)",
+          "pos": "negro"
+        },
+        {
+          "who": "ines",
+          "text": "(Ojalá no me toque explicar el aviso de la vaca.)",
           "pos": "negro"
         }
       ],
@@ -909,20 +1157,40 @@ ACTA.registerCase("caso4", {
           "enter": [
             {
               "who": "lola",
-              "text": "¿Abogado Valdivia? Dígame Lola.",
+              "text": "¿Trajo una bolsa?",
               "name": "???"
             },
             {
               "who": "ines",
-              "text": "¿La de la cabra?"
+              "text": "Traje una carpeta."
             },
             {
               "who": "lola",
-              "text": "¡Ah! ¿Se escuchó bien?"
+              "text": "Ah. ¿Y dónde guardó el pan?"
             },
             {
               "who": "ines",
-              "text": "Demasiado bien."
+              "text": "Soy el abogado."
+            },
+            {
+              "who": "lola",
+              "text": "¡Ah! Lola Rojas. Perdón, llevo desde anoche esperando que alguien me traiga desayuno."
+            },
+            {
+              "who": "chayo",
+              "text": "¿Té o café?"
+            },
+            {
+              "who": "lola",
+              "text": "Té."
+            },
+            {
+              "who": "ines",
+              "text": "¡Chayo!"
+            },
+            {
+              "who": "chayo",
+              "text": "Ya, ya. Después."
             }
           ],
           "talk": [
@@ -932,29 +1200,49 @@ ACTA.registerCase("caso4", {
               "t": "Tu trabajo",
               "lines": [
                 {
-                  "who": "lola",
-                  "text": "Hago todo lo que suena y no habla. Caballos, lluvia, lo que pidan."
-                },
-                {
-                  "who": "chayo",
-                  "text": "¿Y lo haces a mano?"
+                  "who": "ines",
+                  "text": "¿Qué haces en la radio?"
                 },
                 {
                   "who": "lola",
-                  "text": "Sí. Don Ismael decía que tenía más gracia."
+                  "text": "¿Ha escuchado el aviso de la carnicería El Novillo?"
                 },
                 {
                   "who": "ines",
-                  "text": "¿Te pagan por eso?"
+                  "text": "No."
                 },
                 {
                   "who": "lola",
-                  "text": "En teoría. Hace tres meses que no.",
+                  "text": "¿El de la vaca que canta?"
+                },
+                {
+                  "who": "chayo",
+                  "text": "¡Ese! ¿La vaca eres tú?"
+                },
+                {
+                  "who": "lola",
+                  "text": "La vaca y el novillo."
+                },
+                {
+                  "who": "ines",
+                  "text": "(¿No se supone que venden carne?)"
+                },
+                {
+                  "who": "lola",
+                  "text": "Don Ismael quería hacerme una demostración para otra radio."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Te iba a despedir?"
+                },
+                {
+                  "who": "lola",
+                  "text": "No. Me debía tres meses de sueldo. Dijo que en otra parte me iba a ir mejor.",
                   "flag": "lolaTrabajo"
                 },
                 {
                   "who": "lola",
-                  "text": "Me ayudó a grabar una demostración para otra radio. Pero no me quería ir."
+                  "text": "Pero si me voy, ¿quién le hace la vaca?"
                 }
               ]
             },
@@ -965,33 +1253,51 @@ ACTA.registerCase("caso4", {
               "lines": [
                 {
                   "who": "lola",
-                  "text": "Ensayamos. Salí a comprar pan a las seis y media."
-                },
-                {
-                  "who": "lola",
-                  "text": "Cuando volví, el programa ya había empezado."
-                },
-                {
-                  "who": "lola",
-                  "text": "Abrí la puerta. Don Ismael estaba en el suelo.",
-                  "mood": "down"
-                },
-                {
-                  "who": "lola",
-                  "text": "Afuera seguía hablando por la radio."
+                  "text": "Ensayamos hasta eso de las seis y media. Salí a comprar pan."
                 },
                 {
                   "who": "ines",
-                  "text": "¿Y dentro?"
+                  "text": "¿Volviste a escuchar a Ismael?"
                 },
                 {
                   "who": "lola",
-                  "text": "Nada.",
+                  "text": "Sí. Al volver estaba saludando por la radio."
+                },
+                {
+                  "who": "lola",
+                  "text": "Entré a la cabina. Dejé el pan sobre la mesa.",
+                  "mood": "normal"
+                },
+                {
+                  "who": "lola",
+                  "text": "...Después lo vi en el suelo.",
+                  "mood": "down",
+                  "music": null
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Llamaste a alguien?"
+                },
+                {
+                  "who": "lola",
+                  "text": "A la señora Eliana. Ni siquiera le dije qué pasaba. La agarré del chaleco."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Y el programa?"
+                },
+                {
+                  "who": "lola",
+                  "text": "Seguía sonando afuera. Adentro no se oía nada.",
                   "flag": "lolaNoche"
                 },
                 {
+                  "who": "ines",
+                  "text": "¿Hay alguna grabación de lo que hicieron antes?"
+                },
+                {
                   "who": "lola",
-                  "text": "La policía tiene el video del ensayo. Hay una parte que me quedó mal."
+                  "text": "Mi video. Lo tiene la policía. No alcancé a terminarlo."
                 }
               ]
             }
@@ -1012,24 +1318,45 @@ ACTA.registerCase("caso4", {
           "enter": [
             {
               "who": "eliana",
-              "text": "¡Radio La Boya, buenas noches!",
+              "text": "¿Un saludo? Dícteme el nombre.",
               "name": "???"
             },
             {
               "who": "ines",
-              "text": "Buenas tardes."
+              "text": "Justo Valdivia, defensor."
             },
             {
               "who": "eliana",
-              "text": "¡Otra vez!"
+              "text": "¿Y a quién le mandamos saludos, don Justo?"
+            },
+            {
+              "who": "ines",
+              "text": "¡No, venimos por Lola!"
+            },
+            {
+              "who": "eliana",
+              "text": "Ah. Perdone. Costumbre."
             },
             {
               "who": "chayo",
-              "text": "Buenas. Soy fotógrafa."
+              "text": "¿Le puedo sacar una foto a la recepción?"
             },
             {
               "who": "eliana",
-              "text": "¿Me puede sacar una para el carné? Después, después."
+              "text": "¿Usted es fotógrafa?"
+            },
+            {
+              "who": "chayo",
+              "text": "Sí."
+            },
+            {
+              "who": "eliana",
+              "text": "Póngame aquí un número. Necesito renovar el carné."
+            },
+            {
+              "who": "ines",
+              "text": "(Ya consiguió una clienta y yo ni siquiera he abierto la carpeta.)",
+              "mood": "think"
             }
           ],
           "talk": [
@@ -1039,29 +1366,38 @@ ACTA.registerCase("caso4", {
               "t": "La noche anterior",
               "lines": [
                 {
+                  "who": "ines",
+                  "text": "¿Cuándo habló por última vez con Ismael?"
+                },
+                {
                   "who": "eliana",
-                  "text": "Le llevé café a Ismael antes de las siete. Por la ventanilla."
+                  "text": "Cuando le llevé el café, antes de las siete. Se lo paso por la ventanilla."
                 },
                 {
                   "who": "ines",
-                  "text": "¿A qué hora?"
+                  "text": "¿A qué hora exactamente?"
                 },
                 {
                   "who": "eliana",
-                  "text": "No me acuerdo. El reloj grande lleva una semana parado."
+                  "text": "Mire ese reloj. Lleva una semana en las doce.",
+                  "mood": "normal"
+                },
+                {
+                  "who": "ines",
+                  "text": "Ah."
                 },
                 {
                   "who": "eliana",
-                  "text": "Me pidió más azúcar. A las siete lo saludé por la radio.",
+                  "text": "Me pidió otra cucharada de azúcar. Después empezó el programa y le dije buenas noches.",
                   "flag": "cafe"
                 },
                 {
-                  "who": "ines",
-                  "text": "¿A la radio?"
+                  "who": "chayo",
+                  "text": "¿Desde aquí?"
                 },
                 {
                   "who": "eliana",
-                  "text": "¿Nunca le ha hablado al televisor?"
+                  "text": "A la radio. Él nunca me oye, pero yo se las doy igual."
                 }
               ]
             },
@@ -1071,12 +1407,25 @@ ACTA.registerCase("caso4", {
               "t": "Ramiro",
               "lines": [
                 {
-                  "who": "eliana",
-                  "text": "Es bueno para su pega. Pero le sobra reloj."
+                  "who": "ines",
+                  "text": "¿Cómo es el productor?"
                 },
                 {
                   "who": "eliana",
-                  "text": "El otro día me cronometró el cumpleaños."
+                  "text": "Con Ramiro no hay que contarle un chiste antes de las noticias."
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Por qué?"
+                },
+                {
+                  "who": "eliana",
+                  "text": "Le corta el final."
+                },
+                {
+                  "who": "ines",
+                  "text": "(Ya sé a quién no invitar a almorzar.)",
+                  "mood": "think"
                 }
               ]
             }
@@ -1094,19 +1443,15 @@ ACTA.registerCase("caso4", {
               "lines": [
                 {
                   "who": "ines",
-                  "text": "¿Cuál tiene la hora correcta?"
+                  "text": "Son las doce. Qué hambre."
                 },
                 {
-                  "who": "eliana",
-                  "text": "El de la cocina."
+                  "who": "chayo",
+                  "text": "Justo, son las once y cuarenta."
                 },
                 {
                   "who": "ines",
-                  "text": "¿Y ese?"
-                },
-                {
-                  "who": "eliana",
-                  "text": "Es para saber cuánto se atrasó."
+                  "text": "Mi estómago le cree al reloj grande."
                 }
               ]
             },
@@ -1122,19 +1467,19 @@ ACTA.registerCase("caso4", {
               "lines": [
                 {
                   "who": "chayo",
-                  "text": "¿Para qué es la ventanilla?"
+                  "text": "¿Esto se abre?"
                 },
                 {
                   "who": "eliana",
-                  "text": "Para pasarle café al locutor sin abrir la puerta."
+                  "text": "Sí. Por ahí le pasamos el café a don Ismael."
                 },
                 {
                   "who": "ines",
-                  "text": "¿Y cabe una persona?"
+                  "text": "¿Y los avisos?"
                 },
                 {
                   "who": "eliana",
-                  "text": "Del porte de una taza, quizás."
+                  "text": "También. Lo que no pasa por ahí son los locutores."
                 }
               ]
             },
@@ -1149,12 +1494,20 @@ ACTA.registerCase("caso4", {
               ],
               "lines": [
                 {
-                  "who": "chayo",
-                  "text": "¿Escucha su propia radio?"
+                  "who": "ines",
+                  "text": "Debe ser raro escuchar su propia radio todo el día."
                 },
                 {
                   "who": "eliana",
-                  "text": "Si se corta la música, alguien tiene que avisar."
+                  "text": "Cuando llego a la casa la prendo de nuevo."
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Y no se aburre?"
+                },
+                {
+                  "who": "eliana",
+                  "text": "En mi casa puedo cambiar de emisora."
                 }
               ]
             }
@@ -1174,24 +1527,32 @@ ACTA.registerCase("caso4", {
           "enter": [
             {
               "who": "ramiro",
-              "text": "Treinta. Perfecto.",
+              "text": "...Y cortamos.",
               "name": "???"
             },
             {
               "who": "ines",
-              "text": "¿Señor Cifuentes?"
+              "text": "Buenas tardes."
             },
             {
               "who": "ramiro",
-              "text": "Acaba de hablar encima del final."
+              "text": "¿Eso era todo?"
             },
             {
               "who": "ines",
-              "text": "¿Estamos al aire?"
+              "text": "No, soy el abogado de Lola."
             },
             {
               "who": "ramiro",
-              "text": "No. Pero no por eso."
+              "text": "Entonces no me diga buenas tardes y después se quede callado. Siga."
+            },
+            {
+              "who": "chayo",
+              "text": "¿Le puedo sacar una foto?"
+            },
+            {
+              "who": "ramiro",
+              "text": "Mientras habla él. Así hacemos las dos cosas."
             }
           ],
           "talk": [
@@ -1201,24 +1562,36 @@ ACTA.registerCase("caso4", {
               "t": "El programa",
               "lines": [
                 {
+                  "who": "ines",
+                  "text": "¿Estaba transmitiendo Ismael en directo a las siete?"
+                },
+                {
                   "who": "ramiro",
-                  "text": "El saludo de las siete salió en directo, como siempre."
+                  "text": "Por supuesto. Yo estaba a cargo."
                 },
                 {
                   "who": "ines",
-                  "text": "¿Lo vio?"
+                  "text": "¿Lo vio hablar?"
                 },
                 {
                   "who": "ramiro",
-                  "text": "Tengo audífonos."
+                  "text": "Abogado, ¿usted mira la radio cuando la escucha?"
                 },
                 {
                   "who": "ines",
-                  "text": "No le pregunté si lo escuchó."
+                  "text": "No, pero aquí mismo hay una ventana."
                 },
                 {
                   "who": "ramiro",
-                  "text": "¿Algo más?",
+                  "text": "Para eso tengo audífonos."
+                },
+                {
+                  "who": "ines",
+                  "text": "Entonces lo escuchó. No lo vio."
+                },
+                {
+                  "who": "ramiro",
+                  "text": "¿Eso era una pregunta?",
                   "flag": "ramiroPrograma"
                 }
               ]
@@ -1229,16 +1602,28 @@ ACTA.registerCase("caso4", {
               "t": "Las cuentas",
               "lines": [
                 {
+                  "who": "ines",
+                  "text": "Lola dice que le deben tres meses."
+                },
+                {
                   "who": "ramiro",
-                  "text": "No somos una radio grande. Ismael revisaba gastos de mantenimiento."
+                  "text": "Si le pago a Lola, ¿con qué pago la luz?"
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Y qué dice Ismael?"
+                },
+                {
+                  "who": "ramiro",
+                  "text": "Dijo que quería revisar las facturas de mantenimiento."
                 },
                 {
                   "who": "ines",
-                  "text": "¿Quién administra eso?"
+                  "text": "¿De quién dependen esos gastos?"
                 },
                 {
                   "who": "ramiro",
-                  "text": "Entre los dos."
+                  "text": "De los dos. Era una radio chica, no un ministerio."
                 }
               ]
             }
@@ -1256,20 +1641,36 @@ ACTA.registerCase("caso4", {
               "lines": [
                 {
                   "who": "ines",
-                  "text": "M1. P1."
+                  "text": "¿M1? ¿P1?"
                 },
                 {
                   "who": "ramiro",
-                  "text": "Micrófono. Reproductor."
+                  "text": "Micrófono y reproductor."
                 },
                 {
                   "who": "ines",
-                  "text": "¿Puede transmitir grabaciones desde aquí?"
+                  "text": "Ah. ¿Y los dos se pueden transmitir?"
                 },
                 {
                   "who": "ramiro",
-                  "text": "Claro. No me toque nada.",
+                  "text": "Sí."
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Y ese botón rojo?"
+                },
+                {
+                  "who": "ramiro",
+                  "text": "No.",
                   "evidence": "consola"
+                },
+                {
+                  "who": "chayo",
+                  "text": "Ni siquiera lo he tocado."
+                },
+                {
+                  "who": "ramiro",
+                  "text": "Por eso."
                 }
               ]
             },
@@ -1285,29 +1686,37 @@ ACTA.registerCase("caso4", {
               "lines": [
                 {
                   "who": "chayo",
-                  "text": "¿Me abre un poco más? Quiero fotografiar la sala."
-                },
-                {
-                  "who": "chayo",
-                  "text": "¡Uy, pesa!"
-                },
-                {
-                  "who": "ramiro",
-                  "text": "Déjelo donde estaba."
+                  "text": "¿Me abre la puerta un poco más?"
                 },
                 {
                   "who": "ines",
-                  "text": "Tiene una raya roja."
-                },
-                {
-                  "who": "ramiro",
-                  "text": "Para que no se pierda."
+                  "text": "Hay un tope."
                 },
                 {
                   "who": "chayo",
-                  "text": "Ya. Foto tomada.",
+                  "text": "Ya lo vi. ¡Uf!"
+                },
+                {
+                  "who": "ramiro",
+                  "text": "Déjelo ahí, por favor."
+                },
+                {
+                  "who": "chayo",
+                  "text": "Tiene hasta una rayita pintada."
+                },
+                {
+                  "who": "ramiro",
+                  "text": "Sí, sí. ¿La foto?"
+                },
+                {
+                  "who": "chayo",
+                  "text": "Listo.",
                   "sfx": "foto",
                   "evidence": "foto"
+                },
+                {
+                  "who": "ines",
+                  "text": "(No le voy a preguntar cuánto pesa. Va a cronometrar la respuesta.)"
                 }
               ]
             }
@@ -1327,23 +1736,31 @@ ACTA.registerCase("caso4", {
           "enter": [
             {
               "who": "eduardo",
-              "text": "Alto. Credencial."
+              "text": "¡Alto! ¿Quién autorizó...?"
             },
             {
               "who": "ines",
-              "text": "Aquí tiene."
+              "text": "Defensor. Aquí está mi credencial."
             },
             {
               "who": "eduardo",
-              "text": "Le salió bien la foto. A mí me pillaron parpadeando."
+              "text": "Ah, Valdivia. Adelante. Pero camine por donde le digo."
             },
             {
               "who": "chayo",
-              "text": "Después le saco una."
+              "text": "¿Puedo sacar fotos?"
             },
             {
               "who": "eduardo",
-              "text": "Primero el trabajo. No me distraigan."
+              "text": "De la sala, sí. De mi cuaderno, no."
+            },
+            {
+              "who": "ines",
+              "text": "¿Qué tiene ahí?"
+            },
+            {
+              "who": "eduardo",
+              "text": "Un dibujo de cómo estaba la silla. Dibujar no se me da."
             }
           ],
           "talk": [
@@ -1354,34 +1771,42 @@ ACTA.registerCase("caso4", {
               "lines": [
                 {
                   "who": "eduardo",
-                  "text": "Muerte entre las seis y media y las siete y diez.",
+                  "text": "La autopsia nos deja entre las seis y media y las siete y diez.",
                   "evidence": "autopsia"
                 },
                 {
+                  "who": "ines",
+                  "text": "Cuarenta minutos."
+                },
+                {
                   "who": "eduardo",
-                  "text": "Este es el registro de la cámara. Nadie más entró.",
+                  "text": "Por eso pedimos los ingresos al recinto. Está todo aquí.",
                   "evidence": "accesos"
                 },
                 {
                   "who": "ines",
-                  "text": "¿Puedo ver las imágenes completas?"
+                  "text": "¿Y el video entero?"
                 },
                 {
                   "who": "eduardo",
-                  "text": "Las estoy solicitando. Tenemos el informe de accesos."
+                  "text": "Solicitado. Esto es el informe de entradas y salidas."
                 },
                 {
                   "who": "eduardo",
-                  "text": "Y este video es de la imputada.",
+                  "text": "También tenemos la demostración de la acusada.",
                   "evidence": "ensayo"
                 },
                 {
                   "who": null,
-                  "text": "En el ensayo, Ismael tose. Se oyen dos golpes y Lola dice: «¡Pucha, se me cayó!»."
+                  "text": "En el video Ismael tose. Suenan dos golpes. Lola: «¡Pucha, se me cayó!»."
                 },
                 {
                   "who": "chayo",
-                  "text": "La tapa de la olla."
+                  "text": "¿Ese era el aviso de la vaca?"
+                },
+                {
+                  "who": "ines",
+                  "text": "Eso no era una vaca."
                 }
               ]
             }
@@ -1399,16 +1824,20 @@ ACTA.registerCase("caso4", {
               "lines": [
                 {
                   "who": "eduardo",
-                  "text": "Hallamos sangre en el soporte y huellas de Lola y del productor."
+                  "text": "Encontramos sangre en el soporte. Huellas de Lola y del productor.",
+                  "evidence": "escena"
                 },
                 {
                   "who": "ines",
-                  "text": "¿Por qué sospechan de ella?"
+                  "text": "¿Y por qué detuvieron a Lola y no a él?"
                 },
                 {
                   "who": "eduardo",
-                  "text": "La escucharon entrar después del saludo de las siete.",
-                  "evidence": "escena"
+                  "text": "A él lo oyeron en el control. A Ismael, en la radio. Ella entró después."
+                },
+                {
+                  "who": "ines",
+                  "text": "Ya. La hora es lo que los separa."
                 }
               ]
             },
@@ -1428,19 +1857,27 @@ ACTA.registerCase("caso4", {
                 },
                 {
                   "who": "eduardo",
-                  "text": "Venden esas tazas en la recepción. Dos lucas."
+                  "text": "Hay una caja llena en recepción."
                 },
                 {
                   "who": "chayo",
-                  "text": "¿Quieres una?"
+                  "text": "¿Cuánto cuesta?"
+                },
+                {
+                  "who": "eduardo",
+                  "text": "Dos lucas."
+                },
+                {
+                  "who": "chayo",
+                  "text": "Me llevo dos. Para mi mamá y para el mejor locutor que conozco."
                 },
                 {
                   "who": "ines",
-                  "text": "No soy locutor."
+                  "text": "¿Conoces a otro?"
                 },
                 {
                   "who": "chayo",
-                  "text": "Por eso."
+                  "text": "No. Por eso dos para mi mamá."
                 }
               ]
             }
@@ -1473,14 +1910,23 @@ ACTA.registerCase("caso4", {
       "end": [
         {
           "who": "chayo",
-          "text": "Ya tenemos lo que nos faltaba.",
+          "text": "¿Comiste algo hoy?",
           "pos": "oficina"
         },
         {
           "who": "ines",
-          "text": "Ojalá alcance.",
-          "pos": "oficina",
-          "mood": "think"
+          "text": "No.",
+          "pos": "oficina"
+        },
+        {
+          "who": "chayo",
+          "text": "La señora Eliana mandó dos panes. Uno era para Lola.",
+          "pos": "oficina"
+        },
+        {
+          "who": "ines",
+          "text": "Entonces guardémoslo.",
+          "pos": "oficina"
         }
       ],
       "places": {
@@ -1498,15 +1944,19 @@ ACTA.registerCase("caso4", {
           "enter": [
             {
               "who": "eliana",
-              "text": "¿Cómo le fue a la Lola?"
+              "text": "Le tengo un pan a la Lola."
             },
             {
               "who": "ines",
-              "text": "Mañana seguimos."
+              "text": "No salió todavía, señora Eliana."
             },
             {
               "who": "eliana",
-              "text": "Ya. ¿Café?"
+              "text": "Ah."
+            },
+            {
+              "who": "eliana",
+              "text": "Entonces lo guardo."
             }
           ],
           "talk": [
@@ -1516,16 +1966,24 @@ ACTA.registerCase("caso4", {
               "t": "La última vez",
               "lines": [
                 {
+                  "who": "ines",
+                  "text": "El café. ¿Se lo tomó delante de usted?"
+                },
+                {
                   "who": "eliana",
-                  "text": "Me devolvió la taza. Le había puesto dos cucharadas y quería tres."
+                  "text": "Sí. Me lo devolvió porque tenía dos cucharadas de azúcar."
+                },
+                {
+                  "who": "eliana",
+                  "text": "Le puse la tercera ahí mismo, en la ventanilla."
                 },
                 {
                   "who": "ines",
-                  "text": "¿Le vio la cara?"
+                  "text": "¿Y vio que se lo tomara?"
                 },
                 {
                   "who": "eliana",
-                  "text": "Sí. Por la ventanilla. Se la tomó mientras hablábamos."
+                  "text": "Sí. Hasta me dijo que el agua estaba fría."
                 }
               ]
             },
@@ -1536,16 +1994,24 @@ ACTA.registerCase("caso4", {
               "lines": [
                 {
                   "who": "eliana",
-                  "text": "Don Ismael me pidió copias de estas facturas.",
+                  "text": "Estos duplicados eran para la reunión de don Ismael.",
                   "evidence": "facturas"
                 },
                 {
                   "who": "chayo",
-                  "text": "¿Hicieron todas esas reparaciones?"
+                  "text": "Aquí dice que repararon el amplificador."
                 },
                 {
                   "who": "eliana",
-                  "text": "Llevamos meses esperando al técnico."
+                  "text": "¿Ah, sí? Hace dos meses que tengo que darle un golpe para que suene."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Quién vino a repararlo?"
+                },
+                {
+                  "who": "eliana",
+                  "text": "Cuando venga le pregunto."
                 }
               ]
             }
@@ -1565,15 +2031,11 @@ ACTA.registerCase("caso4", {
           "enter": [
             {
               "who": "eduardo",
-              "text": "Penna pidió revisar las imágenes completas. Las tengo aquí."
+              "text": "Tenemos el video completo. Penna insistió en que revisáramos la ventanilla."
             },
             {
               "who": "eduardo",
-              "text": "También llegó un informe: al soporte le falta una pieza."
-            },
-            {
-              "who": "eduardo",
-              "text": "Le pedí a la señora Eliana que viniera a identificar la escena del café."
+              "text": "Llamé a la señora Eliana para que vea un momento."
             }
           ],
           "talk": [
@@ -1584,8 +2046,16 @@ ACTA.registerCase("caso4", {
               "lines": [
                 {
                   "who": "eduardo",
-                  "text": "Aquí están las imágenes completas. A las 18:41, la señora Eliana le pasa una taza a Ismael.",
+                  "text": "Párelo ahí. Seis cuarenta y uno. ¿Es él?",
                   "evidence": "f41"
+                },
+                {
+                  "who": "eliana",
+                  "text": "Sí. Ese es el café."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Estaban hablando?"
                 },
                 {
                   "who": "eliana",
@@ -1593,13 +2063,29 @@ ACTA.registerCase("caso4", {
                 },
                 {
                   "who": "eliana",
-                  "text": "Todos los días me pedía tres. Le podría haber puesto las tres desde el principio.",
+                  "text": "..."
+                },
+                {
+                  "who": "eliana",
+                  "text": "Mire. La taza está un poco chueca. Esa era la que le gustaba a él.",
                   "mood": "down"
                 },
                 {
                   "who": "eduardo",
-                  "text": "Y a las 18:54 sale Cifuentes. Fíjese en lo que lleva.",
+                  "text": "Le voy a guardar esta imagen, señora."
+                },
+                {
+                  "who": "eliana",
+                  "text": "Gracias."
+                },
+                {
+                  "who": "eduardo",
+                  "text": "Ahora vea esta otra. Seis cincuenta y cuatro.",
                   "evidence": "f54"
+                },
+                {
+                  "who": "eduardo",
+                  "text": "Cifuentes sale con algo en la mano."
                 }
               ]
             },
@@ -1610,15 +2096,15 @@ ACTA.registerCase("caso4", {
               "lines": [
                 {
                   "who": "eduardo",
-                  "text": "Al soporte le falta el contrapeso."
+                  "text": "El peritaje dice que al soporte le falta una pieza: el contrapeso."
                 },
                 {
                   "who": "ines",
-                  "text": "En el video se ve una pieza con una marca roja."
+                  "text": "En el video todavía se ve instalado."
                 },
                 {
                   "who": "eduardo",
-                  "text": "Si sabe dónde estaba después, muéstreme una prueba."
+                  "text": "¿Ha visto algo parecido en la radio?"
                 }
               ]
             }
@@ -1627,17 +2113,22 @@ ACTA.registerCase("caso4", {
             "eduardo": {
               "foto": [
                 {
-                  "who": "ines",
-                  "text": "Esta foto la sacó Chayo ayer. En el control."
+                  "who": "chayo",
+                  "text": "Esta foto la saqué ayer. Yo misma levanté ese fierro."
                 },
                 {
                   "who": "eduardo",
-                  "text": "Esa franja roja... y la muesca. Coinciden con el video del ensayo."
+                  "text": "La rayita y la muesca... Espere, déjeme poner las dos fotos juntas."
                 },
                 {
                   "who": "eduardo",
-                  "text": "Vamos a revisar el control con la autorización correspondiente.",
+                  "text": "Es la pieza del ensayo. Voy a pedir autorización para revisar el control.",
                   "flag": "piezaIdentificada"
+                },
+                {
+                  "who": "ines",
+                  "text": "(La tuvimos delante desde ayer.)",
+                  "mood": "think"
                 }
               ],
               "default": [
@@ -1659,15 +2150,15 @@ ACTA.registerCase("caso4", {
           "enter": [
             {
               "who": "chayo",
-              "text": "Ramiro no vino hoy."
+              "text": "¿Te fijas en algo?"
             },
             {
               "who": "ines",
-              "text": "¿Y el tope de puerta?"
+              "text": "Ramiro no está."
             },
             {
               "who": "chayo",
-              "text": "Ya no está."
+              "text": "La puerta. Se cierra sola."
             }
           ],
           "examine": [
@@ -1682,12 +2173,12 @@ ACTA.registerCase("caso4", {
               ],
               "lines": [
                 {
-                  "who": "chayo",
-                  "text": "Ayer estaba aquí. Tengo la foto."
+                  "who": "ines",
+                  "text": "Ayer había un tope aquí."
                 },
                 {
-                  "who": "ines",
-                  "text": "Mostrémosela a Estuardo."
+                  "who": "chayo",
+                  "text": "Por suerte saqué la foto antes de que nos echara."
                 }
               ]
             },
@@ -1702,12 +2193,20 @@ ACTA.registerCase("caso4", {
               ],
               "lines": [
                 {
+                  "who": "chayo",
+                  "text": "Mira, almuerzo de dieciocho minutos."
+                },
+                {
                   "who": "ines",
-                  "text": "Almuerzo: dieciocho minutos."
+                  "text": "¿Y cuánto duró nuestra entrevista?"
                 },
                 {
                   "who": "chayo",
-                  "text": "Qué vida más triste."
+                  "text": "Cuatro y medio."
+                },
+                {
+                  "who": "ines",
+                  "text": "Qué ganas de haberle durado diecinueve."
                 }
               ]
             }
@@ -1773,40 +2272,80 @@ ACTA.registerCase("caso4", {
     {
       "who": "lola",
       "text": "¡Meeee!",
-      "pos": "oficina",
       "phone": true,
-      "name": "???"
+      "name": "???",
+      "pos": "oficina"
     },
     {
       "who": "ines",
-      "text": "...",
+      "text": "¿Aló?",
+      "pos": "oficina"
+    },
+    {
+      "who": "lola",
+      "text": "¡Meeee!",
+      "phone": true,
+      "name": "???",
+      "pos": "oficina"
+    },
+    {
+      "who": "ines",
+      "text": "(Debe ser la misma persona.)",
       "pos": "oficina"
     },
     {
       "who": "chayo",
-      "text": "¿Quién era?",
+      "text": "¿Quién es?",
       "pos": "oficina"
     },
     {
       "who": "ines",
-      "text": "Una oveja. Parece.",
+      "text": "Una oveja.",
+      "pos": "oficina"
+    },
+    {
+      "who": "chayo",
+      "text": "Pásamela.",
+      "pos": "oficina"
+    },
+    {
+      "who": "chayo",
+      "text": "¿Aló?",
       "pos": "oficina"
     },
     {
       "who": "lola",
-      "text": "¿Abogado Valdivia? Soy Dolores Rojas.",
-      "pos": "oficina",
-      "phone": true
+      "text": "¿El abogado Valdivia?",
+      "phone": true,
+      "name": "???",
+      "pos": "oficina"
+    },
+    {
+      "who": "chayo",
+      "text": "Sí. Un segundo.",
+      "pos": "oficina"
+    },
+    {
+      "who": "ines",
+      "text": "¡Ah! ¿Habla?",
+      "pos": "oficina"
+    },
+    {
+      "who": "lola",
+      "text": "Soy Lola Rojas. Disculpe, estaba probando un sonido.",
+      "phone": true,
+      "pos": "oficina"
     },
     {
       "who": "lola",
       "text": "Estoy detenida. ¿Puede venir?",
-      "pos": "oficina",
-      "phone": true
+      "phone": true,
+      "music": null,
+      "pos": "oficina"
     },
     {
       "who": "ines",
-      "text": "Voy para allá.",
+      "text": "Sí. Voy para allá.",
       "pos": "oficina"
     },
     {
@@ -1821,7 +2360,12 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "chayo",
-      "text": "¿Don Ismael? Mi mamá le mandaba saludos todos los cumpleaños.",
+      "text": "¿Don Ismael? Mi mamá lo escucha todos los lunes.",
+      "pos": "oficina"
+    },
+    {
+      "who": "ines",
+      "text": "Vamos.",
       "pos": "oficina"
     },
     {
@@ -1840,7 +2384,7 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "lola",
-      "text": "¿Puedo entrar con los audífonos?",
+      "text": "Abogado, ¿puedo entrar con los audífonos?",
       "pos": "lobby"
     },
     {
@@ -1850,9 +2394,24 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "lola",
-      "text": "Nunca entro a ninguna parte sin ellos.",
-      "pos": "lobby",
-      "mood": "down"
+      "text": "¿Y si no los enchufo?",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "Tampoco.",
+      "pos": "lobby"
+    },
+    {
+      "who": "lola",
+      "text": "Ya.",
+      "pos": "lobby"
+    },
+    {
+      "who": "lola",
+      "text": "...Es que me da cosa tener las orejas al aire.",
+      "mood": "down",
+      "pos": "lobby"
     },
     {
       "who": "ines",
@@ -1868,24 +2427,24 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "fiscal",
-      "text": "La víctima comenzó su programa a las siete."
+      "text": "A las siete comienza el programa de Ismael Salinas."
     },
     {
       "who": "fiscal",
-      "text": "A las siete y dos entró la acusada. Dos minutos después pidió ayuda."
+      "text": "A las siete y dos entra la acusada. A las siete y cuatro sale pidiendo ayuda."
     },
     {
       "who": "fiscal",
-      "text": "Nadie más entró en ese intervalo. Además, discutieron por dinero."
+      "text": "Nadie más entra durante ese intervalo. Además, los dos discutieron por dinero."
     },
     {
       "who": "fiscal",
-      "text": "Este es el saludo transmitido a las siete.",
+      "text": "El saludo de las siete.",
       "evidence": "emision"
     },
     {
       "who": "jueza",
-      "text": "Llame a su testigo."
+      "text": "Escuchemos a la testigo."
     },
     {
       "cmd": "cross",
@@ -1900,12 +2459,34 @@ ACTA.registerCase("caso4", {
       "ref": "respaldo"
     },
     {
-      "who": "fiscal",
-      "text": "Si no estaba vivo al entrar el productor, pudo morir durante el ensayo."
+      "who": "ines",
+      "text": "¡Si no lo vio vivo, pudo morir antes de las siete!",
+      "pose": "point"
     },
     {
       "who": "fiscal",
-      "text": "La acusada también estuvo sola con él."
+      "text": "Sí. Mucho antes."
+    },
+    {
+      "who": "ines",
+      "text": "..."
+    },
+    {
+      "who": "fiscal",
+      "text": "Vuelva a las seis treinta y cuatro, Valdivia.",
+      "show": "accesos"
+    },
+    {
+      "who": "fiscal",
+      "text": "¿Con quién estaba sola la víctima a esa hora?"
+    },
+    {
+      "who": "ines",
+      "text": "..."
+    },
+    {
+      "who": "fiscal",
+      "text": "Con su clienta. Usted abrió el intervalo de muerte. Ella sigue dentro de él."
     },
     {
       "cmd": "choice",
@@ -1966,14 +2547,23 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "lola",
-      "text": "¿Y qué hago yo?",
+      "text": "¿Y ahora?",
       "pos": "lobby"
     },
     {
       "who": "ines",
-      "text": "Esperar.",
-      "pos": "lobby",
-      "mood": "down"
+      "text": "Mañana volvemos al tribunal.",
+      "pos": "lobby"
+    },
+    {
+      "who": "lola",
+      "text": "¿Me van a llevar de nuevo allá?",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "Sí.",
+      "pos": "lobby"
     },
     {
       "who": "ines",
@@ -1982,7 +2572,17 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "lola",
-      "text": "Quédese con ellos. Dijo que me los devolvía cuando saliéramos.",
+      "text": "Guárdemelos.",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "¿No los quieres?",
+      "pos": "lobby"
+    },
+    {
+      "who": "lola",
+      "text": "Dijo que me los iba a devolver cuando saliéramos.",
       "pos": "lobby"
     },
     {
@@ -2019,12 +2619,12 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "fiscal",
-      "text": "Contiene sangre de la víctima. El informe identifica la cara que produjo la lesión.",
+      "text": "Contiene sangre de Ismael. El informe identifica la cara de la pieza que produjo la lesión.",
       "evidence": "pericia"
     },
     {
       "who": "jueza",
-      "text": "¿Puede la defensa demostrar que Ismael vivía después de la primera visita de Lola?"
+      "text": "Ayer dejamos pendiente una pregunta, abogado."
     },
     {
       "cmd": "present",
@@ -2090,29 +2690,41 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "ines",
-      "text": "¡No llevaba únicamente sus documentos!",
+      "text": "¡En esta mano llevaba algo más!",
       "pose": "point",
       "show": "f54"
     },
     {
       "who": "ramiro",
-      "text": "Eso podría ser cualquier cosa."
+      "text": "Es un objeto redondo."
     },
     {
       "who": "ines",
-      "text": "Entonces, ¿qué era?"
+      "text": "Sí. ¿Qué objeto?"
     },
     {
       "who": "ramiro",
       "text": "..."
     },
     {
+      "who": "jueza",
+      "text": "No le preguntaron la forma, testigo."
+    },
+    {
       "who": "ramiro",
-      "text": "¡Está bien! Me llevé el contrapeso."
+      "text": "¡Era el contrapeso! ¿Y qué? ¡Trabajo ahí!"
     },
     {
       "who": "fiscal",
-      "text": "Contiene sangre de Ismael. Explíquelo."
+      "text": "Contiene sangre de Ismael."
+    },
+    {
+      "who": "ramiro",
+      "text": "..."
+    },
+    {
+      "who": "fiscal",
+      "text": "No le estamos preguntando quién era el dueño."
     },
     {
       "cmd": "cross",
@@ -2180,10 +2792,14 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "ines",
-      "text": "¡La voz de las siete no era una prueba de vida! ¡Era su coartada!",
+      "text": "¡A las siete no escuchamos a Ismael! ¡Escuchamos la coartada de este hombre!",
       "bubble": "objecion",
       "pose": "point",
       "anim": "slam"
+    },
+    {
+      "who": "ramiro",
+      "text": "..."
     },
     {
       "who": "ramiro",
@@ -2191,10 +2807,14 @@ ACTA.registerCase("caso4", {
       "mood": "sweat"
     },
     {
+      "who": "jueza",
+      "text": "¿Va a responder?"
+    },
+    {
       "who": "ramiro",
       "text": "¡Un segundo!",
-      "anim": "tremble",
-      "mood": "shock"
+      "mood": "shock",
+      "anim": "tremble"
     },
     {
       "cmd": "music",
@@ -2202,36 +2822,53 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "ramiro",
-      "text": "...No tengo nada preparado.",
+      "text": "No tengo nada preparado.",
       "mood": "down",
       "wait": 700
     },
     {
       "who": "ramiro",
-      "text": "Me dijo que iba a entregar las facturas."
+      "text": "Me dijo que el martes entregaba las facturas."
     },
     {
       "who": "ramiro",
-      "text": "Saqué plata para tapar otras deudas. Pensé que iba a devolverla."
+      "text": "Yo iba a devolver esa plata. De verdad."
     },
     {
       "who": "ramiro",
-      "text": "Discutimos. Y le pegué."
+      "text": "Le pedí hasta enero. No quiso."
     },
     {
       "who": "ramiro",
-      "text": "Cuando cayó, le hablé. No contestó.",
+      "text": "Discutimos."
+    },
+    {
+      "who": "ramiro",
+      "text": "...Le pegué.",
       "mood": "down"
     },
     {
       "who": "ramiro",
-      "text": "Miré el reloj. Faltaban seis minutos para el programa."
+      "text": "Cuando cayó le dije: Ismael. Ismael."
+    },
+    {
+      "who": "ramiro",
+      "text": "Esperé a que me contestara."
+    },
+    {
+      "who": "ramiro",
+      "text": "Después miré el reloj. Faltaban seis minutos para el programa."
     },
     {
       "who": "lola",
-      "text": "¿Me viste salir de la cabina?",
+      "text": "Ramiro.",
       "pos": "defensa",
       "mood": "down"
+    },
+    {
+      "who": "lola",
+      "text": "Cuando me llevaban detenida, ¿tú estabas en el control?",
+      "pos": "defensa"
     },
     {
       "who": "ramiro",
@@ -2239,7 +2876,7 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "lola",
-      "text": "¿Y no dijiste nada?",
+      "text": "Te grité que llamaras a mi mamá.",
       "pos": "defensa"
     },
     {
@@ -2248,13 +2885,26 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "lola",
-      "text": "Yo pensé que me ibas a ayudar.",
+      "text": "¿La llamaste?",
+      "pos": "defensa"
+    },
+    {
+      "who": "ramiro",
+      "text": "No."
+    },
+    {
+      "who": "lola",
+      "text": "Ya.",
       "pos": "defensa",
       "mood": "down"
     },
     {
       "who": "fiscal",
-      "text": "La fiscalía solicita la absolución de Dolores Rojas y remitir los antecedentes de Cifuentes."
+      "text": "Su Señoría. La fiscalía solicita la absolución de Dolores Rojas."
+    },
+    {
+      "who": "fiscal",
+      "text": "Y la remisión de estos antecedentes para investigar a Cifuentes."
     },
     {
       "who": "jueza",
@@ -2276,19 +2926,38 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "lola",
-      "text": "Mis audífonos.",
+      "text": "Abogado.",
       "pos": "lobby"
     },
     {
       "who": "ines",
-      "text": "Aquí están.",
+      "text": "¿Sí?",
       "pos": "lobby"
     },
     {
       "who": "lola",
-      "text": "...Gracias, abogado.",
-      "pos": "lobby",
-      "mood": "smile"
+      "text": "Ahora sí.",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "Ah. Tus audífonos.",
+      "pos": "lobby"
+    },
+    {
+      "who": "lola",
+      "text": "Gracias.",
+      "pos": "lobby"
+    },
+    {
+      "who": "lola",
+      "text": "¿Me los puedo poner aquí?",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "Aquí sí.",
+      "pos": "lobby"
     },
     {
       "who": "fiscal",
@@ -2297,22 +2966,62 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "ines",
-      "text": "Gracias por revisar la grabación.",
+      "text": "¿Fiscal?",
       "pos": "lobby"
     },
     {
       "who": "fiscal",
-      "text": "No confunda hacer mi trabajo con hacer el suyo.",
+      "text": "Mañana le entregarán a su clienta el inventario de sus pertenencias.",
       "pos": "lobby"
     },
     {
-      "who": "chayo",
-      "text": "¿Vamos a almorzar?",
+      "who": "lola",
+      "text": "¿Están los dos cocos?",
+      "pos": "lobby"
+    },
+    {
+      "who": "fiscal",
+      "text": "Dos mitades de coco.",
+      "pos": "lobby"
+    },
+    {
+      "who": "lola",
+      "text": "¡Ahí está el error! ¡Son cuatro mitades!",
+      "pos": "lobby"
+    },
+    {
+      "who": "fiscal",
+      "text": "...",
+      "pos": "lobby"
+    },
+    {
+      "who": "fiscal",
+      "text": "Hable con Estuardo.",
       "pos": "lobby"
     },
     {
       "who": "ines",
-      "text": "Sí.",
+      "text": "Gracias por lo de la cámara.",
+      "pos": "lobby"
+    },
+    {
+      "who": "fiscal",
+      "text": "No se acostumbre a que le revisen las pruebas por segunda vez.",
+      "pos": "lobby"
+    },
+    {
+      "who": "chayo",
+      "text": "¿Vamos a comer?",
+      "pos": "lobby"
+    },
+    {
+      "who": "lola",
+      "text": "¿Puedo ir?",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "Claro.",
       "pos": "lobby"
     },
     {
@@ -2322,51 +3031,53 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "eliana",
-      "text": "¡Abogado! ¡Buenas tardes!",
+      "text": "¡Me llegaron las fotos!",
       "pos": "radioRecepcion"
     },
     {
       "who": "chayo",
-      "text": "Aquí están sus fotos del carné.",
-      "pos": "radioRecepcion",
-      "sfx": "foto"
-    },
-    {
-      "who": "eliana",
-      "text": "¿No había una donde saliera más joven?",
-      "pos": "radioRecepcion"
-    },
-    {
-      "who": "chayo",
-      "text": "Esa cuesta extra.",
+      "text": "¿Cuál va a usar?",
       "pos": "radioRecepcion"
     },
     {
       "who": "eliana",
-      "text": "Ah, no. Esta está bien.",
+      "text": "La de la izquierda. En esa salgo con la hora correcta.",
+      "pos": "radioRecepcion"
+    },
+    {
+      "who": "ines",
+      "text": "¿Qué hora?",
+      "pos": "radioRecepcion"
+    },
+    {
+      "who": "eliana",
+      "text": "¡La edad, joven!",
       "pos": "radioRecepcion"
     },
     {
       "who": "lola",
-      "text": "¡Me dieron veinte minutos al aire!",
-      "pos": "radioCabina",
-      "mood": "happy"
+      "text": "¡Abogado! ¡Me dieron veinte minutos de programa!",
+      "pos": "radioCabina"
     },
     {
       "who": "ines",
-      "text": "¿Y de qué vas a hablar?",
+      "text": "¿De qué?",
       "pos": "radioCabina"
     },
     {
       "who": "lola",
-      "text": "Todavía no sé. Siéntese aquí.",
+      "text": "De...",
+      "pos": "radioCabina"
+    },
+    {
+      "who": "lola",
+      "text": "Siéntese. Se me acaba de ocurrir algo.",
       "pos": "radioCabina"
     },
     {
       "who": "ines",
-      "text": "¡¿Qué?!",
-      "pos": "radioCabina",
-      "mood": "shock"
+      "text": "No, no, no.",
+      "pos": "radioCabina"
     },
     {
       "cmd": "music",
@@ -2379,12 +3090,12 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "lola",
-      "text": "Hoy no tenemos a don Ismael. Así que les voy a hacer compañía yo.",
+      "text": "Hoy voy a hacerles compañía yo.",
       "pos": "radioCabina"
     },
     {
       "who": "lola",
-      "text": "Y traje a un abogado. Salude.",
+      "text": "Y me traje a un abogado. Salude.",
       "pos": "radioCabina"
     },
     {
@@ -2394,22 +3105,34 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "lola",
-      "text": "¿Algo más?",
+      "text": "¿Y qué nos va a contar?",
       "pos": "radioCabina"
     },
     {
       "who": "ines",
-      "text": "Eh... Para los que vienen llegando...",
+      "text": "...",
       "pos": "radioCabina"
     },
     {
       "who": "lola",
-      "text": "¡No, ese era el saludo de don Ismael!",
+      "text": "¿No tiene nada que decir?",
       "pos": "radioCabina"
     },
     {
       "who": "ines",
-      "text": "¡Perdón!",
+      "text": "¿Puedo presentar una prueba?",
+      "mood": "sweat",
+      "pos": "radioCabina"
+    },
+    {
+      "who": "lola",
+      "text": "¡Esto no es un juicio!",
+      "pos": "radioCabina"
+    },
+    {
+      "who": "chayo",
+      "text": "¡Ja!",
+      "sfx": "foto",
       "pos": "radioCabina"
     },
     {
@@ -2419,7 +3142,7 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "ines",
-      "text": "¿No era una oveja?",
+      "text": "...Todavía suena a oveja.",
       "pos": "radioCabina"
     },
     {
