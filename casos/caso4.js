@@ -128,7 +128,7 @@ ACTA.registerCase("caso4", {
     "accesos": {
       "id": "accesos",
       "name": "Registro de accesos",
-      "desc": "18:20 entran Lola e Ismael. 18:34 sale Lola. 18:46 entra Ramiro; sale 18:54. 19:02 entra Lola; sale 19:04. Sin otros ingresos.",
+      "desc": "18:20 entran Lola e Ismael. 18:34 sale Lola. 18:46 entra Ramiro; sale 18:54. 19:02 entra Lola; sale 19:04. No hay otros accesos. La cámara registra puerta y ventanilla.",
       "icon": "📄",
       "tipo": "Prueba",
       "origen": "Carpeta de investigación"
@@ -1465,7 +1465,7 @@ ACTA.registerCase("caso4", {
         ]
       },
       "hints": {
-        "f41": "(Presenta el registro de accesos a Estuardo. Necesito las imágenes.)",
+        "f41": "(Habla con Estuardo en la cabina. Tiene las imágenes completas.)",
         "f54": "(El detective tiene la grabación del pasillo.)",
         "facturas": "(Eliana lleva la correspondencia de la radio.)",
         "piezaIdentificada": "(Compara el video del ensayo y la foto del control. Preséntale la foto al detective.)"
@@ -1570,6 +1570,10 @@ ACTA.registerCase("caso4", {
             {
               "who": "eduardo",
               "text": "También llegó un informe: al soporte le falta una pieza."
+            },
+            {
+              "who": "eduardo",
+              "text": "Le pedí a la señora Eliana que viniera a identificar la escena del café."
             }
           ],
           "talk": [
@@ -2318,7 +2322,8 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "eliana",
-      "text": "¡Abogado! ¡Buenas tardes!"
+      "text": "¡Abogado! ¡Buenas tardes!",
+      "pos": "radioRecepcion"
     },
     {
       "who": "chayo",
