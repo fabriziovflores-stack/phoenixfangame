@@ -1,9 +1,9 @@
 /* ACTA CERO: En el aire. Versión narrativa 3 completa. Guion, investigación y juicio nativos. */
 ACTA.registerCase("caso4", {
-  "titulo": "En el aire · experimental",
+  "titulo": "En el aire · Reescritura V3",
   "numero": 4,
   "guardado": 3,
-  "intro": "Una voz al aire, una cabina cerrada y una artista de efectos sonoros acusada de homicidio.",
+  "intro": "Versión V3: concurso radial, reportaje del aniversario y cinco contrainterrogatorios.",
   "FISCAL": "fiscal",
   "FISCAL_PRESS": [],
   "CHARS": {
