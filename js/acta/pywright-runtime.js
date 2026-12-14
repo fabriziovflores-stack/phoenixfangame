@@ -33,7 +33,7 @@
       sinceBlip+=dt;delay-=dt;phase+=dt;
       if(delay<=0){
         const list=controls.get(i)||[];controls.delete(i);let pause=0;
-        for(const c of list){if(c==="p")pause+=T.pausa;else control(c,false);}
+        for(const c of list){if(c==="p")pause+=T.pausa;else if(/^p=\d+$/.test(c))pause+=Number(c.slice(2));else control(c,false);}
         if(pause){delay=pause;speaking=false;setTalk(0);return;}
         if(i>=chars.length){finish();return;}
         const c=chars[i];if(!span||cls!==c.cls){span=document.createElement("span");cls=c.cls;if(cls)span.className=cls;el.appendChild(span);}span.textContent+=c.ch;
