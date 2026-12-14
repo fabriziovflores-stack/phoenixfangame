@@ -12,16 +12,15 @@ const SFX_SLOTS=[["sfx_dano1","damage","Daño (pierdes vida)"],["sfx_dano2","hit
   ["sfx_objecion","objection","«¡Objeción!» (con el globo)"],["sfx_testimonio","testimony","Letrero de «Testimonio»"]];
 SFX_SLOTS.filter(([,fx])=>fx).forEach(([k,fx])=>{ const orig=SFX[fx]; SFX[fx]=function(...a){
   const file = LOCALMUS[k] || (typeof SFX_FILES!=="undefined" && SFX_FILES[fx]);     // 1º el del jugador, 2º el del juego
-  SFX.ultimo=null;
-  if(file){SFX.ultimo=playEffect(file,.9,()=>orig?.apply(this,a));return;}
-  return orig?.apply(this,a); }; });
+  if(file){ try{ const s=new Audio(file); s.volume=.9; s.muted=muted;
+    s.addEventListener("error",()=>orig.apply(this,a)); s.play().catch(()=>{}); SFX.ultimo=s; }catch(e){ orig.apply(this,a); } return; }
+  return orig.apply(this,a); }; });
 const LOCALMUS={}, LOCALMUS_NAME={};
 let musDB=null, musMsg="";
 function musStore(mode){ try{ return musDB ? musDB.transaction("pistas",mode).objectStore("pistas") : null; }catch(e){ return null; } }
 function musSet(k,v){
-  if(LOCALMUS[k]){const old=LOCALMUS[k];EFFECTS.get(old)?.handle?.pause();EFFECTS.delete(old);URL.revokeObjectURL(old);}
+  if(LOCALMUS[k]) URL.revokeObjectURL(LOCALMUS[k]);
   if(v){ LOCALMUS[k]=URL.createObjectURL(v.blob); LOCALMUS_NAME[k]=v.name; } else { delete LOCALMUS[k]; delete LOCALMUS_NAME[k]; }
-  if(v&&k.startsWith("sfx_")){prepareEffect(LOCALMUS[k]);if(AC)decodeEffect(LOCALMUS[k]);}
   if(typeof LOCALBLIP!=="undefined") delete LOCALBLIP[k];          // si cambió un blip, se vuelve a cargar
 }
 function musRestart(k){ if(curTrack===k){ curTrack=null; music(k); } }

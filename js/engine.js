@@ -16,7 +16,7 @@ const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspe
   trasGolpe:500 };        // tras el golpe en la mesa que sigue a la burbuja: la prueba aparece en la esquina y recién sube el cuadro             // tarjeta de cambio de día
 let G={}, pc=0, checkpoint=0, mode="idle", waiting=null, typing=false, tTimer=null, X=null, busy=false;
 
-function resetGame(){ cancelTyping();stopSeq();stopEffects();clearTimeout(MUS_GOLPE_T);MUS_GOLPE_T=null;MUS_TRAS_GOLPE=null;clearTimeout(EV_PEND_T);EV_PEND=null;TRAS_BURBUJA=CAJA_ESPERA=false;waiting=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
+function resetGame(){ hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
 function drawHealth(hit){
   $("health").innerHTML=Array.from({length:MAXH},(_,i)=>`<i class="${i<G.health?"":"off"} ${hit&&i===G.health?"hit":""}">!</i>`).join("");
 }
@@ -52,7 +52,7 @@ function anim(name){
   const sp=$("sprite"), st=$("stage");
   sp.classList.remove("slam","jump","jumpL","tremble"); void sp.offsetWidth;
   if(name==="slam"){ sp.classList.add("slam"); SFX.slam(); shake();
-    if(MUS_TRAS_GOLPE){clearTimeout(MUS_GOLPE_T);MUS_GOLPE_T=setTimeout(sueltaMusica,GOLPE_MUS_MS);} }
+    if(MUS_TRAS_GOLPE){ const f=MUS_TRAS_GOLPE; MUS_TRAS_GOLPE=null; setTimeout(f, GOLPE_MUS_MS); } }
   if(name==="hit"){ sp.classList.add(G.pos==="fiscalia"?"jumpL":"jump"); SFX.hit(); shake(); flash(); }
   if(name==="jump"){ sp.classList.add("jump"); SFX.hit(); }
   if(name==="tremble"){ sp.classList.add("tremble"); shake(0,600); }
@@ -99,53 +99,42 @@ function partirFrase(el,t){
   }
   return null;
 }
-function cancelTyping(){
-  if(tTimer!==null)cancelAnimationFrame(tTimer);tTimer=null;typing=false;
-  typeText.pending=null;typeText.finish=()=>{};setTalk(0);
-}
-function typeText(t,style,voice,done){
-  cancelTyping();const el=$("text");el.className=style||"";el.innerHTML="";el.style.fontSize="";
+function typeText(t, style, voice, done){
+  const el=$("text"); el.className=style||""; el.innerHTML=""; el.style.fontSize=""; typeText.pending=null;
   const partes=partirFrase(el,t);
-  if(partes){t=partes[0];const fin=done;done=()=>{$("next").classList.add("on");typeText.pending=()=>{typeText.pending=null;typeText(partes[1],style,voice,fin);};};}
-  const all=parseText(t),chars=all.filter(c=>!c.ctl),ctlAt={};let k=0;
-  all.forEach(c=>{if(c.ctl)(ctlAt[k]=ctlAt[k]||[]).push(c.ctl);else k++;});
-  let i=0,span=null,spanCls=null,finished=false,nextAt=performance.now(),mouthUntil=0,mouthStart=nextAt;
-  const vel=typeText.vel||T.letra;typing=true;$("next").classList.remove("on");
+  if(partes){ t=partes[0]; const fin=done;
+    done=()=>{ $("next").classList.add("on"); typeText.pending=()=>{ typeText.pending=null; typeText(partes[1], style, voice, fin); }; }; }
+  const all=parseText(t), chars=all.filter(c=>!c.ctl); el.innerHTML=""; let i=0, span=null, spanCls=null; typing=true; $("next").classList.remove("on");
+  clearTimeout(tTimer);
+  const ctlAt={}; let k=0; all.forEach(c=>{ if(c.ctl) (ctlAt[k]=ctlAt[k]||[]).push(c.ctl); else k++; });
   const runCtl=(c,quiet)=>{
-    if(c==="s"){if(!quiet)shake();}
-    else if(c==="f"){if(!quiet)flash();}
-    else if(c.startsWith("m=")&&cur){let v=c.slice(2);if(v.startsWith("np:")){v=v.slice(3);cur.pose="";}cur.mood=v;renderSprite();}
-    else if(c.startsWith("a=")&&!quiet)anim(c.slice(2));
+    if(c==="s"){ if(!quiet) shake(); }
+    else if(c==="f"){ if(!quiet) flash(); }
+    else if(c.startsWith("m=") && cur){ let v=c.slice(2); if(v.startsWith("np:")){ v=v.slice(3); cur.pose=""; } cur.mood=v; renderSprite(); }
+    else if(c.startsWith("a=") && !quiet) anim(c.slice(2));
   };
-  const finish=()=>{
-    if(finished||typeText.finish!==finish)return;finished=true;
-    if(tTimer!==null)cancelAnimationFrame(tTimer);tTimer=null;
-    Object.keys(ctlAt).forEach(n=>{if(+n>=i&&!ctlAt[n].done)ctlAt[n].forEach(c=>{if(c.startsWith("m="))runCtl(c,true);});});
-    el.innerHTML=chars.map(c=>c.cls?`<span class="r">${esc(c.ch)}</span>`:esc(c.ch)).join("");
-    typing=false;setTalk(0);renderSprite();done?.();
-  };
+  const finish=()=>{ clearTimeout(tTimer); setTalk(0);
+    Object.keys(ctlAt).forEach(n=>{ if(+n>=i) ctlAt[n].forEach(c=>{ if(c.startsWith("m=")) runCtl(c,true); }); }); i=chars.length+1; el.innerHTML=chars.map(c=>c.cls?`<span class="r">${esc(c.ch)}</span>`:esc(c.ch)).join(""); typing=false; renderSprite(); done&&done(); };
   typeText.finish=finish;
-  const step=now=>{
-    if(finished||typeText.finish!==finish)return;
-    let count=0,blipped=false;
-    if(now-nextAt>180)nextAt=now;
-    while(now>=nextAt&&count<4){
-      let pausa=0;
-      if(ctlAt[i]&&!ctlAt[i].done){ctlAt[i].done=1;ctlAt[i].forEach(x=>{if(x==="p")pausa+=T.pausa;else runCtl(x);});}
-      if(pausa){mouthUntil=0;nextAt=now+pausa;break;}
-      if(i>=chars.length){finish();return;}
-      const c=chars[i];
-      if(!span||spanCls!==c.cls){span=document.createElement("span");if(c.cls)span.className=c.cls;spanCls=c.cls;el.appendChild(span);}
-      span.textContent+=c.ch;
-      if(c.ch!==" "&&i%2===0&&!blipped){voice==="type"?SFX.type():SFX.blip(voice);blipped=true;}
-      i++;count++;
-      const nx=chars[i]?.ch,pv=chars[i-2]?.ch;
-      const d=c.ch==="…"||(c.ch==="."&&pv==="."&&nx!==".")?T.suspensivos:c.ch==="."&&nx==="."?vel:".!?".includes(c.ch)&&(nx===" "||nx===undefined)?T.punto:c.ch===","?T.coma:vel;
-      mouthUntil=d>=100?0:now+Math.max(80,d+35);nextAt+=Math.max(1,d);
-    }
-    setTalk(canTalk&&now<mouthUntil&&Math.floor((now-mouthStart)/95)%2===0);
-    tTimer=requestAnimationFrame(step);
-  };step(performance.now());
+  const step=()=>{
+    let pausa=0;
+    if(ctlAt[i] && !ctlAt[i].done){ ctlAt[i].done=1; ctlAt[i].forEach(x=>{ if(x==="p") pausa+=450; else runCtl(x); }); }
+    if(pausa){ setTalk(0); tTimer=setTimeout(step,pausa*T.pausa/450); return; }
+    if(i>=chars.length){ finish(); return; }
+    const c=chars[i];
+    if(!span||spanCls!==c.cls){ span=document.createElement("span"); if(c.cls) span.className=c.cls; spanCls=c.cls; el.appendChild(span); }
+    span.textContent+=c.ch;
+    if(c.ch!==" " && i%2===0) voice==="type"?SFX.type():SFX.blip(voice);
+    if(canTalk && i%3===0) setTalk((i/3)%2===0);
+    i++;
+    const nx=chars[i]&&chars[i].ch;
+    const pv=chars[i-2]&&chars[i-2].ch;
+    const d = c.ch==="…" || (c.ch==="." && pv==="." && nx!==".") ? T.suspensivos     // puntos suspensivos
+            : c.ch==="." && nx==="." ? typeText.vel
+            : ".!?".includes(c.ch) && (nx===" "||nx===undefined) ? T.punto : c.ch===","? T.coma : typeText.vel;
+    tTimer=setTimeout(step,d);
+  };
+  step();
 }
 function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
@@ -171,10 +160,9 @@ function evBeat(it,by,done){
   EVIDENCE.push(it); showEvPanel(it,by);
   $("name").textContent=""; canTalk=false; mode="dialog"; renderControls();
   waiting=()=>{ $("evpanel").classList.remove("on"); busy=true; setTimeout(()=>{ busy=false; done(); },320); };
-  typeText.vel=T.letra;typeText("«"+it.name+"» se agregó al expediente.","narr","type",()=>{ if(mode==="dialog") $("next").classList.add("on"); });
+  typeText("«"+it.name+"» se agregó al expediente.","narr","type",()=>{ if(mode==="dialog") $("next").classList.add("on"); });
 }
 function say(l, done){
-  cancelTyping();sueltaMusica();
   if(l.cmd && CMD[l.cmd]) return CMD[l.cmd](l, done);        // un comando simple dentro de una lista de líneas (ej. negro)
   $("box").classList.toggle("mudo", l.pos==="cine" && !l.text && !!l.auto);   // toma muda de una cinemática: sin cuadro de texto
   if(l.evidence && EVX[l.evidence] && !EVIDENCE.find(e=>e.id===l.evidence)){
@@ -233,7 +221,7 @@ function say(l, done){
       : reveal ? T.drama : ["sweat","worried","panic","nervous"].includes(l.mood) ? T.nervioso : T.letra;
     const start=()=>typeText(l.text, style, ch?ch.voice:(l.who===null?700:700), ()=>{ if(mode==="dialog") $("next").classList.add("on");
       if(l.auto) setTimeout(()=>{ if(mode==="dialog" && waiting===done && !busy && !typing) advance(); }, l.auto); });   // auto:ms = pasa sola, sin tocar
-    const anima=Math.max(0, seqUntil-performance.now());          // el texto espera a que termine la animación (apuntar, lentes...)
+    const anima=Math.max(0, seqUntil-Date.now());          // el texto espera a que termine la animación (apuntar, lentes...)
     if(tras){                                               // ritmo de la DS tras ¡Protesto!: pose quieta → ¡golpe! + prueba en la esquina → sube el cuadro → habla
       $("text").textContent=""; busy=true;
       setTimeout(()=>{ if(golpeTarde) anim("slam"); muestraEvPend();
@@ -282,7 +270,7 @@ function showBubble(kind, then, who, solo){   // solo = la burbuja no viene de u
 /* tras un «¡Protesto!» que cortó la música: si al volver al testimonio o a la pregunta nadie puso otra canción, vuelve la de antes */
 function vuelveMusica(){ sueltaMusica(); if(MUS_VUELVE && !curTrack) music(MUS_VUELVE); MUS_VUELVE=null; }
 /* música que espera el golpe en la mesa de Justo (anim:"slam" o [a=slam]); si el golpe no llegó (texto saltado), entra igual en la frase siguiente */
-let MUS_TRAS_GOLPE=null,MUS_GOLPE_T=null; const GOLPE_MUS_MS=380;
+let MUS_TRAS_GOLPE=null; const GOLPE_MUS_MS=380;
 /* tras una burbuja, la línea siguiente arranca con el cuadro escondido; la prueba presentada espera el golpe en la mesa */
 let CAJA_ESPERA=false, TRAS_BURBUJA=false, EV_PEND=null, EV_PEND_T=null;
 function muestraEvPend(){ clearTimeout(EV_PEND_T); if(EV_PEND){ const id=EV_PEND; EV_PEND=null; showEvBox(id,5); } }
@@ -290,12 +278,13 @@ function muestraEvPend(){ clearTimeout(EV_PEND_T); if(EV_PEND){ const id=EV_PEND
 function sacudeTestigo(lines){ let hecho=false;
   return (lines||[]).map(l=>{ if(hecho || !l || l.cmd || !l.who || l.who==="ines" || l.who==="jueza" || l.who===FISCAL || l.voz || l.phone || l.anim) return l;
     hecho=true; return Object.assign({},l,{sacudon:true}); }); }
-function sueltaMusica(){clearTimeout(MUS_GOLPE_T);MUS_GOLPE_T=null;if(MUS_TRAS_GOLPE){const f=MUS_TRAS_GOLPE;MUS_TRAS_GOLPE=null;f();}}
+function sueltaMusica(){ if(MUS_TRAS_GOLPE){ const f=MUS_TRAS_GOLPE; MUS_TRAS_GOLPE=null; f(); } }
 /* voz grabada de Justo para la burbuja: «¡Protesto!» o «¡Un momento!»; si falla, vuelve el sonido de siempre */
 function vozJusto(kind){
   const f = typeof SFX_FILES!=="undefined" && SFX_FILES[kind==="momento"?"justoHold":(kind==="tomaya"||kind==="mire")?"justoTake":"justoObj"];
   if(!f || muted) return !!f;
-  playEffect(f,1,()=>kind==="momento"?SFX.hold():SFX.objection());return true;
+  try{ const a=new Audio(f); a.volume=1; a.addEventListener("error",()=>{ kind==="momento"?SFX.hold():SFX.objection(); }); a.play().catch(()=>{}); return true; }
+  catch(e){ return false; }
 }
 /* el cuadro de texto entra deslizándose desde abajo (como en la consola tras una objeción) */
 function subeCuadro(){ const bx=$("box"); bx.classList.remove("sube"); void bx.offsetWidth; bx.classList.add("sube");
@@ -629,7 +618,7 @@ function logoCard(img,t2,done,vs){
   o.innerHTML=`<div class="lg ${lineas}"><img class="h1" src="${img}" alt=""><img class="h2" src="${img}" alt=""><div class="brillo" style="-webkit-mask-image:url(${img});mask-image:url(${img})"></div></div>`+
     (t2?`<div class="sub"><span></span></div>`:"");
   o.style.display="block"; $("topS").classList.add("carta"); mode="loc"; renderControls();
-  music(null,true); SFX.testimony();                                   // silencio: solo el sonido del letrero
+  music(null); SFX.testimony();                                   // silencio: solo el sonido del letrero
   const sp=o.querySelector(".sub span"), txt=t2?"– "+t2+" –":""; let k=0;
   const tip=setInterval(()=>{ if(!sp||k>=txt.length){ clearInterval(tip); return; } sp.textContent=txt.slice(0,++k); }, 40);
   let v=null;
@@ -671,7 +660,7 @@ function verdict(text, good, done){
 
 /* contrainterrogatorio */
 function showStatement(){
-  cancelTyping();typeText.vel=T.letra;vuelveMusica();
+  vuelveMusica();
   mode="cross";
   const s=X.list[X.idx];
   const W=X.def.who||"testigo";
@@ -682,7 +671,7 @@ function showStatement(){
 }
 /* interrogatorio directo: la fiscalía pregunta, la defensa puede objetar */
 function showQuestion(){
-  cancelTyping();typeText.vel=T.letra;vuelveMusica();
+  vuelveMusica();
   const q=X.dir.questions[X.qi];
   if(!q){ const done=X.done; const end=X.dir.end||[]; X=null; play(end, done); return; }
   mode="direct";
@@ -706,7 +695,7 @@ function letPass(){
 }
 function objectQuestion(){
   if(busy) return;
-  if(typing)cancelTyping();
+  if(typing) typeText.finish();
   const q=X.dir.questions[X.qi];
   play([{who:"ines",bubble:"objecion",pose:"point",anim:"slam",text:"¡Objeción, Su Señoría!"},
         {who:"jueza",mood:"think",text:"¿Con qué fundamento, abogado?"}], ()=>{
@@ -1140,16 +1129,12 @@ function cercaFrame(ref){
 /* Precarga: al elegir el caso se bajan de una vez las hojas de sus personajes (antes se bajaban recién cuando
    el personaje aparecía y tardaba en verse). Primero las del juicio, luego las de cerca y las chicas. */
 function precargarHojas(){
-  const jobs=[],ws=Object.keys(CHARS),ready=im=>{if(im?.decode)jobs.push(im.decode().catch(()=>{}));};
-  const pide=(tabla,dic,clave,src)=>ws.forEach(w=>{if(!tabla?.[w])return;if(!dic[clave(w)]){const im=dic[clave(w)]=new Image();im.src=src(w);}ready(dic[clave(w)]);});
+  const ws=Object.keys(CHARS), pide=(tabla,dic,clave,src)=>ws.forEach(w=>{ if(tabla&&tabla[w]&&!dic[clave(w)]){ const im=dic[clave(w)]=new Image(); im.src=src(w); if(im.decode) im.decode().catch(()=>{}); } });
   if(typeof JUICIO_ATLAS!=="undefined") pide(JUICIO_ATLAS,CHO,w=>"juicio/"+w,w=>"assets/juicio/"+w+".webp"+VER_GRANDE);
   if(typeof CERCA_ATLAS!=="undefined") pide(CERCA_ATLAS,CHO,w=>"cerca/"+w,w=>"assets/cerca/"+w+".webp"+VER_GRANDE);
   ["fondo","publico","jueza","delante"].forEach(n=>salaImg("assets/hd/sala/"+n+".png"+SALA_V.capa));   // vista general del juzgado
   Object.keys(SALA_FIG).forEach(w=>{ salaImg("assets/hd/sala/fig-"+w+".png"+SALA_V.fig); if(SALA_FIG[w][2]) salaImg("assets/hd/sala/fig-"+w+"-brazo.png"+SALA_V.brazo); });
   if(!HD && typeof PEQ_ATLAS!=="undefined") pide(PEQ_ATLAS,ATL,w=>"p/"+w,w=>"assets/personajes/atlas/"+w+".webp"+VER_PEQ);
-  if(HD&&typeof HD_ATLAS!=="undefined")pide(HD_ATLAS,ATL,w=>"h/"+w,w=>"assets/hd/atlas/"+w+".png");
-  ["defensa","fiscalia","estrado","juez","lobby"].forEach(pos=>{ready(scnImg("bg",pos));ready(scnImg("desk",pos));});
-  return Promise.allSettled(jobs);
 }
 function fkey(who,mood,pose,m,b){ const a=artFor(who,mood,pose,m,b); if(cercaDe(who,a)) return who+"|cerca|"+CERCA+"|"+a; return a ? who+"|art|"+a : [who,mood,pose,G.nocap,m,b].join("|"); }
 function getFrame(who,mood,pose,m,b,cb){
@@ -1185,7 +1170,7 @@ function renderSprite(){
   if(!cur.pose){
     const kind=blink?"blink":talk&&typing&&canTalk?"talk":"idle";
     const clip=ACTA.getClip(cur.who,kind+":"+cur.mood);
-    if(clip&&paintActaFrame(cur.who,ACTA.sample(clip,typing&&kind==="idle"?0:performance.now()-(blink?blinkStart:idleStart)).frame))return;
+    if(clip&&paintActaFrame(cur.who,ACTA.sample(clip,typing&&kind==="idle"?0:Date.now()-(blink?blinkStart:idleStart)).frame))return;
     if(typing&&kind==="idle"){const speech=ACTA.getClip(cur.who,"talk:"+cur.mood);if(speech&&paintActaFrame(cur.who,speech.frames[0]))return;}
   }
   getFrame(cur.who,cur.mood,cur.pose,talk,blink,(data,key)=>{
@@ -1225,22 +1210,22 @@ function paintActaFrame(who,f){
   $("sprite").dataset.cerca=cc?(CERCA==="cerca"?"1":"2"):"";
   c.clearRect(0,0,256,192);c.drawImage(im,0,0,256,192);return true;
 }
-let seqTimer=null,seqOn=false,seqUntil=0,idleStart=performance.now(),blinkStart=0;
-function stopSeq(){if(seqTimer!==null)cancelAnimationFrame(seqTimer);seqTimer=null;seqOn=false;seqUntil=0;}
+let seqTimer=null,seqOn=false,seqUntil=0,idleStart=Date.now(),blinkStart=0;
+function stopSeq(){clearInterval(seqTimer);seqTimer=null;seqOn=false;seqUntil=0;}
 function playSeq(who,frames,ms){
   stopSeq();if(!frames.length){renderSprite();return;}
   playActaClip(who,ACTA.normalizeClip({frames,frameDuration:ms}));
 }
 function playActaClip(who,clip){
-  stopSeq();const start=performance.now();let last=-1;
+  stopSeq();const start=Date.now();let last=-1;
   seqOn=true;seqUntil=start+clip.length*clip.loops;
-  const draw=now=>{
-    const state=ACTA.sample(clip,now-start);
+  const draw=()=>{
+    const state=ACTA.sample(clip,Date.now()-start);
     if(state.ended){stopSeq();renderSprite();return;}
     const key=state.cycle*clip.frames.length+state.index;
     if(key!==last&&paintActaFrame(who,state.frame)){last=key;if(state.frame.sound&&typeof SFX[state.frame.sound]==="function")SFX[state.frame.sound]();}
-    seqTimer=requestAnimationFrame(draw);
-  };draw(start);
+  };
+  draw();seqTimer=setInterval(draw,16);
 }
 const ULTIMA_POSE={};   // última pose de cada personaje en la escena (se borra al pasar a negro o a una cinemática)
 function drawSprite(who,mood,pose){
@@ -1257,7 +1242,7 @@ function drawSprite(who,mood,pose){
   }
   if(!cur||cur.who!==who){ c.clearRect(0,0,256,192);          // entra un personaje nuevo: fundido (salvo corte de cámara)
     const cv=$("spr"); cv.classList.remove("fadein"); void cv.offsetWidth; if(!drawSprite.corte) cv.classList.add("fadein"); }
-  cur={who,mood:mood||"normal",pose:pose||""}; talk=0; blink=0; idleStart=performance.now();
+  cur={who,mood:mood||"normal",pose:pose||""}; talk=0; blink=0; idleStart=Date.now();
   if(seq && !drawSprite.sinAnim) playSeq(who,seq[0],seq[1]); else { stopSeq(); renderSprite(); }
   getFrame(who,cur.mood,cur.pose,1,0); getFrame(who,cur.mood,cur.pose,0,1);
 }
@@ -1267,31 +1252,21 @@ Object.keys(AMAP).forEach(who=>Object.keys(AMAP[who]).forEach(k=>{
   if(k.startsWith("pose:")){ getFrame(who,"normal",k.slice(5),0,0); getFrame(who,"normal",k.slice(5),1,0); }
   else { getFrame(who,k,"",0,0); getFrame(who,k,"",1,0); getFrame(who,k,"",0,1); }
 }));
-setInterval(()=>{ if(!cur||blink||seqOn) return; blink=1;blinkStart=performance.now();renderSprite();const clip=!cur.pose&&ACTA.getClip(cur.who,"blink:"+cur.mood);setTimeout(()=>{blink=0;renderSprite();},clip&&Number.isFinite(clip.loops)?clip.length*clip.loops:140); },3400);
-let lastIdlePaint=0;function idlePaint(now){if(now-lastIdlePaint>=40){lastIdlePaint=now;if(cur&&!seqOn&&!cur.pose){const kind=blink?"blink":talk&&typing&&canTalk?"talk":"idle";if((!typing||talk||blink)&&ACTA.getClip(cur.who,kind+":"+cur.mood))renderSprite();}}requestAnimationFrame(idlePaint);}requestAnimationFrame(idlePaint);
+setInterval(()=>{ if(!cur||blink||seqOn) return; blink=1;blinkStart=Date.now();renderSprite();const clip=!cur.pose&&ACTA.getClip(cur.who,"blink:"+cur.mood);setTimeout(()=>{blink=0;renderSprite();},clip&&Number.isFinite(clip.loops)?clip.length*clip.loops:140); },3400);
+setInterval(()=>{if(cur&&!seqOn&&!cur.pose){const kind=blink?"blink":talk&&typing&&canTalk?"talk":"idle";if((!typing||talk||blink)&&ACTA.getClip(cur.who,kind+":"+cur.mood))renderSprite();}},40);
 
 /* entradas */
 $("box").onclick=()=>{ if(mode==="dialog"){ verdict.clear&&$("verdict").style.display==="flex"&&!busy&&verdict.clear(); advance(); } else if(mode==="cross"||mode==="direct"){ if(typing) typeText.finish(); else if(typeText.pending&&!busy) typeText.pending(); } };
 $("recBtn").onclick=()=>{ if(busy) return; if(mode==="cross") openRecord("pruebas"); else if(mode==="present") openRecord(X.prompt.tab,X.prompt.prompt); else openRecord(); };
-$("muteBtn").onclick=()=>{ muted=!muted; if(master) master.gain.value=muted?0:.8; musicEls.forEach(m=>m.muted=muted);if(muted)stopEffects(); $("muteBtn").textContent=muted?"🔇":"🔊"; };
+$("muteBtn").onclick=()=>{ muted=!muted; if(master) master.gain.value=muted?0:.8; musicEls.forEach(m=>m.muted=muted); $("muteBtn").textContent=muted?"🔇":"🔊"; };
 document.addEventListener("keydown",e=>{
   if($("modal").style.display==="flex"){ if(e.key==="Escape"&&mode!=="present") closeRecord(); return; }
   if(e.key===" "||e.key==="Enter"){ e.preventDefault(); $("box").onclick(); }
   if(mode==="cross"){ if(e.key==="ArrowLeft") move(-1); if(e.key==="ArrowRight") move(1); }
 });
 $("saveBtn").onclick=()=>{ if($("title").style.display==="none") saveGame(true); };
-let caseReady=Promise.resolve(),starting=false;
-async function startPrepared(done){
-  if(starting)return;starting=true;
-  const current=CASO_ID,buttons=[...document.querySelectorAll("#title button")],states=buttons.map(b=>b.disabled);
-  buttons.forEach(b=>b.disabled=true);
-  const b=$("startBtn"),label=b.textContent;b.textContent="Preparando recursos…";
-  let deadline;try{await Promise.race([Promise.allSettled([primeAudio(),caseReady]),new Promise(resolve=>deadline=setTimeout(resolve,2500))]);}
-  finally{clearTimeout(deadline);buttons.forEach((el,i)=>el.disabled=states[i]);b.textContent=label;starting=false;}
-  if(current!==CASO_ID)return;$("title").style.display="none";done();
-}
-$("contBtn").onclick=()=>startPrepared(continueGame);
-$("startBtn").onclick=()=>startPrepared(()=>{resetGame();run();});
+$("contBtn").onclick=()=>{ initAudio(); unlockMusic(); if(AC&&AC.state==="suspended") AC.resume(); $("title").style.display="none"; continueGame(); };
+$("startBtn").onclick=()=>{ initAudio(); unlockMusic(); if(AC&&AC.state==="suspended") AC.resume(); $("title").style.display="none"; resetGame(); run(); };
 /* portada: elegir caso */
 function selectCase(id){
   const c=useCase(id); SAVEKEY="actacero_"+CASO_ID+"_v"+(c.guardado||1);   // guardado: sube cuando el guion cambia de forma
@@ -1299,7 +1274,7 @@ function selectCase(id){
   $("contBtn").style.display=loadSave()?"":"none";
   document.querySelectorAll("#casoSel button").forEach(b=>b.classList.toggle("on",b.dataset.c===CASO_ID));
   SCRIPT.forEach(s=>{ if(s.cmd==="cine"){ if(s.img) new Image().src=hdSrc(s.img); (s.anims||[]).forEach(a=>new Image().src=hdSrc(a.src)); } });   // precarga de la cinemática
-  caseReady=precargarHojas();
+  precargarHojas();
   try{ localStorage.setItem("actacero_caso",CASO_ID); }catch(e){}
   resetGame();
 }
