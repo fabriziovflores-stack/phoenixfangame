@@ -131,9 +131,13 @@ function fadeOut(e){
 let MUS_VUELVE=null;                                // canción cortada por un «¡Protesto!» de Justo (engine.js, vuelveMusica)
 function music(name, corte){                       // corte=true: se detiene en seco (protestas, revelaciones); si no, fundido
   if(name) MUS_VUELVE=null;
-  if(curTrack===name) return;
+  // Un corte explícito debe detener también la pista anterior si aún se está apagando.
+  if(curTrack===name && !(corte&&!name)) return;
   if(musTimer){ clearInterval(musTimer); musTimer=null; }
-  if(musicFile && !musicEl.paused && !corte) fadeOut(musicEl); else { clearInterval(musicEl._fade); musicEl.pause(); }     // la canción que termina se apaga con un fundido
+  if(corte){
+    musicEls.forEach(e=>{ clearInterval(e._fade); e._fade=null; e.pause(); e.volume=MUSIC_VOL; });
+  }else if(musicFile && !musicEl.paused) fadeOut(musicEl);
+  else { clearInterval(musicEl._fade); musicEl._fade=null; musicEl.pause(); }
   musicFile=null;
   curTrack=name; if(!name||!AC) return;
   const file=(typeof LOCALMUS!=="undefined" && LOCALMUS[name]) || (typeof MUSIC_GAME!=="undefined" && MUSIC_GAME[name]) || (MUSICA_LOCAL && MUSIC_FILES[name]);   // música elegida por el jugador, o en archivo
