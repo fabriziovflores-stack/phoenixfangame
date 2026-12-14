@@ -120,7 +120,7 @@ ACTA.registerCase("caso4", {
     "autopsia": {
       "id": "autopsia",
       "name": "Autopsia",
-      "desc": "Ismael Salinas. Muerte entre 18:30 y 19:10. Una lesión contundente en la cabeza. Peritaje del objeto pendiente.",
+      "desc": "Ismael Salinas. Muerte entre 18:30 y 19:10. Lesión craneal única, incapacitante desde el impacto según el informe. No habría podido conversar después. Objeto pendiente de identificar.",
       "icon": "📄",
       "tipo": "Prueba",
       "origen": "Carpeta de investigación"
@@ -6393,6 +6393,10 @@ ACTA.registerCase("caso4", {
       "text": "Pedí la copia completa del video del pasillo."
     },
     {
+      "who": "fiscal",
+      "text": "Y también los registros de edición y emisión de la radio."
+    },
+    {
       "who": "ines",
       "text": "¿Incluye la ventanilla?"
     },
@@ -6604,6 +6608,15 @@ ACTA.registerCase("caso4", {
           "bubble": "tomaya",
           "pose": "point",
           "show": "f41"
+        },
+        {
+          "who": "ines",
+          "text": "Según la autopsia, la lesión le habría impedido conversar desde el momento del impacto.",
+          "show": "autopsia"
+        },
+        {
+          "who": "ines",
+          "text": "Y a las seis cuarenta y uno recibió el café y habló con Eliana."
         },
         {
           "who": "fiscal",
@@ -6958,7 +6971,7 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "ines",
-      "text": "¡A las siete no escuchamos a Ismael! ¡Escuchamos la coartada de este hombre!",
+      "text": "¡Señor Cifuentes, usted sabía que Ismael no iba a volver a hablar!",
       "bubble": "objecion",
       "pose": "point",
       "anim": "slam"
