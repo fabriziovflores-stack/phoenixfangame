@@ -1,4 +1,4 @@
-/* ACTA CERO: El robo de la firma. Desarrollo experimental. */
+/* ACTA CERO: El robo de la firma. Caso completo experimental. */
 ACTA.registerCase("caso4", {
   "titulo": "El robo de la firma",
   "numero": 4,
@@ -144,7 +144,7 @@ ACTA.registerCase("caso4", {
     "recibo": {
       "id": "recibo",
       "name": "Recibo 014",
-      "desc": "8/08, 14:25. Recibido por Basilio Sello: vidrio 60 × 40 cm. Bastidor permanece en sala.",
+      "desc": "8/08, 14:25. Recibido en oficina por Basilio Sello: vidrio 60 × 40 cm. Bastidor permanece en sala.",
       "icon": "📄",
       "tipo": "Prueba",
       "origen": "Investigación"
@@ -169,7 +169,7 @@ ACTA.registerCase("caso4", {
     "comparacion": {
       "id": "comparacion",
       "name": "Informe comparativo",
-      "desc": "Coinciden fibras, grietas y reparación del reverso con registro 3/05. Es el mismo soporte pictórico; no hay sustitución ni raspado.",
+      "desc": "Coinciden fibras, grietas y reparación del reverso con registro 3/05. Mismo soporte, sin indicios de sustitución ni raspado.",
       "icon": "📄",
       "tipo": "Prueba",
       "origen": "Investigación"
@@ -201,7 +201,7 @@ ACTA.registerCase("caso4", {
     "devolucion": {
       "id": "devolucion",
       "name": "Condiciones de venta",
-      "desc": "Si la atribución certificada es incorrecta, se restituye el anticipo. Un mero deterioro posterior no activa esa cláusula.",
+      "desc": "Si la firma garantizada no está en la superficie pictórica, se restituye el anticipo. El deterioro posterior no activa esa cláusula.",
       "icon": "📄",
       "tipo": "Prueba",
       "origen": "Investigación"
@@ -273,55 +273,904 @@ ACTA.registerCase("caso4", {
     [
       {
         "who": "ines",
-        "text": "¡Esta prueba contradice su declaración!",
-        "bubble": "objecion",
-        "pose": "point",
-        "anim": "slam"
-      },
-      {
-        "who": "jueza",
-        "text": "¿Qué parte de la declaración?"
-      },
-      {
-        "who": "ines",
-        "text": "La parte que..."
-      },
-      {
-        "who": "fiscal",
-        "text": "Puede tomarse un momento. La prueba no se va a mover."
-      },
-      {
-        "who": "jueza",
-        "text": "Objeción infundada.",
-        "damage": true,
-        "mood": "disappoint"
-      }
-    ],
-    [
-      {
-        "who": "ines",
-        "text": "¡Su Señoría, mire esto!",
+        "text": "¡Hay una contradicción!",
         "bubble": "objecion",
         "pose": "point"
       },
       {
         "who": "jueza",
-        "text": "Ya la vimos, abogado. ¿Qué demuestra?"
+        "text": "¿En qué parte, abogado?"
       },
       {
         "who": "ines",
-        "text": "(Nada sobre lo que acaba de decir. Genial.)",
-        "mood": "sweat"
+        "text": "..."
+      },
+      {
+        "who": "fiscal",
+        "text": "La prueba no dice eso."
       },
       {
         "who": "jueza",
-        "text": "Se lo descuento a la defensa.",
-        "damage": true,
-        "mood": "disappoint"
+        "text": "Objeción infundada.",
+        "damage": true
+      }
+    ],
+    [
+      {
+        "who": "ines",
+        "text": "¡Mire esta prueba!",
+        "bubble": "tomaya"
+      },
+      {
+        "who": "jueza",
+        "text": "La estoy mirando."
+      },
+      {
+        "who": "jueza",
+        "text": "No contradice esa declaración.",
+        "damage": true
+      },
+      {
+        "who": "ines",
+        "text": "(Tengo que comparar lo que dice, no lo que me gustaría que dijera.)"
       }
     ]
   ],
-  "CROSS": {},
+  "CROSS": {
+    "salida": {
+      "who": "celia",
+      "title": "Lo que se llevó la enmarcadora",
+      "music": "interrogatorio",
+      "loopHint": [
+        {
+          "who": "ines",
+          "text": "(¿Qué documentos tenemos del encargo de Mara?)"
+        }
+      ],
+      "statements": [
+        {
+          "id": "a",
+          "text": "Yo había comprado la Escalera azul. ¡Un Lira!",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿La compró inmediatamente?"
+            },
+            {
+              "who": "celia",
+              "text": "¡No! Me tomé veintidós minutos."
+            },
+            {
+              "who": "jueza",
+              "text": "Eso es bastante preciso."
+            },
+            {
+              "who": "celia",
+              "text": "Lo anoté en mi agenda."
+            },
+            {
+              "who": "ines",
+              "text": "¿Por qué?"
+            },
+            {
+              "who": "celia",
+              "text": "Mi marido dijo que no pasáramos de las dos."
+            },
+            {
+              "who": "ines",
+              "text": "(El matrimonio también tiene plazos procesales.)"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "text": "Vi a la muchacha trabajando delante del lote seis.",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿Qué hacía exactamente?"
+            },
+            {
+              "who": "celia",
+              "text": "Estaba agachada. Tenía un marco en las manos."
+            },
+            {
+              "who": "ines",
+              "text": "¿Y la pintura?"
+            },
+            {
+              "who": "celia",
+              "text": "No podía ver detrás de ella."
+            },
+            {
+              "who": "ines",
+              "text": "¿Le preguntó qué hacía?"
+            },
+            {
+              "who": "celia",
+              "text": "No. Si estoy pagando, espero que la persona sepa lo que está haciendo."
+            },
+            {
+              "who": "ines",
+              "text": "Entiendo."
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "text": "Salió de la sala con un marco envuelto. ¡Era del porte de mi cuadro!",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿Pudo ver la pintura?"
+            },
+            {
+              "who": "celia",
+              "text": "¡Estaba envuelto!"
+            },
+            {
+              "who": "ines",
+              "text": "Entonces, ¿qué pudo ver?"
+            },
+            {
+              "who": "celia",
+              "text": "Que era del mismo porte. Lo llevaba con las dos manos."
+            },
+            {
+              "who": "ines",
+              "text": "¿La vio salir del edificio?"
+            },
+            {
+              "who": "celia",
+              "text": "No. Se fue por el pasillo de las oficinas."
+            },
+            {
+              "who": "ines",
+              "text": "¿Hacia la oficina de Basilio?"
+            },
+            {
+              "who": "celia",
+              "text": "Supongo. Yo me quedé mirando la pared."
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "text": "¡La galería no había autorizado que sacara absolutamente nada!",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿Cómo lo sabe?"
+            },
+            {
+              "who": "celia",
+              "text": "¡El señor Sello me dijo que nadie debía tocar mi pintura!"
+            },
+            {
+              "who": "ines",
+              "text": "¿Le mostró la orden de trabajo?"
+            },
+            {
+              "who": "celia",
+              "text": "¿Qué orden?"
+            },
+            {
+              "who": "ines",
+              "text": "(Creo que le falta un documento.)"
+            }
+          ],
+          "contra": "orden",
+          "contraLines": [
+            {
+              "who": "ines",
+              "text": "¡Había una autorización por escrito!",
+              "bubble": "objecion",
+              "pose": "point",
+              "anim": "slam",
+              "show": "orden"
+            },
+            {
+              "who": "celia",
+              "text": "¿Por escrito?"
+            },
+            {
+              "who": "ines",
+              "text": "«Retirar vidrio para conservación. No desmontar bastidor»."
+            },
+            {
+              "who": "ines",
+              "text": "Firmada por Basilio Sello."
+            },
+            {
+              "who": "jueza",
+              "text": "¿La acusada trabajaba por encargo de la galería?"
+            },
+            {
+              "who": "ines",
+              "text": "Sí."
+            },
+            {
+              "who": "celia",
+              "text": "Pero el tamaño era exactamente el de mi cuadro."
+            },
+            {
+              "who": "ines",
+              "text": "También el del vidrio que entregó en la oficina a las catorce veinticinco.",
+              "show": "recibo"
+            },
+            {
+              "who": "celia",
+              "text": "..."
+            },
+            {
+              "who": "celia",
+              "text": "¿Me está diciendo que vi un vidrio?"
+            },
+            {
+              "who": "ines",
+              "text": "Digo que su descripción es compatible con el vidrio que entregó."
+            },
+            {
+              "who": "fiscal",
+              "text": "La testigo no vio qué había dentro del paquete. Concedido."
+            },
+            {
+              "who": "fiscal",
+              "text": "Pero el encargo autorizado no demuestra que no se sustituyera la pintura.",
+              "bubble": "objecion",
+              "pose": "point"
+            },
+            {
+              "who": "ines",
+              "text": "..."
+            },
+            {
+              "who": "fiscal",
+              "text": "En la sala quedó una obra sin firma. Tendremos que explicar eso."
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "text": "Cuando volví a mirar, había una escalera sin firma. ¡No era la mía!",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿Tenía otro color?"
+            },
+            {
+              "who": "celia",
+              "text": "No."
+            },
+            {
+              "who": "ines",
+              "text": "¿Otra medida?"
+            },
+            {
+              "who": "celia",
+              "text": "No."
+            },
+            {
+              "who": "ines",
+              "text": "¿Otra escalera?"
+            },
+            {
+              "who": "celia",
+              "text": "¡No!"
+            },
+            {
+              "who": "jueza",
+              "text": "¿Entonces qué era distinto?"
+            },
+            {
+              "who": "celia",
+              "text": "¡La firma, señora jueza!"
+            },
+            {
+              "who": "ines",
+              "text": "(La firma vuelve a ser toda la diferencia.)"
+            }
+          ]
+        }
+      ]
+    },
+    "original": {
+      "who": "basilio",
+      "title": "El original y la copia",
+      "music": "interrogatorio",
+      "loopHint": [
+        {
+          "who": "ines",
+          "text": "(¿Qué comprobación hizo para saber que no era el mismo cuadro?)"
+        }
+      ],
+      "statements": [
+        {
+          "id": "a",
+          "text": "El lote seis era una pieza excepcional de Aurelio Lira.",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿La había mostrado antes?"
+            },
+            {
+              "who": "basilio",
+              "text": "Solo a clientes seleccionados."
+            },
+            {
+              "who": "jueza",
+              "text": "¿Qué significa seleccionados?"
+            },
+            {
+              "who": "basilio",
+              "text": "Personas que saben apreciar una obra."
+            },
+            {
+              "who": "ines",
+              "text": "..."
+            },
+            {
+              "who": "jueza",
+              "text": "¿Y que pueden pagarla?"
+            },
+            {
+              "who": "basilio",
+              "text": "También."
+            },
+            {
+              "who": "ines",
+              "text": "(Me habrían dejado fuera por las dos razones.)"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "text": "La firma estaba en la esquina de la obra, a plena vista.",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿En qué material se encontraba?"
+            },
+            {
+              "who": "basilio",
+              "text": "Abajo a la derecha."
+            },
+            {
+              "who": "ines",
+              "text": "Le pregunté por el material."
+            },
+            {
+              "who": "basilio",
+              "text": "Abogado, se veía perfectamente."
+            },
+            {
+              "who": "fiscal",
+              "text": "Testigo. Conteste si lo recuerda."
+            },
+            {
+              "who": "basilio",
+              "text": "En la obra enmarcada. Eso fue lo que vi."
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "text": "La acusada era la única que había manipulado el lote esa tarde.",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿Y por la mañana?"
+            },
+            {
+              "who": "basilio",
+              "text": "Ella también trabajó en la galería."
+            },
+            {
+              "who": "ines",
+              "text": "¿Había más gente?"
+            },
+            {
+              "who": "basilio",
+              "text": "Los fotógrafos. Los compradores."
+            },
+            {
+              "who": "ines",
+              "text": "¿Podían tocar las obras?"
+            },
+            {
+              "who": "basilio",
+              "text": "¡Por supuesto que no!"
+            },
+            {
+              "who": "ines",
+              "text": "(Me acuerdo de ese sillón.)"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "text": "Al ver la obra sin firma, supe que era otra. La reconocí de inmediato.",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿Comparó el reverso de los bastidores?"
+            },
+            {
+              "who": "basilio",
+              "text": "No."
+            },
+            {
+              "who": "ines",
+              "text": "¿Examinó las fibras?"
+            },
+            {
+              "who": "basilio",
+              "text": "No hacía falta."
+            },
+            {
+              "who": "ines",
+              "text": "¿Comparó las grietas de la pintura?"
+            },
+            {
+              "who": "basilio",
+              "text": "¡La firma había desaparecido!"
+            },
+            {
+              "who": "ines",
+              "text": "Señor Sello. ¿Hizo alguna comprobación física de que se trataba de otro cuadro?"
+            },
+            {
+              "who": "basilio",
+              "text": "..."
+            },
+            {
+              "who": "basilio",
+              "text": "No."
+            },
+            {
+              "who": "jueza",
+              "text": "Entonces tenemos una interpretación de lo que vio, no una identificación material."
+            },
+            {
+              "who": "fiscal",
+              "text": "Solicitaré la comparación con el registro anterior."
+            }
+          ],
+          "ends": true
+        },
+        {
+          "id": "e",
+          "text": "Por eso denuncié que el original había sido robado.",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿Dónde está el vidrio que recibió de Mara?"
+            },
+            {
+              "who": "basilio",
+              "text": "En el depósito. Estará con los otros vidrios."
+            },
+            {
+              "who": "ines",
+              "text": "¿Lo revisó?"
+            },
+            {
+              "who": "basilio",
+              "text": "No me dedico a conservar vidrios."
+            },
+            {
+              "who": "ines",
+              "text": "(Tampoco parece dedicarse a conservar cuadros.)"
+            }
+          ]
+        }
+      ]
+    },
+    "firma": {
+      "who": "basilio",
+      "title": "Una firma que no se puede confundir",
+      "music": "interrogatorio",
+      "loopHint": [
+        {
+          "who": "ines",
+          "text": "(¿Tenemos alguna imagen que muestre esa inscripción sin la escalera?)"
+        }
+      ],
+      "statements": [
+        {
+          "id": "a",
+          "text": "Acepto que el soporte pictórico no fue cambiado.",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿Acepta el informe de Irene?"
+            },
+            {
+              "who": "basilio",
+              "text": "Sí. Es una buena profesional."
+            },
+            {
+              "who": "ines",
+              "text": "Entonces no había otra pintura en la pared."
+            },
+            {
+              "who": "basilio",
+              "text": "La tela puede ser la misma. Lo que falta es la firma."
+            },
+            {
+              "who": "jueza",
+              "text": "Bien. Hemos pasado de una posible sustracción a un posible daño."
+            },
+            {
+              "who": "fiscal",
+              "text": "Debemos establecer si ese daño existió."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "text": "La inscripción A. Lira solo podía verse sobre la Escalera azul.",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿No podía aparecer en otra imagen?"
+            },
+            {
+              "who": "basilio",
+              "text": "¡Era la firma de la pintura!"
+            },
+            {
+              "who": "ines",
+              "text": "¿La vio sin el vidrio?"
+            },
+            {
+              "who": "basilio",
+              "text": "No hacía falta quitarlo para verla."
+            },
+            {
+              "who": "ines",
+              "text": "Eso es lo que estamos discutiendo."
+            },
+            {
+              "who": "basilio",
+              "text": "¡Un cuadro no cambia de autor porque se le quite el marco!"
+            }
+          ],
+          "contra": "prueba",
+          "contraLines": [
+            {
+              "who": "ines",
+              "text": "¡Veamos esta otra imagen!",
+              "bubble": "objecion",
+              "pose": "point",
+              "anim": "slam",
+              "show": "prueba"
+            },
+            {
+              "who": "jueza",
+              "text": "¿Es una fotografía?"
+            },
+            {
+              "who": "chayo",
+              "text": "Sí. La saqué yo.",
+              "pos": "defensa"
+            },
+            {
+              "who": "basilio",
+              "text": "¿Qué tiene que ver con Lira?"
+            },
+            {
+              "who": "ines",
+              "text": "Observe la esquina inferior."
+            },
+            {
+              "who": "basilio",
+              "text": "..."
+            },
+            {
+              "who": "jueza",
+              "text": "¡También dice A. Lira!"
+            },
+            {
+              "who": "ines",
+              "text": "Exactamente."
+            },
+            {
+              "who": "jueza",
+              "text": "¿La fotógrafa es pariente del pintor?"
+            },
+            {
+              "who": "chayo",
+              "text": "No, Su Señoría.",
+              "pos": "defensa"
+            },
+            {
+              "who": "chayo",
+              "text": "Y la foto la saqué el mes pasado.",
+              "pos": "defensa"
+            },
+            {
+              "who": "fiscal",
+              "text": "Aurelio Lira murió hace veinte años."
+            },
+            {
+              "who": "ines",
+              "text": "¡Entonces no pudo firmarla!"
+            },
+            {
+              "who": "basilio",
+              "text": "..."
+            },
+            {
+              "who": "jueza",
+              "text": "¿Cómo aparece la misma inscripción en dos imágenes distintas?"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "text": "No vi que se utilizara ese vidrio para mostrar otra obra.",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿Estuvo presente durante todas las fotos?"
+            },
+            {
+              "who": "basilio",
+              "text": "Yo supervisé el trabajo."
+            },
+            {
+              "who": "ines",
+              "text": "¿También las pruebas de reflejo?"
+            },
+            {
+              "who": "basilio",
+              "text": "¿Las qué?"
+            },
+            {
+              "who": "ines",
+              "text": "(Chayo me explicó que había hecho pruebas antes de fotografiar los lotes.)"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "text": "La firma desapareció porque Mara manipuló la pintura.",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿Vio que tocara la superficie pintada?"
+            },
+            {
+              "who": "basilio",
+              "text": "No."
+            },
+            {
+              "who": "ines",
+              "text": "¿Encontró alguna señal de raspado?"
+            },
+            {
+              "who": "basilio",
+              "text": "La firma ya no estaba."
+            },
+            {
+              "who": "fiscal",
+              "text": "Eso es una observación. No demuestra cómo desapareció."
+            }
+          ]
+        }
+      ]
+    },
+    "sello": {
+      "who": "basilio",
+      "title": "Una equivocación de buena fe",
+      "music": "interrogatorio",
+      "loopHint": [
+        {
+          "who": "ines",
+          "text": "(¿Qué sabía el vendedor antes de emitir su certificado?)"
+        }
+      ],
+      "statements": [
+        {
+          "id": "a",
+          "text": "Jamás habría certificado una obra sin estar seguro.",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿Qué significa certificar para usted?"
+            },
+            {
+              "who": "basilio",
+              "text": "Dar mi palabra profesional."
+            },
+            {
+              "who": "jueza",
+              "text": "¿Por escrito?"
+            },
+            {
+              "who": "basilio",
+              "text": "Evidentemente."
+            },
+            {
+              "who": "ines",
+              "text": "¿Y si resulta equivocada?"
+            },
+            {
+              "who": "basilio",
+              "text": "Todo profesional puede equivocarse."
+            },
+            {
+              "who": "fiscal",
+              "text": "Por eso hay condiciones en el contrato."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "text": "Antes de la venta nadie me advirtió dónde estaba la inscripción.",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿Recibió algún informe de conservación?"
+            },
+            {
+              "who": "basilio",
+              "text": "De Irene, sí."
+            },
+            {
+              "who": "ines",
+              "text": "¿Lo leyó?"
+            },
+            {
+              "who": "basilio",
+              "text": "Naturalmente."
+            },
+            {
+              "who": "ines",
+              "text": "¿La conservadora habló de la inscripción?"
+            },
+            {
+              "who": "basilio",
+              "text": "No lo recuerdo."
+            }
+          ],
+          "contra": "informe",
+          "contraLines": [
+            {
+              "who": "ines",
+              "text": "¡Usted recibió esta advertencia en mayo!",
+              "bubble": "objecion",
+              "pose": "point",
+              "anim": "slam",
+              "show": "informe"
+            },
+            {
+              "who": "basilio",
+              "text": "..."
+            },
+            {
+              "who": "ines",
+              "text": "«Inscripción en vidrio. Soporte pictórico sin firma»."
+            },
+            {
+              "who": "ines",
+              "text": "Y debajo, su firma de recepción y lectura."
+            },
+            {
+              "who": "basilio",
+              "text": "¡Eso no significa que estuviera de acuerdo!"
+            },
+            {
+              "who": "fiscal",
+              "text": "Nadie le exigía estar de acuerdo."
+            },
+            {
+              "who": "fiscal",
+              "text": "Le exigía no garantizar algo que sabía que no había comprobado."
+            },
+            {
+              "who": "jueza",
+              "text": "Testigo. ¿Leyó el informe?"
+            },
+            {
+              "who": "basilio",
+              "text": "Sí."
+            },
+            {
+              "who": "jueza",
+              "text": "Bien. Eso es lo que necesitábamos establecer."
+            }
+          ],
+          "sigue": true
+        },
+        {
+          "id": "c",
+          "text": "Mi certificado solo decía que la obra estaba atribuida a Lira.",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿Solo una atribución?"
+            },
+            {
+              "who": "basilio",
+              "text": "Sí."
+            },
+            {
+              "who": "ines",
+              "text": "¿No garantizó una firma sobre la pintura?"
+            },
+            {
+              "who": "basilio",
+              "text": "¡Por supuesto que no!"
+            }
+          ],
+          "contra": "contrato",
+          "contraLines": [
+            {
+              "who": "ines",
+              "text": "¡Eso no dice el documento que entregó a Celia!",
+              "bubble": "objecion",
+              "pose": "point",
+              "anim": "slam",
+              "show": "contrato"
+            },
+            {
+              "who": "ines",
+              "text": "«He verificado la firma de Aurelio Lira directamente sobre la pintura»."
+            },
+            {
+              "who": "basilio",
+              "text": "..."
+            },
+            {
+              "who": "jueza",
+              "text": "Esa es una afirmación concreta, señor Sello."
+            },
+            {
+              "who": "fiscal",
+              "text": "Y la firmó en agosto. Meses después de recibir el informe."
+            },
+            {
+              "who": "basilio",
+              "text": "¡Es una fórmula de venta!"
+            },
+            {
+              "who": "ines",
+              "text": "¡Es la garantía por la que la compradora pagó!"
+            }
+          ],
+          "requiere": "b"
+        },
+        {
+          "id": "d",
+          "text": "No obtuve ningún beneficio de lo ocurrido.",
+          "press": [
+            {
+              "who": "ines",
+              "text": "¿Recibió algún pago?"
+            },
+            {
+              "who": "basilio",
+              "text": "Un anticipo. Como en cualquier venta."
+            },
+            {
+              "who": "ines",
+              "text": "¿Lo devolvió?"
+            },
+            {
+              "who": "basilio",
+              "text": "Hay un robo que resolver."
+            },
+            {
+              "who": "ines",
+              "text": "(Precisamente.)"
+            }
+          ]
+        }
+      ]
+    }
+  },
   "INV": {
     "dia1": {
       "start": "locutorio",
@@ -542,7 +1391,7 @@ ACTA.registerCase("caso4", {
                 },
                 {
                   "who": "mara",
-                  "text": "Sí. En persona. Me firmó el recibo."
+                  "text": "Sí. En su oficina. Me firmó el recibo."
                 },
                 {
                   "who": "mara",
@@ -810,7 +1659,7 @@ ACTA.registerCase("caso4", {
                 },
                 {
                   "who": "celia",
-                  "text": "Sí. Llevaba un marco enorme, envuelto."
+                  "text": "Sí. Iba hacia las oficinas con un marco enorme, envuelto."
                 },
                 {
                   "who": "ines",
@@ -1865,26 +2714,25 @@ ACTA.registerCase("caso4", {
           "ficha",
           "comparacion",
           "prueba",
-          "informe",
           "contrato",
           "deposito",
           "devolucion"
         ],
         "flags": [
-          "celiaAyuda",
-          "maraVuelve"
+          "maraVuelve",
+          "solicitaInforme"
         ]
       },
       "hints": {
         "ficha": "(Irene tiene el registro de mayo.)",
         "comparacion": "(Presenta la ficha antigua a Estuardo.)",
         "prueba": "(Revisa las imágenes de Chayo.)",
-        "informe": "(Pregunta a Irene por el informe original.)",
         "contrato": "(Celia tiene el documento de venta.)",
         "deposito": "(Pregunta a Celia por el pago.)",
         "devolucion": "(Las condiciones están con el certificado.)",
         "celiaAyuda": "(Muestra a Celia la foto de prueba.)",
-        "maraVuelve": "(Visita a Mara.)"
+        "maraVuelve": "(Visita a Mara.)",
+        "solicitaInforme": "(Pide a Irene que localice el informe original.)"
       },
       "places": {
         "oficina": {
@@ -2105,48 +2953,24 @@ ACTA.registerCase("caso4", {
                 },
                 {
                   "who": "ines",
-                  "text": "¿Qué decía de la firma?"
+                  "text": "¿Tiene una copia?"
                 },
                 {
                   "who": "irene",
-                  "text": "Que la inscripción estaba en el vidrio."
-                },
-                {
-                  "who": "irene",
-                  "text": "Lo anoté para que no confundieran una inscripción con autoría."
+                  "text": "Tengo las fotos del registro aquí. El original firmado está en el archivo."
                 },
                 {
                   "who": "ines",
-                  "text": "¿Se lo dijo personalmente?"
+                  "text": "Necesito saber qué se le informó antes de la venta."
                 },
                 {
                   "who": "irene",
-                  "text": "Sí. Firmó la copia de recepción."
-                },
-                {
-                  "who": "irene",
-                  "text": "Aquí está.",
-                  "evidence": "informe"
-                },
-                {
-                  "who": "chayo",
-                  "text": "¿Nunca le pidió un estudio de autoría?"
-                },
-                {
-                  "who": "irene",
-                  "text": "Nunca."
+                  "text": "Voy a pedir que lo saquen. Se lo entregaré al detective antes de la audiencia."
                 },
                 {
                   "who": "ines",
-                  "text": "..."
-                },
-                {
-                  "who": "irene",
-                  "text": "Si me hubiera preguntado, le habría dicho lo mismo que al principio."
-                },
-                {
-                  "who": "irene",
-                  "text": "Que no sabía quién pintó la escalera."
+                  "text": "Muchas gracias.",
+                  "flag": "solicitaInforme"
                 }
               ]
             }
@@ -2157,19 +2981,15 @@ ACTA.registerCase("caso4", {
               "prueba": [
                 {
                   "who": "irene",
-                  "text": "Sí. Es el vidrio que examiné."
+                  "text": "Esa foto es de ayer. ¿Cierto?"
                 },
                 {
                   "who": "ines",
-                  "text": "¿Quién lo firmó?"
+                  "text": "Sí."
                 },
                 {
                   "who": "irene",
-                  "text": "No lo sé. Yo no autentiqué la inscripción."
-                },
-                {
-                  "who": "ines",
-                  "text": "Entiendo."
+                  "text": "Guárdela. Puede servir para comparar con el lote."
                 }
               ],
               "default": [
@@ -2421,48 +3241,35 @@ ACTA.registerCase("caso4", {
               "prueba": [
                 {
                   "who": "chayo",
-                  "text": "Esta es una foto que saqué ayer. Antes de la venta."
+                  "text": "Esta es mi foto. La que no se vendió."
                 },
                 {
                   "who": "celia",
-                  "text": "Ah, esa de los techos."
+                  "text": "Ah. Sí. La de los techos."
+                },
+                {
+                  "who": "celia",
+                  "text": "¿Se puede ver sin ese reflejo?"
                 },
                 {
                   "who": "chayo",
-                  "text": "Sí. Es mía."
+                  "text": "Tengo otra copia."
                 },
                 {
                   "who": "celia",
-                  "text": "..."
-                },
-                {
-                  "who": "celia",
-                  "text": "¿Y por qué dice A. Lira ahí abajo?"
+                  "text": "La de su amigo no me gustó tanto."
                 },
                 {
                   "who": "ines",
-                  "text": "Eso queremos establecer."
-                },
-                {
-                  "who": "celia",
-                  "text": "Pero Lira murió hace años."
+                  "text": "¿Mi amigo?"
                 },
                 {
                   "who": "chayo",
-                  "text": "Y yo saqué esa foto el mes pasado."
+                  "text": "No, tú."
                 },
                 {
-                  "who": "celia",
+                  "who": "ines",
                   "text": "..."
-                },
-                {
-                  "who": "celia",
-                  "text": "Si tengo que declarar de nuevo, dígamelo."
-                },
-                {
-                  "who": "celia",
-                  "text": "No quiero que esa muchacha siga presa por mi palabra.",
-                  "flag": "celiaAyuda"
                 }
               ],
               "default": [
@@ -3377,7 +4184,7 @@ ACTA.registerCase("caso4", {
     },
     {
       "who": "celia",
-      "text": "La vi salir con un marco envuelto.",
+      "text": "La vi salir de esta sala con un marco envuelto.",
       "pos": "galeriaFirma"
     },
     {
@@ -3427,6 +4234,1243 @@ ACTA.registerCase("caso4", {
     {
       "cmd": "invest",
       "ref": "dia1"
+    },
+    {
+      "cmd": "card",
+      "t1": "— Día 2 —",
+      "t2": "Primer juicio"
+    },
+    {
+      "cmd": "location",
+      "text": "10 de agosto · 08:45\nSala de espera",
+      "pos": "lobby"
+    },
+    {
+      "cmd": "music",
+      "track": "investigacion"
+    },
+    {
+      "who": "mara",
+      "text": "Abogado.",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "¿Sí?",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "¿Puedo sentarme con la espalda contra la pared?",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "¿Por qué?",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "Esa banca está suelta.",
+      "pos": "lobby"
+    },
+    {
+      "who": "chayo",
+      "text": "¡Mara!",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "No, en serio. Se mueve.",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "(No puede dejar de revisar muebles.)",
+      "pos": "lobby"
+    },
+    {
+      "who": "chayo",
+      "text": "¿Dormiste?",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "Poco.",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "Hoy vamos a empezar por lo que sabemos: tu orden y el recibo.",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "Ya.",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "Oiga, ¿la jueza puede pedir que le haga un marco?",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "...",
+      "pos": "lobby"
+    },
+    {
+      "who": "chayo",
+      "text": "No es el momento de hacer publicidad.",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "Ya, ya.",
+      "pos": "lobby"
+    },
+    {
+      "cmd": "gavel"
+    },
+    {
+      "who": "jueza",
+      "text": "Se abre la sesión."
+    },
+    {
+      "who": "fiscal",
+      "text": "La fiscalía está preparada."
+    },
+    {
+      "who": "ines",
+      "text": "La defensa también."
+    },
+    {
+      "who": "fiscal",
+      "text": "El lote seis de la galería estaba ofrecido como obra de Aurelio Lira."
+    },
+    {
+      "who": "fiscal",
+      "text": "La compradora lo adquirió a mediodía."
+    },
+    {
+      "who": "fiscal",
+      "text": "Después de un trabajo de enmarcado, desapareció su firma."
+    },
+    {
+      "who": "jueza",
+      "text": "¿Desapareció el cuadro?"
+    },
+    {
+      "who": "fiscal",
+      "text": "En su lugar quedó una imagen de la misma escalera, sin firma."
+    },
+    {
+      "who": "ines",
+      "text": "¿Sabemos que se trata de una reproducción?"
+    },
+    {
+      "who": "fiscal",
+      "text": "Es la cuestión que plantea la denuncia."
+    },
+    {
+      "who": "fiscal",
+      "text": "La señora Cotejo vio salir a la acusada de la sala con un objeto de las dimensiones de la obra."
+    },
+    {
+      "who": "jueza",
+      "text": "Bien. Escuchemos a la compradora."
+    },
+    {
+      "who": "celia",
+      "text": "Señora jueza, antes de empezar..."
+    },
+    {
+      "who": "jueza",
+      "text": "Sí."
+    },
+    {
+      "who": "celia",
+      "text": "¿Tengo que dejar el bolso en el suelo?"
+    },
+    {
+      "who": "jueza",
+      "text": "No es necesario."
+    },
+    {
+      "who": "celia",
+      "text": "Ah. En la galería me hicieron dejarlo en el suelo."
+    },
+    {
+      "who": "jueza",
+      "text": "..."
+    },
+    {
+      "who": "ines",
+      "text": "(Por fin alguien más sufrió lo del sillón.)"
+    },
+    {
+      "cmd": "cross",
+      "ref": "salida"
+    },
+    {
+      "who": "jueza",
+      "text": "¿La acusación cuenta con una comparación de las pinturas?"
+    },
+    {
+      "who": "fiscal",
+      "text": "Aún no. El denunciante sostiene que la falta de firma basta para identificar el reemplazo."
+    },
+    {
+      "who": "jueza",
+      "text": "Que lo explique él."
+    },
+    {
+      "who": "fiscal",
+      "text": "La fiscalía llama a Basilio Sello."
+    },
+    {
+      "who": "basilio",
+      "text": "Su Señoría. Un placer."
+    },
+    {
+      "who": "jueza",
+      "text": "Su nombre, por favor."
+    },
+    {
+      "who": "basilio",
+      "text": "Basilio Sello. Veinte años de experiencia en arte."
+    },
+    {
+      "who": "jueza",
+      "text": "¿Veinte años de experiencia es su segundo apellido?"
+    },
+    {
+      "who": "basilio",
+      "text": "No."
+    },
+    {
+      "who": "jueza",
+      "text": "Bien. Limítese a su nombre."
+    },
+    {
+      "who": "ines",
+      "text": "(Y yo que pensaba que el fiscal era seco.)"
+    },
+    {
+      "cmd": "cross",
+      "ref": "original"
+    },
+    {
+      "who": "ines",
+      "text": "Su Señoría. No hay un examen que confirme siquiera que la obra fue sustituida."
+    },
+    {
+      "who": "fiscal",
+      "text": "Correcto."
+    },
+    {
+      "who": "ines",
+      "text": "¿Correcto?"
+    },
+    {
+      "who": "fiscal",
+      "text": "Por eso vamos a hacerlo."
+    },
+    {
+      "who": "fiscal",
+      "text": "Si es el mismo soporte, habrá que investigar qué ocurrió con la inscripción."
+    },
+    {
+      "who": "jueza",
+      "text": "No resolveremos esa cuestión sin un informe."
+    },
+    {
+      "who": "jueza",
+      "text": "Se suspende la audiencia hasta obtenerlo."
+    },
+    {
+      "who": "ines",
+      "text": "Gracias, Su Señoría."
+    },
+    {
+      "who": "basilio",
+      "text": "¿Y mi obra?"
+    },
+    {
+      "who": "jueza",
+      "text": "Quedará bajo custodia mientras se esclarece el asunto."
+    },
+    {
+      "who": "basilio",
+      "text": "..."
+    },
+    {
+      "who": "celia",
+      "text": "¿Y MI plata?",
+      "voz": true
+    },
+    {
+      "who": "jueza",
+      "text": "¡Orden!"
+    },
+    {
+      "cmd": "gavel"
+    },
+    {
+      "cmd": "location",
+      "text": "10 de agosto · 11:30\nSala de espera",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "¿Voy a volver al centro de detención?",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "Por ahora, sí.",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "Ah.",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "Entonces... no sirvió lo del recibo.",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "Sí sirvió.",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "La señora Celia no puede afirmar que te vio llevarte la pintura.",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "¿Y ahora qué falta?",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "Saber si la pintura que quedó es la original.",
+      "pos": "lobby"
+    },
+    {
+      "who": "chayo",
+      "text": "Irene hizo un informe en mayo.",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "Sí.",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "Ella guarda todo.",
+      "pos": "lobby"
+    },
+    {
+      "who": "chayo",
+      "text": "Incluso los retazos de madera.",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "¡Los buenos!",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "(Por lo menos sabemos a dónde ir.)",
+      "pos": "lobby"
+    },
+    {
+      "cmd": "invest",
+      "ref": "dia2"
+    },
+    {
+      "cmd": "card",
+      "t1": "— Día 3 —",
+      "t2": "Juicio final"
+    },
+    {
+      "cmd": "location",
+      "text": "11 de agosto · 09:00\nTribunal",
+      "pos": "sala"
+    },
+    {
+      "cmd": "gavel"
+    },
+    {
+      "who": "jueza",
+      "text": "¿Disponemos del examen solicitado?"
+    },
+    {
+      "who": "fiscal",
+      "text": "Sí. La comparación fue practicada por Irene Veta con presencia policial."
+    },
+    {
+      "who": "jueza",
+      "text": "Abogado. ¿Qué puede aportar respecto de la identidad material de la obra?"
+    },
+    {
+      "cmd": "present",
+      "who": "jueza",
+      "text": "¿Se sustituyó realmente el cuadro?",
+      "prompt": "Presenta el examen que compara el soporte de mayo con el actual.",
+      "answer": "comparacion",
+      "ok": [
+        {
+          "who": "ines",
+          "text": "¡El informe comparativo!",
+          "bubble": "tomaya",
+          "pose": "papel",
+          "show": "comparacion"
+        },
+        {
+          "who": "ines",
+          "text": "Coinciden las fibras, la reparación del reverso y las grietas con el registro de mayo."
+        },
+        {
+          "who": "fiscal",
+          "text": "No hay indicios de sustitución. La fiscalía acepta que es el mismo soporte."
+        },
+        {
+          "who": "jueza",
+          "text": "En tal caso, el robo de la pintura no se sostiene."
+        },
+        {
+          "who": "ines",
+          "text": "..."
+        },
+        {
+          "who": "mara",
+          "text": "¿Eso quiere decir que...?",
+          "pos": "defensa"
+        },
+        {
+          "who": "fiscal",
+          "text": "Queda por aclarar si dañó la obra al retirar la firma."
+        },
+        {
+          "who": "mara",
+          "text": "Ah.",
+          "pos": "defensa"
+        },
+        {
+          "who": "ines",
+          "text": "(Un cuadro que no se robó. Una firma que no sabemos dónde está.)"
+        },
+        {
+          "who": "jueza",
+          "text": "Señor Sello, suba al estrado."
+        }
+      ],
+      "wrong": [
+        {
+          "who": "jueza",
+          "text": "Eso no compara la obra actual con el registro anterior.",
+          "damage": true
+        }
+      ]
+    },
+    {
+      "cmd": "cross",
+      "ref": "firma"
+    },
+    {
+      "who": "fiscal",
+      "text": "Hay una relación física que debemos precisar."
+    },
+    {
+      "who": "jueza",
+      "text": "Abogado, examine la fotografía de prueba."
+    },
+    {
+      "who": "jueza",
+      "text": "¿Qué detalle reproduce la inscripción del catálogo?"
+    },
+    {
+      "cmd": "senalar",
+      "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%20viewBox%3D%220%200%20256%20192%22%3E%3Crect%20x%3D%2228%22%20y%3D%2215%22%20width%3D%22200%22%20height%3D%22155%22%20fill%3D%22%23654d33%22%20stroke%3D%22%233c332a%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%2226%22%20width%3D%22178%22%20height%3D%22133%22%20fill%3D%22%23d6c6a4%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2232%22%20width%3D%22166%22%20height%3D%22121%22%20fill%3D%22%23bec5c3%22%2F%3E%3Cpath%20d%3D%22M45%20113L97%2071L115%2089L148%2058L211%20108V153H45Z%22%20fill%3D%22%2366757b%22%2F%3E%3Cpath%20d%3D%22M65%20149V93L76%2083L87%2093V149M108%20151V106L121%2097L134%20106V151M157%20151V87L174%2077L191%2087V151%22%20fill%3D%22%23d2cfc5%22%20stroke%3D%22%235c6669%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22175%22%20y%3D%22148%22%20fill%3D%22%236a3029%22%20font-style%3D%22italic%22%20font-size%3D%2214%22%20font-family%3D%22serif%22%3EA.%20Lira%3C%2Ftext%3E%3Ctext%20x%3D%228%22%20y%3D%22184%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20fill%3D%22%23333%22%3EPRUEBA%20DE%20REFLEJOS%20%C2%B7%208%2F08%20%C2%B7%2011%3A57%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "area": [
+        170,
+        131,
+        48,
+        22
+      ],
+      "wrong": [
+        {
+          "who": "jueza",
+          "text": "Señale la inscripción, no la imagen de los techos.",
+          "damage": true
+        }
+      ]
+    },
+    {
+      "who": "ines",
+      "text": "¡La inscripción en la esquina!",
+      "pose": "point"
+    },
+    {
+      "who": "ines",
+      "text": "La foto de Chayo y la escalera son imágenes distintas."
+    },
+    {
+      "who": "ines",
+      "text": "La inscripción permanece en la misma posición."
+    },
+    {
+      "who": "jueza",
+      "text": "¿Qué elemento compartían?"
+    },
+    {
+      "cmd": "choice",
+      "who": "jueza",
+      "text": "¿En qué superficie estaba la inscripción?",
+      "options": [
+        {
+          "t": "En las dos imágenes originales.",
+          "ok": false,
+          "w": [
+            {
+              "who": "fiscal",
+              "text": "La fotografía fue tomada mucho después de la muerte del pintor.",
+              "damage": true
+            }
+          ]
+        },
+        {
+          "t": "En el vidrio compartido.",
+          "ok": true
+        },
+        {
+          "t": "En el reverso de la tela.",
+          "ok": false,
+          "w": [
+            {
+              "who": "jueza",
+              "text": "La inscripción se veía desde el frente en ambas imágenes.",
+              "damage": true
+            }
+          ]
+        }
+      ],
+      "ok": [
+        {
+          "who": "ines",
+          "text": "¡En el vidrio!"
+        },
+        {
+          "who": "ines",
+          "text": "Cuando Mara retiró ese vidrio, desapareció la inscripción de la vista."
+        },
+        {
+          "who": "ines",
+          "text": "No necesitó tocar la pintura."
+        },
+        {
+          "who": "fiscal",
+          "text": "Eso coincide con la orden de trabajo y el informe de conservación que acaba de llegar."
+        },
+        {
+          "who": "fiscal",
+          "text": "Irene Veta entregó el original que solicitamos ayer.",
+          "evidence": "informe"
+        },
+        {
+          "who": "jueza",
+          "text": "¿Dónde quedó el vidrio?"
+        },
+        {
+          "who": "ines",
+          "text": "El señor Sello firmó su recepción.",
+          "show": "recibo"
+        },
+        {
+          "who": "fiscal",
+          "text": "La acusada ejecutó un encargo autorizado y entregó el objeto retirado."
+        },
+        {
+          "who": "fiscal",
+          "text": "No queda un hecho de sustracción ni de daño de la pintura atribuible a ella."
+        },
+        {
+          "who": "mara",
+          "text": "...",
+          "pos": "defensa"
+        },
+        {
+          "who": "celia",
+          "text": "¡Un momento!",
+          "voz": true
+        },
+        {
+          "who": "jueza",
+          "text": "¿Qué ocurre, señora Cotejo?"
+        },
+        {
+          "who": "celia",
+          "text": "¡Me vendieron una firma!",
+          "voz": true
+        },
+        {
+          "who": "basilio",
+          "text": "¡No, no, no!"
+        },
+        {
+          "who": "celia",
+          "text": "¡Usted me dijo que estaba sobre el cuadro!",
+          "voz": true
+        },
+        {
+          "who": "jueza",
+          "text": "Señor Sello. Explique las condiciones de esa venta."
+        }
+      ]
+    },
+    {
+      "cmd": "cross",
+      "ref": "sello"
+    },
+    {
+      "who": "basilio",
+      "text": "¡Pero yo también creía que era de Lira!"
+    },
+    {
+      "who": "basilio",
+      "text": "¡La muchacha no tenía que quitar esa firma!"
+    },
+    {
+      "who": "ines",
+      "text": "La orden de trabajo la firmó usted."
+    },
+    {
+      "who": "fiscal",
+      "text": "La pintura no se modificó."
+    },
+    {
+      "who": "jueza",
+      "text": "¿Qué perjuicio produjo la falsa garantía?"
+    },
+    {
+      "cmd": "present",
+      "who": "jueza",
+      "text": "¿Qué pago hizo la compradora confiando en el certificado?",
+      "prompt": "Presenta la constancia del anticipo.",
+      "answer": "deposito",
+      "ok": [
+        {
+          "who": "ines",
+          "text": "¡Seiscientos mil pesos!",
+          "bubble": "tomaya",
+          "show": "deposito"
+        },
+        {
+          "who": "ines",
+          "text": "Transferidos minutos después de firmarse el certificado."
+        },
+        {
+          "who": "fiscal",
+          "text": "La compradora pagó confiando en una garantía material que el vendedor sabía incorrecta."
+        },
+        {
+          "who": "jueza",
+          "text": "¿Por qué una denuncia de robo sería distinta de reconocer esa garantía falsa?"
+        }
+      ],
+      "wrong": [
+        {
+          "who": "jueza",
+          "text": "Eso no acredita que la compradora entregara dinero.",
+          "damage": true
+        }
+      ]
+    },
+    {
+      "cmd": "present",
+      "who": "jueza",
+      "text": "¿Qué obligación pudo intentar evitar el vendedor?",
+      "prompt": "Presenta las condiciones de la venta.",
+      "answer": "devolucion",
+      "ok": [
+        {
+          "who": "ines",
+          "text": "¡La devolución del anticipo!",
+          "bubble": "tomaya",
+          "show": "devolucion"
+        },
+        {
+          "who": "ines",
+          "text": "Si la firma no estaba sobre la pintura, la galería debía restituirlo."
+        },
+        {
+          "who": "ines",
+          "text": "Un deterioro posterior no activaba esa misma cláusula."
+        },
+        {
+          "who": "fiscal",
+          "text": "Eso explica el interés en sostener que el original firmado existía antes del trabajo."
+        },
+        {
+          "who": "jueza",
+          "text": "Señor Sello. Tenemos su informe de mayo, su certificado y su denuncia."
+        },
+        {
+          "who": "jueza",
+          "text": "No necesitamos una explicación estética."
+        },
+        {
+          "who": "basilio",
+          "text": "..."
+        }
+      ],
+      "wrong": [
+        {
+          "who": "fiscal",
+          "text": "La pregunta es qué obligación surgía si la garantía era incorrecta.",
+          "damage": true
+        }
+      ]
+    },
+    {
+      "cmd": "music",
+      "track": "persecucion"
+    },
+    {
+      "who": "ines",
+      "text": "¡No fue Mara quien hizo desaparecer la autenticidad del cuadro!",
+      "pose": "point",
+      "anim": "slam",
+      "bubble": "objecion"
+    },
+    {
+      "who": "ines",
+      "text": "¡Usted la vendió sin haberla comprobado!"
+    },
+    {
+      "who": "basilio",
+      "text": "...",
+      "mood": "sweat"
+    },
+    {
+      "who": "basilio",
+      "text": "Un momento."
+    },
+    {
+      "who": "basilio",
+      "text": "El marco es de época."
+    },
+    {
+      "who": "jueza",
+      "text": "No estamos discutiendo el marco."
+    },
+    {
+      "who": "basilio",
+      "text": "El vidrio tenía una inscripción."
+    },
+    {
+      "who": "fiscal",
+      "text": "Y usted sabía en qué superficie estaba."
+    },
+    {
+      "who": "basilio",
+      "text": "..."
+    },
+    {
+      "who": "basilio",
+      "text": "¡PERO ERA UNA ESCALERA MUY BUENA!",
+      "mood": "shock",
+      "anim": "hit"
+    },
+    {
+      "who": "jueza",
+      "text": "..."
+    },
+    {
+      "who": "basilio",
+      "text": "...",
+      "music": null
+    },
+    {
+      "who": "basilio",
+      "text": "Yo necesitaba vender el lote."
+    },
+    {
+      "who": "basilio",
+      "text": "La gente mira el nombre antes de mirar el cuadro."
+    },
+    {
+      "who": "basilio",
+      "text": "Nadie preguntaba por la escalera cuando decía «autor desconocido»."
+    },
+    {
+      "who": "celia",
+      "text": "¡Yo sí!",
+      "voz": true
+    },
+    {
+      "who": "basilio",
+      "text": "..."
+    },
+    {
+      "who": "celia",
+      "text": "¡Me gustó antes de que dijera el nombre!",
+      "voz": true
+    },
+    {
+      "who": "celia",
+      "text": "¡Le pregunté si cabía en mi comedor!",
+      "voz": true
+    },
+    {
+      "who": "basilio",
+      "text": "..."
+    },
+    {
+      "who": "basilio",
+      "text": "No tenía derecho a garantizar esa firma.",
+      "mood": "down"
+    },
+    {
+      "who": "basilio",
+      "text": "Lo sé."
+    },
+    {
+      "who": "mara",
+      "text": "Don Basilio.",
+      "pos": "defensa"
+    },
+    {
+      "who": "basilio",
+      "text": "..."
+    },
+    {
+      "who": "mara",
+      "text": "¿Me va a pagar el trabajo del vidrio?",
+      "pos": "defensa"
+    },
+    {
+      "who": "basilio",
+      "text": "..."
+    },
+    {
+      "who": "mara",
+      "text": "Son dieciocho mil pesos. No se los estoy cobrando ahora.",
+      "pos": "defensa"
+    },
+    {
+      "who": "mara",
+      "text": "Pero me los debe.",
+      "pos": "defensa"
+    },
+    {
+      "who": "jueza",
+      "text": "Señorita Marco, ese cobro no corresponde a esta audiencia."
+    },
+    {
+      "who": "mara",
+      "text": "Sí, señora jueza. Perdón.",
+      "pos": "defensa"
+    },
+    {
+      "who": "fiscal",
+      "text": "La fiscalía solicita la absolución respecto de los hechos atribuidos a Mara Marco."
+    },
+    {
+      "who": "fiscal",
+      "text": "Y remitir los documentos de la venta y denuncia para una investigación separada."
+    },
+    {
+      "who": "jueza",
+      "text": "Así se dispone."
+    },
+    {
+      "who": "jueza",
+      "text": "Señorita Marco. Póngase de pie."
+    },
+    {
+      "cmd": "verdict",
+      "text": "NO CULPABLE",
+      "good": true
+    },
+    {
+      "cmd": "music",
+      "track": "victoria"
+    },
+    {
+      "cmd": "location",
+      "text": "11 de agosto · 12:10\nSala de espera",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "¿Me puedo ir?",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "Sí.",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "¿Y puedo volver al taller?",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "Sí.",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "...",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "¡Tengo doce trabajos atrasados!",
+      "pos": "lobby"
+    },
+    {
+      "who": "chayo",
+      "text": "¡Mara!",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "Ah. Perdón.",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "Muchas gracias, abogado.",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "De nada.",
+      "pos": "lobby"
+    },
+    {
+      "who": "celia",
+      "text": "Señorita.",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "...",
+      "pos": "lobby"
+    },
+    {
+      "who": "celia",
+      "text": "Yo quería hablar con usted.",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "Sí.",
+      "pos": "lobby"
+    },
+    {
+      "who": "celia",
+      "text": "Lo siento. Vi un marco y pensé que era mi cuadro.",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "Ya.",
+      "pos": "lobby"
+    },
+    {
+      "who": "celia",
+      "text": "¿Me perdona?",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "...",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "Todavía no sé.",
+      "pos": "lobby"
+    },
+    {
+      "who": "celia",
+      "text": "Ah.",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "Pero si quiere venir al taller, puedo hacerle un marco.",
+      "pos": "lobby"
+    },
+    {
+      "who": "celia",
+      "text": "¿De verdad?",
+      "pos": "lobby"
+    },
+    {
+      "who": "mara",
+      "text": "Sí. Cobro por adelantado.",
+      "pos": "lobby"
+    },
+    {
+      "who": "celia",
+      "text": "Me parece muy bien.",
+      "pos": "lobby"
+    },
+    {
+      "who": "chayo",
+      "text": "Ja.",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "(Eso me parece un buen trato.)",
+      "pos": "lobby"
+    },
+    {
+      "who": "fiscal",
+      "text": "Valdivia.",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "Fiscal.",
+      "pos": "lobby"
+    },
+    {
+      "who": "fiscal",
+      "text": "Su clienta no tiene que volver a la galería a buscar ningún objeto.",
+      "pos": "lobby"
+    },
+    {
+      "who": "fiscal",
+      "text": "El investigador gestionará las devoluciones.",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "Gracias.",
+      "pos": "lobby"
+    },
+    {
+      "who": "fiscal",
+      "text": "Y su marco...",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "¿Mi marco?",
+      "pos": "lobby"
+    },
+    {
+      "who": "fiscal",
+      "text": "Está en el inventario. Puede retirarlo mañana.",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "Ah.",
+      "pos": "lobby"
+    },
+    {
+      "who": "chayo",
+      "text": "¡Qué bueno! No perdiste tus cinco mil.",
+      "pos": "lobby"
+    },
+    {
+      "who": "ines",
+      "text": "...",
+      "pos": "lobby"
+    },
+    {
+      "who": "fiscal",
+      "text": "Buena tarde.",
+      "pos": "lobby"
+    },
+    {
+      "cmd": "location",
+      "text": "Una semana después\nTaller Marco",
+      "pos": "tallerFirma"
+    },
+    {
+      "cmd": "music",
+      "track": "investigacion"
+    },
+    {
+      "who": "irene",
+      "text": "¡Mara! ¿Dónde dejaste las esquinas verdes?",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "mara",
+      "text": "En la segunda caja.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "irene",
+      "text": "La segunda caja dice «no tocar».",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "mara",
+      "text": "Sí. Esa.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "ines",
+      "text": "Buenas tardes.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "chayo",
+      "text": "¡Vine por mi foto!",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "mara",
+      "text": "Ya está lista.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "chayo",
+      "text": "¡Qué linda!",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "ines",
+      "text": "¿Y la señora Celia?",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "mara",
+      "text": "Vino ayer.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "mara",
+      "text": "Preguntó cuánto le cobraba por un marco para el comedor.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "chayo",
+      "text": "¿Compró otro cuadro?",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "mara",
+      "text": "No. Una foto de su familia.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "ines",
+      "text": "Ah.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "mara",
+      "text": "Y dijo que si alguna vez le ofrecían la escalera por lo que vale, la iba a comprar igual.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "irene",
+      "text": "Primero tienen que devolverle la plata.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "mara",
+      "text": "Sí.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "chayo",
+      "text": "¿Y esto?",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "mara",
+      "text": "Ah. Es para el abogado.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "ines",
+      "text": "¿Para mí?",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "mara",
+      "text": "Sí. Trajo el marco sin vidrio. Lo arreglé.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "ines",
+      "text": "¡Muchas gracias!",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "mara",
+      "text": "Mire, le puse una cosa.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": null,
+      "text": "Dentro del marco hay una fotografía de Justo con la paleta levantada en la subasta.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "ines",
+      "text": "...",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "chayo",
+      "text": "¡Esa sí se vendió!",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "ines",
+      "text": "¡¿CUÁNTO?!",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "mara",
+      "text": "Cinco mil pesos.",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "ines",
+      "text": "...",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "chayo",
+      "text": "¡Ja!",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": "ines",
+      "text": "(Al final sí tengo algo en la pared.)",
+      "pos": "tallerFirma"
+    },
+    {
+      "who": null,
+      "text": "FIN DEL CASO 4 — El robo de la firma.",
+      "pos": "negro"
+    },
+    {
+      "cmd": "end"
     }
   ],
   "BGLABELS": {
