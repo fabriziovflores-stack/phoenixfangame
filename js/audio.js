@@ -4,6 +4,43 @@
 let AC=null, master, musicG, sfxG, noiseBuf, muted=false, blipBuf=null, blipFBuf=null, blipWho=null;
 const VOCES_FEM=new Set(["chayo","zoila","jueza","malva","barbara","enfermera","rosa"]);     // usan el blip femenino
 const LOCALBLIP={}, LOCALBLIP_PEND={};
+/* Reutilizar los efectos precargados. Web Audio cuando es posible, HTMLAudio
+   persistente como respaldo para file:// y navegadores sin decodificación. */
+const EFFECTS=new Map(),ACTIVE_EFFECTS=new Set(),SYNTH_NODES=new Set();
+let audioReady=Promise.resolve();
+function prepareEffect(url){
+  if(!url)return null;
+  if(EFFECTS.has(url))return EFFECTS.get(url);
+  const el=new Audio();el.preload="auto";el.src=url;
+  const e={el,buffer:null,pending:null};EFFECTS.set(url,e);return e;
+}
+function decodeEffect(url){
+  const e=prepareEffect(url);if(!e||!AC)return Promise.resolve(null);
+  if(e.buffer)return Promise.resolve(e.buffer);
+  if(!e.pending)e.pending=fetch(url).then(r=>{if(!r.ok)throw Error("audio");return r.arrayBuffer();}).then(b=>AC.decodeAudioData(b)).then(b=>e.buffer=b).catch(()=>null);
+  return e.pending;
+}
+function playEffect(url,volume=.9,fallback){
+  const e=prepareEffect(url);if(!e){fallback?.();return null;}if(muted)return null;
+  if(e.buffer&&AC&&AC.state==="running"){
+    const node=AC.createBufferSource(),gain=AC.createGain();
+    node.buffer=e.buffer;gain.gain.value=volume;node.connect(gain);gain.connect(sfxG);
+    const h={pause(){try{node.stop();}catch(_){}ACTIVE_EFFECTS.delete(h);}};
+    node.onended=()=>{ACTIVE_EFFECTS.delete(h);node.disconnect();gain.disconnect();};
+    ACTIVE_EFFECTS.add(h);node.start();return h;
+  }
+  const el=e.el;if(e.handle)e.handle.pause();
+  const cleanup=()=>{el.removeEventListener("ended",cleanup);el.removeEventListener("error",fail);ACTIVE_EFFECTS.delete(h);if(e.handle===h)e.handle=null;};
+  const fail=()=>{if(e.handle!==h)return;cleanup();fallback?.();};
+  const h={pause(){el.pause();cleanup();}};e.handle=h;
+  ACTIVE_EFFECTS.add(h);el.addEventListener("ended",cleanup);el.addEventListener("error",fail);
+  el.volume=volume;el.muted=muted;
+  try{el.currentTime=0;el.play()?.catch(fail);}catch(_){fail();}return h;
+}
+function stopEffects(){for(const h of [...ACTIVE_EFFECTS])h.pause();SFX.ultimo=null;}
+function stopSynth(){for(const n of SYNTH_NODES){try{n.stop();}catch(_){}}SYNTH_NODES.clear();}
+function trackSynth(n,dest){if(dest!==musicG)return;SYNTH_NODES.add(n);n.onended=()=>SYNTH_NODES.delete(n);}
+function primeAudio(){initAudio();unlockMusic();if(AC&&AC.state==="suspended")AC.resume().catch(()=>{});return audioReady;}
 function localBlip(k){                         // blip elegido por el jugador en «Mi música» (se decodifica una vez)
   if(LOCALBLIP[k]) return LOCALBLIP[k];
   const url=typeof LOCALMUS!=="undefined" && LOCALMUS[k];
@@ -12,29 +49,33 @@ function localBlip(k){                         // blip elegido por el jugador en
   return null;
 }
 function initAudio(){
-  if(AC) return;
+  if(AC) return audioReady;
   try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
   master=AC.createGain(); master.gain.value=.8; master.connect(AC.destination);
   musicG=AC.createGain(); musicG.gain.value=.55; musicG.connect(master);
   sfxG=AC.createGain(); sfxG.gain.value=.9; sfxG.connect(master);
   noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
   const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
-  if(typeof BLIP_FILE!=="undefined") fetch(BLIP_FILE).then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(buf=>{ blipBuf=buf; }).catch(()=>{});
-  if(typeof BLIP_F_FILE!=="undefined") fetch(BLIP_F_FILE).then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(buf=>{ blipFBuf=buf; }).catch(()=>{});
+  const jobs=[];
+  if(typeof BLIP_FILE!=="undefined")jobs.push(decodeEffect(BLIP_FILE).then(b=>{blipBuf=b;}));
+  if(typeof BLIP_F_FILE!=="undefined")jobs.push(decodeEffect(BLIP_F_FILE).then(b=>{blipFBuf=b;}));
+  if(typeof SFX_FILES!=="undefined")Object.values(SFX_FILES).forEach(url=>jobs.push(decodeEffect(url)));
+  if(typeof SFX_SLOTS!=="undefined")SFX_SLOTS.forEach(([k])=>{if(LOCALMUS[k])jobs.push(decodeEffect(LOCALMUS[k]));});
+  audioReady=Promise.allSettled(jobs);return audioReady;
 }
 function osc(type,f,t,dur,g,dest,f2){
   if(!AC) return;
   const o=AC.createOscillator(), a=AC.createGain();
   o.type=type; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur);
   a.gain.setValueAtTime(0,t); a.gain.linearRampToValueAtTime(g,t+.005); a.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(a); a.connect(dest||sfxG); o.start(t); o.stop(t+dur+.02);
+  o.connect(a); a.connect(dest||sfxG); trackSynth(o,dest); o.start(t); o.stop(t+dur+.02);
 }
 function noise(t,dur,g,type,freq,dest){
   if(!AC) return;
   const s=AC.createBufferSource(), f=AC.createBiquadFilter(), a=AC.createGain();
   s.buffer=noiseBuf; f.type=type||"lowpass"; f.frequency.value=freq||1000;
   a.gain.setValueAtTime(g,t); a.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  s.connect(f); f.connect(a); a.connect(dest||sfxG); s.start(t); s.stop(t+dur+.02);
+  s.connect(f); f.connect(a); a.connect(dest||sfxG); trackSynth(s,dest); s.start(t); s.stop(t+dur+.02);
 }
 const SFX = {
   blip(f){ if(!AC) return;                    // voz de los diálogos: el blip del dueño, con el tono de cada personaje
@@ -113,14 +154,15 @@ const MUSIC_VOL=.5, FADE_MS=900;                       // volumen de la música 
 const musicEls=[new Audio(), new Audio()]; let musicIdx=0, musicEl=musicEls[0];
 musicEls.forEach(e=>{ e.loop=true; e.volume=MUSIC_VOL;
   e.addEventListener("error",()=>{ if(e===musicEl && musicFile){ musicFile=null; if(curTrack) synth(curTrack); } }); });  // si falla el archivo, suena la melodía propia
-let musicFile=null;
+let musicFile=null,musicGeneration=0,musicUnlocked=false;
 function unlockMusic(){
   const n=800, b=new Uint8Array(44+n), v=new DataView(b.buffer), w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
   w(0,"RIFF"); v.setUint32(4,36+n,true); w(8,"WAVEfmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
   v.setUint32(24,8000,true); v.setUint32(28,8000,true); v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,"data"); v.setUint32(40,n,true); b.fill(128,44);
-  if(musicFile) return;
+  if(musicFile||musicUnlocked)return;
+  musicUnlocked=true;const generation=musicGeneration;
   const url=URL.createObjectURL(new Blob([b],{type:"audio/wav"}));
-  musicEls.forEach(e=>{ e.src=url; e.play().then(()=>{ if(!musicFile||e!==musicEl) e.pause(); }).catch(()=>{}); });
+  Promise.allSettled(musicEls.map(e=>{e.src=url;return e.play().then(()=>{if(generation===musicGeneration&&e.src===url)e.pause();});})).then(()=>URL.revokeObjectURL(url));
 }
 /* Baja el volumen de a poco y después detiene la canción */
 function fadeOut(e){
@@ -131,16 +173,19 @@ function fadeOut(e){
 let MUS_VUELVE=null;                                // canción cortada por un «¡Protesto!» de Justo (engine.js, vuelveMusica)
 function music(name, corte){                       // corte=true: se detiene en seco (protestas, revelaciones); si no, fundido
   if(name) MUS_VUELVE=null;
-  if(curTrack===name) return;
-  if(musTimer){ clearInterval(musTimer); musTimer=null; }
-  if(musicFile && !musicEl.paused && !corte) fadeOut(musicEl); else { clearInterval(musicEl._fade); musicEl.pause(); }     // la canción que termina se apaga con un fundido
+  if(curTrack===name&&!(corte&&!name))return;
+  const generation=++musicGeneration;
+  if(musTimer){clearInterval(musTimer);musTimer=null;}stopSynth();
+  if(corte){musicEls.forEach(e=>{clearInterval(e._fade);e._fade=null;e.pause();e.volume=MUSIC_VOL;});}
+  else if(musicFile&&!musicEl.paused)fadeOut(musicEl);
+  else {clearInterval(musicEl._fade);musicEl._fade=null;musicEl.pause();}
   musicFile=null;
   curTrack=name; if(!name||!AC) return;
   const file=(typeof LOCALMUS!=="undefined" && LOCALMUS[name]) || (typeof MUSIC_GAME!=="undefined" && MUSIC_GAME[name]) || (MUSICA_LOCAL && MUSIC_FILES[name]);   // música elegida por el jugador, o en archivo
   if(file){
     musicIdx^=1; musicEl=musicEls[musicIdx]; clearInterval(musicEl._fade); musicEl._fade=null;
     musicFile=file; musicEl.src=file; musicEl.muted=muted; musicEl.volume=MUSIC_VOL; musicEl.currentTime=0;
-    musicEl.play().catch(()=>{});
+    const el=musicEl;el.play().catch(err=>{if(generation!==musicGeneration||el!==musicEl||err?.name==="AbortError"||!musicFile)return;musicFile=null;el.pause();if(curTrack&&AC)synth(curTrack);});
     return;
   }
   synth(name);
@@ -153,6 +198,7 @@ function synth(name){
 function noteLen(arr,i){ let n=1; while(arr[(i+n)%arr.length]==="-"&&n<16) n++; return n; }
 function schedule(){
   const sp=60/seq.bpm/2;
+  if(nextT<AC.currentTime-sp){const skip=Math.floor((AC.currentTime-nextT)/sp)+1;stepI+=skip;nextT+=skip*sp;}
   while(nextT<AC.currentTime+.15){
     const L=seq.lead, B=seq.bass, D=seq.drums;
     const l=L[stepI%L.length], b=B[stepI%B.length], d=D[stepI%D.length];

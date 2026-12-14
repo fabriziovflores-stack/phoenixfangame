@@ -70,7 +70,7 @@ const SFX_FILES = {
   justoHold:"assets/sonidos/justo-momento-mix.mp3",  // voz de Justo «¡Un momento!» con la objeción debajo
   justoTake:"assets/sonidos/justo-tomaya-mix.mp3",   // voz de Justo «¡Toma ya!» (al presentar una prueba) con la objeción debajo
 };
-Object.values(SFX_FILES).forEach(f=>{ const a=new Audio(); a.preload="auto"; a.src=f; });   // precarga
+Object.values(SFX_FILES).forEach(prepareEffect);
 
 /* ---------- Música en archivos (opcional, solo en tu computador) ----------
    Si pones archivos de música en la carpeta «musica-local» (junto a index.html) y cambias
