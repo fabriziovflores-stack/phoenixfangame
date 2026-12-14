@@ -112,13 +112,13 @@ ACTA.registerCase("caso4", {
     "credencial": "assets/pruebas/credencial.png",
     "catalogo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%20viewBox%3D%220%200%20256%20192%22%3E%3Crect%20x%3D%2228%22%20y%3D%2215%22%20width%3D%22200%22%20height%3D%22155%22%20fill%3D%22%23654d33%22%20stroke%3D%22%233c332a%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%2226%22%20width%3D%22178%22%20height%3D%22133%22%20fill%3D%22%23d6c6a4%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2232%22%20width%3D%22166%22%20height%3D%22121%22%20fill%3D%22%23a5bdc7%22%2F%3E%3Cpath%20d%3D%22M45%20153L45%2094L98%2094V84H112V74H126V64H140V54H154V44H170V153Z%22%20fill%3D%22%235b829c%22%2F%3E%3Cpath%20d%3D%22M170%2044L211%2078V153H170Z%22%20fill%3D%22%23b8a67f%22%2F%3E%3Cpath%20d%3D%22M52%20146L98%20105L112%20105L126%2094L140%2094L154%2083L169%2083%22%20fill%3D%22none%22%20stroke%3D%22%23e1d2af%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%22174%22%20y%3D%2267%22%20width%3D%2219%22%20height%3D%2231%22%20fill%3D%22%236a5340%22%2F%3E%3Ccircle%20cx%3D%2277%22%20cy%3D%2261%22%20r%3D%229%22%20fill%3D%22%23f1d6a1%22%2F%3E%3Cpath%20d%3D%22M69%20115l6%207%20-4%205%207%206%22%20fill%3D%22none%22%20stroke%3D%22%23364c58%22%20stroke-width%3D%221.4%22%2F%3E%3Ctext%20x%3D%22175%22%20y%3D%22148%22%20fill%3D%22%236a3029%22%20font-style%3D%22italic%22%20font-size%3D%2214%22%20font-family%3D%22serif%22%3EA.%20Lira%3C%2Ftext%3E%3Ctext%20x%3D%228%22%20y%3D%22184%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20fill%3D%22%23333%22%3ECAT%C3%81LOGO%20%C2%B7%208%2F08%20%C2%B7%2012%3A04%3C%2Ftext%3E%3C%2Fsvg%3E",
     "actual": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%20viewBox%3D%220%200%20256%20192%22%3E%3Crect%20x%3D%2228%22%20y%3D%2215%22%20width%3D%22200%22%20height%3D%22155%22%20fill%3D%22%23654d33%22%20stroke%3D%22%233c332a%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%2226%22%20width%3D%22178%22%20height%3D%22133%22%20fill%3D%22%23d6c6a4%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2232%22%20width%3D%22166%22%20height%3D%22121%22%20fill%3D%22%23a5bdc7%22%2F%3E%3Cpath%20d%3D%22M45%20153L45%2094L98%2094V84H112V74H126V64H140V54H154V44H170V153Z%22%20fill%3D%22%235b829c%22%2F%3E%3Cpath%20d%3D%22M170%2044L211%2078V153H170Z%22%20fill%3D%22%23b8a67f%22%2F%3E%3Cpath%20d%3D%22M52%20146L98%20105L112%20105L126%2094L140%2094L154%2083L169%2083%22%20fill%3D%22none%22%20stroke%3D%22%23e1d2af%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%22174%22%20y%3D%2267%22%20width%3D%2219%22%20height%3D%2231%22%20fill%3D%22%236a5340%22%2F%3E%3Ccircle%20cx%3D%2277%22%20cy%3D%2261%22%20r%3D%229%22%20fill%3D%22%23f1d6a1%22%2F%3E%3Cpath%20d%3D%22M69%20115l6%207%20-4%205%207%206%22%20fill%3D%22none%22%20stroke%3D%22%23364c58%22%20stroke-width%3D%221.4%22%2F%3E%3Ctext%20x%3D%228%22%20y%3D%22184%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20fill%3D%22%23333%22%3EPOLIC%C3%8DA%20%C2%B7%208%2F08%20%C2%B7%2016%3A40%3C%2Ftext%3E%3C%2Fsvg%3E",
-    "prueba": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%20viewBox%3D%220%200%20256%20192%22%3E%3Crect%20x%3D%2228%22%20y%3D%2215%22%20width%3D%22200%22%20height%3D%22155%22%20fill%3D%22%23654d33%22%20stroke%3D%22%233c332a%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%2226%22%20width%3D%22178%22%20height%3D%22133%22%20fill%3D%22%23d6c6a4%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2232%22%20width%3D%22166%22%20height%3D%22121%22%20fill%3D%22%23bec5c3%22%2F%3E%3Cpath%20d%3D%22M45%20113L97%2071L115%2089L148%2058L211%20108V153H45Z%22%20fill%3D%22%2366757b%22%2F%3E%3Cpath%20d%3D%22M65%20149V93L76%2083L87%2093V149M108%20151V106L121%2097L134%20106V151M157%20151V87L174%2077L191%2087V151%22%20fill%3D%22%23d2cfc5%22%20stroke%3D%22%235c6669%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22175%22%20y%3D%22148%22%20fill%3D%22%236a3029%22%20font-style%3D%22italic%22%20font-size%3D%2214%22%20font-family%3D%22serif%22%3EA.%20Lira%3C%2Ftext%3E%3Ctext%20x%3D%228%22%20y%3D%22184%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20fill%3D%22%23333%22%3EPRUEBA%20DE%20REFLEJOS%20%C2%B7%208%2F08%20%C2%B7%2011%3A57%3C%2Ftext%3E%3C%2Fsvg%3E"
+    "prueba": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%20viewBox%3D%220%200%20256%20192%22%3E%3Crect%20x%3D%2228%22%20y%3D%2215%22%20width%3D%22200%22%20height%3D%22155%22%20fill%3D%22%23654d33%22%20stroke%3D%22%233c332a%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%2226%22%20width%3D%22178%22%20height%3D%22133%22%20fill%3D%22%23d6c6a4%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2232%22%20width%3D%22166%22%20height%3D%22121%22%20fill%3D%22%23bec5c3%22%2F%3E%3Cpath%20d%3D%22M45%20113L97%2071L115%2089L148%2058L211%20108V153H45Z%22%20fill%3D%22%2366757b%22%2F%3E%3Cpath%20d%3D%22M65%20149V93L76%2083L87%2093V149M108%20151V106L121%2097L134%20106V151M157%20151V87L174%2077L191%2087V151%22%20fill%3D%22%23d2cfc5%22%20stroke%3D%22%235c6669%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22175%22%20y%3D%22148%22%20fill%3D%22%236a3029%22%20font-style%3D%22italic%22%20font-size%3D%2214%22%20font-family%3D%22serif%22%3EA.%20Lira%3C%2Ftext%3E%3Ctext%20x%3D%228%22%20y%3D%22184%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20fill%3D%22%23333%22%3EPRUEBA%20DE%20REFLEJOS%20%C2%B7%208%2F08%20%C2%B7%2011%3A57%3C%2Ftext%3E%3Cpath%20d%3D%22M46%20150l7%20-11%2015%204%204%208H46Z%22%20fill%3D%22%23393d40%22%20stroke%3D%22%23d7d0c1%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E"
   },
   "EVX": {
     "catalogo": {
       "id": "catalogo",
       "name": "Catálogo",
-      "desc": "Lote 6: Escalera azul, óleo 60 × 40 cm, atribuido a Aurelio Lira. Obra enmarcada; inscripción A. Lira abajo a la derecha.",
+      "desc": "Lote 6: Escalera azul, óleo 60 × 40 cm, atribuido a Lira. Foto de Chayo (8/08, 12:04): inscripción A. Lira; grieta junto al peldaño.",
       "icon": "📖",
       "tipo": "Prueba",
       "origen": "Investigación",
@@ -136,7 +136,7 @@ ACTA.registerCase("caso4", {
     "orden": {
       "id": "orden",
       "name": "Orden de trabajo",
-      "desc": "8/08, 14:00. Lote 6: retirar vidrio para conservación. No desmontar bastidor. Autorizado: Basilio Sello.",
+      "desc": "8/08, 14:00. Lote 6: retirar vidrio para revisión. No desmontar bastidor. Autorizado: Basilio Sello.",
       "icon": "📄",
       "tipo": "Prueba",
       "origen": "Investigación"
@@ -164,12 +164,12 @@ ACTA.registerCase("caso4", {
       "icon": "📷",
       "tipo": "Prueba",
       "origen": "Investigación",
-      "ver": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%20viewBox%3D%220%200%20256%20192%22%3E%3Crect%20x%3D%2228%22%20y%3D%2215%22%20width%3D%22200%22%20height%3D%22155%22%20fill%3D%22%23654d33%22%20stroke%3D%22%233c332a%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%2226%22%20width%3D%22178%22%20height%3D%22133%22%20fill%3D%22%23d6c6a4%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2232%22%20width%3D%22166%22%20height%3D%22121%22%20fill%3D%22%23bec5c3%22%2F%3E%3Cpath%20d%3D%22M45%20113L97%2071L115%2089L148%2058L211%20108V153H45Z%22%20fill%3D%22%2366757b%22%2F%3E%3Cpath%20d%3D%22M65%20149V93L76%2083L87%2093V149M108%20151V106L121%2097L134%20106V151M157%20151V87L174%2077L191%2087V151%22%20fill%3D%22%23d2cfc5%22%20stroke%3D%22%235c6669%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22175%22%20y%3D%22148%22%20fill%3D%22%236a3029%22%20font-style%3D%22italic%22%20font-size%3D%2214%22%20font-family%3D%22serif%22%3EA.%20Lira%3C%2Ftext%3E%3Ctext%20x%3D%228%22%20y%3D%22184%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20fill%3D%22%23333%22%3EPRUEBA%20DE%20REFLEJOS%20%C2%B7%208%2F08%20%C2%B7%2011%3A57%3C%2Ftext%3E%3C%2Fsvg%3E"
+      "ver": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%20viewBox%3D%220%200%20256%20192%22%3E%3Crect%20x%3D%2228%22%20y%3D%2215%22%20width%3D%22200%22%20height%3D%22155%22%20fill%3D%22%23654d33%22%20stroke%3D%22%233c332a%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%2226%22%20width%3D%22178%22%20height%3D%22133%22%20fill%3D%22%23d6c6a4%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2232%22%20width%3D%22166%22%20height%3D%22121%22%20fill%3D%22%23bec5c3%22%2F%3E%3Cpath%20d%3D%22M45%20113L97%2071L115%2089L148%2058L211%20108V153H45Z%22%20fill%3D%22%2366757b%22%2F%3E%3Cpath%20d%3D%22M65%20149V93L76%2083L87%2093V149M108%20151V106L121%2097L134%20106V151M157%20151V87L174%2077L191%2087V151%22%20fill%3D%22%23d2cfc5%22%20stroke%3D%22%235c6669%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22175%22%20y%3D%22148%22%20fill%3D%22%236a3029%22%20font-style%3D%22italic%22%20font-size%3D%2214%22%20font-family%3D%22serif%22%3EA.%20Lira%3C%2Ftext%3E%3Ctext%20x%3D%228%22%20y%3D%22184%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20fill%3D%22%23333%22%3EPRUEBA%20DE%20REFLEJOS%20%C2%B7%208%2F08%20%C2%B7%2011%3A57%3C%2Ftext%3E%3Cpath%20d%3D%22M46%20150l7%20-11%2015%204%204%208H46Z%22%20fill%3D%22%23393d40%22%20stroke%3D%22%23d7d0c1%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E"
     },
     "comparacion": {
       "id": "comparacion",
       "name": "Informe comparativo",
-      "desc": "Coinciden fibras, grietas y reparación del reverso con registro 3/05. Mismo soporte, sin indicios de sustitución ni raspado.",
+      "desc": "Mayo, foto de Chayo 12:04 y obra actual: coinciden patrón de pinceladas, grietas y reparación del reverso. No hay indicios de sustitución.",
       "icon": "📄",
       "tipo": "Prueba",
       "origen": "Investigación"
@@ -205,6 +205,14 @@ ACTA.registerCase("caso4", {
       "icon": "📄",
       "tipo": "Prueba",
       "origen": "Investigación"
+    },
+    "vidrio": {
+      "id": "vidrio",
+      "name": "Vidrio del lote 6",
+      "desc": "Recuperado del depósito de la galería. Inscripción A. Lira en la cara exterior, en la posición que muestran las fotografías.",
+      "icon": "🖼️",
+      "tipo": "Prueba",
+      "origen": "Inspección policial"
     }
   },
   "PROFILES": [
@@ -1245,7 +1253,7 @@ ACTA.registerCase("caso4", {
             },
             {
               "who": "mara",
-              "text": "Sí. Me lo explicó ayer."
+              "text": "Sí. Chayo me lo dijo ayer."
             },
             {
               "who": "ines",
@@ -2663,7 +2671,7 @@ ACTA.registerCase("caso4", {
       "end": [
         {
           "who": "chayo",
-          "text": "Tengo que ordenar las fotos de ayer.",
+          "text": "Tengo que ordenar las fotos de la subasta.",
           "pos": "oficina"
         },
         {
@@ -3048,6 +3056,14 @@ ACTA.registerCase("caso4", {
                 },
                 {
                   "who": "ines",
+                  "text": "Chayo también tiene la foto de catálogo, tomada antes de la venta."
+                },
+                {
+                  "who": "eduardo",
+                  "text": "Incluiremos esa imagen. Necesitamos verificar que es la misma de entonces."
+                },
+                {
+                  "who": "ines",
                   "text": "¿Puede comparar este registro con la obra que quedó en la sala?"
                 },
                 {
@@ -3060,7 +3076,7 @@ ACTA.registerCase("caso4", {
                 },
                 {
                   "who": "eduardo",
-                  "text": "Coinciden el tejido, las grietas y la reparación.",
+                  "text": "Coinciden el patrón de pinceladas y las grietas con la foto del catálogo; el reverso, con el registro de mayo.",
                   "evidence": "comparacion"
                 },
                 {
@@ -3425,7 +3441,7 @@ ACTA.registerCase("caso4", {
       "end": [
         {
           "who": "ines",
-          "text": "(El cuadro de la pared es el mismo.)",
+          "text": "(La comparación ya está lista.)",
           "pos": "oficina"
         },
         {
@@ -3469,7 +3485,7 @@ ACTA.registerCase("caso4", {
     {
       "cmd": "cine",
       "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%20viewBox%3D%220%200%20256%20192%22%3E%3Crect%20x%3D%2228%22%20y%3D%2215%22%20width%3D%22200%22%20height%3D%22155%22%20fill%3D%22%23654d33%22%20stroke%3D%22%233c332a%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%2226%22%20width%3D%22178%22%20height%3D%22133%22%20fill%3D%22%23d6c6a4%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2232%22%20width%3D%22166%22%20height%3D%22121%22%20fill%3D%22%23a5bdc7%22%2F%3E%3Cpath%20d%3D%22M45%20153L45%2094L98%2094V84H112V74H126V64H140V54H154V44H170V153Z%22%20fill%3D%22%235b829c%22%2F%3E%3Cpath%20d%3D%22M170%2044L211%2078V153H170Z%22%20fill%3D%22%23b8a67f%22%2F%3E%3Cpath%20d%3D%22M52%20146L98%20105L112%20105L126%2094L140%2094L154%2083L169%2083%22%20fill%3D%22none%22%20stroke%3D%22%23e1d2af%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%22174%22%20y%3D%2267%22%20width%3D%2219%22%20height%3D%2231%22%20fill%3D%22%236a5340%22%2F%3E%3Ccircle%20cx%3D%2277%22%20cy%3D%2261%22%20r%3D%229%22%20fill%3D%22%23f1d6a1%22%2F%3E%3Cpath%20d%3D%22M69%20115l6%207%20-4%205%207%206%22%20fill%3D%22none%22%20stroke%3D%22%23364c58%22%20stroke-width%3D%221.4%22%2F%3E%3Ctext%20x%3D%228%22%20y%3D%22184%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20fill%3D%22%23333%22%3EPOLIC%C3%8DA%20%C2%B7%208%2F08%20%C2%B7%2016%3A40%3C%2Ftext%3E%3C%2Fsvg%3E",
-      "text": "Unas horas después. El mismo cuadro, en el mismo lugar."
+      "text": "Unas horas después. Una escalera idéntica sigue en la pared."
     },
     {
       "cmd": "cine",
@@ -3707,380 +3723,385 @@ ACTA.registerCase("caso4", {
     {
       "cmd": "location",
       "text": "8 de agosto · 11:50\nGalería El Marco",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "chayo",
       "text": "¡Mara!",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "mara",
       "text": "¡Chayo! Ven, estoy midiendo esto.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "Buenas.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "mara",
       "text": "Ah, ¿él es el abogado?",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "chayo",
       "text": "Sí.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "mara",
       "text": "Tengo una consulta.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "Dígame.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "mara",
       "text": "Si se me cae un cuadro encima, ¿es culpa mía o del cuadro?",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "...",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "chayo",
       "text": "Mara.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "mara",
       "text": "Es broma.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "mara",
       "text": "Un poco.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "(Me voy a alejar de los cuadros grandes.)",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "chayo",
       "text": "¿Cómo quedó mi marco?",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "mara",
       "text": "Bien. Pero quiero probar si el vidrio hace mucho reflejo.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "mara",
       "text": "Me prestaron el del lote seis un ratito.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "chayo",
       "text": "Ya.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "chayo",
       "text": "Clic.",
-      "pos": "galeriaFirma",
+      "pos": "galeriaAntes",
       "sfx": "foto"
     },
     {
       "who": "mara",
       "text": "Uy. Salió tu zapato.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "chayo",
       "text": "Lo borro después.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "mara",
       "text": "Mira. Si lo ponemos acá, se nota menos el reflejo.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "¡Señorita Marco!",
-      "pos": "galeriaFirma",
+      "pos": "galeriaAntes",
       "name": "???"
     },
     {
       "who": "mara",
       "text": "¡Ya voy!",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "Ese vidrio vuelve al lote seis. No es parte de sus materiales.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "mara",
       "text": "Sí, don Basilio.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "¿Y ustedes?",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "chayo",
       "text": "Rosario Catalán. Soy la del lote nueve.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "Ah, la fotografía.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "Muy bien.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "Soy...",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "¿Va a comprar?",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "A lo mejor.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "¡Encantado!",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "...",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "chayo",
       "text": "(Se le iluminó la cara.)",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "Basilio Sello. A su servicio.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "Tenemos también un lote de marcos. Muy económicos.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "¿Cuánto?",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "La puja empieza en dos mil.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "Ah.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "chayo",
       "text": "No te entusiasmes.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "mara",
       "text": "Si quiere un marco, le puedo hacer uno.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "...",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "(Ahora tengo dos personas vendiéndome marcos.)",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "cmd": "location",
       "text": "8 de agosto · 12:20\nInicio de la subasta",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "¡Lote cuatro! Marco de madera, veinticinco por treinta.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "Dos mil. ¿Alguien ofrece tres?",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "...",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "chayo",
       "text": "Justo.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "¡Tres mil!",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "Tres mil al caballero.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "celia",
       "text": "Cuatro.",
-      "pos": "galeriaFirma",
+      "pos": "galeriaAntes",
       "name": "???"
     },
     {
       "who": "ines",
       "text": "...",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "chayo",
       "text": "Ya.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "¡Cinco!",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "Cinco mil. ¿Alguien ofrece más?",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "celia",
       "text": "...",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "Una. Dos. ¡Vendido!",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "...",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "chayo",
       "text": "Felicitaciones. Acabas de comprar madera.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "Es madera buena.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "chayo",
       "text": "Ni siquiera tiene vidrio.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "...",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "¡Lote seis! Escalera azul, de Aurelio Lira.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "celia",
       "text": "¡Ese!",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "¿La señora quería mi marco también?",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "chayo",
       "text": "Parece.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "Una obra con firma. Garantizada.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "celia",
       "text": "¿Cabe en un espacio de sesenta y cinco centímetros?",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "Perfectamente.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "celia",
-      "text": "Me lo llevo.",
-      "pos": "galeriaFirma"
+      "text": "¡Ofrezco el precio de salida!",
+      "pos": "galeriaAntes"
     },
     {
       "who": "basilio",
       "text": "El precio de salida es dos millones cuatrocientos mil.",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
+    },
+    {
+      "who": "basilio",
+      "pos": "galeriaAntes",
+      "text": "Dos millones cuatrocientos mil. Una, dos... ¡vendido!"
     },
     {
       "who": "ines",
       "text": "...",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "who": "ines",
       "text": "(Me alegro de haber levantado la mano antes.)",
-      "pos": "galeriaFirma"
+      "pos": "galeriaAntes"
     },
     {
       "cmd": "location",
@@ -4636,7 +4657,7 @@ ACTA.registerCase("caso4", {
         },
         {
           "who": "ines",
-          "text": "Coinciden las fibras, la reparación del reverso y las grietas con el registro de mayo."
+          "text": "El patrón de pinceladas coincide con la foto de Chayo. Las fibras y la reparación, con el registro de mayo."
         },
         {
           "who": "fiscal",
@@ -4657,7 +4678,7 @@ ACTA.registerCase("caso4", {
         },
         {
           "who": "fiscal",
-          "text": "Queda por aclarar si dañó la obra al retirar la firma."
+          "text": "Queda por aclarar qué ocurrió con la inscripción que la compradora vio."
         },
         {
           "who": "mara",
@@ -4699,7 +4720,7 @@ ACTA.registerCase("caso4", {
     },
     {
       "cmd": "senalar",
-      "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%20viewBox%3D%220%200%20256%20192%22%3E%3Crect%20x%3D%2228%22%20y%3D%2215%22%20width%3D%22200%22%20height%3D%22155%22%20fill%3D%22%23654d33%22%20stroke%3D%22%233c332a%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%2226%22%20width%3D%22178%22%20height%3D%22133%22%20fill%3D%22%23d6c6a4%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2232%22%20width%3D%22166%22%20height%3D%22121%22%20fill%3D%22%23bec5c3%22%2F%3E%3Cpath%20d%3D%22M45%20113L97%2071L115%2089L148%2058L211%20108V153H45Z%22%20fill%3D%22%2366757b%22%2F%3E%3Cpath%20d%3D%22M65%20149V93L76%2083L87%2093V149M108%20151V106L121%2097L134%20106V151M157%20151V87L174%2077L191%2087V151%22%20fill%3D%22%23d2cfc5%22%20stroke%3D%22%235c6669%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22175%22%20y%3D%22148%22%20fill%3D%22%236a3029%22%20font-style%3D%22italic%22%20font-size%3D%2214%22%20font-family%3D%22serif%22%3EA.%20Lira%3C%2Ftext%3E%3Ctext%20x%3D%228%22%20y%3D%22184%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20fill%3D%22%23333%22%3EPRUEBA%20DE%20REFLEJOS%20%C2%B7%208%2F08%20%C2%B7%2011%3A57%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%20viewBox%3D%220%200%20256%20192%22%3E%3Crect%20x%3D%2228%22%20y%3D%2215%22%20width%3D%22200%22%20height%3D%22155%22%20fill%3D%22%23654d33%22%20stroke%3D%22%233c332a%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%2226%22%20width%3D%22178%22%20height%3D%22133%22%20fill%3D%22%23d6c6a4%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2232%22%20width%3D%22166%22%20height%3D%22121%22%20fill%3D%22%23bec5c3%22%2F%3E%3Cpath%20d%3D%22M45%20113L97%2071L115%2089L148%2058L211%20108V153H45Z%22%20fill%3D%22%2366757b%22%2F%3E%3Cpath%20d%3D%22M65%20149V93L76%2083L87%2093V149M108%20151V106L121%2097L134%20106V151M157%20151V87L174%2077L191%2087V151%22%20fill%3D%22%23d2cfc5%22%20stroke%3D%22%235c6669%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22175%22%20y%3D%22148%22%20fill%3D%22%236a3029%22%20font-style%3D%22italic%22%20font-size%3D%2214%22%20font-family%3D%22serif%22%3EA.%20Lira%3C%2Ftext%3E%3Ctext%20x%3D%228%22%20y%3D%22184%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20fill%3D%22%23333%22%3EPRUEBA%20DE%20REFLEJOS%20%C2%B7%208%2F08%20%C2%B7%2011%3A57%3C%2Ftext%3E%3Cpath%20d%3D%22M46%20150l7%20-11%2015%204%204%208H46Z%22%20fill%3D%22%23393d40%22%20stroke%3D%22%23d7d0c1%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E",
       "area": [
         170,
         131,
@@ -4793,6 +4814,15 @@ ACTA.registerCase("caso4", {
           "who": "ines",
           "text": "El señor Sello firmó su recepción.",
           "show": "recibo"
+        },
+        {
+          "who": "fiscal",
+          "text": "El investigador acaba de confirmar que el vidrio sigue en el depósito.",
+          "evidence": "vidrio"
+        },
+        {
+          "who": "fiscal",
+          "text": "Tiene la inscripción en la misma posición de las fotografías."
         },
         {
           "who": "fiscal",
@@ -5476,11 +5506,13 @@ ACTA.registerCase("caso4", {
   "BGLABELS": {
     "galeriaFirma": "GALERÍA EL MARCO",
     "tallerFirma": "TALLER MARCO",
-    "despachoFirma": "OFICINA DE SELLO"
+    "despachoFirma": "OFICINA DE SELLO",
+    "galeriaAntes": "GALERÍA EL MARCO"
   },
   "BG_PROVISIONAL": {
     "galeriaFirma": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%20viewBox%3D%220%200%20256%20192%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22256%22%20height%3D%22192%22%20fill%3D%22%23d6cbb7%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22133%22%20width%3D%22256%22%20height%3D%2259%22%20fill%3D%22%23967b61%22%2F%3E%3Cpath%20d%3D%22M0%20133H256M35%20192L92%20133M221%20192L164%20133%22%20stroke%3D%22%23716052%22%20fill%3D%22none%22%2F%3E%3Cg%20transform%3D%22translate(8%2C16)%20scale(.66)%22%3E%3Crect%20x%3D%2228%22%20y%3D%2215%22%20width%3D%22200%22%20height%3D%22155%22%20fill%3D%22%23654d33%22%20stroke%3D%22%233c332a%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%2226%22%20width%3D%22178%22%20height%3D%22133%22%20fill%3D%22%23d6c6a4%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2232%22%20width%3D%22166%22%20height%3D%22121%22%20fill%3D%22%23a5bdc7%22%2F%3E%3Cpath%20d%3D%22M45%20153L45%2094L98%2094V84H112V74H126V64H140V54H154V44H170V153Z%22%20fill%3D%22%235b829c%22%2F%3E%3Cpath%20d%3D%22M170%2044L211%2078V153H170Z%22%20fill%3D%22%23b8a67f%22%2F%3E%3Cpath%20d%3D%22M52%20146L98%20105L112%20105L126%2094L140%2094L154%2083L169%2083%22%20fill%3D%22none%22%20stroke%3D%22%23e1d2af%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%22174%22%20y%3D%2267%22%20width%3D%2219%22%20height%3D%2231%22%20fill%3D%22%236a5340%22%2F%3E%3Ccircle%20cx%3D%2277%22%20cy%3D%2261%22%20r%3D%229%22%20fill%3D%22%23f1d6a1%22%2F%3E%3Cpath%20d%3D%22M69%20115l6%207%20-4%205%207%206%22%20fill%3D%22none%22%20stroke%3D%22%23364c58%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%22184%22%20y%3D%2217%22%20width%3D%2258%22%20height%3D%2278%22%20fill%3D%22%2376614c%22%20stroke%3D%22%23544332%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22190%22%20y%3D%2224%22%20width%3D%2246%22%20height%3D%2264%22%20fill%3D%22%23a6b9b6%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%22123%22%20width%3D%2286%22%20height%3D%2213%22%20fill%3D%22%236e5946%22%2F%3E%3Crect%20x%3D%22179%22%20y%3D%22110%22%20width%3D%2263%22%20height%3D%2215%22%20fill%3D%22%2394714e%22%2F%3E%3C%2Fsvg%3E",
     "tallerFirma": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%20viewBox%3D%220%200%20256%20192%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22256%22%20height%3D%22192%22%20fill%3D%22%23a7a595%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22133%22%20width%3D%22256%22%20height%3D%2259%22%20fill%3D%22%23786957%22%2F%3E%3Cpath%20d%3D%22M0%20133H256M35%20192L92%20133M221%20192L164%20133%22%20stroke%3D%22%23716052%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2282%22%20width%3D%22172%22%20height%3D%2215%22%20fill%3D%22%2376593f%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2297%22%20width%3D%228%22%20height%3D%2274%22%20fill%3D%22%23624d38%22%2F%3E%3Crect%20x%3D%22163%22%20y%3D%2297%22%20width%3D%228%22%20height%3D%2274%22%20fill%3D%22%23624d38%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%2231%22%20width%3D%2261%22%20height%3D%2247%22%20fill%3D%22%23bda179%22%20stroke%3D%22%23514436%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%2236%22%20width%3D%2251%22%20height%3D%2237%22%20fill%3D%22%23a7b7b4%22%2F%3E%3Crect%20x%3D%22104%22%20y%3D%2223%22%20width%3D%2245%22%20height%3D%2252%22%20fill%3D%22%2373553c%22%20stroke%3D%22%23483b32%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22110%22%20y%3D%2229%22%20width%3D%2233%22%20height%3D%2240%22%20fill%3D%22%23ddd1b5%22%2F%3E%3Crect%20x%3D%22189%22%20y%3D%2215%22%20width%3D%2251%22%20height%3D%22119%22%20fill%3D%22%2368564a%22%2F%3E%3Crect%20x%3D%22196%22%20y%3D%2224%22%20width%3D%2237%22%20height%3D%2289%22%20fill%3D%22%23b5a88f%22%2F%3E%3C%2Fsvg%3E",
-    "despachoFirma": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%20viewBox%3D%220%200%20256%20192%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22256%22%20height%3D%22192%22%20fill%3D%22%23a9a69c%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22133%22%20width%3D%22256%22%20height%3D%2259%22%20fill%3D%22%23826b56%22%2F%3E%3Cpath%20d%3D%22M0%20133H256M35%20192L92%20133M221%20192L164%20133%22%20stroke%3D%22%23716052%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2223%22%20width%3D%22104%22%20height%3D%2274%22%20fill%3D%22%23665848%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2228%22%20width%3D%2292%22%20height%3D%2262%22%20fill%3D%22%23c0b399%22%2F%3E%3Crect%20x%3D%2254%22%20y%3D%22102%22%20width%3D%22177%22%20height%3D%2215%22%20fill%3D%22%23795a41%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22117%22%20width%3D%227%22%20height%3D%2260%22%20fill%3D%22%235f4a39%22%2F%3E%3Crect%20x%3D%22216%22%20y%3D%22117%22%20width%3D%227%22%20height%3D%2260%22%20fill%3D%22%235f4a39%22%2F%3E%3Crect%20x%3D%22115%22%20y%3D%2289%22%20width%3D%2265%22%20height%3D%2213%22%20fill%3D%22%23e6e1d3%22%2F%3E%3C%2Fsvg%3E"
+    "despachoFirma": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%20viewBox%3D%220%200%20256%20192%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22256%22%20height%3D%22192%22%20fill%3D%22%23a9a69c%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22133%22%20width%3D%22256%22%20height%3D%2259%22%20fill%3D%22%23826b56%22%2F%3E%3Cpath%20d%3D%22M0%20133H256M35%20192L92%20133M221%20192L164%20133%22%20stroke%3D%22%23716052%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2223%22%20width%3D%22104%22%20height%3D%2274%22%20fill%3D%22%23665848%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2228%22%20width%3D%2292%22%20height%3D%2262%22%20fill%3D%22%23c0b399%22%2F%3E%3Crect%20x%3D%2254%22%20y%3D%22102%22%20width%3D%22177%22%20height%3D%2215%22%20fill%3D%22%23795a41%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22117%22%20width%3D%227%22%20height%3D%2260%22%20fill%3D%22%235f4a39%22%2F%3E%3Crect%20x%3D%22216%22%20y%3D%22117%22%20width%3D%227%22%20height%3D%2260%22%20fill%3D%22%235f4a39%22%2F%3E%3Crect%20x%3D%22115%22%20y%3D%2289%22%20width%3D%2265%22%20height%3D%2213%22%20fill%3D%22%23e6e1d3%22%2F%3E%3C%2Fsvg%3E",
+    "galeriaAntes": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%20viewBox%3D%220%200%20256%20192%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22256%22%20height%3D%22192%22%20fill%3D%22%23d6cbb7%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22133%22%20width%3D%22256%22%20height%3D%2259%22%20fill%3D%22%23967b61%22%2F%3E%3Cpath%20d%3D%22M0%20133H256M35%20192L92%20133M221%20192L164%20133%22%20stroke%3D%22%23716052%22%20fill%3D%22none%22%2F%3E%3Cg%20transform%3D%22translate(8%2C16)%20scale(.66)%22%3E%3Crect%20x%3D%2228%22%20y%3D%2215%22%20width%3D%22200%22%20height%3D%22155%22%20fill%3D%22%23654d33%22%20stroke%3D%22%233c332a%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%2226%22%20width%3D%22178%22%20height%3D%22133%22%20fill%3D%22%23d6c6a4%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2232%22%20width%3D%22166%22%20height%3D%22121%22%20fill%3D%22%23a5bdc7%22%2F%3E%3Cpath%20d%3D%22M45%20153L45%2094L98%2094V84H112V74H126V64H140V54H154V44H170V153Z%22%20fill%3D%22%235b829c%22%2F%3E%3Cpath%20d%3D%22M170%2044L211%2078V153H170Z%22%20fill%3D%22%23b8a67f%22%2F%3E%3Cpath%20d%3D%22M52%20146L98%20105L112%20105L126%2094L140%2094L154%2083L169%2083%22%20fill%3D%22none%22%20stroke%3D%22%23e1d2af%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%22174%22%20y%3D%2267%22%20width%3D%2219%22%20height%3D%2231%22%20fill%3D%22%236a5340%22%2F%3E%3Ccircle%20cx%3D%2277%22%20cy%3D%2261%22%20r%3D%229%22%20fill%3D%22%23f1d6a1%22%2F%3E%3Cpath%20d%3D%22M69%20115l6%207%20-4%205%207%206%22%20fill%3D%22none%22%20stroke%3D%22%23364c58%22%20stroke-width%3D%221.4%22%2F%3E%3Ctext%20x%3D%22175%22%20y%3D%22148%22%20fill%3D%22%236a3029%22%20font-style%3D%22italic%22%20font-size%3D%2214%22%20font-family%3D%22serif%22%3EA.%20Lira%3C%2Ftext%3E%3C%2Fg%3E%3Crect%20x%3D%22184%22%20y%3D%2217%22%20width%3D%2258%22%20height%3D%2278%22%20fill%3D%22%2376614c%22%20stroke%3D%22%23544332%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22190%22%20y%3D%2224%22%20width%3D%2246%22%20height%3D%2264%22%20fill%3D%22%23a6b9b6%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%22123%22%20width%3D%2286%22%20height%3D%2213%22%20fill%3D%22%236e5946%22%2F%3E%3Crect%20x%3D%22179%22%20y%3D%22110%22%20width%3D%2263%22%20height%3D%2215%22%20fill%3D%22%2394714e%22%2F%3E%3C%2Fsvg%3E"
   }
 });
