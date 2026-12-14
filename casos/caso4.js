@@ -322,7 +322,2333 @@ ACTA.registerCase("caso4", {
     ]
   ],
   "CROSS": {},
-  "INV": {},
+  "INV": {
+    "dia1": {
+      "start": "locutorio",
+      "fecha": "9 de agosto",
+      "hora": 580,
+      "paso": 30,
+      "music": "investigacion",
+      "done": {
+        "ev": [
+          "catalogo",
+          "actual",
+          "orden",
+          "recibo"
+        ],
+        "flags": [
+          "encargo",
+          "maraVersion",
+          "celiaVersion",
+          "selloVersion",
+          "irenePresentada"
+        ]
+      },
+      "hints": {
+        "catalogo": "(Celia tiene el catálogo de la venta.)",
+        "actual": "(Estuardo tiene la foto policial.)",
+        "orden": "(Busca la orden en el taller.)",
+        "recibo": "(En el taller guardan los recibos.)",
+        "encargo": "(Pregunta a Mara por el encargo.)",
+        "maraVersion": "(Necesito la versión de Mara.)",
+        "celiaVersion": "(La compradora estuvo allí.)",
+        "selloVersion": "(Habla con el dueño.)",
+        "irenePresentada": "(Visita a la profesora de Mara.)"
+      },
+      "places": {
+        "locutorio": {
+          "name": "Centro de detención",
+          "moves": [
+            "galeria",
+            "tallerMarco",
+            "comisaria",
+            "oficina"
+          ],
+          "people": [
+            {
+              "who": "mara"
+            }
+          ],
+          "enter": [
+            {
+              "who": "mara",
+              "text": "¿Trajo la foto?"
+            },
+            {
+              "who": "ines",
+              "text": "¿Qué foto?"
+            },
+            {
+              "who": "mara",
+              "text": "La de ayer. La que faltaba enmarcar."
+            },
+            {
+              "who": "chayo",
+              "text": "Está en mi casa. No venimos por eso, Mara."
+            },
+            {
+              "who": "mara",
+              "text": "Ah. Perdón. Pensé que..."
+            },
+            {
+              "who": "ines",
+              "text": "Soy Justo Valdivia, defensor público."
+            },
+            {
+              "who": "mara",
+              "text": "Sí. Me lo explicó ayer."
+            },
+            {
+              "who": "ines",
+              "text": "Me asignaron tu defensa esta mañana."
+            },
+            {
+              "who": "mara",
+              "text": "..."
+            },
+            {
+              "who": "mara",
+              "text": "¿Me va a costar mucha plata?"
+            },
+            {
+              "who": "ines",
+              "text": "No."
+            },
+            {
+              "who": "mara",
+              "text": "¿Y el marco?"
+            },
+            {
+              "who": "chayo",
+              "text": "¡Mara! Olvídate del marco."
+            },
+            {
+              "who": "mara",
+              "text": "Pero si lo dejé a medias."
+            },
+            {
+              "who": "ines",
+              "text": "Chayo no te va a cobrar por eso."
+            },
+            {
+              "who": "chayo",
+              "text": "Ni yo ni nadie."
+            },
+            {
+              "who": "mara",
+              "text": "Ah."
+            },
+            {
+              "who": "mara",
+              "text": "Qué bueno."
+            }
+          ],
+          "talk": [
+            {
+              "id": "m_oficio",
+              "who": "mara",
+              "t": "Tu trabajo",
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "¿Hace cuánto trabajas con cuadros?"
+                },
+                {
+                  "who": "mara",
+                  "text": "Desde chica. Mi mamá tenía un taller."
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿El de la calle Victoria?"
+                },
+                {
+                  "who": "mara",
+                  "text": "Sí. Todavía está, pero lo atiendo yo."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Haces todo sola?"
+                },
+                {
+                  "who": "mara",
+                  "text": "Casi todo. Irene me enseñó conservación."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Irene?"
+                },
+                {
+                  "who": "mara",
+                  "text": "Mi profesora. Dice que una reparación buena es la que no se nota."
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Y el marco de mi foto?"
+                },
+                {
+                  "who": "mara",
+                  "text": "Ese sí se tiene que notar. Si no, ¿para qué se lo hice?"
+                },
+                {
+                  "who": "chayo",
+                  "text": "Ja."
+                },
+                {
+                  "who": "mara",
+                  "text": "Yo quiero que se vean bonitos. No que parezcan caros."
+                }
+              ]
+            },
+            {
+              "id": "m_enc",
+              "who": "mara",
+              "t": "El encargo",
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "¿Qué te pidió Basilio ayer?"
+                },
+                {
+                  "who": "mara",
+                  "text": "Retirar el vidrio del lote seis."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Por qué?"
+                },
+                {
+                  "who": "mara",
+                  "text": "Reflejaba mucho. Había que mandarlo a revisar."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿El cuadro también?"
+                },
+                {
+                  "who": "mara",
+                  "text": "No. El bastidor tenía que quedarse en la sala."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Tienes la orden?"
+                },
+                {
+                  "who": "mara",
+                  "text": "En el taller. Guardamos las copias por número."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Y él recibió el vidrio?"
+                },
+                {
+                  "who": "mara",
+                  "text": "Sí. En persona. Me firmó el recibo."
+                },
+                {
+                  "who": "mara",
+                  "text": "Todavía me hizo esperar porque no encontraba el lápiz.",
+                  "flag": "encargo"
+                }
+              ]
+            },
+            {
+              "id": "m_ver",
+              "who": "mara",
+              "t": "La acusación",
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "¿Cuándo se dieron cuenta de que faltaba la firma?"
+                },
+                {
+                  "who": "mara",
+                  "text": "Yo no estaba. Me llamaron para que volviera."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Qué te dijeron?"
+                },
+                {
+                  "who": "mara",
+                  "text": "Que había cambiado el cuadro por una copia."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Y qué respondiste?"
+                },
+                {
+                  "who": "mara",
+                  "text": "Que yo no había sacado el cuadro."
+                },
+                {
+                  "who": "mara",
+                  "text": "Basilio dijo que me habían visto llevándomelo."
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Quién?"
+                },
+                {
+                  "who": "mara",
+                  "text": "La señora que compró el lote."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Qué llevabas?"
+                },
+                {
+                  "who": "mara",
+                  "text": "El vidrio con su marco de transporte. Nada de tela."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Y la firma?"
+                },
+                {
+                  "who": "mara",
+                  "text": "No sé. Yo miraba los bordes. No estaba leyendo el cuadro."
+                },
+                {
+                  "who": "mara",
+                  "text": "Si esto sale en el diario no me van a confiar ni una foto de carné.",
+                  "flag": "maraVersion"
+                },
+                {
+                  "who": "chayo",
+                  "text": "Mi foto todavía te la confío."
+                },
+                {
+                  "who": "mara",
+                  "text": "..."
+                },
+                {
+                  "who": "mara",
+                  "text": "Gracias."
+                }
+              ]
+            }
+          ],
+          "examine": [],
+          "present": {
+            "mara": {
+              "credencial": [
+                {
+                  "who": "mara",
+                  "text": "¿Ese marco se lo hice yo?"
+                },
+                {
+                  "who": "ines",
+                  "text": "No."
+                },
+                {
+                  "who": "mara",
+                  "text": "Ya decía yo."
+                },
+                {
+                  "who": "ines",
+                  "text": "..."
+                }
+              ],
+              "default": [
+                {
+                  "who": "mara",
+                  "text": "No sabría decirle nada de eso."
+                }
+              ]
+            }
+          }
+        },
+        "galeria": {
+          "name": "Galería El Marco",
+          "moves": [
+            "locutorio",
+            "tallerMarco",
+            "comisaria",
+            "despachoSello",
+            "oficina"
+          ],
+          "people": [
+            {
+              "who": "celia"
+            }
+          ],
+          "enter": [
+            {
+              "who": "celia",
+              "text": "¡Señorita!"
+            },
+            {
+              "who": "chayo",
+              "text": "Señora Celia."
+            },
+            {
+              "who": "celia",
+              "text": "¿Se acuerda de mí?"
+            },
+            {
+              "who": "chayo",
+              "text": "Claro. Compró el lote seis."
+            },
+            {
+              "who": "celia",
+              "text": "Compré, no me lo entregaron."
+            },
+            {
+              "who": "ines",
+              "text": "Ah."
+            },
+            {
+              "who": "celia",
+              "text": "Señor, ¿usted trabaja aquí?"
+            },
+            {
+              "who": "ines",
+              "text": "Soy abogado."
+            },
+            {
+              "who": "celia",
+              "text": "Mejor. ¿Cuándo me devuelven mi plata?"
+            },
+            {
+              "who": "ines",
+              "text": "No soy abogado de la galería."
+            },
+            {
+              "who": "celia",
+              "text": "Entonces, ¿de qué lado está?"
+            },
+            {
+              "who": "ines",
+              "text": "De la muchacha que detuvieron."
+            },
+            {
+              "who": "celia",
+              "text": "Ah."
+            },
+            {
+              "who": "celia",
+              "text": "..."
+            },
+            {
+              "who": "celia",
+              "text": "Igual puede escucharme."
+            }
+          ],
+          "talk": [
+            {
+              "id": "a_compra",
+              "who": "celia",
+              "t": "La compra",
+              "lines": [
+                {
+                  "who": "celia",
+                  "text": "Yo no compro por impulso. Nunca."
+                },
+                {
+                  "who": "ines",
+                  "text": "Entiendo."
+                },
+                {
+                  "who": "celia",
+                  "text": "Traje un presupuesto, una cinta de medir y un listado."
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Y el lote seis?"
+                },
+                {
+                  "who": "celia",
+                  "text": "Ese lo compré porque me gustó."
+                },
+                {
+                  "who": "ines",
+                  "text": "..."
+                },
+                {
+                  "who": "celia",
+                  "text": "¡No por impulso! Me gustó después de revisar el listado."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Le dijeron de quién era la obra?"
+                },
+                {
+                  "who": "celia",
+                  "text": "Aurelio Lira. La vi en el catálogo."
+                },
+                {
+                  "who": "celia",
+                  "text": "Aquí. Lote seis.",
+                  "evidence": "catalogo"
+                },
+                {
+                  "who": "chayo",
+                  "text": "La escalera azul."
+                },
+                {
+                  "who": "celia",
+                  "text": "Es para el comedor. Mi marido dice que ya tenemos una escalera."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿En el comedor?"
+                },
+                {
+                  "who": "celia",
+                  "text": "¡En la casa! No entiende de decoración."
+                }
+              ]
+            },
+            {
+              "id": "a_vio",
+              "who": "celia",
+              "t": "Lo que vio",
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "¿Vio salir a Mara con el cuadro?"
+                },
+                {
+                  "who": "celia",
+                  "text": "Sí. Llevaba un marco enorme, envuelto."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Vio la pintura?"
+                },
+                {
+                  "who": "celia",
+                  "text": "No. Estaba envuelto."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Por qué pensó que era el lote seis?"
+                },
+                {
+                  "who": "celia",
+                  "text": "Era de ese tamaño. Y la vi trabajando delante del lote."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Cuándo vio que no tenía firma?"
+                },
+                {
+                  "who": "celia",
+                  "text": "Cuando volví a mirar la pared."
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿La escalera seguía ahí?"
+                },
+                {
+                  "who": "celia",
+                  "text": "Sí. Pero no era MI escalera."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Cómo lo sabe?"
+                },
+                {
+                  "who": "celia",
+                  "text": "Porque la mía tenía firma."
+                },
+                {
+                  "who": "celia",
+                  "text": "Una obra de Lira no deja de ser de Lira porque a alguien se le ocurra cambiarla.",
+                  "flag": "celiaVersion"
+                }
+              ]
+            },
+            {
+              "id": "a_gusto",
+              "who": "celia",
+              "t": "La escalera",
+              "lines": [
+                {
+                  "who": "chayo",
+                  "text": "¿Conoce otras obras de Lira?"
+                },
+                {
+                  "who": "celia",
+                  "text": "Una en el museo. Otra en una revista."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Y esta?"
+                },
+                {
+                  "who": "celia",
+                  "text": "Esta me gustó antes de saber quién la había pintado."
+                },
+                {
+                  "who": "celia",
+                  "text": "Pero mi marido dijo que si iba a gastar tanto, por lo menos fuera algo conocido."
+                },
+                {
+                  "who": "ines",
+                  "text": "Ah."
+                },
+                {
+                  "who": "celia",
+                  "text": "¿Sabe qué es lo peor?"
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Qué?"
+                },
+                {
+                  "who": "celia",
+                  "text": "Ahora me pregunta por el cuadro todos los días."
+                },
+                {
+                  "who": "celia",
+                  "text": "Nunca le había interesado tanto la pintura."
+                }
+              ]
+            }
+          ],
+          "examine": [
+            {
+              "id": "cuadro",
+              "t": "Lote seis",
+              "area": [
+                15,
+                20,
+                140,
+                105
+              ],
+              "lines": [
+                {
+                  "who": "chayo",
+                  "text": "La policía dejó el cuadro en la sala."
+                },
+                {
+                  "who": "ines",
+                  "text": "Es la misma escalera que vi ayer."
+                },
+                {
+                  "who": "chayo",
+                  "text": "Eso parece."
+                },
+                {
+                  "who": "celia",
+                  "text": "¡Pero falta la firma!"
+                },
+                {
+                  "who": "ines",
+                  "text": "Sí, señora Celia."
+                }
+              ]
+            },
+            {
+              "id": "lote7",
+              "t": "Otro cuadro",
+              "area": [
+                184,
+                17,
+                58,
+                80
+              ],
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "¿Qué es eso?"
+                },
+                {
+                  "who": "chayo",
+                  "text": "Una naturaleza muerta."
+                },
+                {
+                  "who": "ines",
+                  "text": "Parece una empanada."
+                },
+                {
+                  "who": "chayo",
+                  "text": "Es una pera."
+                },
+                {
+                  "who": "ines",
+                  "text": "Ah."
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Quieres una empanada?"
+                },
+                {
+                  "who": "ines",
+                  "text": "Sí."
+                },
+                {
+                  "who": "chayo",
+                  "text": "Ya. Cuando salgamos."
+                }
+              ]
+            },
+            {
+              "id": "banco",
+              "t": "Banco",
+              "area": [
+                8,
+                121,
+                90,
+                30
+              ],
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "Hay un banquito."
+                },
+                {
+                  "who": "chayo",
+                  "text": "No te sientes. Tiene un número."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿También lo venden?"
+                },
+                {
+                  "who": "chayo",
+                  "text": "Parece."
+                },
+                {
+                  "who": "ines",
+                  "text": "(¿La silla de mi oficina será una obra de arte?)"
+                }
+              ]
+            }
+          ],
+          "present": {
+            "celia": {
+              "catalogo": [
+                {
+                  "who": "celia",
+                  "text": "Mire la esquina inferior. Eso fue lo que me ofrecieron."
+                },
+                {
+                  "who": "ines",
+                  "text": "Lo veo."
+                }
+              ],
+              "default": [
+                {
+                  "who": "celia",
+                  "text": "¿Eso sirve para que me devuelvan mi plata?"
+                },
+                {
+                  "who": "ines",
+                  "text": "Todavía no lo sé."
+                }
+              ]
+            }
+          },
+          "bg": "galeriaFirma"
+        },
+        "tallerMarco": {
+          "name": "Taller Marco · calle Victoria",
+          "moves": [
+            "locutorio",
+            "galeria",
+            "comisaria",
+            "oficina"
+          ],
+          "people": [
+            {
+              "who": "irene"
+            }
+          ],
+          "enter": [
+            {
+              "who": "irene",
+              "text": "¿Traen algo para enmarcar?"
+            },
+            {
+              "who": "chayo",
+              "text": "Venimos por Mara."
+            },
+            {
+              "who": "irene",
+              "text": "Ah. Cierren la puerta con cuidado."
+            },
+            {
+              "who": "ines",
+              "text": "Claro."
+            },
+            {
+              "who": "irene",
+              "text": "No, con cuidado de verdad."
+            },
+            {
+              "who": "ines",
+              "text": "..."
+            },
+            {
+              "who": "irene",
+              "text": "Ese marco que tiene detrás suyo lleva dos días secándose."
+            },
+            {
+              "who": "ines",
+              "text": "¡Ah!"
+            },
+            {
+              "who": "chayo",
+              "text": "Justo, quédate ahí."
+            },
+            {
+              "who": "irene",
+              "text": "Irene Veta. Yo trabajaba con la mamá de Mara."
+            },
+            {
+              "who": "ines",
+              "text": "Justo Valdivia."
+            },
+            {
+              "who": "irene",
+              "text": "Ya. El abogado."
+            },
+            {
+              "who": "irene",
+              "text": "Si viene a buscar papeles, no ponga las manos donde hay cola."
+            }
+          ],
+          "talk": [
+            {
+              "id": "v_prof",
+              "who": "irene",
+              "t": "Mara",
+              "lines": [
+                {
+                  "who": "irene",
+                  "text": "Es buena para el trabajo. Se fija en las esquinas."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Y en las firmas?"
+                },
+                {
+                  "who": "irene",
+                  "text": "No necesariamente. El que viene por un marco no siempre le cuenta la historia del cuadro."
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Ella hizo el marco de mi foto?"
+                },
+                {
+                  "who": "irene",
+                  "text": "Sí. Con un retazo que guardaba desde hace meses."
+                },
+                {
+                  "who": "irene",
+                  "text": "Le dije que lo vendiera."
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Y qué dijo?"
+                },
+                {
+                  "who": "irene",
+                  "text": "Que le gustaba la foto."
+                },
+                {
+                  "who": "chayo",
+                  "text": "..."
+                },
+                {
+                  "who": "irene",
+                  "text": "Tiene esa costumbre."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Cuál?"
+                },
+                {
+                  "who": "irene",
+                  "text": "Dejar cosas bonitas sin cobrar todo lo que valen."
+                },
+                {
+                  "who": "ines",
+                  "text": "Entiendo.",
+                  "flag": "irenePresentada"
+                }
+              ]
+            },
+            {
+              "id": "v_sello",
+              "who": "irene",
+              "t": "La galería",
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "¿Ha trabajado con Basilio?"
+                },
+                {
+                  "who": "irene",
+                  "text": "Hace años. Me pide informes de conservación."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Conocía el lote seis?"
+                },
+                {
+                  "who": "irene",
+                  "text": "Sí. Lo revisé en mayo."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Tiene el informe?"
+                },
+                {
+                  "who": "irene",
+                  "text": "El archivo está en mi casa. No quiero afirmar algo de memoria."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Podría buscarlo?"
+                },
+                {
+                  "who": "irene",
+                  "text": "Si me dice qué necesita comprobar, sí."
+                }
+              ]
+            }
+          ],
+          "examine": [
+            {
+              "id": "carpeta",
+              "t": "Archivador",
+              "area": [
+                188,
+                15,
+                53,
+                119
+              ],
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "¿Puedo ver el archivador?"
+                },
+                {
+                  "who": "irene",
+                  "text": "Orden de trabajo número catorce. Segundo separador."
+                },
+                {
+                  "who": "ines",
+                  "text": "..."
+                },
+                {
+                  "who": "irene",
+                  "text": "El segundo, joven."
+                },
+                {
+                  "who": "ines",
+                  "text": "Aquí está. Retirar vidrio, mantener bastidor.",
+                  "evidence": "orden"
+                },
+                {
+                  "who": "irene",
+                  "text": "Mara guarda las copias por si hay problemas con el cobro."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Y el recibo?"
+                },
+                {
+                  "who": "irene",
+                  "text": "Pegado detrás."
+                },
+                {
+                  "who": "ines",
+                  "text": "Recibido por Basilio Sello. Catorce veinticinco.",
+                  "evidence": "recibo"
+                },
+                {
+                  "who": "chayo",
+                  "text": "Entonces tenemos constancia de lo que entregó."
+                }
+              ]
+            },
+            {
+              "id": "marcos",
+              "t": "Marcos",
+              "area": [
+                25,
+                30,
+                125,
+                50
+              ],
+              "lines": [
+                {
+                  "who": "chayo",
+                  "text": "¡Mira ese verde!"
+                },
+                {
+                  "who": "ines",
+                  "text": "No."
+                },
+                {
+                  "who": "chayo",
+                  "text": "Ni siquiera te dije para qué."
+                },
+                {
+                  "who": "ines",
+                  "text": "Para mi oficina."
+                },
+                {
+                  "who": "chayo",
+                  "text": "¡Eres buen adivino!"
+                },
+                {
+                  "who": "irene",
+                  "text": "Si quiere le hacemos uno a la medida de la credencial."
+                },
+                {
+                  "who": "ines",
+                  "text": "No, gracias."
+                },
+                {
+                  "who": "irene",
+                  "text": "Es gratis si me deja elegir el color."
+                },
+                {
+                  "who": "ines",
+                  "text": "..."
+                },
+                {
+                  "who": "chayo",
+                  "text": "Está pensando en aceptarlo."
+                }
+              ]
+            }
+          ],
+          "bg": "tallerFirma"
+        },
+        "comisaria": {
+          "name": "Comisaría",
+          "moves": [
+            "locutorio",
+            "galeria",
+            "tallerMarco",
+            "oficina"
+          ],
+          "people": [
+            {
+              "who": "eduardo"
+            }
+          ],
+          "enter": [
+            {
+              "who": "eduardo",
+              "text": "¡Valdivia! Esta vez no hay autopsia."
+            },
+            {
+              "who": "ines",
+              "text": "Menos mal."
+            },
+            {
+              "who": "eduardo",
+              "text": "Pero tengo tres personas que dicen haber perdido el mismo cuadro."
+            },
+            {
+              "who": "ines",
+              "text": "¿Tres?"
+            },
+            {
+              "who": "eduardo",
+              "text": "La compradora, el dueño y la aseguradora."
+            },
+            {
+              "who": "ines",
+              "text": "Ah."
+            },
+            {
+              "who": "eduardo",
+              "text": "..."
+            },
+            {
+              "who": "eduardo",
+              "text": "La aseguradora no lo perdió."
+            },
+            {
+              "who": "ines",
+              "text": "Entiendo."
+            },
+            {
+              "who": "eduardo",
+              "text": "Estoy tratando de ordenar las declaraciones."
+            }
+          ],
+          "talk": [
+            {
+              "id": "d_foto",
+              "who": "eduardo",
+              "t": "La foto policial",
+              "lines": [
+                {
+                  "who": "eduardo",
+                  "text": "La denunciante dice que la pintura de Lira ya no está."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Y qué hay en la pared?"
+                },
+                {
+                  "who": "eduardo",
+                  "text": "Esto. La escalera azul sin firma.",
+                  "evidence": "actual"
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Pueden distinguir una copia?"
+                },
+                {
+                  "who": "eduardo",
+                  "text": "No soy perito en arte. Solicité una comparación."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Entre qué obras?"
+                },
+                {
+                  "who": "eduardo",
+                  "text": "La de la pared y una imagen anterior con suficiente detalle."
+                },
+                {
+                  "who": "ines",
+                  "text": "Entiendo."
+                },
+                {
+                  "who": "eduardo",
+                  "text": "De momento, la desaparición de la firma es el principal indicio de sustitución."
+                }
+              ]
+            },
+            {
+              "id": "d_det",
+              "who": "eduardo",
+              "t": "La detención",
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "¿Encontraron un cuadro en el taller?"
+                },
+                {
+                  "who": "eduardo",
+                  "text": "No. Revisaron los encargos pendientes. Ninguno corresponde al lote seis."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Entonces en qué se basa la detención?"
+                },
+                {
+                  "who": "eduardo",
+                  "text": "La denuncia de Sello, la testigo que la vio salir y el cambio en el cuadro."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Alguna grabación?"
+                },
+                {
+                  "who": "eduardo",
+                  "text": "No. La galería no tiene cámara en la sala."
+                },
+                {
+                  "who": "eduardo",
+                  "text": "Tenemos que trabajar con lo que sí existe."
+                },
+                {
+                  "who": "ines",
+                  "text": "Bien."
+                }
+              ]
+            }
+          ],
+          "examine": []
+        },
+        "despachoSello": {
+          "name": "Galería · oficina de Sello",
+          "moves": [
+            "galeria",
+            "tallerMarco",
+            "oficina"
+          ],
+          "people": [
+            {
+              "who": "basilio"
+            }
+          ],
+          "enter": [
+            {
+              "who": "basilio",
+              "text": "¡Adelante! ¿Compran, venden o tasan?"
+            },
+            {
+              "who": "ines",
+              "text": "Defiendo a Mara Marco."
+            },
+            {
+              "who": "basilio",
+              "text": "..."
+            },
+            {
+              "who": "basilio",
+              "text": "Entonces siéntese."
+            },
+            {
+              "who": "chayo",
+              "text": "¿Puedo dejar aquí mi bolso?"
+            },
+            {
+              "who": "basilio",
+              "text": "En el piso. Ese sillón es de época."
+            },
+            {
+              "who": "chayo",
+              "text": "Ah."
+            },
+            {
+              "who": "basilio",
+              "text": "No hay que tocar la tapicería."
+            },
+            {
+              "who": "ines",
+              "text": "¿Y usted se sienta?"
+            },
+            {
+              "who": "basilio",
+              "text": "Yo sé sentarme."
+            },
+            {
+              "who": "ines",
+              "text": "(He venido a que me expliquen hasta cómo sentarme.)"
+            }
+          ],
+          "talk": [
+            {
+              "id": "b_rel",
+              "who": "basilio",
+              "t": "La obra",
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "¿Desde cuándo tenía la Escalera azul?"
+                },
+                {
+                  "who": "basilio",
+                  "text": "Mayo. La adquirí en una liquidación."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Y quién confirmó la autoría?"
+                },
+                {
+                  "who": "basilio",
+                  "text": "Yo mismo. Llevo veinte años en esto."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Conocía al pintor?"
+                },
+                {
+                  "who": "basilio",
+                  "text": "No personalmente. Murió antes de que yo abriera la galería."
+                },
+                {
+                  "who": "chayo",
+                  "text": "Pero hizo revisar la obra, ¿verdad?"
+                },
+                {
+                  "who": "basilio",
+                  "text": "Por motivos de conservación. Nada que ver con la autoría."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Conservación?"
+                },
+                {
+                  "who": "basilio",
+                  "text": "El marco tenía problemas."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Y qué le pidió a Mara?"
+                },
+                {
+                  "who": "basilio",
+                  "text": "Revisar el vidrio. El cuadro debía quedarse como estaba."
+                },
+                {
+                  "who": "ines",
+                  "text": "Entiendo.",
+                  "flag": "selloVersion"
+                }
+              ]
+            },
+            {
+              "id": "b_den",
+              "who": "basilio",
+              "t": "La denuncia",
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "¿Qué vio después del trabajo?"
+                },
+                {
+                  "who": "basilio",
+                  "text": "El cuadro sin firma."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Lo examinó de cerca?"
+                },
+                {
+                  "who": "basilio",
+                  "text": "Por supuesto. Un Lira no se vende sin una firma."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Y denunció que el original había sido sustraído?"
+                },
+                {
+                  "who": "basilio",
+                  "text": "¡Claro! Yo no voy a vender una reproducción."
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Le devolvió la plata a Celia?"
+                },
+                {
+                  "who": "basilio",
+                  "text": "Todavía no corresponde. Hay una investigación en curso."
+                },
+                {
+                  "who": "ines",
+                  "text": "..."
+                },
+                {
+                  "who": "basilio",
+                  "text": "La galería también es víctima, abogado."
+                }
+              ]
+            },
+            {
+              "id": "b_mar",
+              "who": "basilio",
+              "t": "Mara",
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "¿Por qué la contrató?"
+                },
+                {
+                  "who": "basilio",
+                  "text": "Es barata."
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Y buena?"
+                },
+                {
+                  "who": "basilio",
+                  "text": "Es barata y buena."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Alguna vez le había faltado algo antes?"
+                },
+                {
+                  "who": "basilio",
+                  "text": "No."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Y por qué estaba tan seguro de que fue ella?"
+                },
+                {
+                  "who": "basilio",
+                  "text": "Porque fue la que trabajó en el cuadro."
+                },
+                {
+                  "who": "basilio",
+                  "text": "No se necesita una carrera de derecho para entenderlo."
+                },
+                {
+                  "who": "ines",
+                  "text": "(La carrera me enseñó justamente a no entenderlo así.)"
+                }
+              ]
+            }
+          ],
+          "examine": [],
+          "present": {
+            "basilio": {
+              "orden": [
+                {
+                  "who": "basilio",
+                  "text": "Sí, esa orden es mía."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Autorizó retirar el vidrio?"
+                },
+                {
+                  "who": "basilio",
+                  "text": "El vidrio, no la obra."
+                }
+              ],
+              "default": [
+                {
+                  "who": "basilio",
+                  "text": "No veo la relación con mi cuadro."
+                }
+              ]
+            }
+          },
+          "bg": "despachoFirma"
+        },
+        "oficina": {
+          "name": "Defensoría",
+          "moves": [
+            "locutorio",
+            "galeria",
+            "tallerMarco",
+            "comisaria"
+          ],
+          "people": [
+            {
+              "who": "chayo"
+            }
+          ],
+          "enter": [
+            {
+              "who": "chayo",
+              "text": "¿Sabes qué me da rabia?"
+            },
+            {
+              "who": "ines",
+              "text": "¿Qué?"
+            },
+            {
+              "who": "chayo",
+              "text": "Mara no cobró el marco de mi foto."
+            },
+            {
+              "who": "ines",
+              "text": "Sí."
+            },
+            {
+              "who": "chayo",
+              "text": "Y ahora todo el mundo va a decir que no se le puede confiar nada."
+            },
+            {
+              "who": "ines",
+              "text": "..."
+            },
+            {
+              "who": "ines",
+              "text": "Mañana hay que empezar por demostrar qué llevaba cuando salió."
+            },
+            {
+              "who": "chayo",
+              "text": "Ya. ¿Me ayudas a revisar las fotos después?"
+            },
+            {
+              "who": "ines",
+              "text": "Sí."
+            }
+          ],
+          "talk": [
+            {
+              "id": "c_foto",
+              "who": "chayo",
+              "t": "La foto",
+              "lines": [
+                {
+                  "who": "chayo",
+                  "text": "No quiero venderla todavía."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Por qué?"
+                },
+                {
+                  "who": "chayo",
+                  "text": "La señora Celia dijo que estaba demasiado oscura."
+                },
+                {
+                  "who": "ines",
+                  "text": "A mí me gusta."
+                },
+                {
+                  "who": "chayo",
+                  "text": "A ti te gusta porque eres el de la esquina."
+                },
+                {
+                  "who": "ines",
+                  "text": "¡Ni siquiera se me ve la cara!"
+                },
+                {
+                  "who": "chayo",
+                  "text": "Exacto."
+                },
+                {
+                  "who": "ines",
+                  "text": "..."
+                },
+                {
+                  "who": "chayo",
+                  "text": "Estoy molestando."
+                },
+                {
+                  "who": "chayo",
+                  "text": "Quiero volver a llevarla al taller cuando salga Mara."
+                },
+                {
+                  "who": "ines",
+                  "text": "Bien."
+                }
+              ]
+            }
+          ],
+          "examine": []
+        }
+      },
+      "end": [
+        {
+          "who": "chayo",
+          "text": "Tengo que ordenar las fotos de ayer.",
+          "pos": "oficina"
+        },
+        {
+          "who": "ines",
+          "text": "Y yo el expediente.",
+          "pos": "oficina"
+        },
+        {
+          "who": "chayo",
+          "text": "¿Te acuerdas del precio que levantaste?",
+          "pos": "oficina"
+        },
+        {
+          "who": "ines",
+          "text": "No quiero hablar de eso.",
+          "pos": "oficina"
+        },
+        {
+          "who": "chayo",
+          "text": "Cinco mil pesos por un marco vacío.",
+          "pos": "oficina"
+        },
+        {
+          "who": "ines",
+          "text": "Es de madera.",
+          "pos": "oficina"
+        },
+        {
+          "who": "chayo",
+          "text": "Te voy a imprimir una foto de tus cinco mil pesos.",
+          "pos": "oficina"
+        },
+        {
+          "who": "ines",
+          "text": "Muy graciosa.",
+          "pos": "oficina"
+        }
+      ]
+    },
+    "dia2": {
+      "start": "oficina",
+      "fecha": "10 de agosto",
+      "hora": 790,
+      "paso": 25,
+      "music": "investigacion",
+      "done": {
+        "ev": [
+          "ficha",
+          "comparacion",
+          "prueba",
+          "informe",
+          "contrato",
+          "deposito",
+          "devolucion"
+        ],
+        "flags": [
+          "celiaAyuda",
+          "maraVuelve"
+        ]
+      },
+      "hints": {
+        "ficha": "(Irene tiene el registro de mayo.)",
+        "comparacion": "(Presenta la ficha antigua a Estuardo.)",
+        "prueba": "(Revisa las imágenes de Chayo.)",
+        "informe": "(Pregunta a Irene por el informe original.)",
+        "contrato": "(Celia tiene el documento de venta.)",
+        "deposito": "(Pregunta a Celia por el pago.)",
+        "devolucion": "(Las condiciones están con el certificado.)",
+        "celiaAyuda": "(Muestra a Celia la foto de prueba.)",
+        "maraVuelve": "(Visita a Mara.)"
+      },
+      "places": {
+        "oficina": {
+          "name": "Defensoría",
+          "moves": [
+            "tallerMarco",
+            "galeria",
+            "comisaria",
+            "locutorio"
+          ],
+          "people": [
+            {
+              "who": "chayo"
+            }
+          ],
+          "enter": [
+            {
+              "who": "chayo",
+              "text": "Encontré las fotos que hice antes de la subasta."
+            },
+            {
+              "who": "ines",
+              "text": "¿Del cuadro?"
+            },
+            {
+              "who": "chayo",
+              "text": "De los lotes. Y las pruebas que saqué con Mara."
+            },
+            {
+              "who": "ines",
+              "text": "¿Pruebas?"
+            },
+            {
+              "who": "chayo",
+              "text": "Para ver los reflejos. Usamos un vidrio prestado."
+            },
+            {
+              "who": "ines",
+              "text": "Ah."
+            },
+            {
+              "who": "chayo",
+              "text": "La mía estaba al lado. La usamos un rato."
+            },
+            {
+              "who": "ines",
+              "text": "¿Y las fotos?"
+            },
+            {
+              "who": "chayo",
+              "text": "Acá. En la pantalla."
+            }
+          ],
+          "talk": [
+            {
+              "id": "c_arch",
+              "who": "chayo",
+              "t": "Las fotos originales",
+              "lines": [
+                {
+                  "who": "chayo",
+                  "text": "Esta es mi foto. Debajo del vidrio del lote seis."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Por qué la pusiste ahí?"
+                },
+                {
+                  "who": "chayo",
+                  "text": "Mara me prestó el vidrio para ver si me servía uno del mismo tamaño."
+                },
+                {
+                  "who": "chayo",
+                  "text": "Se veía llena de reflejos. No la usé en el catálogo."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Tienes la imagen completa?"
+                },
+                {
+                  "who": "chayo",
+                  "text": "Sí. Mira."
+                },
+                {
+                  "who": "chayo",
+                  "text": "Te guardo una copia sin recorte.",
+                  "evidence": "prueba"
+                },
+                {
+                  "who": "ines",
+                  "text": "Gracias."
+                },
+                {
+                  "who": "chayo",
+                  "text": "No mires mucho la esquina izquierda."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Por qué?"
+                },
+                {
+                  "who": "chayo",
+                  "text": "Sale mi zapato."
+                },
+                {
+                  "who": "ines",
+                  "text": "..."
+                }
+              ]
+            }
+          ],
+          "examine": []
+        },
+        "tallerMarco": {
+          "name": "Taller Marco",
+          "moves": [
+            "oficina",
+            "galeria",
+            "comisaria",
+            "locutorio"
+          ],
+          "people": [
+            {
+              "who": "irene"
+            }
+          ],
+          "enter": [
+            {
+              "who": "irene",
+              "text": "Aquí está la carpeta."
+            },
+            {
+              "who": "ines",
+              "text": "¿La encontró?"
+            },
+            {
+              "who": "irene",
+              "text": "Me quedó bajo una caja de fotos."
+            },
+            {
+              "who": "irene",
+              "text": "Mire, están ordenadas por fecha."
+            },
+            {
+              "who": "chayo",
+              "text": "¡Qué maravilla!"
+            },
+            {
+              "who": "ines",
+              "text": "¿Qué?"
+            },
+            {
+              "who": "chayo",
+              "text": "Alguien que ordena las fotos."
+            },
+            {
+              "who": "ines",
+              "text": "..."
+            }
+          ],
+          "talk": [
+            {
+              "id": "v_ficha",
+              "who": "irene",
+              "t": "Registro del lote seis",
+              "lines": [
+                {
+                  "who": "irene",
+                  "text": "Mayo, tres. La fotografié antes de que se ofreciera a la venta."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Qué documentó?"
+                },
+                {
+                  "who": "irene",
+                  "text": "El tejido, los bordes, la reparación del reverso y las grietas."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Le sirve a un perito para comparar?"
+                },
+                {
+                  "who": "irene",
+                  "text": "Sí. Son imágenes de alta resolución, con escala."
+                },
+                {
+                  "who": "irene",
+                  "text": "Llévese la copia.",
+                  "evidence": "ficha"
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Usted podría revisar la obra actual?"
+                },
+                {
+                  "who": "irene",
+                  "text": "Si me autorizan a acceder al lote, sí."
+                },
+                {
+                  "who": "ines",
+                  "text": "Voy a pedirlo al investigador."
+                }
+              ]
+            },
+            {
+              "id": "v_informe",
+              "who": "irene",
+              "t": "Informe de conservación",
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "¿Le entregó un informe a Basilio?"
+                },
+                {
+                  "who": "irene",
+                  "text": "Sí. Ese mismo día."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Qué decía de la firma?"
+                },
+                {
+                  "who": "irene",
+                  "text": "Que la inscripción estaba en el vidrio."
+                },
+                {
+                  "who": "irene",
+                  "text": "Lo anoté para que no confundieran una inscripción con autoría."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Se lo dijo personalmente?"
+                },
+                {
+                  "who": "irene",
+                  "text": "Sí. Firmó la copia de recepción."
+                },
+                {
+                  "who": "irene",
+                  "text": "Aquí está.",
+                  "evidence": "informe"
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Nunca le pidió un estudio de autoría?"
+                },
+                {
+                  "who": "irene",
+                  "text": "Nunca."
+                },
+                {
+                  "who": "ines",
+                  "text": "..."
+                },
+                {
+                  "who": "irene",
+                  "text": "Si me hubiera preguntado, le habría dicho lo mismo que al principio."
+                },
+                {
+                  "who": "irene",
+                  "text": "Que no sabía quién pintó la escalera."
+                }
+              ]
+            }
+          ],
+          "examine": [],
+          "present": {
+            "irene": {
+              "prueba": [
+                {
+                  "who": "irene",
+                  "text": "Sí. Es el vidrio que examiné."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Quién lo firmó?"
+                },
+                {
+                  "who": "irene",
+                  "text": "No lo sé. Yo no autentiqué la inscripción."
+                },
+                {
+                  "who": "ines",
+                  "text": "Entiendo."
+                }
+              ],
+              "default": [
+                {
+                  "who": "irene",
+                  "text": "Para hablar de un cuadro necesito saber cuál es."
+                }
+              ]
+            }
+          },
+          "bg": "tallerFirma"
+        },
+        "comisaria": {
+          "name": "Comisaría",
+          "moves": [
+            "oficina",
+            "tallerMarco",
+            "galeria",
+            "locutorio"
+          ],
+          "people": [
+            {
+              "who": "eduardo"
+            }
+          ],
+          "enter": [
+            {
+              "who": "eduardo",
+              "text": "¿Trajo algo para comparar?"
+            },
+            {
+              "who": "ines",
+              "text": "Estamos buscando el registro anterior."
+            },
+            {
+              "who": "eduardo",
+              "text": "Bien. Ya tenemos permiso para que lo revise una especialista."
+            },
+            {
+              "who": "eduardo",
+              "text": "El fiscal también quiere saber si existe realmente un cuadro robado."
+            }
+          ],
+          "talk": [],
+          "examine": [],
+          "present": {
+            "eduardo": {
+              "ficha": [
+                {
+                  "who": "ines",
+                  "text": "Irene Veta fotografió el lote en mayo."
+                },
+                {
+                  "who": "eduardo",
+                  "text": "Ah, la conservadora."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Puede comparar este registro con la obra que quedó en la sala?"
+                },
+                {
+                  "who": "eduardo",
+                  "text": "Sí. Le voy a pedir que venga y lo haga con nosotros."
+                },
+                {
+                  "who": null,
+                  "text": "Más tarde. La especialista concluye la comparación."
+                },
+                {
+                  "who": "eduardo",
+                  "text": "Coinciden el tejido, las grietas y la reparación.",
+                  "evidence": "comparacion"
+                },
+                {
+                  "who": "eduardo",
+                  "text": "No hay indicios de sustitución ni de raspado."
+                },
+                {
+                  "who": "ines",
+                  "text": "Entonces el cuadro no se cambió."
+                },
+                {
+                  "who": "eduardo",
+                  "text": "Exactamente. El soporte es el mismo."
+                },
+                {
+                  "who": "ines",
+                  "text": "Gracias."
+                }
+              ],
+              "default": [
+                {
+                  "who": "eduardo",
+                  "text": "Necesito una referencia de la obra anterior a los hechos."
+                }
+              ]
+            }
+          }
+        },
+        "galeria": {
+          "name": "Galería El Marco",
+          "moves": [
+            "oficina",
+            "tallerMarco",
+            "comisaria",
+            "locutorio"
+          ],
+          "people": [
+            {
+              "who": "celia"
+            }
+          ],
+          "enter": [
+            {
+              "who": "celia",
+              "text": "Abogado."
+            },
+            {
+              "who": "ines",
+              "text": "Señora Celia."
+            },
+            {
+              "who": "celia",
+              "text": "Mi marido me preguntó si ya me devolvieron la plata."
+            },
+            {
+              "who": "ines",
+              "text": "..."
+            },
+            {
+              "who": "celia",
+              "text": "Le dije que todavía no."
+            },
+            {
+              "who": "chayo",
+              "text": "¿Sigue queriendo el cuadro?"
+            },
+            {
+              "who": "celia",
+              "text": "Ya ni sé."
+            },
+            {
+              "who": "celia",
+              "text": "Lo tenía todo medido. Corrí el aparador. Cambié el mantel."
+            },
+            {
+              "who": "celia",
+              "text": "Y ahora tengo un clavo en la pared."
+            }
+          ],
+          "talk": [
+            {
+              "id": "a_doc",
+              "who": "celia",
+              "t": "El certificado",
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "¿Conserva el documento de la compra?"
+                },
+                {
+                  "who": "celia",
+                  "text": "Por supuesto. Tengo dos copias."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Qué le garantizaba la galería?"
+                },
+                {
+                  "who": "celia",
+                  "text": "Que era una obra original, firmada por Lira."
+                },
+                {
+                  "who": "celia",
+                  "text": "Aquí. Sello dice que verificó la firma directamente sobre la pintura.",
+                  "evidence": "contrato"
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Y qué pasa si eso no era cierto?"
+                },
+                {
+                  "who": "celia",
+                  "text": "Está en las condiciones."
+                },
+                {
+                  "who": "celia",
+                  "text": "Me devuelven el anticipo si la atribución es incorrecta.",
+                  "evidence": "devolucion"
+                },
+                {
+                  "who": "celia",
+                  "text": "Por eso no compré de palabra."
+                }
+              ]
+            },
+            {
+              "id": "a_pago",
+              "who": "celia",
+              "t": "El anticipo",
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "¿Ya había pagado parte del precio?"
+                },
+                {
+                  "who": "celia",
+                  "text": "Seiscientos mil pesos."
+                },
+                {
+                  "who": "ines",
+                  "text": "¿Antes del trabajo de Mara?"
+                },
+                {
+                  "who": "celia",
+                  "text": "Sí. A las doce y cuarenta y dos."
+                },
+                {
+                  "who": "celia",
+                  "text": "Tengo el comprobante.",
+                  "evidence": "deposito"
+                },
+                {
+                  "who": "ines",
+                  "text": "Gracias."
+                },
+                {
+                  "who": "celia",
+                  "text": "¿Me lo va a devolver?"
+                },
+                {
+                  "who": "ines",
+                  "text": "La causa de Mara es por el supuesto robo. Lo suyo se investigará aparte."
+                },
+                {
+                  "who": "celia",
+                  "text": "Ya."
+                },
+                {
+                  "who": "celia",
+                  "text": "Es que me cuesta hablar de esa plata como si fuera de otra persona."
+                }
+              ]
+            }
+          ],
+          "examine": [],
+          "present": {
+            "celia": {
+              "prueba": [
+                {
+                  "who": "chayo",
+                  "text": "Esta es una foto que saqué ayer. Antes de la venta."
+                },
+                {
+                  "who": "celia",
+                  "text": "Ah, esa de los techos."
+                },
+                {
+                  "who": "chayo",
+                  "text": "Sí. Es mía."
+                },
+                {
+                  "who": "celia",
+                  "text": "..."
+                },
+                {
+                  "who": "celia",
+                  "text": "¿Y por qué dice A. Lira ahí abajo?"
+                },
+                {
+                  "who": "ines",
+                  "text": "Eso queremos establecer."
+                },
+                {
+                  "who": "celia",
+                  "text": "Pero Lira murió hace años."
+                },
+                {
+                  "who": "chayo",
+                  "text": "Y yo saqué esa foto el mes pasado."
+                },
+                {
+                  "who": "celia",
+                  "text": "..."
+                },
+                {
+                  "who": "celia",
+                  "text": "Si tengo que declarar de nuevo, dígamelo."
+                },
+                {
+                  "who": "celia",
+                  "text": "No quiero que esa muchacha siga presa por mi palabra.",
+                  "flag": "celiaAyuda"
+                }
+              ],
+              "default": [
+                {
+                  "who": "celia",
+                  "text": "Si es de la venta, puedo buscarlo en la carpeta."
+                }
+              ]
+            }
+          },
+          "bg": "galeriaFirma"
+        },
+        "locutorio": {
+          "name": "Centro de detención",
+          "moves": [
+            "oficina",
+            "galeria",
+            "tallerMarco",
+            "comisaria"
+          ],
+          "people": [
+            {
+              "who": "mara"
+            }
+          ],
+          "enter": [
+            {
+              "who": "mara",
+              "text": "¿Le devolvieron la plata a la señora?"
+            },
+            {
+              "who": "ines",
+              "text": "Todavía no."
+            },
+            {
+              "who": "mara",
+              "text": "Ah."
+            },
+            {
+              "who": "mara",
+              "text": "Yo pensaba que si le devolvían la plata podía salir."
+            },
+            {
+              "who": "ines",
+              "text": "No funciona así."
+            },
+            {
+              "who": "mara",
+              "text": "Ya."
+            },
+            {
+              "who": "chayo",
+              "text": "Mara, encontré la foto que sacamos probando el vidrio."
+            },
+            {
+              "who": "mara",
+              "text": "¿La que salió con tu zapato?"
+            },
+            {
+              "who": "chayo",
+              "text": "Sí."
+            },
+            {
+              "who": "mara",
+              "text": "¿Y eso sirve?"
+            },
+            {
+              "who": "ines",
+              "text": "Podría ayudarnos a aclarar qué pasó con la firma."
+            },
+            {
+              "who": "mara",
+              "text": "..."
+            },
+            {
+              "who": "mara",
+              "text": "¿Puedo pedirles una cosa?"
+            },
+            {
+              "who": "ines",
+              "text": "Claro."
+            },
+            {
+              "who": "mara",
+              "text": "No me traigan más pedidos al taller hasta que vuelva."
+            },
+            {
+              "who": "chayo",
+              "text": "¿Por qué?"
+            },
+            {
+              "who": "mara",
+              "text": "Porque Irene dice que no le gusta cortar marcos verdes."
+            },
+            {
+              "who": "chayo",
+              "text": "Ja."
+            },
+            {
+              "who": "mara",
+              "text": "Y porque quiero terminarlos yo.",
+              "flag": "maraVuelve"
+            }
+          ],
+          "talk": [
+            {
+              "id": "m_mama",
+              "who": "mara",
+              "t": "El taller",
+              "lines": [
+                {
+                  "who": "ines",
+                  "text": "¿Qué vas a hacer cuando salgas?"
+                },
+                {
+                  "who": "mara",
+                  "text": "Abrir el taller."
+                },
+                {
+                  "who": "mara",
+                  "text": "Mi mamá me enseñó a hacer una esquina sin que quede luz entre las dos partes."
+                },
+                {
+                  "who": "mara",
+                  "text": "Me costó como tres años."
+                },
+                {
+                  "who": "chayo",
+                  "text": "¿Y ahora?"
+                },
+                {
+                  "who": "mara",
+                  "text": "Ahora me cuesta como tres minutos."
+                },
+                {
+                  "who": "ines",
+                  "text": "Ah."
+                },
+                {
+                  "who": "mara",
+                  "text": "Quiero que no me quiten eso."
+                },
+                {
+                  "who": "ines",
+                  "text": "Vamos a hacer lo que podamos."
+                }
+              ]
+            }
+          ],
+          "examine": []
+        }
+      },
+      "end": [
+        {
+          "who": "ines",
+          "text": "(El cuadro de la pared es el mismo.)",
+          "pos": "oficina"
+        },
+        {
+          "who": "chayo",
+          "text": "¿Y la firma?",
+          "pos": "oficina"
+        },
+        {
+          "who": "ines",
+          "text": "Mañana tendremos que explicarlo ante la jueza.",
+          "pos": "oficina"
+        },
+        {
+          "who": "chayo",
+          "text": "Ya.",
+          "pos": "oficina"
+        },
+        {
+          "who": "chayo",
+          "text": "Justo. Guarda la foto de mi zapato.",
+          "pos": "oficina"
+        },
+        {
+          "who": "ines",
+          "text": "Ya la guardé.",
+          "pos": "oficina"
+        }
+      ]
+    }
+  },
   "SCRIPT": [
     {
       "cmd": "music",
