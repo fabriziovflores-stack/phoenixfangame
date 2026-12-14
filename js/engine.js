@@ -5,12 +5,7 @@ const $=id=>document.getElementById(id);
 const MAXH=5;
 /* ===== Tiempos del juego (pauta del dueño) ===== */
 const ENTRADA_MS=300;     // fundido cuando aparece un personaje nuevo en el mismo lugar
-/* Referencia de comportamiento: Gyakuten Saiban GBA, script_main.c.
-   El GBA actualiza a ~59,7275 Hz; 3 actualizaciones por carácter por defecto.
-   No es código de Capcom portado ni emulación de hardware. */
-const GBA_FRAME_MS=1000/59.7275;
-const GBA_TEXT_FRAMES=ms=>Math.max(1,Math.round((Number.isFinite(ms)&&ms>0?ms:3*GBA_FRAME_MS)/GBA_FRAME_MS));
-const T={ letra:3*GBA_FRAME_MS, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspensivos:450, pausa:450,
+const T={ letra:3*ACTAGBA.FRAME, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspensivos:450, pausa:450,
   trasAparecer:120,       // empieza a hablar después de aparecer
   camara:150,             // cambio de cámara en el juicio (ej. de Justo a Penna)
   anim:250,               // animación previa a hablar (golpe en la mesa, salto...)
@@ -20,27 +15,24 @@ const T={ letra:3*GBA_FRAME_MS, rapido:20, nervioso:50, drama:75, coma:100, punt
   trasBurbuja:450,        // tras ¡Protesto!: el personaje queda en pose, sin cuadro de texto (medido del video del dueño)
   trasGolpe:500 };        // tras el golpe en la mesa que sigue a la burbuja: la prueba aparece en la esquina y recién sube el cuadro             // tarjeta de cambio de día
 let G={}, pc=0, checkpoint=0, mode="idle", waiting=null, typing=false, tTimer=null, X=null, busy=false;
-let gbaTextRAF=null,gbaTextEpoch=0;
+const gbaClock=new ACTAGBA.FrameClock(),gbaFlows=new Map();
+let gbaText=null,gbaAction=null;
 function cancelGbaText(){
-  clearTimeout(tTimer);tTimer=null;
-  if(gbaTextRAF!==null)cancelAnimationFrame(gbaTextRAF);
-  gbaTextRAF=null;gbaTextEpoch++;
+  gbaText?.cancel();gbaText=null;gbaClock.remove("text");clearTimeout(tTimer);tTimer=null;
+  typing=false;typeText.pending=null;typeText.finish=()=>{};setTalk(0);
 }
-function gbaTextWait(frames,callback){
-  // Frame countdown only for text. No burst of letters or sound after a tab stalls.
-  const epoch=gbaTextEpoch;let remaining=frames,last=performance.now(),fraction=0;
-  const tick=now=>{
-    if(epoch!==gbaTextEpoch)return;
-    fraction+=Math.min(GBA_FRAME_MS*2,Math.max(0,now-last));last=now;
-    const ticks=Math.floor(fraction/GBA_FRAME_MS);fraction-=ticks*GBA_FRAME_MS;
-    remaining-=ticks;
-    if(remaining<=0){gbaTextRAF=null;callback();}
-    else gbaTextRAF=requestAnimationFrame(tick);
-  };
-  gbaTextRAF=requestAnimationFrame(tick);
+function cancelGbaFlows(){
+  for(const [key,ctx] of gbaFlows){ctx.cancel();gbaClock.remove(key);}gbaFlows.clear();
+}
+function launchGbaSequence(lines,start,dispatch,done,key=Symbol("subscript")){
+  const previous=gbaFlows.get(key);if(previous){previous.cancel();gbaClock.remove(key);}
+  const ctx=new ACTAGBA.ScriptContext(ACTAGBA.compileSequence(lines,start),{
+    dispatch,finish(){if(gbaFlows.get(key)!==ctx)return;gbaFlows.delete(key);gbaClock.remove(key);done?.();}
+  });
+  gbaFlows.set(key,ctx);gbaClock.add(key,()=>ctx.advance(),-20);return ctx;
 }
 
-function resetGame(){ cancelGbaText();typing=false;typeText.pending=null;typeText.finish=()=>{};hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
+function resetGame(){ cancelGbaFlows();cancelGbaText();stopSeq();gbaClock.remove("shake");$("stage").style.translate="";waiting=null;busy=false;mode="idle";X=null;hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
 function drawHealth(hit){
   $("health").innerHTML=Array.from({length:MAXH},(_,i)=>`<i class="${i<G.health?"":"off"} ${hit&&i===G.health?"hit":""}">!</i>`).join("");
 }
@@ -84,10 +76,12 @@ function anim(name){
 /* Temblor como en la consola: la imagen salta a una posición al azar cada dos cuadros (no un vaivén parejo).
    fuerza 0 = suave (1 píxel), 1 = normal (3), 2 = fuerte (7); ms = cuánto dura */
 let shakeT=null;
-function shake(fuerza=1, ms=400){ const g=$("stage"), a=[1,3,7][fuerza]??3, px=100/256; clearInterval(shakeT);
-  const t0=performance.now(), r=()=>(Math.random()<.5?-1:1)*Math.floor(Math.random()*(a+1))*px;
-  shakeT=setInterval(()=>{ if(performance.now()-t0>ms){ clearInterval(shakeT); g.style.translate=""; return; }
-    g.style.translate=r()+"cqw "+r()+"cqw"; },33); }
+function shake(fuerza=1,ms=400){
+  const g=$("stage"),a=[1,3,7][fuerza]??3,px=100/256;clearInterval(shakeT);
+  let timer=ACTAGBA.ticks(ms);
+  const offset=()=>{const n=Math.floor(Math.random()*16);return (n>7?-1:1)*(n&a)*px;};
+  gbaClock.add("shake",()=>{if(--timer<=0){gbaClock.remove("shake");g.style.translate="";return;}g.style.translate=offset()+"cqw "+offset()+"cqw";},5);
+}
 function flash(red){ const f=$("flash"); f.className=""; void f.offsetWidth; f.className="on"+(red?" red":""); }
 
 /* texto con efecto máquina de escribir */
@@ -123,45 +117,33 @@ function partirFrase(el,t){
   }
   return null;
 }
-function typeText(t, style, voice, done){
-  const el=$("text"); el.className=style||""; el.innerHTML=""; el.style.fontSize=""; typeText.pending=null;
-  const partes=partirFrase(el,t);
-  if(partes){ t=partes[0]; const fin=done;
-    done=()=>{ $("next").classList.add("on"); typeText.pending=()=>{ typeText.pending=null; typeText(partes[1], style, voice, fin); }; }; }
-  const all=parseText(t), chars=all.filter(c=>!c.ctl); el.innerHTML=""; let i=0, span=null, spanCls=null; typing=true; $("next").classList.remove("on");
+function typeText(t,style,voice,done){
   cancelGbaText();
-  const epoch=gbaTextEpoch, speed=GBA_TEXT_FRAMES(typeText.vel);let cueSkip=0,finished=false;
-  const ctlAt={}; let k=0; all.forEach(c=>{ if(c.ctl) (ctlAt[k]=ctlAt[k]||[]).push(c.ctl); else k++; });
-  const runCtl=(c,quiet)=>{
-    if(c==="s"){ if(!quiet) shake(); }
-    else if(c==="f"){ if(!quiet) flash(); }
-    else if(c.startsWith("m=") && cur){ let v=c.slice(2); if(v.startsWith("np:")){ v=v.slice(3); cur.pose=""; } cur.mood=v; renderSprite(); }
-    else if(c.startsWith("a=") && !quiet) anim(c.slice(2));
-  };
-  const finish=()=>{ if(finished||epoch!==gbaTextEpoch)return;finished=true;cancelGbaText();setTalk(0);
-    Object.keys(ctlAt).forEach(n=>{ if(+n>=i) ctlAt[n].forEach(c=>{ if(c.startsWith("m=")) runCtl(c,true); }); }); i=chars.length+1; el.innerHTML=chars.map(c=>c.cls?`<span class="r">${esc(c.ch)}</span>`:esc(c.ch)).join(""); typing=false; renderSprite(); done&&done(); };
-  typeText.finish=finish;
-  const step=()=>{
-    let pausa=0;
-    if(ctlAt[i] && !ctlAt[i].done){ ctlAt[i].done=1; ctlAt[i].forEach(x=>{ if(x==="p") pausa+=450; else runCtl(x); }); }
-    if(pausa){ setTalk(0); gbaTextWait(GBA_TEXT_FRAMES(pausa*T.pausa/450),step); return; }
-    if(i>=chars.length){ finish(); return; }
-    const c=chars[i];
-    if(!span||spanCls!==c.cls){ span=document.createElement("span"); if(c.cls) span.className=c.cls; spanCls=c.cls; el.appendChild(span); }
-    span.textContent+=c.ch;
-    // GBA: a velocidad lenta se permite un blip en cada carácter audible;
-    // a velocidad normal alterna el contador. Conservamos las voces de ACTA.
-    if(c.ch.trim()){ if(voice==="type"||speed>4||cueSkip===0){voice==="type"?SFX.type():SFX.blip(voice);cueSkip=1;}else cueSkip--; }
-    if(canTalk && i%3===0) setTalk((i/3)%2===0);
-    i++;
-    const nx=chars[i]&&chars[i].ch;
-    const pv=chars[i-2]&&chars[i-2].ch;
-    const d = c.ch==="…" || (c.ch==="." && pv==="." && nx!==".") ? T.suspensivos     // puntos suspensivos
-            : c.ch==="." && nx==="." ? typeText.vel
-            : ".!?".includes(c.ch) && (nx===" "||nx===undefined) ? T.punto : c.ch===","? T.coma : typeText.vel;
-    gbaTextWait(GBA_TEXT_FRAMES(d),step);
-  };
-  step();
+  const el=$("text");el.className=style||"";el.innerHTML="";el.style.fontSize="";
+  const vel=Number.isFinite(typeText.vel)&&typeText.vel>0?typeText.vel:T.letra;
+  const partes=partirFrase(el,t);
+  if(partes){t=partes[0];const fin=done;done=()=>{$("next").classList.add("on");typeText.pending=()=>{typeText.pending=null;typeText.vel=vel;typeText(partes[1],style,voice,fin);};};}
+  // partirFrase measures text using the real DOM: clear that measurement before revealing glyphs.
+  const all=parseText(t);el.innerHTML="";let i=0,span=null,spanCls=null;
+  const speed=Math.min(254,ACTAGBA.ticks(vel));
+  const delay=(c,nx,pv)=>ACTAGBA.ticks(c==="…"||(c==="."&&pv==="."&&nx!==".")?T.suspensivos:c==="."&&nx==="."?vel:".!?".includes(c)&&(nx===" "||nx===undefined)?T.punto:c===","?T.coma:vel);
+  const program=ACTAGBA.compileText(all,speed,delay,ACTAGBA.ticks(T.pausa));
+  const ctx=new ACTAGBA.ScriptContext(program,{
+    glyph(g,color,instant){
+      const cls=color?"r":"";if(!span||spanCls!==cls){span=document.createElement("span");if(cls)span.className=cls;spanCls=cls;el.appendChild(span);}span.textContent+=g.ch;
+      if(!instant&&canTalk&&i%3===0)setTalk((i/3)%2===0);i++;
+    },
+    cue(){if(voice==="type")SFX.type();else SFX.blip(voice||700);},
+    pause(){setTalk(0);},
+    control(c,quiet){
+      if(c.startsWith("m=")&&cur){let v=c.slice(2);if(v.startsWith("np:")){v=v.slice(3);cur.pose="";}cur.mood=v;renderSprite();}
+      else if(!quiet){if(c==="s")shake();else if(c==="f")flash();else if(c.startsWith("a="))anim(c.slice(2));}
+    },
+    finish(){if(gbaText!==ctx)return;gbaClock.remove("text");gbaText=null;typing=false;setTalk(0);renderSprite();done?.();}
+  },{cue:voice==="type"?2:0,speed});
+  gbaText=ctx;typing=true;$("next").classList.remove("on");
+  typeText.finish=()=>{if(gbaText===ctx)ctx.skip();};
+  gbaClock.add("text",()=>{if(!seqOn||!Number.isFinite(seqUntil))ctx.advance();},0);
 }
 function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
@@ -190,6 +172,7 @@ function evBeat(it,by,done){
   typeText("«"+it.name+"» se agregó al expediente.","narr","type",()=>{ if(mode==="dialog") $("next").classList.add("on"); });
 }
 function say(l, done){
+  cancelGbaText();
   if(l.cmd && CMD[l.cmd]) return CMD[l.cmd](l, done);        // un comando simple dentro de una lista de líneas (ej. negro)
   $("box").classList.toggle("mudo", l.pos==="cine" && !l.text && !!l.auto);   // toma muda de una cinemática: sin cuadro de texto
   if(l.evidence && EVX[l.evidence] && !EVIDENCE.find(e=>e.id===l.evidence)){
@@ -276,7 +259,7 @@ function swipe(derecha, done){
 }
 /* La escena se oscurece (fin de un testimonio, silencio dramático) */
 function dim(done){ const d=$("dim"); d.classList.add("on"); setTimeout(()=>{ d.classList.remove("on"); done(); }, 700); }
-function play(lines, done){ let i=0; const nx=()=>{ if(i>=lines.length){ done&&done(); return; } say(lines[i++], nx); }; nx(); }
+function play(lines,done){return launchGbaSequence(lines,0,(line,next)=>say(line,next),done);}
 function advance(){
   if(busy) return;
   if(typing){ typeText.finish(); return; }
@@ -357,10 +340,14 @@ function continueGame(){
   drawHealth(); pc=sv.pc; checkpoint=sv.pc; music(sv.music||null); run();
 }
 function run(){
-  if(G.health<=0){ gameOver(); return; }
-  savePc=pc; if(pc>0) saveGame(false);
-  const st=SCRIPT[pc++]; if(!st) return;
-  if(st.cmd) CMD[st.cmd](st, run); else say(st, run);
+  cancelGbaFlows();
+  if(G.health<=0){gameOver();return;}
+  let index=pc;
+  return launchGbaSequence(SCRIPT,pc,(st,next)=>{
+    if(G.health<=0){cancelGbaFlows();gameOver();return;}
+    savePc=index;if(index>0)saveGame(false);pc=++index;
+    if(st.cmd)CMD[st.cmd](st,next);else say(st,next);
+  },null,"case");
 }
 /* Mazo de la jueza: primer plano del mazo golpeando la base, tres veces (dibujo vectorial, 256×192) */
 const GAVEL_SVG=`<svg viewBox="0 0 256 192" preserveAspectRatio="xMidYMid slice"><defs>
@@ -1238,21 +1225,20 @@ function paintActaFrame(who,f){
   c.clearRect(0,0,256,192);c.drawImage(im,0,0,256,192);return true;
 }
 let seqTimer=null,seqOn=false,seqUntil=0,idleStart=Date.now(),blinkStart=0;
-function stopSeq(){clearInterval(seqTimer);seqTimer=null;seqOn=false;seqUntil=0;}
+function stopSeq(){clearInterval(seqTimer);seqTimer=null;gbaClock.remove("action");gbaAction=null;seqOn=false;seqUntil=0;}
 function playSeq(who,frames,ms){
   stopSeq();if(!frames.length){renderSprite();return;}
   playActaClip(who,ACTA.normalizeClip({frames,frameDuration:ms}));
 }
 function playActaClip(who,clip){
-  stopSeq();const start=Date.now();let last=-1;
-  seqOn=true;seqUntil=start+clip.length*clip.loops;
-  const draw=()=>{
-    const state=ACTA.sample(clip,Date.now()-start);
-    if(state.ended){stopSeq();renderSprite();return;}
-    const key=state.cycle*clip.frames.length+state.index;
-    if(key!==last&&paintActaFrame(who,state.frame)){last=key;if(state.frame.sound&&typeof SFX[state.frame.sound]==="function")SFX[state.frame.sound]();}
-  };
-  draw();seqTimer=setInterval(draw,16);
+  stopSeq();seqOn=true;seqUntil=Date.now()+clip.frames.reduce((n,f)=>n+ACTAGBA.ticks(f.duration)*ACTAGBA.FRAME,0)*clip.loops;
+  const ctx=new ACTAGBA.AnimationContext(clip,{
+    paint:f=>paintActaFrame(who,f),
+    enter:f=>{if(f.sound&&typeof SFX[f.sound]==="function")SFX[f.sound]();},
+    missing:f=>console.warn("ACTA GBA: fotograma no disponible",who,f.key||f.src),
+    finish(){if(gbaAction===ctx){stopSeq();renderSprite();}}
+  });
+  gbaAction=ctx;gbaClock.add("action",()=>ctx.advance(),10);ctx.advance();
 }
 const ULTIMA_POSE={};   // última pose de cada personaje en la escena (se borra al pasar a negro o a una cinemática)
 function drawSprite(who,mood,pose){
