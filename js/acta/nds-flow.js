@@ -102,6 +102,29 @@ function recordNavigate(index,count,action,detail=false){
  if(action==="up"||action==="down")return Math.max(0,Math.min(count-1,index+(action==="down"?cols:-cols)));
  return index;
 }
+// Evidence confirmation is an explicit one-shot action, bound to the
+// snapshot at selection time. The caller validates live inventory and scene.
+function recordTicket(owner,category,id,valid,commit){
+ if(!owner||!["pruebas","perfiles"].includes(category)||typeof id!=="string"||!id||typeof valid!=="function"||typeof commit!=="function")throw Error("Presentación inválida");
+ let used=false;
+ return {category,id,confirm(){if(used)return false;used=true;if(!valid(owner,category,id))return false;commit(id);return true;},cancel(){used=true;}};
+}
+function recordKey(key,repeat,view,canPresent){
+ if(!["grid","det","inspect"].includes(view))return null;
+ if(repeat&&!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(key))return null;
+ if(view==="inspect"){
+  if(key==="Escape")return "inspectClose";
+  if(key==="ArrowLeft")return "inspectPrevious";
+  if(key==="ArrowRight"||key==="Enter"||key===" ")return "inspectNext";
+  return null;
+ }
+ if(key==="Escape")return view==="det"?"back":"close";
+ if(key==="Tab")return "tab";
+ if(/^Arrow(Left|Right|Up|Down)$/.test(key))return key.slice(5).toLowerCase();
+ if(key==="Enter"||key===" ")return view==="grid"?"detail":canPresent?"present":null;
+ if(key==="p"||key==="P")return canPresent?"present":null;
+ return null;
+}
 function guarded(owner,current,fn){
  let used=false;return (...args)=>{if(used||current()!==owner)return false;used=true;fn(...args);return true;};
 }
@@ -167,6 +190,6 @@ function createFlow(parsed,host={}){
  }
  return {start(s=0){enter(ordinary(s));},step,resume,stats:snapshot,cancel(){state.status="cancelled";pending=null;press=null;ticket++;}};
 }
-const api=Object.freeze({graph,input,moveIndex,returnIndex,presentationRoutes,resolvePresentation,recordProfile,createRecordSession,recordNavigate,guarded,createFlow});
+const api=Object.freeze({graph,input,moveIndex,returnIndex,presentationRoutes,resolvePresentation,recordProfile,createRecordSession,recordNavigate,recordTicket,recordKey,guarded,createFlow});
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.ACTA.ndsFlow=api;
 })(globalThis);
