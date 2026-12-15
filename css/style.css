@@ -571,3 +571,69 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 /* Cámara: la ventana recorre una tira continua; HUD y expediente no se desplazan. */
 #cameraPan{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;image-rendering:pixelated}
 #topS.cameraMoving #stage,#topS.cameraMoving #box,#topS.cameraMoving #evbox,#topS.cameraMoving #evpanel,#topS.cameraMoving #health{visibility:hidden!important}
+
+/* ACTA CERO — user artwork, 256×192 logical layout.
+   The underlying record process, ids and page transition remain unchanged. */
+#botS #modal{border:0;background:#10223e}
+#botS #modal :is(#mbox,.recordGhost){position:absolute;inset:0;width:100%;height:100%;padding:0;gap:0;display:block;overflow:hidden;background-position:center;background-size:100% 100%;background-repeat:no-repeat;font-family:'Igiari','Pixelify Sans',monospace;font-weight:normal;isolation:isolate}
+#botS #modal [data-record-view="grid"]{background-image:url('../assets/hud/expediente/fondo-inventario.png')}
+#botS #modal [data-record-view="det"]{background-image:url('../assets/hud/expediente/fondo-ficha.png')}
+#botS #modal :is(#rhead,[data-record-copy="rhead"],#rgrid,[data-record-copy="rgrid"],#rdet,[data-record-copy="rdet"],.tabs,.rcard,.rinfo,.row){display:contents}
+#botS #modal button{position:absolute;display:flex;align-items:center;justify-content:center;margin:0;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background-color:transparent!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;color:#fff0ce!important;font-family:'Igiari','Pixelify Sans',monospace!important;font-weight:normal!important;font-size:3.9cqw!important;line-height:1!important;text-shadow:0 .35cqw #111827!important;transform:none!important;letter-spacing:0!important;text-transform:none!important;min-width:0;min-height:0}
+#botS #modal button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#botS #modal .tabs button{top:4.69%;width:30.08%;height:11.46%}
+#botS #modal .tabs button[data-t="pruebas"]{left:9.375%;background-image:url('../assets/hud/expediente/boton-pruebas-normal.png')!important}
+#botS #modal .tabs button[data-t="perfiles"]{left:60.55%;background-image:url('../assets/hud/expediente/boton-perfiles-normal.png')!important}
+#botS #modal .tabs button[data-t="pruebas"]:is(.on,:active){background-image:url('../assets/hud/expediente/boton-pruebas-pulsado.png')!important;color:#fff!important}
+#botS #modal .tabs button[data-t="perfiles"]:is(.on,:active){background-image:url('../assets/hud/expediente/boton-perfiles-pulsado.png')!important;color:#fff!important}
+#botS #modal [data-record-view="det"] .tabs button{top:1%;height:8%;width:29%}
+#botS #modal [data-record-view="det"] .tabs button[data-t="pruebas"]{left:2%}
+#botS #modal [data-record-view="det"] .tabs button[data-t="perfiles"]{left:69%}
+#botS #modal :is(#mact,[data-record-copy="mact"]){left:64.45%;top:91.15%;width:26.56%;height:7.29%;background-image:url('../assets/hud/expediente/boton-presentar-normal.png')!important;font-size:3.7cqw!important}
+#botS #modal :is(#mact,[data-record-copy="mact"]):active{background-image:url('../assets/hud/expediente/boton-presentar-pulsado.png')!important}
+#botS #modal :is(#mclose,#mback,#mquit,[data-record-copy="mclose"],[data-record-copy="mback"],[data-record-copy="mquit"]){left:8.2%;top:91.15%;width:23%;height:7.29%;background-image:url('../assets/hud/expediente/boton-volver-normal.png')!important;font-size:3.7cqw!important}
+#botS #modal :is(#mclose,#mback,#mquit,[data-record-copy="mclose"],[data-record-copy="mback"],[data-record-copy="mquit"]):active{background-image:url('../assets/hud/expediente/boton-volver-pulsado.png')!important}
+#botS #modal [data-record-view="det"] :is(#mback,[data-record-copy="mback"]){left:1.95%;top:91%;width:23%;height:8%}
+#botS #modal [data-record-view="det"] :is(#mact,[data-record-copy="mact"]){left:26%;top:91%;width:45%;height:8%}
+#botS #modal :is(#mver,[data-record-copy="mver"]){left:73%;top:91%;width:26%;height:8%;background-image:url('../assets/hud/expediente/boton-pruebas-normal.png')!important;font-size:3.3cqw!important}
+#botS #modal :is(#mver,[data-record-copy="mver"]):active{background-image:url('../assets/hud/expediente/boton-pruebas-pulsado.png')!important}
+#botS #modal :is(#rname,[data-record-copy="rname"]){position:absolute;left:8%;top:84.4%;width:84%;height:7%;display:flex;align-items:center;justify-content:center;padding:0 1cqw;color:#fff1ce;font-size:4cqw;font-weight:normal;line-height:1.05;text-align:center;background:none;border:0;border-radius:0;overflow:hidden;text-shadow:0 .35cqw #111827}
+#botS #modal :is(#rhint,[data-record-copy="rhint"]){position:absolute;left:36%;top:92.4%;width:26%;height:5%;color:#f9e5bf;font-size:3.2cqw;line-height:1;text-align:center}
+#botS #modal :is(#mprompt,[data-record-copy="mprompt"]){position:absolute;left:11%;top:23%;width:78%;height:4.2%;color:#fff1ce;font-size:3cqw;line-height:1.05;text-align:center;font-weight:normal;text-shadow:0 .35cqw #111827;overflow:auto}
+#botS #modal .rcells{position:absolute;left:13.28%;top:27.6%;width:73.44%;height:47.4%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.95cqw 1.56cqw;touch-action:pan-y}
+#botS #modal .rcell{position:relative;width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto;padding:1.8cqw;background:none;border:0;box-shadow:none;display:flex;align-items:center;justify-content:center}
+#botS #modal .rcell.vacia{background:none;border:0}
+#botS #modal .rcell.sel{animation:none;border:0;background:none;box-shadow:none}
+#botS #modal .rcell.sel::after{content:"";position:absolute;inset:-1%;background:url('../assets/hud/expediente/cursor-00.png') center/100% 100% no-repeat;animation:actaRecordCursor .8023s steps(1,end) infinite;pointer-events:none}
+@keyframes actaRecordCursor{
+0%{background-image:url('../assets/hud/expediente/cursor-00.png')}
+12.5%{background-image:url('../assets/hud/expediente/cursor-01.png')}
+25%{background-image:url('../assets/hud/expediente/cursor-02.png')}
+37.5%{background-image:url('../assets/hud/expediente/cursor-03.png')}
+50%{background-image:url('../assets/hud/expediente/cursor-04.png')}
+62.5%{background-image:url('../assets/hud/expediente/cursor-05.png')}
+75%{background-image:url('../assets/hud/expediente/cursor-06.png')}
+87.5%{background-image:url('../assets/hud/expediente/cursor-07.png')}
+100%{background-image:url('../assets/hud/expediente/cursor-00.png')}}
+#botS #modal .rcell img,#botS #modal .ric img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;image-rendering:pixelated}
+#botS #modal .rcell .emo{font-size:10cqw}
+#botS #modal .rcell svg{width:100%;height:100%;object-fit:contain}
+#botS #modal .rarrow{top:39.06%;width:6.64%;height:18.23%;font-size:0!important;text-shadow:none!important;animation:none!important;opacity:1}
+#botS #modal .rarrow[data-d="-1"]{left:1.56%;background-image:url('../assets/hud/expediente/flecha-izquierda-normal.png')!important}
+#botS #modal .rarrow[data-d="1"]{left:91.8%;background-image:url('../assets/hud/expediente/flecha-derecha-normal.png')!important}
+#botS #modal .rarrow[data-d="-1"]:disabled{background-image:url('../assets/hud/expediente/flecha-izquierda-desactivada.png')!important;opacity:1}
+#botS #modal .rarrow[data-d="1"]:disabled{background-image:url('../assets/hud/expediente/flecha-derecha-desactivada.png')!important;opacity:1}
+#botS #modal .rarrow:active:not(:disabled){filter:brightness(.75)}
+/* Detail artwork already has arrows and frames: transparent hit targets. */
+#botS #modal [data-record-view="det"] .rarrow{top:32%;height:40%;width:8%;background-image:none!important}
+#botS #modal [data-record-view="det"] .rarrow[data-d="-1"]{left:0}
+#botS #modal [data-record-view="det"] .rarrow[data-d="1"]{left:92%}
+#botS #modal [data-record-view="det"] .rarrow:disabled{background-color:#0e1a2e88!important}
+#botS #modal .ric{position:absolute;left:11.7%;top:15%;width:24.6%;height:31%;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center}
+#botS #modal .ric .emo{font-size:20cqw}
+#botS #modal .ric svg{width:100%;height:100%}
+#botS #modal .rnm{position:absolute;left:41.2%;top:14%;width:48.8%;height:10.5%;display:flex;align-items:center;justify-content:center;padding:0 1cqw;background:none;border:0;color:#fff1ce;font-size:4cqw;line-height:1.05;text-align:center;font-weight:normal;text-shadow:0 .35cqw #111827;overflow:hidden}
+#botS #modal .rtipo{position:absolute;left:42%;top:27.8%;width:47%;height:19.3%;padding:.8cqw 0;background:none;border:0;color:#21283b;font-size:3.8cqw;line-height:1.15;overflow:auto}
+#botS #modal :is(#rdesc,[data-record-copy="rdesc"]){position:absolute;left:10.5%;top:54.5%;width:79%;height:29%;min-height:0;padding:0;background:none;border:0;color:#202637;font-size:3.9cqw;line-height:1.25;white-space:pre-line;overflow:auto;scrollbar-width:thin}
+#botS #modal .rnota,#botS #modal .recordPrompt{color:#632c35;background:transparent;font-weight:normal;font-size:3.6cqw;line-height:1.2}
+@media(prefers-reduced-motion:reduce){#botS #modal .rcell.sel::after{animation:none}}
