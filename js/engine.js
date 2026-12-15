@@ -12,10 +12,10 @@ function marcaRitmo(evento){if(ritmoTrace)ritmoTrace.push({evento,ms:Math.round(
 function esperaGolpeNDS(l){return ritmoNDS&&l.who==="ines"&&l.anim==="slam";}
 const ndsFrames=n=>Math.max(0,n)*1000/NDS_HZ;
 function velocidadLinea(l){return typeof l.speed==="number"&&l.speed>0?l.speed:({rapido:T.rapido,nervioso:T.nervioso,drama:T.drama}[l.speed]||T.letra);}
-let textEpoch=0,mouthTimer=null;
+let textEpoch=0;
 function cancelarTexto(){
-  textEpoch++;clearTimeout(tTimer);clearInterval(mouthTimer);mouthTimer=null;
-  typing=false;typeText.pending=null;typeText.finish=()=>{};typeText.pause=null;typeText.resume=null;setTalk(0);
+  textEpoch++;clearTimeout(tTimer);
+  typing=false;typeText.pending=null;typeText.finish=()=>{};typeText.pause=null;typeText.resume=null;setSpeech(false);
 }
 const ENTRADA_MS=300;     // fundido cuando aparece un personaje nuevo en el mismo lugar
 const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspensivos:450, pausa:450,
@@ -29,7 +29,7 @@ const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspe
   trasGolpe:500 };        // tras el golpe en la mesa que sigue a la burbuja: la prueba aparece en la esquina y recién sube el cuadro             // tarjeta de cambio de día
 let G={}, pc=0, checkpoint=0, mode="idle", waiting=null, typing=false, tTimer=null, X=null, busy=false;
 
-function resetGame(){cancelCamera();courtOccupants.clear(); cancelLogo();resetCrossHUD();$("tag").textContent="";resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
+function resetGame(){cancelCamera();courtOccupants.clear(); cancelLogo();resetCrossHUD();$("tag").textContent="";resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();spriteClock.reset(Date.now());++spriteRenderEpoch;EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
 function drawHealth(hit){
   $("health").innerHTML=Array.from({length:MAXH},(_,i)=>`<i class="${i>=MAXH-G.health?"":"off"} ${hit&&i===MAXH-G.health-1?"hit":""}">!</i>`).join("");
 }
@@ -128,28 +128,27 @@ function typeText(t,style,voice,done){
   const all=parseText(t),chars=all.filter(c=>!c.ctl);el.innerHTML="";
   let i=0,span=null,spanCls=null;typing=true;$("next").classList.remove("on");
   const ctlAt={};let k=0;all.forEach(c=>{if(c.ctl)(ctlAt[k]=ctlAt[k]||[]).push(c.ctl);else k++;});
-  const mouth=v=>{moving=!!v&&canTalk;if(!moving)setTalk(0);};
-  mouthTimer=setInterval(()=>{if(epoch===textEpoch&&moving&&!paused&&!seqOn)setTalk(!talk);},100);
+  const mouth=v=>{moving=!!v&&canTalk;setSpeech(moving&&!paused);};
   const runCtl=(c,quiet)=>{
     if(c==="s"){if(!quiet)shake();}
     else if(c==="f"){if(!quiet)flash();}
     else if(c.startsWith("v=")){if(ritmoNDS)vel=ndsFrames(Math.max(1,Math.min(60,Number(c.slice(2)))));}
     else if(c.startsWith("bgm=")&&ritmoNDS){const key=c.slice(4);if(key==="stop")music(null,true);else if(MUSIC_GAME[key]||TRACKS[key]||TRACK_ALIAS[key])music(key,true);}
     else if(c.startsWith("ev=")||c.startsWith("evside="))evidenceCue(c);
-    else if(c.startsWith("m=")&&cur){let v=c.slice(2);if(v.startsWith("np:")){v=v.slice(3);cur.pose="";}cur.mood=v;renderSprite();}
+    else if(c.startsWith("m=")&&cur){let v=c.slice(2);if(v.startsWith("np:")){v=v.slice(3);cur.pose="";}cur.mood=v;spriteClock.reset(Date.now());spriteClock.speak(moving&&!paused&&canTalk,Date.now());renderSprite();}
     else if(c.startsWith("a=")&&!quiet)anim(c.slice(2));
   };
   const finish=()=>{
     if(finished||epoch!==textEpoch)return;finished=true;marcaRitmo("fin de texto");
-    clearTimeout(tTimer);clearInterval(mouthTimer);mouthTimer=null;typeText.pause=null;typeText.resume=null;mouth(false);
+    clearTimeout(tTimer);typeText.pause=null;typeText.resume=null;mouth(false);
     Object.keys(ctlAt).forEach(n=>{if(+n>=i)ctlAt[n].slice(ctlAt[n].cursor||0).forEach(c=>{if(c.startsWith("m=")||c.startsWith("v=")||c.startsWith("bgm=")||c.startsWith("ev=")||c.startsWith("evside="))runCtl(c,true);});});
     if(EV_PEND)muestraEvPend();
     i=chars.length+1;el.innerHTML=chars.map(c=>c.cls?'<span class="r">'+esc(c.ch)+'</span>':esc(c.ch)).join("");typing=false;renderSprite();done&&done();
   };
   typeText.finish=finish;
   const scheduleText=ms=>{remaining=ms;due=performance.now()+ms;tTimer=setTimeout(step,ms);};
-  typeText.pause=()=>{if(finished||paused||epoch!==textEpoch)return;paused=true;remaining=Math.max(0,due-performance.now());clearTimeout(tTimer);setTalk(0);};
-  typeText.resume=()=>{if(finished||!paused||epoch!==textEpoch)return;paused=false;scheduleText(remaining);};
+  typeText.pause=()=>{if(finished||paused||epoch!==textEpoch)return;paused=true;remaining=Math.max(0,due-performance.now());clearTimeout(tTimer);setSpeech(false);};
+  typeText.resume=()=>{if(finished||!paused||epoch!==textEpoch)return;paused=false;setSpeech(moving&&canTalk);scheduleText(remaining);};
   const step=()=>{if(finished||paused||epoch!==textEpoch)return;let pausa=0;
     const controls=ctlAt[i];
     if(controls){while((controls.cursor||0)<controls.length){
@@ -164,7 +163,7 @@ function typeText(t,style,voice,done){
     const c=chars[i];if(!span||spanCls!==c.cls){span=document.createElement("span");if(c.cls)span.className=c.cls;spanCls=c.cls;el.appendChild(span);}span.textContent+=c.ch;
     if(i===0)marcaRitmo("primer carácter");
     if(c.ch!==" "&&i%2===0){marcaRitmo("blip solicitado");voice==="type"?SFX.type():SFX.blip(voice);}
-    if(!moving&&canTalk&&c.ch.trim()&&!/[.,!?…]/.test(c.ch)){mouth(true);setTalk(1);}
+    if(!moving&&canTalk&&c.ch.trim()&&!/[.,!?…]/.test(c.ch)){mouth(true);}
     i++;const nx=chars[i]?.ch,pv=chars[i-2]?.ch;
     const d=c.ch==="…"||(c.ch==="."&&pv==="."&&nx!==".")?T.suspensivos:c.ch==="."&&nx==="."?vel:".!?".includes(c.ch)&&(nx===" "||nx===undefined)?T.punto:c.ch===","?T.coma:vel;
     if(d>Math.max(vel,100))mouth(false);
@@ -1304,6 +1303,7 @@ function artFor(who,mood,pose,m,b){ const A=ART[who]; if(!A) return null; const 
   if(A["frente_"+a] && G.pos!=="fiscalia") a="frente_"+a;     // de frente fuera de su puesto (Penna: de perfil en la fiscalía, de frente en la sala de espera)
   return a; }
 const SPR={}; let cur=null, talk=0, blink=0, canTalk=false;
+const spriteClock=ACTA.createSpriteClock();spriteClock.reset(Date.now());let spriteRenderEpoch=0;
 
 /* Si una imagen HD no existe, se usa la normal (nunca queda un personaje o fondo en blanco) */
 /* Cuadros HD: se recortan de la hoja de cada personaje (una imagen por personaje) a un lienzo de 512×384 */
@@ -1378,18 +1378,35 @@ function getFrame(who,mood,pose,m,b,cb){
   };
   img.src=(art?ART[who][art]:null)||("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg));
 }
-function renderSprite(){
-  if(!cur || seqOn) return;
+/* Solo se parpadea con un dibujo compatible; no se reutiliza una cara de otra emoción. */
+function spriteBlinkDuration(){
+  if(!cur)return 0;
+  const clip=!cur.pose&&ACTA.getClip(cur.who,"blink:"+cur.mood);
+  if(clip)return Number.isFinite(clip.loops)?clip.length*clip.loops:clip.length;
+  if(!ART[cur.who])return 140; // dibujo SVG con ojos dibujados por el motor
+  const a=artFor(cur.who,cur.mood,cur.pose,0,0),b=artFor(cur.who,cur.mood,cur.pose,0,1);
+  return a!==b&&ART[cur.who][b]?140:0;
+}
+function spriteState(){return spriteClock.tick(Date.now(),{blinkDuration:spriteBlinkDuration(),suspended:seqOn});}
+function renderSprite(state){
+  if(!cur||seqOn)return;
+  state=state||spriteState();talk=state.mouth;blink=state.blink;
+  const epoch=++spriteRenderEpoch;
   if(!cur.pose){
-    const kind=blink?"blink":talk&&typing&&canTalk?"talk":"idle";
-    const clip=ACTA.getClip(cur.who,kind+":"+cur.mood);
-    if(clip&&paintActaFrame(cur.who,ACTA.sample(clip,typing&&kind==="idle"?0:Date.now()-(blink?blinkStart:idleStart)).frame))return;
-    if(typing&&kind==="idle"){const speech=ACTA.getClip(cur.who,"talk:"+cur.mood);if(speech&&paintActaFrame(cur.who,speech.frames[0]))return;}
+    const kind=state.kind,clip=ACTA.getClip(cur.who,kind+":"+cur.mood);
+    // En una pausa de una frase, sostener el primer cuadro (cerrado) del clip de habla.
+    if(kind==="idle"&&typing&&canTalk){
+      const speech=ACTA.getClip(cur.who,"talk:"+cur.mood);
+      if(speech&&paintActaFrame(cur.who,speech.frames[0]))return;
+    }
+    if(clip&&paintActaFrame(cur.who,ACTA.sample(clip,state.elapsed).frame))return;
   }
   getFrame(cur.who,cur.mood,cur.pose,talk,blink,(data,key)=>{
-    if(cur && !seqOn && key===fkey(cur.who,cur.mood,cur.pose,talk,blink)) { const c=$("spr").getContext("2d");
-      $("sprite").dataset.cerca = key.includes("|cerca|cerca|") ? "1" : key.includes("|cerca|juicio|") ? "2" : "";      // sin dibujo de cerca: el CSS lo baja hasta el borde
-      if(data instanceof ImageData) putIm(c,data); else { c.clearRect(0,0,256,192); c.drawImage(data,0,0,256,192); } }
+    if(epoch===spriteRenderEpoch&&cur&&!seqOn&&key===fkey(cur.who,cur.mood,cur.pose,talk,blink)){
+      const c=$("spr").getContext("2d");
+      $("sprite").dataset.cerca=key.includes("|cerca|cerca|")?"1":key.includes("|cerca|juicio|")?"2":"";
+      if(data instanceof ImageData)putIm(c,data);else{c.clearRect(0,0,256,192);c.drawImage(data,0,0,256,192);}
+    }
   });
 }
 /* Animaciones de entrada/salida de una pose (cuadros sueltos de ART que se pasan antes de quedar en la pose).
@@ -1423,7 +1440,7 @@ function paintActaFrame(who,f){
   $("sprite").dataset.cerca=cc?(CERCA==="cerca"?"1":"2"):"";
   c.clearRect(0,0,256,192);c.drawImage(im,0,0,256,192);return true;
 }
-let seqTimer=null,seqOn=false,seqUntil=0,idleStart=Date.now(),blinkStart=0;
+let seqTimer=null,seqOn=false,seqUntil=0;
 function stopSeq(){clearInterval(seqTimer);seqTimer=null;seqOn=false;seqUntil=0;}
 function playSeq(who,frames,ms){
   stopSeq();if(!frames.length){renderSprite();return;}
@@ -1453,7 +1470,7 @@ function playActaClip(who,clip){
 const ULTIMA_POSE={};   // última pose de cada personaje en la escena (se borra al pasar a negro o a una cinemática)
 function drawSprite(who,mood,pose){
   const c=$("spr").getContext("2d");
-  if(!who){ cur=null; stopSeq(); c.clearRect(0,0,256,192); for(const k in ULTIMA_POSE) delete ULTIMA_POSE[k]; return; }
+  if(!who){ cur=null; ++spriteRenderEpoch;spriteClock.reset(Date.now());talk=blink=0;stopSeq(); c.clearRect(0,0,256,192); for(const k in ULTIMA_POSE) delete ULTIMA_POSE[k]; return; }
   // Si la cámara vuelve a alguien que ya estaba en esa pose (Justo apuntando, otro habla, Justo sigue apuntando),
   // no se repite la animación de entrada: queda con el brazo estirado. Al volver sin pose, tampoco baja el brazo.
   const mismo=cur&&cur.who===who, T=TRANS[who]||{}, antes=mismo?cur.pose:(ULTIMA_POSE[who]??null), ahora=pose||"";
@@ -1465,18 +1482,25 @@ function drawSprite(who,mood,pose){
   }
   if(!cur||cur.who!==who){ c.clearRect(0,0,256,192);          // entra un personaje nuevo: fundido (salvo corte de cámara)
     const cv=$("spr"); cv.classList.remove("fadein"); void cv.offsetWidth; if(!drawSprite.corte) cv.classList.add("fadein"); }
-  cur={who,mood:mood||"normal",pose:pose||""}; talk=0; blink=0; idleStart=Date.now();
+  const emotion=mood||"normal",samePose=mismo&&cur.mood===emotion&&cur.pose===ahora;
+  cur={who,mood:emotion,pose:ahora};talk=0;blink=0;
+  if(!samePose)spriteClock.reset(Date.now());else spriteClock.speak(false,Date.now());
   if(seq && !drawSprite.sinAnim) playSeq(who,seq[0],seq[1]); else { stopSeq(); renderSprite(); }
   getFrame(who,cur.mood,cur.pose,1,0); getFrame(who,cur.mood,cur.pose,0,1);
 }
-function setTalk(v){ v=v?1:0; if(!cur||talk===v) return; talk=v; renderSprite(); }
+function setSpeech(active){spriteClock.speak(!!active&&!!cur,Date.now());renderSprite();}
 /* precarga de todos los cuadros para que el corte de cámara sea instantáneo */
 Object.keys(AMAP).forEach(who=>Object.keys(AMAP[who]).forEach(k=>{
   if(k.startsWith("pose:")){ getFrame(who,"normal",k.slice(5),0,0); getFrame(who,"normal",k.slice(5),1,0); }
   else { getFrame(who,k,"",0,0); getFrame(who,k,"",1,0); getFrame(who,k,"",0,1); }
 }));
-setInterval(()=>{ if(!cur||blink||seqOn) return; blink=1;blinkStart=Date.now();renderSprite();const clip=!cur.pose&&ACTA.getClip(cur.who,"blink:"+cur.mood);setTimeout(()=>{blink=0;renderSprite();},clip&&Number.isFinite(clip.loops)?clip.length*clip.loops:140); },3400);
-setInterval(()=>{if(cur&&!seqOn&&!cur.pose){const kind=blink?"blink":talk&&typing&&canTalk?"talk":"idle";if((!typing||talk||blink)&&ACTA.getClip(cur.who,kind+":"+cur.mood))renderSprite();}},40);
+// Un único reloj de sprites. Las acciones mantienen prioridad y el texto no gobierna los clips.
+setInterval(()=>{
+  if(!cur)return;
+  const state=spriteState();if(seqOn)return;
+  const clip=!cur.pose&&ACTA.getClip(cur.who,state.kind+":"+cur.mood);
+  if(state.mouth!==talk||state.blink!==blink||clip)renderSprite(state);
+},25);
 
 /* entradas */
 $("box").onclick=()=>{if(recordPhase!=="closed")return;if(mode==="dialog"){ verdict.clear&&$("verdict").style.display==="flex"&&!busy&&verdict.clear(); advance(); } else if(mode==="cross"){advanceCrossText();}else if(mode==="direct"){if(!busy&&typing)typeText.finish();else if(typeText.pending&&!busy)typeText.pending();} };
