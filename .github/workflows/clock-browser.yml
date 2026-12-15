@@ -21,6 +21,7 @@ jobs:
           node tests/nds-script-format.test.cjs
           node tests/nds-flow.test.cjs
           node tests/nds-flow-engine.test.cjs
+          node tests/nds-unified.test.cjs
           node tests/scene-director.test.cjs
           node tests/scene-director-engine.test.cjs
       - name: Install Chromium
