@@ -36,6 +36,13 @@ function moveIndex(index,length,delta){
  if(delta===-1&&index===0)return null;
  return {index:(index+delta+length)%length,wrapped:delta===1&&index===length-1};
 }
+function returnIndex(list,index,rule){
+ if(!Array.isArray(list)||!Number.isInteger(index)||index<0||index>=list.length)throw Error("Declaración inválida");
+ if(rule===undefined||rule==="same")return index;
+ if(rule==="next")return moveIndex(index,list.length,1).index;
+ if(rule&&typeof rule.statement==="string"){const target=list.findIndex(s=>s.id===rule.statement);if(target>=0)return target;}
+ throw Error("Destino de presión inválido");
+}
 function guarded(owner,current,fn){
  let used=false;return (...args)=>{if(used||current()!==owner)return false;used=true;fn(...args);return true;};
 }
@@ -44,7 +51,7 @@ function guarded(owner,current,fn){
 function createFlow(parsed,host={}){
  const g=graph(parsed),sections=parsed.sections;
  let state={status:"idle"},pending=null,press=null,ticket=0;
- const snapshot=()=>({...state,pending:pending&&{...pending},press:press&&{...press},ticket});
+ const snapshot=()=>({...state,...(state.options?{options:state.options.map(x=>({...x}))}:{}),pending:pending&&{...pending},press:press&&{flag:press.flag,target:{...press.target}},ticket});
  function enter(to){
   const index=sections[to.section]?.rows.findIndex(r=>r.offset===to.offset);
   if(index==null||index<0)throw Error("Destino fuera de instrucción");
@@ -93,6 +100,6 @@ function createFlow(parsed,host={}){
  }
  return {start(s=0){enter(ordinary(s));},step,resume,stats:snapshot,cancel(){state.status="cancelled";pending=null;press=null;ticket++;}};
 }
-const api=Object.freeze({graph,input,moveIndex,guarded,createFlow});
+const api=Object.freeze({graph,input,moveIndex,returnIndex,guarded,createFlow});
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.ACTA.ndsFlow=api;
 })(globalThis);
