@@ -6,7 +6,9 @@ const cfg=slice("const NDS_HZ=","let G={},");
 const say=slice("function say(","/* Barrido rápido");
 const run=new Function("reference","hasBubble",`
 // Adaptador para las pruebas aisladas con reloj simulado preexistente.
-const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
+const ACTA={};
+${fs.readFileSync(path.join(__dirname,"../js/acta/nds-script.js"),"utf8")}
+const gameTime={step:1000/59.8261,frame:()=>Math.round(now/(1000/59.8261)),clearScope:()=>{},now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
 
 let now=0,events=[],jobs=[],order=0;
 const location={search:reference?"?ritmo=nds":"?ritmo=actual"},performance={now:()=>now},setTimeout=(f,ms)=>jobs.push({f,t:now+ms,order:order++});
