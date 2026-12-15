@@ -66,6 +66,41 @@ function resolvePresentation(cross,id,tutorialUsed){
  if(row.kind==="partial"&&cross.resueltas?.has(statement.id))return {kind:"resolved",statement};
  return {kind:row.kind,statement};
 }
+// ACTA record controller: process ownership, single input during transitions,
+ // separate grid/detail navigation. The 12/10/10 ticks retain ACTA's visual
+ // design; they are NOT asserted to be the complete original DS transition.
+const recordProfile=Object.freeze({pageSize:8,columns:4,openFrames:12,changeFrames:10,closeFrames:10});
+function createRecordSession(clock,phaseChanged=()=>{}){
+ const scope=Symbol("court-record");let phase="closed",serial=0,owner=null;
+ const set=p=>{phase=p;phaseChanged(p);};
+ function reset(){serial++;clock.clearScope(scope);owner=null;set("closed");}
+ function transition(from,via,to,frames,prepare,finish){
+  if(phase!==from)return false;
+  const token=++serial;set(via);
+  try{prepare?.();}catch(e){reset();throw e;}
+  if(token!==serial)return false;
+  clock.setTimeout(()=>{if(token!==serial)return;if(to==="closed")owner=null;set(to);finish?.();},frames*clock.step,scope);
+  return true;
+ }
+ return {
+  open(context,prepare,finish){if(phase!=="closed")return false;owner=context;return transition("closed","opening","open",recordProfile.openFrames,prepare,finish);},
+  change(prepare,finish){return transition("open","changing","open",recordProfile.changeFrames,prepare,finish);},
+  close(prepare,finish){return transition("open","closing","closed",recordProfile.closeFrames,prepare,finish);},
+  reset,stats:()=>({phase,serial,owner})
+ };
+}
+function recordNavigate(index,count,action,detail=false){
+ if(!Number.isInteger(count)||count<1)return 0;
+ index=Math.max(0,Math.min(count-1,index));const per=recordProfile.pageSize,cols=recordProfile.columns;
+ if(action==="pageNext"||action==="pagePrev"){
+  const d=action==="pageNext"?1:-1;
+  if(detail)return (index+d+count)%count;
+  const pages=Math.ceil(count/per);return ((Math.floor(index/per)+d+pages)%pages)*per;
+ }
+ if(action==="left"||action==="right")return (index+(action==="right"?1:-1)+count)%count;
+ if(action==="up"||action==="down")return Math.max(0,Math.min(count-1,index+(action==="down"?cols:-cols)));
+ return index;
+}
 function guarded(owner,current,fn){
  let used=false;return (...args)=>{if(used||current()!==owner)return false;used=true;fn(...args);return true;};
 }
@@ -131,6 +166,6 @@ function createFlow(parsed,host={}){
  }
  return {start(s=0){enter(ordinary(s));},step,resume,stats:snapshot,cancel(){state.status="cancelled";pending=null;press=null;ticket++;}};
 }
-const api=Object.freeze({graph,input,moveIndex,returnIndex,presentationRoutes,resolvePresentation,guarded,createFlow});
+const api=Object.freeze({graph,input,moveIndex,returnIndex,presentationRoutes,resolvePresentation,recordProfile,createRecordSession,recordNavigate,guarded,createFlow});
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.ACTA.ndsFlow=api;
 })(globalThis);
