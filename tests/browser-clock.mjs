@@ -65,7 +65,9 @@ try{
     if(await page.evaluate(predicate))return;
     const m=await page.evaluate(()=>mode);
     if(m!=="dialog")throw Error("Unexpected mode "+m);
-    await page.locator("#controls button.adv").click();
+    // The HUD is rebuilt while a line enters; dispatch the current real UI button atomically.
+    await page.evaluate(()=>{if(mode==="dialog"&&!busy&&recordPhase==="closed"&&!evAcquire)document.querySelector("#controls button.adv")?.click();});
+    await page.waitForTimeout(80);
    }
    throw Error("Dialogue limit");
   }
