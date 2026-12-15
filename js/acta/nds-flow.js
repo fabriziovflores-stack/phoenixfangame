@@ -22,7 +22,8 @@ function graph(parsed){
    }
   }
  }
- return {edges,statements,target,far};
+ const groups=[];for(const s of statements){const last=groups.at(-1);if(last&&s.section===last.end+1)last.end=s.section;else groups.push({start:s.section,end:s.section});}
+ return {edges,statements,groups,target,far};
 }
 // One-shot player action tied to a scene identity. Used in the ACTA UI as well.
 function input(routes,isCurrent,dispatch){
@@ -93,6 +94,11 @@ function createFlow(parsed,host={}){
   else if(state.status==="wait"&&kind==="elapsed"){if(!Number.isInteger(value)||value<state.frames)return false;delete state.frames;}
   else if(state.status==="halt"){
    if(kind==="press"&&press){enter(press.target);return true;}
+   // Provisional navigation supported by the contiguous NDS testimony blocks
+   // and the GBA questioning handler: next uses the declared/sequential destination.
+   const group=press&&g.groups.find(g=>state.section>=g.start&&state.section<=g.end);
+   if(kind==="next"&&group){const to=pending??(sections[state.section+1]?ordinary(state.section+1):null);if(!to)return false;enter(to);return true;}
+   if(kind==="previous"&&group&&state.section>group.start){enter(ordinary(state.section-1));return true;}
    if(kind==="section"&&Number.isInteger(value)&&sections[value]){enter(ordinary(value));return true;}
    return false;
   }else return false;
