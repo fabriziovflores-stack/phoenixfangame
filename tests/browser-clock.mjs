@@ -168,6 +168,15 @@ try{
    await page.goto(base+"/prueba-escenas.html?escena=expediente",{waitUntil:"load"});
    await page.locator("#scenePlay").click();await ready();
    assert.ok(await page.evaluate(()=>EVIDENCE.length>8));
+   const art=await page.evaluate(async()=>{
+    await document.fonts.ready;
+    const box=$("mbox"),cell=box.querySelector(".rcell.sel"),button=$("mact");
+    const bg=getComputedStyle(box).backgroundImage,buttonBg=getComputedStyle(button).backgroundImage;
+    const imageLoaded=async css=>{const src=css.match(/^url\(["']?(.*?)["']?\)$/)?.[1];if(!src)return false;const im=new Image();im.src=src;try{await im.decode();return im.naturalWidth>0;}catch{return false;}};
+    return {grid:box.dataset.recordView,bg,buttonBg,gridLoaded:await imageLoaded(bg),buttonLoaded:await imageLoaded(buttonBg),font:getComputedStyle(button).fontFamily,slots:box.querySelectorAll(".rcell").length,cursor:getComputedStyle(cell,"::after").backgroundImage,ratio:box.clientWidth/box.clientHeight};
+   });
+   assert.equal(art.grid,"grid");assert.equal(art.slots,8);assert.ok(art.gridLoaded&&art.buttonLoaded);assert.match(art.bg,/fondo-inventario\.png/);assert.match(art.buttonBg,/boton-presentar-normal\.png/);assert.match(art.font,/Igiari/);assert.match(art.cursor,/cursor-0[0-7]\.png/);assert.ok(Math.abs(art.ratio-4/3)<.02);
+   await page.screenshot({path:out+"/expediente-inventario.png",fullPage:true});
    await page.locator('#mbox .rarrow[data-d="1"]').click();await ready();
    assert.equal(await page.evaluate(()=>REC.sel),8);
    assert.equal(await page.locator(".recordGhost").count(),0);
@@ -183,6 +192,8 @@ try{
    // Hold Enter across the opening of a detail; a repeated key must not present.
    await page.keyboard.down("Enter");await ready();await page.keyboard.down("Enter");await page.keyboard.up("Enter");
    assert.equal(await page.evaluate(()=>REC.view),"det");assert.equal(await page.evaluate(()=>recordPhase),"open");
+   assert.match(await page.evaluate(()=>getComputedStyle($("mbox")).backgroundImage),/fondo-ficha\.png/);
+   await page.screenshot({path:out+"/expediente-ficha.png",fullPage:true});
    assert.equal(await page.evaluate(()=>ACTA.avTrace.read().filter(e=>e.event==="record confirm").length),0);
    await page.keyboard.press("Escape");await ready();
    // Inspect a real image without altering selection or triggering presentation.
