@@ -8,7 +8,7 @@ const MAXH=5;
    Espera desde la selección de animación, no medición del impacto acústico. */
 const NDS_HZ=59.8261, NDS_SLAM_MS=70*1000/NDS_HZ, NDS_LETTER_MS=3*1000/NDS_HZ;
 let ritmoNDS=!/(?:^|[?&])ritmo=actual(?:&|$)/.test(location.search),ritmoTrace=null;
-function marcaRitmo(evento){if(ritmoTrace)ritmoTrace.push({evento,ms:Math.round(gameTime.now())});
+function marcaRitmo(evento){ACTA.sceneDirector?.emit(evento);if(ritmoTrace)ritmoTrace.push({evento,ms:Math.round(gameTime.now())});
  if(typeof ACTA!=="undefined"&&ACTA.avTrace?.enabled){const visual=/^(burbuja |cuadro visible|primer carácter|camara |impacto)/.test(evento);ACTA.avTrace[visual?"visual":"mark"](evento);}
 }
 function esperaGolpeNDS(l){return ritmoNDS&&l.who==="ines"&&l.anim==="slam";}
@@ -31,7 +31,7 @@ const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspe
   trasGolpe:500 };        // tras el golpe en la mesa que sigue a la burbuja: la prueba aparece en la esquina y recién sube el cuadro             // tarjeta de cambio de día
 let G={}, pc=0, checkpoint=0, mode="idle", waiting=null, typing=false, tTimer=null, X=null, busy=false;
 
-function resetGame(){gameTime.clearScope("scene");CINE.tok++;cancelCamera();courtOccupants.clear(); cancelLogo();resetCrossHUD();$("tag").textContent="";resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();spriteClock.reset(gameTime.now());++spriteRenderEpoch;EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;gameTime.clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); $("stage").style.translate=""; $("dim").classList.remove("on","negro"); for(const id of ["bubble","tcard","loc","gavel","verdict"]){const el=$(id);if(el)el.style.display="none";} $("box").style.visibility=""; $("box").classList.remove("sube"); $("flash").className=""; $("sprite").classList.remove("slam","jump","jumpL","tremble","fall"); $("stage").classList.remove("zoomIn"); $("topS").classList.remove("carta"); drawSprite(null); drawHealth(); }
+function resetGame(){sceneDirector.cancel();gameTime.clearScope("scene");CINE.tok++;cancelCamera();courtOccupants.clear(); cancelLogo();resetCrossHUD();$("tag").textContent="";resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();spriteClock.reset(gameTime.now());++spriteRenderEpoch;EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;gameTime.clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); $("stage").style.translate=""; $("dim").classList.remove("on","negro"); for(const id of ["bubble","tcard","loc","gavel","verdict"]){const el=$(id);if(el)el.style.display="none";} $("box").style.visibility=""; $("box").classList.remove("sube"); $("flash").className=""; $("sprite").classList.remove("slam","jump","jumpL","tremble","fall"); $("stage").classList.remove("zoomIn"); $("topS").classList.remove("carta"); drawSprite(null); drawHealth(); }
 function drawHealth(hit){
   $("health").innerHTML=Array.from({length:MAXH},(_,i)=>`<i class="${i>=MAXH-G.health?"":"off"} ${hit&&i===MAXH-G.health-1?"hit":""}">!</i>`).join("");
 }
@@ -547,19 +547,56 @@ const GAVEL_SVG=`<svg viewBox="0 0 256 192" preserveAspectRatio="xMidYMid slice"
     <rect x="139" y="99" width="7" height="44" fill="url(#gvGold)" stroke="#5a3a08" stroke-width="1"/>
     <rect x="104" y="104" width="32" height="5" rx="2" fill="#f4c890" opacity=".55"/></g></svg>`;
 const CINE={tok:0, gris:false};
+/* Director: acciones del motor existente, no un segundo renderizador. */
+const directorActor=who=>who==="justo"?"ines":who;
+const directorWho=n=>{const who=directorActor(n.who);if(who!=null&&!CHARS[who])throw Error("Personaje desconocido: "+n.who);return who;};
+const directorPos=n=>{if(typeof n.pos!=="string"||!n.pos)throw Error("Falta posición");};
+const sceneDirector=ACTA.createSceneDirector(gameTime,{
+ sound:{parallel:true,validate(n){if(typeof SFX[n.name]!=="function")throw Error("Sonido desconocido: "+n.name);},run(n,ctx,done){SFX[n.name]();done();}},
+ shake:{parallel:true,validate(n){if(n.strength!==undefined&&![0,1,2].includes(n.strength))throw Error("Fuerza inválida");if(n.ms!==undefined&&(!Number.isFinite(n.ms)||n.ms<0))throw Error("Duración inválida");},run(n,ctx,done){shake(n.strength??1,n.ms??400);done();}},
+ flash:{parallel:true,run(n,ctx,done){flash(n.red);done();}},
+ music:{parallel:true,validate(n){if(n.track!==null&&typeof n.track!=="string")throw Error("Pista inválida");},run(n,ctx,done){music(n.track,!!n.cut);done();}},
+ scene:{validate(n){directorPos(n);directorWho(n);},run(n,ctx,done){setScene(n.pos,directorWho(n),n.mood,n.pose,true);done();}},
+ camera:{validate(n){directorPos(n);directorWho(n);},run(n,ctx,done){const who=directorWho(n),actor=who?{who,mood:n.mood||"normal",pose:n.pose||""}:null;swipe(n.pos,actor,()=>{if(!ctx.live())return;setScene(n.pos,who,n.mood,n.pose,true);done();});}},
+ animate:{validate(n){if(typeof n.name!=="string"||!n.name)throw Error("Animación inválida");if(n.who!==undefined)directorWho(n);},run(n,ctx,done){if(n.who!==undefined&&cur?.who!==directorWho(n))return done(Error("El personaje de la animación no está en escena"));anim(n.name);done();}},
+ waitAnimation:{run(n,ctx,done){const deadline=ctx.frame()+(n.timeoutFrames??600);const poll=()=>{if(!seqOn)return done();if(ctx.frame()>=deadline)return done(Error("Animación agotó el tiempo"));ctx.afterFrames(1,poll);};poll();},validate(n){if(n.timeoutFrames!==undefined&&(!Number.isInteger(n.timeoutFrames)||n.timeoutFrames<1))throw Error("Tiempo inválido");}},
+ objection:{validate(n){directorWho(n);if(typeof n.kind!=="string"||!n.kind)throw Error("Objeción inválida");},run(n,ctx,done){showBubble(n.kind,()=>{if(!ctx.live())return;busy=true;mode="loc";done();},directorWho(n),true);}},
+ dialogue:{validate(n){if(!n.line||typeof n.line.text!=="string"||n.line.cmd)throw Error("Diálogo inválido");directorWho(n.line);},run(n,ctx,done){const line={...n.line,who:directorWho(n.line)};say(line,()=>{if(!ctx.live())return;busy=true;mode="loc";done();});}},
+ evidence:{validate(n){if(typeof n.id!=="string"||!n.id)throw Error("Prueba inválida");},run(n,ctx,done){if(!showEvBox(n.id,n.side))return done(Error("Prueba no disponible: "+n.id));done();}},
+ gavelOpen:{run(n,ctx,done){const o=$("gavel");o.style.display="flex";o.innerHTML=GAVEL_SVG;$("name").textContent="";$("text").textContent="";ctx.defer(()=>{o.style.display="none";});done();}}
+},row=>ACTA.avTrace?.mark("director "+row.event,row));
+ACTA.sceneDirector=sceneDirector;
+const gavelSequence=()=>[
+ {op:"gavelOpen"},
+ {op:"parallel",branches:[
+  ...[230,530,830].map(ms=>[{op:"waitMs",ms},{op:"sound",name:"knock"}]),
+  [{op:"waitMs",ms:1300}]
+ ]}
+];
+function runDirectedScene(steps,done){
+ const fail=e=>{console.error("ACTA director:",e);toast("Error en secuencia: "+e.message);};
+ // Validate before changing any visible state.
+ try{sceneDirector.validate(steps);}catch(e){fail(e);done();return;}
+ if(sceneDirector.stats().running){fail(Error("Secuencia ya activa"));return;}
+ busy=true;mode="loc";renderControls();
+ sceneDirector.run(steps,result=>{
+  if(result.status==="cancelled")return;
+  if(result.status==="error"){
+   gameTime.clearScope("scene");cancelCamera();cancelarTexto();stopSeq();waiting=null;
+   $("bubble").style.display="none";$("box").style.visibility="";$("stage").style.translate="";
+   $("sprite").classList.remove("slam","jump","jumpL","tremble");fail(result.error);
+  }
+  busy=false;done();
+ });
+}
 const CMD = {
+  sequence(st,done){runDirectedScene(st.steps,done);},
   music(st,done){ music(st.track); done(); },
   location(st,done){
     const d=$("dim"); busy=true; d.style.transition="opacity "+(T.lugar/2)+"ms"; d.classList.add("negro");
     gameTime.setTimeout(()=>{ setScene(st.pos||G.pos, null); d.classList.remove("negro"); gameTime.setTimeout(()=>{ busy=false; d.style.transition=""; locCard(st.text, done); }, T.lugar/2); }, T.lugar/2);
   },
-  gavel(st,done){
-    const o=$("gavel"); o.style.display="flex"; busy=true;
-    o.innerHTML=GAVEL_SVG;
-    $("name").textContent=""; $("text").textContent=""; mode="loc"; renderControls();
-    [0,300,600].forEach(ms=>gameTime.setTimeout(SFX.knock,ms+230));
-    gameTime.setTimeout(()=>{ o.style.display="none"; busy=false; done(); },1300);
-  },
+  gavel(st,done){runDirectedScene(gavelSequence(),done);},
   cross(st,done){
     checkpoint=pc-1;
     const def=CROSS[st.ref];
