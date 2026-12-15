@@ -487,7 +487,7 @@ const CROSS = {
        press:[{who:"ines",text:"¿De frente? ¿Está seguro?"},{who:"eduardo",mood:"sweat",text:"Dos disparos, cara a cara. Es lo más lógico, ¿no?"}],
        contraLines:[
         {who:"ines",bubble:"objecion",pose:"point",anim:"slam",text:"¡Un tiroteo de frente es imposible!"},
-        {who:"ines",pose:"papel",show:"autopsia",text:"La autopsia dice: orificio de entrada [r]en la nuca[/r]."},
+        {who:"ines",pose:"papel",text:"La [ev=autopsia]autopsia dice: orificio de entrada [r]en la nuca[/r]."},
         {who:"ines",pose:"point",text:"Leonel estaba en el umbral, mirando a la calle. ¡La bala vino desde adentro, por la espalda!"},
         {who:"eduardo",mood:"shock",anim:"hit",text:"¡¿La nuca?!"},
         {who:"fiscal",mood:"serious",wait:300,text:"..."},
@@ -654,7 +654,7 @@ const CROSS = {
        press:[{who:"ines",text:"¿Nada de nada?"},{who:"barbara",mood:"smile",text:"Ni que había café en esa casa. Solo té."}],
        contraLines:[
         {who:"ines",bubble:"objecion",pose:"point",anim:"slam",text:"¡Usted sabía lo suficiente como para firmar!"},
-        {who:"ines",pose:"papel",show:"contrato",text:"Promesa de compraventa. Vendedora: [r]Malvina Ferrada[/r]. Firmada a las 22:05."},
+        {who:"ines",pose:"papel",text:"[ev=contrato]Promesa de compraventa. Vendedora: [r]Malvina Ferrada[/r]. Firmada a las 22:05."},
         {who:"ines",pose:"point",text:"¡A las 22:05 Leonel estaba vivo! ¿Cómo iba Malva a vender una casa que era de su padre?"},
         {who:"barbara",mood:"sweat",text:"..."},
         {who:"fiscal",pos:"fiscalia",bubble:"objecion",pose:"alto",anim:"slam",text:"¡Protesto! Eso es perfectamente legal, Valdivia."},
@@ -798,7 +798,7 @@ const SCRIPT = [
   {who:"fiscal",pose:"point",show:"video",text:"La señora Plusvalía se fue en ese taxi de las 23:16. Veinticinco minutos antes de los disparos."},
   {who:"ines",mood:"serious",text:"Un taxi, Su Señoría. No quién iba adentro."},
   {who:"fiscal",mood:"shock",anim:"hit",text:"¡...!"},
-  {who:"barbara",voz:true,name:"Bárbara",text:"Qué muchacho tan entretenido."},
+  {who:"barbara",voz:true,name:"Bárbara",evHide:true,text:"Qué muchacho tan entretenido."},
   {who:"jueza",mood:"serious",text:"Este tribunal querrá escuchar a la señora Plusvalía. Y a todos los que estuvieron esa noche..."},
   {who:"tadeo",pos:"defensa",mood:"cry",music:null,cut:true,anim:"slam",text:"¡Basta!"},
   {who:"tadeo",pos:"defensa",mood:"cry",shake:2,sfx:"drama",text:"¡Basta! ¡Yo lo maté!"},

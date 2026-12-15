@@ -102,14 +102,14 @@ const WRONG = [
 /* ---------- T-1: la herida contra la placa (sirve la autopsia o el cinturón) ---------- */
 const T1_OK = [
   {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"[v=5]¡Con esa placa,[p=10][v=3] no, Don Tito!"},
-  {who:"ines",pose:"papel",show:"autopsia",evHold:true,text:"La autopsia.[p=15] La herida de la nuca es [v=5][r]circular[/r].[p=15][bgm=objecion][v=3] Cuatro centímetros."},
-  {who:"ines",pose:"papel",show:"cinturon",evHold:true,text:"Y la placa de este cinturón es un rectángulo de veinte por catorce. Con esquinas."},
+  {who:"ines",pose:"papel",text:"La [ev=autopsia]autopsia.[p=15] La herida de la nuca es [v=5][r]circular[/r].[p=15][bgm=objecion][v=3] Cuatro centímetros."},
+  {who:"ines",pose:"papel",text:"Y la placa de este [ev=cinturon]cinturón es un rectángulo de veinte por catorce. Con esquinas."},
   {who:"ines",pose:"point",text:"¡Un golpe con esto[p=10][v=2] no deja un círculo!"},
   {who:"tito",mood:"sweat",text:"B-bueno... le daría de ladito, pues. De canto."},
   {who:"fallas",pose:"cuff",text:"Bien pensado, testigo. De canto, una placa de bronce corta como un hacha, Valdivia."},
   {who:"jueza",mood:"think",text:"Mmm... ¿Abogado?"},
   {who:"ines",mood:"panic",text:"[v=5](De canto... El canto es una línea.[p=20] Una línea recta...)"},
-  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡De canto deja una raya! ¡Y esto es un [r]círculo[/r]!"},
+  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡De canto deja una raya! ¡Y [ev=autopsia]esto es un [r]círculo[/r]!"},
   {who:"tito",mood:"shock",anim:"hit",text:"¡¿Ah?!"},
   {who:"jueza",mood:"serious",evHide:true,text:"Testigo.[p=15] Una sola pregunta.[p=20] ¿Usted [v=6][r]vio[/r][v=3] el golpe?"},
   {who:"tito",mood:"sweat",wait:600,text:"......"},
@@ -120,14 +120,14 @@ const T1_OK = [
   {who:"fallas",mood:"serious",text:"Concedido: el testigo completó lo que no vio. Pero esa placa tiene sangre de la víctima, Valdivia."},
   {who:"ines",mood:"serious",text:"Porque estaba en el suelo, junto al cuerpo. Mi cliente la levantó de ahí. Lo dijo esa misma noche."},
   {who:"jueza",mood:"serious",read:["cinturon","Su placa no pudo causar esa herida."],text:"Que conste: el testigo no vio el golpe. Y esa placa no pudo causar la herida."},
-  {who:"chispita",pos:"estrado",mood:"happy",text:"¡Eso, don Ju—!"},
+  {who:"chispita",pos:"estrado",mood:"happy",evHide:true,text:"¡Eso, don Ju—!"},
   {who:"chispita",pos:"estrado",mood:"down",text:"(Don Tito está llorando.) ...Perdón."},
 ];
 
 /* ---------- T-2: «toqué todas las campanadas con mi martillito» contra las fotos de Chayo ---------- */
 const T2_OK = [
   {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"[v=3]¡Esa campanada[p=10] [v=2]no la dio con su martillo!"},
-  {who:"ines",pose:"papel",show:"fotochayo",evHold:true,text:"Foto uno.[p=10] 21:30. Usted toca la Clotilde con su martillo de bronce."},
+  {who:"ines",pose:"papel",text:"[ev=fotochayo]Foto uno.[p=10] 21:30. Usted toca la Clotilde con su martillo de bronce."},
   {who:"ines",pose:"papel",sfx:"badum",text:"Foto dos.[p=10] [r]22:31[/r]. La misma campana.[p=15] Pero lo que tiene en la mano es una... [p=15][v=5][r]llave inglesa[/r].[p=10][bgm=objecion]"},
   {who:"tito",mood:"shock",anim:"hit",sfx:"murmullo",text:"¡¿Ah?!"},
   {who:"jueza",mood:"serious",evHide:true,text:"Testigo. Explíquelo."},
@@ -154,7 +154,7 @@ const T2_OK = [
 /* ---------- T-3: «nunca fui luchador» contra el reverso del cinturón ---------- */
 const T3_OK = [
   {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡Usted sí subió a un ring, Don Tito![p=10] [v=2]¡Y no a tocar la campana!"},
-  {who:"ines",pose:"papel",show:"cinturon",evHold:true,text:"El reverso del cinturón. Aquí están grabados los campeones de la liga."},
+  {who:"ines",pose:"papel",text:"El reverso del [ev=cinturon]cinturón. Aquí están grabados los campeones de la liga."},
   {who:"ines",pose:"papel",sfx:"badum",text:"De 1991 al 2 de noviembre de 1999:[p=20] [v=5][r]Héctor «El Badajo» Badajo[/r].[p=10][bgm=objecion]"},
   {who:"tito",mood:"shock",anim:"hit",sfx:"murmullo",text:"¡...!"},
   {who:"jueza",mood:"think",text:"Badajo. Su apellido, testigo."},
@@ -169,7 +169,7 @@ const T3_OK = [
 /* ---------- T-4: «la tacita no entró a ese camarín» contra la taza de la escena ---------- */
 const T4_OK = [
   {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¿No entró?[p=10] [v=2]¡Entonces explíqueme esto!"},
-  {who:"ines",pose:"papel",show:"escena",evHold:true,text:"El camarín, a las 22:40. Junto a la banca, al lado del cuerpo..."},
+  {who:"ines",pose:"papel",text:"El [ev=escena]camarín, a las 22:40. Junto a la banca, al lado del cuerpo..."},
   {who:"ines",pose:"papel",text:"[v=5][r]Una taza roja con asa.[p=15] Volcada.[p=10] Con café.[/r][p=15][bgm=objecion]"},
   {who:"tito",mood:"sweat",text:"¡E-esa no es la mía! ¡Será del Rubén! ¡De cualquiera!"},
   {who:"fallas",mood:"smug",text:"Hay tazas rojas en todas las cocinas de Chile, Valdivia. Yo mismo tengo dos."},
@@ -635,7 +635,7 @@ const SCRIPT = [
   {who:"fallas",mood:"sweat",text:"S-Su Señoría, esto es una corazonada. ¡Una corazonada de hincha!"},
   {who:"jueza",mood:"think",text:"¿Por qué no se revisó bajo el ring, fiscal?"},
   {who:"fallas",mood:"serious",text:"Porque la escena era el camarín. Alrededor del ring había quinientas personas sentadas, esperando declarar."},
-  {who:"jueza",mood:"gavel",text:"Una corazonada que se comprueba en veinte minutos. Se ordena revisar bajo el ring. Receso."},
+  {who:"jueza",mood:"gavel",evHide:true,text:"Una corazonada que se comprueba en veinte minutos. Se ordena revisar bajo el ring. Receso."},
   {who:"ines",mood:"bluff",text:"(...Si no está ahí, me como la corbata. La mía y la del fiscal.)"},
   {cmd:"gavel"},
 
@@ -666,7 +666,7 @@ const SCRIPT = [
   {who:"fallas",pose:"lentes",show:"autopsia",text:"O positivo. Lo tiene casi media sala. El ADN tarda semanas."},
   {who:"fallas",pose:"point",text:"Ese martillo prueba dónde estaba esta mañana. No dónde estaba en el intermedio."},
   {who:"fallas",pose:"point",text:"Le concedo que el testigo lo escondió. La gente asustada esconde cosas."},
-  {who:"fallas",pose:"slam",anim:"slam",text:"¡Pero nada pone a ese hombre en el camarín! ¡A su cliente lo vio el gimnasio entero junto al cuerpo!"},
+  {who:"fallas",pose:"slam",anim:"slam",evHide:true,text:"¡Pero nada pone a ese hombre en el camarín! ¡A su cliente lo vio el gimnasio entero junto al cuerpo!"},
   {who:"fallas",pose:"cuff",text:"Y un hombre no mata a su patrón de treinta años sin una razón. ¿Cuál sería, Valdivia?"},
   {who:"tito",mood:"cry",anim:"tremble",text:"¡El Rubén era como mi hijo!"},
   {who:"jueza",mood:"serious",text:"Entonces dígalo en su declaración, testigo. Bajo juramento."},
@@ -713,7 +713,7 @@ const SCRIPT = [
   {cmd:"music", track:"suspenso"},
   {who:"fallas",pose:"point",show:"autopsia",text:"Golpe en la nuca, [r]de arriba hacia abajo[/r]. A un hombre de uno noventa y dos, de pie, primero hay que bajarlo."},
   {who:"fallas",pose:"lentes",text:"Su cliente es luchador: lo bota de una llave y le pega en el suelo. El testigo cojea. Haga la cuenta."},
-  {who:"ines",mood:"sweat",wait:600,text:"(...¿Y quién dijo que el Toro estaba de pie?)"},
+  {who:"ines",mood:"sweat",wait:600,evHide:true,text:"(...¿Y quién dijo que el Toro estaba de pie?)"},
   {cmd:"present", who:"tito", mood:"proud", tab:"pruebas", answer:"escena", music:null,
    text:"¡A ver, m'hijo! ¡Muéstreme cómo, si es tan sabido!",
    prompt:"Presenta la prueba que muestra cómo estaba el Toro cuando lo golpearon.",
@@ -797,7 +797,7 @@ const SCRIPT = [
   {cmd:"cine", img:C1+"pasillo.jpg", gris:true, who:"ines", text:"22:00. Intermedio. Usted toma el termo y la taza y se va al fondo. Cinco minutos para cruzar, dijo usted."},
   {cmd:"cine", img:C1+"toro.jpg", gris:true, who:"ines", show:"escena", text:"Camarín principal. El Toro, en la banca. Una bota amarrada... y la otra, [r]no[/r]."},
   {cmd:"cine", img:C1+"cafe.jpg", gris:true, who:"ines", show:"cinturon", anims:CHORRO, text:"Usted le sirve café en la taza roja. El café del aniversario, según indica la fecha."},
-  {cmd:"cine", img:C1+"cara1.jpg", gris:true, who:"ines", text:"Algo pasó en ese camarín. Algo que oyeron solo ustedes dos. Eso [r]no lo dice ninguna prueba[/r]."},
+  {cmd:"cine", img:C1+"cara1.jpg", gris:true, who:"ines", evHide:true,text:"Algo pasó en ese camarín. Algo que oyeron solo ustedes dos. Eso [r]no lo dice ninguna prueba[/r]."},
   {cmd:"cine", img:C1+"golpe.jpg", gris:true, who:"ines", show:"autopsia", pan:{ms:1400}, text:"Lo que sí dicen: entre las diez y las diez y cuarto. Él agachado, usted de pie. Un golpe en la nuca."},
   {cmd:"cine", img:C1+"golpe.jpg", gris:true, who:"ines", show:"martillo", pan:{desde:0,hasta:0}, text:"Cabeza redonda, cuatro centímetros. Su martillo. El que «nadie más toca»."},
   {cmd:"cine", img:null, who:"ines", sfx:"slam", flash:true, shake:2, text:"¡Tunc!"},
@@ -806,7 +806,7 @@ const SCRIPT = [
   {who:"tito",mood:"cry",wait:300,text:"..."},
   {who:"ines",pose:"papel",text:"22:25. Chispita encuentra al Toro y levanta el cinturón. Eso fue lo que usted «vio». Lo mismo que vio el gimnasio."},
   {who:"ines",pose:"papel",show:"fotochayo",text:"22:31. Le piden la campana. El martillo está escondido. Toca con la llave. [r]¡CLANK![/r]"},
-  {who:"ines",pos:"rayos",zoom:true,pose:"point",sfx:"drama",text:"¡Usted no oyó ese golpe desde la puerta, Don Tito![p=20] ¡[v=5][r]Usted lo dio[/r]!"},
+  {who:"ines",pos:"rayos",zoom:true,pose:"point",sfx:"drama",evHide:true,text:"¡Usted no oyó ese golpe desde la puerta, Don Tito![p=20] ¡[v=5][r]Usted lo dio[/r]!"},
   // Quiebre «La cuenta de tres» (hoja del dueño arte-original/tito-quiebre.png → q1…q16): retrocede como golpeado, toma su
   // vieja guardia, le tiemblan los puños, la rodilla le falla, y se rinde golpeando el estrado tres veces, cada vez más débil.
   {cmd:"breakdown", who:"tito", frames:["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11","q12","q13","q14","q15","q16"],
