@@ -24,15 +24,20 @@ function test(){
  const cycle=A.ndsScript.createSectionRunner(c,fixture([[0,0x2c,128,13]]),F,{},r=>result=r,{maxBurst:16});cycle.start();assert.equal(result.status,"error");assert.ok(result.error.includes("Presupuesto"));
  const exact=A.ndsScript.createSectionRunner(c,fixture([[0,13]]),F,{},r=>result=r,{maxBurst:2});exact.start();assert.equal(result.status,"complete");
  let traceCancel,effectCalls=0;traceCancel=A.ndsScript.createSectionRunner(c,fixture([[0,0x0c,1,0x06,1,0,13]]),F,{trace:r=>{if(r.op===6)traceCancel.cancel();},instructions:{sound(){effectCalls++;}}},r=>result=r);traceCancel.start();c.stepTicks(1);assert.equal(result.status,"cancelled");assert.equal(effectCalls,0);assert.equal(c.stats().pending,0);
- const raw=[],regs={};const handlers={showEvidence:x=>raw.push(x),shake:(...a)=>raw.push(a),centerText:x=>raw.push(x),newline:()=>raw.push("line")};
- for(const r of [{op:0x13,args:[0x101]},{op:0x27,args:[30,2]},{op:0x5d,args:[1]},{op:1,args:[]}])assert.ok(A.ndsScript.dispatch(r,handlers,regs));
- assert.deepEqual(raw,[257,[30,2],1,"line"]);assert.equal(A.ndsScript.dispatch({op:0x74,args:[1,2]},handlers,regs),false);
+ const pages=[],page=A.ndsScript.createSectionRunner(c,fixture([[0,0x2e,0x92,13]]),F,{glyph:n=>pages.push(n),glyphFrames:n=>n,clearPage:()=>pages.push("clear")},r=>result=r);
+ page.start();assert.deepEqual(pages,["clear"]);assert.equal(page.stats().status,"wait");assert.equal(page.resume("advance",null,page.stats().ticket),false);
+ c.stepTicks(1);assert.deepEqual(pages,["clear",146]);c.stepTicks(3);assert.equal(result.status,"complete");
+ const zero=[],instant=A.ndsScript.createSectionRunner(c,fixture([[0,0x0b,0,0x91,0x92,13]]),F,{glyph:n=>zero.push(n),glyphFrames:A.ndsScript.textProfile.normalGlyphFrames},r=>result=r);
+ instant.start();assert.deepEqual(zero,[145,146]);assert.equal(result.status,"complete");
+ const raw=[],regs={};const handlers={showEvidence:x=>raw.push(x),shake:(...a)=>raw.push(a),centerText:x=>raw.push(x),newline:()=>raw.push("line"),voiceSfx:x=>raw.push(x)};
+ for(const r of [{op:0x13,args:[0x101]},{op:0x27,args:[30,2]},{op:0x5d,args:[1]},{op:1,args:[]},{op:0x42,args:[0]},{op:0x42,args:[1]}])assert.ok(A.ndsScript.dispatch(r,handlers,regs));
+ assert.deepEqual(raw,[257,[30,2],1,"line",false,true]);assert.equal(A.ndsScript.dispatch({op:0x74,args:[1,2]},handlers,regs),false);
  console.log("PASS shared dispatch, glyph cadence, exact wait, pause, choice ticket, cancellation, ARM9 speed alias, unresolved glyph policy, missing adapter, loop guard");
 }
 test();
 if(process.argv[2]){
  const b=fs.readFileSync(process.argv[2]);assert.equal(crypto.createHash("sha256").update(b).digest("hex"),A.ndsScript.profile.source.sha256);
- const p=format.parse(b),control=[0,2,8,9,10,13,15,21,41,44,45,54],supported=new Set([...control,...A.ndsScript.supported]);let known=0,all=0;const unresolved={};
+ const p=format.parse(b),control=[0,2,8,9,10,13,15,21,41,44,45,46,54],supported=new Set([...control,...A.ndsScript.supported]);let known=0,all=0;const unresolved={};
  for(const s of p.sections)for(const r of s.rows){if(r.op===undefined)continue;all++;if(supported.has(r.op))known++;else unresolved[r.op]=(unresolved[r.op]||0)+1;}
- assert.equal(known,7025);assert.equal(all,7195);assert.equal(Object.keys(unresolved).length,19);console.log("PASS original opcode coverage",JSON.stringify({known,all,unresolved}));
+ assert.equal(known,7040);assert.equal(all,7195);assert.equal(Object.keys(unresolved).length,18);console.log("PASS original opcode coverage",JSON.stringify({known,all,unresolved}));
 }
