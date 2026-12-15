@@ -28,7 +28,7 @@ function test(){
  const stale=F.input(["A"],()=>current,v=>picks.push(v));current=false;assert.equal(stale.pick(0),false);
  const owner={};let active=owner,calls=0;const cb=F.guarded(owner,()=>active,()=>calls++);assert.equal(cb(),true);assert.equal(cb(),false);const old=F.guarded(owner,()=>active,()=>calls++);active={};assert.equal(old(),false);assert.equal(calls,1);
  assert.equal(F.moveIndex(0,3,-1),null);assert.deepEqual(F.moveIndex(2,3,1),{index:0,wrapped:true});assert.deepEqual(F.moveIndex(1,3,-1),{index:0,wrapped:false});
- const list=[{id:"a"},{id:"b"},{id:"c"}];assert.equal(F.returnIndex(list,1),1);assert.equal(F.returnIndex(list,2,"next"),0);assert.equal(F.returnIndex(list,1,{statement:"a"}),0);assert.throws(()=>F.returnIndex(list,0,{statement:"missing"}));
+ const list=[{id:"a"},{id:"b"},{id:"c"}];assert.equal(F.returnIndex(list,1),1);assert.equal(F.returnIndex(list,1,undefined,true),2);assert.equal(F.returnIndex(list,2,undefined,true),2);assert.equal(F.returnIndex(list,0,"same",true),0);assert.equal(F.returnIndex(list,2,"next"),0);assert.equal(F.returnIndex(list,1,{statement:"a"}),0);assert.throws(()=>F.returnIndex(list,0,{statement:"missing"}));
  console.log("PASS choice/retry, explicit press, far jump, wait, stale input, navigation and return targets");
 }
 test();
