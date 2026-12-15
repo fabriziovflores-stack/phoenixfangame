@@ -82,6 +82,13 @@
   O(),M(),O(),C(),O(),M(),O(),C(),O(),M(),O()];
  A.registerClip("ines","talk:normal",{frames:speech,loop:true});
  A.justoTalkFrames=speech;
+ // ROM AGYX, banco 1: 8,3,3,20,5,20; segundo registro flags=2, songId=0x46.
+ // Adaptación: base -> slam, pues no hay pose de preparación registrada.
+ // 11 ticks adicionales conservan la espera de 70 ticks de ACTA.
+ const slamFrame=(key,ticks,event)=>({key,ticks,duration:ticks*1000/hz,...(event?{event}:{})});
+ const slamFrames=[slamFrame("base",8),slamFrame("slam",3,"slamImpact"),slamFrame("slam",3),slamFrame("slam",20),slamFrame("slam",5),slamFrame("slam",20),slamFrame("slam",11)];
+ A.justoSlamFrames=slamFrames;
+ A.registerClip("ines","action:slam",{frames:slamFrames,loops:1});
 
  let tmp=null;
  A.preloadJustoIdle=function(){return null;};
