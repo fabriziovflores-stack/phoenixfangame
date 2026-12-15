@@ -25,6 +25,20 @@ function initAudio(){
 }
 const preparedSFX=new Map();
 function prepareEffect(url){if(!url)return null;if(!preparedSFX.has(url)){const a=new Audio();a.preload="auto";a.src=url;preparedSFX.set(url,a);}return preparedSFX.get(url);}
+function traceMediaStart(el,url,kind,play,onError){
+ const tr=typeof ACTA!=="undefined"?ACTA.avTrace:null;
+ const r=tr?.mark("media request",{url:String(url),kind});
+ if(!r){play().catch(onError);return;}
+ const started=()=>{el.removeEventListener("playing",started);if(el._actaTraceStart===started)el._actaTraceStart=null;tr.mark("media playing",{request:r.id,url:String(url),kind,delayMs:performance.now()-r.wallMs,mediaTime:el.currentTime});};
+ if(el._actaTraceStart)el.removeEventListener("playing",el._actaTraceStart);
+ el._actaTraceStart=started;el.addEventListener("playing",started);
+ play().catch(err=>{el.removeEventListener("playing",started);tr.mark("media rejected",{request:r.id,url:String(url),kind,message:String(err)});onError(err);});
+}
+function traceAudioNode(t,kind){
+ const tr=typeof ACTA!=="undefined"?ACTA.avTrace:null;if(!tr?.enabled||!AC)return;
+ const stamp=AC.getOutputTimestamp?.();const estimate=stamp&&stamp.performanceTime>0?stamp.performanceTime+1000*(t-stamp.contextTime):null;
+ tr.mark("audio scheduled",{kind,contextTime:t,contextNow:AC.currentTime,estimatedOutputMs:estimate,baseLatencyMs:Number.isFinite(AC.baseLatency)?AC.baseLatency*1000:null,outputLatencyMs:Number.isFinite(AC.outputLatency)?AC.outputLatency*1000:null});
+}
 function playPreparedEffect(url,volume,fallback){
   if(muted)return null;
   try{
@@ -33,7 +47,7 @@ function playPreparedEffect(url,volume,fallback){
     const token=(a._actaToken||0)+1;a._actaToken=token;let used=false;
     const error=()=>{if(used||a._actaToken!==token)return;used=true;a.removeEventListener("error",error);if(!muted)fallback?.();};
     a._actaError=error;a.addEventListener("error",error);
-    a.pause();a.currentTime=0;a.volume=volume;a.muted=muted;a.play().catch(error);return a;
+    a.pause();a.currentTime=0;a.volume=volume;a.muted=muted;traceMediaStart(a,url,"sfx",()=>a.play(),error);return a;
   }catch(_){fallback?.();return null;}
 }
 function forgetEffect(url){const a=preparedSFX.get(url);if(a){a.pause();a._actaToken=(a._actaToken||0)+1;preparedSFX.delete(url);}}
@@ -52,14 +66,14 @@ function osc(type,f,t,dur,g,dest,f2){
   const o=AC.createOscillator(), a=AC.createGain();
   o.type=type; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur);
   a.gain.setValueAtTime(0,t); a.gain.linearRampToValueAtTime(g,t+.005); a.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(a); a.connect(dest||sfxG); o.start(t); o.stop(t+dur+.02);
+  o.connect(a); a.connect(dest||sfxG); o.start(t); if(dest!==musicG)traceAudioNode(t,"oscillator"); o.stop(t+dur+.02);
 }
 function noise(t,dur,g,type,freq,dest){
   if(!AC) return;
   const s=AC.createBufferSource(), f=AC.createBiquadFilter(), a=AC.createGain();
   s.buffer=noiseBuf; f.type=type||"lowpass"; f.frequency.value=freq||1000;
   a.gain.setValueAtTime(g,t); a.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  s.connect(f); f.connect(a); a.connect(dest||sfxG); s.start(t); s.stop(t+dur+.02);
+  s.connect(f); f.connect(a); a.connect(dest||sfxG); s.start(t); if(dest!==musicG)traceAudioNode(t,"noise"); s.stop(t+dur+.02);
 }
 const SFX = {
   blip(f){ if(!AC) return;                    // voz de los diálogos: el blip del dueño, con el tono de cada personaje
@@ -67,7 +81,7 @@ const SFX = {
     if(buf){ const s=AC.createBufferSource(), g=AC.createGain(); s.buffer=buf;
       let r=Math.min(1.16,Math.max(1.0, 1.08*(1+((f||820)-820)/820*.08)));  /* un poco más agudo; casi igual para todos */
       if(propioF) r=1; else if(fem) r*=1.12;      /* el blip femenino suena tal cual; sin él, el masculino un poco más agudo */
-      s.playbackRate.value=r; g.gain.value=.55; s.connect(g); g.connect(sfxG); s.start(); return; }
+      s.playbackRate.value=r; g.gain.value=.55; s.connect(g); g.connect(sfxG); s.start();traceAudioNode(AC.currentTime,"blip buffer"); return; }
     osc("square",f,AC.currentTime,.035,.035); },
   type(){ if(!AC) return; osc("square",1400,AC.currentTime,.02,.03); },
   /* sonidos de menú (como en la consola, cada acción suena distinto): ok = confirmar, atras = cancelar, hoja = pasar de página, pestana = cambiar Pruebas/Perfiles */
@@ -173,7 +187,7 @@ function music(name, corte){                       // corte=true: se detiene en 
   if(file){
     musicIdx^=1; musicEl=musicEls[musicIdx]; gameTime.clearInterval(musicEl._fade); musicEl._fade=null;
     musicFile=file; musicEl.src=file; musicEl.muted=muted; musicEl.volume=MUSIC_VOL*evidenceDuck; musicEl.currentTime=0;
-    musicEl.play().catch(()=>{});
+    traceMediaStart(musicEl,file,"music",()=>musicEl.play(),()=>{});
     return;
   }
   synth(name);

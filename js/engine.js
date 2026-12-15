@@ -8,7 +8,9 @@ const MAXH=5;
    Espera desde la selección de animación, no medición del impacto acústico. */
 const NDS_HZ=59.8261, NDS_SLAM_MS=70*1000/NDS_HZ, NDS_LETTER_MS=3*1000/NDS_HZ;
 let ritmoNDS=!/(?:^|[?&])ritmo=actual(?:&|$)/.test(location.search),ritmoTrace=null;
-function marcaRitmo(evento){if(ritmoTrace)ritmoTrace.push({evento,ms:Math.round(gameTime.now())});}
+function marcaRitmo(evento){if(ritmoTrace)ritmoTrace.push({evento,ms:Math.round(gameTime.now())});
+ if(typeof ACTA!=="undefined"&&ACTA.avTrace?.enabled){const visual=/^(burbuja |cuadro visible|primer carácter|camara |impacto)/.test(evento);ACTA.avTrace[visual?"visual":"mark"](evento);}
+}
 function esperaGolpeNDS(l){return ritmoNDS&&l.who==="ines"&&l.anim==="slam";}
 const ndsFrames=n=>Math.max(0,n)*1000/NDS_HZ;
 function velocidadLinea(l){return typeof l.speed==="number"&&l.speed>0?l.speed:({rapido:T.rapido,nervioso:T.nervioso,drama:T.drama}[l.speed]||T.letra);}
@@ -29,7 +31,7 @@ const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspe
   trasGolpe:500 };        // tras el golpe en la mesa que sigue a la burbuja: la prueba aparece en la esquina y recién sube el cuadro             // tarjeta de cambio de día
 let G={}, pc=0, checkpoint=0, mode="idle", waiting=null, typing=false, tTimer=null, X=null, busy=false;
 
-function resetGame(){gameTime.clearScope("scene");CINE.tok++;cancelCamera();courtOccupants.clear(); cancelLogo();resetCrossHUD();$("tag").textContent="";resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();spriteClock.reset(gameTime.now());++spriteRenderEpoch;EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;gameTime.clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); $("stage").style.translate=""; $("dim").classList.remove("on","negro"); for(const id of ["bubble","tcard","loc","gavel","verdict"]){const el=$(id);if(el)el.style.display="none";} $("box").style.visibility=""; $("topS").classList.remove("carta"); drawSprite(null); drawHealth(); }
+function resetGame(){gameTime.clearScope("scene");CINE.tok++;cancelCamera();courtOccupants.clear(); cancelLogo();resetCrossHUD();$("tag").textContent="";resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();spriteClock.reset(gameTime.now());++spriteRenderEpoch;EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;gameTime.clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); $("stage").style.translate=""; $("dim").classList.remove("on","negro"); for(const id of ["bubble","tcard","loc","gavel","verdict"]){const el=$(id);if(el)el.style.display="none";} $("box").style.visibility=""; $("box").classList.remove("sube"); $("flash").className=""; $("sprite").classList.remove("slam","jump","jumpL","tremble","fall"); $("stage").classList.remove("zoomIn"); $("topS").classList.remove("carta"); drawSprite(null); drawHealth(); }
 function drawHealth(hit){
   $("health").innerHTML=Array.from({length:MAXH},(_,i)=>`<i class="${i>=MAXH-G.health?"":"off"} ${hit&&i===MAXH-G.health-1?"hit":""}">!</i>`).join("");
 }
@@ -70,7 +72,7 @@ function anim(name){
     let impacted=false;
     playActaClip(actor.who,clip,frame=>{
       if(cur!==actor||epoch!==textEpoch)return;
-      if(frame.event==="damageImpact"&&!impacted){impacted=true;SFX.hit();shake();flash();}
+      if(frame.event==="damageImpact"&&!impacted){impacted=true;marcaRitmo("impacto daño");SFX.hit();shake();flash();}
       if(frame.damageIndex===6){actor.damageHold=true;actor.damageSince=gameTime.now();}
     });return;
   }
@@ -467,8 +469,8 @@ function vozJusto(kind){
   playPreparedEffect(f,1,()=>kind==="momento"?SFX.hold():SFX.objection());return true;
 }
 /* el cuadro de texto entra deslizándose desde abajo (como en la consola tras una objeción) */
-function subeCuadro(){ const bx=$("box"); bx.classList.remove("sube"); void bx.offsetWidth; bx.classList.add("sube");
-  bx.onanimationend=()=>bx.classList.remove("sube"); }   // se quita al terminar: si quedaba puesta, el cuadro volvía a subir solo al reaparecer
+function subeCuadro(){ const bx=$("box"); gameTime.clearTimeout(subeCuadro.timer); bx.classList.remove("sube"); void bx.offsetWidth; bx.classList.add("sube");
+  subeCuadro.timer=gameTime.setTimeout(()=>bx.classList.remove("sube"),300); }   // se quita al terminar: si quedaba puesta, el cuadro volvía a subir solo al reaparecer
 /* letrero de lugar: fecha/hora y lugar escritos letra por letra (también al llegar a un lugar nuevo en la investigación) */
 function locCard(text, done){
   const o=$("loc"), d=o.querySelector("div"); o.style.display="flex"; d.textContent="";
@@ -1521,7 +1523,7 @@ function playActaClip(who,clip,onFrame){
       if(missAt===null)missAt=now;
       if(now-missAt<500){seqUntil=Math.max(seqUntil,now+next.duration);return;}
       console.warn("ACTA: fotograma no disponible",who,next.key||next.src);
-    }else if(next.sound&&typeof SFX[next.sound]==="function")SFX[next.sound]();
+    }else {if(typeof ACTA!=="undefined")ACTA.avTrace?.visual("sprite frame",{who,key:next.key,index:next.pointIndex??next.damageIndex??next.slamIndex??index,action:next.event||null});if(next.sound&&typeof SFX[next.sound]==="function")SFX[next.sound]();}
     if(onFrame)onFrame(next);
     shownAt=now;missAt=null;
     if(Number.isFinite(clip.loops))seqUntil=now+clip.frames.slice(index).reduce((n,x)=>n+x.duration,0)+(clip.loops-cycle-1)*clip.length;
