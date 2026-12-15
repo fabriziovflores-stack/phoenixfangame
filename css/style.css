@@ -168,13 +168,13 @@ button.wide{width:100%;flex:1;font-size:6cqw}
 .dot.cur{background:var(--green)}
 
 #modal{position:absolute;inset:0;background:#18244c;display:none;z-index:12}
-#mbox{width:100%;height:100%;overflow:auto;padding:2.2cqw;display:flex;flex-direction:column;gap:1.4cqw}
+:is(#mbox,.recordGhost){width:100%;height:100%;overflow:auto;padding:2.2cqw;display:flex;flex-direction:column;gap:1.4cqw}
 #mhead{display:flex;justify-content:space-between;align-items:center}
 #mhead h2{font-size:6cqw;color:var(--gold)}
 .tabs{display:flex;gap:1.2cqw}
 .tabs button{font-size:3.6cqw;padding:.8cqw 2cqw;background:#405078}
 .tabs button.on{background:var(--gold);color:#201800}
-#mprompt{color:var(--blue);font-weight:700;font-size:3.6cqw}
+:is(#mprompt,[data-record-copy="mprompt"]){color:var(--blue);font-weight:700;font-size:3.6cqw}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(11.4cqw,1fr));gap:1.4cqw}
 .card{background:#283c70;border:.6cqw solid #101830;padding:.8cqw;cursor:pointer;text-align:center}
 .card.sel{border-color:var(--gold);background:#3c5498}
@@ -245,7 +245,7 @@ button.back{background:#283458!important}
 #verPrueba{position:absolute;inset:0;z-index:11;display:none;flex-direction:column;align-items:center;justify-content:center;background:#0a0e20;cursor:pointer}
 #verPrueba img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 #verPrueba div{position:absolute;top:1.5cqw;right:2cqw;font-size:3.4cqw;color:#fff;background:rgba(0,0,0,.6);padding:.5cqw 1.5cqw}
-#mver{display:block;margin:0 0 1.5cqw;font-size:3.8cqw;padding:1cqw 2.5cqw;background:#405078}
+:is(#mver,[data-record-copy="mver"]){display:block;margin:0 0 1.5cqw;font-size:3.8cqw;padding:1cqw 2.5cqw;background:#405078}
 
 /* barrido de cámara (momentos tensos) */
 #stage.swR{animation:swR var(--pan-half,.13s) ease-in forwards}
@@ -350,11 +350,11 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 #calidad button.on{opacity:1;outline:.5cqw solid #ffe040}
 
 /* ===== Expediente al estilo DS (pantalla de abajo) ===== */
-#mbox{gap:1.2cqw;padding:2cqw 2.4cqw}
-#rhead{display:flex;justify-content:space-between;align-items:center}
-#rhead .obj{padding:1cqw 3cqw;font-size:3.8cqw}
-#rname{background:#081322;border:.5cqw solid #3d5577;border-radius:1cqw;color:#edcd8e;text-align:center;font-size:4cqw;padding:.8cqw;font-weight:700}
-#rgrid{display:flex;align-items:center;gap:1.2cqw}
+:is(#mbox,.recordGhost){gap:1.2cqw;padding:2cqw 2.4cqw}
+:is(#rhead,[data-record-copy="rhead"]){display:flex;justify-content:space-between;align-items:center}
+:is(#rhead,[data-record-copy="rhead"]) .obj{padding:1cqw 3cqw;font-size:3.8cqw}
+:is(#rname,[data-record-copy="rname"]){background:#081322;border:.5cqw solid #3d5577;border-radius:1cqw;color:#edcd8e;text-align:center;font-size:4cqw;padding:.8cqw;font-weight:700}
+:is(#rgrid,[data-record-copy="rgrid"]){display:flex;align-items:center;gap:1.2cqw}
 .rcells{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:1.2cqw}
 .rcell{aspect-ratio:1;background:#1a2f50;border:.6cqw solid #3d5577;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:.6cqw}
 .rcell.sel{border-color:#edcd8e;background:#24456f;box-shadow:0 0 0 .4cqw #edcd8e55}
@@ -364,10 +364,10 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 .rcell svg{width:100%;height:100%}
 .rarrow{flex:none;width:6cqw;height:16cqw;padding:0;font-size:4cqw;background:#5a1e2a;color:#edcd8e;border:.5cqw solid #edcd8e}
 .rarrow:disabled{opacity:.25}
-#rhint{text-align:center;font-size:2.8cqw;color:#8aa0c8}
-#rdet{display:flex;align-items:center;gap:1.2cqw}
-#rdet.desdeDer .rcard{animation:fichaDer .22s ease-out}
-#rdet.desdeIzq .rcard{animation:fichaIzq .22s ease-out}
+:is(#rhint,[data-record-copy="rhint"]){text-align:center;font-size:2.8cqw;color:#8aa0c8}
+:is(#rdet,[data-record-copy="rdet"]){display:flex;align-items:center;gap:1.2cqw}
+:is(#rdet,[data-record-copy="rdet"]).desdeDer .rcard{animation:fichaDer .22s ease-out}
+:is(#rdet,[data-record-copy="rdet"]).desdeIzq .rcard{animation:fichaIzq .22s ease-out}
 @keyframes fichaDer{from{transform:translateX(30%);opacity:0}to{transform:none;opacity:1}}
 @keyframes fichaIzq{from{transform:translateX(-30%);opacity:0}to{transform:none;opacity:1}}
 .rcard{flex:1;display:flex;gap:1.6cqw;background:#1a2f50;border:.6cqw solid #3d5577;padding:1.2cqw}
@@ -375,9 +375,9 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 .rinfo{flex:1;display:flex;flex-direction:column;gap:1cqw;min-width:0}
 .rnm{background:#081322;color:#edcd8e;font-weight:700;font-size:3.8cqw;padding:.6cqw 1.2cqw;border:.4cqw solid #d9b878}
 .rtipo{flex:1;background:#24456f;color:#e8f0ff;font-size:3.2cqw;line-height:1.35;padding:.8cqw 1.2cqw}
-#rdesc{flex:1;min-height:14cqw;overflow:auto;background:#081322;border:.5cqw solid #3d5577;padding:1.4cqw 1.8cqw;font-size:3.6cqw;line-height:1.35;white-space:pre-line}
+:is(#rdesc,[data-record-copy="rdesc"]){flex:1;min-height:14cqw;overflow:auto;background:#081322;border:.5cqw solid #3d5577;padding:1.4cqw 1.8cqw;font-size:3.6cqw;line-height:1.35;white-space:pre-line}
 .rnota{margin-top:1cqw;color:#8fd0ff}
-#mver{margin-top:1cqw;font-size:3.2cqw}
+:is(#mver,[data-record-copy="mver"]){margin-top:1cqw;font-size:3.2cqw}
 /* Minijuego de ordenar letras (reverso de una foto a contraluz) */
 #verPrueba .reverso{position:static;inset:auto;background:#efe4c6;color:#3a2a18;padding:4cqw 5cqw;border:.6cqw solid #c9b48a;box-shadow:0 0 6cqw rgba(255,240,190,.55);text-align:center;font-size:inherit}
 #verPrueba .reverso div{position:static;background:none;color:inherit;padding:0}
@@ -508,7 +508,17 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 @keyframes recordOut{from{transform:none}to{transform:translateY(100%)}}
 #mbox.recFromLeft{animation:recordLeft .1672s steps(10) both}
 #mbox.recFromRight{animation:recordRight .1672s steps(10) both}
-#mbox.recPage.recFromLeft,#mbox.recPage.recFromRight{animation-duration:.26744s;animation-timing-function:steps(16,end)}
+#modal{overflow:hidden}
+#mbox.recPage.recFromLeft{animation:recordPageFromLeft .26744s steps(16,end) both}
+#mbox.recPage.recFromRight{animation:recordPageFromRight .26744s steps(16,end) both}
+.recordGhost{position:absolute;inset:0;background:inherit;pointer-events:none;overflow:hidden}
+.recordGhost.ghostToLeft{animation:recordPageToLeft .26744s steps(16,end) both}
+.recordGhost.ghostToRight{animation:recordPageToRight .26744s steps(16,end) both}
+@keyframes recordPageFromLeft{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes recordPageFromRight{from{transform:translateX(100%)}to{transform:none}}
+@keyframes recordPageToLeft{from{transform:none}to{transform:translateX(-100%)}}
+@keyframes recordPageToRight{from{transform:none}to{transform:translateX(100%)}}
+#modal .rcells{touch-action:pan-y}
 @keyframes recordLeft{from{transform:translateX(-12%);opacity:.6}to{transform:none;opacity:1}}
 @keyframes recordRight{from{transform:translateX(12%);opacity:.6}to{transform:none;opacity:1}}
 #modal .rarrow:not(:disabled){animation:recordArrow .3343s steps(4) infinite}
