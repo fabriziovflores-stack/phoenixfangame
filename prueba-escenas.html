@@ -99,7 +99,25 @@ function miniJuicio(){
   {cmd:"gavel"}
  ];
 }
+// Immediate checkpoints: initialize the same live cross state that CMD.cross
+// creates, then dispatch the actual pressure/presentation handler.
+function startCrossCheckpoint(action,done){
+ const def=CROSS.t1,statement=action==="press"?"c":"c2";
+ const list=def.statements.filter(s=>!s.hidden||(action==="objection"&&s.id==="c2"));
+ const idx=list.findIndex(s=>s.id===statement);
+ if(idx<0||!["press","objection"].includes(action))throw Error("Checkpoint inválido");
+ if(action==="objection"&&!EVIDENCE.some(e=>e.id==="autopsia"))throw Error("Falta la autopsia");
+ checkpoint=pc-1;
+ X={def,list,idx,hinted:false,done,tag:"Contrainterrogatorio"};
+ const s=list[idx],W=def.who||"testigo";
+ setScene("estrado",W,s.mood||"normal",s.pose,true);
+ $("name").textContent=CHARS[W].name;$("text").className="cross";$("text").textContent=s.text;
+ mode="cross";setCrossPhase("ready");renderControls();
+ if(action==="press")press();else presentItem("autopsia");
+}
 const ESCENAS=[
+ {id:"protesto",tipo:"Checkpoint inmediato",nombre:"¡Protesto! — autopsia contra Don Tito",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>[{cmd:"demoCrossCheckpoint",action:"objection"}],trial:true,quick:true},
+ {id:"unmomento",tipo:"Checkpoint inmediato",nombre:"¡Un momento! — presión y regreso al testimonio",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>[{cmd:"demoCrossCheckpoint",action:"press"}],trial:true,quick:true},
  {id:"minijuicio",tipo:"Demo interactiva",nombre:"Minijuicio técnico — Caída Final",pos:"juez",who:"jueza",mus:null,lines:miniJuicio,trial:true},
  {id:"mazo",tipo:"Intérprete NDS · prueba real",nombre:"Apertura del juicio — tres golpes del mazo",pos:"juez",who:"jueza",mus:null,lines:()=>{const i=SCRIPT.findIndex(s=>s.cmd==="gavel");if(i<0)throw Error("No se encuentra la apertura");return SCRIPT.slice(i,i+5);}},
  {id:"aniversario",tipo:"Protesto V4",nombre:"El aniversario — ¡Protesto! y brazo extendido",pos:"fiscalia",who:"fallas",mus:"corte",lines:()=>acierto("cinturon")},
@@ -125,9 +143,10 @@ function startScene(id){const s=ESCENAS.find(e=>e.id===id);if(!s)return;
  try{selectCase("caso1");saveGame=()=>true;clearSave=()=>{};resetGame();G.nocap=true;ritmoNDS=params.get("ritmo")!=="actual";cameraLegacy=false;
  escEv.forEach(id=>{if(EVX[id]&&!EVIDENCE.some(e=>e.id===id))EVIDENCE.push(EVX[id]);});
  ACTA.avTrace.start();const lines=ACTA.clone(s.lines());lastScene=id;playingScene=true;picker.value=id;$("title").style.display="none";setScene(s.pos,s.who,"normal","",true);music(s.mus,true);
- const finish=()=>{playingScene=false;music(null,true);resetGame();SCRIPT=CASOS.caso1.SCRIPT;$("title").style.display="";status.textContent=s.trial?"Minijuicio completado. Puedes repetirlo y probar otra ruta. Abre el diagnóstico para revisar las instrucciones.":"Escena terminada. Puedes repetirla o elegir otra.";refreshSync();};
+ const finish=()=>{playingScene=false;music(null,true);resetGame();SCRIPT=CASOS.caso1.SCRIPT;$("title").style.display="";status.textContent=s.quick?"Checkpoint completado. Puedes repetirlo o elegir otra escena.":s.trial?"Minijuicio completado. Puedes repetirlo y probar otra ruta. Abre el diagnóstico para revisar las instrucciones.":"Escena terminada. Puedes repetirla o elegir otra.";refreshSync();};
  if(s.trial){
-  status.textContent="Minijuicio · Contesta la pregunta, presiona al testigo y presenta una prueba. Puedes equivocarte y reintentar. La partida normal no se modifica.";
+  status.textContent=s.quick?"Checkpoint · "+s.nombre+". El grito comienza inmediatamente. Avanza por los diálogos; puedes repetir desde el selector.":"Minijuicio · Contesta la pregunta, presiona al testigo y presenta una prueba. Puedes equivocarte y reintentar. La partida normal no se modifica.";
+  CMD.demoCrossCheckpoint=(st,done)=>startCrossCheckpoint(st.action,done);
   CMD.demoFinish=()=>finish();SCRIPT=[...lines,{cmd:"demoFinish"}];pc=0;run();
  }else{
   status.textContent=s.nombre+" · "+lines.length+" líneas originales. Toca el cuadro de diálogo para avanzar. Repetir o elegir otra escena recarga solo el entorno de prueba.";
