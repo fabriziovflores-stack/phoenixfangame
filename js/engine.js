@@ -1302,6 +1302,9 @@ function recordConfirm(){
  const accepted=closeRecord(()=>{if(recordConfirmation!==ticket)return;recordConfirmation=null;ticket.confirm();},true);
  if(!accepted){ticket.cancel();recordConfirmation=null;}return accepted;
 }
+function recordText(value){
+  return esc(value).replace(/\[r\]([\s\S]*?)\[\/r\]/gi,'<span style="color:#932638">$1</span>');
+}
 function renderRecord(){
   const items=recItems(), n=items.length, per=ACTA.ndsFlow.recordProfile.pageSize;
   const canPresent = recordCanPresent();
@@ -1321,7 +1324,7 @@ function renderRecord(){
     body=`<div id="rdet" class="${REC.anim}"><button class="rarrow" data-d="-1" aria-label="Ficha anterior" ${n>1?"":"disabled"}>◀</button>
         <div class="rcard"><div class="ric">${recPic(it)}</div><div class="rinfo"><div class="rnm">${esc(it.name)}</div>${tipo||origen?`<div class="rtipo">${tipo?"Tipo: "+esc(tipo):""}${tipo&&origen?"<br>":""}${origen?"Origen: "+esc(origen):""}</div>`:""}</div></div>
         <button class="rarrow" data-d="1" aria-label="Ficha siguiente" ${n>1?"":"disabled"}>▶</button></div>
-      <div id="rdesc">${REC.prompt?`<div class="recordPrompt">${REC.prompt}</div>`:""}${esc(G.notes["desc:"+it.id]||it.desc||"")}${nota?`<div class="rnota">▸ ${esc(nota)}</div>`:""}</div>`;
+      <div id="rdesc">${REC.prompt?`<div class="recordPrompt">${REC.prompt}</div>`:""}${recordText(G.notes["desc:"+it.id]||it.desc||"")}${nota?`<div class="rnota">▸ ${recordText(nota)}</div>`:""}</div>`;
   }
   const volver = REC.view==="det" ? `<button id="mback">◂ Volver</button>`
     : evAcquire ? '<button id="mcontinue" aria-label="Continuar">Continuar</button>' : mode==="present" ? "" : mode==="silpresent" ? `<button id="mquit">Retirarse</button>` : `<button id="mclose">Volver</button>`;
