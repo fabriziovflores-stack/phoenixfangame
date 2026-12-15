@@ -55,8 +55,8 @@ body{margin:0;flex-direction:column;justify-content:flex-start;align-items:cente
 </div>
 <script src="js/acta/core.js?v=223"></script>
 <script src="js/acta/frame-clock.js?v=clock032"></script>
-<script src="js/acta/nds-script.js?v=arm9interruption1"></script>
-<script src="js/acta/nds-flow.js?v=dialogoarm9"></script>
+<script src="js/acta/nds-script.js?v=arm9present1"></script>
+<script src="js/acta/nds-flow.js?v=arm9present1"></script>
 <script src="js/acta/presentation-clock.js?v=clock032"></script>
 <script src="js/acta/animation.js?v=anim1"></script>
 <script src="js/casos.js?v=223"></script>
@@ -72,7 +72,7 @@ body{margin:0;flex-direction:column;justify-content:flex-start;align-items:cente
 <script src="js/assets.js?v=223"></script>
 <script src="js/acta/clips.js?v=justosweat1"></script><script src="js/acta/justo-nds.js?v=pointv4"></script>
 <script src="js/acta/scene-director.js?v=director1"></script>
-<script src="js/engine.js?v=arm9interruption1"></script>
+<script src="js/engine.js?v=arm9present1"></script>
 <script src="js/investigacion.js?v=clock03"></script>
 <script src="js/musica.js?v=ritmo2"></script>
 <script>
@@ -104,21 +104,24 @@ function miniJuicio(){
 function startCrossCheckpoint(action,done){
  const base=CROSS.t1,profile=params.get("fade");
  const def={...base,...(["fast","slow"].includes(profile)?{returnFade:profile}:{})};
- const statement=({press:"c",next:"a",last:"e",objection:"c2"})[action];
+ const statement=({press:"c",next:"a",last:"e",objection:"c2",wrong:"a",tutorial:"a"})[action];
  const boxMode=params.get("cuadro");
  const list=def.statements.filter(s=>!s.hidden||(action==="objection"&&s.id==="c2")).map(s=>s.id===statement&&["slide","direct"].includes(boxMode)?{...s,pressBox:boxMode}:s);
  const idx=list.findIndex(s=>s.id===statement);
- if(idx<0||!["press","next","last","objection"].includes(action))throw Error("Checkpoint inválido");
- if(action==="objection"&&!EVIDENCE.some(e=>e.id==="autopsia"))throw Error("Falta la autopsia");
+ if(idx<0||!["press","next","last","objection","wrong","tutorial"].includes(action))throw Error("Checkpoint inválido");
+ if(["objection","wrong","tutorial"].includes(action)&&!EVIDENCE.some(e=>e.id==="autopsia"))throw Error("Falta la autopsia");
  checkpoint=pc-1;
  X={def,list,idx,hinted:false,done,tag:"Contrainterrogatorio"};
  const s=list[idx],W=def.who||"testigo";
  setScene("estrado",W,s.mood||"normal",s.pose,true);
  $("name").textContent=CHARS[W].name;$("text").className="cross";$("text").textContent=s.text;
  mode="cross";setCrossPhase("ready");renderControls();
- if(action==="objection")presentItem("autopsia");else press();
+ if(action==="wrong")G.tutErr=1;
+ if(["objection","wrong","tutorial"].includes(action))presentItem("autopsia");else press();
 }
 const ESCENAS=[
+ {id:"prueba-incorrecta",tipo:"Presentación ARM9",nombre:"Prueba incorrecta — penalización y retorno",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>[{cmd:"demoCrossCheckpoint",action:"wrong"}],trial:true,quick:true},
+ {id:"prueba-tutorial",tipo:"Presentación ARM9",nombre:"Primer error — aviso sin penalización",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>[{cmd:"demoCrossCheckpoint",action:"tutorial"}],trial:true,quick:true},
  {id:"dialogo-nds",tipo:"Diálogo NDS",nombre:"Pausas, velocidades y voz — contradicción de Don Tito",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>contra("t1","c2")},
  {id:"protesto",tipo:"Checkpoint inmediato",nombre:"¡Protesto! — autopsia contra Don Tito",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>[{cmd:"demoCrossCheckpoint",action:"objection"}],trial:true,quick:true},
  {id:"unmomento-normal",tipo:"Checkpoint NDS",nombre:"¡Un momento! — declaración normal (debe avanzar)",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>[{cmd:"demoCrossCheckpoint",action:"next"}],trial:true,quick:true},
@@ -164,7 +167,7 @@ function startScene(id){const s=ESCENAS.find(e=>e.id===id);if(!s)return;
 function refreshSync(){
  const a=ACTA.avTrace.read(),clock=ACTA.gameClock.stats(),css=ACTA.presentationClock.stats();
  const media=a.filter(x=>x.event==="media playing"),rejected=a.filter(x=>x.event==="media rejected");
- const last=a.filter(x=>["cross fade out","cross fade black","cross fade swap","cross fade in start","cross fade in complete","cross return ready","cross entry hold","interruption bubble","interruption bubble-hidden","interruption handoff","cuadro slide start","cuadro slide end","cuadro visible","nds instruction","golpe","impacto","impacto daño","primer carácter","burbuja visible","burbuja oculta","camara inicio","camara fin","media playing"].includes(x.event)).slice(-12);
+ const last=a.filter(x=>["cross fade out","cross fade black","cross fade swap","cross fade in start","cross fade in complete","cross return ready","cross entry hold","presentation correct","presentation partial","presentation blocked","presentation early","presentation resolved","presentation trap","presentation tutorial","presentation wrong","presentation penalty","interruption presentation-pulse","interruption bubble","interruption bubble-hidden","interruption handoff","cuadro slide start","cuadro slide end","cuadro visible","nds instruction","golpe","impacto","impacto daño","primer carácter","burbuja visible","burbuja oculta","camara inicio","camara fin","media playing"].includes(x.event)).slice(-12);
  $("syncRead").textContent=["Tick: "+clock.tick+" · descartados: "+clock.dropped,"CSS: "+(css.enabled?"reloj lógico":"nativo (compatibilidad)")+" · controladas: "+css.managed+" · fallos: "+css.failed,"Audio: "+media.length+" inicios confirmados, "+rejected.length+" rechazos",...last.map(e=>e.tick+"f · "+e.event+(e.opcode!=null?" · 0x"+e.opcode.toString(16).padStart(4,"0"):"")+(e.delayMs!=null?" · "+Math.round(e.delayMs)+" ms desde solicitud":""))].join("\n");
 }
 $("syncRefresh").onclick=refreshSync;
