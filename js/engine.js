@@ -8,13 +8,13 @@ const MAXH=5;
    Espera desde la selección de animación, no medición del impacto acústico. */
 const NDS_HZ=59.8261, NDS_SLAM_MS=70*1000/NDS_HZ, NDS_LETTER_MS=3*1000/NDS_HZ;
 let ritmoNDS=!/(?:^|[?&])ritmo=actual(?:&|$)/.test(location.search),ritmoTrace=null;
-function marcaRitmo(evento){if(ritmoTrace)ritmoTrace.push({evento,ms:Math.round(performance.now())});}
+function marcaRitmo(evento){if(ritmoTrace)ritmoTrace.push({evento,ms:Math.round(gameTime.now())});}
 function esperaGolpeNDS(l){return ritmoNDS&&l.who==="ines"&&l.anim==="slam";}
 const ndsFrames=n=>Math.max(0,n)*1000/NDS_HZ;
 function velocidadLinea(l){return typeof l.speed==="number"&&l.speed>0?l.speed:({rapido:T.rapido,nervioso:T.nervioso,drama:T.drama}[l.speed]||T.letra);}
 let textEpoch=0;
 function cancelarTexto(){
-  textEpoch++;clearTimeout(tTimer);
+  textEpoch++;gameTime.clearTimeout(tTimer);
   typing=false;typeText.pending=null;typeText.finish=()=>{};typeText.pause=null;typeText.resume=null;setSpeech(false);
 }
 const ENTRADA_MS=300;     // fundido cuando aparece un personaje nuevo en el mismo lugar
@@ -29,7 +29,7 @@ const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspe
   trasGolpe:500 };        // tras el golpe en la mesa que sigue a la burbuja: la prueba aparece en la esquina y recién sube el cuadro             // tarjeta de cambio de día
 let G={}, pc=0, checkpoint=0, mode="idle", waiting=null, typing=false, tTimer=null, X=null, busy=false;
 
-function resetGame(){cancelCamera();courtOccupants.clear(); cancelLogo();resetCrossHUD();$("tag").textContent="";resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();spriteClock.reset(Date.now());++spriteRenderEpoch;EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
+function resetGame(){gameTime.clearScope("scene");CINE.tok++;cancelCamera();courtOccupants.clear(); cancelLogo();resetCrossHUD();$("tag").textContent="";resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();spriteClock.reset(gameTime.now());++spriteRenderEpoch;EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;gameTime.clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); $("stage").style.translate=""; $("dim").classList.remove("on","negro"); for(const id of ["bubble","tcard","loc","gavel","verdict"]){const el=$(id);if(el)el.style.display="none";} $("box").style.visibility=""; $("topS").classList.remove("carta"); drawSprite(null); drawHealth(); }
 function drawHealth(hit){
   $("health").innerHTML=Array.from({length:MAXH},(_,i)=>`<i class="${i>=MAXH-G.health?"":"off"} ${hit&&i===MAXH-G.health-1?"hit":""}">!</i>`).join("");
 }
@@ -71,7 +71,7 @@ function anim(name){
     playActaClip(actor.who,clip,frame=>{
       if(cur!==actor||epoch!==textEpoch)return;
       if(frame.event==="damageImpact"&&!impacted){impacted=true;SFX.hit();shake();flash();}
-      if(frame.damageIndex===6){actor.damageHold=true;actor.damageSince=Date.now();}
+      if(frame.damageIndex===6){actor.damageHold=true;actor.damageSince=gameTime.now();}
     });return;
   }
   if(name==="slam"&&cur?.who==="ines"&&ritmoNDS&&clip&&Number.isFinite(clip.loops)){
@@ -82,7 +82,7 @@ function anim(name){
     playActaClip(cur.who,clip,(frame)=>{
       if(frame.event!=="slamImpact"||impacted||cur!==actor||epoch!==textEpoch)return;
       impacted=true;actor.slamHold=true;marcaRitmo("impacto");SFX.slam();shake();muestraEvPend();
-      if(MUS_TRAS_GOLPE){clearTimeout(musGolpeTimer);musGolpeTimer=setTimeout(()=>{if(cur===actor&&epoch===textEpoch)sueltaMusica();},Math.max(0,GOLPE_MUS_MS-ndsFrames(ACTA.justoSlamImpactTick)));}
+      if(MUS_TRAS_GOLPE){gameTime.clearTimeout(musGolpeTimer);musGolpeTimer=gameTime.setTimeout(()=>{if(cur===actor&&epoch===textEpoch)sueltaMusica();},Math.max(0,GOLPE_MUS_MS-ndsFrames(ACTA.justoSlamImpactTick)));}
     });
     return;
   }
@@ -91,8 +91,8 @@ function anim(name){
   sp.classList.remove("slam","jump","jumpL","tremble"); void sp.offsetWidth;
   if(name==="slam"){marcaRitmo("golpe");sp.classList.add("slam");
     const actor=cur;const impact=()=>{if(cur!==actor)return;marcaRitmo("impacto");SFX.slam();shake();muestraEvPend();};
-    if(ritmoNDS)setTimeout(impact,120);else impact();
-    if(MUS_TRAS_GOLPE){clearTimeout(musGolpeTimer);musGolpeTimer=setTimeout(sueltaMusica,GOLPE_MUS_MS);}
+    if(ritmoNDS)gameTime.setTimeout(impact,120);else impact();
+    if(MUS_TRAS_GOLPE){gameTime.clearTimeout(musGolpeTimer);musGolpeTimer=gameTime.setTimeout(sueltaMusica,GOLPE_MUS_MS);}
   }
   if(name==="hit"){ sp.classList.add(G.pos==="fiscalia"?"jumpL":"jump"); SFX.hit(); shake(); flash(); }
   if(name==="jump"){ sp.classList.add("jump"); SFX.hit(); }
@@ -101,9 +101,9 @@ function anim(name){
 /* Temblor como en la consola: la imagen salta a una posición al azar cada dos cuadros (no un vaivén parejo).
    fuerza 0 = suave (1 píxel), 1 = normal (3), 2 = fuerte (7); ms = cuánto dura */
 let shakeT=null;
-function shake(fuerza=1, ms=400){ const g=$("stage"), a=[1,3,7][fuerza]??3, px=100/256; clearInterval(shakeT);
-  const t0=performance.now(), r=()=>(Math.random()<.5?-1:1)*Math.floor(Math.random()*(a+1))*px;
-  shakeT=setInterval(()=>{ if(performance.now()-t0>ms){ clearInterval(shakeT); g.style.translate=""; return; }
+function shake(fuerza=1, ms=400){ const g=$("stage"), a=[1,3,7][fuerza]??3, px=100/256; gameTime.clearInterval(shakeT);
+  const t0=gameTime.now(), r=()=>(Math.random()<.5?-1:1)*Math.floor(Math.random()*(a+1))*px;
+  shakeT=gameTime.setInterval(()=>{ if(gameTime.now()-t0>ms){ gameTime.clearInterval(shakeT); g.style.translate=""; return; }
     g.style.translate=r()+"cqw "+r()+"cqw"; },33); }
 function flash(red){ const f=$("flash"); f.className=""; void f.offsetWidth; f.className="on"+(red?" red":""); }
 
@@ -157,19 +157,19 @@ function typeText(t,style,voice,done){
     else if(c.startsWith("v=")){if(ritmoNDS)vel=ndsFrames(Math.max(1,Math.min(60,Number(c.slice(2)))));}
     else if(c.startsWith("bgm=")&&ritmoNDS){const key=c.slice(4);if(key==="stop")music(null,true);else if(MUSIC_GAME[key]||TRACKS[key]||TRACK_ALIAS[key])music(key,true);}
     else if(c.startsWith("ev=")||c.startsWith("evside="))evidenceCue(c);
-    else if(c.startsWith("m=")&&cur){let v=c.slice(2);if(v.startsWith("np:")){v=v.slice(3);cur.pose="";cur.slamHold=false;}cur.damageHold=false;cur.mood=v;spriteClock.reset(Date.now());spriteClock.speak(moving&&!paused&&canTalk,Date.now());renderSprite();}
+    else if(c.startsWith("m=")&&cur){let v=c.slice(2);if(v.startsWith("np:")){v=v.slice(3);cur.pose="";cur.slamHold=false;}cur.damageHold=false;cur.mood=v;spriteClock.reset(gameTime.now());spriteClock.speak(moving&&!paused&&canTalk,gameTime.now());renderSprite();}
     else if(c.startsWith("a=")&&!quiet)anim(c.slice(2));
   };
   const finish=()=>{
     if(finished||epoch!==textEpoch)return;finished=true;marcaRitmo("fin de texto");
-    clearTimeout(tTimer);typeText.pause=null;typeText.resume=null;mouth(false);
+    gameTime.clearTimeout(tTimer);typeText.pause=null;typeText.resume=null;mouth(false);
     Object.keys(ctlAt).forEach(n=>{if(+n>=i)ctlAt[n].slice(ctlAt[n].cursor||0).forEach(c=>{if(c.startsWith("m=")||c.startsWith("v=")||c.startsWith("bgm=")||c.startsWith("ev=")||c.startsWith("evside="))runCtl(c,true);});});
     if(EV_PEND)muestraEvPend();
     i=chars.length+1;el.innerHTML=chars.map(c=>c.cls?'<span class="r">'+esc(c.ch)+'</span>':esc(c.ch)).join("");typing=false;renderSprite();done&&done();
   };
   typeText.finish=finish;
-  const scheduleText=ms=>{remaining=ms;due=performance.now()+ms;tTimer=setTimeout(step,ms);};
-  typeText.pause=()=>{if(finished||paused||epoch!==textEpoch)return;paused=true;remaining=Math.max(0,due-performance.now());clearTimeout(tTimer);setSpeech(false);};
+  const scheduleText=ms=>{remaining=ms;due=gameTime.now()+ms;tTimer=gameTime.setTimeout(step,ms);};
+  typeText.pause=()=>{if(finished||paused||epoch!==textEpoch)return;paused=true;remaining=Math.max(0,due-gameTime.now());gameTime.clearTimeout(tTimer);setSpeech(false);};
   typeText.resume=()=>{if(finished||!paused||epoch!==textEpoch)return;paused=false;setSpeech(moving&&canTalk);scheduleText(remaining);};
   const step=()=>{if(finished||paused||epoch!==textEpoch)return;let pausa=0;
     const controls=ctlAt[i];
@@ -235,7 +235,7 @@ function evBeat(it,by,done){
   p.hidden=false;p.className="acqEnter";p.querySelector("button").onclick=()=>advance();
   recordSelection.pruebas=it.id;
   $("name").textContent="";canTalk=false;mode="dialog";renderControls();
-  waiting=()=>{busy=true;$("evpanel").classList.remove("on");p.className="acqExit";setTimeout(()=>{if(token!==evAcquireToken)return;resetEvidenceHUD();busy=false;done();},ndsFrames(18));};
+  waiting=()=>{busy=true;$("evpanel").classList.remove("on");p.className="acqExit";gameTime.setTimeout(()=>{if(token!==evAcquireToken)return;resetEvidenceHUD();busy=false;done();},ndsFrames(18));};
   typeText.vel=T.letra;typeText("«"+it.name+"» se agregó al expediente.","narr","type",()=>{ if(mode==="dialog") $("next").classList.add("on"); });
 }
 function say(l, done){
@@ -303,21 +303,21 @@ function say(l, done){
     const lineEpoch=textEpoch;
     const start=()=>{
       if(lineEpoch!==textEpoch)return;
-      if(seqOn&&Number.isFinite(seqUntil)){busy=true;setTimeout(start,16);return;}
+      if(seqOn&&Number.isFinite(seqUntil)){busy=true;gameTime.setTimeout(start,16);return;}
       busy=false;typeText(l.text, style, ch?ch.voice:(l.who===null?700:700), ()=>{if(mode==="dialog")$("next").classList.add("on");
-      if(l.auto)setTimeout(()=>{if(mode==="dialog"&&waiting===done&&!busy&&!typing)advance();},l.auto);});
+      if(l.auto)gameTime.setTimeout(()=>{if(mode==="dialog"&&waiting===done&&!busy&&!typing)advance();},l.auto);});
     };   // auto:ms = pasa sola, sin tocar
-    const anima=Math.max(0, seqUntil-Date.now());          // el texto espera a que termine la animación (apuntar, lentes...)
+    const anima=Math.max(0, seqUntil-gameTime.now());          // el texto espera a que termine la animación (apuntar, lentes...)
     if(tras){                                               // ritmo de la DS tras ¡Protesto!: pose quieta → ¡golpe! + prueba en la esquina → sube el cuadro → habla
       $("text").textContent=""; busy=true;
-      setTimeout(()=>{ if(lineEpoch!==textEpoch)return;if(golpeTarde)anim("slam");else muestraEvPend();
-        if(slamNDS&&golpeTarde){CAJA_ESPERA=true;$("box").style.visibility="hidden";const showAfterSlam=()=>{if(lineEpoch!==textEpoch)return;if(seqOn){setTimeout(showAfterSlam,16);return;}CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");busy=false;start();};setTimeout(showAfterSlam,NDS_SLAM_MS);}
-        else setTimeout(()=>{if(lineEpoch!==textEpoch)return; CAJA_ESPERA=false; $("box").style.visibility="";marcaRitmo("cuadro visible"); subeCuadro(); setTimeout(()=>{if(lineEpoch!==textEpoch)return;busy=false;start();},220); }, golpeTarde?T.trasGolpe:0);
+      gameTime.setTimeout(()=>{ if(lineEpoch!==textEpoch)return;if(golpeTarde)anim("slam");else muestraEvPend();
+        if(slamNDS&&golpeTarde){CAJA_ESPERA=true;$("box").style.visibility="hidden";const showAfterSlam=()=>{if(lineEpoch!==textEpoch)return;if(seqOn){gameTime.setTimeout(showAfterSlam,16);return;}CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");busy=false;start();};gameTime.setTimeout(showAfterSlam,NDS_SLAM_MS);}
+        else gameTime.setTimeout(()=>{if(lineEpoch!==textEpoch)return; CAJA_ESPERA=false; $("box").style.visibility="";marcaRitmo("cuadro visible"); subeCuadro(); gameTime.setTimeout(()=>{if(lineEpoch!==textEpoch)return;busy=false;start();},220); }, golpeTarde?T.trasGolpe:0);
       }, Math.max(T.trasBurbuja, anima));
       return; }
     const camara = pos!==prevPos && prevPos!=="negro" && ["defensa","fiscalia","estrado","juez"].includes(pos);
     const espera=Math.max(entra?ENTRADA_MS+T.trasAparecer:0, anima, slamNDS?NDS_SLAM_MS:l.anim?T.anim:0, camara?(go.panComplete?0:ritmoNDS&&go.panned?ndsFrames(30)/2:T.camara):0, reveal?T.revelacion:0)+(l.wait||0);
-    if(espera>0){ $("text").textContent="";busy=true;const showAfterWait=()=>{if(lineEpoch!==textEpoch)return;if((slamNDS||(l.who==="ines"&&l.anim==="hit"))&&seqOn){setTimeout(showAfterWait,16);return;}if(slamNDS){CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");}busy=false;start();};setTimeout(showAfterWait,espera); } else start();
+    if(espera>0){ $("text").textContent="";busy=true;const showAfterWait=()=>{if(lineEpoch!==textEpoch)return;if((slamNDS||(l.who==="ines"&&l.anim==="hit"))&&seqOn){gameTime.setTimeout(showAfterWait,16);return;}if(slamNDS){CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");}busy=false;start();};gameTime.setTimeout(showAfterWait,espera); } else start();
   };
   const R=REACT[l.who], rk=R && (l.pose && R["pose:"+l.pose] ? "pose:"+l.pose : (R[l.mood||"normal"] ? (l.mood||"normal") : null));
   if(rk && !(plainText(l.text).startsWith("(") && l.who==="ines")){
@@ -406,31 +406,31 @@ function swipe(pos,actor,done){
     const derecha=route.end>route.start,cls=derecha?"swR":"swL",half=ritmoNDS?ndsFrames(30)/2:PAN_MS/2;
     let first=null,last=null;stage.style.setProperty("--pan-half",half+"ms");
     stage.classList.remove("swR","swL","swInR","swInL");void stage.offsetWidth;stage.classList.add(cls);SFX.whoosh?.();
-    cameraCancel=()=>{clearTimeout(first);clearTimeout(last);stage.classList.remove("swR","swL","swInR","swInL");};
-    first=setTimeout(()=>{stage.classList.remove(cls);done(false);stage.classList.add(derecha?"swInR":"swInL");last=setTimeout(()=>{stage.classList.remove("swInR","swInL");cameraCancel=null;},half);},half);return;
+    cameraCancel=()=>{gameTime.clearTimeout(first);gameTime.clearTimeout(last);stage.classList.remove("swR","swL","swInR","swInL");};
+    first=gameTime.setTimeout(()=>{stage.classList.remove(cls);done(false);stage.classList.add(derecha?"swInR":"swInL");last=gameTime.setTimeout(()=>{stage.classList.remove("swInR","swInL");cameraCancel=null;},half);},half);return;
   }
   let live=true,raf=null,timeout=null,view=null;
-  const cleanup=()=>{live=false;clearTimeout(timeout);if(raf!==null)cancelAnimationFrame(raf);view?.remove();top.classList.remove("cameraMoving");cameraCancel=null;};
+  const cleanup=()=>{live=false;gameTime.clearTimeout(timeout);if(raf!==null)gameTime.cancelAnimationFrame(raf);view?.remove();top.classList.remove("cameraMoving");cameraCancel=null;};
   cameraCancel=cleanup;
   const finish=(ok)=>{if(!live)return;cleanup();done(ok);};
   // Si falta un recurso se conserva el corte normal; no queda bloqueado el diálogo.
-  timeout=setTimeout(()=>finish(false),400);
+  timeout=gameTime.setTimeout(()=>finish(false),400);
   let snapshot;try{snapshot=cameraSnapshot();}catch(_){finish(false);return;}
   const oldActor=cur?{...cur}:null;if(oldActor)courtOccupants.set(from,oldActor);
   Promise.all(route.positions.map(p=>p===from?Promise.resolve(snapshot):cameraPanel(p,p===pos?actor:courtOccupants.get(p)))).then(panels=>{
-    if(!live)return;clearTimeout(timeout);const strip=cameraStrip(panels);view=cameraCanvas();view.id="cameraPan";const g=cameraContext(view);
+    if(!live)return;gameTime.clearTimeout(timeout);const strip=cameraStrip(panels);view=cameraCanvas();view.id="cameraPan";const g=cameraContext(view);
     top.appendChild(view);top.classList.add("cameraMoving");
     const paint=frame=>{const x=cameraX(route,frame);g.drawImage(strip,x*CAM_SCALE,0,CAM_WIDTH*CAM_SCALE,CAM_HEIGHT*CAM_SCALE,0,0,CAM_WIDTH,CAM_HEIGHT);};
     let frame=0,deadline=null;paint(0);marcaRitmo("camara inicio");SFX.whoosh?.();
     const step=now=>{if(!live)return;if(deadline===null){deadline=now+ndsFrames(1);}
       if(now+.5>=deadline){frame++;paint(frame);deadline+=ndsFrames(1);if(now-deadline>ndsFrames(2))deadline=now+ndsFrames(1);
         if(frame>=route.frames){marcaRitmo("camara fin");finish(true);return;}}
-      raf=requestAnimationFrame(step);
-    };raf=requestAnimationFrame(step);
+      raf=gameTime.requestAnimationFrame(step);
+    };raf=gameTime.requestAnimationFrame(step);
   }).catch(()=>finish(false));
 }
 /* La escena se oscurece (fin de un testimonio, silencio dramático) */
-function dim(done){ const d=$("dim"); d.classList.add("on"); setTimeout(()=>{ d.classList.remove("on"); done(); }, 700); }
+function dim(done){ const d=$("dim"); d.classList.add("on"); gameTime.setTimeout(()=>{ d.classList.remove("on"); done(); }, 700); }
 function play(lines,done){let i=0;const nx=()=>{if(i>=lines.length){endEvidenceScene();done&&done();return;}say(lines[i++],nx);};nx();}
 function advance(){
   if(busy||recordPhase!=="closed")return;
@@ -446,8 +446,8 @@ function showBubble(kind, then, who, solo){   // solo = la burbuja no viene de u
   // La prueba pendiente se muestra en el golpe o al regresar del bocadillo.
   shake(2, 650);                                            // como en la DS: la pantalla entera (burbuja y fondo) tiembla fuerte y sigue temblando después de los destellos; luego queda quieta
   const bx=$("box"); bx.style.visibility="hidden"; CAJA_ESPERA=true;   // como en la consola: mientras está la burbuja no hay cuadro de texto (vuelve tras el golpe)
-  setTimeout(()=>{ b.style.display="none";marcaRitmo("burbuja oculta");if(solo){ CAJA_ESPERA=false; bx.style.visibility=""; subeCuadro(); } else TRAS_BURBUJA=true;   // un instante sobre la escena vacía y después el barrido
-    setTimeout(()=>{ busy=false; then(); }, 70); }, 1000);
+  gameTime.setTimeout(()=>{ b.style.display="none";marcaRitmo("burbuja oculta");if(solo){ CAJA_ESPERA=false; bx.style.visibility=""; subeCuadro(); } else TRAS_BURBUJA=true;   // un instante sobre la escena vacía y después el barrido
+    gameTime.setTimeout(()=>{ busy=false; then(); }, 70); }, 1000);
 }
 /* tras un «¡Protesto!» que cortó la música: si al volver al testimonio o a la pregunta nadie puso otra canción, vuelve la de antes */
 function vuelveMusica(){ sueltaMusica(); if(MUS_VUELVE && !curTrack) music(MUS_VUELVE); MUS_VUELVE=null; }
@@ -460,7 +460,7 @@ function muestraEvPend(){if(EV_PEND){const id=EV_PEND;EV_PEND=null;showEvBox(id)
 function sacudeTestigo(lines){ let hecho=false;
   return (lines||[]).map(l=>{ if(hecho || !l || l.cmd || !l.who || l.who==="ines" || l.who==="jueza" || l.who===FISCAL || l.voz || l.phone || l.anim) return l;
     hecho=true; return Object.assign({},l,{sacudon:true}); }); }
-function sueltaMusica(){ clearTimeout(musGolpeTimer);musGolpeTimer=null;if(MUS_TRAS_GOLPE){const f=MUS_TRAS_GOLPE;MUS_TRAS_GOLPE=null;f();} }
+function sueltaMusica(){ gameTime.clearTimeout(musGolpeTimer);musGolpeTimer=null;if(MUS_TRAS_GOLPE){const f=MUS_TRAS_GOLPE;MUS_TRAS_GOLPE=null;f();} }
 /* voz grabada de Justo para la burbuja: «¡Protesto!» o «¡Un momento!»; si falla, vuelve el sonido de siempre */
 function vozJusto(kind){
   const f = typeof SFX_FILES!=="undefined" && SFX_FILES[kind==="momento"?"justoHold":(kind==="tomaya"||kind==="mire")?"justoTake":"justoObj"];
@@ -477,8 +477,8 @@ function locCard(text, done){
   let i=0; busy=true;
   const snd = (typeof LOCALMUS!=="undefined" && LOCALMUS.sfx_lugar) ? new Audio(LOCALMUS.sfx_lugar) : null;   // tecleo elegido por el jugador
   if(snd){ snd.muted=muted; snd.volume=.9; snd.play().catch(()=>{}); }
-  const t=setInterval(()=>{ d.textContent=text.slice(0,++i); if(!snd && text[i-1]!==" "&&text[i-1]!=="\n") SFX.type();
-    if(i>=text.length){ clearInterval(t); if(snd) snd.pause(); setTimeout(()=>{ busy=false; o.style.display="none"; done(); },1400); } },60);
+  const t=gameTime.setInterval(()=>{ d.textContent=text.slice(0,++i); if(!snd && text[i-1]!==" "&&text[i-1]!=="\n") SFX.type();
+    if(i>=text.length){ gameTime.clearInterval(t); if(snd) snd.pause(); gameTime.setTimeout(()=>{ busy=false; o.style.display="none"; done(); },1400); } },60);
 }
 function confetti(){                // confeti volando sobre la escena
   let c=$("confe"); if(!c){ c=document.createElement("div"); c.id="confe"; $("stage").appendChild(c); }
@@ -486,7 +486,7 @@ function confetti(){                // confeti volando sobre la escena
   for(let i=0;i<90;i++){ const d=document.createElement("div"); d.className="conf";
     d.style.left=Math.random()*100+"%"; d.style.background=["#f2c14e","#6dff8e","#ff6b5a","#6cc6ff","#fff"][i%5];
     d.style.animationDelay=(Math.random()*1.6)+"s"; c.appendChild(d); }
-  clearTimeout(confetti.t); confetti.t=setTimeout(()=>{ c.innerHTML=""; },5000);
+  gameTime.clearTimeout(confetti.t); confetti.t=gameTime.setTimeout(()=>{ c.innerHTML=""; },5000);
 }
 function takeDamage(){
   G.health=Math.max(0,G.health-1); if(G.health<=0 && G.inv) G.health=1;   // en la investigación no se pierde el caso
@@ -496,7 +496,7 @@ function takeDamage(){
 /* ejecutor del guion */
 /* ---------- Guardado (queda en este navegador) ---------- */
 let SAVEKEY="actacero_caso1_v1"; let savePc=0, toastT=null;
-function toast(t){ const e=$("toast"); e.textContent=t; e.style.display="block"; clearTimeout(toastT); toastT=setTimeout(()=>e.style.display="none",1600); }
+function toast(t){ const e=$("toast"); e.textContent=t; e.style.display="block"; gameTime.clearTimeout(toastT); toastT=gameTime.setTimeout(()=>e.style.display="none",1600); }
 function saveGame(manual){
   try{ localStorage.setItem(SAVEKEY, JSON.stringify({pc:savePc,health:G.health,notes:G.notes,nocap:G.nocap,ev:EVIDENCE.slice(EV0).map(e=>e.id),music:curTrack,flags:G.flags,met:G.met,inv:G.inv}));
        if(manual) toast("Partida guardada"); return true; }
@@ -547,14 +547,14 @@ const CMD = {
   music(st,done){ music(st.track); done(); },
   location(st,done){
     const d=$("dim"); busy=true; d.style.transition="opacity "+(T.lugar/2)+"ms"; d.classList.add("negro");
-    setTimeout(()=>{ setScene(st.pos||G.pos, null); d.classList.remove("negro"); setTimeout(()=>{ busy=false; d.style.transition=""; locCard(st.text, done); }, T.lugar/2); }, T.lugar/2);
+    gameTime.setTimeout(()=>{ setScene(st.pos||G.pos, null); d.classList.remove("negro"); gameTime.setTimeout(()=>{ busy=false; d.style.transition=""; locCard(st.text, done); }, T.lugar/2); }, T.lugar/2);
   },
   gavel(st,done){
     const o=$("gavel"); o.style.display="flex"; busy=true;
     o.innerHTML=GAVEL_SVG;
     $("name").textContent=""; $("text").textContent=""; mode="loc"; renderControls();
-    [0,300,600].forEach(ms=>setTimeout(SFX.knock,ms+230));
-    setTimeout(()=>{ o.style.display="none"; busy=false; done(); },1300);
+    [0,300,600].forEach(ms=>gameTime.setTimeout(SFX.knock,ms+230));
+    gameTime.setTimeout(()=>{ o.style.display="none"; busy=false; done(); },1300);
   },
   cross(st,done){
     checkpoint=pc-1;
@@ -634,7 +634,7 @@ const CMD = {
       CINE.gris=!!st.gris;
       G.pos="cine"; $("stage").className="pos-cine"; drawSprite(null); $("health").style.visibility="hidden";
       $("desk").getContext("2d").clearRect(0,0,256,192);
-      const ahora=performance.now(), t0=misma&&!(st.camara&&st.camara!==CINE.camT)?CINE.t0:ahora; CINE.t0=t0; if(st.camara) CINE.camT=st.camara;
+      const ahora=gameTime.now(), t0=misma&&!(st.camara&&st.camara!==CINE.camT)?CINE.t0:ahora; CINE.t0=t0; if(st.camara) CINE.camT=st.camara;
       const H=im?256*im.height/im.width:192, P=st.pan, Cm=st.camara, mueve=!!(P||st.anims||st.parpadeo||st.gris||Cm||st.niebla||st.haz!=null||cort||cq.length);
       const suave=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, PASO=st.paso||125;   // stop motion: lo que se mueve avanza a saltos (8 por segundo)
       const salto=v=>Math.floor(v/PASO)*PASO;
@@ -676,7 +676,7 @@ const CMD = {
         if(st.gris){ const g=c.createRadialGradient(128,96,60,128,96,170); g.addColorStop(0,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(0,0,0,.6)");
           c.fillStyle=g; c.fillRect(0,0,256,192);
           for(let i=0;i<140;i++){ c.fillStyle=Math.random()<.5?"rgba(255,255,255,.10)":"rgba(0,0,0,.14)"; c.fillRect(Math.random()*256,Math.random()*192,1,1); } }
-        if(mueve) requestAnimationFrame(pinta);
+        if(mueve) gameTime.requestAnimationFrame(pinta);
       };
       pinta(t0);
       if(st.flash) flash(); if(st.shake) shake(st.shake===true?1:st.shake); if(st.sfx&&SFX[st.sfx]) SFX[st.sfx]();
@@ -686,9 +686,9 @@ const CMD = {
   negro(st,done){                                       // fundido a negro y vuelta (ej.: llamar a un testigo)
     const d=$("dim"), ms=st.ms||700; busy=true; d.style.transition="opacity "+(ms/2)+"ms"; d.classList.add("negro");
     $("name").textContent=""; $("text").textContent=""; mode="loc"; renderControls();
-    setTimeout(()=>{ if(st.pos){ vistos.clear(); G.salaTestigo=st.testigo||null; setScene(st.pos,null); } d.classList.remove("negro");
+    gameTime.setTimeout(()=>{ if(st.pos){ vistos.clear(); G.salaTestigo=st.testigo||null; setScene(st.pos,null); } d.classList.remove("negro");
       const bx=$("box"); if(st.pos==="sala"){ bx.style.visibility="hidden"; SFX.murmullo(); }   // el público murmura (el mazo lo calla)          // la vista general se ve limpia, sin cuadro de texto
-      setTimeout(()=>{ busy=false; d.style.transition=""; bx.style.visibility=""; done(); }, ms/2+(st.hold||0)); }, ms/2);   // hold = se queda mirando la escena antes de seguir
+      gameTime.setTimeout(()=>{ busy=false; d.style.transition=""; bx.style.visibility=""; done(); }, ms/2+(st.hold||0)); }, ms/2);   // hold = se queda mirando la escena antes de seguir
   },
   card(st,done){ vistos.clear(); titleCard(st.t1||"", st.t2||"", done); },     // tarjeta «Día N — Investigación»
   breakdown(st,done){
@@ -700,26 +700,26 @@ const CMD = {
       // dur:[ms por cuadro] (opcional) · golpes:[cuadros con golpe seco] · tiembla:[desde,hasta] (cuadros con tiriteo)
       const t0=[]; let acc=0; st.frames.forEach((m,i)=>{ t0.push(acc); acc+=(st.dur&&st.dur[i])||ms; });
       const tb=st.tiembla||[4,(st.cae||10)-1];
-      st.frames.forEach((m,i)=>setTimeout(()=>{ drawSprite(W,m);
+      st.frames.forEach((m,i)=>gameTime.setTimeout(()=>{ drawSprite(W,m);
         if(!st.golpes && (i===2||i===6)) { shake(); SFX.hit(); }
         if(i===tb[0]) sp.classList.add("tremble");
         if(i===tb[1]+1) sp.classList.remove("tremble");
         if(i===(st.cae||10)){ sp.classList.remove("tremble"); SFX.thud(); shake(2,500); flash(); }
         else if(st.golpes && st.golpes.includes(i)){ SFX.thud(); shake(i===st.golpes[st.golpes.length-1]?0:1,300); }
       }, t0[i]));
-      setTimeout(()=>{ sp.classList.remove("tremble"); busy=false; done(); }, acc+700);
+      gameTime.setTimeout(()=>{ sp.classList.remove("tremble"); busy=false; done(); }, acc+700);
       return;
     }
     setScene("estrado",W,"break");
     $("name").textContent=""; $("text").textContent="";
     const sp=$("sprite"); sp.classList.add("tremble"); SFX.breakdown();
-    if(st.seq) st.seq.forEach((m,i)=>setTimeout(()=>drawSprite(W,m), Math.round(i*1250/st.seq.length)));   // colapso animado
+    if(st.seq) st.seq.forEach((m,i)=>gameTime.setTimeout(()=>drawSprite(W,m), Math.round(i*1250/st.seq.length)));   // colapso animado
     const cap=$("cap");
     if(W==="testigo"){ cap.innerHTML=CAP_SVG; cap.style.display="block"; cap.style.animation="none"; void cap.offsetWidth; cap.style.animation=""; G.nocap=true; }
-    let n=0; const iv=setInterval(()=>{ shake(); flash(n%2); if(++n>5) clearInterval(iv); },200);
-    setTimeout(()=>{ sp.classList.remove("tremble"); sp.classList.add("fall"); SFX.thud(); },1300);
-    setTimeout(()=>{ cap.style.display="none"; flash(); setScene("negro",null); sp.classList.remove("fall"); },2500);
-    setTimeout(()=>{ busy=false; done(); },3100);
+    let n=0; const iv=gameTime.setInterval(()=>{ shake(); flash(n%2); if(++n>5) gameTime.clearInterval(iv); },200);
+    gameTime.setTimeout(()=>{ sp.classList.remove("tremble"); sp.classList.add("fall"); SFX.thud(); },1300);
+    gameTime.setTimeout(()=>{ cap.style.display="none"; flash(); setScene("negro",null); sp.classList.remove("fall"); },2500);
+    gameTime.setTimeout(()=>{ busy=false; done(); },3100);
   },
   verdict(st,done){ verdict(st.text, st.good, ()=>{ mode="dialog"; waiting=()=>{ verdict.clear(); done(); }; $("next").classList.add("on"); }); },
   end(){ clearSave(); mode="end"; renderControls(); },
@@ -732,13 +732,13 @@ const CMD = {
     const sg=$("stage"); sg.classList.remove("zoomIn"); void sg.offsetWidth; sg.classList.add("zoomIn");
     $("topS").classList.add("carta");
     SFX.slam&&SFX.slam(); flash(); shake();
-    setTimeout(()=>{ sg.classList.remove("zoomIn"); $("topS").classList.remove("carta"); busy=false; done(); }, st.ms||1500);
+    gameTime.setTimeout(()=>{ sg.classList.remove("zoomIn"); $("topS").classList.remove("carta"); busy=false; done(); }, st.ms||1500);
   },
   /* Reacciones: se ve a cada personaje, uno tras otro, sin texto (no se salta). {cmd:"reacciones", list:[["jueza","shock"],...], ms:700} */
   reacciones(st,done){
     busy=true; mode="loc"; renderControls(); $("name").textContent=""; $("text").textContent="";
     let i=0; const sig=()=>{ if(i>=st.list.length){ busy=false; return done(); }
-      const [w,m,pose]=st.list[i++]; vistos.add(w); setScene(CHARS[w].pos, w, m, pose, true); setTimeout(sig, st.ms||700); };
+      const [w,m,pose]=st.list[i++]; vistos.add(w); setScene(CHARS[w].pos, w, m, pose, true); gameTime.setTimeout(sig, st.ms||700); };
     sig();
   },
   /* Ordenar letras (foto a contraluz): {cmd:"ordenar", palabra:"LEONEL", extra:"RAM", molde:"{} y yo, 2002", ayuda, wrong:[líneas]}.
@@ -755,7 +755,7 @@ const CMD = {
     const borrar=()=>{ if(busy) return; usadas=[]; pinta(); };
     const tap=i=>{ if(busy||usadas.includes(i)) return; usadas.push(i); SFX.blip&&SFX.blip(900); pinta();
       if(usadas.length<st.palabra.length) return;
-      busy=true; setTimeout(()=>{ busy=false; const w=usadas.map(k=>letras[k]).join("");
+      busy=true; gameTime.setTimeout(()=>{ busy=false; const w=usadas.map(k=>letras[k]).join("");
         if(w===st.palabra){ cerrar(); SFX.realize&&SFX.realize(); done(); }
         else { SFX.whoops(); usadas=[]; cerrar(); play(st.wrong||[{who:"ines",mood:"think",text:"(No... así no dice nada. Otra vez.)"}], pinta); }
       }, 500); };
@@ -770,7 +770,7 @@ const CMD = {
     X={senal:st, prevX}; abrir();
     senalar.tap=(x,y)=>{ const [ax,ay,aw,ah]=st.area, ok=x>=ax&&x<ax+aw&&y>=ay&&y<ay+ah;
       const m=$("mira"); m.style.left=(x/256*100)+"%"; m.style.top=(y/192*100)+"%"; m.style.display="block"; busy=true;
-      setTimeout(()=>{ m.style.display="none"; busy=false; o.style.display="none"; $("topS").classList.remove("carta"); X=prevX;
+      gameTime.setTimeout(()=>{ m.style.display="none"; busy=false; o.style.display="none"; $("topS").classList.remove("carta"); X=prevX;
         if(ok){ senalar.tap=null;
           if(!G.inv && st.grito!==false) showBubble("tomaya", done, "ines", true);   // en el juicio, al acertar, Justo grita «¡Toma ya!» (grito:false lo evita)
           else { SFX.realize&&SFX.realize(); done(); } }
@@ -785,7 +785,7 @@ const CMD = {
 function titleCard(t1,t2,done){
   busy=true; const o=$("tcard"); o.innerHTML=`<div class="band"><div class="t1">${t1}</div><div class="t2">${t2}</div></div>`;
   o.style.display="flex"; SFX.whoosh(); mode="loc"; renderControls();
-  setTimeout(()=>{ o.style.display="none"; busy=false; done(); },T.dia);
+  gameTime.setTimeout(()=>{ o.style.display="none"; busy=false; done(); },T.dia);
 }
 /* Letrero dibujado («Testimonio del Testigo», «Contrainterrogatorio», «Interrogatorio») en la pantalla de arriba, como en la DS:
    entra partido en dos mitades (una por cada lado), le pasa un brillo, abajo se escribe el nombre en una franja oscura,
@@ -837,7 +837,7 @@ function logoCard(img,t2,done,vs){
     if(p.phase==="exit"&&!leaving){leaving=true;if(v)v.classList.add("fin");o.classList.add("frameExit");}
   };
   const cleanup=(complete)=>{
-    if(finished)return;finished=true;if(raf!==null)cancelAnimationFrame(raf);
+    if(finished)return;finished=true;if(raf!==null)gameTime.cancelAnimationFrame(raf);
     document.removeEventListener("pointerdown",skip,true);
     if((visto||skipped||!complete)&&snd?.pause)try{snd.pause();}catch(_){}
     o.style.display="none";o.className="ov";o.innerHTML="";
@@ -854,11 +854,11 @@ function logoCard(img,t2,done,vs){
       paint(logoPose(plan,frame++));
       deadline+=ndsFrames(1);if(now-deadline>ndsFrames(2))deadline=now+ndsFrames(1);
     }
-    raf=requestAnimationFrame(step);
+    raf=gameTime.requestAnimationFrame(step);
   };
   logoCancel=()=>cleanup(false);
   if(visto)document.addEventListener("pointerdown",skip,true);
-  paint(logoPose(plan,0));raf=requestAnimationFrame(step);
+  paint(logoPose(plan,0));raf=gameTime.requestAnimationFrame(step);
 }
 
 // Los controles solo se activan al llegar al final de la declaración.
@@ -869,7 +869,7 @@ function setCrossPhase(phase){
   controls.querySelectorAll(".rowA button,.rowB button").forEach(b=>b.disabled=phase!=="ready");
   const next=$("crossAdvance");if(next)next.disabled=phase!=="writing";
 }
-function resetCrossHUD(){crossEpoch++;clearTimeout(crossReadyTimer);crossReadyTimer=null;setCrossPhase("idle");}
+function resetCrossHUD(){crossEpoch++;gameTime.clearTimeout(crossReadyTimer);crossReadyTimer=null;setCrossPhase("idle");}
 function crossReady(){return mode==="cross"&&crossPhase==="ready"&&!busy&&!typing&&!typeText.pending&&recordPhase==="closed";}
 function advanceCrossText(){
   if(mode!=="cross"||busy||recordPhase!=="closed"||crossPhase!=="writing")return;
@@ -878,7 +878,7 @@ function advanceCrossText(){
 function finishCrossStatement(epoch){
   if(epoch!==crossEpoch||mode!=="cross")return;
   setCrossPhase("entering");
-  crossReadyTimer=setTimeout(()=>{if(epoch===crossEpoch&&mode==="cross")setCrossPhase("ready");},ndsFrames(20));
+  crossReadyTimer=gameTime.setTimeout(()=>{if(epoch===crossEpoch&&mode==="cross")setCrossPhase("ready");},ndsFrames(20));
 }
 function syncTestimonyTag(){
   const tag=$("tag"),label=mode==="cross"?"Contrainterrogatorio":mode==="dialog"&&X?.tag==="Testimonio"?"Testimonio":"";
@@ -907,7 +907,7 @@ function showQuestion(){
   canTalk=true; blipWho=W;
   typeText.vel=velocidadLinea(q);typeText(q.text,"",CHARS[W].voice, ()=>{          // coach = consejo que aparece una sola vez (tutorial)
     X.coached=X.coached||{};
-    if(q.coach && !X.coached[X.qi]){ X.coached[X.qi]=1; busy=true; setTimeout(()=>{ busy=false; play(q.coach, showQuestion); }, 400); }
+    if(q.coach && !X.coached[X.qi]){ X.coached[X.qi]=1; busy=true; gameTime.setTimeout(()=>{ busy=false; play(q.coach, showQuestion); }, 400); }
   });
 }
 function nextQuestion(){ X.qi++; showQuestion(); }
@@ -1053,13 +1053,13 @@ function recPic(it){ return EVIMG[it.id]?`<img src="${EVIMG[it.id]}">`:(it.icon?
 let recordPhase="closed",recordTimer=null,recordEpoch=0,recordSelection={pruebas:null,perfiles:null};
 function recordIndex(){return Math.max(0,recItems().findIndex(x=>x.id===recordSelection[recTab]));}
 function rememberRecord(){const it=recItems()[REC.sel];if(it)recordSelection[recTab]=it.id;}
-function resetRecordHUD(){recordEpoch++;clearTimeout(recordTimer);recordTimer=null;recordPhase="closed";recordSelection={pruebas:null,perfiles:null};const m=$("modal");m.classList.remove("recordEnter","recordExit");m.style.display="none";$("verPrueba").style.display="none";}
+function resetRecordHUD(){recordEpoch++;gameTime.clearTimeout(recordTimer);recordTimer=null;recordPhase="closed";recordSelection={pruebas:null,perfiles:null};const m=$("modal");m.classList.remove("recordEnter","recordExit");m.style.display="none";$("verPrueba").style.display="none";}
 function openRecord(tab,prompt){
   if(busy||evAcquire||recordPhase!=="closed")return;
   typeText.pause?.();recTab=tab||recTab;REC={prompt,sel:recordIndex(),view:"grid",anim:""};
   SFX.ok&&SFX.ok();const m=$("modal"),epoch=++recordEpoch;recordPhase="opening";
   $("mbox").classList.remove("recFromLeft","recFromRight");renderRecord();m.style.display="flex";m.classList.remove("recordExit","recordEnter");void m.offsetWidth;m.classList.add("recordEnter");
-  recordTimer=setTimeout(()=>{if(epoch!==recordEpoch)return;recordPhase="open";m.classList.remove("recordEnter");},ndsFrames(12));
+  recordTimer=gameTime.setTimeout(()=>{if(epoch!==recordEpoch)return;recordPhase="open";m.classList.remove("recordEnter");},ndsFrames(12));
 }
 function recordChange(change,direction="desdeDer"){
   if(recordPhase!=="open")return;rememberRecord();change();renderRecord();const box=$("mbox");box.classList.remove("recFromLeft","recFromRight");void box.offsetWidth;box.classList.add(direction==="desdeIzq"?"recFromLeft":"recFromRight");
@@ -1115,7 +1115,7 @@ function closeRecord(done,present=false){
   if(recordPhase!=="open")return;rememberRecord();const m=$("modal"),epoch=++recordEpoch;
   recordPhase="closing";$("verPrueba").style.display="none";m.classList.remove("recordEnter");m.classList.add("recordExit");
   if(!present)SFX.atras&&SFX.atras();else SFX.ok&&SFX.ok();
-  recordTimer=setTimeout(()=>{if(epoch!==recordEpoch)return;m.style.display="none";m.classList.remove("recordExit");recordPhase="closed";if(!present)typeText.resume?.();else cancelarTexto();done?.();},ndsFrames(10));
+  recordTimer=gameTime.setTimeout(()=>{if(epoch!==recordEpoch)return;m.style.display="none";m.classList.remove("recordExit");recordPhase="closed";if(!present)typeText.resume?.();else cancelarTexto();done?.();},ndsFrames(10));
 }
 
 /* botones */
@@ -1190,7 +1190,7 @@ function rayos(c,t){
     c.beginPath(); c.moveTo(128+Math.cos(a)*30,96+Math.sin(a)*30);
     c.lineTo(128+Math.cos(a-w)*220,96+Math.sin(a-w)*220); c.lineTo(128+Math.cos(a+w)*220,96+Math.sin(a+w)*220); c.fill(); }
 }
-setInterval(()=>{ if(G.pos==="rayos"){ rayos.t=(rayos.t||0)+1; rayos($("bg").getContext("2d"),rayos.t); } },90);
+gameTime.setInterval(()=>{ if(G.pos==="rayos"){ rayos.t=(rayos.t||0)+1; rayos($("bg").getContext("2d"),rayos.t); } },90,"system");
 /* Vista general del juzgado (capas del dueño, herramientas/sala.py): fondo → jueza → su mesa → Justo, Penna y el testigo → mesas,
    estrado y cuerdas. Los personajes van chiquitos: [centro x del dibujo, arriba del dibujo, centro x en la sala, altura de la cabeza, tamaño] */
 const SALA_POS={jueza:[128,27,128,56,.25], ines:[85,11,82,82,.28], fiscal:[150,20,176,76,.28], fallas:[128,14,178,80,.25,1], testigo:[129,0,128,92,.26]};
@@ -1330,7 +1330,7 @@ function artFor(who,mood,pose,m,b){ const A=ART[who]; if(!A) return null; const 
   if(A["frente_"+a] && G.pos!=="fiscalia") a="frente_"+a;     // de frente fuera de su puesto (Penna: de perfil en la fiscalía, de frente en la sala de espera)
   return a; }
 const SPR={}; let cur=null, talk=0, blink=0, canTalk=false;
-const spriteClock=ACTA.createSpriteClock();spriteClock.reset(Date.now());let spriteRenderEpoch=0;
+const spriteClock=ACTA.createSpriteClock();spriteClock.reset(gameTime.now());let spriteRenderEpoch=0;
 
 /* Si una imagen HD no existe, se usa la normal (nunca queda un personaje o fondo en blanco) */
 /* Cuadros HD: se recortan de la hoja de cada personaje (una imagen por personaje) a un lienzo de 512×384 */
@@ -1414,13 +1414,13 @@ function spriteBlinkDuration(){
   const a=artFor(cur.who,cur.mood,cur.pose,0,0),b=artFor(cur.who,cur.mood,cur.pose,0,1);
   return a!==b&&ART[cur.who][b]?140:0;
 }
-function spriteState(){return spriteClock.tick(Date.now(),{blinkDuration:spriteBlinkDuration(),suspended:seqOn});}
+function spriteState(){return spriteClock.tick(gameTime.now(),{blinkDuration:spriteBlinkDuration(),suspended:seqOn});}
 function renderSprite(state){
   if(!cur||seqOn)return;
   state=state||spriteState();talk=state.mouth;blink=state.blink;
   const epoch=++spriteRenderEpoch;
   if(cur.who==="ines"&&cur.damageHold&&ACTA.justoDamageAt){
-    const f=ACTA.justoDamageAt(Date.now()-(cur.damageSince||Date.now()));
+    const f=ACTA.justoDamageAt(gameTime.now()-(cur.damageSince||gameTime.now()));
     if(paintActaFrame(cur.who,f))return;
   }
   if(cur.who==="ines"&&cur.slamHold&&ACTA.justoSlamHoldFrames){
@@ -1506,18 +1506,18 @@ function paintActaFrame(who,f){
   else c.drawImage(im,0,0,256,192);return true;
 }
 let seqTimer=null,seqOn=false,seqUntil=0;
-function stopSeq(){clearInterval(seqTimer);seqTimer=null;seqOn=false;seqUntil=0;}
+function stopSeq(){gameTime.clearInterval(seqTimer);seqTimer=null;seqOn=false;seqUntil=0;}
 function playSeq(who,frames,ms){
   stopSeq();if(!frames.length){renderSprite();return;}
   playActaClip(who,ACTA.normalizeClip({frames,frameDuration:ms}));
 }
 function playActaClip(who,clip,onFrame){
   stopSeq();let index=0,cycle=0,shownAt=null,missAt=null;
-  seqOn=true;seqUntil=Date.now()+clip.length*clip.loops;
+  seqOn=true;seqUntil=gameTime.now()+clip.length*clip.loops;
   const draw=()=>{
-    const now=Date.now(),frame=clip.frames[index];
+    const now=gameTime.now(),frame=clip.frames[index];
     if(shownAt!==null){
-      if(now-shownAt<frame.duration)return;
+      if(now-shownAt+1e-6<frame.duration)return;
       index++;shownAt=null;missAt=null;
       if(index>=clip.frames.length){index=0;cycle++;if(cycle>=clip.loops){stopSeq();renderSprite();return;}}
     }
@@ -1531,12 +1531,12 @@ function playActaClip(who,clip,onFrame){
     shownAt=now;missAt=null;
     if(Number.isFinite(clip.loops))seqUntil=now+clip.frames.slice(index).reduce((n,x)=>n+x.duration,0)+(clip.loops-cycle-1)*clip.length;
   };
-  draw();if(seqOn)seqTimer=setInterval(draw,16);
+  draw();if(seqOn)seqTimer=gameTime.setInterval(draw,16);
 }
 const ULTIMA_POSE={};   // última pose de cada personaje en la escena (se borra al pasar a negro o a una cinemática)
 function drawSprite(who,mood,pose){
   const c=$("spr").getContext("2d");
-  if(!who){ cur=null; ++spriteRenderEpoch;spriteClock.reset(Date.now());talk=blink=0;stopSeq(); c.clearRect(0,0,256,192); for(const k in ULTIMA_POSE) delete ULTIMA_POSE[k]; return; }
+  if(!who){ cur=null; ++spriteRenderEpoch;spriteClock.reset(gameTime.now());talk=blink=0;stopSeq(); c.clearRect(0,0,256,192); for(const k in ULTIMA_POSE) delete ULTIMA_POSE[k]; return; }
   // Si la cámara vuelve a alguien que ya estaba en esa pose (Justo apuntando, otro habla, Justo sigue apuntando),
   // no se repite la animación de entrada: queda con el brazo estirado. Al volver sin pose, tampoco baja el brazo.
   const mismo=cur&&cur.who===who, T=TRANS[who]||{}, antes=mismo?cur.pose:(ULTIMA_POSE[who]??null), ahora=pose||"";
@@ -1553,28 +1553,26 @@ function drawSprite(who,mood,pose){
   const damageHold=!!(mismo&&cur.damageHold&&!ahora&&emotion===cur.mood);
   const damageSince=damageHold?cur.damageSince:0;
   cur={who,mood:emotion,pose:ahora,slamHold,damageHold,damageSince};talk=0;blink=0;
-  if(!samePose)spriteClock.reset(Date.now());else spriteClock.speak(false,Date.now());
+  if(!samePose)spriteClock.reset(gameTime.now());else spriteClock.speak(false,gameTime.now());
   if(seq && !drawSprite.sinAnim){
     const pointClip=who==="ines"&&ACTA.justoPointEnter&&(ahora==="point"?ACTA.getClip(who,"action:point"):antes==="point"&&!T[ahora]?ACTA.getClip(who,"action:pointExit"):null);
     if(pointClip)playActaClip(who,pointClip);else playSeq(who,seq[0],seq[1]);
   } else { stopSeq(); renderSprite(); }
   getFrame(who,cur.mood,cur.pose,1,0); getFrame(who,cur.mood,cur.pose,0,1);
 }
-function setSpeech(active){spriteClock.speak(!!active&&!!cur,Date.now());renderSprite();}
+function setSpeech(active){spriteClock.speak(!!active&&!!cur,gameTime.now());renderSprite();}
 /* precarga de todos los cuadros para que el corte de cámara sea instantáneo */
 Object.keys(AMAP).forEach(who=>Object.keys(AMAP[who]).forEach(k=>{
   if(k.startsWith("pose:")){ getFrame(who,"normal",k.slice(5),0,0); getFrame(who,"normal",k.slice(5),1,0); }
   else { getFrame(who,k,"",0,0); getFrame(who,k,"",1,0); getFrame(who,k,"",0,1); }
 }));
 // Un único reloj de sprites. Las acciones mantienen prioridad y el texto no gobierna los clips.
-setInterval(()=>{
+gameTime.setInterval(()=>{
   if(!cur)return;
   const state=spriteState();if(seqOn)return;
   const clip=!cur.pose&&ACTA.getClip(cur.who,state.kind+":"+cur.mood);
   if(cur.damageHold||cur.slamHold||(cur.who==="ines"&&cur.pose==="point")||state.mouth!==talk||state.blink!==blink||clip)renderSprite(state);
-},25);
-
-/* entradas */
+},25,"system");
 $("box").onclick=()=>{if(recordPhase!=="closed")return;if(mode==="dialog"){ verdict.clear&&$("verdict").style.display==="flex"&&!busy&&verdict.clear(); advance(); } else if(mode==="cross"){advanceCrossText();}else if(mode==="direct"){if(!busy&&typing)typeText.finish();else if(typeText.pending&&!busy)typeText.pending();} };
 $("recBtn").onclick=()=>{ if(busy) return; if(mode==="cross") openRecord("pruebas"); else if(mode==="present") openRecord(X.prompt.tab,X.prompt.prompt); else openRecord(); };
 $("muteBtn").onclick=()=>{ muted=!muted; if(master) master.gain.value=muted?0:.8; musicEls.forEach(m=>m.muted=muted);preparedSFX.forEach(m=>m.muted=muted); $("muteBtn").textContent=muted?"🔇":"🔊"; };
