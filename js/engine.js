@@ -305,7 +305,7 @@ function say(l, done){
     blipWho=l.who;
     const reveal = l.sfx==="badum" || l.sfx==="drama" || (pos==="rayos" && !l.zoom);   // con zoom (Cornered Variation) habla a velocidad normal
     typeText.vel = typeof l.speed==="number" ? l.speed : l.speed==="rapido" ? T.rapido : l.speed==="nervioso" ? T.nervioso : l.speed==="drama" ? T.drama
-      : reveal ? T.drama : ["sweat","worried","panic","nervous"].includes(l.mood) ? T.nervioso : T.letra;
+      : reveal ? T.drama : ["sweat","worried","panic","nervous"].includes(l.mood) ? T.nervioso : ritmoNDS&&typeof X!=="undefined"&&X?.tag==="Contrainterrogatorio" ? NDS_LETTER_MS : T.letra;
     if(slamNDS && l.speed===undefined)typeText.vel=NDS_LETTER_MS;
     const lineEpoch=textEpoch;
     const start=()=>{
@@ -975,35 +975,40 @@ let crossTransitionCancel=null;
 function cancelCrossTransition(){if(crossTransitionCancel)crossTransitionCancel();}
 function crossTransition(outFrames,inFrames,atBlack,done){
  cancelCrossTransition();resetCrossHUD();cancelarTexto();waiting=null;
- const owner=X,d=$("dim"),scope=Symbol("cross-transition"),oldTransition=d.style.transition;
+ const owner=X,d=$("dim"),scope=Symbol("cross-transition"),oldTransition=d.style.transition,oldOpacity=d.style.opacity;
  let live=true;
  busy=true;mode="loc";CAJA_ESPERA=true;renderControls();$("text").textContent="";$("name").textContent="";
- const clean=()=>{if(!live)return;live=false;gameTime.clearScope(scope);d.classList.remove("negro");d.style.transition=oldTransition;crossTransitionCancel=null;CAJA_ESPERA=false;busy=false;};
+ const clean=()=>{if(!live)return;live=false;gameTime.clearScope(scope);d.style.opacity=oldOpacity;d.style.transition=oldTransition;crossTransitionCancel=null;CAJA_ESPERA=false;busy=false;};
  crossTransitionCancel=clean;
  const valid=()=>live&&X===owner;
- d.style.transition="opacity "+ndsFrames(outFrames)+"ms linear";
- d.classList.add("negro");marcaRitmo("cross fade out");
- gameTime.setTimeout(()=>{
-  if(!valid()){clean();return;}atBlack();marcaRitmo("cross fade swap");
-  d.style.transition="opacity "+ndsFrames(inFrames)+"ms linear";d.classList.remove("negro");
-  gameTime.setTimeout(()=>{if(!valid()){clean();return;}clean();marcaRitmo("cross fade in complete");done();},ndsFrames(inFrames),scope);
- },ndsFrames(outFrames),scope);
+ // Draw opacity directly on logical ticks; no independent browser animation.
+ d.style.transition="none";d.style.opacity="0";
+ const ramp=(frames,from,to,next)=>{
+  let tick=0;const step=()=>{if(!valid()){clean();return;}tick++;
+   d.style.opacity=String(from+(to-from)*tick/frames);
+   if(tick>=frames){next();return;}gameTime.requestAnimationFrame(step,scope);
+  };gameTime.requestAnimationFrame(step,scope);
+ };
+ marcaRitmo("cross fade out");
+ ramp(outFrames,0,1,()=>{atBlack();marcaRitmo("cross fade swap");
+  ramp(inFrames,1,0,()=>{clean();marcaRitmo("cross fade in complete");done();});
+ });
 }
 function showStatement(reason){
  if(!X?.list?.[X.idx])return;
  if(ritmoNDS&&reason!=="entry"&&mode!=="cross"&&X.tag==="Contrainterrogatorio"){
   const s=X.list[X.idx],W=X.def.who||"testigo";
   return crossTransition(reason==="loop"?CROSS_PACING.loopOut:CROSS_PACING.returnOut,CROSS_PACING.returnIn,
-   ()=>setScene("estrado",W,s.mood||"normal",s.pose,true),showStatementNow);
+   ()=>setScene("estrado",W,s.mood||"normal",s.pose,true),()=>showStatementNow(true));
  }
  showStatementNow();
 }
-function showStatementNow(){
+function showStatementNow(prepared=false){
   endEvidenceScene();vuelveMusica();
   resetCrossHUD();mode="cross";setCrossPhase("writing");const epoch=crossEpoch;
   const s=X.list[X.idx];
   const W=X.def.who||"testigo";
-  setScene("estrado",W, s.mood||"normal", s.pose);
+  if(!prepared)setScene("estrado",W, s.mood||"normal", s.pose);
   $("name").textContent=CHARS[W].name;
   renderControls();
   canTalk=true; blipWho=W; typeText.vel=ritmoNDS&&s.speed===undefined?ndsFrames(CROSS_PACING.letterFrames):velocidadLinea(s);typeText(s.text,"cross",CHARS[W].voice,()=>finishCrossStatement(epoch));
