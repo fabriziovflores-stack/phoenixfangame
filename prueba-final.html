@@ -124,7 +124,7 @@ const SALTOS=[
 ];
 SALTOS.forEach(sa=>{ const bt=document.createElement("button"); bt.textContent=sa.t; bt.style.fontSize="3.4cqw";
   bt.onclick=()=>prepararInicio(()=>{
-    ritmoNDS=!/(?:^|[?&])ritmo=actual(?:&|$)/.test(location.search);selectCase(sa.caso||"caso1"); saveGame=function(){ return true; };
+    cameraLegacy=/(?:^|[?&])camara=anterior(?:&|$)/.test(location.search);ritmoNDS=!/(?:^|[?&])ritmo=actual(?:&|$)/.test(location.search);selectCase(sa.caso||"caso1"); saveGame=function(){ return true; };
     $("title").style.display="none"; resetGame();
     sa.ev.forEach(id=>{ if(!EVIDENCE.find(e=>e.id===id)) EVIDENCE.push(EVX[id]); });
     G.nocap=true; music(sa.musica===undefined?"corte":sa.musica);
@@ -177,7 +177,7 @@ function probarCamara(legacy){return prepararInicio(()=>{
   {who:"ines",pan:true,text:"Y se la daré, fiscal."},
   {who:"fallas",pan:true,text:"Adelante, abogado."},
   {who:"tito",pan:true,text:"Bien... Estoy escuchando."}
- ],()=>{music(null,true);resetGame();$("title").style.display="";});
+ ],()=>{music(null,true);resetGame();cameraLegacy=/(?:^|[?&])camara=anterior(?:&|$)/.test(location.search);$("title").style.display="";});
 });}
 $("camaraNueva").onclick=()=>probarCamara(false);
 $("camaraVieja").onclick=()=>probarCamara(true);
