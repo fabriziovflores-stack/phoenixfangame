@@ -11,8 +11,8 @@
 
 /* Justo: capas extraídas de la hoja idle del dueño, diciembre 2026.
    Mantener el cuerpo y la boca originales, incluso en los atlas de juicio y cerca.
-   Parpadeo V3: tres grados de cierre sobre el sprite original. Respiración: desplazamiento de pecho,
-   reducido a 1–2 px para no mover la cabeza ni cambiar el anclaje.
+   Ritmo neutral y de habla de la ROM europea: sin respiración artificial por defecto.
+   Se conservan los recursos de V3 y las variantes anteriores para otras pruebas.
    El parche anterior de 24×10 sustituía demasiado del rostro; esta revisión conserva el contorno. */
 (function(A){
  const hz=59.8261;
@@ -37,7 +37,10 @@
  }
  const frame=(ticks,idlePart,breath=0)=>({key:"base",ticks,duration:ticks*1000/hz,idlePart,breath});
  const blink=[frame(2,1),frame(2,2),frame(3,3),frame(2,2),frame(2,1)];
- const frames=[frame(100,0),...blink,frame(100,0),frame(12,0,1),frame(20,0,2),frame(12,0,0),frame(22,0)];
+ // Tabla neutral de Phoenix, ROM europea AGYX, banco 0, desplazamiento 0x000.
+ // Duraciones ordinarias exactas; 0xFF es el registro terminal, no una duración.
+ // La apariencia de los párpados es propia de Justo (V3).
+ const frames=[frame(100,0),frame(4,2),frame(4,3),frame(4,2),frame(100,0),frame(3,2),frame(3,3),frame(3,2),frame(100,0)];
  A.registerClip("ines","idle:normal",{frames,loop:true});
  A.justoIdleFrames=frames;
  A.justoBlinkFrames=[frame(4,0),...blink,frame(4,0)];
@@ -69,8 +72,14 @@
    }});
    t.restore();
  }
- const speakFrame=(ticks,mouthPart)=>({...frame(ticks,0),mouthPart});
- const speech=[speakFrame(3,0),speakFrame(4,1),speakFrame(4,2),speakFrame(3,3),speakFrame(3,0),speakFrame(4,4),speakFrame(3,5),speakFrame(4,6)];
+ // Tabla neutral de habla, mismo banco, desplazamiento 0x18c.
+ // Boca cerrada=0, semiabierta=1, abierta=2. No se copian imágenes de Phoenix.
+ // La ROM usa boca cerrada durante sus tres cuadros de parpadeo.
+ const speakFrame=(ticks,mouthPart,idlePart=0)=>({...frame(ticks,idlePart),mouthPart});
+ const C=()=>speakFrame(8,0), O=()=>speakFrame(8,2), M=()=>speakFrame(8,1);
+ const speech=[C(),O(),M(),O(),C(),O(),M(),O(),
+  speakFrame(3,0,2),speakFrame(3,0,3),speakFrame(3,0,2),
+  O(),M(),O(),C(),O(),M(),O(),C(),O(),M(),O()];
  A.registerClip("ines","talk:normal",{frames:speech,loop:true});
  A.justoTalkFrames=speech;
 
