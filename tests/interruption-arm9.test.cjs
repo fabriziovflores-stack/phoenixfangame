@@ -21,5 +21,9 @@ showBubble("momento",()=>done+=100,"ines",false,true);step(30);cancelInterruptio
 subeCuadro(()=>done+=100);step(10);cancelInterruption();step(100);assert.equal(done,4);assert.equal($("box").style.translate,"");assert.equal(gameTime.stats().pending,0);
 const closing=[];ACTA.ndsScript.slideTextbox(gameTime,p=>closing.push(p),()=>done++,"out");step(21);assert.equal(done,5);assert.deepEqual(closing,[0,...Array.from({length:21},(_,i)=>Math.min(81,4*(i+1)))]);
 const modes=[];for(const n of [2,3])ACTA.ndsScript.dispatch({opcode:0x1c,args:[n]},{textboxSlide:v=>modes.push(v)});assert.deepEqual(modes,[true,false]);
-return {pressure:57,slide:21,objection:64,cancelled:true};
+const startPresent=gameTime.frame();showBubble("objecion",()=>done++,"ines",false,false,true);
+step(9);assert.equal(done,5);step(1);assert.ok(events.some(e=>e[0]==="interruption presentation-pulse"&&e[1]===startPresent+10));
+step(45);assert.equal(done,5);step(1);assert.equal(done,6);assert.equal($("bubble").style.display,"none");
+let penalties=0;ACTA.ndsScript.dispatch({opcode:0x2b,args:[]},{penalty:()=>penalties++});assert.equal(penalties,1);
+return {pressure:57,slide:21,objection:64,presentation:56,cancelled:true};
 `);console.log("PASS interruption and textbox lifecycle",run(assert));
