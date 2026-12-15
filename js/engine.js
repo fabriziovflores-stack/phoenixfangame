@@ -219,7 +219,7 @@ function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
 /* una línea de diálogo */
 /* ---------- Pruebas en pantalla ---------- */
-let evBoxId=null,evSideMode="auto",evAcquire=false,evAcquireToken=0;
+let evBoxId=null,evSideMode="auto",evAcquire=false;
 function evPic(it){ return EVIMG[it.id]?`<img src="${EVIMG[it.id]}">`:(it.icon||miniFace(it.who)||""); }
 // Evidencia dirigida por guion. No caduca por número de frases.
 function setEvSide(side){
@@ -244,7 +244,7 @@ function showEvBox(id,side,updated=false){
 }
 function hideEvBox(){evBoxId=null;evSideMode="auto";$("evbox").classList.remove("on","evSwap","evWide","evUpdated","acquiring");}
 function hideEv(){$("evpanel").classList.remove("on");hideEvBox();}
-function resetEvidenceHUD(){evAcquireToken++;evAcquire=false;const p=$("evAcquire");if(p){p.hidden=true;p.className="";p.replaceChildren();}resetEvidenceDuck();}
+function resetEvidenceHUD(){evAcquire=false;resetEvidenceDuck();}
 function tickEv(l){if(l.evHide===true)endEvidenceScene();setEvSide(l.evSide);}
 function evidenceCue(c){
   if(c==="ev=off"){endEvidenceScene();return;}
@@ -254,22 +254,13 @@ function evidenceCue(c){
 function endEvidenceScene(){EV_PEND=null;hideEvBox();}
 function evidenceBoundary(st){if(st.cmd&&st.cmd!=="music"&&st.cmd!=="cine")endEvidenceScene();if(st.evHide)endEvidenceScene();}
 function evBeat(it,by,done){
+  if(recordPhase!=="closed"||evAcquire)return;
   if(!EVIDENCE.some(x=>x.id===it.id))EVIDENCE.push(it);
   hideEvBox();showEvBox(it.id,"auto");$("evbox").classList.add("acquiring");
-  duckEvidenceMusic();SFX.ding();evAcquire=true;const token=++evAcquireToken;
-  const p=$("evAcquire"),index=EVIDENCE.findIndex(x=>x.id===it.id),start=Math.floor(index/8)*8;
-  const cells=Array.from({length:8},(_,i)=>{
-    const x=EVIDENCE[start+i];
-    return '<div class="acqCell'+(start+i===index?' new':'')+'">'+(x?recPic(x):'')+'</div>';
-  });
-  p.innerHTML='<div class="acqHead"><span>Expediente</span><span>Pruebas</span></div>'+
-    '<div class="acqGrid">'+cells.join("")+'</div>'+
-    '<div class="acqCount">'+(index+1)+' / '+EVIDENCE.length+'</div>'+
-    '<button type="button" class="adv acqNext" aria-label="Continuar"><span class="dlgimg"></span></button>';
-  p.hidden=false;p.className="acqEnter";p.querySelector("button").onclick=()=>advance();
   recordSelection.pruebas=it.id;
-  $("name").textContent="";canTalk=false;mode="dialog";renderControls();
-  waiting=()=>{busy=true;hideEvBox();p.className="acqExit";gameTime.setTimeout(()=>{if(token!==evAcquireToken)return;resetEvidenceHUD();busy=false;done();},ndsFrames(18));};
+  $("name").textContent="";canTalk=false;mode="dialog";waiting=null;busy=false;renderControls();
+  openRecord("pruebas",null,{id:it.id,done});
+  duckEvidenceMusic();SFX.ding();
   typeText.vel=T.letra;typeText("«"+it.name+"» se agregó al expediente.","narr","type",()=>{ if(mode==="dialog") $("next").classList.add("on"); });
 }
 function say(l, done){
@@ -1260,13 +1251,13 @@ function recordCurrent(){return !!recordOwner&&recordOwner.game===G&&recordOwner
 function recordUsable(){return recordPhase==="open"&&recordCurrent()&&!recordInspection&&$("verPrueba").style.display!=="flex";}
 function recordCanPresent(){return recordCurrent()&&recordOwner.canPresent;}
 function clearRecordGhost(){recordGhost?.remove();recordGhost=null;}
-function resetRecordHUD(){clearRecordGhost();recordConfirmation?.cancel();recordConfirmation=null;recordInspection=null;recordProcess.reset();recordOwner=null;REC={};recTab="pruebas";recordSelection={pruebas:null,perfiles:null};const m=$("modal");m.classList.remove("recordEnter","recordExit");$("mbox").classList.remove("recFromLeft","recFromRight","recPage");m.style.display="none";$("verPrueba").style.display="none";}
-function openRecord(tab,prompt){
+function resetRecordHUD(){if(evAcquire){resetEvidenceHUD();hideEvBox();}clearRecordGhost();recordConfirmation?.cancel();recordConfirmation=null;recordInspection=null;recordProcess.reset();recordOwner=null;REC={};recTab="pruebas";recordSelection={pruebas:null,perfiles:null};const m=$("modal");m.classList.remove("recordEnter","recordExit");$("mbox").classList.remove("recFromLeft","recFromRight","recPage");m.style.display="none";$("verPrueba").style.display="none";}
+function openRecord(tab,prompt,acquisition=null){
  if(busy||evAcquire||recordPhase!=="closed")return;
- const owner={game:G,mode,cross:X,pc,statement:mode==="cross"?X?.list?.[X.idx]:null,canPresent:(mode==="cross"&&crossReady())||["present","invpresent","silpresent"].includes(mode)};
+ const owner={game:G,mode,cross:X,pc,acquisition,statement:mode==="cross"?X?.list?.[X.idx]:null,canPresent:(mode==="cross"&&crossReady())||["present","invpresent","silpresent"].includes(mode)};
  recordProcess.open(owner,()=>{
-  recordOwner=owner;typeText.pause?.();recTab=["pruebas","perfiles"].includes(tab)?tab:recTab;REC={prompt,sel:recordIndex(),view:"grid",anim:""};
-  SFX.ok&&SFX.ok();const m=$("modal");$("mbox").classList.remove("recFromLeft","recFromRight","recPage");renderRecord();m.style.display="flex";m.classList.remove("recordExit","recordEnter");void m.offsetWidth;m.classList.add("recordEnter");
+  recordOwner=owner;evAcquire=!!acquisition;if(!acquisition)typeText.pause?.();recTab=["pruebas","perfiles"].includes(tab)?tab:recTab;REC={prompt,sel:recordIndex(),view:"grid",anim:""};
+  if(!acquisition)SFX.ok&&SFX.ok();const m=$("modal");$("mbox").classList.remove("recFromLeft","recFromRight","recPage");renderRecord();m.style.display="flex";m.classList.remove("recordExit","recordEnter");void m.offsetWidth;m.classList.add("recordEnter");
  },()=>{$("modal").classList.remove("recordEnter");});
 }
 function recordChange(change,direction="desdeDer",page=false){
@@ -1312,7 +1303,7 @@ function recordConfirm(){
  if(!accepted){ticket.cancel();recordConfirmation=null;}return accepted;
 }
 function renderRecord(){
-  const items=recItems(), n=items.length, per=8;
+  const items=recItems(), n=items.length, per=ACTA.ndsFlow.recordProfile.pageSize;
   const canPresent = recordCanPresent();
   REC.sel=Math.max(0,Math.min(REC.sel,n-1)); const it=items[REC.sel]; if(!it)REC.view="grid";
   $("mbox").dataset.recordView=REC.view;
@@ -1322,7 +1313,7 @@ function renderRecord(){
   let body="";
   if(REC.view==="grid"){
     const cells=[]; for(let i=page*per;i<page*per+per;i++){ const x=items[i]; cells.push(x?`<div class="rcell${i===REC.sel?" sel":""}" data-i="${i}">${recPic(x)}</div>`:`<div class="rcell vacia"></div>`); }
-    body=`<div id="rname">${it?esc(it.name):"(vacío)"}</div><div id="rgrid"><button class="rarrow" data-d="-1" aria-label="Página anterior" ${pages>1?"":"disabled"}>◀</button><div class="rcells">${cells.join("")}</div><button class="rarrow" data-d="1" aria-label="Página siguiente" ${pages>1?"":"disabled"}>▶</button></div>
+    body=`<div id="rname">${evAcquire&&recordPhase==="opening"?"Nueva prueba":it?esc(it.name):"(vacío)"}</div><div id="rgrid"><button class="rarrow" data-d="-1" aria-label="Página anterior" ${pages>1?"":"disabled"}>◀</button><div class="rcells">${cells.join("")}</div><button class="rarrow" data-d="1" aria-label="Página siguiente" ${pages>1?"":"disabled"}>▶</button></div>
       <div id="rhint">${page+1}/${pages}</div>`;
   } else {
     const tipo=it.tipo||(recTab==="perfiles"?"Perfil":""), origen=it.origen||"";
@@ -1333,9 +1324,13 @@ function renderRecord(){
       <div id="rdesc">${REC.prompt?`<div class="recordPrompt">${REC.prompt}</div>`:""}${esc(G.notes["desc:"+it.id]||it.desc||"")}${nota?`<div class="rnota">▸ ${esc(nota)}</div>`:""}</div>`;
   }
   const volver = REC.view==="det" ? `<button id="mback">◂ Volver</button>`
-    : mode==="present" ? "" : mode==="silpresent" ? `<button id="mquit">Retirarse</button>` : `<button id="mclose">Volver</button>`;
+    : evAcquire ? '<button id="mcontinue" aria-label="Continuar">Continuar</button>' : mode==="present" ? "" : mode==="silpresent" ? `<button id="mquit">Retirarse</button>` : `<button id="mclose">Volver</button>`;
   $("mbox").innerHTML=head+body+`<div class="row">${volver}${REC.view==="det"&&it?.ver?`<button id="mver">Ver en grande</button>`:""}</div>`;
   REC.anim="";
+  if(evAcquire&&REC.view==="grid"){
+    $("mcontinue").onclick=()=>closeRecord();
+    if(recordPhase==="opening")$("mbox").querySelector(".rcell.sel")?.classList.add("acqNew");
+  }
   $("mbox").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ if(recTab===b.dataset.t)return;recordChange(()=>{recTab=b.dataset.t;REC.sel=recordIndex();REC.view="grid";SFX.pestana&&SFX.pestana();},b.dataset.t==="pruebas"?"desdeIzq":"desdeDer"); });
   $("mbox").querySelectorAll(".rcell[data-i]").forEach(c=>c.onclick=()=>{ if(!recordUsable())return;SFX.ok&&SFX.ok();recordSelect(+c.dataset.i); });
   $("mbox").querySelectorAll(".rarrow").forEach(bt=>bt.onclick=()=>{ recordMove(+bt.dataset.d>0?"pageNext":"pagePrev"); });
@@ -1393,9 +1388,15 @@ function miniFace(who){ if(ART[who]) return `<img src="${ART[who].face}" style="
 function closeRecord(done,present=false){
  if(!recordUsable())return false;
  const owner=recordOwner;
+ if(owner.acquisition){
+  if(typing){typeText.finish();return false;}
+  if(typeText.pending){typeText.pending();return false;}
+  hideEvBox();
+ }
  return recordProcess.close(()=>{rememberRecord();const m=$("modal");$("verPrueba").style.display="none";m.classList.remove("recordEnter");m.classList.add("recordExit");
   if(!present)SFX.atras&&SFX.atras();else SFX.ok&&SFX.ok();
  },()=>{const valid=recordOwner===owner&&recordCurrent(),m=$("modal");m.style.display="none";m.classList.remove("recordExit");recordOwner=null;
+  if(owner.acquisition){resetEvidenceHUD();if(valid){cancelarTexto();owner.acquisition.done?.();}return;}
   if(!valid){recordConfirmation?.cancel();recordConfirmation=null;return;}if(!present)typeText.resume?.();else cancelarTexto();done?.();
  });
 }
@@ -1857,13 +1858,14 @@ gameTime.setInterval(()=>{
   const clip=!cur.pose&&ACTA.getClip(cur.who,state.kind+":"+cur.mood);
   if(cur.damageHold||cur.slamHold||(cur.who==="ines"&&cur.pose==="point")||state.mouth!==talk||state.blink!==blink||clip)renderSprite(state);
 },ndsFrames(1),"system");
-$("box").onclick=()=>{if(recordPhase!=="closed")return;if(mode==="dialog"){ verdict.clear&&$("verdict").style.display==="flex"&&!busy&&verdict.clear(); advance(); } else if(mode==="cross"){advanceCrossText();}else if(mode==="direct"){if(!busy&&typing)typeText.finish();else if(typeText.pending&&!busy)typeText.pending();} };
+$("box").onclick=()=>{if(evAcquire&&REC.view==="grid"){closeRecord();return;}if(recordPhase!=="closed")return;if(mode==="dialog"){ verdict.clear&&$("verdict").style.display==="flex"&&!busy&&verdict.clear(); advance(); } else if(mode==="cross"){advanceCrossText();}else if(mode==="direct"){if(!busy&&typing)typeText.finish();else if(typeText.pending&&!busy)typeText.pending();} };
 $("recBtn").onclick=()=>{ if(busy) return; if(mode==="cross") openRecord("pruebas"); else if(mode==="present") openRecord(X.prompt.tab,X.prompt.prompt); else openRecord(); };
 $("muteBtn").onclick=()=>{ muted=!muted; if(master) master.gain.value=muted?0:.8; musicEls.forEach(m=>m.muted=muted);preparedSFX.forEach(m=>m.muted=muted); $("muteBtn").textContent=muted?"🔇":"🔊"; };
 document.addEventListener("keydown",e=>{
   if(recordPhase!=="closed"){
    if(["Escape","Enter"," ","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Tab","p","P"].includes(e.key))e.preventDefault();
    if(recordPhase!=="open"||!recordCurrent())return;
+   if(evAcquire&&!recordInspection&&REC.view==="grid"&&e.key===" "&&!e.repeat){closeRecord();return;}
    const action=ACTA.ndsFlow.recordKey(e.key,e.repeat,recordInspection?"inspect":REC.view,recordCanPresent());
    if(action==="inspectClose")closeRecordInspection();
    else if(action==="inspectPrevious")recordInspectMove(-1);
