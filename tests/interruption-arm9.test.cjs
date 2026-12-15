@@ -19,5 +19,7 @@ subeCuadro(()=>done++);step(20);assert.equal(done,2);step(1);assert.equal(done,3
 showBubble("objecion",()=>done++,"ines",false);step(60);assert.equal(done,3);assert.equal(curTrack,null);assert.equal(MUS_VUELVE,"interrogatorio");step(4);assert.equal(done,4);
 showBubble("momento",()=>done+=100,"ines",false,true);step(30);cancelInterruption();step(100);assert.equal(done,4);
 subeCuadro(()=>done+=100);step(10);cancelInterruption();step(100);assert.equal(done,4);assert.equal($("box").style.translate,"");assert.equal(gameTime.stats().pending,0);
+const closing=[];ACTA.ndsScript.slideTextbox(gameTime,p=>closing.push(p),()=>done++,"out");step(21);assert.equal(done,5);assert.deepEqual(closing,[0,...Array.from({length:21},(_,i)=>Math.min(81,4*(i+1)))]);
+const modes=[];for(const n of [2,3])ACTA.ndsScript.dispatch({opcode:0x1c,args:[n]},{textboxSlide:v=>modes.push(v)});assert.deepEqual(modes,[true,false]);
 return {pressure:57,slide:21,objection:64,cancelled:true};
 `);console.log("PASS interruption and textbox lifecycle",run(assert));
