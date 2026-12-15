@@ -364,6 +364,11 @@ function cameraSnapshot(){
 }
 function cameraFrame(actor){
   if(!actor?.who)return Promise.resolve(null);
+  if(actor.who==="ines"&&actor.pose==="point"&&!actor.slamHold&&ACTA.justoPointReady?.()){
+    const c=document.createElement("canvas");c.width=256;c.height=192;
+    const f=ACTA.justoPointIdle[0];ACTA.drawJustoPointNDS(c.getContext("2d"),ACTA.justoPointImage(f),f,"juicio");
+    return Promise.resolve({data:c,key:"ines|cerca|juicio|point-v3"});
+  }
   return new Promise((resolve,reject)=>{
     const old=CERCA;CERCA="juicio";
     try{getFrame(actor.who,actor.mood||"normal",actor.pose||"",0,0,(data,key)=>resolve({data,key}));}
@@ -1422,6 +1427,10 @@ function renderSprite(state){
     const f=ACTA.justoSlamFaceAt(state.kind==="talk",state.elapsed);
     if(paintActaFrame(cur.who,f))return;
   }
+  if(cur.who==="ines"&&cur.pose==="point"&&ACTA.justoPointAt){
+    const f=ACTA.justoPointAt(state.kind==="talk",state.elapsed);
+    if(paintActaFrame(cur.who,f))return;
+  }
   if(!cur.pose){
     const kind=state.kind,clip=ACTA.getClip(cur.who,kind+":"+cur.mood);
     // En una pausa de una frase, sostener el primer cuadro (cerrado) del clip de habla.
@@ -1462,6 +1471,11 @@ for(const f of [...(ACTA.justoSlamFrames||[]),...(ACTA.justoSlamHoldFrames||[])]
 function paintActaFrame(who,f){
   const c=$("spr").getContext("2d");
   let im,cc=null;
+  if(who==="ines"&&f.pointIndex!==undefined&&ACTA.justoPointImage){
+    const a=ACTA.justoPointImage(f);if(!a?.complete||a.naturalWidth!==256||a.naturalHeight!==192)return false;
+    c.clearRect(0,0,256,192);if(!ACTA.drawJustoPointNDS(c,a,f,CERCA))return false;
+    $("sprite").dataset.cerca=CERCA==="juicio"?"2":CERCA==="cerca"?"1":"";return true;
+  }
   if(who==="ines"&&f.damageAsset&&ACTA.justoDamageImage){
     const a=ACTA.justoDamageImage(f.damageAsset);if(!a.complete||!a.naturalWidth)return false;
     c.clearRect(0,0,256,192);if(!ACTA.drawJustoDamageNDS(c,a,f,CERCA))return false;
@@ -1540,7 +1554,10 @@ function drawSprite(who,mood,pose){
   const damageSince=damageHold?cur.damageSince:0;
   cur={who,mood:emotion,pose:ahora,slamHold,damageHold,damageSince};talk=0;blink=0;
   if(!samePose)spriteClock.reset(Date.now());else spriteClock.speak(false,Date.now());
-  if(seq && !drawSprite.sinAnim) playSeq(who,seq[0],seq[1]); else { stopSeq(); renderSprite(); }
+  if(seq && !drawSprite.sinAnim){
+    const pointClip=who==="ines"&&ACTA.justoPointEnter&&(ahora==="point"?ACTA.getClip(who,"action:point"):antes==="point"&&!T[ahora]?ACTA.getClip(who,"action:pointExit"):null);
+    if(pointClip)playActaClip(who,pointClip);else playSeq(who,seq[0],seq[1]);
+  } else { stopSeq(); renderSprite(); }
   getFrame(who,cur.mood,cur.pose,1,0); getFrame(who,cur.mood,cur.pose,0,1);
 }
 function setSpeech(active){spriteClock.speak(!!active&&!!cur,Date.now());renderSprite();}
@@ -1554,7 +1571,7 @@ setInterval(()=>{
   if(!cur)return;
   const state=spriteState();if(seqOn)return;
   const clip=!cur.pose&&ACTA.getClip(cur.who,state.kind+":"+cur.mood);
-  if(cur.damageHold||cur.slamHold||state.mouth!==talk||state.blink!==blink||clip)renderSprite(state);
+  if(cur.damageHold||cur.slamHold||(cur.who==="ines"&&cur.pose==="point")||state.mouth!==talk||state.blink!==blink||clip)renderSprite(state);
 },25);
 
 /* entradas */
