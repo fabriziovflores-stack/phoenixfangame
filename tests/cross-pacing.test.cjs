@@ -15,15 +15,15 @@ const setScene=()=>{draws++},endEvidenceScene=()=>{},vuelveMusica=()=>{},setCros
 function typeText(){writes++}const finishCrossStatement=()=>{};
 `+engine.slice(a,b)+`
 showStatement();assert.equal(mode,"loc");assert.equal(busy,true);assert.equal(el.box.style.visibility,"hidden");assert.equal(writes,0);
-gameTime.stepTicks(6);assert.equal(draws,0);assert.equal(writes,0);assert.ok(+el.dim.style.opacity<1);
+gameTime.stepTicks(15);assert.equal(draws,0);assert.equal(writes,0);assert.ok(+el.dim.style.opacity<1);
 gameTime.stepTicks(1);assert.equal(draws,1);assert.equal(el.dim.style.opacity,"1");assert.equal(writes,0);
 gameTime.pause();gameTime.stepTicks(100);assert.equal(el.dim.style.opacity,"1");gameTime.pause(false);
-gameTime.stepTicks(14);assert.equal(writes,0);gameTime.stepTicks(1);assert.equal(writes,1);assert.equal(draws,1);assert.equal(mode,"cross");assert.equal(phase,"writing");assert.equal(typeText.vel,ndsFrames(3));assert.equal(el.dim.style.opacity,"");
-assert.deepEqual(events,[["cross fade out",0],["cross fade swap",7],["cross fade in complete",22]]);
+gameTime.stepTicks(7);assert.equal(el.dim.style.opacity,"1");assert.equal(writes,0);gameTime.stepTicks(1);assert.equal(el.dim.style.opacity,"1");gameTime.stepTicks(15);assert.equal(writes,0);gameTime.stepTicks(1);assert.equal(writes,1);assert.equal(draws,1);assert.equal(mode,"cross");assert.equal(phase,"writing");assert.equal(typeText.vel,ndsFrames(3));assert.equal(el.dim.style.opacity,"");
+assert.deepEqual(events,[["cross fade out",0],["cross fade swap",16],["cross fade in start",24],["cross fade in complete",40]]);
 showStatement();assert.equal(writes,2);assert.equal(gameTime.stats().pending,0);assert.equal(draws,2);
-mode="dialog";showStatement("loop");gameTime.stepTicks(14);assert.equal(writes,2);gameTime.stepTicks(16);assert.equal(writes,3);
-mode="dialog";showStatement();gameTime.stepTicks(3);cancelCrossTransition();gameTime.stepTicks(100);assert.equal(writes,3);assert.equal(gameTime.stats().pending,0);assert.equal(el.dim.style.opacity,"");
+mode="dialog";showStatement("loop");gameTime.stepTicks(55);assert.equal(writes,2);gameTime.stepTicks(1);assert.equal(writes,3);
+mode="dialog";showStatement();gameTime.stepTicks(20);assert.equal(el.dim.style.opacity,"1");cancelCrossTransition();gameTime.stepTicks(100);assert.equal(writes,3);assert.equal(gameTime.stats().pending,0);assert.equal(el.dim.style.opacity,"");
 mode="dialog";X.list[0].speed=80;showStatement("entry");assert.equal(writes,4);assert.equal(typeText.vel,80);
 ritmoNDS=false;mode="dialog";delete X.list[0].speed;showStatement();assert.equal(writes,5);assert.equal(typeText.vel,35);
-return "PASS return 7+15, loop 15+15, lock, pause, no fade navigation, cancellation, explicit speed and legacy";
+return "PASS return 16+8+16, loop 32+8+16, lock, pause, no fade navigation, cancellation, explicit speed and legacy";
 `)(assert);console.log(result);
