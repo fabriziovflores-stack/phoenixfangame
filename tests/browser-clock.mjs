@@ -75,7 +75,7 @@ try{
    for(let i=0;i<30;i++){
     await wait(()=>mode==="cross"&&!busy&&recordPhase==="closed");
     if(await page.evaluate(()=>crossReady()))return;
-    if(await page.evaluate(()=>crossPhase==="writing"))await page.locator("#crossAdvance").click();
+    if(await page.evaluate(()=>crossPhase==="writing")){await page.evaluate(()=>{if(crossPhase==="writing"&&!busy)document.getElementById("crossAdvance")?.click();});await page.waitForTimeout(80);}
     else await wait(()=>crossReady()||crossPhase==="writing");
    }
    throw Error("Statement not ready");
@@ -115,6 +115,8 @@ try{
    assert.equal(await page.evaluate(()=>X.list[X.idx].id),"c");
    await page.locator("#controls button.hold").click();await until(()=>mode==="cross");await ready();
    assert.equal(await page.evaluate(()=>X.list[X.idx].id),"c2");
+   const fades=await page.evaluate(()=>ACTA.avTrace.read().filter(e=>e.event.startsWith("cross fade")));
+   const last=fades.slice(-3);assert.deepEqual(last.map(e=>e.event),["cross fade out","cross fade swap","cross fade in complete"]);assert.equal(last[1].tick-last[0].tick,7);assert.equal(last[2].tick-last[1].tick,15);
    await page.screenshot({path:out+"/minijuicio-cross.png",fullPage:true});
    await present("autopsia");
    await until(()=>!playingScene,180);
