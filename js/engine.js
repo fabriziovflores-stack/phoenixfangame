@@ -1247,18 +1247,18 @@ function rememberRecord(){const it=recItems()[REC.sel];if(it)recordSelection[rec
 function recordCurrent(){return !!recordOwner&&recordOwner.game===G&&recordOwner.mode===mode&&recordOwner.cross===X&&recordOwner.pc===pc;}
 function recordUsable(){return recordPhase==="open"&&recordCurrent()&&$("verPrueba").style.display!=="flex";}
 function recordCanPresent(){return recordCurrent()&&recordOwner.canPresent;}
-function resetRecordHUD(){recordProcess.reset();recordOwner=null;REC={};recTab="pruebas";recordSelection={pruebas:null,perfiles:null};const m=$("modal");m.classList.remove("recordEnter","recordExit");$("mbox").classList.remove("recFromLeft","recFromRight");m.style.display="none";$("verPrueba").style.display="none";}
+function resetRecordHUD(){recordProcess.reset();recordOwner=null;REC={};recTab="pruebas";recordSelection={pruebas:null,perfiles:null};const m=$("modal");m.classList.remove("recordEnter","recordExit");$("mbox").classList.remove("recFromLeft","recFromRight","recPage");m.style.display="none";$("verPrueba").style.display="none";}
 function openRecord(tab,prompt){
  if(busy||evAcquire||recordPhase!=="closed")return;
  const owner={game:G,mode,cross:X,pc,canPresent:(mode==="cross"&&crossReady())||["present","invpresent","silpresent"].includes(mode)};
  recordProcess.open(owner,()=>{
   recordOwner=owner;typeText.pause?.();recTab=["pruebas","perfiles"].includes(tab)?tab:recTab;REC={prompt,sel:recordIndex(),view:"grid",anim:""};
-  SFX.ok&&SFX.ok();const m=$("modal");$("mbox").classList.remove("recFromLeft","recFromRight");renderRecord();m.style.display="flex";m.classList.remove("recordExit","recordEnter");void m.offsetWidth;m.classList.add("recordEnter");
+  SFX.ok&&SFX.ok();const m=$("modal");$("mbox").classList.remove("recFromLeft","recFromRight","recPage");renderRecord();m.style.display="flex";m.classList.remove("recordExit","recordEnter");void m.offsetWidth;m.classList.add("recordEnter");
  },()=>{$("modal").classList.remove("recordEnter");});
 }
-function recordChange(change,direction="desdeDer"){
+function recordChange(change,direction="desdeDer",page=false){
  if(!recordUsable())return false;
- return recordProcess.change(()=>{rememberRecord();change();rememberRecord();renderRecord();const box=$("mbox");box.classList.remove("recFromLeft","recFromRight");void box.offsetWidth;box.classList.add(direction==="desdeIzq"?"recFromLeft":"recFromRight");},()=>{$("mbox").classList.remove("recFromLeft","recFromRight");});
+ return recordProcess.change(()=>{rememberRecord();change();rememberRecord();renderRecord();const box=$("mbox");box.classList.remove("recFromLeft","recFromRight","recPage");box.classList.toggle("recPage",page);void box.offsetWidth;box.classList.add(direction==="desdeIzq"?"recFromLeft":"recFromRight");},()=>{$("mbox").classList.remove("recFromLeft","recFromRight","recPage");},page);
 }
 function recordSelect(i){
  if(!recordUsable()||!Number.isInteger(i)||!recItems()[i])return false;
@@ -1270,7 +1270,7 @@ function recordMove(action){
  const n=recItems().length;if(n<2)return false;
  const next=ACTA.ndsFlow.recordNavigate(REC.sel,n,action,REC.view==="det");if(next===REC.sel)return false;
  const flip=REC.view==="det"||Math.floor(next/8)!==Math.floor(REC.sel/8);
- if(flip)return recordChange(()=>{REC.sel=next;SFX.hoja&&SFX.hoja();},action==="left"||action==="up"||action==="pagePrev"?"desdeIzq":"desdeDer");
+ if(flip)return recordChange(()=>{REC.sel=next;SFX.hoja&&SFX.hoja();},action==="left"||action==="up"||action==="pagePrev"?"desdeIzq":"desdeDer",REC.view==="grid");
  REC.sel=next;rememberRecord();SFX.ok&&SFX.ok();renderRecord();return true;
 }
 function recordConfirm(){
