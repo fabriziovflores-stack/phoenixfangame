@@ -1438,7 +1438,9 @@ function paintActaFrame(who,f){
   cc=cercaDe(who,f.key);im=cc?cercaFrame(cc):rawImg(who,f.key);
   if(!im?.complete||("naturalWidth" in im&&!im.naturalWidth))return false;
   $("sprite").dataset.cerca=cc?(CERCA==="cerca"?"1":"2"):"";
-  c.clearRect(0,0,256,192);c.drawImage(im,0,0,256,192);return true;
+  c.clearRect(0,0,256,192);
+  if(who==="ines"&&f.idlePart!==undefined&&ACTA.paintJustoIdle)ACTA.paintJustoIdle(c,im,f,cc?CERCA:"");
+  else c.drawImage(im,0,0,256,192);return true;
 }
 let seqTimer=null,seqOn=false,seqUntil=0;
 function stopSeq(){clearInterval(seqTimer);seqTimer=null;seqOn=false;seqUntil=0;}
