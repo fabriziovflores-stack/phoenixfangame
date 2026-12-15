@@ -114,20 +114,21 @@ function createSectionRunner(clock,parsed,flowApi,host={},done=()=>{},opts={}){
 // 0201C518/580: text layer offset starts at -81, advances 4 per update.
 // Scripted objections retain ACTA's approved bubble duration until their
 // independent animation/voice durations are verified.
-const interruptionProfile=Object.freeze({pressFrames:57,cameraFrames:30,boxPixels:81,boxStep:4,boxFrames:21,objectionFrames:60,objectionGap:4});
+const interruptionProfile=Object.freeze({pressFrames:57,cameraFrames:30,boxPixels:81,boxStep:4,boxFrames:21,objectionFrames:60,objectionGap:4,presentInitial:10,presentVoice:46,presentAfterCamera:20});
 function createInterruption(clock,host={}){
  const scope=Symbol("interruption");let phase="idle",serial=0;
  const mark=p=>{phase=p;host.trace?.(p,clock.frame());};
  const clear=()=>{serial++;clock.clearScope(scope);};
  function cancel(){clear();if(phase!=="idle"){phase="idle";host.cancel?.();}}
- function start(kind,done,{pressure=false,legacy=false}={}){
+ function start(kind,done,{pressure=false,presentation=false,legacy=false}={}){
   cancel();const token=serial,valid=()=>serial===token;
   mark("bubble");host.show?.(kind);
   if(!valid())return;
-  const frames=pressure?interruptionProfile.pressFrames:interruptionProfile.objectionFrames;
+  const frames=pressure?interruptionProfile.pressFrames:presentation&&!legacy?interruptionProfile.presentInitial+interruptionProfile.presentVoice:interruptionProfile.objectionFrames;
+  if(presentation&&!legacy)clock.setTimeout(()=>{if(valid()){mark("presentation-pulse");host.pulse?.();}},interruptionProfile.presentInitial*clock.step,scope);
   const hide=()=>{if(!valid())return;host.hide?.(kind);if(!valid())return;mark("bubble-hidden");
    const finish=()=>{if(!valid())return;mark("handoff");if(!valid())return;phase="idle";done();};
-   const gap=pressure?0:interruptionProfile.objectionGap;
+   const gap=pressure||presentation&&!legacy?0:interruptionProfile.objectionGap;
    if(gap)clock.setTimeout(finish,legacy?70:gap*clock.step,scope);else finish();
   };
   clock.setTimeout(hide,legacy?1000:frames*clock.step,scope);
