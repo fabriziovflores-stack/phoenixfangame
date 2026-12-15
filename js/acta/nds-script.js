@@ -39,7 +39,7 @@ function run(clock,bytes,handlers={},done=()=>{}){
   try{
    while(state.pc<instructions.length&&state.status==="running"){
     const i=instructions[state.pc++],a=i.args;
-    handlers.trace?.(i,clock.frame());
+    handlers.trace?.(i,clock.frame());if(state.status!=="running")return;
     if(i.name==="wait"){if(a[0]===0)continue;state.waitUntil=clock.frame()+a[0];clock.setTimeout(()=>{state.waitUntil=null;pump();},a[0]*clock.step,scope);return;}
     if(!dispatch(i,handlers,state))throw Error("Opcode sin ejecución: "+i.opcode);
    }
@@ -86,7 +86,7 @@ function createSectionRunner(clock,parsed,flowApi,host={},done=()=>{},opts={}){
     if(!live)return;
     if(delay>0){later(delay,pump);return;}
    }
-   if(live&&timer===null&&!notify)finish("error","Presupuesto de instrucciones agotado");
+   if(live&&timer===null&&!notify){const s=vm.stats();if(s.status==="complete"||s.status==="error")finish(s.status,s.error);else if(s.status!=="running"&&s.status!=="wait")notify=stats();else if(s.status==="wait")later(s.frames||1,()=>{if(vm.resume("elapsed",s.frames,s.ticket))pump();else finish("error","Espera obsoleta");});else finish("error","Presupuesto de instrucciones agotado");}
   }catch(e){if(live)finish("error",String(e));else throw e;}finally{pumping=false;}
   if(notify&&live)try{host.onInput?.(notify);}catch(e){if(live)finish("error",String(e));else throw e;}
  }
