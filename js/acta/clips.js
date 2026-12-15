@@ -11,39 +11,33 @@
 
 /* Justo: capas extraídas de la hoja idle del dueño, diciembre 2026.
    Mantener el cuerpo y la boca originales, incluso en los atlas de juicio y cerca.
-   Parpadeo V2: píxeles del párpado adaptados al sprite original. Respiración: desplazamiento de pecho,
+   Parpadeo V3: tres grados de cierre sobre el sprite original. Respiración: desplazamiento de pecho,
    reducido a 1–2 px para no mover la cabeza ni cambiar el anclaje.
    El parche anterior de 24×10 sustituía demasiado del rostro; esta revisión conserva el contorno. */
 (function(A){
  const hz=59.8261;
- // Párpados dibujados sobre coordenadas del sprite base, no un recorte rectangular
- // de otra ilustración. Mantener ceja, nariz, contorno y pelo del dibujo original.
- const half=[
-  [42,96,"#a87860","#b88870","#c09880","#b88870"],
-  [43,96,"#683830","#502820","#402020","#502820"],
-  [43,100,"#381818","#481810","#683830"],
-  [44,111,"#a87860","#482820"]
- ];
- const closed=[
-  [42,96,"#e0b098","#e8b8a0","#e0b098","#d8a080","#c08870","#b08068","#a87860","#906050"],
-  [43,95,"#785040","#482820","#482820","#583028","#906050","#d8a088","#d8a088","#b08068","#885040","#583028","#502820"],
-  [44,96,"#e8b898","#d8a088","#785040","#503028","#482820","#583028","#785040","#a87060","#e0b098","#f0c0a0"],
-  [45,99,"#e8b090","#e0a888","#e8b098","#e8b098","#f0c0a0","#f0c8a0"],
-  [43,111,"#b88868","#a07060"],
-  [44,111,"#785040","#482820","#301808"]
+ // V3: tres grados de cierre, comprobados sobre los píxeles de base.png.
+ // Los párpados ocupan exclusivamente la región del ojo. Sin tocar la ceja (y<=41),
+ // la nariz/contorno facial (x>=115), la mandíbula ni el cuerpo.
+ const eyeColors={s:"#f8c8a8",a:"#e8b098",b:"#d8a088",c:"#b88068",d:"#906050",e:"#683830",l:"#482820",k:"#281810"};
+ const lidMasks=[
+  [],
+  [[42,96,"bbaac"],[43,96,"dell"],[43,100,"e"],[44,111,"d"]],
+  [[42,96,"baaaabc"],[43,95,"ceeddcba"],[44,96,"acellled"],[45,100,"bca"],[43,111,"b"],[44,111,"el"]],
+  [[42,95,"cbaaabc"],[43,95,"ebaaabbbdee"],[44,96,"dleeellcaa"],[45,99,"bddeaab"],[43,111,"bc"],[44,111,"el"]]
  ];
  function paintLid(t,f,x,y){
-  const rows=f.idlePart===2?closed:half;
+  const rows=lidMasks[f.idlePart]||lidMasks[0];
   t.save();t.globalCompositeOperation="source-atop";
-  for(const [yy,xx,...colors] of rows)colors.forEach((color,i)=>{
-    const px=x(xx+i),py=y(yy);t.fillStyle=color;
+  for(const [yy,xx,colors] of rows)Array.from(colors).forEach((color,i)=>{
+    const px=x(xx+i),py=y(yy);t.fillStyle=eyeColors[color];
     t.fillRect(px,py,Math.max(1,x(xx+i+1)-px),Math.max(1,y(yy+1)-py));
   });
   t.restore();
  }
  const frame=(ticks,idlePart,breath=0)=>({key:"base",ticks,duration:ticks*1000/hz,idlePart,breath});
- const blink=[frame(4,1),frame(4,2),frame(4,3)];
- const frames=[frame(100,0),...blink,frame(100,0),frame(12,0,1),frame(20,0,2),frame(12,0,0),frame(21,0)];
+ const blink=[frame(2,1),frame(2,2),frame(3,3),frame(2,2),frame(2,1)];
+ const frames=[frame(100,0),...blink,frame(100,0),frame(12,0,1),frame(20,0,2),frame(12,0,0),frame(22,0)];
  A.registerClip("ines","idle:normal",{frames,loop:true});
  A.justoIdleFrames=frames;
  A.justoBlinkFrames=[frame(4,0),...blink,frame(4,0)];
