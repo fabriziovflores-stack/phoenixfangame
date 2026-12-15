@@ -622,7 +622,9 @@ const CMD = {
     checkpoint=pc-1; if(st.who==="jueza") musicaAuto("logica");          // la jueza pide deducir: suena «Lógica»
     const ask=()=>say({who:st.who,mood:st.mood,pose:st.pose,pos:st.pos,text:st.text}, ()=>{
       mode="choice"; $("next").classList.remove("on");
-      X={choice:st, pick:i=>{ const o=st.options[i]; if(o.then) play(o.then,done); else if(o.ok){ if(st.pickMusic!==undefined) music(st.pickMusic); play(st.ok||[],done); } else if(o.pierde){ SFX.whoops(); play(o.w||[], perder); } else { SFX.whoops(); play(o.w||[],ask); } }};   // pierde:true = respuesta final equivocada: se pierde el juicio
+      const owner={choice:st}; X=owner;
+      const route=ACTA.ndsFlow.input(st.options,()=>X===owner&&mode==="choice"&&!busy,o=>{ if(o.then) play(o.then,done); else if(o.ok){ if(st.pickMusic!==undefined) music(st.pickMusic); play(st.ok||[],done); } else if(o.pierde){ SFX.whoops(); play(o.w||[], perder); } else { SFX.whoops(); play(o.w||[],ask); } });
+      owner.pick=i=>route.pick(i);   // pierde:true = respuesta final equivocada: se pierde el juicio
       renderControls();
     });
     ask();
@@ -978,22 +980,22 @@ function objectQuestion(){
 }
 function move(d){
   if(!crossReady()){if(d>0)advanceCrossText();return;}
-  if(d<0 && X.idx===0) return;
+  const destination=ACTA.ndsFlow.moveIndex(X.idx,X.list.length,d);if(!destination)return;
   SFX.ok&&SFX.ok();                        // como en la consola: no se retrocede antes de la primera declaración
-  if(d>0 && X.idx===X.list.length-1){
-    X.idx=0; X.loops=(X.loops||0)+1;
+  if(destination.wrapped){
+    X.idx=destination.index; X.loops=(X.loops||0)+1;
     if(!X.hinted && X.def.loopHint && X.loops>=(X.def.hintLoops||1)){ X.hinted=true;
       const h=X.def.loopHint.filter(l=>!(l.ifHidden && X.list.find(x=>x.id===l.ifHidden)));   // ifHidden: solo si esa declaración sigue oculta
       const fin=()=>{ const done=X.done; X=null; done(); };   // endsAfterLoop: testimonio sin contradicción, termina al completar la vuelta
       const todas=X.list.length>=X.def.statements.length;      // endsAfterLoop solo cuando ya salieron las declaraciones ocultas
       if(h.length){ play(h, X.def.endsAfterLoop&&todas ? fin : showStatement); return; } }
     if(X.def.endsAfterLoop && X.list.length>=X.def.statements.length){ const done=X.done; X=null; return done(); }
-  } else X.idx=(X.idx+d+X.list.length)%X.list.length;
+  } else X.idx=destination.index;
   showStatement();
 }
 function press(){
   if(!crossReady())return;
-  const s=X.list[X.idx];
+  const owner=X, s=owner.list[owner.idx];
   if(X.def.pressOnce){                                   // testimonio donde repetir una pregunta cuesta credibilidad
     X.presionadas=X.presionadas||new Set();
     if(X.presionadas.has(s.id)){ SFX.whoops(); return play(X.def.pressOnceLines||[
@@ -1007,7 +1009,7 @@ function press(){
   const pool=(typeof FISCAL_PRESS!=="undefined" && FISCAL_PRESS) || null;
   const extra = s.fiscal || (pool && pool.length ? pool[(G.fp=(G.fp||0)+1) % pool.length] : null);
   if(extra && X.def.fiscal!==false) lines=lines.concat(extra);
-  play(lines, ()=>{
+  play(lines, ACTA.ndsFlow.guarded(owner,()=>X,()=>{
     if(G.health<=0) return gameOver();                    // una presión castigada puede dejar sin credibilidad
     const nuevasA=[].concat(s.adds||[]).filter(a=>!X.list.find(x=>x.id===a)).map(a=>X.def.statements.find(x=>x.id===a)).filter(Boolean);   // `adds` = id o lista de ids
     if(nuevasA.length){
@@ -1015,7 +1017,7 @@ function press(){
       SFX.ding();
       play([{who:null,text:nuevasA.length>1?"Se agregaron nuevas declaraciones al testimonio.":"Se agregó una nueva declaración al testimonio."}], showStatement);
     } else showStatement();
-  });
+  }));
 }
 /* Mientras suena una de estas, Objection! y Logic and Trick no la interrumpen (pauta del dueño: «si suena Cornered, no hay que detenerla») */
 const MUSICA_TENSA=["persecucion","verdad","variacion"];
@@ -1060,11 +1062,11 @@ function presentItem(id){
     X.resueltas=X.resueltas||new Set();
     if(X.resueltas.has(s.id)) return play([{who:"ines",mood:"think",text:"(Eso ya quedó demostrado. Hay que seguir.)"}], showStatement);
     X.resueltas.add(s.id); const cx=X;
-    return play(conMusica(sacudeTestigo(s.contraLines),"objecion"), ()=>{ X=cx;
+    return play(conMusica(sacudeTestigo(s.contraLines),"objecion"), ACTA.ndsFlow.guarded(cx,()=>X,()=>{
       const nuevas=(s.revela||[]).map(n=>cx.def.statements.find(z=>z.id===n)).filter(z=>z && !cx.list.includes(z));
       nuevas.forEach(z=>cx.list.push(z));
       if(nuevas.length){ cx.idx=cx.list.indexOf(nuevas[0]); SFX.ding(); play([{who:null,text:"El testimonio continúa.",music:cx.def.music||"interrogatorio"}], showStatement); }   // vuelve la canción del testimonio
-      else showStatement(); });
+      else showStatement(); }));
   }
   if(s.contra && [].concat(s.contra).includes(id)){ const done=X.done; X=null; play(conMusica(sacudeTestigo((s.contraPor&&s.contraPor[id])||s.contraLines),"objecion"), done); }   // `contraPor:{id:líneas}` = explicación propia de cada prueba correcta   // contradicción acertada: suena «Objeción»
   else if(s.early && [].concat(s.early.ids).includes(id)) play(s.early.lines, showStatement);
@@ -1188,7 +1190,7 @@ function renderControls(){
   } else if(mode==="reason"){
     OBJ_REASONS.forEach((o,i)=>add(o.t,"opt",()=>X.pick&&X.pick(i)));
   } else if(mode==="choice"){
-    X.choice.options.forEach((o,i)=>add(o.t,"opt",()=>X.pick(i)));
+    const owner=X;owner.choice.options.forEach((o,i)=>add(o.t,"opt",()=>{if(X===owner)owner.pick(i);}));
   } else if(mode==="present"){
     add("📁 Abrir expediente<br>para presentar","obj wide",()=>openRecord(X.prompt.tab, X.prompt.prompt));
   } else if(typeof invControls==="function" && invControls(mode,add,row)){
