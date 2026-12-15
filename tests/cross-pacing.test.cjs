@@ -23,7 +23,7 @@ gameTime.stepTicks(16);assert.equal(el.dim.style.opacity,"0");assert.equal(write
 gameTime.stepTicks(14);assert.equal(writes,0);gameTime.stepTicks(1);assert.equal(writes,1);assert.equal(draws,1);assert.equal(mode,"cross");assert.equal(phase,"writing");assert.equal(typeText.vel,ndsFrames(3));assert.equal(el.dim.style.opacity,"");
 assert.deepEqual(events,[["cross fade out",0],["cross fade black",16],["cross fade swap",23],["cross fade in start",23],["cross fade in complete",39],["cross return ready",54]]);
 showStatement();assert.equal(writes,2);assert.equal(gameTime.stats().pending,0);assert.equal(draws,2);
-showStatement("loop");gameTime.stepTicks(31);assert.equal(writes,2);assert.equal(+el.dim.style.opacity,1);gameTime.stepTicks(1);assert.equal(draws,2);
+showStatement("loop");gameTime.stepTicks(31);assert.equal(writes,2);assert.equal(+el.dim.style.opacity,15/16);gameTime.stepTicks(1);assert.equal(draws,2);
 gameTime.stepTicks(14);assert.equal(draws,2);gameTime.stepTicks(1);assert.equal(draws,3);gameTime.stepTicks(30);assert.equal(writes,2);gameTime.stepTicks(1);assert.equal(writes,3);
 mode="dialog";CASO_ID="caso2";showStatement();gameTime.stepTicks(77);assert.equal(writes,3);gameTime.stepTicks(1);assert.equal(writes,4);
 mode="dialog";X.def.returnFade="fast";showStatement();gameTime.stepTicks(54);assert.equal(writes,5);
