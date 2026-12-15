@@ -1240,23 +1240,48 @@ let recTab="pruebas";
 let REC={};
 function recItems(){ return recTab==="pruebas" ? EVIDENCE : PROFILES.filter(p=>!p.hidden||G.met[p.id]); }
 function recPic(it){ return EVIMG[it.id]?`<img src="${EVIMG[it.id]}">`:(it.icon?`<span class="emo">${it.icon}</span>`:miniFace(it.who)); }
-let recordPhase="closed",recordTimer=null,recordEpoch=0,recordSelection={pruebas:null,perfiles:null};
+let recordPhase="closed",recordSelection={pruebas:null,perfiles:null},recordOwner=null;
+const recordProcess=ACTA.ndsFlow.createRecordSession(gameTime,p=>{recordPhase=p;$("modal").dataset.phase=p;marcaRitmo("record "+p);});
 function recordIndex(){return Math.max(0,recItems().findIndex(x=>x.id===recordSelection[recTab]));}
 function rememberRecord(){const it=recItems()[REC.sel];if(it)recordSelection[recTab]=it.id;}
-function resetRecordHUD(){recordEpoch++;gameTime.clearTimeout(recordTimer);recordTimer=null;recordPhase="closed";recordSelection={pruebas:null,perfiles:null};const m=$("modal");m.classList.remove("recordEnter","recordExit");m.style.display="none";$("verPrueba").style.display="none";}
+function recordCurrent(){return !!recordOwner&&recordOwner.game===G&&recordOwner.mode===mode&&recordOwner.cross===X&&recordOwner.pc===pc;}
+function recordUsable(){return recordPhase==="open"&&recordCurrent()&&$("verPrueba").style.display!=="flex";}
+function recordCanPresent(){return recordCurrent()&&recordOwner.canPresent;}
+function resetRecordHUD(){recordProcess.reset();recordOwner=null;REC={};recTab="pruebas";recordSelection={pruebas:null,perfiles:null};const m=$("modal");m.classList.remove("recordEnter","recordExit");$("mbox").classList.remove("recFromLeft","recFromRight");m.style.display="none";$("verPrueba").style.display="none";}
 function openRecord(tab,prompt){
-  if(busy||evAcquire||recordPhase!=="closed")return;
-  typeText.pause?.();recTab=tab||recTab;REC={prompt,sel:recordIndex(),view:"grid",anim:""};
-  SFX.ok&&SFX.ok();const m=$("modal"),epoch=++recordEpoch;recordPhase="opening";
-  $("mbox").classList.remove("recFromLeft","recFromRight");renderRecord();m.style.display="flex";m.classList.remove("recordExit","recordEnter");void m.offsetWidth;m.classList.add("recordEnter");
-  recordTimer=gameTime.setTimeout(()=>{if(epoch!==recordEpoch)return;recordPhase="open";m.classList.remove("recordEnter");},ndsFrames(12));
+ if(busy||evAcquire||recordPhase!=="closed")return;
+ const owner={game:G,mode,cross:X,pc,canPresent:(mode==="cross"&&crossReady())||["present","invpresent","silpresent"].includes(mode)};
+ recordProcess.open(owner,()=>{
+  recordOwner=owner;typeText.pause?.();recTab=["pruebas","perfiles"].includes(tab)?tab:recTab;REC={prompt,sel:recordIndex(),view:"grid",anim:""};
+  SFX.ok&&SFX.ok();const m=$("modal");$("mbox").classList.remove("recFromLeft","recFromRight");renderRecord();m.style.display="flex";m.classList.remove("recordExit","recordEnter");void m.offsetWidth;m.classList.add("recordEnter");
+ },()=>{$("modal").classList.remove("recordEnter");});
 }
 function recordChange(change,direction="desdeDer"){
-  if(recordPhase!=="open")return;rememberRecord();change();renderRecord();const box=$("mbox");box.classList.remove("recFromLeft","recFromRight");void box.offsetWidth;box.classList.add(direction==="desdeIzq"?"recFromLeft":"recFromRight");
+ if(!recordUsable())return false;
+ return recordProcess.change(()=>{rememberRecord();change();rememberRecord();renderRecord();const box=$("mbox");box.classList.remove("recFromLeft","recFromRight");void box.offsetWidth;box.classList.add(direction==="desdeIzq"?"recFromLeft":"recFromRight");},()=>{$("mbox").classList.remove("recFromLeft","recFromRight");});
+}
+function recordSelect(i){
+ if(!recordUsable()||!Number.isInteger(i)||!recItems()[i])return false;
+ if(i===REC.sel)return recordChange(()=>{REC.view="det";});
+ REC.sel=i;rememberRecord();renderRecord();return true;
+}
+function recordMove(action){
+ if(!recordUsable())return false;
+ const n=recItems().length;if(n<2)return false;
+ const next=ACTA.ndsFlow.recordNavigate(REC.sel,n,action,REC.view==="det");if(next===REC.sel)return false;
+ const flip=REC.view==="det"||Math.floor(next/8)!==Math.floor(REC.sel/8);
+ if(flip)return recordChange(()=>{REC.sel=next;SFX.hoja&&SFX.hoja();},action==="left"||action==="up"||action==="pagePrev"?"desdeIzq":"desdeDer");
+ REC.sel=next;rememberRecord();SFX.ok&&SFX.ok();renderRecord();return true;
+}
+function recordConfirm(){
+ if(!recordUsable()||!recordCanPresent())return false;
+ const it=recItems()[REC.sel];if(!it)return false;
+ const id=it.id;marcaRitmo("record confirm");
+ return closeRecord(()=>presentItem(id),true);
 }
 function renderRecord(){
   const items=recItems(), n=items.length, per=8;
-  const canPresent = (mode==="cross"&&crossPhase==="ready")||["present","invpresent","silpresent"].includes(mode);
+  const canPresent = recordCanPresent();
   REC.sel=Math.max(0,Math.min(REC.sel,n-1)); const it=items[REC.sel]; const page=Math.floor(REC.sel/per), pages=Math.max(1,Math.ceil(n/per));
   const head=`<div id="rhead"><div class="tabs"><button data-t="pruebas" class="${recTab==="pruebas"?"on":""}">Pruebas</button><button data-t="perfiles" class="${recTab==="perfiles"?"on":""}">Perfiles</button></div>${canPresent&&it?`<button class="obj" id="mact">¡Presentar!</button>`:""}</div>`
     +(REC.prompt?`<div id="mprompt">${REC.prompt}</div>`:"");
@@ -1279,13 +1304,13 @@ function renderRecord(){
   $("mbox").innerHTML=head+body+`<div class="row">${volver}</div>`;
   REC.anim="";
   $("mbox").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ if(recTab===b.dataset.t)return;recordChange(()=>{recTab=b.dataset.t;REC.sel=recordIndex();REC.view="grid";SFX.pestana&&SFX.pestana();},b.dataset.t==="pruebas"?"desdeIzq":"desdeDer"); });
-  $("mbox").querySelectorAll(".rcell[data-i]").forEach(c=>c.onclick=()=>{ if(recordPhase!=="open")return;const i=+c.dataset.i;SFX.ok&&SFX.ok();if(i===REC.sel)recordChange(()=>{REC.view="det";});else{REC.sel=i;rememberRecord();renderRecord();} });
-  $("mbox").querySelectorAll(".rarrow").forEach(bt=>bt.onclick=()=>{ if(recordPhase!=="open")return;const d=+bt.dataset.d;SFX.hoja&&SFX.hoja();recordChange(()=>{if(REC.view==="grid")REC.sel=((Math.floor(REC.sel/per)+d+pages)%pages)*per;else REC.sel=(REC.sel+d+n)%n;},d>0?"desdeDer":"desdeIzq");rememberRecord(); });
-  const v=$("mver"); if(v)v.onclick=()=>{if(recordPhase==="open")verPrueba(it.ver);};
+  $("mbox").querySelectorAll(".rcell[data-i]").forEach(c=>c.onclick=()=>{ if(!recordUsable())return;SFX.ok&&SFX.ok();recordSelect(+c.dataset.i); });
+  $("mbox").querySelectorAll(".rarrow").forEach(bt=>bt.onclick=()=>{ recordMove(+bt.dataset.d>0?"pageNext":"pagePrev"); });
+  const v=$("mver"); if(v)v.onclick=()=>{if(recordUsable())verPrueba(it.ver);};
   const bk=$("mback"); if(bk)bk.onclick=()=>recordChange(()=>{REC.view="grid";},"desdeIzq");
   const c=$("mclose"); if(c)c.onclick=()=>closeRecord(()=>{if(mode==="invpresent")invMenu();});
   const q=$("mquit"); if(q)q.onclick=()=>closeRecord(()=>play([{who:"ines",mood:"sweat",text:"(Mejor vuelvo cuando tenga cómo hacerlo hablar.)"}],invMenu),true);
-  const a=$("mact");if(a)a.onclick=()=>{if(it&&recordPhase==="open")closeRecord(()=>presentItem(it.id),true);};
+  const a=$("mact");if(a)a.onclick=()=>recordConfirm();
 }
 /* ver una prueba en grande en la pantalla de arriba (tocar para cerrar) */
 function senalar(){}
@@ -1302,10 +1327,13 @@ function verPrueba(src, i=0){ const L=[].concat(src), n=L.length, s=hdSrc(L[i]);
 }
 function miniFace(who){ if(ART[who]) return `<img src="${ART[who].face}" style="height:9cqw;image-rendering:pixelated">`; return sprite(who,"normal",null,0,0).replace('viewBox="0 0 256 192"','viewBox="96 2 64 72" shape-rendering="crispEdges"'); }
 function closeRecord(done,present=false){
-  if(recordPhase!=="open")return;rememberRecord();const m=$("modal"),epoch=++recordEpoch;
-  recordPhase="closing";$("verPrueba").style.display="none";m.classList.remove("recordEnter");m.classList.add("recordExit");
+ if(!recordUsable())return false;
+ const owner=recordOwner;
+ return recordProcess.close(()=>{rememberRecord();const m=$("modal");$("verPrueba").style.display="none";m.classList.remove("recordEnter");m.classList.add("recordExit");
   if(!present)SFX.atras&&SFX.atras();else SFX.ok&&SFX.ok();
-  recordTimer=gameTime.setTimeout(()=>{if(epoch!==recordEpoch)return;m.style.display="none";m.classList.remove("recordExit");recordPhase="closed";if(!present)typeText.resume?.();else cancelarTexto();done?.();},ndsFrames(10));
+ },()=>{const valid=recordOwner===owner&&recordCurrent(),m=$("modal");m.style.display="none";m.classList.remove("recordExit");recordOwner=null;
+  if(!valid)return;if(!present)typeText.resume?.();else cancelarTexto();done?.();
+ });
 }
 
 /* botones */
@@ -1769,7 +1797,17 @@ $("box").onclick=()=>{if(recordPhase!=="closed")return;if(mode==="dialog"){ verd
 $("recBtn").onclick=()=>{ if(busy) return; if(mode==="cross") openRecord("pruebas"); else if(mode==="present") openRecord(X.prompt.tab,X.prompt.prompt); else openRecord(); };
 $("muteBtn").onclick=()=>{ muted=!muted; if(master) master.gain.value=muted?0:.8; musicEls.forEach(m=>m.muted=muted);preparedSFX.forEach(m=>m.muted=muted); $("muteBtn").textContent=muted?"🔇":"🔊"; };
 document.addEventListener("keydown",e=>{
-  if(recordPhase!=="closed"){if(e.key==="Escape"&&mode!=="present"&&mode!=="silpresent")closeRecord(()=>{if(mode==="invpresent")invMenu();});return;}
+  if(recordPhase!=="closed"){
+   if(["Escape","Enter"," ","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Tab","p","P"].includes(e.key))e.preventDefault();
+   if(e.key==="Escape"&&$("verPrueba").style.display==="flex"){$("verPrueba").style.display="none";return;}
+   if(!recordUsable())return;
+   if(e.key==="Escape"){if(REC.view==="det")recordChange(()=>{REC.view="grid";},"desdeIzq");else if(mode!=="present"&&mode!=="silpresent")closeRecord(()=>{if(mode==="invpresent")invMenu();});}
+   else if(e.key.startsWith("Arrow"))recordMove(e.key.slice(5).toLowerCase());
+   else if(e.key==="Enter"||e.key===" "){if(REC.view==="grid")recordSelect(REC.sel);else if(recordCanPresent())recordConfirm();}
+   else if(e.key==="p"||e.key==="P")recordConfirm();
+   else if(e.key==="Tab")recordChange(()=>{recTab=recTab==="pruebas"?"perfiles":"pruebas";REC.sel=recordIndex();REC.view="grid";SFX.pestana&&SFX.pestana();},recTab==="pruebas"?"desdeDer":"desdeIzq");
+   return;
+  }
   if(e.key===" "||e.key==="Enter"){e.preventDefault();if(mode==="cross"&&crossReady())move(1);else $("box").onclick();}
   if(mode==="cross"){ if(e.key==="ArrowLeft") move(-1); if(e.key==="ArrowRight") move(1); }
 });
