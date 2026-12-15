@@ -2,6 +2,7 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const read=p=>fs.readFileSync(path.join(__dirname,"..",p),"utf8"),root={ACTA:{}};
 const A=new Function("globalThis","ACTA",read("js/acta/frame-clock.js")+"\nreturn globalThis.ACTA;")(root,root.ACTA);
+new Function("ACTA",read("js/acta/nds-script.js"))(A);
 const make=()=>A.createFrameClock();
 {
  const c=make(),e=[];
@@ -47,13 +48,13 @@ const engine=read("js/engine.js"),cut=(a,b)=>{const i=engine.indexOf(a),j=engine
  c.requestAnimationFrame(frame);c.stepTicks(30);assert.deepEqual(a,Array.from({length:30},(_,i)=>i+1));
 }
 {
- const c=make();const result=new Function("gameTime",`
+ const c=make();const result=new Function("gameTime","ACTA",`
  let typing=false,tTimer=null,canTalk=true,seqOn=false,cur=null,done=0;
  const location={search:""},el={style:{},innerHTML:"",classList:{add(){},remove(){}},appendChild(){}},$=()=>el,document={createElement:()=>({textContent:""})};
  const partirFrase=()=>null,esc=s=>s,renderSprite=()=>{},setSpeech=()=>{},shake=()=>{},flash=()=>{},anim=()=>{};
  let EV_PEND=null;const SFX={blip(){},type(){}},evidenceCue=()=>{},muestraEvPend=()=>{};
  `+cut("const NDS_HZ=","let G={},")+cut("const CODE_RE=","/* Si una frase")+cut("function typeText(","function esc(")+`
  typeText.vel=35;typeText("A".repeat(100),"",700,()=>done++);gameTime.stepTicks(209);const before=done;gameTime.stepTicks(1);return {before,done,frame:gameTime.frame()};
- `)(c);assert.deepEqual(result,{before:0,done:1,frame:210});
+ `)(c,A);assert.deepEqual(result,{before:0,done:1,frame:210});
 }
 console.log("OK: reloj NDS real, orden, fase de intervalos, cancelación, 30/60/120/144 Hz, pausa, límites de recuperación, clips, texto sin deriva.");
