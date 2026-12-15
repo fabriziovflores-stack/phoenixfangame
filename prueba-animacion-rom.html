@@ -1,9 +1,9 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ACTA CERO | Laboratorio ROM</title>
 <style>body{margin:0;background:#111a29;color:#efe6d5;font:15px system-ui}main{max-width:980px;margin:auto;padding:20px}h1{font-size:21px;margin:0 0 6px;color:#f1d9a1}p{line-height:1.45;color:#c1c7ce}section{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}article{background:#1d2b40;border:1px solid #4c5969;padding:13px;border-radius:8px}canvas{width:100%;aspect-ratio:4/3;image-rendering:pixelated;background:#253447;display:block;border:2px solid #ad915a;box-sizing:border-box}button,select{background:#2e4562;border:1px solid #b19d77;color:#fff;padding:10px;border-radius:5px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#d6b77c;color:#142236}button:disabled{opacity:.4;cursor:default}.buttons{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.label{color:#d5be8e;font-size:12px;letter-spacing:1px}#timeline{display:flex;height:26px;gap:2px;align-items:stretch}#timeline span{background:#48617a;min-width:3px}#timeline span.on{background:#edc776}#caption{min-height:42px;color:#eee}#error{color:#ffb9a4}#parts{width:100%;aspect-ratio:4/3}#data{font:13px monospace;overflow-wrap:anywhere;color:#dcccae}small{color:#bcc7d3} @media(max-width:680px){section{grid-template-columns:1fr}}</style>
 <main><h1>ACTA CERO · Animaciones por fotogramas</h1><p>Laboratorio independiente de la ROM europea. Solo utiliza dibujos propios del proyecto. El patrón temporal de reposo se obtiene de una tabla de la ROM; la asignación a personajes de ACTA es una adaptación.</p>
-<section><article><label class="label" for="who">PERSONAJE</label> <select id="who"><option value="testigo">Llavín</option><option value="ines" selected>Justo Valdivia</option><option value="tito">Don Tito</option></select><div style="margin-top:12px"><canvas id="scene" width="256" height="192"></canvas></div><div class="buttons"><button data-mode="idle">Reposo</button><button data-mode="talk">Habla</button><button data-mode="blink">Parpadeo</button><button data-mode="gesture">Gesto</button><button data-mode="breakdown">Quiebre</button><button id="pause">Pausar</button><button id="prevFrame" title="Cuadro anterior">◀ Cuadro</button><button id="nextFrame" title="Cuadro siguiente">Cuadro ▶</button></div><div id="caption"></div><small id="status"></small><p id="error" role="alert"></p></article>
+<section><article><label class="label" for="who">PERSONAJE</label> <select id="who"><option value="testigo">Llavín</option><option value="ines" selected>Justo Valdivia</option><option value="tito">Don Tito</option></select><div style="margin-top:12px"><canvas id="scene" width="256" height="192"></canvas></div><div class="buttons"><button data-mode="idle">Reposo</button><button data-mode="talk">Habla</button><button data-mode="blink">Parpadeo</button><button data-mode="gesture">Gesto</button><button data-mode="breakdown">Quiebre</button><button id="pause">Pausar</button><select id="speed" aria-label="Velocidad de animación"><option value="1">Velocidad real</option><option value="0.25">Cámara lenta ×0,25</option></select><button id="prevFrame" title="Cuadro anterior">◀ Cuadro</button><button id="nextFrame" title="Cuadro siguiente">Cuadro ▶</button></div><div id="caption"></div><small id="status"></small><p id="error" role="alert"></p></article>
 <article><div class="label">LÍNEA DE TIEMPO · TICKS NDS</div><p id="data"></p><div id="timeline"></div><p id="readout"></p><div class="label" id="inspectTitle">INSPECCIÓN DEL ROSTRO</div><p id="inspectHelp">Ampliación del fotograma actual. Usa los botones de cuadro para revisar el párpado sin que avance la animación.</p><canvas id="parts" width="256" height="192"></canvas><p id="diff"></p></article></section><p><small>Reloj de referencia: 59,826 ticks/s. La tabla 0 de la ROM contiene 100,4,4,4,100,3,3,3,100 y un marcador 255 que no se cuenta como duración. No se ha identificado el personaje original ni confirmado que cada tick equivalga a un VBlank. Los tiempos de habla, gestos y quiebres de esta prueba son ajustes propios. Sin cambios al juego principal.</small></p></main>
-<script src="assets/juicio/atlas.js?v=223"></script><script src="js/acta/core.js?v=223"></script><script src="js/acta/animation.js?v=anim1"></script><script src="js/acta/clips.js?v=justoidle2"></script><script>
+<script src="assets/juicio/atlas.js?v=223"></script><script src="js/acta/core.js?v=223"></script><script src="js/acta/animation.js?v=anim1"></script><script src="js/acta/clips.js?v=justoidle3"></script><script>
 "use strict";
 const $=x=>document.getElementById(x),HZ=59.8261;
 const F=(key,t)=>({key,t});
@@ -16,7 +16,7 @@ const chars={
 function makeClip(w,mode){
  const c=chars[w],base=F("base",1);
  if(w==="ines"&&mode==="idle")return {loop:true,frames:ACTA.justoIdleFrames.map(f=>({...f,t:f.ticks}))};
- if(w==="ines"&&mode==="blink")return {loop:false,frames:ACTA.justoBlinkFrames.map(f=>({...f,t:f.ticks}))};
+ if(w==="ines"&&mode==="blink")return {loop:true,frames:[...ACTA.justoBlinkFrames.map(f=>({...f,t:f.ticks})),F("base",65)]};
  if(mode==="idle")return {loop:true,frames:c.blink?idlePattern.map((t,i)=>F([1,2,3,5,6,7].includes(i)?c.blink:"base",t)):[F("base",100)]};
  if(mode==="talk")return {loop:true,frames:[F("talk",5),F("base",3),F("talk",4),F("base",6)]};
  if(mode==="blink"&&c.blink)return {loop:false,frames:[F("base",4),F(c.blink,7),F("base",4)]};
@@ -48,12 +48,12 @@ function trialFrame(w,k){
 }
 function inspect(frame,view){
  const c=$("parts").getContext("2d");c.clearRect(0,0,256,192);c.imageSmoothingEnabled=false;
- if(who==="ines"){const x=view==="juicio"?100:85,y=view==="juicio"?42:33,w=48,h=36;c.drawImage(frame,x,y,w,h,0,0,256,192);$("diff").textContent="Justo · ampliación ×5,3 · "+(clip.frames[last]?.idlePart===2?"ojos cerrados":clip.frames[last]?.idlePart?"párpado a medio cerrar":"ojo original / reposo");}
+ if(who==="ines"){const x=view==="juicio"?100:85,y=view==="juicio"?42:33,w=48,h=36;c.drawImage(frame,x,y,w,h,0,0,256,192);$("diff").textContent="Justo · ampliación ×5,3 · "+(clip.frames[last]?.idlePart===3?"ojos cerrados":clip.frames[last]?.idlePart===2?"párpado casi cerrado":clip.frames[last]?.idlePart===1?"inicio del cierre":"ojo original / reposo");}
  else{c.drawImage(frame,0,0);$("diff").textContent="Fotograma actual, sin comparación de píxeles.";}
 }
-let who="ines",mode="idle",clip=makeClip(who,mode),started=performance.now(),pausedAt=null,last=null,generation=0;
-function begin(m){mode=m;clip=makeClip(who,m);started=performance.now();pausedAt=null;last=null;$("pause").textContent="Pausar";$("caption").textContent={idle:who==="ines"?"Justo V2: párpados ajustados al rostro original y encuadre del juicio.":chars[who].blink?"Reposo con patrón de la ROM adaptado a dos estados de ojos.":"Reposo: no hay un parpadeo compatible registrado.",talk:"Hay algo que no encaja en este testimonio.",blink:"Prueba del parpadeo; usa los botones de cuadro para inspeccionarlo.",gesture:"Animación de entrada y salida de pose.",breakdown:"Secuencia completa; conserva el último cuadro."}[m];
- $("data").textContent=clip.frames.map(f=>f.t).join(" · ");$("timeline").replaceChildren(...clip.frames.map(f=>{const e=document.createElement("span");e.style.flexGrow=f.t;e.title=f.key+" · "+f.t+" ticks";return e;}));
+let who="ines",mode="idle",clip=makeClip(who,mode),started=performance.now(),pausedAt=null,last=null,generation=0,speed=1;
+function begin(m){mode=m;clip=makeClip(who,m);started=performance.now();pausedAt=null;last=null;$("pause").textContent="Pausar";$("caption").textContent={idle:who==="ines"?"Justo V3: cierre progresivo de tres grados, sin modificar cejas ni contorno.":chars[who].blink?"Reposo con patrón de la ROM adaptado a dos estados de ojos.":"Reposo: no hay un parpadeo compatible registrado.",talk:"Hay algo que no encaja en este testimonio.",blink:"Parpadeo repetido. Usa cámara lenta o los botones de cuadro para inspeccionarlo.",gesture:"Animación de entrada y salida de pose.",breakdown:"Secuencia completa; conserva el último cuadro."}[m];
+ $("data").textContent=clip.frames.map(f=>f.t).join(" · ");$("timeline").replaceChildren(...clip.frames.map(f=>{const e=document.createElement("span");e.style.flexGrow=f.t;e.title=(f.idlePart?"Párpado "+f.idlePart:f.key)+" · "+f.t+" ticks";return e;}));
  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===m)));
 }
 function compare(){$("inspectTitle").textContent=who==="ines"?"INSPECCIÓN DEL OJO · ×5,3":"FOTOGRAMA ACTUAL";$("inspectHelp").textContent="Usa ◀ Cuadro y Cuadro ▶ para detener la animación y revisar cada pose.";}
@@ -62,13 +62,14 @@ function change(){who=$("who").value;$("error").textContent="";const c=chars[who
  compare();begin("idle");}
 $("who").onchange=change;document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>begin(b.dataset.mode));$("pause").onclick=()=>{if(pausedAt===null){pausedAt=performance.now();$("pause").textContent="Continuar";}else{started+=performance.now()-pausedAt;pausedAt=null;$("pause").textContent="Pausar";}};
 function stepFrame(delta){
- const now=pausedAt??performance.now(),t=Math.max(0,Math.floor((now-started)*HZ/1000)),s=sample(clip,t),n=(s.index+delta+clip.frames.length)%clip.frames.length;
+ const now=pausedAt??performance.now(),t=Math.max(0,Math.floor((now-started)*HZ*speed/1000)),s=sample(clip,t),n=(s.index+delta+clip.frames.length)%clip.frames.length;
  const offset=clip.frames.slice(0,n).reduce((sum,f)=>sum+f.t,0);
- pausedAt=performance.now();started=pausedAt-(offset+.1)*1000/HZ;$("pause").textContent="Continuar";
+ pausedAt=performance.now();started=pausedAt-(offset+.1)*1000/(HZ*speed);$("pause").textContent="Continuar";
 }
+$("speed").onchange=()=>{const now=pausedAt??performance.now(),elapsed=(now-started)*speed;speed=Number($("speed").value)||1;started=now-elapsed/speed;};
 $("prevFrame").onclick=()=>stepFrame(-1);$("nextFrame").onclick=()=>stepFrame(1);
 function tick(now){
- const t=Math.max(0,Math.floor(((pausedAt??now)-started)*HZ/1000)),s=sample(clip,t);
+ const t=Math.max(0,Math.floor(((pausedAt??now)-started)*HZ*speed/1000)),s=sample(clip,t);
  if(s.ended&&!clip.hold){begin("idle");requestAnimationFrame(tick);return;}
  const c=$("scene").getContext("2d"),fc=frameCanvas.getContext("2d");const bg=img("assets/fondos/"+chars[who].bg+".png"),desk=img("assets/muebles/"+chars[who].bg+".png"),spr=trialFrame(who,s.frame.key)||trialFrame(who,"base");
  c.clearRect(0,0,256,192);draw(c,bg);fc.clearRect(0,0,256,192);
