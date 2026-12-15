@@ -45,6 +45,27 @@ function returnIndex(list,index,rule,preferNext=false){
  if(rule&&typeof rule.statement==="string"){const target=list.findIndex(s=>s.id===rule.statement);if(target>=0)return target;}
  throw Error("Destino de presión inválido");
 }
+// Independent ACTA evidence resolver. Mirrors the original's ordered lookup
+// (section, item, required flag) without importing commercial table entries.
+// ACTA's authored tutorial and partial contradictions remain explicit routes.
+function presentationRoutes(def){
+ if(!def||!Array.isArray(def.statements))throw Error("Testimonio inválido");
+ const rows=[];
+ for(const s of def.statements){
+  for(const id of [].concat(s.contra||[]))rows.push({statement:s.id,evidence:id,requires:s.requiere||null,kind:s.sigue?"partial":"correct",source:s});
+  for(const id of [].concat(s.early?.ids||[]))rows.push({statement:s.id,evidence:id,kind:"early",source:s});
+  for(const id of [].concat(s.trampa?.ids||[]))rows.push({statement:s.id,evidence:id,kind:"trap",source:s});
+ }
+ return rows;
+}
+function resolvePresentation(cross,id,tutorialUsed){
+ const statement=cross?.list?.[cross.idx];if(!statement)throw Error("Declaración activa inválida");
+ const row=presentationRoutes(cross.def).find(r=>r.statement===statement.id&&r.evidence===id);
+ if(!row)return {kind:cross.def.firstWrong&&!tutorialUsed?"tutorial":"wrong",statement};
+ if(row.requires&&!cross.resueltas?.has(row.requires))return {kind:"blocked",statement};
+ if(row.kind==="partial"&&cross.resueltas?.has(statement.id))return {kind:"resolved",statement};
+ return {kind:row.kind,statement};
+}
 function guarded(owner,current,fn){
  let used=false;return (...args)=>{if(used||current()!==owner)return false;used=true;fn(...args);return true;};
 }
@@ -110,6 +131,6 @@ function createFlow(parsed,host={}){
  }
  return {start(s=0){enter(ordinary(s));},step,resume,stats:snapshot,cancel(){state.status="cancelled";pending=null;press=null;ticket++;}};
 }
-const api=Object.freeze({graph,input,moveIndex,returnIndex,guarded,createFlow});
+const api=Object.freeze({graph,input,moveIndex,returnIndex,presentationRoutes,resolvePresentation,guarded,createFlow});
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.ACTA.ndsFlow=api;
 })(globalThis);
