@@ -82,7 +82,25 @@ const escEv=["fotochayo","autopsia","escena","plano","cinturon","martillo"];
 function tramo(inicio,fin){const i=SCRIPT.findIndex(s=>(s.text||"").includes(inicio));if(i<0)throw Error("No existe: "+inicio);if(typeof fin==="number")return SCRIPT.slice(i,i+fin);const j=SCRIPT.findIndex((s,n)=>n>=i&&(s.text||"").includes(fin));if(j<i)throw Error("Fin no encontrado: "+fin);return SCRIPT.slice(i,j+1);}
 function acierto(id){const p=SCRIPT.find(s=>s.cmd==="present"&&s.answer===id);if(!p?.ok?.length)throw Error("Prueba no encontrada: "+id);return p.ok;}
 function contra(ref,id){const s=CROSS[ref]?.statements?.find(s=>s.id===id);if(!s?.contraLines?.length)throw Error("Contradicción no encontrada");return s.contraLines;}
+// Demo-only script composed from the real case. Top-level run() preserves
+// checkpoints and retry semantics; the registered original case is never mutated.
+function miniJuicio(){
+ const g=SCRIPT.findIndex(s=>s.cmd==="gavel");
+ const q=SCRIPT.find(s=>s.cmd==="choice"&&s.text.includes("Según la autopsia"));
+ const t=SCRIPT.find(s=>s.cmd==="cross"&&s.ref==="t1");
+ const line=part=>{const l=SCRIPT.find(s=>!s.cmd&&(s.text||"").includes(part));if(!l)throw Error("Falta línea: "+part);return l;};
+ if(g<0||!q||!t)throw Error("Falta guion de Caída Final");
+ return [
+  ...SCRIPT.slice(g,g+5),
+  line("El caso también lo es"),line("Rubén Bustos muere de un golpe en la nuca"),
+  q,line("Alguien lo vio."),line("La fiscalía llama a Héctor Badajo"),
+  line("Héctor Badajo. Setenta y uno"),t,
+  {who:"jueza",mood:"serious",text:"La objeción ha sido admitida. Continuaremos la audiencia."},
+  {cmd:"gavel"}
+ ];
+}
 const ESCENAS=[
+ {id:"minijuicio",tipo:"Demo interactiva",nombre:"Minijuicio técnico — Caída Final",pos:"juez",who:"jueza",mus:null,lines:miniJuicio,trial:true},
  {id:"mazo",tipo:"Intérprete NDS · prueba real",nombre:"Apertura del juicio — tres golpes del mazo",pos:"juez",who:"jueza",mus:null,lines:()=>{const i=SCRIPT.findIndex(s=>s.cmd==="gavel");if(i<0)throw Error("No se encuentra la apertura");return SCRIPT.slice(i,i+5);}},
  {id:"aniversario",tipo:"Protesto V4",nombre:"El aniversario — ¡Protesto! y brazo extendido",pos:"fiscalia",who:"fallas",mus:"corte",lines:()=>acierto("cinturon")},
  {id:"placa",tipo:"Golpe + Protesto V4",nombre:"La herida circular — contradicción del cinturón",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>contra("t1","c2")},
@@ -107,8 +125,14 @@ function startScene(id){const s=ESCENAS.find(e=>e.id===id);if(!s)return;
  try{selectCase("caso1");saveGame=()=>true;clearSave=()=>{};resetGame();G.nocap=true;ritmoNDS=true;cameraLegacy=false;
  escEv.forEach(id=>{if(EVX[id]&&!EVIDENCE.some(e=>e.id===id))EVIDENCE.push(EVX[id]);});
  ACTA.avTrace.start();const lines=ACTA.clone(s.lines());lastScene=id;playingScene=true;picker.value=id;$("title").style.display="none";setScene(s.pos,s.who,"normal","",true);music(s.mus,true);
- status.textContent=s.nombre+" · "+lines.length+" líneas originales. Toca el cuadro de diálogo para avanzar. Repetir o elegir otra escena recarga solo el entorno de prueba.";
- play(lines,()=>{playingScene=false;music(null,true);resetGame();$("title").style.display="";status.textContent="Escena terminada. Puedes repetirla o elegir otra.";refreshSync();});
+ const finish=()=>{playingScene=false;music(null,true);resetGame();SCRIPT=CASOS.caso1.SCRIPT;$("title").style.display="";status.textContent=s.trial?"Minijuicio completado. Puedes repetirlo y probar otra ruta. Abre el diagnóstico para revisar las instrucciones.":"Escena terminada. Puedes repetirla o elegir otra.";refreshSync();};
+ if(s.trial){
+  status.textContent="Minijuicio · Contesta la pregunta, presiona al testigo y presenta una prueba. Puedes equivocarte y reintentar. La partida normal no se modifica.";
+  CMD.demoFinish=()=>finish();SCRIPT=[...lines,{cmd:"demoFinish"}];pc=0;run();
+ }else{
+  status.textContent=s.nombre+" · "+lines.length+" líneas originales. Toca el cuadro de diálogo para avanzar. Repetir o elegir otra escena recarga solo el entorno de prueba.";
+  play(lines,finish);
+ }
  }catch(e){playingScene=false;status.textContent="No se pudo abrir la escena: "+e.message;$("title").style.display="";console.error(e);}
  });
 }
