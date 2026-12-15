@@ -5,25 +5,25 @@ const cut=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)+1));
 const assert=(v,m)=>{if(!v)throw Error(m)};
 const records=cut(src,'let recordPhase=','function renderRecord(')+cut(src,'function closeRecord(','/* botones */');
 const ev=cut(src,'let evBoxId=','function say(');
-new Function("assert",`
+new Function("assert","F",`
 // Adaptador para las pruebas aisladas con reloj simulado preexistente.
-const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
+const ACTA={ndsFlow:F};const gameTime={step:1000/59.8261,clearScope:scope=>{for(const [k,j] of jobs)if(j.scope===scope)jobs.delete(k);},now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
 
 let now=0,id=0,jobs=new Map(),paused=0,resumed=0,cancelled=0,opened=0,completed=0,jingles=0,ducked=0,restored=0;
-const setTimeout=(fn,ms)=>{jobs.set(++id,{fn,at:now+ms});return id;},clearTimeout=k=>jobs.delete(k);
+const setTimeout=(fn,ms,scope)=>{jobs.set(++id,{fn,at:now+ms,scope});return id;},clearTimeout=k=>jobs.delete(k);
 function tick(ms){const end=now+ms;for(;;){const next=[...jobs].sort((a,b)=>a[1].at-b[1].at)[0];if(!next||next[1].at>end)break;jobs.delete(next[0]);now=next[1].at;next[1].fn();}now=end;}
-const nodes=new Map();function $(k){if(!nodes.has(k)){const cls=new Set();nodes.set(k,{style:{},innerHTML:"",textContent:"",hidden:true,className:"",classList:{add(...v){v.forEach(x=>cls.add(x));},remove(...v){v.forEach(x=>cls.delete(x));},contains:x=>cls.has(x),toggle(x,b){if(b)cls.add(x);else cls.delete(x);}},querySelector:s=>$(k+s),replaceChildren(){this.innerHTML="";}});}return nodes.get(k);}
-let EV_PEND=null,busy=false,recTab="pruebas",REC={},mode="dialog",waiting=null,canTalk=true,G={pos:"defensa"};
+const nodes=new Map();function $(k){if(!nodes.has(k)){const cls=new Set();nodes.set(k,{style:{},dataset:{},innerHTML:"",textContent:"",hidden:true,className:"",classList:{add(...v){v.forEach(x=>cls.add(x));},remove(...v){v.forEach(x=>cls.delete(x));},contains:x=>cls.has(x),toggle(x,b){if(b)cls.add(x);else cls.delete(x);}},querySelector:s=>$(k+s),replaceChildren(){this.innerHTML="";}});}return nodes.get(k);}
+let X=null,pc=0,EV_PEND=null,busy=false,recTab="pruebas",REC={},mode="dialog",waiting=null,canTalk=true,G={pos:"defensa"};
 const EVIDENCE=[{id:"a",name:"Autopsia",desc:"Datos."}],PROFILES=[{id:"j",name:"Justo"}],EVIMG={a:"a.png",b:"b.png"},T={letra:35},ndsFrames=n=>n*1000/59.8261,esc=s=>s,miniFace=()=>"",recPic=x=>x.id;
 const recItems=()=>recTab==="pruebas"?EVIDENCE:PROFILES;
 function typeText(s,style,v,cb){cb?.();}typeText.pause=()=>paused++;typeText.resume=()=>resumed++;
-const cancelarTexto=()=>cancelled++,renderRecord=()=>opened++,renderControls=()=>{},advance=()=>waiting?.(),duckEvidenceMusic=()=>ducked++,resetEvidenceDuck=()=>restored++;
+const marcaRitmo=()=>{},cancelarTexto=()=>cancelled++,renderRecord=()=>opened++,renderControls=()=>{},advance=()=>waiting?.(),duckEvidenceMusic=()=>ducked++,resetEvidenceDuck=()=>restored++;
 const SFX={ok(){},atras(){},ding(){jingles++;}};
 `+records+ev+`
 openRecord("pruebas");openRecord("pruebas");assert(recordPhase==="opening"&&paused===1&&opened===1,"modal opens once");
 tick(210);assert(recordPhase==="open","open state");
-recordChange(()=>{recTab="perfiles";REC.sel=0;});rememberRecord();
-recordChange(()=>{recTab="pruebas";REC.sel=recordIndex();});assert(recordSelection.perfiles==="j"&&recordSelection.pruebas==="a","selection per tab");
+recordChange(()=>{recTab="perfiles";REC.sel=0;});tick(180);rememberRecord();
+recordChange(()=>{recTab="pruebas";REC.sel=recordIndex();});tick(180);assert(recordSelection.perfiles==="j"&&recordSelection.pruebas==="a","selection per tab");
 closeRecord(()=>completed++);closeRecord(()=>completed+=100);tick(180);
 assert(recordPhase==="closed"&&resumed===1&&completed===1,"close/resume once");
 openRecord();tick(210);closeRecord(()=>completed++,true);assert(completed===1,"presentation waits for exit");tick(180);assert(completed===2&&cancelled===1&&resumed===1,"presentation once, no stale resume");
@@ -35,7 +35,7 @@ waiting();tick(310);assert(!evAcquire&&$("evAcquire").hidden&&completed===3&&res
 showEvBox("b");for(let i=0;i<100;i++)tickEv({});assert(evBoxId==="b"&&$("evbox").classList.contains("on"),"no expiration after 100 lines");
 tickEv({evHide:true});assert(evBoxId===null&&!$("evbox").classList.contains("on"),"explicit hide");
 showEvBox("a");G.pos="fiscalia";tickEv({});assert($("evbox").classList.contains("L"),"follow prosecutor");tickEv({evSide:"right"});tickEv({});assert($("evbox").classList.contains("R"),"explicit side persists");evidenceCue("ev=b:left");assert(evBoxId==="b"&&$("evbox").classList.contains("L"),"inline replacement");evidenceCue("evside=auto");G.pos="defensa";tickEv({});assert($("evbox").classList.contains("R"),"return to auto");evidenceCue("ev=off");assert(evBoxId===null,"inline hide");showEvBox("a");EV_PEND="b";evidenceBoundary({cmd:"music"});assert(evBoxId==="a"&&EV_PEND==="b","music does not clear");evidenceBoundary({cmd:"cross"});assert(evBoxId===null&&EV_PEND===null,"new process clears");
-`)(assert);
+`)(assert,require("../js/acta/nds-flow.js"));
 new Function("assert",`
 // Adaptador para las pruebas aisladas con reloj simulado preexistente.
 const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
