@@ -16,7 +16,7 @@ Añadir al SCRIPT un comando `sequence`:
   ]},
   {op:"waitFrames",frames:24},
   {op:"dialogue",line:{
-    who:"justo",pos:"defensa",bubble:"protesto",
+    who:"justo",pos:"defensa",bubble:"objecion",
     anim:"slam",text:"¡La prueba demuestra lo contrario!"
   }}
 ]}
