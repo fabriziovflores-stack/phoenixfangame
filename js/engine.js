@@ -1406,7 +1406,7 @@ function renderSprite(state){
   state=state||spriteState();talk=state.mouth;blink=state.blink;
   const epoch=++spriteRenderEpoch;
   if(cur.who==="ines"&&cur.slamHold&&ACTA.justoSlamHoldFrames){
-    const f=ACTA.justoSlamHoldFrames[state.kind==="talk"&&state.mouth?1:0];
+    const f=ACTA.justoSlamFaceAt(state.kind==="talk",state.elapsed);
     if(paintActaFrame(cur.who,f))return;
   }
   if(!cur.pose){
@@ -1454,7 +1454,7 @@ function paintActaFrame(who,f){
     if(!a.complete||a.naturalWidth!==384||a.naturalHeight!==384)return false;
     c.clearRect(0,0,256,192);c.save();c.imageSmoothingEnabled=!!HD;
     if(HD)c.imageSmoothingQuality="high";
-    c.drawImage(a,...ACTA.justoSlamRect(f,CERCA));c.restore();
+    ACTA.drawSlamHD(c,a,f,CERCA);c.restore();
     $("sprite").dataset.cerca=CERCA==="juicio"?"2":CERCA==="cerca"?"1":"";return true;
   }
   if(f.src){
@@ -1533,7 +1533,7 @@ setInterval(()=>{
   if(!cur)return;
   const state=spriteState();if(seqOn)return;
   const clip=!cur.pose&&ACTA.getClip(cur.who,state.kind+":"+cur.mood);
-  if(state.mouth!==talk||state.blink!==blink||clip)renderSprite(state);
+  if(cur.slamHold||state.mouth!==talk||state.blink!==blink||clip)renderSprite(state);
 },25);
 
 /* entradas */
