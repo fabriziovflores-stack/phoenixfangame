@@ -75,6 +75,9 @@ function createFlow(parsed,host={}){
     case 8:case 9:pending=null;state.status="choice";state.options=a.map(g.target);ticket++;break;
     case 10:pending=g.target(a[0]);state.status="page";ticket++;break;
     case 2:case 45:state.status="page";ticket++;break;
+    case 46: // ARM9 0x020293e0 clears the page and yields without input.
+     if(typeof host.clearPage!=="function")throw Error("Falta adaptador clearPage");
+     host.clearPage();state.status="wait";state.frames=1;ticket++;break;
     case 44:pending=g.target(a[0]);break;
     case 54:pending=g.far.get(a[0]);if(!pending)throw Error("Salto lejano desconocido");break;
     case 15:press={target:g.target(a[0]),flag:a[1]};break;
