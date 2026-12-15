@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><title>ACTA — prueba del reloj visual</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>body{display:block}#ds{position:relative;width:512px;max-width:90vw;height:400px;margin:auto}#fixture{position:absolute;inset:0;container-type:inline-size}#results{white-space:pre-wrap;padding:12px;color:white;background:#182030;font:14px monospace}button{margin:12px}</style>
+<div id="ds"><div id="fixture"><div id="evpanel">Prueba</div><div id="evbox" class="R">A</div><div id="dim"></div></div></div>
+<button id="run">Ejecutar prueba de transiciones</button><pre id="results">Pendiente.</pre>
+<script>globalThis.ACTA={};</script>
+<script src="../js/acta/frame-clock.js"></script>
+<script>ACTA.gameClock=ACTA.createFrameClock();</script>
+<script src="../js/acta/presentation-clock.js"></script>
+<script>
+const clock=ACTA.gameClock, presentation=ACTA.presentationClock, output=document.querySelector('#results');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const frame=()=>new Promise(r=>requestAnimationFrame(r));
+function assert(ok,msg){output.textContent+=(ok?'PASS ':'FAIL ')+msg+'\n';if(!ok) failures++;}
+let failures=0;
+document.querySelector('#run').onclick=async function(){
+ this.disabled=true; failures=0;output.textContent='';
+ try{
+  ACTA.avTrace.start();
+  const panel=document.querySelector('#evpanel'),box=document.querySelector('#evbox'),dim=document.querySelector('#dim');
+  const read=()=>[getComputedStyle(panel).transform,getComputedStyle(box).opacity,getComputedStyle(dim).opacity];
+  const initial=read();
+  panel.classList.add('on');box.classList.add('on');dim.classList.add('negro');
+  read();presentation.sync();await frame();presentation.sync();
+  assert(presentation.stats().transitions>=3,'Captura de transiciones CSS reales');
+  clock.stepTicks(4);clock.render();await frame();const middle=read();
+  assert(middle.some((v,i)=>v!==initial[i]),'Avance tras cuatro fotogramas lógicos');
+  await sleep(450);const held=read();
+  assert(held.every((v,i)=>v===middle[i]),'Sin avance por tiempo de pared');
+  clock.stepTicks(30);clock.render();await frame();
+  const end=read();
+  assert(Number(end[1])===1 && Number(end[2])===1,'Final de opacidad de prueba y fundido');
+  panel.classList.remove('on');box.classList.remove('on');dim.classList.remove('negro');
+  read();presentation.sync();clock.stepTicks(30);clock.render();await frame();
+  assert(Number(read()[1])===0 && Number(read()[2])===0,'Transiciones inversas');
+  assert(presentation.stats().failed===0,'Sin errores del adaptador');
+  output.textContent+='\n'+JSON.stringify(presentation.stats(),null,2);
+ }catch(e){failures++;output.textContent+='ERROR '+String(e);}
+ finally{ACTA.avTrace.stop();output.textContent+='\nResultado: '+(failures?'FALLOS '+failures:'PASS')+'\nRecarga para repetir.';}
+};
+</script></html>
