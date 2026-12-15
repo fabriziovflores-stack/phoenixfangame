@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACTA CERO — Escenas de Caída Final</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=camara1">
+<style>
+body{margin:0;flex-direction:column;justify-content:flex-start;align-items:center;min-height:100%;height:auto;overflow-y:auto;padding:12px;gap:10px}
+#sceneTools{width:min(760px,100%);font:14px system-ui;color:#efdfc4;background:#202a40;border:1px solid #857044;border-radius:8px;padding:12px;box-sizing:border-box}
+#sceneTools h1{font:700 17px system-ui;margin:0 0 8px;color:#f0c875}
+#sceneTools label{display:block;font-size:13px;margin-bottom:4px}
+#sceneTools select{width:100%;font:14px system-ui;color:#fff;background:#111c32;border:1px solid #8b806c;border-radius:4px;padding:10px}
+#sceneTools button,#sceneTools a{font:600 14px system-ui;padding:9px 13px;border:1px solid #8e7c57;border-radius:4px;text-decoration:none;color:#fff;background:#354258}
+#sceneTools button.primary{background:#e1b76a;color:#101923}
+#sceneButtons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+#sceneStatus{margin:8px 0 0;font-size:12px;line-height:1.4}
+#title{gap:8px;padding:12px}#title p{font-size:14px}
+#ds{flex-shrink:0}
+</style></head>
+<body>
+<section id="sceneTools"><h1>ACTA CERO · Selector de situaciones</h1><label for="scenePick">Caída Final · elige el momento que quieres probar</label><select id="scenePick"></select><div id="sceneButtons"><button id="scenePlay" class="primary">▶ Jugar escena</button><button id="sceneReplay">↻ Repetir</button><a href="prueba-final.html">Caso completo</a></div><p id="sceneStatus">Elige una escena. Se reproduce con el motor, las cámaras, los fondos y el audio del juego.</p></section><div id="ds">
+  <div class="screen" id="topS">
+    <div id="stage" class="pos-negro">
+      <canvas id="bg" width="256" height="192"></canvas>
+      <div id="sprite"><canvas id="spr" width="256" height="192"></canvas></div>
+      <canvas id="desk" width="256" height="192"></canvas>
+      <div id="cap"></div>
+      <div id="dim"></div>
+      <div id="tag"></div>
+      <div id="flash"></div>
+      <div class="ov" id="bubble"></div>
+      <div class="ov" id="tcard"></div>
+      <div class="ov" id="loc"><div></div></div>
+      <div class="ov" id="verdict"></div>
+      <div class="ov" id="gavel"></div>
+      <div id="mira"></div>
+      <div id="verPrueba"></div>
+    </div>
+    <div id="health"></div>
+    <div id="evpanel"><div class="pic"></div><div class="tx"><div class="nm"></div><div class="ds"></div></div></div>
+    <div id="evbox" class="R"></div>
+    <div id="box"><div id="name"></div><div id="text"></div><div id="next">▼</div></div>
+  </div>
+  <div class="screen" id="botS">
+    <div id="bar"><div id="hudlabel"></div><div id="barR"><button id="muteBtn" title="Sonido">🔊</button><button id="saveBtn" title="Guardar">💾</button><button id="recBtn" aria-label="Expediente" title="Expediente"></button></div></div>
+    <div id="toast"></div>
+    <div id="controls"></div>
+    <div id="modal"><div id="mbox"></div></div>
+    <div id="evAcquire" hidden></div>
+  </div>
+  <div id="title"><h1><small id="casoSub">CASO 1 · CAÍDA FINAL</small>ACTA CERO</h1><div id="casoSel" hidden></div><p id="casoIntro"></p><p>Elige una situación en el menú de arriba y pulsa Jugar escena.</p><button class="gold" id="startBtn" style="display:none">Nueva partida</button><button id="contBtn" style="display:none">Continuar</button><button id="musBtn" style="display:none">Mi música</button><div id="musPanel"></div></div>
+</div>
+<script src="js/acta/core.js?v=223"></script>
+<script src="js/acta/animation.js?v=anim1"></script>
+<script src="js/casos.js?v=223"></script>
+<script src="casos/caso1.js?v=evscope1"></script>
+<script src="casos/caso2.js?v=evscope1"></script>
+<script src="casos/caso3.js?v=evscope1"></script>
+<script src="js/audio.js?v=hud1"></script>
+<script src="js/sprites.js?v=223"></script>
+<script src="assets/hd/atlas.js?v=223"></script>
+<script src="assets/cerca/atlas.js?v=223"></script>
+<script src="assets/juicio/atlas.js?v=223"></script>
+<script src="assets/personajes/atlas.js?v=223"></script>
+<script src="js/assets.js?v=223"></script>
+<script src="js/acta/clips.js?v=justosweat1"></script><script src="js/acta/justo-nds.js?v=pointv4"></script>
+<script src="js/engine.js?v=pointv4"></script>
+<script src="js/investigacion.js?v=223"></script>
+<script src="js/musica.js?v=ritmo2"></script>
+<script>
+saveGame=()=>true;clearSave=()=>{};
+
+const escEv=["fotochayo","autopsia","escena","plano","cinturon","martillo"];
+function tramo(inicio,fin){const i=SCRIPT.findIndex(s=>(s.text||"").includes(inicio));if(i<0)throw Error("No existe: "+inicio);if(typeof fin==="number")return SCRIPT.slice(i,i+fin);const j=SCRIPT.findIndex((s,n)=>n>=i&&(s.text||"").includes(fin));if(j<i)throw Error("Fin no encontrado: "+fin);return SCRIPT.slice(i,j+1);}
+function acierto(id){const p=SCRIPT.find(s=>s.cmd==="present"&&s.answer===id);if(!p?.ok?.length)throw Error("Prueba no encontrada: "+id);return p.ok;}
+function contra(ref,id){const s=CROSS[ref]?.statements?.find(s=>s.id===id);if(!s?.contraLines?.length)throw Error("Contradicción no encontrada");return s.contraLines;}
+const ESCENAS=[
+ {id:"aniversario",tipo:"Protesto V4",nombre:"El aniversario — ¡Protesto! y brazo extendido",pos:"fiscalia",who:"fallas",mus:"corte",lines:()=>acierto("cinturon")},
+ {id:"placa",tipo:"Golpe + Protesto V4",nombre:"La herida circular — contradicción del cinturón",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>contra("t1","c2")},
+ {id:"taza",tipo:"Golpe + Protesto V4",nombre:"Las fotos de Chayo — la taza roja (clímax)",pos:"fiscalia",who:"fallas",mus:"allegro",lines:()=>acierto("fotochayo")},
+ {id:"bota",tipo:"Protesto V4 + daño",nombre:"La bota derecha — Justo explica y Fallas contraataca",pos:"defensa",who:"ines",mus:"verdad",lines:()=>tramo("La bota derecha","La bota dice cómo. No dice quién.")},
+ {id:"error",tipo:"Golpe + nerviosismo",nombre:"Objeción infundada — respuesta incorrecta",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>WRONG[0]},
+ {id:"credencial",tipo:"Nerviosismo + daño",nombre:"La credencial al revés — primera audiencia",pos:"juez",who:"jueza",mus:"corte",lines:()=>tramo("Su primera audiencia",5)},
+ {id:"carpeta",tipo:"Daño",nombre:"La jueza pregunta por la carpeta",pos:"juez",who:"jueza",mus:"corte",lines:()=>tramo("leyó su carpeta",3)},
+ {id:"testigo",tipo:"Daño",nombre:"Fallas anuncia un testigo presencial",pos:"fiscalia",who:"fallas",mus:"corte",lines:()=>tramo("Alguien lo vio.",4)},
+ {id:"estatura",tipo:"Daño + nerviosismo",nombre:"Don Tito contraataca — diferencia de estatura",pos:"estrado",who:"tito",mus:null,lines:()=>tramo("El Rubén medía uno noventa y dos",6)},
+ {id:"suelo",tipo:"Golpe en la mesa",nombre:"¡El Toro no estaba de pie!",pos:"estrado",who:"tito",mus:null,lines:()=>acierto("escena")},
+ {id:"foto",tipo:"Daño fuera del juicio",nombre:"Chayo fotografía a Justo en el gimnasio",pos:"gimnasio",who:"chayo",mus:null,lines:()=>tramo("Para el álbum.",3)}
+];
+
+const picker=$("scenePick"),status=$("sceneStatus");
+for(const s of ESCENAS){const o=document.createElement("option");o.value=s.id;o.textContent=s.tipo+" · "+s.nombre;picker.appendChild(o);}
+let lastScene=null,playingScene=false;
+const params=new URLSearchParams(location.search);if(ESCENAS.some(s=>s.id===params.get("escena")))picker.value=params.get("escena");
+function startScene(id){const s=ESCENAS.find(e=>e.id===id);if(!s)return;
+ if(playingScene){location.href="prueba-escenas.html?escena="+encodeURIComponent(id);return;}
+ prepararInicio(()=>{
+ try{selectCase("caso1");saveGame=()=>true;clearSave=()=>{};resetGame();G.nocap=true;ritmoNDS=true;cameraLegacy=false;
+ escEv.forEach(id=>{if(EVX[id]&&!EVIDENCE.some(e=>e.id===id))EVIDENCE.push(EVX[id]);});
+ const lines=ACTA.clone(s.lines());lastScene=id;playingScene=true;picker.value=id;$("title").style.display="none";setScene(s.pos,s.who,"normal","",true);music(s.mus,true);
+ status.textContent=s.nombre+" · "+lines.length+" líneas originales. Toca el cuadro de diálogo para avanzar. Repetir o elegir otra escena recarga solo el entorno de prueba.";
+ play(lines,()=>{playingScene=false;music(null,true);resetGame();$("title").style.display="";status.textContent="Escena terminada. Puedes repetirla o elegir otra.";});
+ }catch(e){playingScene=false;status.textContent="No se pudo abrir la escena: "+e.message;$("title").style.display="";console.error(e);}
+ });
+}
+$("scenePlay").onclick=()=>startScene(picker.value);$("sceneReplay").onclick=()=>startScene(lastScene||picker.value);
+</script></body></html>
