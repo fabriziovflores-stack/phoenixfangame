@@ -3,6 +3,8 @@ const fs=require("node:fs"),path=require("node:path"),s=fs.readFileSync(path.joi
 const cut=(a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)+1)),assert=(v,m)=>{if(!v)throw Error(m)};
 new Function("assert",`
 // Adaptador para las pruebas aisladas con reloj simulado preexistente.
+const ACTA={};
+${fs.readFileSync(path.join(__dirname,"../js/acta/nds-script.js"),"utf8")}
 const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
 
 const location={search:""},HD=false;
@@ -21,6 +23,8 @@ console.log("OK: both directions, intermediate witness, 30 frames, integer crop 
 (async()=>{
 const run=new Function("assert",`
 // Adaptador para las pruebas aisladas con reloj simulado preexistente.
+const ACTA={};
+${fs.readFileSync(path.join(__dirname,"../js/acta/nds-script.js"),"utf8")}
 const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
 
 let now=0,rafId=0,tid=0,jobs=new Map(),timers=new Map(),sound=0,events=[],done=[],removed=0,missing=false;
