@@ -15,7 +15,7 @@ function test(){
  let questioned=[],vm=F.createFlow(p,{questioning:n=>questioned.push(n)});
  const pump=()=>{for(let i=0;i<100&&vm.stats().status==="running";i++)vm.step();assert.notEqual(vm.stats().status,"running");return vm.stats();};
  vm.start();let x=pump();assert.equal(x.status,"choice");assert.equal(vm.resume("choose",2,x.ticket),false);
- x.options[1].section=99;assert.equal(vm.resume("choose",0,x.ticket),true);assert.equal(vm.resume("choose",1,x.ticket),false);
+ x.options[1].section=99;assert.equal(vm.stats().options[1].section,2);assert.equal(vm.resume("choose",0,x.ticket),true);assert.equal(vm.resume("choose",1,x.ticket),false);
  x=pump();assert.equal(x.status,"page");assert.equal(x.section,1);assert.equal(vm.resume("advance",null,x.ticket),true);
  x=pump();assert.equal(x.status,"choice");assert.equal(vm.resume("choose",1,x.ticket),true);
  x=pump();assert.equal(x.status,"halt");assert.equal(x.section,2);assert.equal(x.press.flag,1);
@@ -40,4 +40,13 @@ if(process.argv[2]){
  if(j){assert.ok(rows.some(r=>r.op===41&&r.args[0]===2));const d=j.args[0]-128;if(d===s.section+1)returns.next++;else if(d===s.section)returns.same++;else throw Error("Otro destino");}
  else{assert.ok(f);returns.far++;}}
  assert.deepEqual(returns,{next:16,same:3,far:1});console.log("PASS original flow graph",returns);
+ // Exercise actual control opcodes with the non-control effects deliberately stubbed.
+ const newVm=()=>F.createFlow(p,{glyph(){},effect(){return true},questioning(){}});
+ function drive(vm,stop){for(let i=0;i<100000;i++){const x=vm.stats();if(stop(x))return x;if(x.status==="running")vm.step();else if(x.status==="wait")assert.ok(vm.resume("elapsed",x.frames,x.ticket));else if(x.status==="page")assert.ok(vm.resume("advance",null,x.ticket));else throw Error("unexpected "+JSON.stringify(x));}throw Error("budget exhausted");}
+ const counts={choice:0,press:0,pageJump:0,jump:0,far:0};
+ for(const e of g.edges.filter(e=>e.kind==="choice")){const vm=newVm();vm.start(e.section);const x=drive(vm,x=>x.status==="choice");assert.ok(vm.resume("choose",e.option,x.ticket));const y=drive(vm,x=>x.section!==e.section);assert.equal(y.section,e.to.section);assert.equal(p.sections[y.section].rows[y.index].offset,e.to.offset);counts.choice++;}
+ for(const s of g.statements){const vm=newVm();vm.start(s.section);let x=drive(vm,x=>x.status==="halt");assert.ok(vm.resume("press",null,x.ticket));assert.equal(vm.stats().section,s.press);const e=g.edges.find(e=>e.section===s.press&&["jump","far"].includes(e.kind));assert.ok(e);x=drive(vm,x=>x.section!==s.press);assert.equal(x.section,e.to.section);assert.equal(p.sections[x.section].rows[x.index].offset,e.to.offset);counts.press++;}
+ for(const e of g.edges.filter(e=>e.kind==="page-jump")){const vm=newVm();vm.start(e.section);const x=drive(vm,x=>x.section!==e.section);assert.equal(x.section,e.to.section);counts.pageJump++;}
+ for(const e of g.edges.filter(e=>["jump","far"].includes(e.kind))){const vm=newVm();vm.start(e.section);const x=drive(vm,x=>x.section!==e.section);assert.equal(x.section,e.to.section);assert.equal(p.sections[x.section].rows[x.index].offset,e.to.offset);counts[e.kind]++;}
+ assert.deepEqual(counts,{choice:22,press:20,pageJump:14,jump:22,far:3});console.log("PASS original instruction control-only traces",counts);
 }
