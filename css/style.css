@@ -487,8 +487,8 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 #botS[data-hud="cross"] #controls .rowB{position:absolute;left:2cqw;right:2cqw;bottom:3cqw;width:auto;justify-content:space-between}
 #botS[data-hud="cross"] #controls .nav{width:20cqw!important;height:14cqw!important}
 #botS[data-hud="dialog"] #controls .adv{box-shadow:none!important}
-#botS[data-hud="dialog"] #controls .adv .dlgimg{position:absolute;right:3cqw;bottom:3cqw;width:27cqw!important;height:13cqw;border-radius:.8cqw!important;background:linear-gradient(var(--crema1),var(--crema2))!important;box-shadow:0 .5cqw 0 #0a0e18!important}
-#botS[data-hud="dialog"] #controls .adv .dlgimg::after{left:40%;top:23%;border-width:3.4cqw 0 3.4cqw 6cqw}
+#botS[data-hud="dialog"] :is(#controls,#evAcquire) .adv .dlgimg{position:absolute;right:3cqw;bottom:3cqw;width:27cqw!important;height:13cqw;border-radius:.8cqw!important;background:linear-gradient(var(--crema1),var(--crema2))!important;box-shadow:0 .5cqw 0 #0a0e18!important}
+#botS[data-hud="dialog"] :is(#controls,#evAcquire) .adv .dlgimg::after{left:40%;top:23%;border-width:3.4cqw 0 3.4cqw 6cqw}
 #botS[data-hud="transition"] #controls{animation:hudLeaving .1672s steps(10) both;pointer-events:none}
 @keyframes hudLeaving{from{opacity:1;transform:none}to{opacity:0;transform:translateY(8cqw);visibility:hidden}}
 #controls.hudEnter .rowA{animation:hudFromTop .2s steps(12) both}
@@ -525,18 +525,22 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 @keyframes recordArrow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
 #modal .rcell.sel{animation:recordSelect .6686s steps(2) infinite}
 @keyframes recordSelect{0%,100%{border-color:#edcd8e}50%{border-color:#fff7ca}}
-#evAcquire{position:absolute;inset:0;z-index:13;background:#101b30;color:#f3e7c8;padding:3cqw 5cqw;display:flex;flex-direction:column;gap:1.7cqw;align-items:stretch}
+#evAcquire{position:absolute;inset:0;z-index:13;background:#10223e url('../assets/hud/expediente/fondo-inventario.png') center/100% 100% no-repeat;color:#fff1ce;font-family:'Igiari','Pixelify Sans',monospace;overflow:hidden}
 #evAcquire[hidden]{display:none}
 #evAcquire.acqEnter{animation:recordIn .2006s steps(12) both}
 #evAcquire.acqExit{animation:recordOut .3009s steps(18) both;pointer-events:none}
-.acqHead{font-size:3.8cqw;color:#e7cc8e}
-.acqName{font-size:4.8cqw;text-align:center;background:#253652;border:.5cqw solid #7085a5;padding:1cqw}
-.acqGrid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:1.3cqw;flex:1;min-height:0}
-.acqCell{min-height:0;display:flex;align-items:center;justify-content:center;border:.5cqw solid #526581;background:#1a2f50;overflow:hidden}
-.acqCell img,.acqCell svg{max-width:90%;max-height:90%;object-fit:contain;image-rendering:pixelated}
-.acqCell.new{border-color:#fff1a8;animation:acqNew .5015s steps(6) 2}
-@keyframes acqNew{0%,100%{background:#24456f}50%{background:#aa925c}}
-#evAcquire .acqNext{align-self:flex-end;font-size:4cqw;padding:1.1cqw 3cqw;border-radius:.8cqw}
+.acqHead{position:absolute;inset:3% 9% auto;height:14%;display:grid;grid-template-columns:1fr 1fr;gap:14%;align-items:center;text-align:center;font-size:4.65cqw;text-shadow:0 .4cqw #111827}
+.acqCount{position:absolute;left:11%;top:85%;height:12%;display:flex;align-items:center;font-size:4cqw;color:#ffe1a1}
+.acqCell{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;padding:1.8cqw;font-size:9cqw}
+.acqCell img,.acqCell svg{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.acqCell.new>*{animation:acqLand .33s .17s steps(15,end) both}
+.acqCell.new::before{content:"";position:absolute;inset:4%;background:radial-gradient(ellipse,#fff8cd,#ffc65588 54%,transparent 72%);opacity:0;animation:acqGlow .35s .42s steps(12,end)}
+@keyframes acqLand{0%{transform:translateY(-45%) scale(.42);opacity:0}65%{transform:translateY(3%) scale(1.09);opacity:1}100%{transform:none;opacity:1}}
+@keyframes acqGlow{0%,100%{opacity:0}25%{opacity:1}}
+#botS #evAcquire button.acqNext{position:absolute;inset:0;width:100%;height:100%;padding:0;cursor:pointer}
+#botS[data-hud="dialog"] #evAcquire .acqNext .dlgimg{right:10cqw;bottom:3.1cqw;height:9cqw;width:21cqw!important}
+#botS[data-hud="dialog"] #evAcquire .acqNext .dlgimg::after{top:22%;border-width:2.5cqw 0 2.5cqw 4.3cqw}
+@media(prefers-reduced-motion:reduce){#evAcquire .acqCell.new>*,#evAcquire .acqCell.new::before,#evAcquire .acqCell.new::after,#evAcquire.acqEnter,#evAcquire.acqExit{animation:none!important}}
 #evpanel{transition:transform .2006s steps(12,end)}
 #evbox{transform:translateY(-5cqw);transition:transform .1337s steps(8),opacity .1337s steps(8)}
 #evbox.on{transform:none}
@@ -600,11 +604,11 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 #botS #modal :is(#rname,[data-record-copy="rname"]){position:absolute;left:8%;top:84.4%;width:84%;height:7%;display:flex;align-items:center;justify-content:center;padding:0 1cqw;color:#fff1ce;font-size:4cqw;font-weight:normal;line-height:1.05;text-align:center;background:none;border:0;border-radius:0;overflow:hidden;text-shadow:0 .35cqw #111827}
 #botS #modal :is(#rhint,[data-record-copy="rhint"]){position:absolute;left:36%;top:92.4%;width:26%;height:5%;color:#f9e5bf;font-size:3.2cqw;line-height:1;text-align:center}
 #botS #modal :is(#mprompt,[data-record-copy="mprompt"]){position:absolute;left:11%;top:23%;width:78%;height:4.2%;color:#fff1ce;font-size:3cqw;line-height:1.05;text-align:center;font-weight:normal;text-shadow:0 .35cqw #111827;overflow:auto}
-#botS #modal .rcells{position:absolute;left:13.28%;top:27.6%;width:73.44%;height:47.4%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.95cqw 1.56cqw;touch-action:pan-y}
+#evAcquire .acqGrid,#botS #modal .rcells{position:absolute;left:13.28%;top:27.6%;width:73.44%;height:47.4%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.95cqw 1.56cqw;touch-action:pan-y}
 #botS #modal .rcell{position:relative;width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto;padding:1.8cqw;background:none;border:0;box-shadow:none;display:flex;align-items:center;justify-content:center}
 #botS #modal .rcell.vacia{background:none;border:0}
 #botS #modal .rcell.sel{animation:none;border:0;background:none;box-shadow:none}
-#botS #modal .rcell.sel::after{content:"";position:absolute;inset:-1%;background:url('../assets/hud/expediente/cursor-00.png') center/100% 100% no-repeat;animation:actaRecordCursor .8023s steps(1,end) infinite;pointer-events:none}
+#evAcquire .acqCell.new::after,#botS #modal .rcell.sel::after{content:"";position:absolute;inset:-1%;background:url('../assets/hud/expediente/cursor-00.png') center/100% 100% no-repeat;animation:actaRecordCursor .8023s steps(1,end) infinite;pointer-events:none}
 @keyframes actaRecordCursor{
 0%{background-image:url('../assets/hud/expediente/cursor-00.png')}
 12.5%{background-image:url('../assets/hud/expediente/cursor-01.png')}
@@ -639,17 +643,12 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 @media(prefers-reduced-motion:reduce){#botS #modal .rcell.sel::after{animation:none}}
 
 
-/* ACTA CERO — original evidence-overlay art, 88×80 transparent indexed atlas. */
-#ds{--ev-art:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABQBAMAAABv6K9qAAAAMFBMVEVWaocBAABKW3HeoCgWL1BbHwX046AZFSM2SWWYYRzbrFiWmZttSTH589n33WCgkWxq82JwAAAAEHRSTlP/Av74/+H+7/7s/v3Z/v38Iq5kxgAABURJREFUeNqNln1sE3UYxz/367WlG2xXM8l0YR4dhsQQmVQQiJAlogTxpbi4BcxwCQSEMeyCQsB/phFhwqTGl4WRkJlJkGG0vBheRhCRRZBA9gdMCew4SRTJwl5AtrXbrv7Rbr2uvY5Lmvb3vc899zzP7/l9U0mhyO6sbMVWyNDOo/2Qc4zU19af5Z7ciThzFgDgLnuqWjpUD4DTHwokwrmS5K5tmT6sOiccyc29+tpLDZQ3jI7r2FNwUHK1F6wfUR4rOXmyZsq8lFlMu7xaXrJl2gE9thZLSuwRX9X2UZjI10F94UG3/OMzu54fVo05xaXhL08IFV0FiGXjCHtW1fPNyw2S7dyJ6pEY49aeLrj6p1BHBM2DIWKRPPdlym7EX9jfCmBoHk0VaEI1AB1E/i1Uio4IrpjTezX6pXt0DEAIAE/+LTVfA0RiLYOxV4Kmkw+wHBCGfktNhqOXCioIHdCqwdA8KsIKFqoefQRVFaoHT3SRGtZ0Q0cYaIChG7pmoGlWcKxKMDQQCGK7ljoNQEXFA7pq6IbHYyAAORUcba9O/NU6hp42jVj+gGakSSNV+qhjwcM9S9c6c/J6PPYYsJ7cpXRXwkiMAYuHjKwiwNBjbY/OtWVAPYqbIwoGVRN0Lr6FUXxkKVQQHDYFV/NgUMQKE4bQ40Nr6GcQvnmPxwOPv2JnR/7wyGEYIw3XEceR7E87XEUx/xHvNpT9XjP545R1HDf65Ez19h7eAgiEnIqokq89500Jz9g8Se45PFAyIhTk3UC93ZUSDolfJHdkoakdnyrIRRaNHzwjKRSxqK8RaNv2/oCEIh/rzYD/rsHaQsBRjq0QgAevS1JkFTj9QA0w1y/Vnh8O5fQDcZe2fSdnf+Z75b3Z1Zuo2f5TIFPuyfXt+QLgUt+G/RfOIBfV745G7iuYKodbKyp+y/fO+MurHc1ZVDLr5D3jFAD1T2y8uZSeRzw1q04BHL/8B8Wd4+MFFnfu83l98Zqam+O/7V47tvln48KTjTOL61SLbmyeKRM6HV+3t0FVvwWsIDCqTWfO2UrYasD7EDgTpaFCK7ihVQy1moVGOf0h600UiixRmyyyEo+7npXGGASGed0R5gcr9nYYR7lZyFoxS7dgM40VwpkdNCn/+p27rCL3+wUV5qeDQNACDj6k5Y607ivz0hf7pLp84EgoaG/aAknsc5a+1wom447AYxYedfFGGqe8N0q5Z1leSBVJ590SHhoUzB2ltaVpnS1h6soKbZZoeaHAbha6x9iUkBo/x6IedlqhZxG++R9F0eYgTLsBE1WTEzTHB0WcQnJNvTZHv9sRxL7E43hnQ+2vtVPyY7fvdgR58/7wmZx8sU5S7tvK2RRtZGDcxfM5eR8oAAwEcfoJBbBHhyWycTKSy+sl65/KtvWdeL0BxV08t6mpqanJS2dnZXt7W2enzett8jY1ee1uSeFFWLC2kKE163x8jzLszwMntjXC0Jq+lrg/u0ll9G7oUuiJ4DarEkpveRIr10XcEPq6apTsDq2cngRXvn2oO8KBni4UyRxZWX4h2VcGN+RhL59+bkI4mABntNVdSjafUtcy1+KMqq2L/WZYREovpZjG6wGle4AA2VLCbIQt7DVyMAgDB7sf6v+GEaSnmoGbCbAjtWOSeZ1se9A4lNBn199zJiWHXXdny/ZjdoLyuIQ+O/e17EiCSytmd/sXOuqVPqe5QlnauL8lCf629EPCRKAwwUXkiHPps0mw4zywrGPlvk8SZMlNrx9CzppNZov4XOmOsJvVo7bbbX0+uxh1U06DKj2j8P8BgN+/GcmAFoUAAAAASUVORK5CYII=")}
-#evbox,#evpanel .pic{border:0;outline:0;box-shadow:none;background:transparent var(--ev-art) no-repeat 0 0/275% 250%;image-rendering:pixelated;position:relative;padding:2.3cqw}
-#evbox{position:absolute;width:23.4375cqw;height:23.4375cqw;top:11cqw;overflow:visible}
-#evbox.evWide{width:35.15625cqw;height:20.0892857cqw;background-size:157.142857% 250%;background-position:100% 0}
-#evbox.evUpdated,#evpanel .pic{background-position:0 66.666667%}
-#evbox.evWide.evUpdated{background-position:100% 66.666667%}
-#evbox img,#evpanel .pic img{object-fit:contain}
-#evbox::after,#evpanel .pic::after{content:"";position:absolute;width:6.25cqw;height:6.25cqw;top:-1.2cqw;right:-1.2cqw;background:var(--ev-art) no-repeat 66.666667% 100%/550% 500%;image-rendering:pixelated;display:none}
-#evbox.evUpdated::after,#evpanel.on .pic::after{display:block}
-#evpanel .nm,#evbox .evName{background:transparent var(--ev-art) no-repeat 0 96.969697%/183.333333% 571.428571%;border:0;color:#fff0ce;font-family:'Igiari','Pixelify Sans',monospace;font-weight:normal;text-align:center;image-rendering:pixelated}
-#evpanel .nm{min-height:6cqw;padding:1cqw 2.2cqw;font-size:3.6cqw}
-#evbox .evName{position:absolute;left:0;top:100%;width:100%;min-height:6cqw;display:flex;align-items:center;justify-content:center;padding:.8cqw 1.5cqw;font-size:3.125cqw;line-height:1.05;overflow-wrap:anywhere}
-#evbox .evVisual{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+/* Evidence detail stays in the record. Keep the courtroom visible. */
+#evbox{width:21.875cqw;height:21.875cqw;top:10.5cqw;padding:1.65cqw;border:.55cqw solid #e2b559;outline:.4cqw solid #10182f;background:linear-gradient(#32496b,#122443);box-shadow:inset 0 0 0 .42cqw #75522e,0 .8cqw 0 #10182fa8;overflow:visible}
+#evbox.evWide{width:31.25cqw;height:19.53cqw}
+#evbox.evUpdated{border-color:#fff1ab;box-shadow:0 0 2cqw #f4b341,inset 0 0 0 .4cqw #93682b}
+#evbox.evUpdated::after{content:"";position:absolute;top:-1cqw;right:-1cqw;width:3cqw;height:3cqw;transform:rotate(45deg);background:#fff1ab;border:.4cqw solid #ae732d}
+#evbox .evVisual{display:flex;justify-content:center;align-items:center;width:100%;height:100%;overflow:hidden}
+#evbox img{object-fit:contain}
+#evbox .evName{position:absolute;top:calc(100% + .8cqw);left:-.55cqw;right:-.55cqw;padding:.6cqw;background:#11213b;color:#fff1ce;border:.4cqw solid #c89f54;text-align:center;font-size:3.1cqw;line-height:1.05;overflow-wrap:anywhere}
+#evbox.acquiring .evName{display:none}
