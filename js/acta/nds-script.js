@@ -110,5 +110,38 @@ function createSectionRunner(clock,parsed,flowApi,host={},done=()=>{},opts={}){
   resume(kind,value,ticket){if(!live||pumping||timer!==null||kind==="elapsed")return false;if(!vm.resume(kind,value,ticket))return false;pump();return true;},
   cancel(){finish("cancelled");},stats};
 }
-A.ndsScript=Object.freeze({decode,encode,run,dispatch,createSectionRunner,profile,textProfile,slamGate,supported:Object.freeze(Object.keys(specs).map(Number))});
+// AGYX 0202DFFC: pressure countdown 57; 0202DD10: scroll parameter 30.
+// 0201C518/580: text layer offset starts at -81, advances 4 per update.
+// Scripted objections retain ACTA's approved bubble duration until their
+// independent animation/voice durations are verified.
+const interruptionProfile=Object.freeze({pressFrames:57,cameraFrames:30,boxPixels:81,boxStep:4,boxFrames:21,objectionFrames:60,objectionGap:4});
+function createInterruption(clock,host={}){
+ const scope=Symbol("interruption");let phase="idle",serial=0;
+ const mark=p=>{phase=p;host.trace?.(p,clock.frame());};
+ const clear=()=>{serial++;clock.clearScope(scope);};
+ function cancel(){clear();if(phase!=="idle"){phase="idle";host.cancel?.();}}
+ function start(kind,done,{pressure=false,legacy=false}={}){
+  cancel();const token=serial,valid=()=>serial===token;
+  mark("bubble");host.show?.(kind);
+  if(!valid())return;
+  const frames=pressure?interruptionProfile.pressFrames:interruptionProfile.objectionFrames;
+  const hide=()=>{if(!valid())return;host.hide?.(kind);if(!valid())return;mark("bubble-hidden");
+   const finish=()=>{if(!valid())return;mark("handoff");if(!valid())return;phase="idle";done();};
+   const gap=pressure?0:interruptionProfile.objectionGap;
+   if(gap)clock.setTimeout(finish,legacy?70:gap*clock.step,scope);else finish();
+  };
+  clock.setTimeout(hide,legacy?1000:frames*clock.step,scope);
+ }
+ return {start,cancel,stats:()=>({phase,serial})};
+}
+function slideTextbox(clock,paint,done){
+ const scope=Symbol("textbox-slide");let live=true,tick=0;
+ const cancel=()=>{if(!live)return;live=false;clock.clearScope(scope);};
+ const update=()=>{if(!live)return;tick++;paint(Math.max(0,interruptionProfile.boxPixels-tick*interruptionProfile.boxStep));
+  if(!live)return;if(tick>=interruptionProfile.boxFrames){cancel();done();}else clock.requestAnimationFrame(update,scope);
+ };
+ paint(interruptionProfile.boxPixels);if(live)clock.requestAnimationFrame(update,scope);
+ return {cancel,stats:()=>({live,tick})};
+}
+A.ndsScript=Object.freeze({decode,encode,run,dispatch,createSectionRunner,profile,textProfile,interruptionProfile,createInterruption,slideTextbox,slamGate,supported:Object.freeze(Object.keys(specs).map(Number))});
 })(ACTA);
