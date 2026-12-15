@@ -987,7 +987,7 @@ function crossTransition(outFrames,inFrames,atBlack,done,{black=8,after=0}={}){
  d.style.transition="none";d.style.opacity="0";
  const ramp=(frames,from,to,next)=>{
   let tick=0;const step=()=>{if(!valid()){clean();return;}tick++;
-   const level=Math.round(16*(from+(to-from)*tick/frames));
+   const level=Math.round(16*from)+(to>from?1:-1)*Math.floor(16*tick/frames);
    d.style.opacity=String(level/16);
    if(tick>=frames){next();return;}gameTime.requestAnimationFrame(step,scope);
   };gameTime.requestAnimationFrame(step,scope);
