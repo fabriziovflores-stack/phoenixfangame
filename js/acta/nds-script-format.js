@@ -3,7 +3,7 @@
    the original Italian script-0.bin. Not an ARM9 emulator. */
 (function(root){"use strict";
 const widths=[0,0,0,1,0,2,2,0,2,3,1,1,1,0,1,2,1,0,3,1,0,0,0,1,1,2,4,1,1,1,3,0,1,0,2,2,0,1,1,2,1,1,3,0,1,0,0,2,1,2,2,5,1,2,1,2,1,1,3,2,1,1,1,0,0,0,1,1,1,0,1,2,2,0,1,1,0,2,1,7,1,2,1,0,2,2,2,1,0,1,1,2,3,1,1,3,4,3,0,0,1,2,3,0,0,2,1,3,1,1,1,1,3,3,0,0,2,4,2,2,1,0,1,2,0,0,0,0];
-function inspect(bytes){
+function parse(bytes){
  if(!(bytes instanceof Uint8Array)||bytes.length<8||bytes.length%2)throw Error("BIN inválido");
  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),u16=p=>v.getUint16(p,true),u32=p=>v.getUint32(p,true);
  const n=u32(0),header=4+n*4;if(n<1||n>65535||header>=bytes.length||u32(4)!==header)throw Error("Cabecera no reconocida");
@@ -42,8 +42,10 @@ function inspect(bytes){
   if([8,9,10,0x2c].includes(r.op)&&r.args.some(a=>a<128||a>=128+count))throw Error("Destino de sección inválido");
   if(r.op===0x35&&!(r.args[0]&128)&&!sections[s].boundary.has(offsets[s]+r.args[1]))throw Error("Destino local inválido");
  }
- return {tableEntries:n,sections:count,far,commands,glyphs,distinctOpcodes:Object.keys(hist).length,hist,speed,wait,shake,cameraWait,slams};
+ const report={tableEntries:n,sections:count,far,commands,glyphs,distinctOpcodes:Object.keys(hist).length,hist,speed,wait,shake,cameraWait,slams};
+ return {report,sections};
 }
-const api={inspect};
+const inspect=bytes=>parse(bytes).report;
+const api={inspect,parse};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.ACTANDSFormat=api;
 })(globalThis);
