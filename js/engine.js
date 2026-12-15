@@ -543,7 +543,8 @@ function confetti(){                // confeti volando sobre la escena
   gameTime.clearTimeout(confetti.t); confetti.t=gameTime.setTimeout(()=>{ c.innerHTML=""; },5000);
 }
 function takeDamage(){
-  G.health=Math.max(0,G.health-1); if(G.health<=0 && G.inv) G.health=1;   // en la investigación no se pierde el caso
+  G.health=Math.max(0,G.health-1); if(G.health<=0 && G.inv) G.health=1;
+  marcaRitmo("presentation penalty");   // en la investigación no se pierde el caso
   SFX.damage(); flash(true); shake(2,450); drawHealth(true);
 }
 
