@@ -25,5 +25,28 @@ function sample(clip,elapsed){
   let index=0;while(index<clip.frames.length-1&&offset>=clip.frames[index].duration){offset-=clip.frames[index++].duration;}
   return {frame:clip.frames[index],index,cycle:end?clip.loops-1:Math.floor(t/clip.length),ended:end};
 }
-Object.assign(root.ACTA,{normalizeClip,sheetFrames,sample});
+/* Relojes independientes del texto. Tiempos de diseño propios, no mediciones del juego comercial.
+   Un par de boca usa seis cuadros equivalentes por fase; un clip de habla usa su propia duración. */
+function createSpriteClock(random=Math.random){
+  let speaking=false,speechStart=0,idleStart=0,nextBlink=Infinity,blinkStart=0,blinkEnd=0,blocked=false;
+  const delay=()=>2400+Math.floor(random()*2600);
+  function reset(now){speaking=false;speechStart=idleStart=now;nextBlink=now+delay();blinkStart=blinkEnd=0;blocked=false;}
+  function speak(active,now){
+    active=!!active;if(active===speaking)return;
+    speaking=active;blinkStart=blinkEnd=0;nextBlink=now+delay();
+    if(active)speechStart=now;else idleStart=now;
+  }
+  function tick(now,{blinkDuration=0,suspended=false}={}){
+    if(suspended){if(!blocked){blinkStart=blinkEnd=0;blocked=true;}return {kind:"idle",elapsed:0,mouth:0,blink:0};}
+    if(blocked){blocked=false;nextBlink=now+delay();if(speaking)speechStart=now;else idleStart=now;}
+    if(speaking){const elapsed=Math.max(0,now-speechStart);return {kind:"talk",elapsed,mouth:Math.floor(elapsed/100)%2===0?1:0,blink:0};}
+    if(!blinkDuration){blinkStart=blinkEnd=0;if(now>=nextBlink)nextBlink=now+delay();}
+    else if(blinkEnd&&now>=blinkEnd){blinkStart=blinkEnd=0;nextBlink=now+delay();}
+    else if(!blinkEnd&&now>=nextBlink){blinkStart=now;blinkEnd=now+blinkDuration;}
+    if(blinkEnd>now)return {kind:"blink",elapsed:now-blinkStart,mouth:0,blink:1};
+    return {kind:"idle",elapsed:Math.max(0,now-idleStart),mouth:0,blink:0};
+  }
+  return {reset,speak,tick};
+}
+Object.assign(root.ACTA,{normalizeClip,sheetFrames,sample,createSpriteClock});
 })(globalThis);
