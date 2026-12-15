@@ -43,7 +43,7 @@
     <div id="casoSel"></div>
     <p id="casoIntro">Valparaíso. Un defensor en su primer juicio. Y un cuadro de casi dos metros que habría salido por una ventana de sesenta centímetros.</p>
     <button class="gold" id="contBtn" style="display:none">▶ Continuar partida</button>
-    <div style="display:flex;gap:1cqw;flex-wrap:wrap;justify-content:center"><button id="ritmoOriginal">A/B · golpe actual</button><button id="ritmoNDS">A/B · golpe NDS (70f)</button></div><div id="ritmoResultado" style="white-space:pre-wrap;font-size:2.5cqw;max-width:95%;text-align:center"></div><div id="saltos" style="display:flex;flex-wrap:wrap;gap:1.2cqw;justify-content:center;margin:1cqw 0;max-height:46cqw;overflow-y:auto;flex-shrink:1;min-height:0"></div>
+    <div style="display:flex;gap:1cqw;flex-wrap:wrap;justify-content:center"><button id="ritmoOriginal">A/B · golpe actual</button><button id="ritmoNDS">A/B · golpe NDS (70f)</button><button id="probarContra">Probar entrada y HUD del contrainterrogatorio</button></div><div id="ritmoResultado" style="white-space:pre-wrap;font-size:2.5cqw;max-width:95%;text-align:center"></div><div id="saltos" style="display:flex;flex-wrap:wrap;gap:1.2cqw;justify-content:center;margin:1cqw 0;max-height:46cqw;overflow-y:auto;flex-shrink:1;min-height:0"></div>
     <button class="gold" id="startBtn">▶ Nueva partida</button>
     <button id="musBtn">🎵 Mi música</button>
     <div id="musPanel"></div>
@@ -156,6 +156,14 @@ function probarRitmo(ref){return prepararInicio(()=>{
 });}
 $("ritmoOriginal").onclick=()=>probarRitmo(false);
 $("ritmoNDS").onclick=()=>probarRitmo(true);
+$("probarContra").onclick=()=>prepararInicio(()=>{
+  selectCase("caso1");saveGame=()=>true;clearSave=()=>{};resetGame();
+  $("title").style.display="none";G.nocap=true;
+  ["autopsia","cinturon"].forEach(id=>{if(EVX[id]&&!EVIDENCE.some(e=>e.id===id))EVIDENCE.push(EVX[id]);});
+  const def=CROSS.t1;X={def,list:def.statements.filter(s=>!s.hidden),idx:0,hinted:false,tag:"Contrainterrogatorio",done:()=>{music(null,true);resetGame();$("title").style.display="";}};
+  setScene("estrado",def.who||"tito","normal");
+  logoCard("assets/hud/titulo-contra.png",def.title,()=>{music(def.music||"interrogatorio");showStatement();},true);
+});
 
 </script>
 </body>

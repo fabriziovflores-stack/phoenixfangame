@@ -38,3 +38,24 @@ resetCrossHUD();setCrossPhase("writing");const old=crossEpoch;finishCrossStateme
 mode="dialog";X={tag:"Testimonio"};syncTestimonyTag();assert(tag.textContent==="Testimonio","testimony marker");mode="loc";syncTestimonyTag();assert(!tag.textContent,"marker hidden on transition");
 `)(assert);
 console.log("OK: discrete title movement, flash, exits, phases, pagination, reset and marker.");
+
+new Function("assert",`
+let busy=false,mode="idle",done=0,now=0,rafId=0,queue=new Map(),listener=null,pauses=0,jingles=0;
+const ndsFrames=n=>n*1000/59.8261,requestAnimationFrame=f=>{queue.set(++rafId,f);return rafId;},cancelAnimationFrame=i=>queue.delete(i);
+function tick(n){for(let i=0;i<n;i++){now+=1000/60;const jobs=[...queue.values()];queue.clear();jobs.forEach(fn=>fn(now));}}
+const nodes=new Map();function node(){const cls=new Set();return {style:{setProperty(){}},className:"",innerHTML:"",textContent:"",classList:{add(x){cls.add(x)},remove(x){cls.delete(x)},contains:x=>cls.has(x)},querySelector(k){return $(k)},appendChild(x){nodes.set(x.id,x)}}}
+function $(k){if(!nodes.has(k))nodes.set(k,node());return nodes.get(k);}
+const document={createElement:node,addEventListener(k,f){listener=f},removeEventListener(k,f){if(listener===f)listener=null;}};
+const cancelarTexto=()=>{},renderControls=()=>{},music=()=>{},FISCAL="fallas",SFX={ultimo:null,testimony(){jingles++;this.ultimo={pause(){pauses++;}};}};
+`+cut("const LOGO_MS=",'let crossPhase="idle"')+`
+logoCard("assets/hud/titulo-contra.png","Testimonio",()=>done++,true);
+assert(busy&&!listener&&$("vsS").style.display==="block","first title blocks and has VS");
+tick(300);assert(done===1&&!busy&&queue.size===0&&$("vsS").style.display==="none","complete once, both screens clean");
+logoCard("assets/hud/titulo-contra.png","Testimonio",()=>done++,true);tick(5);
+assert(!!listener,"repeat can skip");listener({stopPropagation(){},preventDefault(){}});tick(60);
+assert(done===2&&pauses===1&&!listener&&!busy,"skip executes exit once and stops shortened sound");
+logoCard("assets/hud/titulo-testimonio.png","Prueba",()=>done++,false);tick(5);cancelLogo();tick(300);
+assert(done===2&&pauses===2&&!busy&&queue.size===0&&!listener,"cancel no stale callback");
+assert(jingles===3,"one title sound per invocation");
+`)(assert);
+console.log("OK: full logo lifecycle, repeat skip, reset, one jingle per title.");
