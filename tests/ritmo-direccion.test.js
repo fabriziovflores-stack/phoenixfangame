@@ -4,7 +4,9 @@ const source=fs.readFileSync(path.join(__dirname,"../js/engine.js"),"utf8");
 const cut=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.indexOf(a)+1));
 new Function(`
 // Adaptador para las pruebas aisladas con reloj simulado preexistente.
-const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
+const ACTA={};
+${fs.readFileSync(path.join(__dirname,"../js/acta/nds-script.js"),"utf8")}
+const gameTime={step:1000/59.8261,frame:()=>Math.round(now/(1000/59.8261)),clearScope:()=>{},now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
 
 let EV_PEND=null,evCues=[],now=0,id=0,typing=false,tTimer=null,talk=0,canTalk=true,seqOn=false,cur={mood:"normal"},done=0,cues=0,musicCalls=[];
 let jobs=new Map();
