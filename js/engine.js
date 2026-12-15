@@ -105,8 +105,11 @@ function anim(name){
 let shakeT=null;
 function shake(fuerza=1, ms=400){ const g=$("stage"), a=[1,3,7][fuerza]??3, px=100/256; gameTime.clearInterval(shakeT);
   const t0=gameTime.now(), r=()=>(Math.random()<.5?-1:1)*Math.floor(Math.random()*(a+1))*px;
-  shakeT=gameTime.setInterval(()=>{ if(gameTime.now()-t0>ms){ gameTime.clearInterval(shakeT); g.style.translate=""; return; }
-    g.style.translate=r()+"cqw "+r()+"cqw"; },33); }
+  // Begin on the impact frame, then preserve the existing two-frame cadence.
+  const paint=()=>{g.style.translate=r()+"cqw "+r()+"cqw";};
+  paint();ACTA.avTrace?.visual("shake start",{strength:fuerza});
+  shakeT=gameTime.setInterval(()=>{ if(gameTime.now()-t0>=ms){ gameTime.clearInterval(shakeT); g.style.translate=""; return; }
+    paint(); },33); }
 function flash(red){ const f=$("flash"); f.className=""; void f.offsetWidth; f.className="on"+(red?" red":""); }
 
 /* texto con efecto máquina de escribir */
@@ -1519,12 +1522,14 @@ function playActaClip(who,clip,onFrame){
       if(index>=clip.frames.length){index=0;cycle++;if(cycle>=clip.loops){stopSeq();renderSprite();return;}}
     }
     const next=clip.frames[index];
-    if(!paintActaFrame(who,next)){
+    const painted=paintActaFrame(who,next);
+    if(!painted){
       if(missAt===null)missAt=now;
       if(now-missAt<500){seqUntil=Math.max(seqUntil,now+next.duration);return;}
       console.warn("ACTA: fotograma no disponible",who,next.key||next.src);
     }else {if(typeof ACTA!=="undefined")ACTA.avTrace?.visual("sprite frame",{who,key:next.key,index:next.pointIndex??next.damageIndex??next.slamIndex??index,action:next.event||null});if(next.sound&&typeof SFX[next.sound]==="function")SFX[next.sound]();}
-    if(onFrame)onFrame(next);
+    if(painted&&onFrame)onFrame(next);
+    else if(!painted)ACTA.avTrace?.mark("sprite frame missing",{who,key:next.key||next.src,action:next.event||null});
     shownAt=now;missAt=null;
     if(Number.isFinite(clip.loops))seqUntil=now+clip.frames.slice(index).reduce((n,x)=>n+x.duration,0)+(clip.loops-cycle-1)*clip.length;
   };
