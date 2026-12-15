@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACTA CERO — Escenas de Caída Final</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=camara1">
+<link rel="stylesheet" href="css/style.css?v=arm9record1">
 <style>
 body{margin:0;flex-direction:column;justify-content:flex-start;align-items:center;min-height:100%;height:auto;overflow-y:auto;padding:12px;gap:10px}
 #sceneTools{width:min(760px,100%);font:14px system-ui;color:#efdfc4;background:#202a40;border:1px solid #857044;border-radius:8px;padding:12px;box-sizing:border-box}
@@ -56,7 +56,7 @@ body{margin:0;flex-direction:column;justify-content:flex-start;align-items:cente
 <script src="js/acta/core.js?v=223"></script>
 <script src="js/acta/frame-clock.js?v=clock032"></script>
 <script src="js/acta/nds-script.js?v=arm9present1"></script>
-<script src="js/acta/nds-flow.js?v=arm9present1"></script>
+<script src="js/acta/nds-flow.js?v=arm9record1"></script>
 <script src="js/acta/presentation-clock.js?v=clock032"></script>
 <script src="js/acta/animation.js?v=anim1"></script>
 <script src="js/casos.js?v=223"></script>
@@ -72,7 +72,7 @@ body{margin:0;flex-direction:column;justify-content:flex-start;align-items:cente
 <script src="js/assets.js?v=223"></script>
 <script src="js/acta/clips.js?v=justosweat1"></script><script src="js/acta/justo-nds.js?v=pointv4"></script>
 <script src="js/acta/scene-director.js?v=director1"></script>
-<script src="js/engine.js?v=arm9present1"></script>
+<script src="js/engine.js?v=arm9record1"></script>
 <script src="js/investigacion.js?v=clock03"></script>
 <script src="js/musica.js?v=ritmo2"></script>
 <script>
@@ -119,7 +119,16 @@ function startCrossCheckpoint(action,done){
  if(action==="wrong")G.tutErr=1;
  if(["objection","wrong","tutorial"].includes(action))presentItem("autopsia");else press();
 }
+function startRecordCheckpoint(done){
+ const def=CROSS.e1,list=def.statements.filter(s=>!s.hidden),idx=list.findIndex(s=>s.id==="c");
+ if(idx<0)throw Error("Falta la declaración de prueba");
+ checkpoint=pc-1;X={def,list,idx,hinted:false,done,tag:"Contrainterrogatorio"};
+ const s=list[idx],W=def.who;setScene("estrado",W,s.mood||"normal",s.pose,true);
+ $("name").textContent=CHARS[W].name;$("text").className="cross";$("text").textContent=s.text;
+ mode="cross";setCrossPhase("ready");renderControls();openRecord("pruebas");
+}
 const ESCENAS=[
+ {id:"expediente",tipo:"Expediente ARM9",nombre:"Expediente completo — selección, páginas, perfiles y presentación",caseId:"caso2",recordLab:true,pos:"estrado",who:"eduardo",mus:"interrogatorio",lines:()=>[{cmd:"demoRecordCheckpoint"}],trial:true,quick:true},
  {id:"prueba-incorrecta",tipo:"Presentación ARM9",nombre:"Prueba incorrecta — penalización y retorno",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>[{cmd:"demoCrossCheckpoint",action:"wrong"}],trial:true,quick:true},
  {id:"prueba-tutorial",tipo:"Presentación ARM9",nombre:"Primer error — aviso sin penalización",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>[{cmd:"demoCrossCheckpoint",action:"tutorial"}],trial:true,quick:true},
  {id:"dialogo-nds",tipo:"Diálogo NDS",nombre:"Pausas, velocidades y voz — contradicción de Don Tito",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>contra("t1","c2")},
@@ -149,13 +158,14 @@ const params=new URLSearchParams(location.search);if(ESCENAS.some(s=>s.id===para
 function startScene(id){const s=ESCENAS.find(e=>e.id===id);if(!s)return;
  if(playingScene){const p=new URLSearchParams(location.search);p.set("escena",id);location.href="prueba-escenas.html?"+p.toString();return;}
  prepararInicio(()=>{
- try{selectCase("caso1");saveGame=()=>true;clearSave=()=>{};resetGame();G.nocap=true;ritmoNDS=params.get("ritmo")!=="actual";cameraLegacy=false;
- escEv.forEach(id=>{if(EVX[id]&&!EVIDENCE.some(e=>e.id===id))EVIDENCE.push(EVX[id]);});
+ try{selectCase(s.caseId||"caso1");saveGame=()=>true;clearSave=()=>{};resetGame();G.nocap=true;ritmoNDS=params.get("ritmo")!=="actual";cameraLegacy=false;
+ (s.recordLab?Object.keys(EVX):escEv).forEach(id=>{if(EVX[id]&&!EVIDENCE.some(e=>e.id===id))EVIDENCE.push(EVX[id]);});
  ACTA.avTrace.start();const lines=ACTA.clone(s.lines());lastScene=id;playingScene=true;picker.value=id;$("title").style.display="none";setScene(s.pos,s.who,"normal","",true);music(s.mus,true);
- const finish=()=>{playingScene=false;music(null,true);resetGame();SCRIPT=CASOS.caso1.SCRIPT;$("title").style.display="";status.textContent=s.quick?"Checkpoint completado. Puedes repetirlo o elegir otra escena.":s.trial?"Minijuicio completado. Puedes repetirlo y probar otra ruta. Abre el diagnóstico para revisar las instrucciones.":"Escena terminada. Puedes repetirla o elegir otra.";refreshSync();};
+ const finish=()=>{playingScene=false;music(null,true);resetGame();SCRIPT=CASOS[s.caseId||"caso1"].SCRIPT;$("title").style.display="";status.textContent=s.quick?"Checkpoint completado. Puedes repetirlo o elegir otra escena.":s.trial?"Minijuicio completado. Puedes repetirlo y probar otra ruta. Abre el diagnóstico para revisar las instrucciones.":"Escena terminada. Puedes repetirla o elegir otra.";refreshSync();};
  if(s.trial){
-  status.textContent=s.quick?"Checkpoint · "+s.nombre+". El grito comienza inmediatamente. Avanza por los diálogos; puedes repetir desde el selector.":"Minijuicio · Contesta la pregunta, presiona al testigo y presenta una prueba. Puedes equivocarte y reintentar. La partida normal no se modifica.";
+  status.textContent=s.recordLab?"Expediente de prueba · Caso 2, todas las pruebas disponibles solo en este laboratorio. Consulta, cambia de página y presenta la autopsia o una prueba incorrecta.":s.quick?"Checkpoint · "+s.nombre+". El grito comienza inmediatamente. Avanza por los diálogos; puedes repetir desde el selector.":"Minijuicio · Contesta la pregunta, presiona al testigo y presenta una prueba. Puedes equivocarte y reintentar. La partida normal no se modifica.";
   CMD.demoCrossCheckpoint=(st,done)=>startCrossCheckpoint(st.action,done);
+  CMD.demoRecordCheckpoint=(st,done)=>startRecordCheckpoint(done);
   CMD.demoFinish=()=>finish();SCRIPT=[...lines,{cmd:"demoFinish"}];pc=0;run();
  }else{
   status.textContent=s.nombre+" · "+lines.length+" líneas originales. Toca el cuadro de diálogo para avanzar. Repetir o elegir otra escena recarga solo el entorno de prueba.";
@@ -167,7 +177,7 @@ function startScene(id){const s=ESCENAS.find(e=>e.id===id);if(!s)return;
 function refreshSync(){
  const a=ACTA.avTrace.read(),clock=ACTA.gameClock.stats(),css=ACTA.presentationClock.stats();
  const media=a.filter(x=>x.event==="media playing"),rejected=a.filter(x=>x.event==="media rejected");
- const last=a.filter(x=>["cross fade out","cross fade black","cross fade swap","cross fade in start","cross fade in complete","cross return ready","cross entry hold","presentation correct","presentation partial","presentation blocked","presentation early","presentation resolved","presentation trap","presentation tutorial","presentation wrong","presentation penalty","interruption presentation-pulse","interruption bubble","interruption bubble-hidden","interruption handoff","cuadro slide start","cuadro slide end","cuadro visible","nds instruction","golpe","impacto","impacto daño","primer carácter","burbuja visible","burbuja oculta","camara inicio","camara fin","media playing"].includes(x.event)).slice(-12);
+ const last=a.filter(x=>["cross fade out","cross fade black","cross fade swap","cross fade in start","cross fade in complete","cross return ready","cross entry hold","record opening","record open","record changing","record confirm","record closing","record closed","presentation correct","presentation partial","presentation blocked","presentation early","presentation resolved","presentation trap","presentation tutorial","presentation wrong","presentation penalty","interruption presentation-pulse","interruption bubble","interruption bubble-hidden","interruption handoff","cuadro slide start","cuadro slide end","cuadro visible","nds instruction","golpe","impacto","impacto daño","primer carácter","burbuja visible","burbuja oculta","camara inicio","camara fin","media playing"].includes(x.event)).slice(-12);
  $("syncRead").textContent=["Tick: "+clock.tick+" · descartados: "+clock.dropped,"CSS: "+(css.enabled?"reloj lógico":"nativo (compatibilidad)")+" · controladas: "+css.managed+" · fallos: "+css.failed,"Audio: "+media.length+" inicios confirmados, "+rejected.length+" rechazos",...last.map(e=>e.tick+"f · "+e.event+(e.opcode!=null?" · 0x"+e.opcode.toString(16).padStart(4,"0"):"")+(e.delayMs!=null?" · "+Math.round(e.delayMs)+" ms desde solicitud":""))].join("\n");
 }
 $("syncRefresh").onclick=refreshSync;
