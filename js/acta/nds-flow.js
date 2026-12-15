@@ -37,9 +37,10 @@ function moveIndex(index,length,delta){
  if(delta===-1&&index===0)return null;
  return {index:(index+delta+length)%length,wrapped:delta===1&&index===length-1};
 }
-function returnIndex(list,index,rule){
+function returnIndex(list,index,rule,preferNext=false){
  if(!Array.isArray(list)||!Number.isInteger(index)||index<0||index>=list.length)throw Error("Declaración inválida");
- if(rule===undefined||rule==="same")return index;
+ if(rule===undefined)return preferNext&&index+1<list.length?index+1:index;
+ if(rule==="same")return index;
  if(rule==="next")return moveIndex(index,list.length,1).index;
  if(rule&&typeof rule.statement==="string"){const target=list.findIndex(s=>s.id===rule.statement);if(target>=0)return target;}
  throw Error("Destino de presión inválido");
