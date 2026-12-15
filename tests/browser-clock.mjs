@@ -86,10 +86,10 @@ try{
    const index=await page.evaluate(id=>EVIDENCE.findIndex(e=>e.id===id),id);
    assert.ok(index>=0);
    for(let i=0;i<20;i++){
-    if(await page.locator('.rcell[data-i="'+index+'"]').count())break;
-    await page.locator('.rarrow[data-d="1"]').click();
+    if(await page.locator('#mbox .rcell[data-i="'+index+'"]').count())break;
+    await page.locator('#mbox .rarrow[data-d="1"]').click();await wait(()=>recordPhase==="open");
    }
-   await page.locator('.rcell[data-i="'+index+'"]').click();
+   await page.locator('#mbox .rcell[data-i="'+index+'"]').click();await wait(()=>recordPhase==="open");
    await page.locator("#mact").click();
    await wait(()=>recordPhase==="closed");
   }
@@ -158,6 +158,35 @@ try{
    await page.screenshot({path:out+"/"+scene+"-arm9.png",fullPage:true});
    results.push({scene:scene+"-arm9",ok:true,errors});
   }catch(e){results.push({scene:scene+"-arm9",ok:false,error:String(e),errors});}finally{await page.close();}
+ }
+ // Record laboratory: actual DOM and real case-two inventory.
+ {
+  const page=await browser.newPage({viewport:{width:1000,height:960}}),errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const ready=()=>page.waitForFunction(()=>recordPhase==="open",{},{timeout:20000});
+  try{
+   await page.goto(base+"/prueba-escenas.html?escena=expediente",{waitUntil:"load"});
+   await page.locator("#scenePlay").click();await ready();
+   assert.ok(await page.evaluate(()=>EVIDENCE.length>8));
+   await page.locator('#mbox .rarrow[data-d="1"]').click();await ready();
+   assert.equal(await page.evaluate(()=>REC.sel),8);
+   assert.equal(await page.locator(".recordGhost").count(),0);
+   const trace=await page.evaluate(()=>ACTA.avTrace.read().filter(e=>e.event.startsWith("record ")));
+   const change=trace.findIndex(e=>e.event==="record changing");assert.equal(trace[change+1].tick-trace[change].tick,16);
+   await page.locator('#mbox .tabs button[data-t="perfiles"]').click();await ready();
+   await page.locator('#mbox .rcell[data-i="1"]').click();
+   await page.locator('#mbox .tabs button[data-t="pruebas"]').click();await ready();
+   assert.equal(await page.evaluate(()=>REC.sel),8);
+   await page.locator("#mclose").click();await page.waitForFunction(()=>recordPhase==="closed",{},{timeout:20000});
+   assert.equal(await page.evaluate(()=>X.list[X.idx].id),"c");
+   await page.locator("#recBtn").click();await ready();assert.equal(await page.evaluate(()=>REC.sel),8);
+   await page.locator('#mbox .rarrow[data-d="-1"]').click();await ready();
+   const i=await page.evaluate(()=>EVIDENCE.findIndex(x=>x.id==="autopsia"));assert.ok(i>=0&&i<8);
+   await page.locator('#mbox .rcell[data-i="'+i+'"]').click();await ready();
+   await page.locator("#mact").click();await page.waitForFunction(()=>ACTA.avTrace.read().some(e=>e.event==="presentation correct"),{},{timeout:25000});
+   assert.equal(await page.evaluate(()=>ACTA.avTrace.read().filter(e=>e.event==="record confirm").length),1);
+   assert.equal(errors.length,0,errors.join("; "));results.push({scene:"record-arm9",ok:true,errors});
+  }catch(e){await page.screenshot({path:out+"/record-failure.png",fullPage:true}).catch(()=>{});results.push({scene:"record-arm9",ok:false,error:String(e),errors});}finally{await page.close();}
  }
  // Playable opening scene: use the real case script and player-facing selector.
  {
