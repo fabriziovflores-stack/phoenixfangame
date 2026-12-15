@@ -144,7 +144,7 @@ function typeText(t,style,voice,done){
   const initial=Number.isFinite(typeText.vel)&&typeText.vel>0?typeText.vel:T.letra;
   cancelarTexto();const epoch=textEpoch;
   const el=$("text");el.className=style||"";el.innerHTML="";el.style.fontSize="";
-  let vel=initial,finished=false,moving=false,paused=false,due=0,remaining=0;
+  let vel=initial,finished=false,moving=false,paused=false,due=gameTime.now(),remaining=0;
   const partes=partirFrase(el,t);
   if(partes){t=partes[0];const fin=done;done=()=>{$("next").classList.add("on");typeText.pending=()=>{typeText.pending=null;typeText.vel=vel;typeText(partes[1],style,voice,fin);};};}
   const all=parseText(t),chars=all.filter(c=>!c.ctl);el.innerHTML="";
@@ -168,9 +168,9 @@ function typeText(t,style,voice,done){
     i=chars.length+1;el.innerHTML=chars.map(c=>c.cls?'<span class="r">'+esc(c.ch)+'</span>':esc(c.ch)).join("");typing=false;renderSprite();done&&done();
   };
   typeText.finish=finish;
-  const scheduleText=ms=>{remaining=ms;due=gameTime.now()+ms;tTimer=gameTime.setTimeout(step,ms);};
+  const scheduleText=(ms,rebase=false)=>{const now=gameTime.now();due=(rebase?now:Math.max(now-gameTime.step,due))+ms;remaining=Math.max(0,due-now);tTimer=gameTime.setTimeout(step,remaining);};
   typeText.pause=()=>{if(finished||paused||epoch!==textEpoch)return;paused=true;remaining=Math.max(0,due-gameTime.now());gameTime.clearTimeout(tTimer);setSpeech(false);};
-  typeText.resume=()=>{if(finished||!paused||epoch!==textEpoch)return;paused=false;setSpeech(moving&&canTalk);scheduleText(remaining);};
+  typeText.resume=()=>{if(finished||!paused||epoch!==textEpoch)return;paused=false;setSpeech(moving&&canTalk);scheduleText(remaining,true);};
   const step=()=>{if(finished||paused||epoch!==textEpoch)return;let pausa=0;
     const controls=ctlAt[i];
     if(controls){while((controls.cursor||0)<controls.length){
@@ -421,10 +421,9 @@ function swipe(pos,actor,done){
     if(!live)return;gameTime.clearTimeout(timeout);const strip=cameraStrip(panels);view=cameraCanvas();view.id="cameraPan";const g=cameraContext(view);
     top.appendChild(view);top.classList.add("cameraMoving");
     const paint=frame=>{const x=cameraX(route,frame);g.drawImage(strip,x*CAM_SCALE,0,CAM_WIDTH*CAM_SCALE,CAM_HEIGHT*CAM_SCALE,0,0,CAM_WIDTH,CAM_HEIGHT);};
-    let frame=0,deadline=null;paint(0);marcaRitmo("camara inicio");SFX.whoosh?.();
-    const step=now=>{if(!live)return;if(deadline===null){deadline=now+ndsFrames(1);}
-      if(now+.5>=deadline){frame++;paint(frame);deadline+=ndsFrames(1);if(now-deadline>ndsFrames(2))deadline=now+ndsFrames(1);
-        if(frame>=route.frames){marcaRitmo("camara fin");finish(true);return;}}
+    let frame=0;paint(0);marcaRitmo("camara inicio");SFX.whoosh?.();
+    const step=()=>{if(!live)return;frame++;paint(frame);
+      if(frame>=route.frames){marcaRitmo("camara fin");finish(true);return;}
       raf=gameTime.requestAnimationFrame(step);
     };raf=gameTime.requestAnimationFrame(step);
   }).catch(()=>finish(false));
@@ -829,7 +828,7 @@ function logoCard(img,t2,done,vs){
     v.innerHTML=`<div class="vsb a"><img src="assets/hud/vs_justo.png" alt=""></div><div class="vsm"></div><div class="vsb b"><img src="assets/hud/vs_${FISCAL==="fiscal"?"penna":FISCAL}.png" alt=""></div>`;
     v.style.display="block";v.style.setProperty("--logo-exit",ndsFrames(plan.exit)+"ms");
   }
-  let frame=0,raf=null,finished=false,leaving=false,skipped=false,deadline=null;
+  let frame=0,raf=null,finished=false,leaving=false,skipped=false;
   const paint=p=>{
     const transform=(x,y)=>"translate("+x*100/256+"cqw,"+y*100/256+"cqw)";
     h1.style.transform=transform(p.x1,p.y1);h2.style.transform=transform(p.x2,p.y2);white.style.opacity=p.white;
@@ -846,19 +845,15 @@ function logoCard(img,t2,done,vs){
     if(complete)done();
   };
   const skip=ev=>{if(finished||leaving)return;ev.stopPropagation();ev.preventDefault();skipped=true;frame=Math.max(frame,plan.entry+plan.flash+plan.hold);};
-  const step=now=>{
+  const step=()=>{
     if(finished)return;
-    if(deadline===null)deadline=now;
-    if(now+0.5>=deadline){
-      if(frame>=plan.total){cleanup(true);return;}
-      paint(logoPose(plan,frame++));
-      deadline+=ndsFrames(1);if(now-deadline>ndsFrames(2))deadline=now+ndsFrames(1);
-    }
+    if(frame>=plan.total){cleanup(true);return;}
+    paint(logoPose(plan,frame++));
     raf=gameTime.requestAnimationFrame(step);
   };
   logoCancel=()=>cleanup(false);
   if(visto)document.addEventListener("pointerdown",skip,true);
-  paint(logoPose(plan,0));raf=gameTime.requestAnimationFrame(step);
+  paint(logoPose(plan,frame++));raf=gameTime.requestAnimationFrame(step);
 }
 
 // Los controles solo se activan al llegar al final de la declaración.
@@ -1572,7 +1567,7 @@ gameTime.setInterval(()=>{
   const state=spriteState();if(seqOn)return;
   const clip=!cur.pose&&ACTA.getClip(cur.who,state.kind+":"+cur.mood);
   if(cur.damageHold||cur.slamHold||(cur.who==="ines"&&cur.pose==="point")||state.mouth!==talk||state.blink!==blink||clip)renderSprite(state);
-},25,"system");
+},ndsFrames(1),"system");
 $("box").onclick=()=>{if(recordPhase!=="closed")return;if(mode==="dialog"){ verdict.clear&&$("verdict").style.display==="flex"&&!busy&&verdict.clear(); advance(); } else if(mode==="cross"){advanceCrossText();}else if(mode==="direct"){if(!busy&&typing)typeText.finish();else if(typeText.pending&&!busy)typeText.pending();} };
 $("recBtn").onclick=()=>{ if(busy) return; if(mode==="cross") openRecord("pruebas"); else if(mode==="present") openRecord(X.prompt.tab,X.prompt.prompt); else openRecord(); };
 $("muteBtn").onclick=()=>{ muted=!muted; if(master) master.gain.value=muted?0:.8; musicEls.forEach(m=>m.muted=muted);preparedSFX.forEach(m=>m.muted=muted); $("muteBtn").textContent=muted?"🔇":"🔊"; };
