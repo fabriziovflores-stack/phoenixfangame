@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACTA CERO — Prueba del final</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=cross5">
+<link rel="stylesheet" href="css/style.css?v=camara1">
 </head>
 <body>
 <div id="ds">
@@ -43,7 +43,7 @@
     <div id="casoSel"></div>
     <p id="casoIntro">Valparaíso. Un defensor en su primer juicio. Y un cuadro de casi dos metros que habría salido por una ventana de sesenta centímetros.</p>
     <button class="gold" id="contBtn" style="display:none">▶ Continuar partida</button>
-    <div style="display:flex;gap:1cqw;flex-wrap:wrap;justify-content:center"><button id="ritmoOriginal">A/B · golpe actual</button><button id="ritmoNDS">A/B · golpe NDS (70f)</button><button id="probarContra">Probar entrada y HUD del contrainterrogatorio</button></div><div id="ritmoResultado" style="white-space:pre-wrap;font-size:2.5cqw;max-width:95%;text-align:center"></div><div id="saltos" style="display:flex;flex-wrap:wrap;gap:1.2cqw;justify-content:center;margin:1cqw 0;max-height:46cqw;overflow-y:auto;flex-shrink:1;min-height:0"></div>
+    <div style="display:flex;gap:1cqw;flex-wrap:wrap;justify-content:center"><button id="ritmoOriginal">A/B · golpe actual</button><button id="ritmoNDS">A/B · golpe NDS (70f)</button><button id="probarContra">Probar entrada y HUD del contrainterrogatorio</button><button id="camaraNueva">Cámara nueva · prueba</button><button id="camaraVieja">Cámara anterior · prueba</button></div><div id="ritmoResultado" style="white-space:pre-wrap;font-size:2.5cqw;max-width:95%;text-align:center"></div><div id="saltos" style="display:flex;flex-wrap:wrap;gap:1.2cqw;justify-content:center;margin:1cqw 0;max-height:46cqw;overflow-y:auto;flex-shrink:1;min-height:0"></div>
     <button class="gold" id="startBtn">▶ Nueva partida</button>
     <button id="musBtn">🎵 Mi música</button>
     <div id="musPanel"></div>
@@ -64,7 +64,7 @@
 <script src="assets/personajes/atlas.js?v=223"></script>
 <script src="js/assets.js?v=223"></script>
 <script src="js/acta/clips.js?v=223"></script>
-<script src="js/engine.js?v=cross5"></script>
+<script src="js/engine.js?v=camara1"></script>
 <script src="js/investigacion.js?v=223"></script>
 <script src="js/musica.js?v=ritmo2"></script>
 <script>
@@ -164,6 +164,23 @@ $("probarContra").onclick=()=>prepararInicio(()=>{
   setScene("estrado",def.who||"tito","normal");
   logoCard("assets/hud/titulo-contra.png",def.title,()=>{music(def.music||"interrogatorio");showStatement();},true);
 });
+
+function probarCamara(legacy){return prepararInicio(()=>{
+ selectCase("caso1");saveGame=()=>true;clearSave=()=>{};resetGame();
+ cameraLegacy=legacy;ritmoNDS=true;$("title").style.display="none";G.nocap=true;
+ courtOccupants.set("estrado",{who:"tito",mood:"normal",pose:""});
+ setScene("defensa","ines","normal");music("interrogatorio",true);
+ play([
+  {who:"ines",text:"Su Señoría, tengo una pregunta."},
+  {who:"tito",pan:true,text:"¿Una pregunta para mí?"},
+  {who:"fallas",pan:true,text:"¡La fiscalía exige una explicación!"},
+  {who:"ines",pan:true,text:"Y se la daré, fiscal."},
+  {who:"fallas",pan:true,text:"Adelante, abogado."},
+  {who:"tito",pan:true,text:"Bien... Estoy escuchando."}
+ ],()=>{music(null,true);resetGame();$("title").style.display="";});
+});}
+$("camaraNueva").onclick=()=>probarCamara(false);
+$("camaraVieja").onclick=()=>probarCamara(true);
 
 </script>
 </body>

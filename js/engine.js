@@ -29,7 +29,7 @@ const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspe
   trasGolpe:500 };        // tras el golpe en la mesa que sigue a la burbuja: la prueba aparece en la esquina y recién sube el cuadro             // tarjeta de cambio de día
 let G={}, pc=0, checkpoint=0, mode="idle", waiting=null, typing=false, tTimer=null, X=null, busy=false;
 
-function resetGame(){ cancelLogo();resetCrossHUD();$("tag").textContent="";resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
+function resetGame(){cancelCamera();courtOccupants.clear(); cancelLogo();resetCrossHUD();$("tag").textContent="";resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
 function drawHealth(hit){
   $("health").innerHTML=Array.from({length:MAXH},(_,i)=>`<i class="${i>=MAXH-G.health?"":"off"} ${hit&&i===MAXH-G.health-1?"hit":""}">!</i>`).join("");
 }
@@ -50,8 +50,9 @@ function setScene(pos, who, mood, pose, yaVisto){
       : ["defensa","fiscalia","estrado","locutorio"].includes(G.pos) ? "juicio" : "";   // juzgado nuevo: personajes grandes como en Phoenix (assets/juicio)
   vidaVisible();
   const sp=$("sprite");
-  if(who===undefined) return;
-  if(who===null){ drawSprite(null); return; }
+  if(who===undefined)return;
+  if(PAN_POS[G.pos]!==undefined){if(who===null)courtOccupants.delete(G.pos);else courtOccupants.set(G.pos,{who,mood:mood||"normal",pose:pose||""});}
+  if(who===null){drawSprite(null);return;}
   drawSprite(who,mood,pose);
   sp.dataset.who=who;                                   // Justo tiene su propio encuadre (para que el brazo al apuntar salga completo)
   sp.classList.toggle("flip", G.pos==="fiscalia" && who!=="fiscal");   // Penna ya viene dibujado mirando a la izquierda
@@ -229,7 +230,9 @@ function say(l, done){
     const pos0=l.pos || (enInv0 ? invBg() : (ch?ch.pos:G.pos));
     if(!go.panned && PAN_MS && PAN_POS[pos0]!==undefined && PAN_POS[G.pos]!==undefined && pos0!==G.pos
        && (l.pan || l.bubble || l.anim==="slam" || l.anim==="hit") && l.pan!==false){
-      go.panned=1; busy=true; return swipe(PAN_POS[pos0]>PAN_POS[G.pos], ()=>{ busy=false; go(); });
+      go.panned=1;busy=true;
+      const actor=l.sale?null:(l.phone||l.voz)?cur:(l.who?{who:l.who,mood:l.mood||"normal",pose:l.pose||""}:null);
+      return swipe(pos0,actor,completed=>{go.panComplete=completed;busy=false;go();});
     }
     // El indicador se actualiza junto con el estado del HUD, no con cada frase.
     const tras = !!l.bubble || TRAS_BURBUJA; TRAS_BURBUJA=false; CAJA_ESPERA=tras;   // venimos de un ¡Protesto!: el cuadro sigue escondido hasta el golpe
@@ -292,7 +295,7 @@ function say(l, done){
       }, Math.max(T.trasBurbuja, anima));
       return; }
     const camara = pos!==prevPos && prevPos!=="negro" && ["defensa","fiscalia","estrado","juez"].includes(pos);
-    const espera=Math.max(entra?ENTRADA_MS+T.trasAparecer:0, anima, slamNDS?NDS_SLAM_MS:l.anim?T.anim:0, camara?(ritmoNDS&&go.panned?ndsFrames(30)/2:T.camara):0, reveal?T.revelacion:0)+(l.wait||0);
+    const espera=Math.max(entra?ENTRADA_MS+T.trasAparecer:0, anima, slamNDS?NDS_SLAM_MS:l.anim?T.anim:0, camara?(go.panComplete?0:ritmoNDS&&go.panned?ndsFrames(30)/2:T.camara):0, reveal?T.revelacion:0)+(l.wait||0);
     if(espera>0){ $("text").textContent="";busy=true;setTimeout(()=>{if(lineEpoch!==textEpoch)return;if(slamNDS){CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");}busy=false;start();},espera); } else start();
   };
   const R=REACT[l.who], rk=R && (l.pose && R["pose:"+l.pose] ? "pose:"+l.pose : (R[l.mood||"normal"] ? (l.mood||"normal") : null));
@@ -303,12 +306,102 @@ function say(l, done){
   if(l.bubble) showBubble(l.bubble, go, l.who); else go();
 }
 /* Barrido rápido de cámara (como en la DS cuando alguien interrumpe). PAN_MS=0 lo apaga: todo vuelve a ser corte directo. */
-const PAN_MS=260, PAN_POS={defensa:0, estrado:1, fiscalia:2};
-function swipe(derecha, done){
-  const st=$("stage"), cls=derecha?"swR":"swL";const half=ritmoNDS?ndsFrames(30)/2:PAN_MS/2;st.style.setProperty("--pan-half",half+"ms");
-  st.classList.remove("swR","swL","swInR","swInL"); void st.offsetWidth; st.classList.add(cls); SFX.whoosh&&SFX.whoosh();
-  setTimeout(()=>{ st.classList.remove(cls); done(); st.classList.add(derecha?"swInR":"swInL");
-    setTimeout(()=>st.classList.remove("swInR","swInL"),half); },half);
+const PAN_MS=260,PAN_POS={defensa:0,estrado:1,fiscalia:2},COURT_ORDER=["defensa","estrado","fiscalia"];
+// Barrido autónomo con los recursos de ACTA. Cada encuadre conserva sus coordenadas originales.
+const courtOccupants=new Map(),CAM_SCALE=2,CAM_WIDTH=256,CAM_HEIGHT=192,CAM_JOIN=24;
+let cameraLegacy=/(?:^|[?&])camara=anterior(?:&|$)/.test(location.search),cameraCancel=null;
+function cancelCamera(){if(cameraCancel)cameraCancel();cameraCancel=null;}
+function cameraRoute(from,to){
+  const a=PAN_POS[from],b=PAN_POS[to];if(a===undefined||b===undefined||a===b)return null;
+  const lo=Math.min(a,b),hi=Math.max(a,b),stride=CAM_WIDTH+CAM_JOIN;
+  return {positions:COURT_ORDER.slice(lo,hi+1),start:(a-lo)*stride,end:(b-lo)*stride,frames:30};
+}
+function cameraX(route,frame){
+  const t=Math.max(0,Math.min(1,frame/route.frames));
+  // Posición entera por actualización; suave aceleración/frenado sin filtro de desenfoque.
+  const p=t*t*(3-2*t);return Math.round(route.start+(route.end-route.start)*p);
+}
+function cameraCanvas(w=CAM_WIDTH,h=CAM_HEIGHT){
+  const c=document.createElement("canvas");c.width=w*CAM_SCALE;c.height=h*CAM_SCALE;return c;
+}
+function cameraContext(c){const g=c.getContext("2d");g.setTransform(CAM_SCALE,0,0,CAM_SCALE,0,0);g.imageSmoothingEnabled=!!HD;return g;}
+function cameraActorLeft(pos,who,key){
+  const large=key.includes("|cerca|juicio|");
+  if(large){if(who==="ines")return pos==="defensa"?128:pos==="fiscalia"?184:156;return pos==="defensa"?100:pos==="fiscalia"?156:128;}
+  if(who==="ines")return pos==="defensa"?128:256*.664;
+  if(who==="fiscal")return pos==="fiscalia"?128:256*.422;
+  return pos==="defensa"?256*.4:pos==="fiscalia"?256*.6:128;
+}
+function cameraSnapshot(){
+  const c=cameraCanvas(),g=cameraContext(c),stage=$("stage").getBoundingClientRect(),spr=$("spr").getBoundingClientRect();
+  g.drawImage($("bg"),0,0,256,192);
+  if(cur&&stage.width&&stage.height){
+    const x=(spr.left-stage.left)*256/stage.width,y=(spr.top-stage.top)*192/stage.height,w=spr.width*256/stage.width,h=spr.height*192/stage.height;
+    g.save();if($("sprite").classList.contains("flip")){g.translate(x+w,y);g.scale(-1,1);g.drawImage($("spr"),0,0,w,h);}else g.drawImage($("spr"),x,y,w,h);g.restore();
+  }
+  g.drawImage($("desk"),0,0,256,192);return c;
+}
+function cameraFrame(actor){
+  if(!actor?.who)return Promise.resolve(null);
+  return new Promise((resolve,reject)=>{
+    const old=CERCA;CERCA="juicio";
+    try{getFrame(actor.who,actor.mood||"normal",actor.pose||"",0,0,(data,key)=>resolve({data,key}));}
+    catch(err){reject(err);}finally{CERCA=old;}
+  });
+}
+async function cameraPanel(pos,actor){
+  const bi=scnImg("bg",pos),di=scnImg("desk",pos);
+  if(!bi?.complete||!bi.naturalWidth||!di?.complete||!di.naturalWidth)throw Error("Fondo de cámara no preparado");
+  const portrait=await cameraFrame(actor),c=cameraCanvas(),g=cameraContext(c);
+  g.drawImage(bi,0,0,256,192);
+  if(portrait){
+    let im=portrait.data;if(im instanceof ImageData){const tmp=document.createElement("canvas");tmp.width=im.width;tmp.height=im.height;tmp.getContext("2d").putImageData(im,0,0);im=tmp;}
+    const x=cameraActorLeft(pos,actor.who,portrait.key)-128;
+    g.save();if(pos==="fiscalia"&&actor.who!=="fiscal"){g.translate(x+256,0);g.scale(-1,1);g.drawImage(im,0,0,256,192);}else g.drawImage(im,x,0,256,192);g.restore();
+  }
+  g.drawImage(di,0,0,256,192);return c;
+}
+function cameraStrip(panels){
+  const stride=CAM_WIDTH+CAM_JOIN,w=panels.length*stride-CAM_JOIN,strip=cameraCanvas(w),g=cameraContext(strip);
+  panels.forEach((p,i)=>{const x=i*stride;g.drawImage(p,x,0,CAM_WIDTH,CAM_HEIGHT);
+    if(i===0)return;
+    // Solo se interpola la junta entre perspectivas; nunca se disuelve una pantalla entera.
+    const prev=panels[i-1],edge=x-CAM_JOIN;
+    g.save();for(let n=0;n<CAM_JOIN;n++){
+      g.globalAlpha=1;g.drawImage(prev,prev.width-CAM_SCALE,0,CAM_SCALE,prev.height,edge+n,0,1,CAM_HEIGHT);
+      g.globalAlpha=(n+1)/(CAM_JOIN+1);g.drawImage(p,0,0,CAM_SCALE,p.height,edge+n,0,1,CAM_HEIGHT);
+    }g.restore();
+  });return strip;
+}
+function swipe(pos,actor,done){
+  cancelCamera();const from=G.pos,route=cameraRoute(from,pos);if(!route){done(false);return;}
+  const stage=$("stage"),top=$("topS");
+  if(cameraLegacy||!ritmoNDS){
+    const derecha=route.end>route.start,cls=derecha?"swR":"swL",half=ritmoNDS?ndsFrames(30)/2:PAN_MS/2;
+    let first=null,last=null;stage.style.setProperty("--pan-half",half+"ms");
+    stage.classList.remove("swR","swL","swInR","swInL");void stage.offsetWidth;stage.classList.add(cls);SFX.whoosh?.();
+    cameraCancel=()=>{clearTimeout(first);clearTimeout(last);stage.classList.remove("swR","swL","swInR","swInL");};
+    first=setTimeout(()=>{stage.classList.remove(cls);done(false);stage.classList.add(derecha?"swInR":"swInL");last=setTimeout(()=>{stage.classList.remove("swInR","swInL");cameraCancel=null;},half);},half);return;
+  }
+  let live=true,raf=null,timeout=null,view=null;
+  const cleanup=()=>{live=false;clearTimeout(timeout);if(raf!==null)cancelAnimationFrame(raf);view?.remove();top.classList.remove("cameraMoving");cameraCancel=null;};
+  cameraCancel=cleanup;
+  const finish=(ok)=>{if(!live)return;cleanup();done(ok);};
+  // Si falta un recurso se conserva el corte normal; no queda bloqueado el diálogo.
+  timeout=setTimeout(()=>finish(false),400);
+  let snapshot;try{snapshot=cameraSnapshot();}catch(_){finish(false);return;}
+  const oldActor=cur?{...cur}:null;if(oldActor)courtOccupants.set(from,oldActor);
+  Promise.all(route.positions.map(p=>p===from?Promise.resolve(snapshot):cameraPanel(p,p===pos?actor:courtOccupants.get(p)))).then(panels=>{
+    if(!live)return;clearTimeout(timeout);const strip=cameraStrip(panels);view=cameraCanvas();view.id="cameraPan";const g=cameraContext(view);
+    top.appendChild(view);top.classList.add("cameraMoving");
+    const paint=frame=>{const x=cameraX(route,frame);g.drawImage(strip,x*CAM_SCALE,0,CAM_WIDTH*CAM_SCALE,CAM_HEIGHT*CAM_SCALE,0,0,CAM_WIDTH,CAM_HEIGHT);};
+    let frame=0,deadline=null;paint(0);marcaRitmo("camara inicio");SFX.whoosh?.();
+    const step=now=>{if(!live)return;if(deadline===null){deadline=now+ndsFrames(1);}
+      if(now+.5>=deadline){frame++;paint(frame);deadline+=ndsFrames(1);if(now-deadline>ndsFrames(2))deadline=now+ndsFrames(1);
+        if(frame>=route.frames){marcaRitmo("camara fin");finish(true);return;}}
+      raf=requestAnimationFrame(step);
+    };raf=requestAnimationFrame(step);
+  }).catch(()=>finish(false));
 }
 /* La escena se oscurece (fin de un testimonio, silencio dramático) */
 function dim(done){ const d=$("dim"); d.classList.add("on"); setTimeout(()=>{ d.classList.remove("on"); done(); }, 700); }

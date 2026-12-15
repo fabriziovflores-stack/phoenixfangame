@@ -555,3 +555,7 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 #botS[data-hud="cross"] #controls .crossAdvance{position:absolute;right:3cqw;bottom:3cqw;width:25cqw;height:14cqw;display:none}
 #botS[data-hud="cross"][data-crossphase="writing"] #controls .crossAdvance{display:block}
 #botS[data-hud="cross"][data-crossphase="idle"] #controls .rowA,#botS[data-hud="cross"][data-crossphase="idle"] #controls .rowB{visibility:hidden}
+
+/* Cámara: la ventana recorre una tira continua; HUD y expediente no se desplazan. */
+#cameraPan{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;image-rendering:pixelated}
+#topS.cameraMoving #stage,#topS.cameraMoving #box,#topS.cameraMoving #evbox,#topS.cameraMoving #evpanel,#topS.cameraMoving #health{visibility:hidden!important}
