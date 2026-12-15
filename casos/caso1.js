@@ -126,9 +126,9 @@ const T1_OK = [
 
 /* ---------- T-2: «toqué todas las campanadas con mi martillito» contra las fotos de Chayo ---------- */
 const T2_OK = [
-  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡Esa campanada no la dio con su martillo!"},
-  {who:"ines",pose:"papel",show:"fotochayo",text:"Foto uno. 21:30. Usted toca la Clotilde con su martillo de bronce."},
-  {who:"ines",pose:"papel",sfx:"badum",text:"Foto dos. [r]22:31[/r]. La misma campana. Pero lo que tiene en la mano es una... [r]llave inglesa[/r]."},
+  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"[v=3]¡Esa campanada[p=10] [v=2]no la dio con su martillo!"},
+  {who:"ines",pose:"papel",show:"fotochayo",text:"Foto uno.[p=10] 21:30. Usted toca la Clotilde con su martillo de bronce."},
+  {who:"ines",pose:"papel",sfx:"badum",text:"Foto dos.[p=10] [r]22:31[/r]. La misma campana.[p=15] Pero lo que tiene en la mano es una... [p=15][v=5][r]llave inglesa[/r].[p=10][bgm=objecion]"},
   {who:"tito",mood:"shock",anim:"hit",sfx:"murmullo",text:"¡¿Ah?!"},
   {who:"jueza",mood:"serious",text:"Testigo. Explíquelo."},
   {who:"tito",mood:"sweat",text:"¡E-es que la Clotilde tiene sus mañas! ¡A veces quiere fierro!"},
@@ -153,9 +153,9 @@ const T2_OK = [
 
 /* ---------- T-3: «nunca fui luchador» contra el reverso del cinturón ---------- */
 const T3_OK = [
-  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡Usted sí subió a un ring, Don Tito! ¡Y no a tocar la campana!"},
+  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡Usted sí subió a un ring, Don Tito![p=10] [v=2]¡Y no a tocar la campana!"},
   {who:"ines",pose:"papel",show:"cinturon",text:"El reverso del cinturón. Aquí están grabados los campeones de la liga."},
-  {who:"ines",pose:"papel",sfx:"badum",text:"De 1991 al 2 de noviembre de 1999: [r]Héctor «El Badajo» Badajo[/r]."},
+  {who:"ines",pose:"papel",sfx:"badum",text:"De 1991 al 2 de noviembre de 1999:[p=20] [v=5][r]Héctor «El Badajo» Badajo[/r].[p=10][bgm=objecion]"},
   {who:"tito",mood:"shock",anim:"hit",sfx:"murmullo",text:"¡...!"},
   {who:"jueza",mood:"think",text:"Badajo. Su apellido, testigo."},
   {who:"tito",mood:"sad",wait:500,text:"Mi apellido. Lo de «El» lo puso el público."},
@@ -168,9 +168,9 @@ const T3_OK = [
 
 /* ---------- T-4: «la tacita no entró a ese camarín» contra la taza de la escena ---------- */
 const T4_OK = [
-  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¿No entró? ¡Entonces explíqueme esto!"},
+  {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¿No entró?[p=10] [v=2]¡Entonces explíqueme esto!"},
   {who:"ines",pose:"papel",show:"escena",text:"El camarín, a las 22:40. Junto a la banca, al lado del cuerpo..."},
-  {who:"ines",pose:"papel",text:"[r]Una taza roja con asa. Volcada. Con café.[/r]"},
+  {who:"ines",pose:"papel",text:"[v=5][r]Una taza roja con asa.[p=15] Volcada.[p=10] Con café.[/r][p=15][bgm=objecion]"},
   {who:"tito",mood:"sweat",text:"¡E-esa no es la mía! ¡Será del Rubén! ¡De cualquiera!"},
   {who:"fallas",mood:"smug",text:"Hay tazas rojas en todas las cocinas de Chile, Valdivia. Yo mismo tengo dos."},
   {who:"jueza",mood:"confused",text:"¿Usted toma café en taza roja, fiscal?"},
@@ -479,8 +479,8 @@ const SCRIPT = [
   {cmd:"music", track:"corte"},
   {who:"jueza",mood:"gavel",text:"Se abre la audiencia contra Cristóbal Leiva, acusado del homicidio de Rubén Bustos."},
   {who:"jueza",text:"Abogado Valdivia. Su primera audiencia, según mi registro."},
-  {who:"ines",mood:"sweat",text:"S-sí, Su Señoría. (¿Se nota tanto?)"},
-  {who:"jueza",mood:"serious",text:"Se nota. Tiene la credencial colgada al revés."},
+  {who:"ines",mood:"sweat",text:"[v=5]S-sí, Su Señoría.[p=15][v=3] (¿Se nota tanto?)"},
+  {who:"jueza",mood:"serious",text:"Se nota.[p=10] Tiene la credencial colgada al revés."},
   {who:"ines",mood:"shock",anim:"hit",text:"¡...!"},
   {who:"jueza",mood:"serious",text:"Una regla, entonces. La fiscalía prueba la culpa. Usted no tiene que probar la inocencia."},
   {who:"jueza",mood:"serious",text:"Lo que tiene que hacer es mostrarme dónde la prueba de la fiscalía no se sostiene."},
@@ -806,7 +806,7 @@ const SCRIPT = [
   {who:"tito",mood:"cry",wait:300,text:"..."},
   {who:"ines",pose:"papel",text:"22:25. Chispita encuentra al Toro y levanta el cinturón. Eso fue lo que usted «vio». Lo mismo que vio el gimnasio."},
   {who:"ines",pose:"papel",show:"fotochayo",text:"22:31. Le piden la campana. El martillo está escondido. Toca con la llave. [r]¡CLANK![/r]"},
-  {who:"ines",pos:"rayos",zoom:true,pose:"point",sfx:"drama",text:"¡Usted no oyó ese golpe desde la puerta, Don Tito! ¡[r]Usted lo dio[/r]!"},
+  {who:"ines",pos:"rayos",zoom:true,pose:"point",sfx:"drama",text:"¡Usted no oyó ese golpe desde la puerta, Don Tito![p=20] ¡[v=5][r]Usted lo dio[/r]!"},
   // Quiebre «La cuenta de tres» (hoja del dueño arte-original/tito-quiebre.png → q1…q16): retrocede como golpeado, toma su
   // vieja guardia, le tiemblan los puños, la rodilla le falla, y se rinde golpeando el estrado tres veces, cada vez más débil.
   {cmd:"breakdown", who:"tito", frames:["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11","q12","q13","q14","q15","q16"],
@@ -828,7 +828,7 @@ const SCRIPT = [
   {who:"fallas",mood:"serious",text:"Y pide que se remitan los antecedentes del testigo al Ministerio Público. Con el ADN del martillo, cuando llegue."},
   {who:"jueza",mood:"serious",text:"Así se hará. Contra el acusado quedaban un cinturón que no es el arma y un testimonio que el testigo retiró."},
   {who:"jueza",mood:"serious",text:"Lo que hizo el señor Badajo lo decidirá otro juicio, con su propia prueba."},
-  {who:"jueza",mood:"gavel",text:"Respecto de Cristóbal Leiva, este tribunal dicta veredicto [r]absolutorio[/r]."},
+  {who:"jueza",mood:"gavel",text:"Respecto de Cristóbal Leiva, este tribunal dicta veredicto [p=20][v=5][r]absolutorio[/r]."},
   {cmd:"gavel"},
   {cmd:"verdict", text:"NO CULPABLE", good:true},
   {cmd:"music", track:"victoria"},
@@ -852,7 +852,7 @@ const SCRIPT = [
   {who:"fallas",pos:L,mood:"serious",text:"Doce años de fiscal, y hoy aprendí algo de alguien con once días. No se acostumbre."},
   {who:"fallas",pos:L,wait:400,sale:true,text:"..."},
   {who:"ines",pos:L,mood:"down",text:"(Esta mañana creía que mi pega era sacar al cabro. Y lo saqué. Pero para eso tuve que hundir a Don Tito.)"},
-  {who:"ines",pos:L,mood:"down",text:"(Nadie me avisó que acercarse iba a doler tanto.)"},
+  {who:"ines",pos:L,mood:"down",text:"[v=5](Nadie me avisó que acercarse[p=15] iba a doler tanto.)"},
   {who:"chayo",pos:L,mood:"annoyed",text:"Mi editor otra vez. Ahora quiere la foto del juicio para la portada."},
   {who:"ines",pos:L,text:"¿Cuál le vas a mandar?"},
   {who:"chayo",pos:L,mood:"think",text:"La del campanero. La de las 21:30."},

@@ -138,13 +138,20 @@ function typeText(t,style,voice,done){
   const finish=()=>{
     if(finished||epoch!==textEpoch)return;finished=true;marcaRitmo("fin de texto");
     clearTimeout(tTimer);clearInterval(mouthTimer);mouthTimer=null;mouth(false);
-    Object.keys(ctlAt).forEach(n=>{if(+n>=i&&!ctlAt[n].done)ctlAt[n].forEach(c=>{if(c.startsWith("m=")||c.startsWith("v=")||c.startsWith("bgm="))runCtl(c,true);});});
+    Object.keys(ctlAt).forEach(n=>{if(+n>=i)ctlAt[n].slice(ctlAt[n].cursor||0).forEach(c=>{if(c.startsWith("m=")||c.startsWith("v=")||c.startsWith("bgm="))runCtl(c,true);});});
     i=chars.length+1;el.innerHTML=chars.map(c=>c.cls?'<span class="r">'+esc(c.ch)+'</span>':esc(c.ch)).join("");typing=false;renderSprite();done&&done();
   };
   typeText.finish=finish;
   const step=()=>{
     if(finished||epoch!==textEpoch)return;let pausa=0;
-    if(ctlAt[i]&&!ctlAt[i].done){ctlAt[i].done=1;ctlAt[i].forEach(x=>{if(x==="p")pausa+=T.pausa;else if(x.startsWith("p=")){if(ritmoNDS)pausa+=ndsFrames(Math.min(600,Number(x.slice(2))));}else runCtl(x);});}
+    const controls=ctlAt[i];
+    if(controls){while((controls.cursor||0)<controls.length){
+      const index=controls.cursor||0,x=controls[index];controls.cursor=index+1;
+      if(x==="p")pausa=T.pausa;
+      else if(x.startsWith("p=")){if(ritmoNDS)pausa=ndsFrames(Math.min(600,Number(x.slice(2))));}
+      else runCtl(x);
+      if(pausa)break;
+    }}
     if(pausa){mouth(false);tTimer=setTimeout(step,pausa);return;}
     if(i>=chars.length){finish();return;}
     const c=chars[i];if(!span||spanCls!==c.cls){span=document.createElement("span");if(c.cls)span.className=c.cls;spanCls=c.cls;el.appendChild(span);}span.textContent+=c.ch;
@@ -222,7 +229,7 @@ function say(l, done){
     const golpeTarde = tras && (l.anim==="slam" || /^(\[p\]|\[m=[^\]]*\])*\[a=slam\]/.test(l.text||""));   // tras la burbuja, el golpe en la mesa espera su momento
     if(golpeTarde && l.anim!=="slam") l=Object.assign({},l,{text:l.text.replace("[a=slam]","")});
     const slamNDS=esperaGolpeNDS(l);
-    if(l.anim && !golpeTarde){if(slamNDS)$("box").style.visibility="hidden";anim(l.anim);}
+    if(l.anim && !golpeTarde){if(slamNDS){CAJA_ESPERA=true;$("box").style.visibility="hidden";}anim(l.anim);}
     if(l.sacudon){ flash(); SFX.hit(); shake(1,350); }       // el testigo recibe la contradicción: destello y sacudón (como en la DS)
     tickEv(l);
     if(!tras) muestraEvPend();
@@ -254,14 +261,14 @@ function say(l, done){
     const anima=Math.max(0, seqUntil-Date.now());          // el texto espera a que termine la animación (apuntar, lentes...)
     if(tras){                                               // ritmo de la DS tras ¡Protesto!: pose quieta → ¡golpe! + prueba en la esquina → sube el cuadro → habla
       $("text").textContent=""; busy=true;
-      setTimeout(()=>{ if(golpeTarde) anim("slam"); muestraEvPend();
-        if(slamNDS&&golpeTarde)setTimeout(()=>{CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");busy=false;start();},NDS_SLAM_MS);
-        else setTimeout(()=>{ CAJA_ESPERA=false; $("box").style.visibility="";marcaRitmo("cuadro visible"); subeCuadro(); setTimeout(()=>{ busy=false; start(); }, 220); }, golpeTarde?T.trasGolpe:0);
+      setTimeout(()=>{ if(lineEpoch!==textEpoch)return;if(golpeTarde) anim("slam"); muestraEvPend();
+        if(slamNDS&&golpeTarde)setTimeout(()=>{if(lineEpoch!==textEpoch)return;CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");busy=false;start();},NDS_SLAM_MS);
+        else setTimeout(()=>{if(lineEpoch!==textEpoch)return; CAJA_ESPERA=false; $("box").style.visibility="";marcaRitmo("cuadro visible"); subeCuadro(); setTimeout(()=>{if(lineEpoch!==textEpoch)return;busy=false;start();},220); }, golpeTarde?T.trasGolpe:0);
       }, Math.max(T.trasBurbuja, anima));
       return; }
     const camara = pos!==prevPos && prevPos!=="negro" && ["defensa","fiscalia","estrado","juez"].includes(pos);
     const espera=Math.max(entra?ENTRADA_MS+T.trasAparecer:0, anima, slamNDS?NDS_SLAM_MS:l.anim?T.anim:0, camara?(ritmoNDS&&go.panned?ndsFrames(30)/2:T.camara):0, reveal?T.revelacion:0)+(l.wait||0);
-    if(espera>0){ $("text").textContent=""; busy=true; setTimeout(()=>{if(slamNDS){$("box").style.visibility="";marcaRitmo("cuadro visible");}busy=false; start(); }, espera); } else start();
+    if(espera>0){ $("text").textContent="";busy=true;setTimeout(()=>{if(lineEpoch!==textEpoch)return;if(slamNDS){CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");}busy=false;start();},espera); } else start();
   };
   const R=REACT[l.who], rk=R && (l.pose && R["pose:"+l.pose] ? "pose:"+l.pose : (R[l.mood||"normal"] ? (l.mood||"normal") : null));
   if(rk && !(plainText(l.text).startsWith("(") && l.who==="ines")){
@@ -788,7 +795,7 @@ function musicaAuto(t){ if(!MUSICA_TENSA.includes(curTrack)) music(t); }
 function conMusica(lines, track){
   if(!lines || !lines.length) return lines;
   if(lines[0].music!==undefined || lines[0].cmd) return lines;
-  if(ritmoNDS&&lines.slice(0,2).some(l=>/\[bgm=/.test(l.text||""))){if(!MUSICA_TENSA.includes(curTrack))music(null,true);return lines;}
+  if(ritmoNDS&&lines.slice(0,4).some(l=>/\[bgm=/.test(l.text||""))){if(!MUSICA_TENSA.includes(curTrack))music(null,true);return lines;}
   if(curTrack===track) return lines;                            // ya suena: no se reinicia
   if(!MUSICA_TENSA.includes(curTrack)) music(null, true);      // ¡Objeción!: la música se corta en seco; la primera frase va en silencio
   const golpe0 = lines[0].anim==="slam" || /\[a=slam\]/.test(lines[0].text||"");

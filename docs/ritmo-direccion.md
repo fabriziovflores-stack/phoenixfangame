@@ -6,6 +6,6 @@ Base b98d72a1e319943124c5297ef853f8fce2ce2dda. Perfil NDS por defecto en esta ra
 - Audio: precarga de ambos blips y espera hasta 1800 ms al inicio, caché de efectos por URL, respaldo en fallo. No se garantiza decodificación previa de todos los efectos HTMLAudio.
 - Golpe: efecto al punto inferior nominal del CSS (120 ms, no medido en juego comercial); música diferida cancelable. Barrido opcional 30 ticks con CSS, no emulación.
 - Veredicto: fin después del último impacto de letra.
-- [p=N] pausa en fotogramas, [v=N] velocidad en fotogramas, [bgm=tema] música. Seis frases de T1 dirigidas con valores elegidos de patrones NDS, no timing literal. Palabras conservadas. Perfil anterior ignora marcas nuevas. Apertura, aprendizaje y otros testimonios pendientes de dirección detallada.
+- [p=N] pausa en fotogramas, [v=N] velocidad en fotogramas, [bgm=tema] música. Dieciocho frases dirigidas entre los cuatro testimonios, el inicio del juicio, la revelación final, el veredicto y el epílogo. Los valores se eligen a partir de patrones NDS, no timing literal. Palabras conservadas; el perfil anterior ignora marcas nuevas. La apertura, aprendizaje contextual y dirección línea por línea siguen pendientes. Se verifica que la pausa anteceda a la música si ambos comandos comparten posición.
 
 Pruebas DOM/reloj simulados: tests/ritmo-nds.test.js, tests/ritmo-direccion.test.js. Sin partida completa ni salida audiovisual real verificada. No se garantiza que los restantes temporizadores de escena estén libres de carreras.
