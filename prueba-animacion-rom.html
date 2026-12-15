@@ -3,7 +3,7 @@
 <main><h1>ACTA CERO · Animaciones por fotogramas</h1><p>Laboratorio independiente de la ROM europea. Solo utiliza dibujos propios del proyecto. El patrón temporal de reposo se obtiene de una tabla de la ROM; la asignación a personajes de ACTA es una adaptación.</p>
 <section><article><label class="label" for="who">PERSONAJE</label> <select id="who"><option value="testigo">Llavín</option><option value="ines" selected>Justo Valdivia</option><option value="tito">Don Tito</option></select><div style="margin-top:12px"><canvas id="scene" width="256" height="192"></canvas></div><div class="buttons"><button data-mode="idle">Reposo</button><button data-mode="talk">Habla</button><button data-mode="blink">Parpadeo</button><button data-mode="gesture">Gesto</button><button data-mode="breakdown">Quiebre</button><button id="pause">Pausar</button><select id="speed" aria-label="Velocidad de animación"><option value="1">Velocidad real</option><option value="0.25">Cámara lenta ×0,25</option></select><button id="prevFrame" title="Cuadro anterior">◀ Cuadro</button><button id="nextFrame" title="Cuadro siguiente">Cuadro ▶</button></div><div id="caption"></div><small id="status"></small><p id="error" role="alert"></p></article>
 <article><div class="label">LÍNEA DE TIEMPO · TICKS NDS</div><p id="data"></p><div id="timeline"></div><p id="readout"></p><div class="label" id="inspectTitle">INSPECCIÓN DEL ROSTRO</div><p id="inspectHelp">Ampliación del fotograma actual. Usa los botones de cuadro para revisar el párpado sin que avance la animación.</p><canvas id="parts" width="256" height="192"></canvas><p id="diff"></p></article></section><p><small>Reloj de referencia: 59,826 ticks/s. La tabla 0 de la ROM contiene 100,4,4,4,100,3,3,3,100 y un marcador 255 que no se cuenta como duración. No se ha identificado el personaje original ni confirmado que cada tick equivalga a un VBlank. Los tiempos de habla, gestos y quiebres de esta prueba son ajustes propios. Sin cambios al juego principal.</small></p></main>
-<script src="assets/juicio/atlas.js?v=223"></script><script src="js/acta/core.js?v=223"></script><script src="js/acta/animation.js?v=anim1"></script><script src="js/acta/clips.js?v=justoidle3"></script><script>
+<script src="assets/juicio/atlas.js?v=223"></script><script src="js/acta/core.js?v=223"></script><script src="js/acta/animation.js?v=anim1"></script><script src="js/acta/clips.js?v=justotalk1"></script><script>
 "use strict";
 const $=x=>document.getElementById(x),HZ=59.8261;
 const F=(key,t)=>({key,t});
@@ -18,6 +18,7 @@ function makeClip(w,mode){
  if(w==="ines"&&mode==="idle")return {loop:true,frames:ACTA.justoIdleFrames.map(f=>({...f,t:f.ticks}))};
  if(w==="ines"&&mode==="blink")return {loop:true,frames:[...ACTA.justoBlinkFrames.map(f=>({...f,t:f.ticks})),F("base",65)]};
  if(mode==="idle")return {loop:true,frames:c.blink?idlePattern.map((t,i)=>F([1,2,3,5,6,7].includes(i)?c.blink:"base",t)):[F("base",100)]};
+ if(w==="ines"&&mode==="talk")return {loop:true,frames:ACTA.justoTalkFrames.map(f=>({...f,t:f.ticks}))};
  if(mode==="talk")return {loop:true,frames:[F("talk",5),F("base",3),F("talk",4),F("base",6)]};
  if(mode==="blink"&&c.blink)return {loop:false,frames:[F("base",4),F(c.blink,7),F("base",4)]};
  if(mode==="gesture"&&c.gesture)return {loop:false,frames:c.gesture};
@@ -48,12 +49,13 @@ function trialFrame(w,k){
 }
 function inspect(frame,view){
  const c=$("parts").getContext("2d");c.clearRect(0,0,256,192);c.imageSmoothingEnabled=false;
- if(who==="ines"){const x=view==="juicio"?100:85,y=view==="juicio"?42:33,w=48,h=36;c.drawImage(frame,x,y,w,h,0,0,256,192);$("diff").textContent="Justo · ampliación ×5,3 · "+(clip.frames[last]?.idlePart===3?"ojos cerrados":clip.frames[last]?.idlePart===2?"párpado casi cerrado":clip.frames[last]?.idlePart===1?"inicio del cierre":"ojo original / reposo");}
+ if(who==="ines"&&mode==="talk"){const x=view==="juicio"?112:92,y=view==="juicio"?62:47;c.drawImage(frame,x,y,32,24,0,0,256,192);$("diff").textContent="Justo · boca ×8 · "+(clip.frames[last]?.mouthPart?"apertura "+clip.frames[last].mouthPart:"boca original cerrada");$("inspectTitle").textContent="INSPECCIÓN DE BOCA · ×8";}
+ else if(who==="ines"){$("inspectTitle").textContent="INSPECCIÓN DEL OJO · ×5,3";const x=view==="juicio"?100:85,y=view==="juicio"?42:33,w=48,h=36;c.drawImage(frame,x,y,w,h,0,0,256,192);$("diff").textContent="Justo · ampliación ×5,3 · "+(clip.frames[last]?.idlePart===3?"ojos cerrados":clip.frames[last]?.idlePart===2?"párpado casi cerrado":clip.frames[last]?.idlePart===1?"inicio del cierre":"ojo original / reposo");}
  else{c.drawImage(frame,0,0);$("diff").textContent="Fotograma actual, sin comparación de píxeles.";}
 }
 let who="ines",mode="idle",clip=makeClip(who,mode),started=performance.now(),pausedAt=null,last=null,generation=0,speed=1;
-function begin(m){mode=m;clip=makeClip(who,m);started=performance.now();pausedAt=null;last=null;$("pause").textContent="Pausar";$("caption").textContent={idle:who==="ines"?"Justo V3: cierre progresivo de tres grados, sin modificar cejas ni contorno.":chars[who].blink?"Reposo con patrón de la ROM adaptado a dos estados de ojos.":"Reposo: no hay un parpadeo compatible registrado.",talk:"Hay algo que no encaja en este testimonio.",blink:"Parpadeo repetido. Usa cámara lenta o los botones de cuadro para inspeccionarlo.",gesture:"Animación de entrada y salida de pose.",breakdown:"Secuencia completa; conserva el último cuadro."}[m];
- $("data").textContent=clip.frames.map(f=>f.t).join(" · ");$("timeline").replaceChildren(...clip.frames.map(f=>{const e=document.createElement("span");e.style.flexGrow=f.t;e.title=(f.idlePart?"Párpado "+f.idlePart:f.key)+" · "+f.t+" ticks";return e;}));
+function begin(m){mode=m;clip=makeClip(who,m);started=performance.now();pausedAt=null;last=null;$("pause").textContent="Pausar";$("caption").textContent={idle:who==="ines"?"Justo V3: cierre progresivo de tres grados, sin modificar cejas ni contorno.":chars[who].blink?"Reposo con patrón de la ROM adaptado a dos estados de ojos.":"Reposo: no hay un parpadeo compatible registrado.",talk:who==="ines"?"Justo: ocho cuadros de habla, sobre el cuerpo original.":"Hay algo que no encaja en este testimonio.",blink:"Parpadeo repetido. Usa cámara lenta o los botones de cuadro para inspeccionarlo.",gesture:"Animación de entrada y salida de pose.",breakdown:"Secuencia completa; conserva el último cuadro."}[m];
+ $("data").textContent=clip.frames.map(f=>f.t).join(" · ");$("timeline").replaceChildren(...clip.frames.map(f=>{const e=document.createElement("span");e.style.flexGrow=f.t;e.title=(f.mouthPart?"Boca "+f.mouthPart:f.idlePart?"Párpado "+f.idlePart:f.key)+" · "+f.t+" ticks";return e;}));
  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===m)));
 }
 function compare(){$("inspectTitle").textContent=who==="ines"?"INSPECCIÓN DEL OJO · ×5,3":"FOTOGRAMA ACTUAL";$("inspectHelp").textContent="Usa ◀ Cuadro y Cuadro ▶ para detener la animación y revisar cada pose.";}
@@ -77,7 +79,7 @@ function tick(now){
  draw(c,desk);
  if(last!==s.index){last=s.index;Array.from($("timeline").children).forEach((e,i)=>e.classList.toggle("on",i===s.index));}
  if(spr)inspect(frameCanvas,spr.view);
- $("status").textContent=mode.toUpperCase()+" · "+(s.frame.idlePart>0?"parpadeo "+s.frame.idlePart:s.frame.breath?"respiración "+s.frame.breath:s.frame.key)+(s.ended?" · pose final":"");
+ $("status").textContent=mode.toUpperCase()+" · "+(s.frame.mouthPart>0?"boca "+s.frame.mouthPart:s.frame.idlePart>0?"parpadeo "+s.frame.idlePart:s.frame.breath?"respiración "+s.frame.breath:s.frame.key)+(s.ended?" · pose final":"");
  $("readout").textContent="Cuadro "+(s.index+1)+" de "+clip.frames.length+" · "+s.frame.t+" ticks (≈ "+Math.round(s.frame.t*1000/HZ)+" ms)";
  requestAnimationFrame(tick);
 }
