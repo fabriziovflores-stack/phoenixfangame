@@ -23,12 +23,14 @@ document.querySelector('#run').onclick=async function(){
   const initial=read();
   panel.classList.add('on');box.classList.add('on');dim.classList.add('negro');
   read();presentation.sync();await frame();presentation.sync();
-  assert(presentation.stats().transitions>=3,'Captura de transiciones CSS reales');
+  assert(presentation.stats().transitions>=4,'Captura de transiciones CSS reales');
   clock.stepTicks(4);clock.render();await frame();const middle=read();
   assert(middle.some((v,i)=>v!==initial[i]),'Avance tras cuatro fotogramas lógicos');
   await sleep(450);const held=read();
   assert(held.every((v,i)=>v===middle[i]),'Sin avance por tiempo de pared');
-  clock.stepTicks(30);clock.render();await frame();
+  clock.stepTicks(8);clock.render();await frame();
+  assert(read()[0]==="none"||read()[0]==="matrix(1, 0, 0, 1, 0, 0)","Panel completo en exactamente 12 fotogramas");
+  clock.stepTicks(22);clock.render();await frame();
   const end=read();
   assert(Number(end[1])===1 && Number(end[2])===1,'Final de opacidad de prueba y fundido');
   panel.classList.remove('on');box.classList.remove('on');dim.classList.remove('negro');
