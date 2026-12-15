@@ -15,6 +15,19 @@ function decode(bytes,{offset=0,end=bytes.byteLength}={}){
  }return out;
 }
 function encode(words){const bytes=new Uint8Array(words.length*2),v=new DataView(bytes.buffer);words.forEach((w,i)=>{if(!Number.isInteger(w)||w<0||w>65535)throw Error("Palabra inválida");v.setUint16(i*2,w,true);});return bytes;}
+// AGYX ARM9 0x0202a71c and 0x02024790–0x02024964.
+// Normal Western dialogue mode only. Alternate mode and skip flags are separate.
+const textProfile=Object.freeze({
+ speed(raw){if(!Number.isInteger(raw)||raw<0||raw>65535)throw Error("Velocidad inválida");const byte=raw&255;return byte===255?3:byte;},
+ normalGlyphFrames(speed){if(!Number.isInteger(speed)||speed<0||speed>255)throw Error("Registro de velocidad inválido");return speed;},
+ // ARM9 normal mode: one blip, then one glyph without blip at speed <5;
+ // speed >=5 plays every eligible glyph. Silent mode still advances phase.
+ voice(counter,frames,{blank=false,enabled=true}={}){
+  if(frames===0||blank)return {counter,play:false};
+  if(counter===0||frames>=5)return {counter:1,play:enabled};
+  return {counter:counter-1,play:false};
+ }
+});
 // Shared semantic dispatch. Raw effect operands are deliberately not translated
 // into unverified DS renderer/audio behavior. Hosts must explicitly implement them.
 function dispatch(row,handlers,state={}){
@@ -24,7 +37,8 @@ function dispatch(row,handlers,state={}){
  const call=(name,...args)=>{if(typeof handlers[name]!=="function")throw Error("Falta adaptador "+name);handlers[name](...args);};
  switch(op){
  case 0x0b:{// AGYX ARM9 0x0202a71c: byte register, 255 aliases to 3.
-  const raw=a[0]&255;state.speed=raw===255?3:raw;handlers.speed?.(state.speed);break;}
+  state.speed=textProfile.speed(a[0]);handlers.speed?.(state.speed);break;}
+ case 0x42:call("voiceSfx",a[0]!==0);break;
  case 0x1c:if(a[0]>1)throw Error("Valor hidetextbox no verificado");call("textbox",a[0]===0);break;
  case 0x1e:call("person",{id:a[0]&0x1fff,flip:!!(a[0]&0x2000),placement:a[0]>>>14,talk:a[1],idle:a[2]});break;
  case 0x0e:call("name",{id:a[0]>>>8,side:a[0]&15,raw:a[0]});break;
@@ -66,6 +80,7 @@ function createSectionRunner(clock,parsed,flowApi,host={},done=()=>{},opts={}){
   glyph:n=>{if(typeof host.glyph!=="function"||typeof host.glyphFrames!=="function")throw Error("Falta política de glifos");
    const frames=host.glyphFrames(regs.speed);if(!Number.isInteger(frames)||frames<0||frames>65535)throw Error("Velocidad de glifo no resuelta: "+regs.speed);
    host.glyph(n);delay=frames;},
+  clearPage:()=>{if(typeof host.clearPage!=="function")throw Error("Falta adaptador clearPage");host.clearPage();},
   questioning:n=>{if(typeof host.questioning!=="function")throw Error("Falta adaptador questioning");host.questioning(n);},
   effect:r=>dispatch(r,effects,regs)||(typeof host.effect==="function"&&host.effect(r)===true)
  });
@@ -95,5 +110,5 @@ function createSectionRunner(clock,parsed,flowApi,host={},done=()=>{},opts={}){
   resume(kind,value,ticket){if(!live||pumping||timer!==null||kind==="elapsed")return false;if(!vm.resume(kind,value,ticket))return false;pump();return true;},
   cancel(){finish("cancelled");},stats};
 }
-A.ndsScript=Object.freeze({decode,encode,run,dispatch,createSectionRunner,profile,slamGate,supported:Object.freeze(Object.keys(specs).map(Number))});
+A.ndsScript=Object.freeze({decode,encode,run,dispatch,createSectionRunner,profile,textProfile,slamGate,supported:Object.freeze(Object.keys(specs).map(Number))});
 })(ACTA);
