@@ -69,11 +69,11 @@ function anim(name){
     const actor=cur,epoch=textEpoch,sp=$("sprite");
     sp.classList.remove("slam","jump","jumpL","tremble");
     marcaRitmo("golpe");
-    let impacted=false;
+    let impacted=false;actor.slamHold=false;
     playActaClip(cur.who,clip,(frame)=>{
       if(frame.event!=="slamImpact"||impacted||cur!==actor||epoch!==textEpoch)return;
-      impacted=true;marcaRitmo("impacto");SFX.slam();shake();muestraEvPend();
-      if(MUS_TRAS_GOLPE){clearTimeout(musGolpeTimer);musGolpeTimer=setTimeout(()=>{if(cur===actor&&epoch===textEpoch)sueltaMusica();},Math.max(0,GOLPE_MUS_MS-ndsFrames(8)));}
+      impacted=true;actor.slamHold=true;marcaRitmo("impacto");SFX.slam();shake();muestraEvPend();
+      if(MUS_TRAS_GOLPE){clearTimeout(musGolpeTimer);musGolpeTimer=setTimeout(()=>{if(cur===actor&&epoch===textEpoch)sueltaMusica();},Math.max(0,GOLPE_MUS_MS-ndsFrames(ACTA.justoSlamImpactTick)));}
     });
     return;
   }
@@ -148,7 +148,7 @@ function typeText(t,style,voice,done){
     else if(c.startsWith("v=")){if(ritmoNDS)vel=ndsFrames(Math.max(1,Math.min(60,Number(c.slice(2)))));}
     else if(c.startsWith("bgm=")&&ritmoNDS){const key=c.slice(4);if(key==="stop")music(null,true);else if(MUSIC_GAME[key]||TRACKS[key]||TRACK_ALIAS[key])music(key,true);}
     else if(c.startsWith("ev=")||c.startsWith("evside="))evidenceCue(c);
-    else if(c.startsWith("m=")&&cur){let v=c.slice(2);if(v.startsWith("np:")){v=v.slice(3);cur.pose="";}cur.mood=v;spriteClock.reset(Date.now());spriteClock.speak(moving&&!paused&&canTalk,Date.now());renderSprite();}
+    else if(c.startsWith("m=")&&cur){let v=c.slice(2);if(v.startsWith("np:")){v=v.slice(3);cur.pose="";cur.slamHold=false;}cur.mood=v;spriteClock.reset(Date.now());spriteClock.speak(moving&&!paused&&canTalk,Date.now());renderSprite();}
     else if(c.startsWith("a=")&&!quiet)anim(c.slice(2));
   };
   const finish=()=>{
@@ -1405,6 +1405,10 @@ function renderSprite(state){
   if(!cur||seqOn)return;
   state=state||spriteState();talk=state.mouth;blink=state.blink;
   const epoch=++spriteRenderEpoch;
+  if(cur.who==="ines"&&cur.slamHold&&ACTA.justoSlamHoldFrames){
+    const f=ACTA.justoSlamHoldFrames[state.kind==="talk"&&state.mouth?1:0];
+    if(paintActaFrame(cur.who,f))return;
+  }
   if(!cur.pose){
     const kind=state.kind,clip=ACTA.getClip(cur.who,kind+":"+cur.mood);
     // En una pausa de una frase, sostener el primer cuadro (cerrado) del clip de habla.
@@ -1441,19 +1445,17 @@ function slamAssetImage(src){
   if(!SHEET_IMAGES.has(src)){const a=new Image();a.src=src;SHEET_IMAGES.set(src,a);}
   return SHEET_IMAGES.get(src);
 }
-for(const f of ACTA.justoSlamFrames||[])if(f.slamAsset)slamAssetImage(f.slamAsset);
+for(const f of [...(ACTA.justoSlamFrames||[]),...(ACTA.justoSlamHoldFrames||[])])if(f.slamAsset)slamAssetImage(f.slamAsset);
 function paintActaFrame(who,f){
   const c=$("spr").getContext("2d");
   let im,cc=null;
   if(who==="ines"&&f.slamAsset){
     const a=slamAssetImage(f.slamAsset);
-    if(!a.complete)return false;
-    if(a.naturalWidth===256&&a.naturalHeight===192){
-      c.clearRect(0,0,256,192);c.save();c.imageSmoothingEnabled=false;
-      const [dx,dy,w,h]=CERCA==="juicio"?[-12,-2,333,250]:CERCA==="cerca"?[-27,9,333,250]:[0,0,256,192];
-      c.drawImage(a,dx,dy,w,h);c.restore();
-      $("sprite").dataset.cerca=CERCA==="juicio"?"2":CERCA==="cerca"?"1":"";return true;
-    }
+    if(!a.complete||a.naturalWidth!==384||a.naturalHeight!==384)return false;
+    c.clearRect(0,0,256,192);c.save();c.imageSmoothingEnabled=!!HD;
+    if(HD)c.imageSmoothingQuality="high";
+    c.drawImage(a,...ACTA.justoSlamRect(f,CERCA));c.restore();
+    $("sprite").dataset.cerca=CERCA==="juicio"?"2":CERCA==="cerca"?"1":"";return true;
   }
   if(f.src){
     if(!SHEET_IMAGES.has(f.src)){im=new Image();im.src=f.src;SHEET_IMAGES.set(f.src,im);}else im=SHEET_IMAGES.get(f.src);
@@ -1514,7 +1516,8 @@ function drawSprite(who,mood,pose){
   if(!cur||cur.who!==who){ c.clearRect(0,0,256,192);          // entra un personaje nuevo: fundido (salvo corte de cámara)
     const cv=$("spr"); cv.classList.remove("fadein"); void cv.offsetWidth; if(!drawSprite.corte) cv.classList.add("fadein"); }
   const emotion=mood||"normal",samePose=mismo&&cur.mood===emotion&&cur.pose===ahora;
-  cur={who,mood:emotion,pose:ahora};talk=0;blink=0;
+  const slamHold=!!(mismo&&cur.slamHold&&ahora==="slam");
+  cur={who,mood:emotion,pose:ahora,slamHold};talk=0;blink=0;
   if(!samePose)spriteClock.reset(Date.now());else spriteClock.speak(false,Date.now());
   if(seq && !drawSprite.sinAnim) playSeq(who,seq[0],seq[1]); else { stopSeq(); renderSprite(); }
   getFrame(who,cur.mood,cur.pose,1,0); getFrame(who,cur.mood,cur.pose,0,1);
