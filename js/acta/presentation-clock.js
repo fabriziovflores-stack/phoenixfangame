@@ -32,7 +32,9 @@
      timing.mark("CSS start",{name,kind,target:element.id||element.tagName,pseudo:a.effect?.pseudoElement||null});
     }
     const end=a.effect.getComputedTiming().endTime;
-    const t=Math.max(0,Math.min(end,now-state.birth));
+    const elapsed=Math.max(0,now-state.birth);
+    // Decimal CSS durations round the NDS frame time to tenths of a millisecond.
+    const t=Number.isFinite(end)&&elapsed>=end-.05?end:Math.min(end,elapsed);
     if(a.playState==="running")a.pause();
     if(t!==state.last){a.currentTime=t;state.last=t;}
     if(Number.isFinite(end)&&t>=end&&!state.done){state.done=true;completed++;timing.mark("CSS complete",{name:state.name,kind:state.kind,durationMs:round(now-state.birth)});}
