@@ -49,4 +49,10 @@ if(process.argv[2]){
  for(const e of g.edges.filter(e=>e.kind==="page-jump")){const vm=newVm();vm.start(e.section);const x=drive(vm,x=>x.section!==e.section);assert.equal(x.section,e.to.section);counts.pageJump++;}
  for(const e of g.edges.filter(e=>["jump","far"].includes(e.kind))){const vm=newVm();vm.start(e.section);const x=drive(vm,x=>x.section!==e.section);assert.equal(x.section,e.to.section);assert.equal(p.sections[x.section].rows[x.index].offset,e.to.offset);counts[e.kind]++;}
  assert.deepEqual(counts,{choice:22,press:20,pageJump:14,jump:22,far:3});console.log("PASS original instruction control-only traces",counts);
+ assert.deepEqual(g.groups,[{start:38,end:47},{start:63,end:68},{start:80,end:83}]);
+ for(const group of g.groups)for(let s=group.start;s<=group.end;s++){
+  let v=newVm();v.start(s);let x=drive(v,x=>x.status==="halt");assert.equal(v.resume("previous",null,x.ticket),s>group.start);if(s>group.start)assert.equal(v.stats().section,s-1);
+  v=newVm();v.start(s);x=drive(v,x=>x.status==="halt");assert.ok(v.resume("next",null,x.ticket));assert.equal(v.stats().section,s+1);
+ }
+ console.log("PASS 40 navigation checks on original testimony statements");
 }
