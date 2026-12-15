@@ -21,6 +21,8 @@ function test(){
  const bad=A.ndsScript.createSectionRunner(c,fixture([[0,0x0b,255,0x92,13]]),F,host,r=>result=r);bad.start();assert.equal(result.status,"error");assert.ok(result.error.includes("255"));
  const missing=A.ndsScript.createSectionRunner(c,fixture([[0,0x27,30,1,13]]),F,{},r=>result=r);missing.start();assert.equal(result.status,"error");assert.ok(result.error.includes("shake"));
  const cycle=A.ndsScript.createSectionRunner(c,fixture([[0,0x2c,128,13]]),F,{},r=>result=r,{maxBurst:16});cycle.start();assert.equal(result.status,"error");assert.ok(result.error.includes("Presupuesto"));
+ const exact=A.ndsScript.createSectionRunner(c,fixture([[0,13]]),F,{},r=>result=r,{maxBurst:2});exact.start();assert.equal(result.status,"complete");
+ let traceCancel,effectCalls=0;traceCancel=A.ndsScript.createSectionRunner(c,fixture([[0,0x0c,1,0x06,1,0,13]]),F,{trace:r=>{if(r.op===6)traceCancel.cancel();},instructions:{sound(){effectCalls++;}}},r=>result=r);traceCancel.start();c.stepTicks(1);assert.equal(result.status,"cancelled");assert.equal(effectCalls,0);assert.equal(c.stats().pending,0);
  const raw=[],regs={};const handlers={showEvidence:x=>raw.push(x),shake:(...a)=>raw.push(a),centerText:x=>raw.push(x),newline:()=>raw.push("line")};
  for(const r of [{op:0x13,args:[0x101]},{op:0x27,args:[30,2]},{op:0x5d,args:[1]},{op:1,args:[]}])assert.ok(A.ndsScript.dispatch(r,handlers,regs));
  assert.deepEqual(raw,[257,[30,2],1,"line"]);assert.equal(A.ndsScript.dispatch({op:0x74,args:[1,2]},handlers,regs),false);
