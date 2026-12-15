@@ -1302,26 +1302,27 @@ function recordConfirm(){
 function renderRecord(){
   const items=recItems(), n=items.length, per=8;
   const canPresent = recordCanPresent();
-  REC.sel=Math.max(0,Math.min(REC.sel,n-1)); const it=items[REC.sel]; const page=Math.floor(REC.sel/per), pages=Math.max(1,Math.ceil(n/per));
+  REC.sel=Math.max(0,Math.min(REC.sel,n-1)); const it=items[REC.sel]; if(!it)REC.view="grid";
+  $("mbox").dataset.recordView=REC.view;
+  const page=Math.floor(REC.sel/per), pages=Math.max(1,Math.ceil(n/per));
   const head=`<div id="rhead"><div class="tabs"><button data-t="pruebas" class="${recTab==="pruebas"?"on":""}">Pruebas</button><button data-t="perfiles" class="${recTab==="perfiles"?"on":""}">Perfiles</button></div>${canPresent&&it?`<button class="obj" id="mact">¡Presentar!</button>`:""}</div>`
-    +(REC.prompt?`<div id="mprompt">${REC.prompt}</div>`:"");
+    +(REC.prompt&&REC.view==="grid"?`<div id="mprompt">${REC.prompt}</div>`:"");
   let body="";
-  if(!it) body=`<div id="rname">(vacío)</div>`;
-  else if(REC.view==="grid"){
+  if(REC.view==="grid"){
     const cells=[]; for(let i=page*per;i<page*per+per;i++){ const x=items[i]; cells.push(x?`<div class="rcell${i===REC.sel?" sel":""}" data-i="${i}">${recPic(x)}</div>`:`<div class="rcell vacia"></div>`); }
-    body=`<div id="rname">${esc(it.name)}</div><div id="rgrid"><button class="rarrow" data-d="-1" ${pages>1?"":"disabled"}>◀</button><div class="rcells">${cells.join("")}</div><button class="rarrow" data-d="1" ${pages>1?"":"disabled"}>▶</button></div>
-      <div id="rhint">Toca otra vez para ver la ficha${pages>1?` · página ${page+1}/${pages}`:""}</div>`;
+    body=`<div id="rname">${it?esc(it.name):"(vacío)"}</div><div id="rgrid"><button class="rarrow" data-d="-1" aria-label="Página anterior" ${pages>1?"":"disabled"}>◀</button><div class="rcells">${cells.join("")}</div><button class="rarrow" data-d="1" aria-label="Página siguiente" ${pages>1?"":"disabled"}>▶</button></div>
+      <div id="rhint">${page+1}/${pages}</div>`;
   } else {
     const tipo=it.tipo||(recTab==="perfiles"?"Perfil":""), origen=it.origen||"";
     const nota=G.notes[it.id];
-    body=`<div id="rdet" class="${REC.anim}"><button class="rarrow" data-d="-1" ${n>1?"":"disabled"}>◀</button>
+    body=`<div id="rdet" class="${REC.anim}"><button class="rarrow" data-d="-1" aria-label="Ficha anterior" ${n>1?"":"disabled"}>◀</button>
         <div class="rcard"><div class="ric">${recPic(it)}</div><div class="rinfo"><div class="rnm">${esc(it.name)}</div>${tipo||origen?`<div class="rtipo">${tipo?"Tipo: "+esc(tipo):""}${tipo&&origen?"<br>":""}${origen?"Origen: "+esc(origen):""}</div>`:""}</div></div>
-        <button class="rarrow" data-d="1" ${n>1?"":"disabled"}>▶</button></div>
-      <div id="rdesc">${esc(G.notes["desc:"+it.id]||it.desc||"")}${nota?`<div class="rnota">▸ ${esc(nota)}</div>`:""}${it.ver?`<button id="mver">🔍 Ver en grande</button>`:""}</div>`;
+        <button class="rarrow" data-d="1" aria-label="Ficha siguiente" ${n>1?"":"disabled"}>▶</button></div>
+      <div id="rdesc">${REC.prompt?`<div class="recordPrompt">${REC.prompt}</div>`:""}${esc(G.notes["desc:"+it.id]||it.desc||"")}${nota?`<div class="rnota">▸ ${esc(nota)}</div>`:""}</div>`;
   }
   const volver = REC.view==="det" ? `<button id="mback">◂ Volver</button>`
     : mode==="present" ? "" : mode==="silpresent" ? `<button id="mquit">Retirarse</button>` : `<button id="mclose">Volver</button>`;
-  $("mbox").innerHTML=head+body+`<div class="row">${volver}</div>`;
+  $("mbox").innerHTML=head+body+`<div class="row">${volver}${REC.view==="det"&&it?.ver?`<button id="mver">Ver en grande</button>`:""}</div>`;
   REC.anim="";
   $("mbox").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ if(recTab===b.dataset.t)return;recordChange(()=>{recTab=b.dataset.t;REC.sel=recordIndex();REC.view="grid";SFX.pestana&&SFX.pestana();},b.dataset.t==="pruebas"?"desdeIzq":"desdeDer"); });
   $("mbox").querySelectorAll(".rcell[data-i]").forEach(c=>c.onclick=()=>{ if(!recordUsable())return;SFX.ok&&SFX.ok();recordSelect(+c.dataset.i); });
