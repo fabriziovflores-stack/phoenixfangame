@@ -55,8 +55,8 @@ body{margin:0;flex-direction:column;justify-content:flex-start;align-items:cente
 </div>
 <script src="js/acta/core.js?v=223"></script>
 <script src="js/acta/frame-clock.js?v=clock032"></script>
-<script src="js/acta/nds-script.js?v=arm9cross1"></script>
-<script src="js/acta/nds-flow.js?v=arm9cross1"></script>
+<script src="js/acta/nds-script.js?v=dialogoarm9"></script>
+<script src="js/acta/nds-flow.js?v=dialogoarm9"></script>
 <script src="js/acta/presentation-clock.js?v=clock032"></script>
 <script src="js/acta/animation.js?v=anim1"></script>
 <script src="js/casos.js?v=223"></script>
@@ -72,7 +72,7 @@ body{margin:0;flex-direction:column;justify-content:flex-start;align-items:cente
 <script src="js/assets.js?v=223"></script>
 <script src="js/acta/clips.js?v=justosweat1"></script><script src="js/acta/justo-nds.js?v=pointv4"></script>
 <script src="js/acta/scene-director.js?v=director1"></script>
-<script src="js/engine.js?v=arm9cross1"></script>
+<script src="js/engine.js?v=dialogoarm9"></script>
 <script src="js/investigacion.js?v=clock03"></script>
 <script src="js/musica.js?v=ritmo2"></script>
 <script>
@@ -118,6 +118,7 @@ function startCrossCheckpoint(action,done){
  if(action==="objection")presentItem("autopsia");else press();
 }
 const ESCENAS=[
+ {id:"dialogo-nds",tipo:"Diálogo NDS",nombre:"Pausas, velocidades y voz — contradicción de Don Tito",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>contra("t1","c2")},
  {id:"protesto",tipo:"Checkpoint inmediato",nombre:"¡Protesto! — autopsia contra Don Tito",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>[{cmd:"demoCrossCheckpoint",action:"objection"}],trial:true,quick:true},
  {id:"unmomento-normal",tipo:"Checkpoint NDS",nombre:"¡Un momento! — declaración normal (debe avanzar)",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>[{cmd:"demoCrossCheckpoint",action:"next"}],trial:true,quick:true},
  {id:"unmomento-final",tipo:"Checkpoint NDS",nombre:"¡Un momento! — última declaración (retorno especial)",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>[{cmd:"demoCrossCheckpoint",action:"last"}],trial:true,quick:true},
