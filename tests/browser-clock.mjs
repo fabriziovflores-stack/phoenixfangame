@@ -128,6 +128,37 @@ try{
    results.push({scene:"minijuicio",ok:true,...data,errors});
   }catch(e){await page.screenshot({path:out+"/minijuicio-failure.png",fullPage:true}).catch(()=>{});results.push({scene:"minijuicio",ok:false,error:String(e),errors});}finally{await page.close();}
  }
+ // Evidence checkpoints run the real handler with actual browser assets.
+ for(const [scene,route,loss] of [["protesto","correct",null],["prueba-incorrecta","wrong",1],["prueba-tutorial","tutorial",0]]){
+  const page=await browser.newPage({viewport:{width:1000,height:960}}),errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  try{
+   await page.goto(base+"/prueba-escenas.html?escena="+scene+"&ritmo=nds",{waitUntil:"load"});
+   await page.locator("#scenePlay").click();
+   await page.waitForFunction(r=>ACTA.avTrace.read().some(e=>e.event==="presentation "+r),route,{timeout:25000});
+   if(route!=="tutorial"){
+    await page.waitForFunction(()=>ACTA.avTrace.read().some(e=>e.event==="primer carácter"),{},{timeout:25000});
+    const trace=await page.evaluate(()=>ACTA.avTrace.read());
+    const tick=e=>trace.find(x=>x.event===e)?.tick;
+    assert.equal(tick("interruption presentation-pulse")-tick("interruption bubble"),10);
+    assert.equal(tick("interruption handoff")-tick("interruption bubble"),56);
+   }
+   if(loss!==null){
+    for(let i=0;i<100;i++){
+     if(await page.evaluate(()=>mode==="cross"))break;
+     await page.waitForFunction(()=>!busy&&(mode==="dialog"||mode==="cross"),{},{timeout:25000});
+     await page.evaluate(()=>{if(mode==="dialog"&&!busy){if(typing)typeText.finish();else if(typeText.pending)typeText.pending();else advance();}});
+     await page.waitForTimeout(80);
+    }
+    await page.waitForFunction(()=>mode==="cross",{},{timeout:25000});
+    const state=await page.evaluate(()=>({id:X.list[X.idx].id,health:G.health,max:MAXH,penalties:ACTA.avTrace.read().filter(e=>e.event==="presentation penalty").length}));
+    assert.equal(state.id,"a");assert.equal(state.health,state.max-loss);assert.equal(state.penalties,loss);
+   }
+   assert.equal(errors.length,0,errors.join("; "));
+   await page.screenshot({path:out+"/"+scene+"-arm9.png",fullPage:true});
+   results.push({scene:scene+"-arm9",ok:true,errors});
+  }catch(e){results.push({scene:scene+"-arm9",ok:false,error:String(e),errors});}finally{await page.close();}
+ }
  // Playable opening scene: use the real case script and player-facing selector.
  {
   const page=await browser.newPage({viewport:{width:1000,height:960}}),errors=[];
