@@ -19,8 +19,9 @@ typeText.vel=35;typeText("AB[p=15][v=6]CD[bgm=objecion]E","",700,()=>done++);
 tickTo(100);assert(typing&&!talk&&musicCalls.length===0,"pause closes mouth");
 tickTo(1500);assert(done===1&&cues===3&&musicCalls.join()==="objecion"&&!talk,"sound and music");
 typeText("AB|CD","",700,()=>done++);tickTo(2000);assert(!!typeText.pending,"pagination");typeText.pending();tickTo(2500);assert(done===2,"second page");
+typeText("FREEZE","",700,()=>done+=10);typeText.pause();const frozen=cues;tickTo(2900);assert(cues===frozen,"record freezes writing");typeText.resume();tickTo(3400);assert(done===12,"record resumes writing");done-=10;
 typeText("old","",700,()=>done+=100);const old=typeText.finish;typeText("new","",700,()=>done++);old();typeText.finish();typeText.finish();assert(done===3,"finish once");
-typeText("AB[p=60][bgm=objecion]C","",700,()=>done++);tickTo(2600);assert(musicCalls.length===1,"music after pause, not before");typeText.finish();assert(done===4&&musicCalls.length===2,"skip persistent music");
+typeText("AB[p=60][bgm=objecion]C","",700,()=>done++);tickTo(3500);assert(musicCalls.length===1,"music after pause, not before");typeText.finish();assert(done===4&&musicCalls.length===2,"skip persistent music");
 `)();
 new Function(`
 let now=0,fn=null,seqOn=false,seqUntil=0,seqTimer=null,painted=[],sounds=[],finished=0;

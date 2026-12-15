@@ -15,7 +15,7 @@ function velocidadLinea(l){return typeof l.speed==="number"&&l.speed>0?l.speed:(
 let textEpoch=0,mouthTimer=null;
 function cancelarTexto(){
   textEpoch++;clearTimeout(tTimer);clearInterval(mouthTimer);mouthTimer=null;
-  typing=false;typeText.pending=null;typeText.finish=()=>{};setTalk(0);
+  typing=false;typeText.pending=null;typeText.finish=()=>{};typeText.pause=null;typeText.resume=null;setTalk(0);
 }
 const ENTRADA_MS=300;     // fundido cuando aparece un personaje nuevo en el mismo lugar
 const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspensivos:450, pausa:450,
@@ -29,9 +29,9 @@ const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspe
   trasGolpe:500 };        // tras el golpe en la mesa que sigue a la burbuja: la prueba aparece en la esquina y recién sube el cuadro             // tarjeta de cambio de día
 let G={}, pc=0, checkpoint=0, mode="idle", waiting=null, typing=false, tTimer=null, X=null, busy=false;
 
-function resetGame(){ cancelarTexto();stopSeq();clearTimeout(EV_PEND_T);EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
+function resetGame(){ resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();clearTimeout(EV_PEND_T);EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
 function drawHealth(hit){
-  $("health").innerHTML=Array.from({length:MAXH},(_,i)=>`<i class="${i<G.health?"":"off"} ${hit&&i===G.health?"hit":""}">!</i>`).join("");
+  $("health").innerHTML=Array.from({length:MAXH},(_,i)=>`<i class="${i>=MAXH-G.health?"":"off"} ${hit&&i===MAXH-G.health-1?"hit":""}">!</i>`).join("");
 }
 
 /* escena */
@@ -61,11 +61,11 @@ function vidaVisible(){ const fuera=G.pos==="negro" || ((G.inv || $("stage").cla
   const h=$("health"), antes=h.style.visibility!=="hidden"; h.style.visibility = fuera ? "hidden" : "";
   if(!fuera && !antes){ h.classList.remove("entra"); void h.offsetWidth; h.classList.add("entra"); } }   // la vida entra deslizándose desde la derecha
 function anim(name){
-  const clip=cur&&ACTA.getClip(cur.who,"action:"+name);if(clip&&Number.isFinite(clip.loops)){playActaClip(cur.who,clip);return;}
+  const clip=cur&&ACTA.getClip(cur.who,"action:"+name);if(clip&&Number.isFinite(clip.loops)){if(name==="slam")muestraEvPend();playActaClip(cur.who,clip);return;}
   const sp=$("sprite"), st=$("stage");
   sp.classList.remove("slam","jump","jumpL","tremble"); void sp.offsetWidth;
   if(name==="slam"){marcaRitmo("golpe");sp.classList.add("slam");
-    const actor=cur;const impact=()=>{if(cur!==actor)return;marcaRitmo("impacto");SFX.slam();shake();};
+    const actor=cur;const impact=()=>{if(cur!==actor)return;marcaRitmo("impacto");SFX.slam();shake();muestraEvPend();};
     if(ritmoNDS)setTimeout(impact,120);else impact();
     if(MUS_TRAS_GOLPE){clearTimeout(musGolpeTimer);musGolpeTimer=setTimeout(sueltaMusica,GOLPE_MUS_MS);}
   }
@@ -119,14 +119,14 @@ function typeText(t,style,voice,done){
   const initial=Number.isFinite(typeText.vel)&&typeText.vel>0?typeText.vel:T.letra;
   cancelarTexto();const epoch=textEpoch;
   const el=$("text");el.className=style||"";el.innerHTML="";el.style.fontSize="";
-  let vel=initial,finished=false,moving=false;
+  let vel=initial,finished=false,moving=false,paused=false,due=0,remaining=0;
   const partes=partirFrase(el,t);
   if(partes){t=partes[0];const fin=done;done=()=>{$("next").classList.add("on");typeText.pending=()=>{typeText.pending=null;typeText.vel=vel;typeText(partes[1],style,voice,fin);};};}
   const all=parseText(t),chars=all.filter(c=>!c.ctl);el.innerHTML="";
   let i=0,span=null,spanCls=null;typing=true;$("next").classList.remove("on");
   const ctlAt={};let k=0;all.forEach(c=>{if(c.ctl)(ctlAt[k]=ctlAt[k]||[]).push(c.ctl);else k++;});
   const mouth=v=>{moving=!!v&&canTalk;if(!moving)setTalk(0);};
-  mouthTimer=setInterval(()=>{if(epoch===textEpoch&&moving&&!seqOn)setTalk(!talk);},100);
+  mouthTimer=setInterval(()=>{if(epoch===textEpoch&&moving&&!paused&&!seqOn)setTalk(!talk);},100);
   const runCtl=(c,quiet)=>{
     if(c==="s"){if(!quiet)shake();}
     else if(c==="f"){if(!quiet)flash();}
@@ -137,13 +137,15 @@ function typeText(t,style,voice,done){
   };
   const finish=()=>{
     if(finished||epoch!==textEpoch)return;finished=true;marcaRitmo("fin de texto");
-    clearTimeout(tTimer);clearInterval(mouthTimer);mouthTimer=null;mouth(false);
+    clearTimeout(tTimer);clearInterval(mouthTimer);mouthTimer=null;typeText.pause=null;typeText.resume=null;mouth(false);
     Object.keys(ctlAt).forEach(n=>{if(+n>=i)ctlAt[n].slice(ctlAt[n].cursor||0).forEach(c=>{if(c.startsWith("m=")||c.startsWith("v=")||c.startsWith("bgm="))runCtl(c,true);});});
     i=chars.length+1;el.innerHTML=chars.map(c=>c.cls?'<span class="r">'+esc(c.ch)+'</span>':esc(c.ch)).join("");typing=false;renderSprite();done&&done();
   };
   typeText.finish=finish;
-  const step=()=>{
-    if(finished||epoch!==textEpoch)return;let pausa=0;
+  const scheduleText=ms=>{remaining=ms;due=performance.now()+ms;tTimer=setTimeout(step,ms);};
+  typeText.pause=()=>{if(finished||paused||epoch!==textEpoch)return;paused=true;remaining=Math.max(0,due-performance.now());clearTimeout(tTimer);setTalk(0);};
+  typeText.resume=()=>{if(finished||!paused||epoch!==textEpoch)return;paused=false;scheduleText(remaining);};
+  const step=()=>{if(finished||paused||epoch!==textEpoch)return;let pausa=0;
     const controls=ctlAt[i];
     if(controls){while((controls.cursor||0)<controls.length){
       const index=controls.cursor||0,x=controls[index];controls.cursor=index+1;
@@ -152,7 +154,7 @@ function typeText(t,style,voice,done){
       else runCtl(x);
       if(pausa)break;
     }}
-    if(pausa){mouth(false);tTimer=setTimeout(step,pausa);return;}
+    if(pausa){mouth(false);scheduleText(pausa);return;}
     if(i>=chars.length){finish();return;}
     const c=chars[i];if(!span||spanCls!==c.cls){span=document.createElement("span");if(c.cls)span.className=c.cls;spanCls=c.cls;el.appendChild(span);}span.textContent+=c.ch;
     if(i===0)marcaRitmo("primer carácter");
@@ -161,7 +163,7 @@ function typeText(t,style,voice,done){
     i++;const nx=chars[i]?.ch,pv=chars[i-2]?.ch;
     const d=c.ch==="…"||(c.ch==="."&&pv==="."&&nx!==".")?T.suspensivos:c.ch==="."&&nx==="."?vel:".!?".includes(c.ch)&&(nx===" "||nx===undefined)?T.punto:c.ch===","?T.coma:vel;
     if(d>Math.max(vel,100))mouth(false);
-    tTimer=setTimeout(step,d);
+    scheduleText(d);
   };
   step();
 }
@@ -169,26 +171,35 @@ function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
 /* una línea de diálogo */
 /* ---------- Pruebas en pantalla ---------- */
-let evPanelTTL=0, evBoxTTL=0;
+let evPanelTTL=0,evBoxTTL=0,evBoxId=null,evHeld=false,evAcquire=false,evAcquireToken=0;
 function evPic(it){ return EVIMG[it.id]?`<img src="${EVIMG[it.id]}">`:(it.icon||miniFace(it.who)||""); }
 function showEvPanel(it,by){        // panel que baja cuando una prueba entra al expediente
   const p=$("evpanel"); p.querySelector(".pic").innerHTML=evPic(it); p.querySelector(".nm").textContent=it.name;
   p.querySelector(".ds").textContent="Tipo: Prueba"+(by?"\nAportada por "+by+".":"")+"\n"+it.desc.split(". ")[0].slice(0,90)+".";
-  p.classList.add("on"); evPanelTTL=2; SFX.ding();
+  p.classList.add("on");evPanelTTL=2;duckEvidenceMusic();SFX.ding();
 }
-function showEvBox(id,ttl){         // recuadro con la prueba de la que se está hablando
+function showEvBox(id,ttl,hold=false){         // recuadro con la prueba de la que se está hablando
   const it=EVIDENCE.find(e=>e.id===id)||PROFILES.find(e=>e.id===id); if(!it) return;
-  const b=$("evbox"); b.innerHTML=evPic(it); b.classList.add("on"); evBoxTTL=ttl||4;
+  const b=$("evbox");if(evBoxId!==id){b.innerHTML=evPic(it);b.classList.remove("on");void b.offsetWidth;}b.classList.add("on");evBoxId=id;evHeld=hold||(evHeld&&ttl===undefined);evBoxTTL=evHeld?0:ttl||4;
 }
-function hideEv(){ evPanelTTL=evBoxTTL=0; $("evpanel").classList.remove("on"); $("evbox").classList.remove("on"); }
+function hideEvBox(){evBoxTTL=0;evBoxId=null;evHeld=false;$("evbox").classList.remove("on");}
+function hideEv(){evPanelTTL=0;$("evpanel").classList.remove("on");hideEvBox();}
+function resetEvidenceHUD(){evAcquireToken++;evAcquire=false;const p=$("evAcquire");if(p){p.hidden=true;p.className="";p.replaceChildren();}resetEvidenceDuck();}
 function tickEv(l){
-  if(evBoxTTL>0){ if(--evBoxTTL<=0) $("evbox").classList.remove("on"); }
-  const b=$("evbox"); b.classList.toggle("L",G.pos==="fiscalia"); b.classList.toggle("R",G.pos!=="fiscalia");
+  if(l.evHide===true)hideEvBox();
+  if(!evHeld&&evBoxTTL>0&&--evBoxTTL<=0)hideEvBox();
+  const b=$("evbox"),left=l.evSide==="left"||(l.evSide!=="right"&&G.pos==="fiscalia");
+  b.classList.toggle("L",left);b.classList.toggle("R",!left);
 }
 function evBeat(it,by,done){
-  EVIDENCE.push(it); showEvPanel(it,by);
-  $("name").textContent=""; canTalk=false; mode="dialog"; renderControls();
-  waiting=()=>{ $("evpanel").classList.remove("on"); busy=true; setTimeout(()=>{ busy=false; done(); },320); };
+  if(!EVIDENCE.some(x=>x.id===it.id))EVIDENCE.push(it);
+  hideEvBox();showEvPanel(it,by);evAcquire=true;const token=++evAcquireToken;
+  const p=$("evAcquire"),index=EVIDENCE.findIndex(x=>x.id===it.id),start=Math.floor(index/8)*8;
+  p.innerHTML='<div class="acqHead">Expediente · Pruebas</div><div class="acqName">'+esc(it.name)+'</div><div class="acqGrid">'+Array.from({length:8},(_,i)=>{const x=EVIDENCE[start+i];return '<div class="acqCell'+(start+i===index?' new':'')+'">'+(x?recPic(x):'')+'</div>';}).join("")+'</div><button class="acqNext">Continuar ▶</button>';
+  p.hidden=false;p.className="acqEnter";p.querySelector("button").onclick=()=>advance();
+  recordSelection.pruebas=it.id;
+  $("name").textContent="";canTalk=false;mode="dialog";renderControls();
+  waiting=()=>{busy=true;$("evpanel").classList.remove("on");p.className="acqExit";setTimeout(()=>{if(token!==evAcquireToken)return;resetEvidenceHUD();busy=false;done();},ndsFrames(18));};
   typeText.vel=T.letra;typeText("«"+it.name+"» se agregó al expediente.","narr","type",()=>{ if(mode==="dialog") $("next").classList.add("on"); });
 }
 function say(l, done){
@@ -232,13 +243,13 @@ function say(l, done){
     if(l.anim && !golpeTarde){if(slamNDS){CAJA_ESPERA=true;$("box").style.visibility="hidden";}anim(l.anim);}
     if(l.sacudon){ flash(); SFX.hit(); shake(1,350); }       // el testigo recibe la contradicción: destello y sacudón (como en la DS)
     tickEv(l);
-    if(!tras) muestraEvPend();
+    if(!tras&&!golpe) muestraEvPend();
     if(l.damage) takeDamage();
     if(l.confetti) confetti();
     if(l.sfx && SFX[l.sfx]) SFX[l.sfx]();                   // sonido puntual: sfx:"badum", etc.
     if(l.read){ G.notes[l.read[0]]=l.read[1]; SFX.realize(); showEvBox(l.read[0],3); }
     if(l.desc) G.notes["desc:"+l.desc[0]]=l.desc[1];          // cambia el texto de la ficha (ej. la foto ya leída)
-    if(l.show) showEvBox(l.show,3);                          // muestra una prueba que ya está en el expediente
+    if(l.show) showEvBox(l.show,3,!!l.evHold);                          // muestra una prueba que ya está en el expediente
     if(l.flag) [].concat(l.flag).forEach(f=>G.flags[f]=1);                       // marca: algo ya pasó
     if(l.meet && !G.met[l.meet]){ G.met[l.meet]=1; const pr=PROFILES.find(p=>p.id===l.meet); if(pr) toast("Perfil agregado: "+pr.name); }
     $("name").textContent = ch && !l.titulo ? (l.phone?"📞 ":"")+(l.name||ch.name) : "";   // name:"???" = todavía no sabemos quién es
@@ -261,7 +272,7 @@ function say(l, done){
     const anima=Math.max(0, seqUntil-Date.now());          // el texto espera a que termine la animación (apuntar, lentes...)
     if(tras){                                               // ritmo de la DS tras ¡Protesto!: pose quieta → ¡golpe! + prueba en la esquina → sube el cuadro → habla
       $("text").textContent=""; busy=true;
-      setTimeout(()=>{ if(lineEpoch!==textEpoch)return;if(golpeTarde) anim("slam"); muestraEvPend();
+      setTimeout(()=>{ if(lineEpoch!==textEpoch)return;if(golpeTarde)anim("slam");else muestraEvPend();
         if(slamNDS&&golpeTarde)setTimeout(()=>{if(lineEpoch!==textEpoch)return;CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");busy=false;start();},NDS_SLAM_MS);
         else setTimeout(()=>{if(lineEpoch!==textEpoch)return; CAJA_ESPERA=false; $("box").style.visibility="";marcaRitmo("cuadro visible"); subeCuadro(); setTimeout(()=>{if(lineEpoch!==textEpoch)return;busy=false;start();},220); }, golpeTarde?T.trasGolpe:0);
       }, Math.max(T.trasBurbuja, anima));
@@ -289,13 +300,13 @@ function swipe(derecha, done){
 function dim(done){ const d=$("dim"); d.classList.add("on"); setTimeout(()=>{ d.classList.remove("on"); done(); }, 700); }
 function play(lines, done){ let i=0; const nx=()=>{ if(i>=lines.length){ done&&done(); return; } say(lines[i++], nx); }; nx(); }
 function advance(){
-  if(busy) return;
+  if(busy||recordPhase!=="closed")return;
   if(typing){ typeText.finish(); return; }
   if(typeText.pending){ typeText.pending(); return; }          // la frase sigue en el cuadro siguiente
   if(mode==="dialog" && waiting){ const w=waiting; waiting=null; w(); }
 }
 function showBubble(kind, then, who, solo){   // solo = la burbuja no viene de una línea (al acertar un señalar): el cuadro vuelve de inmediato
-  marcaRitmo("burbuja visible");busy=true; const b=$("bubble"); b.innerHTML=bubbleSVG(kind); b.style.display="flex";
+  marcaRitmo("burbuja visible");$("botS").dataset.hud="transition";busy=true; const b=$("bubble"); b.innerHTML=bubbleSVG(kind); b.style.display="flex";
   if(who==="ines" && kind!=="momento" && curTrack && !MUSICA_TENSA.includes(curTrack)){   // «¡Protesto!» de Justo: la música se corta en seco
     const t=curTrack; music(null,true); MUS_VUELVE=t; }                                   // y vuelve sola si nadie pone otra (ver vuelveMusica)
   if(!(who==="ines" && vozJusto(kind))) kind==="momento"?SFX.hold():SFX.objection();   // Justo grita con su propia voz (ya mezclada con la objeción)
@@ -697,7 +708,7 @@ function verdict(text, good, done){
 
 /* contrainterrogatorio */
 function showStatement(){
-  vuelveMusica();
+  hideEvBox();vuelveMusica();
   mode="cross";
   const s=X.list[X.idx];
   const W=X.def.who||"testigo";
@@ -747,7 +758,7 @@ function objectQuestion(){
   });
 }
 function move(d){
-  if(busy) return;
+  if(busy||recordPhase!=="closed")return;
   if(d<0 && X.idx===0) return;
   SFX.ok&&SFX.ok();                        // como en la consola: no se retrocede antes de la primera declaración
   if(d>0 && X.idx===X.list.length-1){
@@ -762,7 +773,7 @@ function move(d){
   showStatement();
 }
 function press(){
-  if(busy) return;
+  if(busy||recordPhase!=="closed")return;
   const s=X.list[X.idx];
   if(X.def.pressOnce){                                   // testimonio donde repetir una pregunta cuesta credibilidad
     X.presionadas=X.presionadas||new Set();
@@ -808,7 +819,7 @@ function conMusica(lines, track){
 /* al presentar una prueba (no en el contrainterrogatorio) Justo no dice «¡Protesto!» sino «¡Toma ya!» */
 function tomaYa(lines){ return (lines||[]).map(l=>l && l.who==="ines" && l.bubble==="objecion" ? Object.assign({},l,{bubble:"tomaya"}) : l); }
 function presentItem(id){
-  closeRecord(); clearTimeout(EV_PEND_T); EV_PEND=id; EV_PEND_T=setTimeout(muestraEvPend, 950);   // primero el «¡Objeción!», la prueba aparece con el golpe en la mesa
+  clearTimeout(EV_PEND_T);EV_PEND=id;EV_PEND_T=null;   // primero el «¡Objeción!», la prueba aparece con el golpe en la mesa
   if(typeof invPresent==="function" && invPresent(id)) return;     // investigación (js/investigacion.js)
   if(mode==="present"){
     const p=X.prompt;
@@ -862,10 +873,19 @@ let recTab="pruebas";
 let REC={};
 function recItems(){ return recTab==="pruebas" ? EVIDENCE : PROFILES.filter(p=>!p.hidden||G.met[p.id]); }
 function recPic(it){ return EVIMG[it.id]?`<img src="${EVIMG[it.id]}">`:(it.icon?`<span class="emo">${it.icon}</span>`:miniFace(it.who)); }
-function openRecord(tab, prompt){
-  if(busy) return;
-  recTab=tab||recTab; REC={prompt, sel:0, view:"grid", anim:""}; SFX.ok&&SFX.ok();
-  renderRecord(); $("modal").style.display="flex";
+let recordPhase="closed",recordTimer=null,recordEpoch=0,recordSelection={pruebas:null,perfiles:null};
+function recordIndex(){return Math.max(0,recItems().findIndex(x=>x.id===recordSelection[recTab]));}
+function rememberRecord(){const it=recItems()[REC.sel];if(it)recordSelection[recTab]=it.id;}
+function resetRecordHUD(){recordEpoch++;clearTimeout(recordTimer);recordTimer=null;recordPhase="closed";recordSelection={pruebas:null,perfiles:null};const m=$("modal");m.classList.remove("recordEnter","recordExit");m.style.display="none";$("verPrueba").style.display="none";}
+function openRecord(tab,prompt){
+  if(busy||evAcquire||recordPhase!=="closed")return;
+  typeText.pause?.();recTab=tab||recTab;REC={prompt,sel:recordIndex(),view:"grid",anim:""};
+  SFX.ok&&SFX.ok();const m=$("modal"),epoch=++recordEpoch;recordPhase="opening";
+  renderRecord();m.style.display="flex";m.classList.remove("recordExit","recordEnter");void m.offsetWidth;m.classList.add("recordEnter");
+  recordTimer=setTimeout(()=>{if(epoch!==recordEpoch)return;recordPhase="open";m.classList.remove("recordEnter");},ndsFrames(12));
+}
+function recordChange(change,direction="desdeDer"){
+  if(recordPhase!=="open")return;rememberRecord();change();renderRecord();const box=$("mbox");box.classList.remove("recFromLeft","recFromRight");void box.offsetWidth;box.classList.add(direction==="desdeIzq"?"recFromLeft":"recFromRight");
 }
 function renderRecord(){
   const items=recItems(), n=items.length, per=8;
@@ -891,18 +911,14 @@ function renderRecord(){
     : mode==="present" ? "" : mode==="silpresent" ? `<button id="mquit">Retirarse</button>` : `<button id="mclose">Volver</button>`;
   $("mbox").innerHTML=head+body+`<div class="row">${volver}</div>`;
   REC.anim="";
-  $("mbox").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ recTab=b.dataset.t; REC.sel=0; REC.view="grid"; SFX.pestana&&SFX.pestana(); renderRecord(); });
-  $("mbox").querySelectorAll(".rcell[data-i]").forEach(c=>c.onclick=()=>{ const i=+c.dataset.i; SFX.blip&&SFX.blip(900);
-    if(i===REC.sel){ REC.view="det"; SFX.ok&&SFX.ok(); } else REC.sel=i; renderRecord(); });
-  $("mbox").querySelectorAll(".rarrow").forEach(bt=>bt.onclick=()=>{ const d=+bt.dataset.d; SFX.hoja&&SFX.hoja();
-    if(REC.view==="grid"){ REC.sel=((Math.floor(REC.sel/per)+d+pages)%pages)*per; }
-    else { REC.sel=(REC.sel+d+n)%n; REC.anim=d>0?"desdeDer":"desdeIzq"; }
-    renderRecord(); });
-  const v=$("mver"); if(v) v.onclick=()=>verPrueba(it.ver);
-  const bk=$("mback"); if(bk) bk.onclick=()=>{ REC.view="grid"; renderRecord(); };
-  const c=$("mclose"); if(c) c.onclick=()=>{ closeRecord(); if(mode==="invpresent") invMenu(); };
-  const q=$("mquit"); if(q) q.onclick=()=>{ closeRecord(); play([{who:"ines",mood:"sweat",text:"(Mejor vuelvo cuando tenga cómo hacerlo hablar.)"}], invMenu); };
-  const a=$("mact"); if(a) a.onclick=()=>{ if(it) presentItem(it.id); };
+  $("mbox").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ if(recTab===b.dataset.t)return;recordChange(()=>{recTab=b.dataset.t;REC.sel=recordIndex();REC.view="grid";SFX.pestana&&SFX.pestana();},b.dataset.t==="pruebas"?"desdeIzq":"desdeDer"); });
+  $("mbox").querySelectorAll(".rcell[data-i]").forEach(c=>c.onclick=()=>{ if(recordPhase!=="open")return;const i=+c.dataset.i;SFX.ok&&SFX.ok();if(i===REC.sel)recordChange(()=>{REC.view="det";});else{REC.sel=i;rememberRecord();renderRecord();} });
+  $("mbox").querySelectorAll(".rarrow").forEach(bt=>bt.onclick=()=>{ if(recordPhase!=="open")return;const d=+bt.dataset.d;SFX.hoja&&SFX.hoja();recordChange(()=>{if(REC.view==="grid")REC.sel=((Math.floor(REC.sel/per)+d+pages)%pages)*per;else REC.sel=(REC.sel+d+n)%n;},d>0?"desdeDer":"desdeIzq");rememberRecord(); });
+  const v=$("mver"); if(v)v.onclick=()=>{if(recordPhase==="open")verPrueba(it.ver);};
+  const bk=$("mback"); if(bk)bk.onclick=()=>recordChange(()=>{REC.view="grid";},"desdeIzq");
+  const c=$("mclose"); if(c)c.onclick=()=>closeRecord(()=>{if(mode==="invpresent")invMenu();});
+  const q=$("mquit"); if(q)q.onclick=()=>closeRecord(()=>play([{who:"ines",mood:"sweat",text:"(Mejor vuelvo cuando tenga cómo hacerlo hablar.)"}],invMenu),true);
+  const a=$("mact"); if(a)a.onclick=()=>{if(it&&recordPhase==="open")closeRecord(()=>presentItem(it.id),true);};
 }
 /* ver una prueba en grande en la pantalla de arriba (tocar para cerrar) */
 function senalar(){}
@@ -918,28 +934,34 @@ function verPrueba(src, i=0){ const L=[].concat(src), n=L.length, s=hdSrc(L[i]);
   o.onclick=()=>{ if(i<n-1) verPrueba(L,i+1); else o.style.display="none"; };
 }
 function miniFace(who){ if(ART[who]) return `<img src="${ART[who].face}" style="height:9cqw;image-rendering:pixelated">`; return sprite(who,"normal",null,0,0).replace('viewBox="0 0 256 192"','viewBox="96 2 64 72" shape-rendering="crispEdges"'); }
-function closeRecord(){ if($("modal").style.display!=="none") SFX.atras&&SFX.atras(); $("modal").style.display="none"; }
+function closeRecord(done,present=false){
+  if(recordPhase!=="open")return;rememberRecord();const m=$("modal"),epoch=++recordEpoch;
+  recordPhase="closing";$("verPrueba").style.display="none";m.classList.remove("recordEnter");m.classList.add("recordExit");
+  if(!present)SFX.atras&&SFX.atras();else SFX.ok&&SFX.ok();
+  recordTimer=setTimeout(()=>{if(epoch!==recordEpoch)return;m.style.display="none";m.classList.remove("recordExit");recordPhase="closed";if(!present)typeText.resume?.();else cancelarTexto();done?.();},ndsFrames(10));
+}
 
 /* botones */
 function renderControls(){
-  const c=$("controls"); c.innerHTML=""; c.classList.remove("muchos");
+  const c=$("controls"),bot=$("botS"),prev=bot.dataset.hud;bot.dataset.hud=mode;c.innerHTML="";c.classList.remove("muchos");if(prev!==mode){c.classList.remove("hudEnter");void c.offsetWidth;c.classList.add("hudEnter");}
   // investigación como en Phoenix: con el menú, las listas o examinando, la escena queda limpia (sin cuadro de texto)
   $("box").style.visibility = (CAJA_ESPERA || ["invexam","invmenu","invlist"].includes(mode)) ? "hidden" : "";
   // la vida solo se ve en el juicio; en la investigación, solo mientras alguien guarda silencio (se puede perder)
   vidaVisible();
   $("topS").classList.toggle("examinando", mode==="invexam");
-  const add=(t,cls,fn,parent)=>{ const b=document.createElement("button"); b.innerHTML=t; if(cls) b.className=cls; b.onclick=fn; (parent||c).appendChild(b); return b; };
+  const add=(t,cls,fn,parent)=>{ const b=document.createElement("button"); b.innerHTML=t; if(cls) b.className=cls; b.onclick=()=>{if(recordPhase==="closed"&&!evAcquire)fn();}; (parent||c).appendChild(b); return b; };
   const row=cls=>{ const d=document.createElement("div"); d.className=cls; c.appendChild(d); return d; };
   $("hudlabel").textContent = G.inv ? "Investigación" : (X&&X.tag) ? X.tag : (["defensa","fiscalia","estrado","juez","rayos"].includes(G.pos) ? "Juicio" : "");
+  $("tag").textContent=mode==="cross"?"Contrainterrogatorio":X?.tag==="Testimonio"&&mode==="dialog"?"Testimonio":"";
   $("botS").classList.toggle("enInv", !!G.inv); $("hudlabel").classList.toggle("largo", $("hudlabel").textContent.length>14);
   if(mode==="dialog"){
     add('<span class="dlgimg"></span>',"adv",()=>$("box").onclick());
   } else if(mode==="cross"){
     const a=row("rowA"); add("Presionar","hold",press,a); add("Presentar","hudimg k3",()=>openRecord("pruebas"),a);
-    const b=row("rowB"); const izq=add("◀","nav",()=>move(-1),b); if(X.idx===0) izq.style.visibility="hidden";
+    const b=row("rowB"); const izq=add('<span class="arrowGlyph">◀</span>',"nav prev",()=>move(-1),b); if(X.idx===0) izq.style.visibility="hidden";
     const dots=document.createElement("div"); dots.id="dots";
     X.list.forEach((_,i)=>{ const d=document.createElement("div"); d.className="dot"+(i===X.idx?" cur":""); dots.appendChild(d); }); b.appendChild(dots);
-    add("▶","nav",()=>move(1),b);
+    add('<span class="arrowGlyph">▶</span>',"nav next",()=>move(1),b);
   } else if(mode==="direct"){
     const a=row("rowA"); add("Dejar pasar","hold",letPass,a); add("¡Protestar!","obj",objectQuestion,a);
   } else if(mode==="reason"){
@@ -1304,11 +1326,11 @@ setInterval(()=>{ if(!cur||blink||seqOn) return; blink=1;blinkStart=Date.now();r
 setInterval(()=>{if(cur&&!seqOn&&!cur.pose){const kind=blink?"blink":talk&&typing&&canTalk?"talk":"idle";if((!typing||talk||blink)&&ACTA.getClip(cur.who,kind+":"+cur.mood))renderSprite();}},40);
 
 /* entradas */
-$("box").onclick=()=>{ if(mode==="dialog"){ verdict.clear&&$("verdict").style.display==="flex"&&!busy&&verdict.clear(); advance(); } else if(mode==="cross"||mode==="direct"){ if(typing) typeText.finish(); else if(typeText.pending&&!busy) typeText.pending(); } };
+$("box").onclick=()=>{if(recordPhase!=="closed")return;if(mode==="dialog"){ verdict.clear&&$("verdict").style.display==="flex"&&!busy&&verdict.clear(); advance(); } else if(mode==="cross"||mode==="direct"){ if(typing) typeText.finish(); else if(typeText.pending&&!busy) typeText.pending(); } };
 $("recBtn").onclick=()=>{ if(busy) return; if(mode==="cross") openRecord("pruebas"); else if(mode==="present") openRecord(X.prompt.tab,X.prompt.prompt); else openRecord(); };
 $("muteBtn").onclick=()=>{ muted=!muted; if(master) master.gain.value=muted?0:.8; musicEls.forEach(m=>m.muted=muted);preparedSFX.forEach(m=>m.muted=muted); $("muteBtn").textContent=muted?"🔇":"🔊"; };
 document.addEventListener("keydown",e=>{
-  if($("modal").style.display==="flex"){ if(e.key==="Escape"&&mode!=="present") closeRecord(); return; }
+  if(recordPhase!=="closed"){if(e.key==="Escape"&&mode!=="present"&&mode!=="silpresent")closeRecord(()=>{if(mode==="invpresent")invMenu();});return;}
   if(e.key===" "||e.key==="Enter"){ e.preventDefault(); $("box").onclick(); }
   if(mode==="cross"){ if(e.key==="ArrowLeft") move(-1); if(e.key==="ArrowRight") move(1); }
 });

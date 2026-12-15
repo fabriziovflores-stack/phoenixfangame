@@ -134,8 +134,12 @@ function parseSeq(str){ return str.replace(/\|/g," ").trim().split(/\s+/); }
 let curTrack=null, seq=null, stepI=0, nextT=0, musTimer=null;
 /* Dos reproductores para la música en archivo: mientras uno se apaga con un fundido, el otro empieza la canción nueva.
    Se «despiertan» con el primer toque (los celulares no dejan sonar audio sin que el jugador toque la pantalla antes). */
-const MUSIC_VOL=.5, FADE_MS=900;                       // volumen de la música y duración del fundido al terminar una canción
+const MUSIC_VOL=.5, FADE_MS=900;
+let evidenceDuck=1,duckTimer=null,duckGeneration=0;                       // volumen de la música y duración del fundido al terminar una canción
 const musicEls=[new Audio(), new Audio()]; let musicIdx=0, musicEl=musicEls[0];
+function setEvidenceDuck(v){evidenceDuck=v;if(musicG)musicG.gain.value=.55*v;for(const el of musicEls)if(!el._fade)el.volume=MUSIC_VOL*v;}
+function resetEvidenceDuck(){duckGeneration++;clearInterval(duckTimer);duckTimer=null;setEvidenceDuck(1);}
+function duckEvidenceMusic(){resetEvidenceDuck();const generation=duckGeneration;let frame=0;setEvidenceDuck(.5);duckTimer=setInterval(()=>{if(generation!==duckGeneration)return;frame++;if(frame<=30)return;setEvidenceDuck(.5+.5*Math.min(1,(frame-30)/30));if(frame>=60){clearInterval(duckTimer);duckTimer=null;}},1000/59.8261);}
 musicEls.forEach(e=>{ e.loop=true; e.volume=MUSIC_VOL;
   e.addEventListener("error",()=>{ if(e===musicEl && musicFile){ musicFile=null; if(curTrack) synth(curTrack); } }); });  // si falla el archivo, suena la melodía propia
 let musicFile=null;
@@ -149,9 +153,9 @@ function unlockMusic(){
 }
 /* Baja el volumen de a poco y después detiene la canción */
 function fadeOut(e){
-  clearInterval(e._fade); const v0=e.volume, t0=Date.now();
+  clearInterval(e._fade); const v0=e.volume/Math.max(.01,evidenceDuck), t0=Date.now();
   e._fade=setInterval(()=>{ const k=(Date.now()-t0)/FADE_MS;
-    if(k>=1){ clearInterval(e._fade); e._fade=null; e.pause(); e.volume=MUSIC_VOL; } else e.volume=Math.max(0,v0*(1-k)); }, 40);
+    if(k>=1){ clearInterval(e._fade); e._fade=null; e.pause(); e.volume=MUSIC_VOL*evidenceDuck; } else e.volume=Math.max(0,v0*(1-k)*evidenceDuck); }, 40);
 }
 let MUS_VUELVE=null;                                // canción cortada por un «¡Protesto!» de Justo (engine.js, vuelveMusica)
 function music(name, corte){                       // corte=true: se detiene en seco (protestas, revelaciones); si no, fundido
@@ -160,7 +164,7 @@ function music(name, corte){                       // corte=true: se detiene en 
   if(curTrack===name && !(corte&&!name)) return;
   if(musTimer){ clearInterval(musTimer); musTimer=null; }
   if(corte){
-    musicEls.forEach(e=>{ clearInterval(e._fade); e._fade=null; e.pause(); e.volume=MUSIC_VOL; });
+    musicEls.forEach(e=>{ clearInterval(e._fade); e._fade=null; e.pause(); e.volume=MUSIC_VOL*evidenceDuck; });
   }else if(musicFile && !musicEl.paused) fadeOut(musicEl);
   else { clearInterval(musicEl._fade); musicEl._fade=null; musicEl.pause(); }
   musicFile=null;
@@ -168,7 +172,7 @@ function music(name, corte){                       // corte=true: se detiene en 
   const file=(typeof LOCALMUS!=="undefined" && LOCALMUS[name]) || (typeof MUSIC_GAME!=="undefined" && MUSIC_GAME[name]) || (MUSICA_LOCAL && MUSIC_FILES[name]);   // música elegida por el jugador, o en archivo
   if(file){
     musicIdx^=1; musicEl=musicEls[musicIdx]; clearInterval(musicEl._fade); musicEl._fade=null;
-    musicFile=file; musicEl.src=file; musicEl.muted=muted; musicEl.volume=MUSIC_VOL; musicEl.currentTime=0;
+    musicFile=file; musicEl.src=file; musicEl.muted=muted; musicEl.volume=MUSIC_VOL*evidenceDuck; musicEl.currentTime=0;
     musicEl.play().catch(()=>{});
     return;
   }

@@ -102,8 +102,8 @@ const WRONG = [
 /* ---------- T-1: la herida contra la placa (sirve la autopsia o el cinturón) ---------- */
 const T1_OK = [
   {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"[v=5]¡Con esa placa,[p=10][v=3] no, Don Tito!"},
-  {who:"ines",pose:"papel",show:"autopsia",text:"La autopsia.[p=15] La herida de la nuca es [v=5][r]circular[/r].[p=15][bgm=objecion][v=3] Cuatro centímetros."},
-  {who:"ines",pose:"papel",show:"cinturon",text:"Y la placa de este cinturón es un rectángulo de veinte por catorce. Con esquinas."},
+  {who:"ines",pose:"papel",show:"autopsia",evHold:true,text:"La autopsia.[p=15] La herida de la nuca es [v=5][r]circular[/r].[p=15][bgm=objecion][v=3] Cuatro centímetros."},
+  {who:"ines",pose:"papel",show:"cinturon",evHold:true,text:"Y la placa de este cinturón es un rectángulo de veinte por catorce. Con esquinas."},
   {who:"ines",pose:"point",text:"¡Un golpe con esto[p=10][v=2] no deja un círculo!"},
   {who:"tito",mood:"sweat",text:"B-bueno... le daría de ladito, pues. De canto."},
   {who:"fallas",pose:"cuff",text:"Bien pensado, testigo. De canto, una placa de bronce corta como un hacha, Valdivia."},
@@ -111,7 +111,7 @@ const T1_OK = [
   {who:"ines",mood:"panic",text:"[v=5](De canto... El canto es una línea.[p=20] Una línea recta...)"},
   {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡De canto deja una raya! ¡Y esto es un [r]círculo[/r]!"},
   {who:"tito",mood:"shock",anim:"hit",text:"¡¿Ah?!"},
-  {who:"jueza",mood:"serious",text:"Testigo.[p=15] Una sola pregunta.[p=20] ¿Usted [v=6][r]vio[/r][v=3] el golpe?"},
+  {who:"jueza",mood:"serious",evHide:true,text:"Testigo.[p=15] Una sola pregunta.[p=20] ¿Usted [v=6][r]vio[/r][v=3] el golpe?"},
   {who:"tito",mood:"sweat",wait:600,text:"......"},
   {who:"tito",mood:"sad",text:"Vi al cabro con el cinturón en las manos. Y al Rubén en el suelo."},
   {who:"tito",mood:"sad",text:"[v=5]Lo del golpe... [p=15]lo puse yo.[p=20] Con el susto."},
@@ -127,10 +127,10 @@ const T1_OK = [
 /* ---------- T-2: «toqué todas las campanadas con mi martillito» contra las fotos de Chayo ---------- */
 const T2_OK = [
   {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"[v=3]¡Esa campanada[p=10] [v=2]no la dio con su martillo!"},
-  {who:"ines",pose:"papel",show:"fotochayo",text:"Foto uno.[p=10] 21:30. Usted toca la Clotilde con su martillo de bronce."},
+  {who:"ines",pose:"papel",show:"fotochayo",evHold:true,text:"Foto uno.[p=10] 21:30. Usted toca la Clotilde con su martillo de bronce."},
   {who:"ines",pose:"papel",sfx:"badum",text:"Foto dos.[p=10] [r]22:31[/r]. La misma campana.[p=15] Pero lo que tiene en la mano es una... [p=15][v=5][r]llave inglesa[/r].[p=10][bgm=objecion]"},
   {who:"tito",mood:"shock",anim:"hit",sfx:"murmullo",text:"¡¿Ah?!"},
-  {who:"jueza",mood:"serious",text:"Testigo. Explíquelo."},
+  {who:"jueza",mood:"serious",evHide:true,text:"Testigo. Explíquelo."},
   {who:"tito",mood:"sweat",text:"¡E-es que la Clotilde tiene sus mañas! ¡A veces quiere fierro!"},
   {who:"fallas",bubble:"objecion",pose:"alto",text:"¡Objeción! Su Señoría, esa hora la imprime una cámara. Se cambia con dos botones."},
   {who:"fallas",pose:"point",text:"¿Quién nos asegura que esa foto es de esa noche? ¿Y no de otro sábado? ¿De otro año?"},
@@ -154,11 +154,11 @@ const T2_OK = [
 /* ---------- T-3: «nunca fui luchador» contra el reverso del cinturón ---------- */
 const T3_OK = [
   {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¡Usted sí subió a un ring, Don Tito![p=10] [v=2]¡Y no a tocar la campana!"},
-  {who:"ines",pose:"papel",show:"cinturon",text:"El reverso del cinturón. Aquí están grabados los campeones de la liga."},
+  {who:"ines",pose:"papel",show:"cinturon",evHold:true,text:"El reverso del cinturón. Aquí están grabados los campeones de la liga."},
   {who:"ines",pose:"papel",sfx:"badum",text:"De 1991 al 2 de noviembre de 1999:[p=20] [v=5][r]Héctor «El Badajo» Badajo[/r].[p=10][bgm=objecion]"},
   {who:"tito",mood:"shock",anim:"hit",sfx:"murmullo",text:"¡...!"},
   {who:"jueza",mood:"think",text:"Badajo. Su apellido, testigo."},
-  {who:"tito",mood:"sad",wait:500,text:"Mi apellido. Lo de «El» lo puso el público."},
+  {who:"tito",mood:"sad",wait:500,evHide:true,text:"Mi apellido. Lo de «El» lo puso el público."},
   {who:"ines",mood:"think",text:"(El Badajo. El mejor, decía mi tata. Y yo tomándome su café a cinco metros, sin saberlo.)"},
   {who:"chispita",pos:"estrado",mood:"surprise",text:"¿Don Tito era... el Badajo? ¿El campeón?"},
   {who:"tito",mood:"sad",wait:600,text:"Era, cabro. Era."},
@@ -169,11 +169,11 @@ const T3_OK = [
 /* ---------- T-4: «la tacita no entró a ese camarín» contra la taza de la escena ---------- */
 const T4_OK = [
   {who:"ines",bubble:"objecion",pose:"slam",anim:"slam",text:"¿No entró?[p=10] [v=2]¡Entonces explíqueme esto!"},
-  {who:"ines",pose:"papel",show:"escena",text:"El camarín, a las 22:40. Junto a la banca, al lado del cuerpo..."},
+  {who:"ines",pose:"papel",show:"escena",evHold:true,text:"El camarín, a las 22:40. Junto a la banca, al lado del cuerpo..."},
   {who:"ines",pose:"papel",text:"[v=5][r]Una taza roja con asa.[p=15] Volcada.[p=10] Con café.[/r][p=15][bgm=objecion]"},
   {who:"tito",mood:"sweat",text:"¡E-esa no es la mía! ¡Será del Rubén! ¡De cualquiera!"},
   {who:"fallas",mood:"smug",text:"Hay tazas rojas en todas las cocinas de Chile, Valdivia. Yo mismo tengo dos."},
-  {who:"jueza",mood:"confused",text:"¿Usted toma café en taza roja, fiscal?"},
+  {who:"jueza",mood:"confused",evHide:true,text:"¿Usted toma café en taza roja, fiscal?"},
   {who:"fallas",mood:"sweat",text:"...Té. Y eso no está en discusión."},
 ];
 

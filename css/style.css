@@ -473,3 +473,59 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 #next{animation:bob .36s steps(3) infinite!important}
 #verdict span{animation:letraVeredicto .3s steps(6) both!important}
 @keyframes letraVeredicto{0%{transform:scale(2.5);opacity:0}15%{opacity:1}100%{transform:scale(1);opacity:1}}
+
+/* HUD NDS: recursos propios; transiciones discretas. */
+#botS[data-hud]{background:repeating-linear-gradient(0deg,#26324a 0 2px,#29364e 2px 4px)!important}
+#botS[data-hud]::before{opacity:.035}
+#botS[data-hud] #bar{background:transparent!important;border:0;padding:2cqw 3cqw!important;min-height:10cqw!important;z-index:2}
+#botS[data-hud="cross"] #hudlabel,#botS[data-hud="transition"] #hudlabel{visibility:hidden}
+#botS[data-hud="cross"] #bar #muteBtn,#botS[data-hud="cross"] #bar #saveBtn,#botS[data-hud="transition"] #barR{visibility:hidden}
+#botS[data-hud] #controls button:not(.letra),#botS[data-hud] #recBtn{border-radius:.8cqw!important;box-shadow:inset 0 -1cqw 0 #0003,0 .5cqw 0 #0a0e18!important}
+#botS[data-hud="cross"] #controls{display:block;padding:0!important;position:absolute;inset:12cqw 0 0;z-index:1}
+#botS[data-hud="cross"] #controls .rowA{position:absolute;left:2cqw;right:2cqw;top:5cqw;width:auto;justify-content:space-between;gap:0}
+#botS[data-hud="cross"] #controls .rowA button{width:44cqw!important;height:17cqw!important;font-size:5.7cqw!important}
+#botS[data-hud="cross"] #controls .rowB{position:absolute;left:2cqw;right:2cqw;bottom:3cqw;width:auto;justify-content:space-between}
+#botS[data-hud="cross"] #controls .nav{width:20cqw!important;height:14cqw!important}
+#botS[data-hud="dialog"] #controls .adv{box-shadow:none!important}
+#botS[data-hud="dialog"] #controls .adv .dlgimg{position:absolute;right:3cqw;bottom:3cqw;width:27cqw!important;height:13cqw;border-radius:.8cqw!important;background:linear-gradient(var(--crema1),var(--crema2))!important;box-shadow:0 .5cqw 0 #0a0e18!important}
+#botS[data-hud="dialog"] #controls .adv .dlgimg::after{left:40%;top:23%;border-width:3.4cqw 0 3.4cqw 6cqw}
+#botS[data-hud="transition"] #controls{visibility:hidden}
+#controls.hudEnter .rowA{animation:hudFromTop .2s steps(12) both}
+#controls.hudEnter .rowB,#controls.hudEnter .adv .dlgimg{animation:hudFromBottom .2s steps(12) both}
+@keyframes hudFromTop{from{transform:translateY(-18cqw);opacity:0}to{transform:none;opacity:1}}
+@keyframes hudFromBottom{from{transform:translateY(18cqw);opacity:0}to{transform:none;opacity:1}}
+.arrowGlyph{display:inline-block;animation:ndsArrowR .3343s steps(4,end) infinite}
+.prev .arrowGlyph{animation-name:ndsArrowL}
+@keyframes ndsArrowR{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(1px)}50%{transform:translateX(2px)}}
+@keyframes ndsArrowL{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-1px)}50%{transform:translateX(-2px)}}
+#tag:not(:empty){animation:tagBlink 1s steps(1) infinite;color:#97f2a1;background:#152b20;padding:.7cqw 1.2cqw;border:.4cqw solid #8fce9b}
+@keyframes tagBlink{0%,75%{opacity:1}76%,100%{opacity:.4}}
+#modal.recordEnter{animation:recordIn .2006s steps(12) both;pointer-events:none}
+#modal.recordExit{animation:recordOut .1672s steps(10) both;pointer-events:none}
+@keyframes recordIn{from{transform:translateY(100%)}to{transform:none}}
+@keyframes recordOut{from{transform:none}to{transform:translateY(100%)}}
+#mbox.recFromLeft{animation:recordLeft .1672s steps(10) both}
+#mbox.recFromRight{animation:recordRight .1672s steps(10) both}
+@keyframes recordLeft{from{transform:translateX(-12%);opacity:.6}to{transform:none;opacity:1}}
+@keyframes recordRight{from{transform:translateX(12%);opacity:.6}to{transform:none;opacity:1}}
+#modal .rarrow:not(:disabled){animation:recordArrow .3343s steps(4) infinite}
+@keyframes recordArrow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+#modal .rcell.sel{animation:recordSelect .6686s steps(2) infinite}
+@keyframes recordSelect{0%,100%{border-color:#edcd8e}50%{border-color:#fff7ca}}
+#evAcquire{position:absolute;inset:0;z-index:13;background:#101b30;color:#f3e7c8;padding:3cqw 5cqw;display:flex;flex-direction:column;gap:1.7cqw;align-items:stretch}
+#evAcquire[hidden]{display:none}
+#evAcquire.acqEnter{animation:recordIn .2006s steps(12) both}
+#evAcquire.acqExit{animation:recordOut .3009s steps(18) both;pointer-events:none}
+.acqHead{font-size:3.8cqw;color:#e7cc8e}
+.acqName{font-size:4.8cqw;text-align:center;background:#253652;border:.5cqw solid #7085a5;padding:1cqw}
+.acqGrid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:1.3cqw;flex:1;min-height:0}
+.acqCell{min-height:0;display:flex;align-items:center;justify-content:center;border:.5cqw solid #526581;background:#1a2f50;overflow:hidden}
+.acqCell img,.acqCell svg{max-width:90%;max-height:90%;object-fit:contain;image-rendering:pixelated}
+.acqCell.new{border-color:#fff1a8;animation:acqNew .5015s steps(6) 2}
+@keyframes acqNew{0%,100%{background:#24456f}50%{background:#aa925c}}
+#evAcquire .acqNext{align-self:flex-end;font-size:4cqw;padding:1.1cqw 3cqw;border-radius:.8cqw}
+#evpanel{transition:transform .2006s steps(12,end)}
+#evbox{transform:translateY(-5cqw);transition:transform .1337s steps(8),opacity .1337s steps(8)}
+#evbox.on{transform:none}
+#health i.off.hit{animation:ndsLifeLost .4513s steps(9,end) forwards}
+@keyframes ndsLifeLost{0%,22%,44%{opacity:1;filter:brightness(1.9);transform:scale(1)}11%,33%{opacity:.2}56%{opacity:1;transform:scale(1.6)}78%{opacity:.5;transform:scale(1.9)}100%{opacity:0;transform:scale(2)}}
