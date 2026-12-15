@@ -4,6 +4,12 @@
 const $=id=>document.getElementById(id);
 const MAXH=5;
 /* ===== Tiempos del juego (pauta del dueño) ===== */
+/* A/B opcional. script-0.bin: person(2,7,8), wait(70), hidetextbox(0) x15.
+   Espera desde la selección de animación, no medición del impacto acústico. */
+const NDS_HZ=59.8261, NDS_SLAM_MS=70*1000/NDS_HZ, NDS_LETTER_MS=3*1000/NDS_HZ;
+let ritmoNDS=/(?:^|[?&])ritmo=nds(?:&|$)/.test(location.search),ritmoTrace=null;
+function marcaRitmo(evento){if(ritmoTrace)ritmoTrace.push({evento,ms:Math.round(performance.now())});}
+function esperaGolpeNDS(l){return ritmoNDS&&l.who==="ines"&&l.anim==="slam";}
 const ENTRADA_MS=300;     // fundido cuando aparece un personaje nuevo en el mismo lugar
 const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspensivos:450, pausa:450,
   trasAparecer:120,       // empieza a hablar después de aparecer
@@ -51,7 +57,7 @@ function anim(name){
   const clip=cur&&ACTA.getClip(cur.who,"action:"+name);if(clip&&Number.isFinite(clip.loops)){playActaClip(cur.who,clip);return;}
   const sp=$("sprite"), st=$("stage");
   sp.classList.remove("slam","jump","jumpL","tremble"); void sp.offsetWidth;
-  if(name==="slam"){ sp.classList.add("slam"); SFX.slam(); shake();
+  if(name==="slam"){ marcaRitmo("golpe");sp.classList.add("slam"); SFX.slam(); shake();
     if(MUS_TRAS_GOLPE){ const f=MUS_TRAS_GOLPE; MUS_TRAS_GOLPE=null; setTimeout(f, GOLPE_MUS_MS); } }
   if(name==="hit"){ sp.classList.add(G.pos==="fiscalia"?"jumpL":"jump"); SFX.hit(); shake(); flash(); }
   if(name==="jump"){ sp.classList.add("jump"); SFX.hit(); }
@@ -113,7 +119,7 @@ function typeText(t, style, voice, done){
     else if(c.startsWith("m=") && cur){ let v=c.slice(2); if(v.startsWith("np:")){ v=v.slice(3); cur.pose=""; } cur.mood=v; renderSprite(); }
     else if(c.startsWith("a=") && !quiet) anim(c.slice(2));
   };
-  const finish=()=>{ clearTimeout(tTimer); setTalk(0);
+  const finish=()=>{ marcaRitmo("fin de texto");clearTimeout(tTimer); setTalk(0);
     Object.keys(ctlAt).forEach(n=>{ if(+n>=i) ctlAt[n].forEach(c=>{ if(c.startsWith("m=")) runCtl(c,true); }); }); i=chars.length+1; el.innerHTML=chars.map(c=>c.cls?`<span class="r">${esc(c.ch)}</span>`:esc(c.ch)).join(""); typing=false; renderSprite(); done&&done(); };
   typeText.finish=finish;
   const step=()=>{
@@ -124,7 +130,8 @@ function typeText(t, style, voice, done){
     const c=chars[i];
     if(!span||spanCls!==c.cls){ span=document.createElement("span"); if(c.cls) span.className=c.cls; spanCls=c.cls; el.appendChild(span); }
     span.textContent+=c.ch;
-    if(c.ch!==" " && i%2===0) voice==="type"?SFX.type():SFX.blip(voice);
+    if(i===0)marcaRitmo("primer carácter");
+    if(c.ch!==" " && i%2===0){marcaRitmo("blip solicitado");voice==="type"?SFX.type():SFX.blip(voice);}
     if(canTalk && i%3===0) setTalk((i/3)%2===0);
     i++;
     const nx=chars[i]&&chars[i].ch;
@@ -198,7 +205,8 @@ function say(l, done){
     $("sprite").classList.remove("tremble");                // el tiriteo dura solo la frase que lo pide (si no, quedaba pegado a todos)
     const golpeTarde = tras && (l.anim==="slam" || /^(\[p\]|\[m=[^\]]*\])*\[a=slam\]/.test(l.text||""));   // tras la burbuja, el golpe en la mesa espera su momento
     if(golpeTarde && l.anim!=="slam") l=Object.assign({},l,{text:l.text.replace("[a=slam]","")});
-    if(l.anim && !golpeTarde) anim(l.anim);
+    const slamNDS=esperaGolpeNDS(l);
+    if(l.anim && !golpeTarde){if(slamNDS)$("box").style.visibility="hidden";anim(l.anim);}
     if(l.sacudon){ flash(); SFX.hit(); shake(1,350); }       // el testigo recibe la contradicción: destello y sacudón (como en la DS)
     tickEv(l);
     if(!tras) muestraEvPend();
@@ -219,18 +227,20 @@ function say(l, done){
     const reveal = l.sfx==="badum" || l.sfx==="drama" || (pos==="rayos" && !l.zoom);   // con zoom (Cornered Variation) habla a velocidad normal
     typeText.vel = typeof l.speed==="number" ? l.speed : l.speed==="rapido" ? T.rapido : l.speed==="nervioso" ? T.nervioso : l.speed==="drama" ? T.drama
       : reveal ? T.drama : ["sweat","worried","panic","nervous"].includes(l.mood) ? T.nervioso : T.letra;
+    if(slamNDS && l.speed===undefined)typeText.vel=NDS_LETTER_MS;
     const start=()=>typeText(l.text, style, ch?ch.voice:(l.who===null?700:700), ()=>{ if(mode==="dialog") $("next").classList.add("on");
       if(l.auto) setTimeout(()=>{ if(mode==="dialog" && waiting===done && !busy && !typing) advance(); }, l.auto); });   // auto:ms = pasa sola, sin tocar
     const anima=Math.max(0, seqUntil-Date.now());          // el texto espera a que termine la animación (apuntar, lentes...)
     if(tras){                                               // ritmo de la DS tras ¡Protesto!: pose quieta → ¡golpe! + prueba en la esquina → sube el cuadro → habla
       $("text").textContent=""; busy=true;
       setTimeout(()=>{ if(golpeTarde) anim("slam"); muestraEvPend();
-        setTimeout(()=>{ CAJA_ESPERA=false; $("box").style.visibility=""; subeCuadro(); setTimeout(()=>{ busy=false; start(); }, 220); }, golpeTarde?T.trasGolpe:0);
+        if(slamNDS&&golpeTarde)setTimeout(()=>{CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");busy=false;start();},NDS_SLAM_MS);
+        else setTimeout(()=>{ CAJA_ESPERA=false; $("box").style.visibility="";marcaRitmo("cuadro visible"); subeCuadro(); setTimeout(()=>{ busy=false; start(); }, 220); }, golpeTarde?T.trasGolpe:0);
       }, Math.max(T.trasBurbuja, anima));
       return; }
     const camara = pos!==prevPos && prevPos!=="negro" && ["defensa","fiscalia","estrado","juez"].includes(pos);
-    const espera=Math.max(entra?ENTRADA_MS+T.trasAparecer:0, anima, l.anim?T.anim:0, camara?T.camara:0, reveal?T.revelacion:0)+(l.wait||0);
-    if(espera>0){ $("text").textContent=""; busy=true; setTimeout(()=>{ busy=false; start(); }, espera); } else start();
+    const espera=Math.max(entra?ENTRADA_MS+T.trasAparecer:0, anima, slamNDS?NDS_SLAM_MS:l.anim?T.anim:0, camara?T.camara:0, reveal?T.revelacion:0)+(l.wait||0);
+    if(espera>0){ $("text").textContent=""; busy=true; setTimeout(()=>{if(slamNDS){$("box").style.visibility="";marcaRitmo("cuadro visible");}busy=false; start(); }, espera); } else start();
   };
   const R=REACT[l.who], rk=R && (l.pose && R["pose:"+l.pose] ? "pose:"+l.pose : (R[l.mood||"normal"] ? (l.mood||"normal") : null));
   if(rk && !(plainText(l.text).startsWith("(") && l.who==="ines")){
@@ -257,14 +267,14 @@ function advance(){
   if(mode==="dialog" && waiting){ const w=waiting; waiting=null; w(); }
 }
 function showBubble(kind, then, who, solo){   // solo = la burbuja no viene de una línea (al acertar un señalar): el cuadro vuelve de inmediato
-  busy=true; const b=$("bubble"); b.innerHTML=bubbleSVG(kind); b.style.display="flex";
+  marcaRitmo("burbuja visible");busy=true; const b=$("bubble"); b.innerHTML=bubbleSVG(kind); b.style.display="flex";
   if(who==="ines" && kind!=="momento" && curTrack && !MUSICA_TENSA.includes(curTrack)){   // «¡Protesto!» de Justo: la música se corta en seco
     const t=curTrack; music(null,true); MUS_VUELVE=t; }                                   // y vuelve sola si nadie pone otra (ver vuelveMusica)
   if(!(who==="ines" && vozJusto(kind))) kind==="momento"?SFX.hold():SFX.objection();   // Justo grita con su propia voz (ya mezclada con la objeción)
   clearTimeout(EV_PEND_T);                                  // la prueba presentada aparece después, con el golpe en la mesa
   shake(2, 650);                                            // como en la DS: la pantalla entera (burbuja y fondo) tiembla fuerte y sigue temblando después de los destellos; luego queda quieta
   const bx=$("box"); bx.style.visibility="hidden"; CAJA_ESPERA=true;   // como en la consola: mientras está la burbuja no hay cuadro de texto (vuelve tras el golpe)
-  setTimeout(()=>{ b.style.display="none"; if(solo){ CAJA_ESPERA=false; bx.style.visibility=""; subeCuadro(); } else TRAS_BURBUJA=true;   // un instante sobre la escena vacía y después el barrido
+  setTimeout(()=>{ b.style.display="none";marcaRitmo("burbuja oculta");if(solo){ CAJA_ESPERA=false; bx.style.visibility=""; subeCuadro(); } else TRAS_BURBUJA=true;   // un instante sobre la escena vacía y después el barrido
     setTimeout(()=>{ busy=false; then(); }, 70); }, 1000);
 }
 /* tras un «¡Protesto!» que cortó la música: si al volver al testimonio o a la pregunta nadie puso otra canción, vuelve la de antes */

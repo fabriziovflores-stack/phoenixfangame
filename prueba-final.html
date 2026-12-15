@@ -42,7 +42,7 @@
     <div id="casoSel"></div>
     <p id="casoIntro">Valparaíso. Un defensor en su primer juicio. Y un cuadro de casi dos metros que habría salido por una ventana de sesenta centímetros.</p>
     <button class="gold" id="contBtn" style="display:none">▶ Continuar partida</button>
-    <div id="saltos" style="display:flex;flex-wrap:wrap;gap:1.2cqw;justify-content:center;margin:1cqw 0;max-height:46cqw;overflow-y:auto;flex-shrink:1;min-height:0"></div>
+    <div style="display:flex;gap:1cqw;flex-wrap:wrap;justify-content:center"><button id="ritmoOriginal">A/B · golpe actual</button><button id="ritmoNDS">A/B · golpe NDS (70f)</button></div><div id="ritmoResultado" style="white-space:pre-wrap;font-size:2.5cqw;max-width:95%;text-align:center"></div><div id="saltos" style="display:flex;flex-wrap:wrap;gap:1.2cqw;justify-content:center;margin:1cqw 0;max-height:46cqw;overflow-y:auto;flex-shrink:1;min-height:0"></div>
     <button class="gold" id="startBtn">▶ Nueva partida</button>
     <button id="musBtn">🎵 Mi música</button>
     <div id="musPanel"></div>
@@ -63,7 +63,7 @@
 <script src="assets/personajes/atlas.js?v=223"></script>
 <script src="js/assets.js?v=223"></script>
 <script src="js/acta/clips.js?v=223"></script>
-<script src="js/engine.js?v=223"></script>
+<script src="js/engine.js?v=ritmo1"></script>
 <script src="js/investigacion.js?v=223"></script>
 <script src="js/musica.js?v=223"></script>
 <script>
@@ -135,6 +135,29 @@ SALTOS.forEach(sa=>{ const bt=document.createElement("button"); bt.textContent=s
 // solo se ven los atajos del caso elegido arriba
 function filtrarSaltos(){ document.querySelectorAll("#saltos button").forEach(b=>b.style.display=b.dataset.caso===CASO_ID?"":"none"); }
 document.querySelectorAll("#casoSel button").forEach(b=>b.addEventListener("click",filtrarSaltos)); filtrarSaltos();
+
+const resultadosRitmo={};
+function probarRitmo(ref){
+  selectCase("caso1");saveGame=()=>true;clearSave=()=>{};
+  initAudio();unlockMusic();if(AC?.state==="suspended")AC.resume().catch(()=>{});
+  resetGame();$("title").style.display="none";ritmoNDS=ref;ritmoTrace=null;
+  ["autopsia","cinturon"].forEach(id=>{if(EVX[id]&&!EVIDENCE.some(e=>e.id===id))EVIDENCE.push(EVX[id]);});
+  G.nocap=true;setScene("estrado","tito","proud");music("interrogatorio",true);
+  const line={...CROSS.t1.statements.find(s=>s.id==="c2").contraLines[0]};
+  EV_PEND="autopsia";ritmoTrace=[];marcaRitmo("inicio");
+  say(line,()=>{
+    const events=ritmoTrace||[],start=events[0]?.ms||0,stamp=n=>events.find(x=>x.evento===n)?.ms;
+    const a=stamp("golpe"),b=stamp("cuadro visible"),c=stamp("primer carácter");
+    const diff=(x,y)=>Number.isFinite(x)&&Number.isFinite(y)?(y-x)+" ms":"no registrado";
+    resultadosRitmo[ref?"nds":"actual"]=(ref?"Referencia NDS":"Motor actual")+"\nGolpe → cuadro: "+diff(a,b)+" · golpe → texto: "+diff(a,c)+"\nInicio → primer carácter: "+diff(start,c)+" · blips solicitados: "+events.filter(x=>x.evento==="blip solicitado").length;
+    $("ritmoResultado").textContent=Object.values(resultadosRitmo).join("\n\n");
+    console.table(events.map(x=>({evento:x.evento,ms:x.ms-start})));
+    ritmoTrace=null;music(null,true);$("title").style.display="";
+  });
+}
+$("ritmoOriginal").onclick=()=>probarRitmo(false);
+$("ritmoNDS").onclick=()=>probarRitmo(true);
+
 </script>
 </body>
 </html>
