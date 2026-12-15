@@ -13,6 +13,17 @@ let now=0,id=0,jobs=new Map(),paused=0,resumed=0,cancelled=0,opened=0,completed=
 const setTimeout=(fn,ms,scope)=>{jobs.set(++id,{fn,at:now+ms,scope});return id;},clearTimeout=k=>jobs.delete(k);
 function tick(ms){const end=now+ms;for(;;){const next=[...jobs].sort((a,b)=>a[1].at-b[1].at)[0];if(!next||next[1].at>end)break;jobs.delete(next[0]);now=next[1].at;next[1].fn();}now=end;}
 const nodes=new Map();function $(k){if(!nodes.has(k)){const cls=new Set();nodes.set(k,{style:{},dataset:{},innerHTML:"",textContent:"",hidden:true,className:"",classList:{add(...v){v.forEach(x=>cls.add(x));},remove(...v){v.forEach(x=>cls.delete(x));},contains:x=>cls.has(x),toggle(x,b){if(b)cls.add(x);else cls.delete(x);}},querySelector:s=>$(k+s),replaceChildren(){this.innerHTML="";}});}return nodes.get(k);}
+// Minimal DOM for the real evidence-overlay nodes (including image load and dimensions).
+const document={createElement(tag){
+  const node={tagName:tag.toUpperCase(),className:"",textContent:"",innerHTML:"",img:null,
+    querySelector(s){if(s!=="img"||!this.innerHTML.includes("<img"))return null;
+      return this.img??={complete:true,naturalWidth:this.innerHTML.includes("b.png")?160:64,naturalHeight:64,addEventListener(){}};
+    }};
+  return node;
+}};
+const evidenceBox=$("evbox");
+evidenceBox.replaceChildren=function(...children){this.children=children;this.innerHTML="";};
+evidenceBox.contains=function(node){return this.children?.some(c=>c===node||c.img===node)||false;};
 let X=null,pc=0,EV_PEND=null,busy=false,recTab="pruebas",REC={},mode="dialog",waiting=null,canTalk=true,G={pos:"defensa"};
 const EVIDENCE=[{id:"a",name:"Autopsia",desc:"Datos."}],PROFILES=[{id:"j",name:"Justo"}],EVIMG={a:"a.png",b:"b.png"},T={letra:35},ndsFrames=n=>n*1000/59.8261,esc=s=>s,miniFace=()=>"",recPic=x=>x.id;
 const recItems=()=>recTab==="pruebas"?EVIDENCE:PROFILES;
@@ -32,7 +43,7 @@ const b={id:"b",name:"Cinturón",desc:"Objeto."};evBeat(b,"Fallas",()=>completed
 assert(EVIDENCE.length===2&&evAcquire&&!$("evAcquire").hidden&&$("evAcquire").innerHTML.includes("acqCell new")&&jingles===1&&ducked===1,"dual-screen acquisition");
 openRecord();assert(recordPhase==="closed","cannot open record during acquisition");
 waiting();tick(310);assert(!evAcquire&&$("evAcquire").hidden&&completed===3&&restored===1,"acquisition returns once");
-showEvBox("b");for(let i=0;i<100;i++)tickEv({});assert(evBoxId==="b"&&$("evbox").classList.contains("on"),"no expiration after 100 lines");
+showEvBox("b");assert($("evbox").classList.contains("evWide")&&$("evbox").children[1].textContent==="Cinturón","real overlay: wide image and name");showEvBox("b",undefined,true);assert($("evbox").classList.contains("evUpdated"),"update marker");for(let i=0;i<100;i++)tickEv({});assert(evBoxId==="b"&&$("evbox").classList.contains("on"),"no expiration after 100 lines");
 tickEv({evHide:true});assert(evBoxId===null&&!$("evbox").classList.contains("on"),"explicit hide");
 showEvBox("a");G.pos="fiscalia";tickEv({});assert($("evbox").classList.contains("L"),"follow prosecutor");tickEv({evSide:"right"});tickEv({});assert($("evbox").classList.contains("R"),"explicit side persists");evidenceCue("ev=b:left");assert(evBoxId==="b"&&$("evbox").classList.contains("L"),"inline replacement");evidenceCue("evside=auto");G.pos="defensa";tickEv({});assert($("evbox").classList.contains("R"),"return to auto");evidenceCue("ev=off");assert(evBoxId===null,"inline hide");showEvBox("a");EV_PEND="b";evidenceBoundary({cmd:"music"});assert(evBoxId==="a"&&EV_PEND==="b","music does not clear");evidenceBoundary({cmd:"cross"});assert(evBoxId===null&&EV_PEND===null,"new process clears");
 `)(assert,require("../js/acta/nds-flow.js"));
