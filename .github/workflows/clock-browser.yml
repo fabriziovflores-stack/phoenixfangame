@@ -1,0 +1,32 @@
+name: ACTA browser clock validation
+on:
+  push:
+    branches: [acta-engine-clock]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Logical regression
+        run: |
+          for t in frame-clock ritmo-nds ritmo-direccion camara-nds cross-nds hud-nds music-cut; do node tests/$t.test.js || exit 1; done
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Browser and audio timing
+        run: |
+          python3 -m http.server 8000 > /tmp/acta-http.log 2>&1 &
+          node tests/browser-clock.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acta-clock-browser
+          path: clock-browser-results/
