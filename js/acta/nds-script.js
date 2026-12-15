@@ -23,7 +23,8 @@ function dispatch(row,handlers,state={}){
  if(!Array.isArray(a)||a.length!==s.argc||a.some(n=>!Number.isInteger(n)||n<0||n>65535))throw Error("Argumentos inválidos");
  const call=(name,...args)=>{if(typeof handlers[name]!=="function")throw Error("Falta adaptador "+name);handlers[name](...args);};
  switch(op){
- case 0x0b:state.speed=a[0];handlers.speed?.(a[0]);break;
+ case 0x0b:{// AGYX ARM9 0x0202a71c: byte register, 255 aliases to 3.
+  const raw=a[0]&255;state.speed=raw===255?3:raw;handlers.speed?.(state.speed);break;}
  case 0x1c:if(a[0]>1)throw Error("Valor hidetextbox no verificado");call("textbox",a[0]===0);break;
  case 0x1e:call("person",{id:a[0]&0x1fff,flip:!!(a[0]&0x2000),placement:a[0]>>>14,talk:a[1],idle:a[2]});break;
  case 0x0e:call("name",{id:a[0]>>>8,side:a[0]&15,raw:a[0]});break;
