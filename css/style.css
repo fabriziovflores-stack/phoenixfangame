@@ -487,8 +487,8 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 #botS[data-hud="cross"] #controls .rowB{position:absolute;left:2cqw;right:2cqw;bottom:3cqw;width:auto;justify-content:space-between}
 #botS[data-hud="cross"] #controls .nav{width:20cqw!important;height:14cqw!important}
 #botS[data-hud="dialog"] #controls .adv{box-shadow:none!important}
-#botS[data-hud="dialog"] :is(#controls,#evAcquire) .adv .dlgimg{position:absolute;right:3cqw;bottom:3cqw;width:27cqw!important;height:13cqw;border-radius:.8cqw!important;background:linear-gradient(var(--crema1),var(--crema2))!important;box-shadow:0 .5cqw 0 #0a0e18!important}
-#botS[data-hud="dialog"] :is(#controls,#evAcquire) .adv .dlgimg::after{left:40%;top:23%;border-width:3.4cqw 0 3.4cqw 6cqw}
+#botS[data-hud="dialog"] #controls .adv .dlgimg{position:absolute;right:3cqw;bottom:3cqw;width:27cqw!important;height:13cqw;border-radius:.8cqw!important;background:linear-gradient(var(--crema1),var(--crema2))!important;box-shadow:0 .5cqw 0 #0a0e18!important}
+#botS[data-hud="dialog"] #controls .adv .dlgimg::after{left:40%;top:23%;border-width:3.4cqw 0 3.4cqw 6cqw}
 #botS[data-hud="transition"] #controls{animation:hudLeaving .1672s steps(10) both;pointer-events:none}
 @keyframes hudLeaving{from{opacity:1;transform:none}to{opacity:0;transform:translateY(8cqw);visibility:hidden}}
 #controls.hudEnter .rowA{animation:hudFromTop .2s steps(12) both}
@@ -525,22 +525,13 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 @keyframes recordArrow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
 #modal .rcell.sel{animation:recordSelect .6686s steps(2) infinite}
 @keyframes recordSelect{0%,100%{border-color:#edcd8e}50%{border-color:#fff7ca}}
-#evAcquire{position:absolute;inset:0;z-index:13;background:#10223e url('../assets/hud/expediente/fondo-inventario.png') center/100% 100% no-repeat;color:#fff1ce;font-family:'Igiari','Pixelify Sans',monospace;overflow:hidden}
-#evAcquire[hidden]{display:none}
-#evAcquire.acqEnter{animation:recordIn .2006s steps(12) both}
-#evAcquire.acqExit{animation:recordOut .3009s steps(18) both;pointer-events:none}
-.acqHead{position:absolute;inset:3% 9% auto;height:14%;display:grid;grid-template-columns:1fr 1fr;gap:14%;align-items:center;text-align:center;font-size:4.65cqw;text-shadow:0 .4cqw #111827}
-.acqCount{position:absolute;left:11%;top:85%;height:12%;display:flex;align-items:center;font-size:4cqw;color:#ffe1a1}
-.acqCell{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;padding:1.8cqw;font-size:9cqw}
-.acqCell img,.acqCell svg{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
-.acqCell.new>*{animation:acqLand .33s .17s steps(15,end) both}
-.acqCell.new::before{content:"";position:absolute;inset:4%;background:radial-gradient(ellipse,#fff8cd,#ffc65588 54%,transparent 72%);opacity:0;animation:acqGlow .35s .42s steps(12,end)}
+#botS #modal #mcontinue{left:64.45%;top:91.15%;width:26.56%;height:7.29%;background-image:url('../assets/hud/expediente/boton-presentar-normal.png')!important;font-size:3.7cqw!important}
+#botS #modal #mcontinue:active{background-image:url('../assets/hud/expediente/boton-presentar-pulsado.png')!important}
+#botS #modal .rcell.acqNew>*{animation:acqLand .33s .17s steps(15,end) both}
+#botS #modal .rcell.acqNew::before{content:"";position:absolute;inset:4%;background:radial-gradient(ellipse,#fff8cd,#ffc65588 54%,transparent 72%);opacity:0;animation:acqGlow .35s .42s steps(12,end)}
 @keyframes acqLand{0%{transform:translateY(-45%) scale(.42);opacity:0}65%{transform:translateY(3%) scale(1.09);opacity:1}100%{transform:none;opacity:1}}
 @keyframes acqGlow{0%,100%{opacity:0}25%{opacity:1}}
-#botS #evAcquire button.acqNext{position:absolute;inset:0;width:100%;height:100%;padding:0;cursor:pointer}
-#botS[data-hud="dialog"] #evAcquire .acqNext .dlgimg{right:10cqw;bottom:3.1cqw;height:9cqw;width:21cqw!important}
-#botS[data-hud="dialog"] #evAcquire .acqNext .dlgimg::after{top:22%;border-width:2.5cqw 0 2.5cqw 4.3cqw}
-@media(prefers-reduced-motion:reduce){#evAcquire .acqCell.new>*,#evAcquire .acqCell.new::before,#evAcquire .acqCell.new::after,#evAcquire.acqEnter,#evAcquire.acqExit{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#botS #modal .rcell.acqNew>*,#botS #modal .rcell.acqNew::before{animation:none!important}}
 #evpanel{transition:transform .2006s steps(12,end)}
 #evbox{transform:translateY(-5cqw);transition:transform .1337s steps(8),opacity .1337s steps(8)}
 #evbox.on{transform:none}
@@ -604,11 +595,11 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 #botS #modal :is(#rname,[data-record-copy="rname"]){position:absolute;left:8%;top:84.4%;width:84%;height:7%;display:flex;align-items:center;justify-content:center;padding:0 1cqw;color:#fff1ce;font-size:4cqw;font-weight:normal;line-height:1.05;text-align:center;background:none;border:0;border-radius:0;overflow:hidden;text-shadow:0 .35cqw #111827}
 #botS #modal :is(#rhint,[data-record-copy="rhint"]){position:absolute;left:36%;top:92.4%;width:26%;height:5%;color:#f9e5bf;font-size:3.2cqw;line-height:1;text-align:center}
 #botS #modal :is(#mprompt,[data-record-copy="mprompt"]){position:absolute;left:11%;top:23%;width:78%;height:4.2%;color:#fff1ce;font-size:3cqw;line-height:1.05;text-align:center;font-weight:normal;text-shadow:0 .35cqw #111827;overflow:auto}
-#evAcquire .acqGrid,#botS #modal .rcells{position:absolute;left:13.28%;top:27.6%;width:73.44%;height:47.4%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.95cqw 1.56cqw;touch-action:pan-y}
+#botS #modal .rcells{position:absolute;left:13.28%;top:27.6%;width:73.44%;height:47.4%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.95cqw 1.56cqw;touch-action:pan-y}
 #botS #modal .rcell{position:relative;width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto;padding:1.8cqw;background:none;border:0;box-shadow:none;display:flex;align-items:center;justify-content:center}
 #botS #modal .rcell.vacia{background:none;border:0}
 #botS #modal .rcell.sel{animation:none;border:0;background:none;box-shadow:none}
-#evAcquire .acqCell.new::after,#botS #modal .rcell.sel::after{content:"";position:absolute;inset:-1%;background:url('../assets/hud/expediente/cursor-00.png') center/100% 100% no-repeat;animation:actaRecordCursor .8023s steps(1,end) infinite;pointer-events:none}
+#botS #modal .rcell.sel::after{content:"";position:absolute;inset:-1%;background:url('../assets/hud/expediente/cursor-00.png') center/100% 100% no-repeat;animation:actaRecordCursor .8023s steps(1,end) infinite;pointer-events:none}
 @keyframes actaRecordCursor{
 0%{background-image:url('../assets/hud/expediente/cursor-00.png')}
 12.5%{background-image:url('../assets/hud/expediente/cursor-01.png')}
