@@ -65,11 +65,20 @@ function vidaVisible(){const fuera=G.pos==="negro"||((G.inv||$("stage").classLis
   else{h.style.visibility="";void h.offsetWidth;h.classList.add("entra");}}   // la vida entra deslizándose desde la derecha
 function anim(name){
   const clip=cur&&ACTA.getClip(cur.who,"action:"+name);
+  if(name==="hit"&&cur?.who==="ines"&&clip&&ACTA.justoDamageAt&&Number.isFinite(clip.loops)){
+    const actor=cur,epoch=textEpoch,sp=$("sprite");sp.classList.remove("slam","jump","jumpL","tremble");actor.slamHold=false;actor.damageHold=false;
+    let impacted=false;
+    playActaClip(actor.who,clip,frame=>{
+      if(cur!==actor||epoch!==textEpoch)return;
+      if(frame.event==="damageImpact"&&!impacted){impacted=true;SFX.hit();shake();flash();}
+      if(frame.damageIndex===6){actor.damageHold=true;actor.damageSince=Date.now();}
+    });return;
+  }
   if(name==="slam"&&cur?.who==="ines"&&ritmoNDS&&clip&&Number.isFinite(clip.loops)){
     const actor=cur,epoch=textEpoch,sp=$("sprite");
     sp.classList.remove("slam","jump","jumpL","tremble");
     marcaRitmo("golpe");
-    let impacted=false;actor.slamHold=false;
+    let impacted=false;actor.slamHold=false;actor.damageHold=false;
     playActaClip(cur.who,clip,(frame)=>{
       if(frame.event!=="slamImpact"||impacted||cur!==actor||epoch!==textEpoch)return;
       impacted=true;actor.slamHold=true;marcaRitmo("impacto");SFX.slam();shake();muestraEvPend();
@@ -148,7 +157,7 @@ function typeText(t,style,voice,done){
     else if(c.startsWith("v=")){if(ritmoNDS)vel=ndsFrames(Math.max(1,Math.min(60,Number(c.slice(2)))));}
     else if(c.startsWith("bgm=")&&ritmoNDS){const key=c.slice(4);if(key==="stop")music(null,true);else if(MUSIC_GAME[key]||TRACKS[key]||TRACK_ALIAS[key])music(key,true);}
     else if(c.startsWith("ev=")||c.startsWith("evside="))evidenceCue(c);
-    else if(c.startsWith("m=")&&cur){let v=c.slice(2);if(v.startsWith("np:")){v=v.slice(3);cur.pose="";cur.slamHold=false;}cur.mood=v;spriteClock.reset(Date.now());spriteClock.speak(moving&&!paused&&canTalk,Date.now());renderSprite();}
+    else if(c.startsWith("m=")&&cur){let v=c.slice(2);if(v.startsWith("np:")){v=v.slice(3);cur.pose="";cur.slamHold=false;}cur.damageHold=false;cur.mood=v;spriteClock.reset(Date.now());spriteClock.speak(moving&&!paused&&canTalk,Date.now());renderSprite();}
     else if(c.startsWith("a=")&&!quiet)anim(c.slice(2));
   };
   const finish=()=>{
@@ -308,7 +317,7 @@ function say(l, done){
       return; }
     const camara = pos!==prevPos && prevPos!=="negro" && ["defensa","fiscalia","estrado","juez"].includes(pos);
     const espera=Math.max(entra?ENTRADA_MS+T.trasAparecer:0, anima, slamNDS?NDS_SLAM_MS:l.anim?T.anim:0, camara?(go.panComplete?0:ritmoNDS&&go.panned?ndsFrames(30)/2:T.camara):0, reveal?T.revelacion:0)+(l.wait||0);
-    if(espera>0){ $("text").textContent="";busy=true;const showAfterWait=()=>{if(lineEpoch!==textEpoch)return;if(slamNDS&&seqOn){setTimeout(showAfterWait,16);return;}if(slamNDS){CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");}busy=false;start();};setTimeout(showAfterWait,espera); } else start();
+    if(espera>0){ $("text").textContent="";busy=true;const showAfterWait=()=>{if(lineEpoch!==textEpoch)return;if((slamNDS||(l.who==="ines"&&l.anim==="hit"))&&seqOn){setTimeout(showAfterWait,16);return;}if(slamNDS){CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");}busy=false;start();};setTimeout(showAfterWait,espera); } else start();
   };
   const R=REACT[l.who], rk=R && (l.pose && R["pose:"+l.pose] ? "pose:"+l.pose : (R[l.mood||"normal"] ? (l.mood||"normal") : null));
   if(rk && !(plainText(l.text).startsWith("(") && l.who==="ines")){
@@ -1405,6 +1414,10 @@ function renderSprite(state){
   if(!cur||seqOn)return;
   state=state||spriteState();talk=state.mouth;blink=state.blink;
   const epoch=++spriteRenderEpoch;
+  if(cur.who==="ines"&&cur.damageHold&&ACTA.justoDamageAt){
+    const f=ACTA.justoDamageAt(Date.now()-(cur.damageSince||Date.now()));
+    if(paintActaFrame(cur.who,f))return;
+  }
   if(cur.who==="ines"&&cur.slamHold&&ACTA.justoSlamHoldFrames){
     const f=ACTA.justoSlamFaceAt(state.kind==="talk",state.elapsed);
     if(paintActaFrame(cur.who,f))return;
@@ -1449,12 +1462,17 @@ for(const f of [...(ACTA.justoSlamFrames||[]),...(ACTA.justoSlamHoldFrames||[])]
 function paintActaFrame(who,f){
   const c=$("spr").getContext("2d");
   let im,cc=null;
+  if(who==="ines"&&f.damageAsset&&ACTA.justoDamageImage){
+    const a=ACTA.justoDamageImage(f.damageAsset);if(!a.complete||!a.naturalWidth)return false;
+    c.clearRect(0,0,256,192);if(!ACTA.drawJustoDamageNDS(c,a,f,CERCA))return false;
+    $("sprite").dataset.cerca=CERCA==="juicio"?"2":CERCA==="cerca"?"1":"";return true;
+  }
   if(who==="ines"&&f.slamAsset){
     const a=slamAssetImage(f.slamAsset);
     if(!a.complete||a.naturalWidth!==384||a.naturalHeight!==384)return false;
     c.clearRect(0,0,256,192);c.save();c.imageSmoothingEnabled=!!HD;
     if(HD)c.imageSmoothingQuality="high";
-    ACTA.drawSlamHD(c,a,f,CERCA);c.restore();
+    ACTA.drawJustoSlamNDS(c,a,f,CERCA);c.restore();
     $("sprite").dataset.cerca=CERCA==="juicio"?"2":CERCA==="cerca"?"1":"";return true;
   }
   if(f.src){
@@ -1518,7 +1536,9 @@ function drawSprite(who,mood,pose){
     const cv=$("spr"); cv.classList.remove("fadein"); void cv.offsetWidth; if(!drawSprite.corte) cv.classList.add("fadein"); }
   const emotion=mood||"normal",samePose=mismo&&cur.mood===emotion&&cur.pose===ahora;
   const slamHold=!!(mismo&&cur.slamHold&&ahora==="slam");
-  cur={who,mood:emotion,pose:ahora,slamHold};talk=0;blink=0;
+  const damageHold=!!(mismo&&cur.damageHold&&!ahora&&emotion===cur.mood);
+  const damageSince=damageHold?cur.damageSince:0;
+  cur={who,mood:emotion,pose:ahora,slamHold,damageHold,damageSince};talk=0;blink=0;
   if(!samePose)spriteClock.reset(Date.now());else spriteClock.speak(false,Date.now());
   if(seq && !drawSprite.sinAnim) playSeq(who,seq[0],seq[1]); else { stopSeq(); renderSprite(); }
   getFrame(who,cur.mood,cur.pose,1,0); getFrame(who,cur.mood,cur.pose,0,1);
@@ -1534,7 +1554,7 @@ setInterval(()=>{
   if(!cur)return;
   const state=spriteState();if(seqOn)return;
   const clip=!cur.pose&&ACTA.getClip(cur.who,state.kind+":"+cur.mood);
-  if(cur.slamHold||state.mouth!==talk||state.blink!==blink||clip)renderSprite(state);
+  if(cur.damageHold||cur.slamHold||state.mouth!==talk||state.blink!==blink||clip)renderSprite(state);
 },25);
 
 /* entradas */
