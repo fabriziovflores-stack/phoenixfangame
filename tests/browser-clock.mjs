@@ -180,7 +180,23 @@ try{
    await page.locator("#mclose").click();await page.waitForFunction(()=>recordPhase==="closed",{},{timeout:20000});
    assert.equal(await page.evaluate(()=>X.list[X.idx].id),"c");
    await page.locator("#recBtn").click();await ready();assert.equal(await page.evaluate(()=>REC.sel),8);
-   await page.locator('#mbox .rarrow[data-d="-1"]').click();await ready();
+   // Hold Enter across the opening of a detail; a repeated key must not present.
+   await page.keyboard.down("Enter");await ready();await page.keyboard.down("Enter");await page.keyboard.up("Enter");
+   assert.equal(await page.evaluate(()=>REC.view),"det");assert.equal(await page.evaluate(()=>recordPhase),"open");
+   assert.equal(await page.evaluate(()=>ACTA.avTrace.read().filter(e=>e.event==="record confirm").length),0);
+   await page.keyboard.press("Escape");await ready();
+   // Inspect a real image without altering selection or triggering presentation.
+   const detailIndex=await page.evaluate(()=>EVIDENCE.findIndex(x=>x.ver));assert.ok(detailIndex>=0);
+   await page.evaluate(i=>recordSelect(i),detailIndex);await ready();
+   if(await page.evaluate(()=>REC.view==="grid")){await page.locator('#mbox .rcell[data-i="'+detailIndex+'"]').click();await ready();}
+   await page.locator("#mver").click();await page.waitForFunction(()=>!!recordInspection);
+   await page.keyboard.press("p");assert.equal(await page.evaluate(()=>recordPhase),"open");
+   await page.keyboard.press("Escape");assert.equal(await page.evaluate(()=>recordInspection),null);
+   await page.keyboard.press("Escape");await ready();
+   const autoIndex=await page.evaluate(()=>EVIDENCE.findIndex(x=>x.id==="autopsia"));
+   for(let n=0;n<10&&await page.evaluate(i=>Math.floor(REC.sel/8)!==Math.floor(i/8),autoIndex);n++){
+    await page.locator('#mbox .rarrow[data-d="1"]').click();await ready();
+   }
    const i=await page.evaluate(()=>EVIDENCE.findIndex(x=>x.id==="autopsia"));assert.ok(i>=0&&i<8);
    await page.locator('#mbox .rcell[data-i="'+i+'"]').click();await ready();
    await page.locator("#mact").click();await page.waitForFunction(()=>ACTA.avTrace.read().some(e=>e.event==="presentation correct"),{},{timeout:25000});
