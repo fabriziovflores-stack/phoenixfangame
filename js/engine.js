@@ -1240,14 +1240,15 @@ let recTab="pruebas";
 let REC={};
 function recItems(){ return recTab==="pruebas" ? EVIDENCE : PROFILES.filter(p=>!p.hidden||G.met[p.id]); }
 function recPic(it){ return EVIMG[it.id]?`<img src="${EVIMG[it.id]}">`:(it.icon?`<span class="emo">${it.icon}</span>`:miniFace(it.who)); }
-let recordPhase="closed",recordSelection={pruebas:null,perfiles:null},recordOwner=null;
+let recordPhase="closed",recordSelection={pruebas:null,perfiles:null},recordOwner=null,recordGhost=null;
 const recordProcess=ACTA.ndsFlow.createRecordSession(gameTime,p=>{recordPhase=p;$("modal").dataset.phase=p;marcaRitmo("record "+p);});
 function recordIndex(){return Math.max(0,recItems().findIndex(x=>x.id===recordSelection[recTab]));}
 function rememberRecord(){const it=recItems()[REC.sel];if(it)recordSelection[recTab]=it.id;}
 function recordCurrent(){return !!recordOwner&&recordOwner.game===G&&recordOwner.mode===mode&&recordOwner.cross===X&&recordOwner.pc===pc&&(mode!=="cross"||recordOwner.statement===X?.list?.[X.idx]);}
 function recordUsable(){return recordPhase==="open"&&recordCurrent()&&$("verPrueba").style.display!=="flex";}
 function recordCanPresent(){return recordCurrent()&&recordOwner.canPresent;}
-function resetRecordHUD(){recordProcess.reset();recordOwner=null;REC={};recTab="pruebas";recordSelection={pruebas:null,perfiles:null};const m=$("modal");m.classList.remove("recordEnter","recordExit");$("mbox").classList.remove("recFromLeft","recFromRight","recPage");m.style.display="none";$("verPrueba").style.display="none";}
+function clearRecordGhost(){recordGhost?.remove();recordGhost=null;}
+function resetRecordHUD(){clearRecordGhost();recordProcess.reset();recordOwner=null;REC={};recTab="pruebas";recordSelection={pruebas:null,perfiles:null};const m=$("modal");m.classList.remove("recordEnter","recordExit");$("mbox").classList.remove("recFromLeft","recFromRight","recPage");m.style.display="none";$("verPrueba").style.display="none";}
 function openRecord(tab,prompt){
  if(busy||evAcquire||recordPhase!=="closed")return;
  const owner={game:G,mode,cross:X,pc,statement:mode==="cross"?X?.list?.[X.idx]:null,canPresent:(mode==="cross"&&crossReady())||["present","invpresent","silpresent"].includes(mode)};
@@ -1258,7 +1259,19 @@ function openRecord(tab,prompt){
 }
 function recordChange(change,direction="desdeDer",page=false){
  if(!recordUsable())return false;
- return recordProcess.change(()=>{rememberRecord();change();rememberRecord();renderRecord();const box=$("mbox");box.classList.remove("recFromLeft","recFromRight","recPage");box.classList.toggle("recPage",page);void box.offsetWidth;box.classList.add(direction==="desdeIzq"?"recFromLeft":"recFromRight");},()=>{$("mbox").classList.remove("recFromLeft","recFromRight","recPage");},page);
+ return recordProcess.change(()=>{
+  const box=$("mbox");clearRecordGhost();
+  // Two panels slide together. The old snapshot has no live IDs or inputs.
+  if(page&&typeof box.cloneNode==="function"){
+   recordGhost=box.cloneNode(true);recordGhost.removeAttribute("id");
+   recordGhost.className="recordGhost "+(direction==="desdeIzq"?"ghostToRight":"ghostToLeft");
+   recordGhost.setAttribute("aria-hidden","true");recordGhost.inert=true;
+   recordGhost.querySelectorAll("[id]").forEach(el=>{el.dataset.recordCopy=el.id;el.removeAttribute("id");});
+   $("modal").appendChild(recordGhost);
+  }
+  rememberRecord();change();rememberRecord();renderRecord();
+  box.classList.remove("recFromLeft","recFromRight","recPage");box.classList.toggle("recPage",page);void box.offsetWidth;box.classList.add(direction==="desdeIzq"?"recFromLeft":"recFromRight");
+ },()=>{clearRecordGhost();$("mbox").classList.remove("recFromLeft","recFromRight","recPage");},page);
 }
 function recordSelect(i){
  if(!recordUsable()||!Number.isInteger(i)||!recItems()[i])return false;
