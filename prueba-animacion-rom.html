@@ -1,0 +1,63 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ACTA CERO | Laboratorio ROM</title>
+<style>body{margin:0;background:#111a29;color:#efe6d5;font:15px system-ui}main{max-width:980px;margin:auto;padding:20px}h1{font-size:21px;margin:0 0 6px;color:#f1d9a1}p{line-height:1.45;color:#c1c7ce}section{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}article{background:#1d2b40;border:1px solid #4c5969;padding:13px;border-radius:8px}canvas{width:100%;aspect-ratio:4/3;image-rendering:pixelated;background:#253447;display:block;border:2px solid #ad915a;box-sizing:border-box}button,select{background:#2e4562;border:1px solid #b19d77;color:#fff;padding:10px;border-radius:5px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#d6b77c;color:#142236}button:disabled{opacity:.4;cursor:default}.buttons{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.label{color:#d5be8e;font-size:12px;letter-spacing:1px}#timeline{display:flex;height:26px;gap:2px;align-items:stretch}#timeline span{background:#48617a;min-width:3px}#timeline span.on{background:#edc776}#caption{min-height:42px;color:#eee}#error{color:#ffb9a4}#parts{width:100%;aspect-ratio:4/3}#data{font:13px monospace;overflow-wrap:anywhere;color:#dcccae}small{color:#bcc7d3} @media(max-width:680px){section{grid-template-columns:1fr}}</style>
+<main><h1>ACTA CERO · Animaciones por fotogramas</h1><p>Laboratorio independiente de la ROM europea. Solo utiliza dibujos propios del proyecto. El patrón temporal de reposo se obtiene de una tabla de la ROM; la asignación a personajes de ACTA es una adaptación.</p>
+<section><article><label class="label" for="who">PERSONAJE</label> <select id="who"><option value="testigo">Llavín</option><option value="ines">Justo Valdivia</option><option value="tito">Don Tito</option></select><div style="margin-top:12px"><canvas id="scene" width="256" height="192"></canvas></div><div class="buttons"><button data-mode="idle">Reposo</button><button data-mode="talk">Habla</button><button data-mode="blink">Parpadeo</button><button data-mode="gesture">Gesto</button><button data-mode="breakdown">Quiebre</button><button id="pause">Pausar</button></div><div id="caption"></div><small id="status"></small><p id="error" role="alert"></p></article>
+<article><div class="label">LÍNEA DE TIEMPO · TICKS NDS</div><p id="data"></p><div id="timeline"></div><p id="readout"></p><div class="label">COMPARACIÓN DE COMPONENTES</div><p>Se compara el cuadro cerrado con el de boca abierta. La caja marca el área real de píxeles que cambia; si es pequeña, podemos conservar el resto del dibujo y reutilizar solo esa pieza.</p><canvas id="parts" width="256" height="192"></canvas><p id="diff"></p></article></section><p><small>Reloj de referencia: 59,826 ticks/s. La tabla 0 de la ROM contiene 100,4,4,4,100,3,3,3,100 y un marcador 255 que no se cuenta como duración. No se ha identificado el personaje original ni confirmado que cada tick equivalga a un VBlank. Los tiempos de habla, gestos y quiebres de esta prueba son ajustes propios. Sin cambios al juego principal.</small></p></main>
+<script>
+"use strict";
+const $=x=>document.getElementById(x),HZ=59.8261;
+const F=(key,t)=>({key,t});
+const idlePattern=[100,4,4,4,100,3,3,3,100];
+const chars={
+ testigo:{bg:"estrado",name:"Llavín",blink:"blink",gesture:[F("k2",5),F("k3",5),F("k4",5),F("k6",45),F("k7",5),F("k8",5),F("base",1)],breakdown:Array.from({length:16},(_,i)=>F("b"+(i+1),i<5?5:i<12?6:10))},
+ ines:{bg:"defensa",name:"Justo",gesture:[...Array.from({length:7},(_,i)=>F("ap"+(i+2),3)),F("point",70),...Array.from({length:5},(_,i)=>F("ap"+(i+12),3)),F("base",1)]},
+ tito:{bg:"estrado",name:"Don Tito",breakdown:Array.from({length:16},(_,i)=>F("q"+(i+1),i<4?12:i<10?6:i<15?8:24))}
+};
+function makeClip(w,mode){
+ const c=chars[w],base=F("base",1);
+ if(mode==="idle")return {loop:true,frames:c.blink?idlePattern.map((t,i)=>F([1,2,3,5,6,7].includes(i)?c.blink:"base",t)):[F("base",100)]};
+ if(mode==="talk")return {loop:true,frames:[F("talk",5),F("base",3),F("talk",4),F("base",6)]};
+ if(mode==="blink"&&c.blink)return {loop:false,frames:[F("base",4),F(c.blink,7),F("base",4)]};
+ if(mode==="gesture"&&c.gesture)return {loop:false,frames:c.gesture};
+ if(mode==="breakdown"&&c.breakdown)return {loop:false,frames:c.breakdown,hold:true};
+ return {loop:true,frames:[base]};
+}
+function sample(clip,t){
+ const total=clip.frames.reduce((n,f)=>n+f.t,0);
+ const ended=!clip.loop&&t>=total;
+ let offset=ended?total-1:Math.max(0,t)%total,index=0;
+ while(index<clip.frames.length-1&&offset>=clip.frames[index].t){offset-=clip.frames[index++].t;}
+ return {index,frame:clip.frames[index],ended,total};
+}
+const imgs=new Map();
+function img(path){if(!imgs.has(path)){const i=new Image();i.src=path;imgs.set(path,i);i.onerror=()=>{$("error").textContent="Recurso no disponible: "+path;};}return imgs.get(path);}
+function path(w,k){return "assets/personajes/"+w+"/"+k+".png";}
+function draw(c,i){if(i.complete&&i.naturalWidth)c.drawImage(i,0,0,256,192);}
+let who="testigo",mode="idle",clip=makeClip(who,mode),started=performance.now(),pausedAt=null,last=null,generation=0;
+function begin(m){mode=m;clip=makeClip(who,m);started=performance.now();pausedAt=null;last=null;$("pause").textContent="Pausar";$("caption").textContent={idle:chars[who].blink?"Reposo con patrón de la ROM adaptado a dos estados de ojos.":"Reposo: no hay un parpadeo compatible registrado.",talk:"Hay algo que no encaja en este testimonio.",blink:"Prueba del dibujo de ojos existente.",gesture:"Animación de entrada y salida de pose.",breakdown:"Secuencia completa; conserva el último cuadro."}[m];
+ $("data").textContent=clip.frames.map(f=>f.t).join(" · ");$("timeline").replaceChildren(...clip.frames.map(f=>{const e=document.createElement("span");e.style.flexGrow=f.t;e.title=f.key+" · "+f.t+" ticks";return e;}));
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===m)));
+}
+function compare(){
+ const token=++generation,closed=img(path(who,"base")),open=img(path(who,"talk"));
+ Promise.all([closed.decode(),open.decode()]).then(()=>{if(token!==generation)return;
+ const c=$("parts").getContext("2d",{willReadFrequently:true});c.clearRect(0,0,256,192);draw(c,closed);const a=c.getImageData(0,0,256,192).data;c.clearRect(0,0,256,192);draw(c,open);const b=c.getImageData(0,0,256,192).data;
+ let x0=256,y0=192,x1=-1,y1=-1,count=0;for(let y=0;y<192;y++)for(let x=0;x<256;x++){const i=(y*256+x)*4;if((a[i+3]||b[i+3])&&(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])+Math.abs(a[i+3]-b[i+3])>24)){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);count++;}}
+ c.clearRect(0,0,256,192);draw(c,closed);if(count){c.strokeStyle="#ffcc5c";c.lineWidth=1;c.strokeRect(x0-.5,y0-.5,x1-x0+2,y1-y0+2);$("diff").textContent=count+" píxeles distintos · región "+(x1-x0+1)+" × "+(y1-y0+1)+" px. "+((x1-x0+1)*(y1-y0+1)<256*192*.2?"Buen candidato para una pieza modular.":"La región es grande: requiere revisar alineación antes de recortar.");}else $("diff").textContent="No se detectó un cambio significativo.";
+ }).catch(()=>{$("diff").textContent="No se pudo comparar el par.";});
+}
+function change(){who=$("who").value;$("error").textContent="";const c=chars[who];document.querySelector('[data-mode=blink]').disabled=!c.blink;document.querySelector('[data-mode=gesture]').disabled=!c.gesture;document.querySelector('[data-mode=breakdown]').disabled=!c.breakdown;
+ for(const k of new Set(["base","talk",c.blink,...(c.gesture||[]).map(f=>f.key),...(c.breakdown||[]).map(f=>f.key)].filter(Boolean)))img(path(who,k));
+ compare();begin("idle");}
+$("who").onchange=change;document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>begin(b.dataset.mode));$("pause").onclick=()=>{if(pausedAt===null){pausedAt=performance.now();$("pause").textContent="Continuar";}else{started+=performance.now()-pausedAt;pausedAt=null;$("pause").textContent="Pausar";}};
+function tick(now){
+ const t=Math.max(0,Math.floor(((pausedAt??now)-started)*HZ/1000)),s=sample(clip,t);
+ if(s.ended&&!clip.hold){begin("idle");requestAnimationFrame(tick);return;}
+ const c=$("scene").getContext("2d");const bg=img("assets/fondos/"+chars[who].bg+".png"),desk=img("assets/muebles/"+chars[who].bg+".png"),spr=img(path(who,s.frame.key));c.clearRect(0,0,256,192);draw(c,bg);draw(c,spr.complete&&spr.naturalWidth?spr:img(path(who,"base")));draw(c,desk);
+ if(last!==s.index){last=s.index;Array.from($("timeline").children).forEach((e,i)=>e.classList.toggle("on",i===s.index));}
+ $("status").textContent=mode.toUpperCase()+" · "+s.frame.key+(s.ended?" · pose final":"");
+ $("readout").textContent="Cuadro "+(s.index+1)+" de "+clip.frames.length+" · "+s.frame.t+" ticks (≈ "+Math.round(s.frame.t*1000/HZ)+" ms)";
+ requestAnimationFrame(tick);
+}
+change();requestAnimationFrame(tick);
+</script></html>
