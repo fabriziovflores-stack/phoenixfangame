@@ -57,9 +57,11 @@ function setScene(pos, who, mood, pose, yaVisto){
   sp.classList.toggle("flip", G.pos==="fiscalia" && who!=="fiscal");   // Penna ya viene dibujado mirando a la izquierda
 }
 /* La vida (los cinco «!») solo se ve en el juicio; fuera (sala de espera, investigación) solo durante un Silencio */
-function vidaVisible(){ const fuera=G.pos==="negro" || ((G.inv || $("stage").classList.contains("cerca")) && !G.silencio);
-  const h=$("health"), antes=h.style.visibility!=="hidden"; h.style.visibility = fuera ? "hidden" : "";
-  if(!fuera && !antes){ h.classList.remove("entra"); void h.offsetWidth; h.classList.add("entra"); } }   // la vida entra deslizándose desde la derecha
+function vidaVisible(){const fuera=G.pos==="negro"||((G.inv||$("stage").classList.contains("cerca"))&&!G.silencio);
+  const h=$("health"),state=fuera?"out":"in";if(h.dataset.life===state)return;
+  const before=h.dataset.life;h.dataset.life=state;h.classList.remove("entra","hudLifeOut");
+  if(fuera){if(before==="in"){h.style.visibility="";h.classList.add("hudLifeOut");}else h.style.visibility="hidden";}
+  else{h.style.visibility="";void h.offsetWidth;h.classList.add("entra");}}   // la vida entra deslizándose desde la derecha
 function anim(name){
   const clip=cur&&ACTA.getClip(cur.who,"action:"+name);if(clip&&Number.isFinite(clip.loops)){if(name==="slam")muestraEvPend();playActaClip(cur.who,clip);return;}
   const sp=$("sprite"), st=$("stage");
@@ -306,7 +308,7 @@ function advance(){
   if(mode==="dialog" && waiting){ const w=waiting; waiting=null; w(); }
 }
 function showBubble(kind, then, who, solo){   // solo = la burbuja no viene de una línea (al acertar un señalar): el cuadro vuelve de inmediato
-  marcaRitmo("burbuja visible");$("botS").dataset.hud="transition";busy=true; const b=$("bubble"); b.innerHTML=bubbleSVG(kind); b.style.display="flex";
+  marcaRitmo("burbuja visible");$("botS").dataset.hud="transition";$("tag").textContent="";busy=true; const b=$("bubble"); b.innerHTML=bubbleSVG(kind); b.style.display="flex";
   if(who==="ines" && kind!=="momento" && curTrack && !MUSICA_TENSA.includes(curTrack)){   // «¡Protesto!» de Justo: la música se corta en seco
     const t=curTrack; music(null,true); MUS_VUELVE=t; }                                   // y vuelve sola si nadie pone otra (ver vuelveMusica)
   if(!(who==="ines" && vozJusto(kind))) kind==="momento"?SFX.hold():SFX.objection();   // Justo grita con su propia voz (ya mezclada con la objeción)
@@ -881,7 +883,7 @@ function openRecord(tab,prompt){
   if(busy||evAcquire||recordPhase!=="closed")return;
   typeText.pause?.();recTab=tab||recTab;REC={prompt,sel:recordIndex(),view:"grid",anim:""};
   SFX.ok&&SFX.ok();const m=$("modal"),epoch=++recordEpoch;recordPhase="opening";
-  renderRecord();m.style.display="flex";m.classList.remove("recordExit","recordEnter");void m.offsetWidth;m.classList.add("recordEnter");
+  $("mbox").classList.remove("recFromLeft","recFromRight");renderRecord();m.style.display="flex";m.classList.remove("recordExit","recordEnter");void m.offsetWidth;m.classList.add("recordEnter");
   recordTimer=setTimeout(()=>{if(epoch!==recordEpoch)return;recordPhase="open";m.classList.remove("recordEnter");},ndsFrames(12));
 }
 function recordChange(change,direction="desdeDer"){
@@ -918,7 +920,7 @@ function renderRecord(){
   const bk=$("mback"); if(bk)bk.onclick=()=>recordChange(()=>{REC.view="grid";},"desdeIzq");
   const c=$("mclose"); if(c)c.onclick=()=>closeRecord(()=>{if(mode==="invpresent")invMenu();});
   const q=$("mquit"); if(q)q.onclick=()=>closeRecord(()=>play([{who:"ines",mood:"sweat",text:"(Mejor vuelvo cuando tenga cómo hacerlo hablar.)"}],invMenu),true);
-  const a=$("mact"); if(a)a.onclick=()=>{if(it&&recordPhase==="open")closeRecord(()=>presentItem(it.id),true);};
+  const a=$("mact");if(a)a.onclick=()=>{if(it&&recordPhase==="open")closeRecord(()=>presentItem(it.id),true);};
 }
 /* ver una prueba en grande en la pantalla de arriba (tocar para cerrar) */
 function senalar(){}
@@ -943,7 +945,7 @@ function closeRecord(done,present=false){
 
 /* botones */
 function renderControls(){
-  const c=$("controls"),bot=$("botS"),prev=bot.dataset.hud;bot.dataset.hud=mode;c.innerHTML="";c.classList.remove("muchos");if(prev!==mode){c.classList.remove("hudEnter");void c.offsetWidth;c.classList.add("hudEnter");}
+  const c=$("controls"),bot=$("botS"),prev=bot.dataset.hud;bot.dataset.hud=mode;c.innerHTML="";c.classList.remove("muchos","hudEnter");if(prev!==mode){void c.offsetWidth;c.classList.add("hudEnter");}
   // investigación como en Phoenix: con el menú, las listas o examinando, la escena queda limpia (sin cuadro de texto)
   $("box").style.visibility = (CAJA_ESPERA || ["invexam","invmenu","invlist"].includes(mode)) ? "hidden" : "";
   // la vida solo se ve en el juicio; en la investigación, solo mientras alguien guarda silencio (se puede perder)

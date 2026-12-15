@@ -1,0 +1,43 @@
+/* node tests/hud-nds.test.js — execute actual HUD functions with a deterministic DOM/clock. */
+const fs=require("node:fs"),path=require("node:path");
+const read=p=>fs.readFileSync(path.join(__dirname,"..",p),"utf8"),src=read("js/engine.js"),audio=read("js/audio.js");
+const cut=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)+1));
+const assert=(v,m)=>{if(!v)throw Error(m)};
+const records=cut(src,'let recordPhase=','function renderRecord(')+cut(src,'function closeRecord(','/* botones */');
+const ev=cut(src,'let evPanelTTL=','function say(');
+new Function("assert",`
+let now=0,id=0,jobs=new Map(),paused=0,resumed=0,cancelled=0,opened=0,completed=0,jingles=0,ducked=0,restored=0;
+const setTimeout=(fn,ms)=>{jobs.set(++id,{fn,at:now+ms});return id;},clearTimeout=k=>jobs.delete(k);
+function tick(ms){const end=now+ms;for(;;){const next=[...jobs].sort((a,b)=>a[1].at-b[1].at)[0];if(!next||next[1].at>end)break;jobs.delete(next[0]);now=next[1].at;next[1].fn();}now=end;}
+const nodes=new Map();function $(k){if(!nodes.has(k)){const cls=new Set();nodes.set(k,{style:{},innerHTML:"",textContent:"",hidden:true,className:"",classList:{add(...v){v.forEach(x=>cls.add(x));},remove(...v){v.forEach(x=>cls.delete(x));},contains:x=>cls.has(x),toggle(x,b){if(b)cls.add(x);else cls.delete(x);}},querySelector:s=>$(k+s),replaceChildren(){this.innerHTML="";}});}return nodes.get(k);}
+let busy=false,recTab="pruebas",REC={},mode="dialog",waiting=null,canTalk=true,G={pos:"defensa"};
+const EVIDENCE=[{id:"a",name:"Autopsia",desc:"Datos."}],PROFILES=[{id:"j",name:"Justo"}],EVIMG={a:"a.png",b:"b.png"},T={letra:35},ndsFrames=n=>n*1000/59.8261,esc=s=>s,miniFace=()=>"",recPic=x=>x.id;
+const recItems=()=>recTab==="pruebas"?EVIDENCE:PROFILES;
+function typeText(s,style,v,cb){cb?.();}typeText.pause=()=>paused++;typeText.resume=()=>resumed++;
+const cancelarTexto=()=>cancelled++,renderRecord=()=>opened++,renderControls=()=>{},advance=()=>waiting?.(),duckEvidenceMusic=()=>ducked++,resetEvidenceDuck=()=>restored++;
+const SFX={ok(){},atras(){},ding(){jingles++;}};
+`+records+ev+`
+openRecord("pruebas");openRecord("pruebas");assert(recordPhase==="opening"&&paused===1&&opened===1,"modal opens once");
+tick(210);assert(recordPhase==="open","open state");
+recordChange(()=>{recTab="perfiles";REC.sel=0;});rememberRecord();
+recordChange(()=>{recTab="pruebas";REC.sel=recordIndex();});assert(recordSelection.perfiles==="j"&&recordSelection.pruebas==="a","selection per tab");
+closeRecord(()=>completed++);closeRecord(()=>completed+=100);tick(180);
+assert(recordPhase==="closed"&&resumed===1&&completed===1,"close/resume once");
+openRecord();tick(210);closeRecord(()=>completed++,true);assert(completed===1,"presentation waits for exit");tick(180);assert(completed===2&&cancelled===1&&resumed===1,"presentation once, no stale resume");
+openRecord();resetRecordHUD();tick(250);assert(recordPhase==="closed","reset invalidates open timer");
+const b={id:"b",name:"Cinturón",desc:"Objeto."};evBeat(b,"Fallas",()=>completed++);
+assert(EVIDENCE.length===2&&evAcquire&&!$("evAcquire").hidden&&$("evAcquire").innerHTML.includes("acqCell new")&&jingles===1&&ducked===1,"dual-screen acquisition");
+openRecord();assert(recordPhase==="closed","cannot open record during acquisition");
+waiting();tick(310);assert(!evAcquire&&$("evAcquire").hidden&&completed===3&&restored===1,"acquisition returns once");
+showEvBox("b",3,true);for(let i=0;i<10;i++)tickEv({});assert(evBoxId==="b"&&$("evbox").classList.contains("on"),"held evidence survives lines");
+tickEv({evHide:true});assert(evBoxId===null&&!$("evbox").classList.contains("on"),"explicit hide");
+showEvBox("a",2);tickEv({});tickEv({});assert(evBoxId===null,"legacy expiry");
+`)(assert);
+new Function("assert",`
+let tick=null,musicG={gain:{value:.55}},MUSIC_VOL=.5,FADE_MS=900,evidenceDuck=1,duckTimer=null,duckGeneration=0,musicEls=[{volume:.5},{volume:.5}];
+const setInterval=f=>{tick=f;return 1;},clearInterval=()=>{tick=null;};
+`+cut(audio,"function setEvidenceDuck(","musicEls.forEach(e=>")+`
+duckEvidenceMusic();assert(musicEls.every(x=>x.volume===.25)&&musicG.gain.value===.275,"duck without restart");
+for(let i=0;i<60;i++)tick();assert(musicEls.every(x=>x.volume===.5)&&musicG.gain.value===.55&&tick===null,"volume restoration");
+`)(assert);
+console.log("OK: HUD modal, pause/resume, selection, single presentation, acquisition, held evidence, BGM duck.");
