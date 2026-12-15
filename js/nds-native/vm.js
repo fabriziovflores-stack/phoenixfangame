@@ -90,9 +90,9 @@ function compile(cross,characters,assets,wrong=[]){
       const who=l.who||null,ch=characters[who],pos=l.pos||ch?.pos||"estrado",m=l.pose||l.mood||"normal",speaker=id("names",who);
       const face=id("portraits",{who,m}),speak=face;
       w.push(N.BG,id("backgrounds",pos),N.PERSON,speaker,speak,face,N.NAME,speaker<<8,N.COLOR,opts.green?3:l.text?.startsWith("(")?2:0,N.VOICE,l.text?.startsWith("(")||!who?1:0,N.SPEED,l.speed==="rapido"?1:l.speed==="drama"?5:3);
-      if(l.music!==undefined)w.push(N.MUSIC,id("music",l.music),0);
       if(l.bubble){if(l.bubble!=="momento")w.push(N.MUSIC,0,0);w.push(N.BOX,1,N.ANIM,id("animations",l.bubble),1,N.SOUND,id("sounds",l.bubble==="momento"?"justoHold":"justoObj"),0,N.WAIT_STILL,60,N.ANIM,id("animations",l.bubble),0,N.BOX,0);}
       if(l.anim)w.push(N.ANIM,id("animations",l.anim),1,N.WAIT_STILL,18,N.ANIM,id("animations",l.anim),0);
+      if(l.music!==undefined)w.push(N.MUSIC,id("music",l.music),0);
       if(l.sfx)w.push(N.SOUND,id("sounds",l.sfx),0);
       if(l.show)w.push(N.SHOW,id("evidence",l.show));else w.push(N.HIDE);
       if(l.wait)w.push(N.WAIT_STILL,Math.round(l.wait*60/1000));

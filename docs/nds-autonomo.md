@@ -10,6 +10,6 @@ Compilación a cabecera y tabla de offsets de 32 bits, instrucciones y glifos de
 
 T1 usa sus declaraciones originales, ramas de presión, declaración oculta c2, contradicción con autopsia/cinturón, ruta de respuesta temprana y respuesta equivocada. Se conserva el texto de las ramas. El controlador de contrainterrogatorio, el reparto de páginas, la interfaz canvas y la gestión del expediente son propios, no una descompilación de procesos comerciales. El tratamiento de los castigos, animaciones y música está simplificado; no es el caso entero. No se modifican los tres casos ni el motor estable.
 
-Pruebas: node tests/nds-autonomous.test.js; se ejecutan todas las secciones compiladas en JS con host simulado y se comprueba la cadencia, espera, avance y color. No se ha ejecutado el navegador con recursos completos. El enlace de vista previa no está verificado.
+Pruebas: node tests/nds-autonomous.test.js; se ejecutan todas las secciones compiladas en JS con host simulado y se comprueba la cadencia, espera, avance y color. Además, node tests/nds-player.test.js simula DOM, canvas, audio y reloj para recorrer los controles reales del reproductor: navegación, presión, declaración oculta y presentación correcta. No se ha ejecutado un navegador con recursos completos. El enlace de vista previa no está verificado.
 
 Referencias: https://github.com/Missingmew/phoenixtools/blob/master/scripting/commands.c ; https://github.com/Missingmew/phoenixtools/blob/master/scripting/charsets.c ; https://github.com/Missingmew/phoenixtools/blob/master/scripting/ir_emit.c .
