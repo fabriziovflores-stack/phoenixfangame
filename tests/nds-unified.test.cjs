@@ -39,5 +39,5 @@ if(process.argv[2]){
  const b=fs.readFileSync(process.argv[2]);assert.equal(crypto.createHash("sha256").update(b).digest("hex"),A.ndsScript.profile.source.sha256);
  const p=format.parse(b),control=[0,2,8,9,10,13,15,21,41,44,45,46,54],supported=new Set([...control,...A.ndsScript.supported]);let known=0,all=0;const unresolved={};
  for(const s of p.sections)for(const r of s.rows){if(r.op===undefined)continue;all++;if(supported.has(r.op))known++;else unresolved[r.op]=(unresolved[r.op]||0)+1;}
- assert.equal(known,7040);assert.equal(all,7195);assert.equal(Object.keys(unresolved).length,18);console.log("PASS original opcode coverage",JSON.stringify({known,all,unresolved}));
+ assert.equal(known,7042);assert.equal(all,7195);assert.equal(Object.keys(unresolved).length,17);console.log("PASS original opcode coverage",JSON.stringify({known,all,unresolved}));
 }
