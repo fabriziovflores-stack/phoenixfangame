@@ -83,6 +83,7 @@ function tramo(inicio,fin){const i=SCRIPT.findIndex(s=>(s.text||"").includes(ini
 function acierto(id){const p=SCRIPT.find(s=>s.cmd==="present"&&s.answer===id);if(!p?.ok?.length)throw Error("Prueba no encontrada: "+id);return p.ok;}
 function contra(ref,id){const s=CROSS[ref]?.statements?.find(s=>s.id===id);if(!s?.contraLines?.length)throw Error("Contradicción no encontrada");return s.contraLines;}
 const ESCENAS=[
+ {id:"mazo",tipo:"Intérprete NDS · prueba real",nombre:"Apertura del juicio — tres golpes del mazo",pos:"juez",who:"jueza",mus:null,lines:()=>{const i=SCRIPT.findIndex(s=>s.cmd==="gavel");if(i<0)throw Error("No se encuentra la apertura");return SCRIPT.slice(i,i+5);}},
  {id:"aniversario",tipo:"Protesto V4",nombre:"El aniversario — ¡Protesto! y brazo extendido",pos:"fiscalia",who:"fallas",mus:"corte",lines:()=>acierto("cinturon")},
  {id:"placa",tipo:"Golpe + Protesto V4",nombre:"La herida circular — contradicción del cinturón",pos:"estrado",who:"tito",mus:"interrogatorio",lines:()=>contra("t1","c2")},
  {id:"taza",tipo:"Golpe + Protesto V4",nombre:"Las fotos de Chayo — la taza roja (clímax)",pos:"fiscalia",who:"fallas",mus:"allegro",lines:()=>acierto("fotochayo")},
@@ -114,8 +115,8 @@ function startScene(id){const s=ESCENAS.find(e=>e.id===id);if(!s)return;
 function refreshSync(){
  const a=ACTA.avTrace.read(),clock=ACTA.gameClock.stats(),css=ACTA.presentationClock.stats();
  const media=a.filter(x=>x.event==="media playing"),rejected=a.filter(x=>x.event==="media rejected");
- const last=a.filter(x=>["golpe","impacto","impacto daño","primer carácter","burbuja visible","burbuja oculta","camara inicio","camara fin","media playing"].includes(x.event)).slice(-12);
- $("syncRead").textContent=["Tick: "+clock.tick+" · descartados: "+clock.dropped,"CSS: "+(css.enabled?"reloj lógico":"nativo (compatibilidad)")+" · controladas: "+css.managed+" · fallos: "+css.failed,"Audio: "+media.length+" inicios confirmados, "+rejected.length+" rechazos",...last.map(e=>e.tick+"f · "+e.event+(e.delayMs!=null?" · "+Math.round(e.delayMs)+" ms desde solicitud":""))].join("\n");
+ const last=a.filter(x=>["nds instruction","golpe","impacto","impacto daño","primer carácter","burbuja visible","burbuja oculta","camara inicio","camara fin","media playing"].includes(x.event)).slice(-12);
+ $("syncRead").textContent=["Tick: "+clock.tick+" · descartados: "+clock.dropped,"CSS: "+(css.enabled?"reloj lógico":"nativo (compatibilidad)")+" · controladas: "+css.managed+" · fallos: "+css.failed,"Audio: "+media.length+" inicios confirmados, "+rejected.length+" rechazos",...last.map(e=>e.tick+"f · "+e.event+(e.opcode!=null?" · 0x"+e.opcode.toString(16).padStart(4,"0"):"")+(e.delayMs!=null?" · "+Math.round(e.delayMs)+" ms desde solicitud":""))].join("\n");
 }
 $("syncRefresh").onclick=refreshSync;
 $("syncExport").onclick=()=>{const data={clock:ACTA.gameClock.stats(),css:ACTA.presentationClock.stats(),events:ACTA.avTrace.read()};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="acta-sync-"+(lastScene||"escena")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
