@@ -20,7 +20,7 @@ const ndsFrames=n=>Math.max(0,n)*1000/NDS_HZ;
 function velocidadLinea(l){return typeof l.speed==="number"&&l.speed>0?l.speed:({rapido:T.rapido,nervioso:T.nervioso,drama:T.drama}[l.speed]||T.letra);}
 let textEpoch=0;
 function cancelarTexto(){
-  if(typeof cancelInterruption==="function"&&typeof interruptionController!=="undefined")cancelInterruption();
+  if(typeof cancelInterruption==="function"&&typeof interruptionController!=="undefined"&&(interruptionController||boxSlide))cancelInterruption();
   textEpoch++;ndsGate?.cancel();ndsGate=null;gameTime.clearTimeout(tTimer);
   typing=false;typeText.pending=null;typeText.finish=()=>{};typeText.pause=null;typeText.resume=null;setSpeech(false);
 }
