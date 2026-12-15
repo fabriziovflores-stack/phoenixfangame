@@ -533,3 +533,7 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 
 #health.hudLifeOut{animation:lifeOut .2006s steps(12) both}
 @keyframes lifeOut{from{transform:none}to{transform:translateX(130%);visibility:hidden}}
+
+/* Sustitución breve solo cuando cambia la imagen. */
+#evbox.on.evSwap img,#evbox.on.evSwap svg{animation:evPictureIn .1337s steps(8,end) both}
+@keyframes evPictureIn{from{opacity:.15;transform:translateY(-2px)}to{opacity:1;transform:none}}

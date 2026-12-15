@@ -4,13 +4,13 @@ const read=p=>fs.readFileSync(path.join(__dirname,"..",p),"utf8"),src=read("js/e
 const cut=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)+1));
 const assert=(v,m)=>{if(!v)throw Error(m)};
 const records=cut(src,'let recordPhase=','function renderRecord(')+cut(src,'function closeRecord(','/* botones */');
-const ev=cut(src,'let evPanelTTL=','function say(');
+const ev=cut(src,'let evBoxId=','function say(');
 new Function("assert",`
 let now=0,id=0,jobs=new Map(),paused=0,resumed=0,cancelled=0,opened=0,completed=0,jingles=0,ducked=0,restored=0;
 const setTimeout=(fn,ms)=>{jobs.set(++id,{fn,at:now+ms});return id;},clearTimeout=k=>jobs.delete(k);
 function tick(ms){const end=now+ms;for(;;){const next=[...jobs].sort((a,b)=>a[1].at-b[1].at)[0];if(!next||next[1].at>end)break;jobs.delete(next[0]);now=next[1].at;next[1].fn();}now=end;}
 const nodes=new Map();function $(k){if(!nodes.has(k)){const cls=new Set();nodes.set(k,{style:{},innerHTML:"",textContent:"",hidden:true,className:"",classList:{add(...v){v.forEach(x=>cls.add(x));},remove(...v){v.forEach(x=>cls.delete(x));},contains:x=>cls.has(x),toggle(x,b){if(b)cls.add(x);else cls.delete(x);}},querySelector:s=>$(k+s),replaceChildren(){this.innerHTML="";}});}return nodes.get(k);}
-let busy=false,recTab="pruebas",REC={},mode="dialog",waiting=null,canTalk=true,G={pos:"defensa"};
+let EV_PEND=null,busy=false,recTab="pruebas",REC={},mode="dialog",waiting=null,canTalk=true,G={pos:"defensa"};
 const EVIDENCE=[{id:"a",name:"Autopsia",desc:"Datos."}],PROFILES=[{id:"j",name:"Justo"}],EVIMG={a:"a.png",b:"b.png"},T={letra:35},ndsFrames=n=>n*1000/59.8261,esc=s=>s,miniFace=()=>"",recPic=x=>x.id;
 const recItems=()=>recTab==="pruebas"?EVIDENCE:PROFILES;
 function typeText(s,style,v,cb){cb?.();}typeText.pause=()=>paused++;typeText.resume=()=>resumed++;
@@ -29,9 +29,9 @@ const b={id:"b",name:"Cinturón",desc:"Objeto."};evBeat(b,"Fallas",()=>completed
 assert(EVIDENCE.length===2&&evAcquire&&!$("evAcquire").hidden&&$("evAcquire").innerHTML.includes("acqCell new")&&jingles===1&&ducked===1,"dual-screen acquisition");
 openRecord();assert(recordPhase==="closed","cannot open record during acquisition");
 waiting();tick(310);assert(!evAcquire&&$("evAcquire").hidden&&completed===3&&restored===1,"acquisition returns once");
-showEvBox("b",3,true);for(let i=0;i<10;i++)tickEv({});assert(evBoxId==="b"&&$("evbox").classList.contains("on"),"held evidence survives lines");
+showEvBox("b");for(let i=0;i<100;i++)tickEv({});assert(evBoxId==="b"&&$("evbox").classList.contains("on"),"no expiration after 100 lines");
 tickEv({evHide:true});assert(evBoxId===null&&!$("evbox").classList.contains("on"),"explicit hide");
-showEvBox("a",2);tickEv({});tickEv({});assert(evBoxId===null,"legacy expiry");
+showEvBox("a");G.pos="fiscalia";tickEv({});assert($("evbox").classList.contains("L"),"follow prosecutor");tickEv({evSide:"right"});tickEv({});assert($("evbox").classList.contains("R"),"explicit side persists");evidenceCue("ev=b:left");assert(evBoxId==="b"&&$("evbox").classList.contains("L"),"inline replacement");evidenceCue("evside=auto");G.pos="defensa";tickEv({});assert($("evbox").classList.contains("R"),"return to auto");evidenceCue("ev=off");assert(evBoxId===null,"inline hide");showEvBox("a");EV_PEND="b";evidenceBoundary({cmd:"music"});assert(evBoxId==="a"&&EV_PEND==="b","music does not clear");evidenceBoundary({cmd:"cross"});assert(evBoxId===null&&EV_PEND===null,"new process clears");
 `)(assert);
 new Function("assert",`
 let tick=null,musicG={gain:{value:.55}},MUSIC_VOL=.5,FADE_MS=900,evidenceDuck=1,duckTimer=null,duckGeneration=0,musicEls=[{volume:.5},{volume:.5}];

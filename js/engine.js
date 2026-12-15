@@ -29,7 +29,7 @@ const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspe
   trasGolpe:500 };        // tras el golpe en la mesa que sigue a la burbuja: la prueba aparece en la esquina y recién sube el cuadro             // tarjeta de cambio de día
 let G={}, pc=0, checkpoint=0, mode="idle", waiting=null, typing=false, tTimer=null, X=null, busy=false;
 
-function resetGame(){ resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();clearTimeout(EV_PEND_T);EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
+function resetGame(){ resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
 function drawHealth(hit){
   $("health").innerHTML=Array.from({length:MAXH},(_,i)=>`<i class="${i>=MAXH-G.health?"":"off"} ${hit&&i===MAXH-G.health-1?"hit":""}">!</i>`).join("");
 }
@@ -87,14 +87,14 @@ function flash(red){ const f=$("flash"); f.className=""; void f.offsetWidth; f.c
 /* texto con efecto máquina de escribir */
 /* Códigos dentro de una línea (como en la DS, la escena cambia mientras se escribe):
    [r]…[/r] rojo · [p] pausa · [m=emoción] cambia la cara · [a=slam|hit|tremble] animación · [s] temblor · [f] destello */
-const CODE_RE=/\[(\/?r|p(?:=\d+)?|v=\d+|bgm=[\w]+|s|f|m=[\w:]+|a=\w+)\]/g;
+const CODE_RE=/\[(\/?r|p(?:=\d+)?|v=\d+|bgm=[\w]+|ev=[\w:-]+|evside=(?:auto|left|right)|s|f|m=[\w:]+|a=\w+)\]/g;
 function plainText(t){ return t.replace(CODE_RE,""); }
 function parseText(t){
   const out=[]; let cls=""; let i=0;
   while(i<t.length){
     if(t.startsWith("[r]",i)){ cls="r"; i+=3; continue; }
     if(t.startsWith("[/r]",i)){ cls=""; i+=4; continue; }
-    const m=/^\[(p(?:=\d+)?|v=\d+|bgm=[\w]+|s|f|m=[\w:]+|a=\w+)\]/.exec(t.slice(i,i+48));
+    const m=/^\[(p(?:=\d+)?|v=\d+|bgm=[\w]+|ev=[\w:-]+|evside=(?:auto|left|right)|s|f|m=[\w:]+|a=\w+)\]/.exec(t.slice(i,i+48));
     if(m){ out.push({ctl:m[1]}); i+=m[0].length; continue; }
     out.push({ch:t[i],cls}); i++;
   }
@@ -134,13 +134,15 @@ function typeText(t,style,voice,done){
     else if(c==="f"){if(!quiet)flash();}
     else if(c.startsWith("v=")){if(ritmoNDS)vel=ndsFrames(Math.max(1,Math.min(60,Number(c.slice(2)))));}
     else if(c.startsWith("bgm=")&&ritmoNDS){const key=c.slice(4);if(key==="stop")music(null,true);else if(MUSIC_GAME[key]||TRACKS[key]||TRACK_ALIAS[key])music(key,true);}
+    else if(c.startsWith("ev=")||c.startsWith("evside="))evidenceCue(c);
     else if(c.startsWith("m=")&&cur){let v=c.slice(2);if(v.startsWith("np:")){v=v.slice(3);cur.pose="";}cur.mood=v;renderSprite();}
     else if(c.startsWith("a=")&&!quiet)anim(c.slice(2));
   };
   const finish=()=>{
     if(finished||epoch!==textEpoch)return;finished=true;marcaRitmo("fin de texto");
     clearTimeout(tTimer);clearInterval(mouthTimer);mouthTimer=null;typeText.pause=null;typeText.resume=null;mouth(false);
-    Object.keys(ctlAt).forEach(n=>{if(+n>=i)ctlAt[n].slice(ctlAt[n].cursor||0).forEach(c=>{if(c.startsWith("m=")||c.startsWith("v=")||c.startsWith("bgm="))runCtl(c,true);});});
+    Object.keys(ctlAt).forEach(n=>{if(+n>=i)ctlAt[n].slice(ctlAt[n].cursor||0).forEach(c=>{if(c.startsWith("m=")||c.startsWith("v=")||c.startsWith("bgm=")||c.startsWith("ev=")||c.startsWith("evside="))runCtl(c,true);});});
+    if(EV_PEND)muestraEvPend();
     i=chars.length+1;el.innerHTML=chars.map(c=>c.cls?'<span class="r">'+esc(c.ch)+'</span>':esc(c.ch)).join("");typing=false;renderSprite();done&&done();
   };
   typeText.finish=finish;
@@ -173,26 +175,36 @@ function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
 /* una línea de diálogo */
 /* ---------- Pruebas en pantalla ---------- */
-let evPanelTTL=0,evBoxTTL=0,evBoxId=null,evHeld=false,evAcquire=false,evAcquireToken=0;
+let evBoxId=null,evSideMode="auto",evAcquire=false,evAcquireToken=0;
 function evPic(it){ return EVIMG[it.id]?`<img src="${EVIMG[it.id]}">`:(it.icon||miniFace(it.who)||""); }
 function showEvPanel(it,by){        // panel que baja cuando una prueba entra al expediente
   const p=$("evpanel"); p.querySelector(".pic").innerHTML=evPic(it); p.querySelector(".nm").textContent=it.name;
   p.querySelector(".ds").textContent="Tipo: Prueba"+(by?"\nAportada por "+by+".":"")+"\n"+it.desc.split(". ")[0].slice(0,90)+".";
-  p.classList.add("on");evPanelTTL=2;duckEvidenceMusic();SFX.ding();
+  p.classList.add("on");duckEvidenceMusic();SFX.ding();
 }
-function showEvBox(id,ttl,hold=false){         // recuadro con la prueba de la que se está hablando
-  const it=EVIDENCE.find(e=>e.id===id)||PROFILES.find(e=>e.id===id); if(!it) return;
-  const b=$("evbox");if(evBoxId!==id){b.innerHTML=evPic(it);b.classList.remove("on");void b.offsetWidth;}b.classList.add("on");evBoxId=id;evHeld=hold||(evHeld&&ttl===undefined);evBoxTTL=evHeld?0:ttl||4;
-}
-function hideEvBox(){evBoxTTL=0;evBoxId=null;evHeld=false;$("evbox").classList.remove("on");}
-function hideEv(){evPanelTTL=0;$("evpanel").classList.remove("on");hideEvBox();}
-function resetEvidenceHUD(){evAcquireToken++;evAcquire=false;const p=$("evAcquire");if(p){p.hidden=true;p.className="";p.replaceChildren();}resetEvidenceDuck();}
-function tickEv(l){
-  if(l.evHide===true)hideEvBox();
-  if(!evHeld&&evBoxTTL>0&&--evBoxTTL<=0)hideEvBox();
-  const b=$("evbox"),left=l.evSide==="left"||(l.evSide!=="right"&&G.pos==="fiscalia");
+// Evidencia dirigida por guion. No caduca por número de frases.
+function setEvSide(side){
+  if(["auto","left","right"].includes(side))evSideMode=side;
+  const left=evSideMode==="left"||(evSideMode==="auto"&&G.pos==="fiscalia"),b=$("evbox");
   b.classList.toggle("L",left);b.classList.toggle("R",!left);
 }
+function showEvBox(id,side){
+  const it=EVIDENCE.find(x=>x.id===id)||PROFILES.find(x=>x.id===id);if(!it)return false;
+  const b=$("evbox");setEvSide(side);
+  if(evBoxId!==id){b.innerHTML=evPic(it);b.classList.remove("evSwap");void b.offsetWidth;b.classList.add("evSwap");}
+  evBoxId=id;b.classList.add("on");return true;
+}
+function hideEvBox(){evBoxId=null;evSideMode="auto";$("evbox").classList.remove("on","evSwap");}
+function hideEv(){$("evpanel").classList.remove("on");hideEvBox();}
+function resetEvidenceHUD(){evAcquireToken++;evAcquire=false;const p=$("evAcquire");if(p){p.hidden=true;p.className="";p.replaceChildren();}resetEvidenceDuck();}
+function tickEv(l){if(l.evHide===true)endEvidenceScene();setEvSide(l.evSide);}
+function evidenceCue(c){
+  if(c==="ev=off"){endEvidenceScene();return;}
+  if(c.startsWith("evside=")){setEvSide(c.slice(7));return;}
+  if(c.startsWith("ev=")){const [id,side]=c.slice(3).split(":");if(showEvBox(id,side))EV_PEND=null;}
+}
+function endEvidenceScene(){EV_PEND=null;hideEvBox();}
+function evidenceBoundary(st){if(st.cmd&&st.cmd!=="music"&&st.cmd!=="cine")endEvidenceScene();if(st.evHide)endEvidenceScene();}
 function evBeat(it,by,done){
   if(!EVIDENCE.some(x=>x.id===it.id))EVIDENCE.push(it);
   hideEvBox();showEvPanel(it,by);evAcquire=true;const token=++evAcquireToken;
@@ -206,7 +218,7 @@ function evBeat(it,by,done){
 }
 function say(l, done){
   cancelarTexto();
-  if(l.cmd && CMD[l.cmd]) return CMD[l.cmd](l, done);        // un comando simple dentro de una lista de líneas (ej. negro)
+  if(l.cmd&&CMD[l.cmd]){evidenceBoundary(l);return CMD[l.cmd](l,done);}        // un comando simple dentro de una lista de líneas (ej. negro)
   $("box").classList.toggle("mudo", l.pos==="cine" && !l.text && !!l.auto);   // toma muda de una cinemática: sin cuadro de texto
   if(l.evidence && EVX[l.evidence] && !EVIDENCE.find(e=>e.id===l.evidence)){
     const d0=done, it=EVX[l.evidence], by=l.who?CHARS[l.who].name:""; done=()=>evBeat(it,by,d0);
@@ -242,16 +254,16 @@ function say(l, done){
     const golpeTarde = tras && (l.anim==="slam" || /^(\[p\]|\[m=[^\]]*\])*\[a=slam\]/.test(l.text||""));   // tras la burbuja, el golpe en la mesa espera su momento
     if(golpeTarde && l.anim!=="slam") l=Object.assign({},l,{text:l.text.replace("[a=slam]","")});
     const slamNDS=esperaGolpeNDS(l);
+    tickEv(l);if(l.show||l.read)EV_PEND=null;
     if(l.anim && !golpeTarde){if(slamNDS){CAJA_ESPERA=true;$("box").style.visibility="hidden";}anim(l.anim);}
     if(l.sacudon){ flash(); SFX.hit(); shake(1,350); }       // el testigo recibe la contradicción: destello y sacudón (como en la DS)
-    tickEv(l);
-    if(!tras&&!golpe) muestraEvPend();
+    if(!tras&&!golpe)muestraEvPend();
     if(l.damage) takeDamage();
     if(l.confetti) confetti();
     if(l.sfx && SFX[l.sfx]) SFX[l.sfx]();                   // sonido puntual: sfx:"badum", etc.
-    if(l.read){ G.notes[l.read[0]]=l.read[1]; SFX.realize(); showEvBox(l.read[0],3); }
+    if(l.read){ G.notes[l.read[0]]=l.read[1]; SFX.realize(); showEvBox(l.read[0],l.evSide); }
     if(l.desc) G.notes["desc:"+l.desc[0]]=l.desc[1];          // cambia el texto de la ficha (ej. la foto ya leída)
-    if(l.show) showEvBox(l.show,3,!!l.evHold);                          // muestra una prueba que ya está en el expediente
+    if(l.show){showEvBox(l.show,l.evSide);EV_PEND=null;}                          // muestra una prueba que ya está en el expediente
     if(l.flag) [].concat(l.flag).forEach(f=>G.flags[f]=1);                       // marca: algo ya pasó
     if(l.meet && !G.met[l.meet]){ G.met[l.meet]=1; const pr=PROFILES.find(p=>p.id===l.meet); if(pr) toast("Perfil agregado: "+pr.name); }
     $("name").textContent = ch && !l.titulo ? (l.phone?"📞 ":"")+(l.name||ch.name) : "";   // name:"???" = todavía no sabemos quién es
@@ -300,7 +312,7 @@ function swipe(derecha, done){
 }
 /* La escena se oscurece (fin de un testimonio, silencio dramático) */
 function dim(done){ const d=$("dim"); d.classList.add("on"); setTimeout(()=>{ d.classList.remove("on"); done(); }, 700); }
-function play(lines, done){ let i=0; const nx=()=>{ if(i>=lines.length){ done&&done(); return; } say(lines[i++], nx); }; nx(); }
+function play(lines,done){let i=0;const nx=()=>{if(i>=lines.length){endEvidenceScene();done&&done();return;}say(lines[i++],nx);};nx();}
 function advance(){
   if(busy||recordPhase!=="closed")return;
   if(typing){ typeText.finish(); return; }
@@ -312,7 +324,7 @@ function showBubble(kind, then, who, solo){   // solo = la burbuja no viene de u
   if(who==="ines" && kind!=="momento" && curTrack && !MUSICA_TENSA.includes(curTrack)){   // «¡Protesto!» de Justo: la música se corta en seco
     const t=curTrack; music(null,true); MUS_VUELVE=t; }                                   // y vuelve sola si nadie pone otra (ver vuelveMusica)
   if(!(who==="ines" && vozJusto(kind))) kind==="momento"?SFX.hold():SFX.objection();   // Justo grita con su propia voz (ya mezclada con la objeción)
-  clearTimeout(EV_PEND_T);                                  // la prueba presentada aparece después, con el golpe en la mesa
+  // La prueba pendiente se muestra en el golpe o al regresar del bocadillo.
   shake(2, 650);                                            // como en la DS: la pantalla entera (burbuja y fondo) tiembla fuerte y sigue temblando después de los destellos; luego queda quieta
   const bx=$("box"); bx.style.visibility="hidden"; CAJA_ESPERA=true;   // como en la consola: mientras está la burbuja no hay cuadro de texto (vuelve tras el golpe)
   setTimeout(()=>{ b.style.display="none";marcaRitmo("burbuja oculta");if(solo){ CAJA_ESPERA=false; bx.style.visibility=""; subeCuadro(); } else TRAS_BURBUJA=true;   // un instante sobre la escena vacía y después el barrido
@@ -323,8 +335,8 @@ function vuelveMusica(){ sueltaMusica(); if(MUS_VUELVE && !curTrack) music(MUS_V
 /* música que espera el golpe en la mesa de Justo (anim:"slam" o [a=slam]); si el golpe no llegó (texto saltado), entra igual en la frase siguiente */
 let MUS_TRAS_GOLPE=null,musGolpeTimer=null; const GOLPE_MUS_MS=380;
 /* tras una burbuja, la línea siguiente arranca con el cuadro escondido; la prueba presentada espera el golpe en la mesa */
-let CAJA_ESPERA=false, TRAS_BURBUJA=false, EV_PEND=null, EV_PEND_T=null;
-function muestraEvPend(){ clearTimeout(EV_PEND_T); if(EV_PEND){ const id=EV_PEND; EV_PEND=null; showEvBox(id,5); } }
+let CAJA_ESPERA=false,TRAS_BURBUJA=false,EV_PEND=null;
+function muestraEvPend(){if(EV_PEND){const id=EV_PEND;EV_PEND=null;showEvBox(id);}}
 /* contradicción acertada: la primera reacción del testigo lleva destello y sacudón */
 function sacudeTestigo(lines){ let hecho=false;
   return (lines||[]).map(l=>{ if(hecho || !l || l.cmd || !l.who || l.who==="ines" || l.who==="jueza" || l.who===FISCAL || l.voz || l.phone || l.anim) return l;
@@ -382,8 +394,8 @@ function continueGame(){
 function run(){
   if(G.health<=0){ gameOver(); return; }
   savePc=pc; if(pc>0) saveGame(false);
-  const st=SCRIPT[pc++]; if(!st) return;
-  if(st.cmd) CMD[st.cmd](st, run); else say(st, run);
+  const st=SCRIPT[pc++];if(!st){endEvidenceScene();return;}
+  if(st.cmd){evidenceBoundary(st);CMD[st.cmd](st,run);}else say(st,run);
 }
 /* Mazo de la jueza: primer plano del mazo golpeando la base, tres veces (dibujo vectorial, 256×192) */
 const GAVEL_SVG=`<svg viewBox="0 0 256 192" preserveAspectRatio="xMidYMid slice"><defs>
@@ -549,7 +561,7 @@ const CMD = {
       };
       pinta(t0);
       if(st.flash) flash(); if(st.shake) shake(st.shake===true?1:st.shake); if(st.sfx&&SFX[st.sfx]) SFX[st.sfx]();
-      say({who:st.who||null, mood:st.mood, voz:!!st.who, pos:"cine", text:st.text||"", auto:st.auto, wait:st.wait, speed:st.speed, show:st.show, music:st.music}, done);
+      say({who:st.who||null, mood:st.mood, voz:!!st.who, pos:"cine", text:st.text||"", auto:st.auto, wait:st.wait, speed:st.speed, show:st.show,evHide:st.evHide,evSide:st.evSide,music:st.music}, done);
     });
   },
   negro(st,done){                                       // fundido a negro y vuelta (ej.: llamar a un testigo)
@@ -710,7 +722,7 @@ function verdict(text, good, done){
 
 /* contrainterrogatorio */
 function showStatement(){
-  hideEvBox();vuelveMusica();
+  endEvidenceScene();vuelveMusica();
   mode="cross";
   const s=X.list[X.idx];
   const W=X.def.who||"testigo";
@@ -721,7 +733,7 @@ function showStatement(){
 }
 /* interrogatorio directo: la fiscalía pregunta, la defensa puede objetar */
 function showQuestion(){
-  vuelveMusica();
+  endEvidenceScene();vuelveMusica();
   const q=X.dir.questions[X.qi];
   if(!q){ const done=X.done; const end=X.dir.end||[]; X=null; play(end, done); return; }
   mode="direct";
@@ -821,7 +833,7 @@ function conMusica(lines, track){
 /* al presentar una prueba (no en el contrainterrogatorio) Justo no dice «¡Protesto!» sino «¡Toma ya!» */
 function tomaYa(lines){ return (lines||[]).map(l=>l && l.who==="ines" && l.bubble==="objecion" ? Object.assign({},l,{bubble:"tomaya"}) : l); }
 function presentItem(id){
-  clearTimeout(EV_PEND_T);EV_PEND=id;EV_PEND_T=null;   // primero el «¡Objeción!», la prueba aparece con el golpe en la mesa
+  endEvidenceScene();EV_PEND=id;   // primero el «¡Objeción!», la prueba aparece con el golpe en la mesa
   if(typeof invPresent==="function" && invPresent(id)) return;     // investigación (js/investigacion.js)
   if(mode==="present"){
     const p=X.prompt;
@@ -950,6 +962,7 @@ function renderControls(){
   $("box").style.visibility = (CAJA_ESPERA || ["invexam","invmenu","invlist"].includes(mode)) ? "hidden" : "";
   // la vida solo se ve en el juicio; en la investigación, solo mientras alguien guarda silencio (se puede perder)
   vidaVisible();
+  if(["loc","choice","present","invmenu","invlist","invexam","invpresent","silpresent","senalar","ordenar","gameover","end"].includes(mode))endEvidenceScene();
   $("topS").classList.toggle("examinando", mode==="invexam");
   const add=(t,cls,fn,parent)=>{ const b=document.createElement("button"); b.innerHTML=t; if(cls) b.className=cls; b.onclick=()=>{if(recordPhase==="closed"&&!evAcquire)fn();}; (parent||c).appendChild(b); return b; };
   const row=cls=>{ const d=document.createElement("div"); d.className=cls; c.appendChild(d); return d; };
