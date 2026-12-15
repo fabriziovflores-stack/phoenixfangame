@@ -342,7 +342,7 @@ function cancelCamera(){if(cameraCancel)cameraCancel();cameraCancel=null;}
 function cameraRoute(from,to){
   const a=PAN_POS[from],b=PAN_POS[to];if(a===undefined||b===undefined||a===b)return null;
   const lo=Math.min(a,b),hi=Math.max(a,b),stride=CAM_WIDTH+CAM_JOIN;
-  return {positions:COURT_ORDER.slice(lo,hi+1),start:(a-lo)*stride,end:(b-lo)*stride,frames:30};
+  return {positions:COURT_ORDER.slice(lo,hi+1),start:(a-lo)*stride,end:(b-lo)*stride,frames:ACTA.ndsScript.profile.cameraFrames};
 }
 function cameraX(route,frame){
   const t=Math.max(0,Math.min(1,frame/route.frames));
