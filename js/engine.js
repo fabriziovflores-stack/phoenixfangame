@@ -1066,11 +1066,11 @@ function presentItem(id){
     X.resueltas=X.resueltas||new Set();
     if(X.resueltas.has(s.id)) return play([{who:"ines",mood:"think",text:"(Eso ya quedó demostrado. Hay que seguir.)"}], showStatement);
     X.resueltas.add(s.id); const cx=X;
-    return play(conMusica(sacudeTestigo(s.contraLines),"objecion"), ACTA.ndsFlow.guarded(cx,()=>X,()=>{
+    return play(conMusica(sacudeTestigo(s.contraLines),"objecion"), ()=>{ X=cx;
       const nuevas=(s.revela||[]).map(n=>cx.def.statements.find(z=>z.id===n)).filter(z=>z && !cx.list.includes(z));
       nuevas.forEach(z=>cx.list.push(z));
       if(nuevas.length){ cx.idx=cx.list.indexOf(nuevas[0]); SFX.ding(); play([{who:null,text:"El testimonio continúa.",music:cx.def.music||"interrogatorio"}], showStatement); }   // vuelve la canción del testimonio
-      else showStatement(); }));
+      else showStatement(); });
   }
   if(s.contra && [].concat(s.contra).includes(id)){ const done=X.done; X=null; play(conMusica(sacudeTestigo((s.contraPor&&s.contraPor[id])||s.contraLines),"objecion"), done); }   // `contraPor:{id:líneas}` = explicación propia de cada prueba correcta   // contradicción acertada: suena «Objeción»
   else if(s.early && [].concat(s.early.ids).includes(id)) play(s.early.lines, showStatement);
