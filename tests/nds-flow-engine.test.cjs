@@ -3,7 +3,7 @@ const fs=require("node:fs"),path=require("node:path"),F=require("../js/acta/nds-
 const s=fs.readFileSync(path.join(__dirname,"../js/engine.js"),"utf8");
 const cut=(a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i+1);if(i<0||j<0)throw Error(a);return s.slice(i,j);};
 const test=new Function("F",`
-const ACTA={ndsFlow:F};let X=null,mode="idle",busy=false,pc=5,checkpoint=0,G={health:5},pending=null,shown=0,done=0,played=[];
+const ACTA={ndsFlow:F};let ritmoNDS=false,X=null,mode="idle",busy=false,pc=5,checkpoint=0,G={health:5},pending=null,shown=0,done=0,played=[];
 const SFX={ok(){},whoops(){},ding(){}},FISCAL="fiscal",FISCAL_PRESS=null;
 const $=()=>({classList:{remove(){}}}),musicaAuto=()=>{},music=()=>{},renderControls=()=>{},perder=()=>done++;
 const say=(line,cb)=>cb(),play=(lines,cb)=>{played.push(lines);mode="dialog";pending=cb;};
@@ -20,6 +20,10 @@ press();finish();assert(X.idx===0,"legacy press returns same");
 set([{...a,pressReturn:"next"},b]);press();finish();assert(X.idx===1,"explicit next");
 set([a,{...b,pressReturn:{statement:"a"}}],1);press();finish();assert(X.idx===0,"explicit ID");
 set([{...a,adds:"c"},b,c]);press();finish();assert(X.list.map(s=>s.id).join()==="a,c,b"&&X.idx===1,"hidden statement inserted");finish();assert(mode==="cross","new statement displayed");
+ritmoNDS=true;set([a,b]);press();finish();assert(X.idx===1,"NDS default advances to next visible statement");
+press();finish();assert(X.idx===1,"last statement stays unless explicit route");
+set([{...a,pressReturn:"same"},b]);press();finish();assert(X.idx===0,"explicit same overrides NDS default");
+set([{...a,adds:"c"},b,c]);press();finish();assert(X.list[X.idx].id==="c","hidden reveal priority");finish();
 set([a,b]);press();const stale=pending;set([b,a]);const current=X,prev=shown;stale();assert(X===current&&shown===prev,"old press cannot change another testimony");
 return {done,shown};
 `);
