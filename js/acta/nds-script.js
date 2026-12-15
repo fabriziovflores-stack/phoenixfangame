@@ -39,7 +39,7 @@ function dispatch(row,handlers,state={}){
  case 0x0b:{// AGYX ARM9 0x0202a71c: byte register, 255 aliases to 3.
   state.speed=textProfile.speed(a[0]);handlers.speed?.(state.speed);break;}
  case 0x42:call("voiceSfx",a[0]!==0);break;
- case 0x1c:if(a[0]>1)throw Error("Valor hidetextbox no verificado");call("textbox",a[0]===0);break;
+ case 0x1c:if(a[0]===2||a[0]===3){call("textboxSlide",a[0]===2);break;}if(a[0]>1)throw Error("Valor hidetextbox no verificado");call("textbox",a[0]===0);break;
  case 0x1e:call("person",{id:a[0]&0x1fff,flip:!!(a[0]&0x2000),placement:a[0]>>>14,talk:a[1],idle:a[2]});break;
  case 0x0e:call("name",{id:a[0]>>>8,side:a[0]&15,raw:a[0]});break;
  case 0x1b:call("bg",{id:a[0]&0x7fff,shift:!!(a[0]&0x8000)});break;
@@ -134,13 +134,14 @@ function createInterruption(clock,host={}){
  }
  return {start,cancel,stats:()=>({phase,serial})};
 }
-function slideTextbox(clock,paint,done){
+function slideTextbox(clock,paint,done,direction="in"){
+ if(direction!=="in"&&direction!=="out")throw Error("Dirección de cuadro inválida");
  const scope=Symbol("textbox-slide");let live=true,tick=0;
  const cancel=()=>{if(!live)return;live=false;clock.clearScope(scope);};
- const update=()=>{if(!live)return;tick++;paint(Math.max(0,interruptionProfile.boxPixels-tick*interruptionProfile.boxStep));
+ const update=()=>{if(!live)return;tick++;paint(direction==="in"?Math.max(0,interruptionProfile.boxPixels-tick*interruptionProfile.boxStep):Math.min(interruptionProfile.boxPixels,tick*interruptionProfile.boxStep));
   if(!live)return;if(tick>=interruptionProfile.boxFrames){cancel();done();}else clock.requestAnimationFrame(update,scope);
  };
- paint(interruptionProfile.boxPixels);if(live)clock.requestAnimationFrame(update,scope);
+ paint(direction==="in"?interruptionProfile.boxPixels:0);if(live)clock.requestAnimationFrame(update,scope);
  return {cancel,stats:()=>({live,tick})};
 }
 A.ndsScript=Object.freeze({decode,encode,run,dispatch,createSectionRunner,profile,textProfile,interruptionProfile,createInterruption,slideTextbox,slamGate,supported:Object.freeze(Object.keys(specs).map(Number))});
