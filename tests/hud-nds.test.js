@@ -41,6 +41,8 @@ openRecord();tick(210);closeRecord(()=>completed++,true);assert(completed===1,"p
 openRecord();resetRecordHUD();tick(250);assert(recordPhase==="closed","reset invalidates open timer");
 const b={id:"b",name:"Cinturón",desc:"Objeto."};evBeat(b,"Fallas",()=>completed++);
 assert(EVIDENCE.length===2&&evAcquire&&!$("evAcquire").hidden&&$("evAcquire").innerHTML.includes("acqCell new")&&jingles===1&&ducked===1,"dual-screen acquisition");
+assert(evBoxId==="b"&&$("evbox").classList.contains("acquiring")&&!$("evpanel").classList.contains("on"),"corner instead of panel");
+assert($("evAcquire").innerHTML.includes("dlgimg")&&!$("evAcquire").innerHTML.includes("Cinturón"),"standard arrow and no duplicate name");
 openRecord();assert(recordPhase==="closed","cannot open record during acquisition");
 waiting();tick(310);assert(!evAcquire&&$("evAcquire").hidden&&completed===3&&restored===1,"acquisition returns once");
 showEvBox("b");assert($("evbox").classList.contains("evWide")&&$("evbox").children[1].textContent==="Cinturón","real overlay: wide image and name");showEvBox("b",undefined,true);assert($("evbox").classList.contains("evUpdated"),"update marker");for(let i=0;i<100;i++)tickEv({});assert(evBoxId==="b"&&$("evbox").classList.contains("on"),"no expiration after 100 lines");
