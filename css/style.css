@@ -508,6 +508,7 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 @keyframes recordOut{from{transform:none}to{transform:translateY(100%)}}
 #mbox.recFromLeft{animation:recordLeft .1672s steps(10) both}
 #mbox.recFromRight{animation:recordRight .1672s steps(10) both}
+#mbox.recPage.recFromLeft,#mbox.recPage.recFromRight{animation-duration:.26744s;animation-timing-function:steps(16,end)}
 @keyframes recordLeft{from{transform:translateX(-12%);opacity:.6}to{transform:none;opacity:1}}
 @keyframes recordRight{from{transform:translateX(12%);opacity:.6}to{transform:none;opacity:1}}
 #modal .rarrow:not(:disabled){animation:recordArrow .3343s steps(4) infinite}
