@@ -53,5 +53,29 @@ try{
    results.push({scene,ok:false,error:String(e),errors,missing});
   }finally{await page.close();}
  }
+ // Actual browser DOM + real logical clock; deterministic manual ticks,
+ // not a measurement of physical audio or LCD timing.
+ {
+  const page=await browser.newPage({viewport:{width:1000,height:960}}),errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  try{
+   await page.goto(base+"/prueba-escenas.html?escena=placa",{waitUntil:"load"});
+   await page.locator("#scenePlay").click();
+   await page.waitForFunction(()=>document.getElementById("title").style.display==="none",{},{timeout:20000});
+   const data=await page.evaluate(()=>{
+    resetGame();ACTA.avTrace.start();const clock=ACTA.gameClock;clock.pause(false);
+    let complete=0;const start=clock.frame();runDirectedScene(gavelSequence(),()=>complete++);
+    const opened=$("gavel").style.display==="flex"&&busy;
+    clock.stepTicks(77);const held=$("gavel").style.display==="flex"&&complete===0;
+    clock.stepTicks(1);const closed=$("gavel").style.display==="none"&&complete===1&&!busy;
+    const strikes=ACTA.avTrace.read().filter(e=>e.event==="nds instruction"&&e.opcode===6).map(e=>e.tick-start);
+    runDirectedScene(gavelSequence(),()=>complete++);clock.stepTicks(14);sceneDirector.cancel();clock.stepTicks(80);
+    return {opened,held,closed,strikes,complete,cancelled:$("gavel").style.display==="none"&&!busy};
+   });
+   assert.deepEqual(data,{opened:true,held:true,closed:true,strikes:[14,32,50],complete:1,cancelled:true});
+   assert.equal(errors.length,0,errors.join("; "));
+   await fs.writeFile(out+"/nds-gavel.json",JSON.stringify(data,null,2));results.push({scene:"nds-gavel",ok:true,...data,errors});
+  }catch(e){results.push({scene:"nds-gavel",ok:false,error:String(e),errors});}finally{await page.close();}
+ }
 }finally{await browser.close();await fs.writeFile(out+"/summary.json",JSON.stringify(results,null,2));console.log(JSON.stringify(results,null,2));}
 if(results.some(r=>!r.ok))process.exitCode=1;
