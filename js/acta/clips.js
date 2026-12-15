@@ -82,6 +82,43 @@
   O(),M(),O(),C(),O(),M(),O(),C(),O(),M(),O()];
  A.registerClip("ines","talk:normal",{frames:speech,loop:true});
  A.justoTalkFrames=speech;
+ // Nerviosismo: las dos imágenes sweat y sweatTalk tienen exactamente los
+ // mismos píxeles en los ojos. Máscaras dibujadas para ESTA expresión,
+ // no se reutiliza la máscara de la cara neutral. Ceja y gota intactas.
+ const sweatColors={s:"#f8d0a8",p:"#f8d8b8",a:"#e8b898",b:"#d8a088",c:"#b07860",d:"#885040",e:"#603028",l:"#381810",k:"#180808"};
+ const sweatMasks=[
+  [],
+  [[42,96,"bbaac"],[43,96,"cddel"],[44,96,"app"],[44,111,"de"]],
+  [[42,95,"cbaacdelk"],[43,95,"cbaaaabde"],[44,96,"dedellcba"],[45,97,"bcbba"],[44,111,"cb"],[45,110,"del"]],
+  [[42,95,"cbaaaabde"],[43,95,"daaaabbcde"],[44,95,"cdeelldeca"],[45,97,"bbddcba"],[44,111,"ba"],[45,110,"del"]]
+ ];
+ const sweatFrame=(ticks,mouth=0,lid=0)=>({key:mouth?"sweatTalk":"sweat",ticks,duration:ticks*1000/hz,sweatLid:lid,mouthPart:mouth});
+ const sweatIdle=[sweatFrame(95),sweatFrame(3,0,2),sweatFrame(3,0,3),sweatFrame(3,0,2),sweatFrame(115),sweatFrame(3,0,2),sweatFrame(3,0,3),sweatFrame(3,0,2),sweatFrame(60)];
+ // La boca sigue alternando cada 6 ticks (aprox. 100 ms); los ojos
+ // se superponen sin reiniciar ni sustituir el dibujo de habla.
+ const sweatTalk=[];for(let t=0;t<216;){
+   const mouth=Math.floor(t/6)%2;
+   const phase=t>=108&&t<117?(t<111?2:t<114?3:2):0;
+   let end=Math.min(216,(Math.floor(t/6)+1)*6,...[108,111,114,117].filter(v=>v>t));
+   sweatTalk.push(sweatFrame(end-t,mouth,phase));t=end;
+ }
+ A.justoSweatIdleFrames=sweatIdle;
+ A.justoSweatTalkFrames=sweatTalk;
+ A.justoSweatBlinkFrames=[sweatFrame(65),sweatFrame(3,0,2),sweatFrame(3,0,3),sweatFrame(3,0,2)];
+ A.registerClip("ines","idle:sweat",{frames:sweatIdle,loop:true});
+ A.registerClip("ines","talk:sweat",{frames:sweatTalk,loop:true});
+ A.drawJustoSweat=function(c,im,f,view=""){
+   c.drawImage(im,0,0,256,192);
+   if(!f.sweatLid)return;
+   const [bx,by,sx,sy]=view==="juicio"?[24,14,148/114,164/127]:view==="cerca"?[9,25,148/114,164/127]:[27,12,1,1];
+   const x=v=>bx+(v-27)*sx,y=v=>by+(v-12)*sy;
+   c.save();
+   for(const [yy,xx,colors] of sweatMasks[f.sweatLid]||[])Array.from(colors).forEach((color,i)=>{
+     c.fillStyle=sweatColors[color];c.fillRect(x(xx+i),y(yy),sx,sy);
+   });
+   c.restore();
+ };
+
  // ROM AGYX, banco 1: 8,3,3,20,5,20; segundo registro flags=2, songId=0x46.
  // V3: preparación extendida a 16 ticks para hacer visible el movimiento; total 70.
  // 11 ticks adicionales conservan la espera de 70 ticks de ACTA.
