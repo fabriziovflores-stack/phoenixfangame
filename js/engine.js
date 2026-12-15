@@ -1016,7 +1016,11 @@ function press(){
       X.list.splice(X.idx+1,0,...nuevasA); X.idx++;
       SFX.ding();
       play([{who:null,text:nuevasA.length>1?"Se agregaron nuevas declaraciones al testimonio.":"Se agregó una nueva declaración al testimonio."}], showStatement);
-    } else showStatement();
+    } else {
+      // ACTA authoring extension: default preserves existing cases, explicit routes mirror section destinations.
+      try{X.idx=ACTA.ndsFlow.returnIndex(X.list,X.idx,s.pressReturn);}catch(e){console.error("Destino de presión:",e);}
+      showStatement();
+    }
   }));
 }
 /* Mientras suena una de estas, Objection! y Logic and Trick no la interrumpen (pauta del dueño: «si suena Cornered, no hay que detenerla») */
