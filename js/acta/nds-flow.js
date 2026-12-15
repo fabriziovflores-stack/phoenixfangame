@@ -67,9 +67,10 @@ function resolvePresentation(cross,id,tutorialUsed){
  return {kind:row.kind,statement};
 }
 // ACTA record controller: process ownership, single input during transitions,
- // separate grid/detail navigation. The 12/10/10 ticks retain ACTA's visual
+ // separate grid/detail navigation. The 16-tick page slide is backed by ARM9;
+ // the 12/10/10 ticks retain ACTA's visual
  // design; they are NOT asserted to be the complete original DS transition.
-const recordProfile=Object.freeze({pageSize:8,columns:4,openFrames:12,changeFrames:10,closeFrames:10});
+const recordProfile=Object.freeze({pageSize:8,columns:4,openFrames:12,changeFrames:10,pageFrames:16,closeFrames:10});
 function createRecordSession(clock,phaseChanged=()=>{}){
  const scope=Symbol("court-record");let phase="closed",serial=0,owner=null;
  const set=p=>{phase=p;phaseChanged(p);};
@@ -84,7 +85,7 @@ function createRecordSession(clock,phaseChanged=()=>{}){
  }
  return {
   open(context,prepare,finish){if(phase!=="closed")return false;owner=context;return transition("closed","opening","open",recordProfile.openFrames,prepare,finish);},
-  change(prepare,finish){return transition("open","changing","open",recordProfile.changeFrames,prepare,finish);},
+  change(prepare,finish,page=false){return transition("open","changing","open",page?recordProfile.pageFrames:recordProfile.changeFrames,prepare,finish);},
   close(prepare,finish){return transition("open","closing","closed",recordProfile.closeFrames,prepare,finish);},
   reset,stats:()=>({phase,serial,owner})
  };
