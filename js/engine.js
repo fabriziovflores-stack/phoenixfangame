@@ -553,7 +553,38 @@ const CINE={tok:0, gris:false};
 const directorActor=who=>who==="justo"?"ines":who;
 const directorWho=n=>{const who=directorActor(n.who);if(who!=null&&!CHARS[who])throw Error("Personaje desconocido: "+n.who);return who;};
 const directorPos=n=>{if(typeof n.pos!=="string"||!n.pos)throw Error("Falta posición");};
+// Authoring adapter: local sound IDs are assigned per sequence, never Capcom IDs.
+function compileNdsEffects(steps){
+ if(!Array.isArray(steps)||steps.length>512)throw Error("Secuencia NDS inválida");
+ const words=[],sounds=[];
+ const frames=n=>{if(!Number.isInteger(n)||n<0||n>65535)throw Error("Fotogramas inválidos");return n;};
+ for(const st of steps){
+  if(!st||typeof st!=="object")throw Error("Paso NDS inválido");
+  switch(st.op){
+   case "waitFrames":words.push(0x0c,frames(st.frames));break;
+   case "sound":{
+    if(!Object.prototype.hasOwnProperty.call(SFX,st.name)||typeof SFX[st.name]!=="function")throw Error("Sonido desconocido: "+st.name);
+    let id=sounds.indexOf(st.name);if(id<0){id=sounds.length;sounds.push(st.name);}words.push(0x06,id,0);break;
+   }
+   case "shake":if(![0,1,2].includes(st.strength))throw Error("Fuerza inválida");words.push(0x27,frames(st.frames),st.strength);break;
+   case "textbox":if(typeof st.visible!=="boolean")throw Error("Visibilidad inválida");words.push(0x1c,st.visible?0:1);break;
+   default:throw Error("Acción NDS no disponible en el motor: "+st.op);
+  }
+ }
+ return {bytes:ACTA.ndsScript.encode(words),sounds};
+}
 const sceneDirector=ACTA.createSceneDirector(gameTime,{
+ ndsEffects:{validate(n){compileNdsEffects(n.steps);},run(n,ctx,done){
+  const p=compileNdsEffects(n.steps),box=$("box"),old=box.style.visibility;let touched=false;
+  ctx.defer(status=>{if(status!=="completed"&&touched)box.style.visibility=old;});
+  const handle=ACTA.ndsScript.run(gameTime,p.bytes,{
+   sound:id=>SFX[p.sounds[id]](),shake:(frames,strength)=>shake(strength,frames*gameTime.step),
+   textbox:visible=>{touched=true;box.style.visibility=visible?"":"hidden";},
+   trace:i=>ACTA.avTrace?.mark("nds instruction",{opcode:i.opcode,offset:i.offset})
+  },r=>{if(!ctx.live()||r.status==="cancelled")return;done(r.status==="error"?r.error:undefined);});
+  ctx.defer(()=>handle.cancel());
+ }},
+
  sound:{parallel:true,validate(n){if(!Object.prototype.hasOwnProperty.call(SFX,n.name)||typeof SFX[n.name]!=="function")throw Error("Sonido desconocido: "+n.name);},run(n,ctx,done){SFX[n.name]();done();}},
  shake:{parallel:true,validate(n){if(n.strength!==undefined&&![0,1,2].includes(n.strength))throw Error("Fuerza inválida");if(n.ms!==undefined&&(!Number.isFinite(n.ms)||n.ms<0))throw Error("Duración inválida");},run(n,ctx,done){shake(n.strength??1,n.ms??400);done();}},
  flash:{parallel:true,run(n,ctx,done){flash(n.red);done();}},
@@ -571,11 +602,14 @@ ACTA.sceneDirector=sceneDirector;
 // Flush after the tick jobs, so impact audio/shake finish before a waiter continues.
 const directorEvents=[];
 gameTime.onTick(()=>{for(const e of directorEvents.splice(0)){if(sceneDirector.stats().id===e.id)sceneDirector.emit(e.evento);}});
+// ACTA-authored gavel: preserves the existing quantized 14/32/50/78 timing.
 const gavelSequence=()=>[
  {op:"gavelOpen"},
- {op:"parallel",branches:[
-  ...[230,530,830].map(ms=>[{op:"waitMs",ms},{op:"sound",name:"knock"}]),
-  [{op:"waitMs",ms:1300}]
+ {op:"ndsEffects",steps:[
+  {op:"waitFrames",frames:14},{op:"sound",name:"knock"},
+  {op:"waitFrames",frames:18},{op:"sound",name:"knock"},
+  {op:"waitFrames",frames:18},{op:"sound",name:"knock"},
+  {op:"waitFrames",frames:28}
  ]}
 ];
 function runDirectedScene(steps,done){
@@ -596,6 +630,7 @@ function runDirectedScene(steps,done){
 }
 const CMD = {
   sequence(st,done){runDirectedScene(st.steps,done);},
+  ndsEffects(st,done){runDirectedScene([{op:"ndsEffects",steps:st.steps}],done);},
   music(st,done){ music(st.track); done(); },
   location(st,done){
     const d=$("dim"); busy=true; d.style.transition="opacity "+(T.lugar/2)+"ms"; d.classList.add("negro");
