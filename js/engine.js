@@ -6,7 +6,9 @@ const MAXH=5;
 /* ===== Tiempos del juego (pauta del dueño) ===== */
 /* A/B opcional. script-0.bin: person(2,7,8), wait(70), hidetextbox(0) x15.
    Espera desde la selección de animación, no medición del impacto acústico. */
-const NDS_HZ=59.8261, NDS_SLAM_MS=70*1000/NDS_HZ, NDS_LETTER_MS=3*1000/NDS_HZ;
+const NDS_HZ=59.8261, NDS_REF=ACTA.ndsScript.profile, NDS_SLAM_MS=NDS_REF.waitFrames*1000/NDS_HZ, NDS_LETTER_MS=NDS_REF.letterFrames*1000/NDS_HZ;
+let ndsGate=null;
+function waitNdsSlam(done){ndsGate?.cancel();ndsGate=ACTA.ndsScript.slamGate(gameTime,()=>{ndsGate=null;done();});}
 let ritmoNDS=!/(?:^|[?&])ritmo=actual(?:&|$)/.test(location.search),ritmoTrace=null;
 function marcaRitmo(evento){const directed=ACTA.sceneDirector?.stats();if(directed?.running)directorEvents.push({id:directed.id,evento});if(ritmoTrace)ritmoTrace.push({evento,ms:Math.round(gameTime.now())});
  if(typeof ACTA!=="undefined"&&ACTA.avTrace?.enabled){const visual=/^(burbuja |cuadro visible|primer carácter|camara |impacto)/.test(evento);ACTA.avTrace[visual?"visual":"mark"](evento);}
@@ -16,7 +18,7 @@ const ndsFrames=n=>Math.max(0,n)*1000/NDS_HZ;
 function velocidadLinea(l){return typeof l.speed==="number"&&l.speed>0?l.speed:({rapido:T.rapido,nervioso:T.nervioso,drama:T.drama}[l.speed]||T.letra);}
 let textEpoch=0;
 function cancelarTexto(){
-  textEpoch++;gameTime.clearTimeout(tTimer);
+  textEpoch++;ndsGate?.cancel();ndsGate=null;gameTime.clearTimeout(tTimer);
   typing=false;typeText.pending=null;typeText.finish=()=>{};typeText.pause=null;typeText.resume=null;setSpeech(false);
 }
 const ENTRADA_MS=300;     // fundido cuando aparece un personaje nuevo en el mismo lugar
@@ -316,13 +318,13 @@ function say(l, done){
     if(tras){                                               // ritmo de la DS tras ¡Protesto!: pose quieta → ¡golpe! + prueba en la esquina → sube el cuadro → habla
       $("text").textContent=""; busy=true;
       gameTime.setTimeout(()=>{ if(lineEpoch!==textEpoch)return;if(golpeTarde)anim("slam");else muestraEvPend();
-        if(slamNDS&&golpeTarde){CAJA_ESPERA=true;$("box").style.visibility="hidden";const showAfterSlam=()=>{if(lineEpoch!==textEpoch)return;if(seqOn){gameTime.setTimeout(showAfterSlam,16);return;}CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");busy=false;start();};gameTime.setTimeout(showAfterSlam,NDS_SLAM_MS);}
+        if(slamNDS&&golpeTarde){CAJA_ESPERA=true;$("box").style.visibility="hidden";const showAfterSlam=()=>{if(lineEpoch!==textEpoch)return;if(seqOn){gameTime.setTimeout(showAfterSlam,16);return;}CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");busy=false;start();};waitNdsSlam(showAfterSlam);}
         else gameTime.setTimeout(()=>{if(lineEpoch!==textEpoch)return; CAJA_ESPERA=false; $("box").style.visibility="";marcaRitmo("cuadro visible"); subeCuadro(); gameTime.setTimeout(()=>{if(lineEpoch!==textEpoch)return;busy=false;start();},220); }, golpeTarde?T.trasGolpe:0);
       }, Math.max(T.trasBurbuja, anima));
       return; }
     const camara = pos!==prevPos && prevPos!=="negro" && ["defensa","fiscalia","estrado","juez"].includes(pos);
     const espera=Math.max(entra?ENTRADA_MS+T.trasAparecer:0, anima, slamNDS?NDS_SLAM_MS:l.anim?T.anim:0, camara?(go.panComplete?0:ritmoNDS&&go.panned?ndsFrames(30)/2:T.camara):0, reveal?T.revelacion:0)+(l.wait||0);
-    if(espera>0){ $("text").textContent="";busy=true;const showAfterWait=()=>{if(lineEpoch!==textEpoch)return;if((slamNDS||(l.who==="ines"&&l.anim==="hit"))&&seqOn){gameTime.setTimeout(showAfterWait,16);return;}if(slamNDS){CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");}busy=false;start();};gameTime.setTimeout(showAfterWait,espera); } else start();
+    if(espera>0){ $("text").textContent="";busy=true;const showAfterWait=()=>{if(lineEpoch!==textEpoch)return;if((slamNDS||(l.who==="ines"&&l.anim==="hit"))&&seqOn){gameTime.setTimeout(showAfterWait,16);return;}if(slamNDS){CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");}busy=false;start();};if(slamNDS&&Math.abs(espera-NDS_SLAM_MS)<1e-6)waitNdsSlam(showAfterWait);else gameTime.setTimeout(showAfterWait,espera); } else start();
   };
   const R=REACT[l.who], rk=R && (l.pose && R["pose:"+l.pose] ? "pose:"+l.pose : (R[l.mood||"normal"] ? (l.mood||"normal") : null));
   if(rk && !(plainText(l.text).startsWith("(") && l.who==="ines")){
