@@ -39,3 +39,26 @@ python3 -m http.server 8000
 Abrir http://localhost:8000/prueba-escenas.html (11 situaciones del caso 1) o prueba-final.html (A/B de golpe, cámara y contrainterrogatorio). Verificar el gesto de Justo, golpe, daño, diálogo, pausa del expediente, cortes de música, cambios de cámara, reinicio y regreso desde una pestaña oculta. El laboratorio de sprites sigue siendo autónomo.
 
 No cambiar la rama de GitHub Pages ni fusionar hasta aprobar estas pruebas visuales.
+
+
+## 0.3.2 — presentación CSS y comprobación en Chromium (15-XII-2026)
+
+`js/acta/presentation-clock.js` usa Web Animations API para pausar y muestrear animaciones CSS y transiciones dentro de #ds (excepto la portada), en cada tick lógico. Conserva los keyframes y los tiempos originales; no se depende de animationend para retirar la clase de entrada del diálogo. Navegadores sin API compatible conservan el comportamiento nativo y el diagnóstico lo indica. El reloj nativo sigue alimentando el acumulador; el sonido no se acelera ni ralentiza para seguirlo.
+
+`ACTA.avTrace` registra tick, milisegundos lógicos y tiempo monotónico del navegador; incluye eventos visuales, límite de render (antes de pintar), solicitudes de audio, evento HTMLMediaElement playing y estimación de salida de WebAudio cuando está disponible. No equivale a medición de fotones o sonido físico. Abrir «Diagnóstico audiovisual» en prueba-escenas.html para consultar y exportar JSON.
+
+Validación real: commit 32e7bac77574abe74381896d3f02c09c56179f0e, GitHub Actions https://github.com/fabriziovflores-stack/phoenixfangame/actions/runs/49551971968 (success). Siete suites de Node y tres situaciones de Chromium con los recursos originales, sin excepciones JS, 404 de recursos ni fallos del controlador CSS. Capturas y trazas: https://github.com/fabriziovflores-stack/phoenixfangame/actions/runs/49551971968/artifacts/16885792068.
+
+| Medición | Resultado |
+|---|---|
+| Barrido de cámara en las tres escenas | 30 ticks |
+| Inicio del golpe → primer carácter (placa) | 70 ticks |
+| Impacto en mesa → solicitud deskslam | mismo tick (159) |
+| Solicitud deskslam → evento playing | 1,2 ms |
+| Impacto de daño → solicitud shock | mismo tick (85) |
+| Solicitud shock → evento playing | 1,0 ms |
+| Solicitud Protesto → evento playing | 30,9 y 30,5 ms |
+| CSS administradas en las tres pruebas | 5 + 6 + 4; 0 errores |
+| Ticks de pared descartados | 1 por ejecución |
+
+La primera ejecución de CI falló por incompatibilidad entre Playwright 1.51.1 y Ubuntu 26.04; se corrigió fijando Ubuntu 24.04. La segunda terminó correctamente. Se revisaron las tres capturas del juego. La voz del Protesto tiene un retraso de inicio de alrededor de dos ticks nominales: no modificar el audio aprobado basándose únicamente en estas dos muestras. Falta un recorrido completo de los tres casos, comprobación manual en Safari/móvil y medición audiovisual física. Las pruebas de Chromium cubren muestras de escenas, no su totalidad. La rama publicada acta-animacion-rom se mantiene intacta.
