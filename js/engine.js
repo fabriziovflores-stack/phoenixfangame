@@ -8,7 +8,7 @@ const MAXH=5;
    Espera desde la selección de animación, no medición del impacto acústico. */
 const NDS_HZ=59.8261, NDS_SLAM_MS=70*1000/NDS_HZ, NDS_LETTER_MS=3*1000/NDS_HZ;
 let ritmoNDS=!/(?:^|[?&])ritmo=actual(?:&|$)/.test(location.search),ritmoTrace=null;
-function marcaRitmo(evento){ACTA.sceneDirector?.emit(evento);if(ritmoTrace)ritmoTrace.push({evento,ms:Math.round(gameTime.now())});
+function marcaRitmo(evento){const directed=ACTA.sceneDirector?.stats();if(directed?.running)directorEvents.push({id:directed.id,evento});if(ritmoTrace)ritmoTrace.push({evento,ms:Math.round(gameTime.now())});
  if(typeof ACTA!=="undefined"&&ACTA.avTrace?.enabled){const visual=/^(burbuja |cuadro visible|primer carácter|camara |impacto)/.test(evento);ACTA.avTrace[visual?"visual":"mark"](evento);}
 }
 function esperaGolpeNDS(l){return ritmoNDS&&l.who==="ines"&&l.anim==="slam";}
@@ -552,7 +552,7 @@ const directorActor=who=>who==="justo"?"ines":who;
 const directorWho=n=>{const who=directorActor(n.who);if(who!=null&&!CHARS[who])throw Error("Personaje desconocido: "+n.who);return who;};
 const directorPos=n=>{if(typeof n.pos!=="string"||!n.pos)throw Error("Falta posición");};
 const sceneDirector=ACTA.createSceneDirector(gameTime,{
- sound:{parallel:true,validate(n){if(typeof SFX[n.name]!=="function")throw Error("Sonido desconocido: "+n.name);},run(n,ctx,done){SFX[n.name]();done();}},
+ sound:{parallel:true,validate(n){if(!Object.prototype.hasOwnProperty.call(SFX,n.name)||typeof SFX[n.name]!=="function")throw Error("Sonido desconocido: "+n.name);},run(n,ctx,done){SFX[n.name]();done();}},
  shake:{parallel:true,validate(n){if(n.strength!==undefined&&![0,1,2].includes(n.strength))throw Error("Fuerza inválida");if(n.ms!==undefined&&(!Number.isFinite(n.ms)||n.ms<0))throw Error("Duración inválida");},run(n,ctx,done){shake(n.strength??1,n.ms??400);done();}},
  flash:{parallel:true,run(n,ctx,done){flash(n.red);done();}},
  music:{parallel:true,validate(n){if(n.track!==null&&typeof n.track!=="string")throw Error("Pista inválida");},run(n,ctx,done){music(n.track,!!n.cut);done();}},
@@ -564,8 +564,11 @@ const sceneDirector=ACTA.createSceneDirector(gameTime,{
  dialogue:{validate(n){if(!n.line||typeof n.line.text!=="string"||n.line.cmd)throw Error("Diálogo inválido");directorWho(n.line);},run(n,ctx,done){const line={...n.line,who:directorWho(n.line)};say(line,()=>{if(!ctx.live())return;busy=true;mode="loc";done();});}},
  evidence:{validate(n){if(typeof n.id!=="string"||!n.id)throw Error("Prueba inválida");},run(n,ctx,done){if(!showEvBox(n.id,n.side))return done(Error("Prueba no disponible: "+n.id));done();}},
  gavelOpen:{run(n,ctx,done){const o=$("gavel");o.style.display="flex";o.innerHTML=GAVEL_SVG;$("name").textContent="";$("text").textContent="";ctx.defer(()=>{o.style.display="none";});done();}}
-},row=>ACTA.avTrace?.mark("director "+row.event,row));
+},({event,id,frame,...data})=>ACTA.avTrace?.mark("director "+event,{directorId:id,directorFrame:frame,...data}));
 ACTA.sceneDirector=sceneDirector;
+// Flush after the tick jobs, so impact audio/shake finish before a waiter continues.
+const directorEvents=[];
+gameTime.onTick(()=>{for(const e of directorEvents.splice(0)){if(sceneDirector.stats().id===e.id)sceneDirector.emit(e.evento);}});
 const gavelSequence=()=>[
  {op:"gavelOpen"},
  {op:"parallel",branches:[
@@ -580,13 +583,13 @@ function runDirectedScene(steps,done){
  if(sceneDirector.stats().running){fail(Error("Secuencia ya activa"));return;}
  busy=true;mode="loc";renderControls();
  sceneDirector.run(steps,result=>{
-  if(result.status==="cancelled")return;
-  if(result.status==="error"){
+  if(result.status==="cancelled"||result.status==="error"){
    gameTime.clearScope("scene");cancelCamera();cancelarTexto();stopSeq();waiting=null;
    $("bubble").style.display="none";$("box").style.visibility="";$("stage").style.translate="";
-   $("sprite").classList.remove("slam","jump","jumpL","tremble");fail(result.error);
+   $("sprite").classList.remove("slam","jump","jumpL","tremble");
+   if(result.status==="error")fail(result.error);
   }
-  busy=false;done();
+  busy=false;if(result.status!=="cancelled")done();
  });
 }
 const CMD = {
