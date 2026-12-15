@@ -346,7 +346,7 @@ function say(l, done){
       gameTime.setTimeout(()=>{ if(lineEpoch!==textEpoch)return;if(golpeTarde)anim("slam");else muestraEvPend();
         if(slamNDS&&golpeTarde){CAJA_ESPERA=true;$("box").style.visibility="hidden";const showAfterSlam=()=>{if(lineEpoch!==textEpoch)return;if(seqOn){gameTime.setTimeout(showAfterSlam,16);return;}CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");busy=false;start();};waitNdsSlam(showAfterSlam);}
         else gameTime.setTimeout(()=>{if(lineEpoch!==textEpoch)return; CAJA_ESPERA=false; $("box").style.visibility="";marcaRitmo("cuadro visible"); if(ritmoNDS)subeCuadro(()=>{if(lineEpoch!==textEpoch)return;busy=false;start();});else{subeCuadro();gameTime.setTimeout(()=>{if(lineEpoch!==textEpoch)return;busy=false;start();},220);} }, golpeTarde?T.trasGolpe:0);
-      }, Math.max(T.trasBurbuja, anima));
+      }, Math.max(ritmoNDS&&l.ndsPresent?ndsFrames(ACTA.ndsScript.interruptionProfile.presentAfterCamera):T.trasBurbuja, anima));
       return; }
     const camara = pos!==prevPos && prevPos!=="negro" && ["defensa","fiscalia","estrado","juez"].includes(pos);
     const espera=Math.max(entra?ENTRADA_MS+T.trasAparecer:0, anima, slamNDS?NDS_SLAM_MS:l.anim?T.anim:0, camara?(go.panComplete?0:ritmoNDS&&go.panned?ndsFrames(30)/2:T.camara):0, reveal?T.revelacion:0)+(l.wait||0);
@@ -357,7 +357,7 @@ function say(l, done){
     const pre=/^\[(m|a)=/.test(l.text)?"":"[p]";
     l=Object.assign({},l,{text:pre+"[m="+(rk.startsWith("pose:")?"np:":"")+R[rk]+"]"+l.text});
   }
-  if(l.bubble) showBubble(l.bubble, go, l.who,false,!!l.ndsPress); else go();
+  if(l.bubble) showBubble(l.bubble, go, l.who,false,!!l.ndsPress,!!l.ndsPresent); else go();
 }
 /* Barrido rápido de cámara (como en la DS cuando alguien interrumpe). PAN_MS=0 lo apaga: todo vuelve a ser corte directo. */
 const PAN_MS=260,PAN_POS={defensa:0,estrado:1,fiscalia:2},COURT_ORDER=["defensa","estrado","fiscalia"];
@@ -477,7 +477,7 @@ function cancelInterruption(){
  if(subeCuadro.timer)gameTime.clearTimeout(subeCuadro.timer);
  const bx=$("box");bx.classList.remove("sube");bx.style.translate="";$("bubble").style.display="none";
 }
-function showBubble(kind, then, who, solo,pressure=false){
+function showBubble(kind, then, who, solo,pressure=false,presentation=false){
  cancelInterruption();resetCrossHUD();$("botS").dataset.hud="transition";$("tag").textContent="";busy=true;
  const b=$("bubble"),bx=$("box");
  const controller=ACTA.ndsScript.createInterruption(gameTime,{
@@ -485,10 +485,11 @@ function showBubble(kind, then, who, solo,pressure=false){
   show:()=>{marcaRitmo("burbuja visible");b.innerHTML=bubbleSVG(kind);b.style.display="flex";
    if(who==="ines"&&kind!=="momento"&&curTrack&&!MUSICA_TENSA.includes(curTrack)){const t=curTrack;music(null,true);MUS_VUELVE=t;}
    if(!(who==="ines"&&vozJusto(kind)))kind==="momento"?SFX.hold():SFX.objection();
-   if(ritmoNDS&&pressure&&kind==="momento")flash();
+   if(ritmoNDS&&((pressure&&kind==="momento")||presentation))flash();
    shake(2,650);bx.style.visibility="hidden";CAJA_ESPERA=true;
   },
   hide:()=>{b.style.display="none";marcaRitmo("burbuja oculta");if(!solo)TRAS_BURBUJA=true;else if(!ritmoNDS){CAJA_ESPERA=false;bx.style.visibility="";subeCuadro();}},
+  pulse:()=>flash(),
   cancel:()=>{b.style.display="none";}
  });
  interruptionController=controller;
@@ -496,7 +497,7 @@ function showBubble(kind, then, who, solo,pressure=false){
   const finish=()=>{busy=false;then();};
   if(solo&&ritmoNDS){CAJA_ESPERA=false;bx.style.visibility="";subeCuadro(finish);}
   else finish();
- },{pressure:ritmoNDS&&pressure&&kind==="momento",legacy:!ritmoNDS});
+ },{pressure:ritmoNDS&&pressure&&kind==="momento",presentation:ritmoNDS&&presentation,legacy:!ritmoNDS});
 }
 /* tras un «¡Protesto!» que cortó la música: si al volver al testimonio o a la pregunta nadie puso otra canción, vuelve la de antes */
 function vuelveMusica(){ sueltaMusica(); if(MUS_VUELVE && !curTrack) music(MUS_VUELVE); MUS_VUELVE=null; }
@@ -1177,6 +1178,7 @@ function conMusica(lines, track){
 /* al presentar una prueba (no en el contrainterrogatorio) Justo no dice «¡Protesto!» sino «¡Toma ya!» */
 function tomaYa(lines){ return (lines||[]).map(l=>l && l.who==="ines" && l.bubble==="objecion" ? Object.assign({},l,{bubble:"tomaya"}) : l); }
 function presentItem(id){
+  if(mode==="cross"&&!crossReady())return;
   endEvidenceScene();EV_PEND=id;   // primero el «¡Objeción!», la prueba aparece con el golpe en la mesa
   if(typeof invPresent==="function" && invPresent(id)) return;     // investigación (js/investigacion.js)
   if(mode==="present"){
@@ -1192,24 +1194,30 @@ function presentItem(id){
               ()=>{ if(G.health<=0) return gameOver(); pc=checkpoint; run(); });
     return;
   }
-  const s=X.list[X.idx];
-  if(s.contra && [].concat(s.contra).includes(id) && s.requiere && !(X.resueltas&&X.resueltas.has(s.requiere)))
-    return play(s.antes||[{who:"ines",mood:"think",text:"(Todavía no. Primero tengo que desmontar otra parte de su declaración.)"}], showStatement);   // correcta, pero falta otra antes: sin castigo
-  if(s.contra && [].concat(s.contra).includes(id) && s.sigue){   // contradicción que NO cierra el testimonio: sigue con declaraciones nuevas
-    X.resueltas=X.resueltas||new Set();
-    if(X.resueltas.has(s.id)) return play([{who:"ines",mood:"think",text:"(Eso ya quedó demostrado. Hay que seguir.)"}], showStatement);
-    X.resueltas.add(s.id); const cx=X;
-    return play(conMusica(sacudeTestigo(s.contraLines),"objecion"), ()=>{ X=cx;
-      const nuevas=(s.revela||[]).map(n=>cx.def.statements.find(z=>z.id===n)).filter(z=>z && !cx.list.includes(z));
-      nuevas.forEach(z=>cx.list.push(z));
-      if(nuevas.length){ cx.idx=cx.list.indexOf(nuevas[0]); SFX.ding(); play([{who:null,text:"El testimonio continúa.",music:cx.def.music||"interrogatorio"}], showStatement); }   // vuelve la canción del testimonio
-      else showStatement(); });
+  const cx=X,route=ACTA.ndsFlow.resolvePresentation(cx,id,!!G.tutErr),s=route.statement;
+  if(typeof marcaRitmo==="function")marcaRitmo("presentation "+route.kind);
+  // Preserve authored reactions, tutorial and penalties; timing only applies
+  // when the first line actually contains a courtroom exclamation.
+  const reaction=(lines,done)=>play(lines.map((l,i)=>i===0&&l.bubble&&ritmoNDS?{...l,ndsPresent:true}:l),done);
+  const back=ACTA.ndsFlow.guarded(cx,()=>X,()=>{if(G.health<=0)return gameOver();showStatement();});
+  switch(route.kind){
+   case "blocked":return reaction(s.antes||[{who:"ines",mood:"think",text:"(Todavía no. Primero tengo que desmontar otra parte de su declaración.)"}],back);
+   case "resolved":return reaction([{who:"ines",mood:"think",text:"(Eso ya quedó demostrado. Hay que seguir.)"}],back);
+   case "partial":{
+    cx.resueltas=cx.resueltas||new Set();cx.resueltas.add(s.id);
+    return reaction(conMusica(sacudeTestigo(s.contraLines),"objecion"),()=>{
+     X=cx;const nuevas=(s.revela||[]).map(n=>cx.def.statements.find(z=>z.id===n)).filter(z=>z&&!cx.list.includes(z));
+     nuevas.forEach(z=>cx.list.push(z));
+     if(nuevas.length){cx.idx=cx.list.indexOf(nuevas[0]);SFX.ding();play([{who:null,text:"El testimonio continúa.",music:cx.def.music||"interrogatorio"}],back);}
+     else back();
+    });
+   }
+   case "correct":{const done=cx.done;X=null;return reaction(conMusica(sacudeTestigo((s.contraPor&&s.contraPor[id])||s.contraLines),"objecion"),done);}
+   case "early":return reaction(s.early.lines,back);
+   case "trap":SFX.whoops();return reaction(s.trampa.lines,back);
+   case "tutorial":G.tutErr=1;SFX.whoops();return reaction(cx.def.firstWrong,back);
+   default:SFX.whoops();return reaction(WRONG[Math.floor(Math.random()*WRONG.length)],back);
   }
-  if(s.contra && [].concat(s.contra).includes(id)){ const done=X.done; X=null; play(conMusica(sacudeTestigo((s.contraPor&&s.contraPor[id])||s.contraLines),"objecion"), done); }   // `contraPor:{id:líneas}` = explicación propia de cada prueba correcta   // contradicción acertada: suena «Objeción»
-  else if(s.early && [].concat(s.early.ids).includes(id)) play(s.early.lines, showStatement);
-  else if(s.trampa && [].concat(s.trampa.ids).includes(id)){ SFX.whoops(); play(s.trampa.lines, ()=>{ if(G.health<=0) return gameOver(); showStatement(); }); }   // prueba tentadora pero equivocada: castigo con líneas propias   // correcta, pero antes de tiempo: sin castigo
-  else if(X.def.firstWrong && !G.tutErr){ G.tutErr=1; SFX.whoops(); play(X.def.firstWrong, showStatement); }   // tutorial: el primer error no cuesta
-  else SFX.whoops(), play(WRONG[Math.floor(Math.random()*WRONG.length)], ()=>{ if(G.health<=0) return gameOver(); showStatement(); });
 }
 /* Perder de una vez (última oportunidad equivocada): veredicto de culpable sin las líneas genéricas. «Reintentar» vuelve a la pregunta. */
 function perder(){ music(null); verdict("CULPABLE", false, ()=>{ mode="gameover"; renderControls(); }); }
