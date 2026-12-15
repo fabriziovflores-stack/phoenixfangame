@@ -968,9 +968,9 @@ function syncTestimonyTag(){
   const tag=$("tag"),label=mode==="cross"?"Contrainterrogatorio":mode==="dialog"&&X?.tag==="Testimonio"?"Testimonio":"";
   if(tag.textContent!==label)tag.textContent=label;
 }
-// Cross pacing: original BIN return waits 7+15 (19 paths) / 15+15 (3 loop paths).
-// CSS interpolation is an ACTA approximation, not a measured ARM9 fade curve.
-const CROSS_PACING=Object.freeze({returnOut:7,loopOut:15,returnIn:15,entryOut:25,entryIn:7,entryHold:30,letterFrames:3});
+// BIN waits (7/15, 15) are script delays, not measured blend durations.
+// GBA reference uses 16 brightness levels; the 8-frame black hold is ACTA tuning.
+const CROSS_PACING=Object.freeze({returnOut:16,loopOut:32,returnIn:16,blackHold:8,entryOut:25,entryIn:16,entryHold:30,letterFrames:3});
 let crossTransitionCancel=null;
 function cancelCrossTransition(){if(crossTransitionCancel)crossTransitionCancel();}
 function crossTransition(outFrames,inFrames,atBlack,done){
@@ -985,13 +985,16 @@ function crossTransition(outFrames,inFrames,atBlack,done){
  d.style.transition="none";d.style.opacity="0";
  const ramp=(frames,from,to,next)=>{
   let tick=0;const step=()=>{if(!valid()){clean();return;}tick++;
-   d.style.opacity=String(from+(to-from)*tick/frames);
+   const level=Math.round(16*(from+(to-from)*tick/frames));
+   d.style.opacity=String(level/16);
    if(tick>=frames){next();return;}gameTime.requestAnimationFrame(step,scope);
   };gameTime.requestAnimationFrame(step,scope);
  };
  marcaRitmo("cross fade out");
  ramp(outFrames,0,1,()=>{atBlack();marcaRitmo("cross fade swap");
-  ramp(inFrames,1,0,()=>{clean();marcaRitmo("cross fade in complete");done();});
+  gameTime.setTimeout(()=>{if(!valid()){clean();return;}marcaRitmo("cross fade in start");
+   ramp(inFrames,1,0,()=>{clean();marcaRitmo("cross fade in complete");done();});
+  },ndsFrames(CROSS_PACING.blackHold),scope);
  });
 }
 function showStatement(reason){
