@@ -41,6 +41,39 @@
  A.registerClip("ines","idle:normal",{frames,loop:true});
  A.justoIdleFrames=frames;
  A.justoBlinkFrames=[frame(4,0),...blink,frame(4,0)];
+ // Habla neutral: recortes de boca de la hoja 4×2 entregada por el dueño.
+ // Cada fila contiene 10 píxeles RGB cuantizados, adaptados al área x100–109, y58–63.
+ // Se mantiene el mismo cuerpo maestro y no se traslada el borde de la mandíbula.
+ const mouths=[
+ [],
+ ["f8c898f8c098f8c898f8d098f8d0a0f8d0a0f8c8a0f8c8a0f8c8a0f8c8a0","f8c8a0f8d0a8f8c8a0d8a880b88868c09078c89880d0a880e8b890f0b090","f8c098885838804028803028682018904848b07070b07870906058582018","f8c0a0c89870b07858b87058b05848a85040b05848984840481810785040","f8c098f8d0a0f8c8a0f8c0a0f8c098f8c8a0f8c8a8f8c8a8f0c0a0f8c0a0","f8c098f8c090f8c090f8c090f8c090e8a880e8a880f0a078f8b888f0c098"],
+ ["f8c098f8c8a0f8d0a8f0b898e0a880e0a880e0a880e8b088f8c098f8c8a0","f8c8a0e8b090906050784830c09080c8a088c09880c09078c09078c89878","d8a880783828701820882830904848704840604038907070806868402018","a87050883028c04848a83030982828903020601808380000200000684030","e8b098a05040a05048a86050a04040a03830a03838703028280800c89880","f8c8a0f0b898b08868c89880d8a890d0a890d0a090c8a090786048e0c0a0"],
+ ["f8c8a0f8c898f8c898f8c8a0f8d0a0f8d0a0f8c8a0f8d0a0f8c8a0f8c8a0","f8c898f8c8a0f8d0a8f8c098d8a080c89070d09878d8a880e8b890f0b890","f8d0a0c08860904830984830782820904038b07868b08070a06860602818","f8c8a0e0b088b88060b06858b05040b05040a05840905840501810905840","f8c098f8c8a0f8d0a8f8c8a0f8c0a0f8c8a0f8c8a0f8c8a8e8b8a0f0c0a0","f8c898f8c898f8c098f0c898f8c098f0b088e8a880e8a880f8b898f0c0a0"],
+ ["f8c898f8c898f8d0a0f8d0a0f8d0a8f8c898f0c090f8c090f8c098f8c8a0","f8c898f0c098e8b090b87058905040b07860c89078d89888d8a088b07060","f8c898905838682010602010602018803830985048885848401818401810","f8c898e8b088d8a078c08860c08060c08060c88868c08060784838b88068","f8c098f8c898f8c898f8c8a0f8c898f8c898f8c8a0f8c098f8c8a0f8c8a0","f8c898f8c098f8c098f8c090f8b890e09870d89068e09070f0b088d8a888"],
+ ["f8c8a0f8d0a8e0b890c89870c09070c09070c09070d8a080d8a080f0b890","f8c8a0986848501818784040986868987870a8a090b8a090c8a898a08070","b08058681008802020781818701820501010280800301010503030482820","905838a04038c04048b03838983030802828602018481818200000603828","b07858983830b04840b04040b84040b04040a83838681818400808c88870","f8c098a86850b07060b87060a05048a05048b05850984848783830d8a080"],
+ ["f8c898f8c8a0f8d0a0f8d0a0f8c898f0b088e8b088e8b890f0b898f8c8a8","f8c8a0f0b898c09070905840884838b07870b89880c8a890d0a090a06058","f8d0a0885038601810802020882830903848783838502820402820482010","f8c8a0e0a888b87860b05850b86050b06050b06048804030280000a07050","f8c898f8c8a0f8d0a8f0c098e8b090e8b898e8b898f0c0a0e0a898f0c098","f8c8a0f8c898f8c098f8c898f8c098f0b088f8b890f0b090f8c8a8d8a890"]
+ ];
+ function paintMouth(t,f,x,y){
+   const rows=mouths[f.mouthPart]||mouths[0];
+   t.save();t.globalCompositeOperation="source-atop";
+   rows.forEach((row,j)=>{for(let i=0;i<10;i++){
+     const hex=row.slice(i*6,i*6+6),g=parseInt(hex.slice(2,4),16);
+     // Solo borrar la línea de labios anterior en las filas centrales; no cambiar piel periférica.
+     if((j===0||j>=4)&&g>=180)continue;
+     if(j===5&&f.mouthPart!==5&&f.mouthPart!==2)continue;
+     // El extremo inferior derecho coincide con el borde facial: conservarlo.
+     if(j>=4&&i===9)continue;
+     const px=x(100+i),py=y(58+j);
+     t.fillStyle=g>=190?"#f8c8a8":"#"+hex;
+     t.fillRect(px,py,Math.max(1,x(101+i)-px),Math.max(1,y(59+j)-py));
+   }});
+   t.restore();
+ }
+ const speakFrame=(ticks,mouthPart)=>({...frame(ticks,0),mouthPart});
+ const speech=[speakFrame(3,0),speakFrame(4,1),speakFrame(4,2),speakFrame(3,3),speakFrame(3,0),speakFrame(4,4),speakFrame(3,5),speakFrame(4,6)];
+ A.registerClip("ines","talk:normal",{frames:speech,loop:true});
+ A.justoTalkFrames=speech;
+
  let tmp=null;
  A.preloadJustoIdle=function(){return null;};
  A.paintJustoIdle=function(c,im,f,view=""){
@@ -50,6 +83,7 @@
   const x=v=>Math.round(bx+(v-28)*s),y=v=>Math.round(by+(v-11)*s);
   t.clearRect(0,0,256,192);t.drawImage(im,0,0,256,192);
   if(f.idlePart>0)paintLid(t,f,x,y);
+  if(f.mouthPart>0)paintMouth(t,f,x,y);
   if(!f.breath){c.drawImage(tmp,0,0);return;}
   // Ancla fija de cuello y cintura. Solo la banda del torso se deforma.
   const a=y(73),b=y(102),d=Math.min(192,y(140)),shift=Math.min(b-a-1,Math.round(f.breath*s)),mid=b-shift;
