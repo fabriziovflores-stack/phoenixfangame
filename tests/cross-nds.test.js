@@ -31,7 +31,7 @@ const buttons=[{disabled:false},{disabled:false}],controls={querySelectorAll:()=
 const $=k=>({botS:bot,controls,crossAdvance:advance,tag}[k]);
 let X={tag:"Contrainterrogatorio"};
 const typeText={finish(){typing=false;finished++;},pending:null};
-`+cut('let crossPhase="idle"','// Cross pacing:')+`
+`+cut('let crossPhase="idle"','// AGYX ARM9')+`
 setCrossPhase("writing");syncTestimonyTag();
 assert(!crossReady()&&buttons.every(b=>b.disabled)&&!advance.disabled&&tag.textContent==="Contrainterrogatorio","writing locked");
 advanceCrossText();assert(finished===1&&!crossReady(),"finishing page not yet ready");
