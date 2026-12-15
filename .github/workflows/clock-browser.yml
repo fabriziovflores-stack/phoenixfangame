@@ -1,7 +1,7 @@
 name: ACTA browser clock validation
 on:
   push:
-    branches: [acta-engine-clock]
+    branches: [acta-engine-clock, acta-nds-script-vm]
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,6 +17,9 @@ jobs:
       - name: Logical regression
         run: |
           for t in frame-clock ritmo-nds ritmo-direccion camara-nds cross-nds hud-nds music-cut; do node tests/$t.test.js || exit 1; done
+          node tests/nds-script.test.cjs
+          node tests/scene-director.test.cjs
+          node tests/scene-director-engine.test.cjs
       - name: Install Chromium
         run: |
           npm install --no-save --no-package-lock playwright@1.51.1
