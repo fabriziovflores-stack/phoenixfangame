@@ -2,6 +2,9 @@
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
 const source=fs.readFileSync(path.join(__dirname,"../js/audio.js"),"utf8");
 const scenario=new Function(`
+// Adaptador para las pruebas aisladas con reloj simulado preexistente.
+const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
+
 let id=0;
 const timers=new Map(),setInterval=fn=>{timers.set(++id,fn);return id;},clearInterval=k=>timers.delete(k);
 class Audio{

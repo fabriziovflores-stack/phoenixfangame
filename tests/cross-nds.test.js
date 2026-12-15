@@ -3,6 +3,9 @@ const fs=require("node:fs"),path=require("node:path"),s=fs.readFileSync(path.joi
 const cut=(a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i+1);if(i<0||j<0)throw Error(a);return s.slice(i,j);};
 const assert=(v,m)=>{if(!v)throw Error(m)};
 new Function("assert",`
+// Adaptador para las pruebas aisladas con reloj simulado preexistente.
+const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
+
 const ndsFrames=n=>n*1000/59.8261;
 `+cut("const LOGO_MS=","function cancelLogo(")+`
 for(const kind of ["testimony","cross","direct"]){
@@ -19,6 +22,9 @@ for(const kind of ["testimony","cross","direct"]){
 }
 `)(assert);
 new Function("assert",`
+// Adaptador para las pruebas aisladas con reloj simulado preexistente.
+const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
+
 let mode="cross",busy=false,typing=true,recordPhase="closed",jobs=new Map(),seq=0,finished=0,continued=0;
 const ndsFrames=n=>n*1000/59.8261,setTimeout=f=>{jobs.set(++seq,f);return seq;},clearTimeout=i=>jobs.delete(i);
 const buttons=[{disabled:false},{disabled:false}],controls={querySelectorAll:()=>buttons},bot={dataset:{}},advance={disabled:false},tag={textContent:""};
@@ -40,6 +46,9 @@ mode="dialog";X={tag:"Testimonio"};syncTestimonyTag();assert(tag.textContent==="
 console.log("OK: discrete title movement, flash, exits, phases, pagination, reset and marker.");
 
 new Function("assert",`
+// Adaptador para las pruebas aisladas con reloj simulado preexistente.
+const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
+
 let busy=false,mode="idle",done=0,now=0,rafId=0,queue=new Map(),listener=null,pauses=0,jingles=0;
 const ndsFrames=n=>n*1000/59.8261,requestAnimationFrame=f=>{queue.set(++rafId,f);return rafId;},cancelAnimationFrame=i=>queue.delete(i);
 function tick(n){for(let i=0;i<n;i++){now+=1000/60;const jobs=[...queue.values()];queue.clear();jobs.forEach(fn=>fn(now));}}

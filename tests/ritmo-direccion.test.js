@@ -3,6 +3,9 @@ const fs=require("node:fs"),path=require("node:path");
 const source=fs.readFileSync(path.join(__dirname,"../js/engine.js"),"utf8");
 const cut=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.indexOf(a)+1));
 new Function(`
+// Adaptador para las pruebas aisladas con reloj simulado preexistente.
+const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
+
 let EV_PEND=null,evCues=[],now=0,id=0,typing=false,tTimer=null,talk=0,canTalk=true,seqOn=false,cur={mood:"normal"},done=0,cues=0,musicCalls=[];
 let jobs=new Map();
 const location={search:"?ritmo=nds"},performance={now:()=>now},Date={now:()=>now};
@@ -10,7 +13,7 @@ function schedule(fn,ms,repeat){jobs.set(++id,{fn,at:now+ms,ms,repeat});return i
 const setTimeout=(f,m)=>schedule(f,m,false),setInterval=(f,m)=>schedule(f,m,true),clearTimeout=k=>jobs.delete(k),clearInterval=clearTimeout;
 function tickTo(end){for(let guard=0;guard<20000;guard++){const next=[...jobs].sort((a,b)=>a[1].at-b[1].at)[0];if(!next||next[1].at>end){now=end;return;}const [k,j]=next;now=j.at;if(j.repeat)j.at+=j.ms;else jobs.delete(k);j.fn();}throw Error("timer loop");}
 const el={innerHTML:"",style:{},classList:{add(){},remove(){}},appendChild(){}},$=()=>el,document={createElement:()=>({textContent:""})};
-const partirFrase=(el,s)=>s.includes("|")?s.split("|"):null,esc=s=>s,renderSprite=()=>{},setTalk=v=>{talk=+!!v;},shake=()=>{},flash=()=>{},anim=()=>{};
+const partirFrase=(el,s)=>s.includes("|")?s.split("|"):null,esc=s=>s,renderSprite=()=>{},setSpeech=v=>{talk=+!!v;},shake=()=>{},flash=()=>{},anim=()=>{};
 const evidenceCue=c=>evCues.push(c),muestraEvPend=()=>{EV_PEND=null;};
 const SFX={blip(){cues++;},type(){cues++;}},music=(k)=>musicCalls.push(k),MUSIC_GAME={objecion:1},TRACKS={},TRACK_ALIAS={};
 const assert=(x,m)=>{if(!x)throw Error(m);};
@@ -26,6 +29,9 @@ typeText("AB[p=60][bgm=objecion]C","",700,()=>done++);tickTo(3500);assert(musicC
 typeText("A[ev=autopsia]B[p=30][ev=cinturon:left]C[ev=off]","",700,()=>{});const n=now;tickTo(n+100);assert(evCues.join()==="ev=autopsia","first cue before pause");typeText.finish();assert(evCues.join()==="ev=autopsia,ev=cinturon:left,ev=off","skip applies pending evidence cues in order");
 `)();
 new Function(`
+// Adaptador para las pruebas aisladas con reloj simulado preexistente.
+const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
+
 let now=0,fn=null,seqOn=false,seqUntil=0,seqTimer=null,painted=[],sounds=[],finished=0;
 const Date={now:()=>now},setInterval=f=>{fn=f;return 1;},clearInterval=()=>{fn=null;};
 const paintActaFrame=(w,f)=>{painted.push(f.key);return true;},SFX={hit(){sounds.push(painted.at(-1));}},renderSprite=()=>finished++;

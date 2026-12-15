@@ -6,6 +6,9 @@ const assert=(v,m)=>{if(!v)throw Error(m)};
 const records=cut(src,'let recordPhase=','function renderRecord(')+cut(src,'function closeRecord(','/* botones */');
 const ev=cut(src,'let evBoxId=','function say(');
 new Function("assert",`
+// Adaptador para las pruebas aisladas con reloj simulado preexistente.
+const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
+
 let now=0,id=0,jobs=new Map(),paused=0,resumed=0,cancelled=0,opened=0,completed=0,jingles=0,ducked=0,restored=0;
 const setTimeout=(fn,ms)=>{jobs.set(++id,{fn,at:now+ms});return id;},clearTimeout=k=>jobs.delete(k);
 function tick(ms){const end=now+ms;for(;;){const next=[...jobs].sort((a,b)=>a[1].at-b[1].at)[0];if(!next||next[1].at>end)break;jobs.delete(next[0]);now=next[1].at;next[1].fn();}now=end;}
@@ -34,6 +37,9 @@ tickEv({evHide:true});assert(evBoxId===null&&!$("evbox").classList.contains("on"
 showEvBox("a");G.pos="fiscalia";tickEv({});assert($("evbox").classList.contains("L"),"follow prosecutor");tickEv({evSide:"right"});tickEv({});assert($("evbox").classList.contains("R"),"explicit side persists");evidenceCue("ev=b:left");assert(evBoxId==="b"&&$("evbox").classList.contains("L"),"inline replacement");evidenceCue("evside=auto");G.pos="defensa";tickEv({});assert($("evbox").classList.contains("R"),"return to auto");evidenceCue("ev=off");assert(evBoxId===null,"inline hide");showEvBox("a");EV_PEND="b";evidenceBoundary({cmd:"music"});assert(evBoxId==="a"&&EV_PEND==="b","music does not clear");evidenceBoundary({cmd:"cross"});assert(evBoxId===null&&EV_PEND===null,"new process clears");
 `)(assert);
 new Function("assert",`
+// Adaptador para las pruebas aisladas con reloj simulado preexistente.
+const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
+
 let tick=null,musicG={gain:{value:.55}},MUSIC_VOL=.5,FADE_MS=900,evidenceDuck=1,duckTimer=null,duckGeneration=0,musicEls=[{volume:.5},{volume:.5}];
 const setInterval=f=>{tick=f;return 1;},clearInterval=()=>{tick=null;};
 `+cut(audio,"function setEvidenceDuck(","musicEls.forEach(e=>")+`

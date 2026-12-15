@@ -2,6 +2,9 @@
 const fs=require("node:fs"),path=require("node:path"),s=fs.readFileSync(path.join(__dirname,"../js/engine.js"),"utf8");
 const cut=(a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)+1)),assert=(v,m)=>{if(!v)throw Error(m)};
 new Function("assert",`
+// Adaptador para las pruebas aisladas con reloj simulado preexistente.
+const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
+
 const location={search:""},HD=false;
 `+cut("const PAN_MS=260","function cameraCanvas(")+`
 for(const a of COURT_ORDER)for(const b of COURT_ORDER){
@@ -17,6 +20,9 @@ console.log("OK: both directions, intermediate witness, 30 frames, integer crop 
 
 (async()=>{
 const run=new Function("assert",`
+// Adaptador para las pruebas aisladas con reloj simulado preexistente.
+const gameTime={step:1000/59.8261,now:()=>typeof now==="number"?now:Date.now(),setTimeout:(...a)=>setTimeout(...a),clearTimeout:(...a)=>clearTimeout(...a),setInterval:(...a)=>setInterval(...a),clearInterval:(...a)=>clearInterval(...a),requestAnimationFrame:(...a)=>requestAnimationFrame(...a),cancelAnimationFrame:(...a)=>cancelAnimationFrame(...a)};
+
 let now=0,rafId=0,tid=0,jobs=new Map(),timers=new Map(),sound=0,events=[],done=[],removed=0,missing=false;
 const location={search:""},HD=false,ritmoNDS=true,ndsFrames=n=>n*1000/59.8261;
 const G={pos:"defensa"},cur={who:"ines",mood:"normal"},CERCA0="";let CERCA=CERCA0;
