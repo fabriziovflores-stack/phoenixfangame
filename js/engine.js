@@ -20,6 +20,7 @@ const ndsFrames=n=>Math.max(0,n)*1000/NDS_HZ;
 function velocidadLinea(l){return typeof l.speed==="number"&&l.speed>0?l.speed:({rapido:T.rapido,nervioso:T.nervioso,drama:T.drama}[l.speed]||T.letra);}
 let textEpoch=0;
 function cancelarTexto(){
+  if(typeof cancelInterruption==="function"&&typeof interruptionController!=="undefined")cancelInterruption();
   textEpoch++;ndsGate?.cancel();ndsGate=null;gameTime.clearTimeout(tTimer);
   typing=false;typeText.pending=null;typeText.finish=()=>{};typeText.pause=null;typeText.resume=null;setSpeech(false);
 }
@@ -35,7 +36,7 @@ const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspe
   trasGolpe:500 };        // tras el golpe en la mesa que sigue a la burbuja: la prueba aparece en la esquina y recién sube el cuadro             // tarjeta de cambio de día
 let G={}, pc=0, checkpoint=0, mode="idle", waiting=null, typing=false, tTimer=null, X=null, busy=false;
 
-function resetGame(){cancelCrossTransition();sceneDirector.cancel();gameTime.clearScope("scene");CINE.tok++;cancelCamera();courtOccupants.clear(); cancelLogo();resetCrossHUD();$("tag").textContent="";resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();spriteClock.reset(gameTime.now());++spriteRenderEpoch;EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;gameTime.clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); $("stage").style.translate=""; $("dim").classList.remove("on","negro"); for(const id of ["bubble","tcard","loc","gavel","verdict"]){const el=$(id);if(el)el.style.display="none";} $("box").style.visibility=""; $("box").classList.remove("sube"); $("flash").className=""; $("sprite").classList.remove("slam","jump","jumpL","tremble","fall"); $("stage").classList.remove("zoomIn"); $("topS").classList.remove("carta"); drawSprite(null); drawHealth(); }
+function resetGame(){cancelInterruption();cancelCrossTransition();sceneDirector.cancel();gameTime.clearScope("scene");CINE.tok++;cancelCamera();courtOccupants.clear(); cancelLogo();resetCrossHUD();$("tag").textContent="";resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();spriteClock.reset(gameTime.now());++spriteRenderEpoch;EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;gameTime.clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); $("stage").style.translate=""; $("dim").classList.remove("on","negro"); for(const id of ["bubble","tcard","loc","gavel","verdict"]){const el=$(id);if(el)el.style.display="none";} $("box").style.visibility=""; $("box").classList.remove("sube"); $("flash").className=""; $("sprite").classList.remove("slam","jump","jumpL","tremble","fall"); $("stage").classList.remove("zoomIn"); $("topS").classList.remove("carta"); drawSprite(null); drawHealth(); }
 function drawHealth(hit){
   $("health").innerHTML=Array.from({length:MAXH},(_,i)=>`<i class="${i>=MAXH-G.health?"":"off"} ${hit&&i===MAXH-G.health-1?"hit":""}">!</i>`).join("");
 }
@@ -329,11 +330,22 @@ function say(l, done){
       if(l.auto)gameTime.setTimeout(()=>{if(mode==="dialog"&&waiting===done&&!busy&&!typing)advance();},l.auto);});
     };   // auto:ms = pasa sola, sin tocar
     const anima=Math.max(0, seqUntil-gameTime.now());          // el texto espera a que termine la animación (apuntar, lentes...)
+    if(tras&&ritmoNDS&&l.ndsPress&&l.bubble==="momento"&&!golpeTarde){
+      // Pressure state ends after the existing 30-frame camera pan. Restore
+      // the box directly or slide it in; no inherited objection-only 450ms gap.
+      $("text").textContent="";busy=true;
+      const ready=()=>{if(lineEpoch!==textEpoch)return;CAJA_ESPERA=false;marcaRitmo("cuadro visible");busy=false;start();};
+      const revealBox=()=>{if(lineEpoch!==textEpoch)return;muestraEvPend();$("box").style.visibility="";
+       if(l.pressBox==="direct")ready();else subeCuadro(ready);};
+      const delay=Math.max(0,seqUntil-gameTime.now())+(l.wait||0);
+      if(delay>0)gameTime.setTimeout(revealBox,delay);else revealBox();
+      return;
+    }
     if(tras){                                               // ritmo de la DS tras ¡Protesto!: pose quieta → ¡golpe! + prueba en la esquina → sube el cuadro → habla
       $("text").textContent=""; busy=true;
       gameTime.setTimeout(()=>{ if(lineEpoch!==textEpoch)return;if(golpeTarde)anim("slam");else muestraEvPend();
         if(slamNDS&&golpeTarde){CAJA_ESPERA=true;$("box").style.visibility="hidden";const showAfterSlam=()=>{if(lineEpoch!==textEpoch)return;if(seqOn){gameTime.setTimeout(showAfterSlam,16);return;}CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");busy=false;start();};waitNdsSlam(showAfterSlam);}
-        else gameTime.setTimeout(()=>{if(lineEpoch!==textEpoch)return; CAJA_ESPERA=false; $("box").style.visibility="";marcaRitmo("cuadro visible"); subeCuadro(); gameTime.setTimeout(()=>{if(lineEpoch!==textEpoch)return;busy=false;start();},220); }, golpeTarde?T.trasGolpe:0);
+        else gameTime.setTimeout(()=>{if(lineEpoch!==textEpoch)return; CAJA_ESPERA=false; $("box").style.visibility="";marcaRitmo("cuadro visible"); if(ritmoNDS)subeCuadro(()=>{if(lineEpoch!==textEpoch)return;busy=false;start();});else{subeCuadro();gameTime.setTimeout(()=>{if(lineEpoch!==textEpoch)return;busy=false;start();},220);} }, golpeTarde?T.trasGolpe:0);
       }, Math.max(T.trasBurbuja, anima));
       return; }
     const camara = pos!==prevPos && prevPos!=="negro" && ["defensa","fiscalia","estrado","juez"].includes(pos);
@@ -345,7 +357,7 @@ function say(l, done){
     const pre=/^\[(m|a)=/.test(l.text)?"":"[p]";
     l=Object.assign({},l,{text:pre+"[m="+(rk.startsWith("pose:")?"np:":"")+R[rk]+"]"+l.text});
   }
-  if(l.bubble) showBubble(l.bubble, go, l.who); else go();
+  if(l.bubble) showBubble(l.bubble, go, l.who,false,!!l.ndsPress); else go();
 }
 /* Barrido rápido de cámara (como en la DS cuando alguien interrumpe). PAN_MS=0 lo apaga: todo vuelve a ser corte directo. */
 const PAN_MS=260,PAN_POS={defensa:0,estrado:1,fiscalia:2},COURT_ORDER=["defensa","estrado","fiscalia"];
@@ -458,16 +470,33 @@ function advance(){
   if(typeText.pending){ typeText.pending(); return; }          // la frase sigue en el cuadro siguiente
   if(mode==="dialog" && waiting){ const w=waiting; waiting=null; w(); }
 }
-function showBubble(kind, then, who, solo){   // solo = la burbuja no viene de una línea (al acertar un señalar): el cuadro vuelve de inmediato
-  marcaRitmo("burbuja visible");resetCrossHUD();$("botS").dataset.hud="transition";$("tag").textContent="";busy=true; const b=$("bubble"); b.innerHTML=bubbleSVG(kind); b.style.display="flex";
-  if(who==="ines" && kind!=="momento" && curTrack && !MUSICA_TENSA.includes(curTrack)){   // «¡Protesto!» de Justo: la música se corta en seco
-    const t=curTrack; music(null,true); MUS_VUELVE=t; }                                   // y vuelve sola si nadie pone otra (ver vuelveMusica)
-  if(!(who==="ines" && vozJusto(kind))) kind==="momento"?SFX.hold():SFX.objection();   // Justo grita con su propia voz (ya mezclada con la objeción)
-  // La prueba pendiente se muestra en el golpe o al regresar del bocadillo.
-  shake(2, 650);                                            // como en la DS: la pantalla entera (burbuja y fondo) tiembla fuerte y sigue temblando después de los destellos; luego queda quieta
-  const bx=$("box"); bx.style.visibility="hidden"; CAJA_ESPERA=true;   // como en la consola: mientras está la burbuja no hay cuadro de texto (vuelve tras el golpe)
-  gameTime.setTimeout(()=>{ b.style.display="none";marcaRitmo("burbuja oculta");if(solo){ CAJA_ESPERA=false; bx.style.visibility=""; subeCuadro(); } else TRAS_BURBUJA=true;   // un instante sobre la escena vacía y después el barrido
-    gameTime.setTimeout(()=>{ busy=false; then(); }, 70); }, 1000);
+let interruptionController=null,boxSlide=null;
+function cancelInterruption(){
+ interruptionController?.cancel();interruptionController=null;
+ boxSlide?.cancel();boxSlide=null;
+ if(subeCuadro.timer)gameTime.clearTimeout(subeCuadro.timer);
+ const bx=$("box");bx.classList.remove("sube");bx.style.translate="";$("bubble").style.display="none";
+}
+function showBubble(kind, then, who, solo,pressure=false){
+ cancelInterruption();resetCrossHUD();$("botS").dataset.hud="transition";$("tag").textContent="";busy=true;
+ const b=$("bubble"),bx=$("box");
+ const controller=ACTA.ndsScript.createInterruption(gameTime,{
+  trace:phase=>marcaRitmo("interruption "+phase),
+  show:()=>{marcaRitmo("burbuja visible");b.innerHTML=bubbleSVG(kind);b.style.display="flex";
+   if(who==="ines"&&kind!=="momento"&&curTrack&&!MUSICA_TENSA.includes(curTrack)){const t=curTrack;music(null,true);MUS_VUELVE=t;}
+   if(!(who==="ines"&&vozJusto(kind)))kind==="momento"?SFX.hold():SFX.objection();
+   if(ritmoNDS&&pressure&&kind==="momento")flash();
+   shake(2,650);bx.style.visibility="hidden";CAJA_ESPERA=true;
+  },
+  hide:()=>{b.style.display="none";marcaRitmo("burbuja oculta");if(!solo)TRAS_BURBUJA=true;},
+  cancel:()=>{b.style.display="none";}
+ });
+ interruptionController=controller;
+ controller.start(kind,()=>{if(interruptionController!==controller)return;interruptionController=null;
+  const finish=()=>{busy=false;then();};
+  if(solo){CAJA_ESPERA=false;bx.style.visibility="";if(ritmoNDS)subeCuadro(finish);else{subeCuadro();finish();}}
+  else finish();
+ },{pressure:ritmoNDS&&pressure&&kind==="momento",legacy:!ritmoNDS});
 }
 /* tras un «¡Protesto!» que cortó la música: si al volver al testimonio o a la pregunta nadie puso otra canción, vuelve la de antes */
 function vuelveMusica(){ sueltaMusica(); if(MUS_VUELVE && !curTrack) music(MUS_VUELVE); MUS_VUELVE=null; }
@@ -488,8 +517,12 @@ function vozJusto(kind){
   playPreparedEffect(f,1,()=>kind==="momento"?SFX.hold():SFX.objection());return true;
 }
 /* el cuadro de texto entra deslizándose desde abajo (como en la consola tras una objeción) */
-function subeCuadro(){ const bx=$("box"); gameTime.clearTimeout(subeCuadro.timer); bx.classList.remove("sube"); void bx.offsetWidth; bx.classList.add("sube");
-  subeCuadro.timer=gameTime.setTimeout(()=>bx.classList.remove("sube"),300); }   // se quita al terminar: si quedaba puesta, el cuadro volvía a subir solo al reaparecer
+function subeCuadro(done=()=>{}){
+ const bx=$("box");gameTime.clearTimeout(subeCuadro.timer);bx.classList.remove("sube");boxSlide?.cancel();boxSlide=null;bx.style.translate="";
+ if(!ritmoNDS){void bx.offsetWidth;bx.classList.add("sube");subeCuadro.timer=gameTime.setTimeout(()=>{bx.classList.remove("sube");done();},300);return;}
+ marcaRitmo("cuadro slide start");
+ boxSlide=ACTA.ndsScript.slideTextbox(gameTime,pixels=>{bx.style.translate="0 "+pixels*100/256+"cqw";},()=>{boxSlide=null;bx.style.translate="";marcaRitmo("cuadro slide end");done();});
+}
 /* letrero de lugar: fecha/hora y lugar escritos letra por letra (también al llegar a un lugar nuevo en la investigación) */
 function locCard(text, done){
   const o=$("loc"), d=o.querySelector("div"); o.style.display="flex"; d.textContent="";
@@ -1104,7 +1137,7 @@ function press(){
       ()=>{ if(G.health<=0) return gameOver(); showStatement(); }); }
     X.presionadas.add(s.id);
   }
-  let lines=s.press.map((l,i)=>i===0?Object.assign({bubble:"momento"},l):l);
+  let lines=s.press.map((l,i)=>i===0?Object.assign({bubble:"momento",ndsPress:true,pressBox:s.pressBox||"slide"},l):l);
   if(s.ends){ const done=X.done; X=null; play(lines, done); return; }
   const pool=(typeof FISCAL_PRESS!=="undefined" && FISCAL_PRESS) || null;
   const extra = s.fiscal || (pool && pool.length ? pool[(G.fp=(G.fp||0)+1) % pool.length] : null);
