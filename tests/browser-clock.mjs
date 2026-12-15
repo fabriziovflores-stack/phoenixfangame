@@ -53,6 +53,22 @@ try{
    results.push({scene,ok:false,error:String(e),errors,missing});
   }finally{await page.close();}
  }
+ // Playable opening scene: use the real case script and player-facing selector.
+ {
+  const page=await browser.newPage({viewport:{width:1000,height:960}}),errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  try{
+   await page.goto(base+"/prueba-escenas.html?escena=mazo",{waitUntil:"load"});
+   assert.equal(await page.locator("#scenePick").inputValue(),"mazo");
+   await page.locator("#scenePlay").click();
+   await page.waitForFunction(()=>ACTA.avTrace.read().some(e=>e.event==="nds instruction"&&e.opcode===6),{},{timeout:20000});
+   await page.waitForFunction(()=>document.getElementById("text").textContent.includes("Se abre la audiencia"),{},{timeout:20000});
+   const data=await page.evaluate(()=>({strikes:ACTA.avTrace.read().filter(e=>e.event==="nds instruction"&&e.opcode===6).length,text:document.getElementById("text").textContent}));
+   assert.equal(data.strikes,3);assert.equal(errors.length,0,errors.join("; "));
+   await page.screenshot({path:out+"/mazo-playable.png",fullPage:true});
+   results.push({scene:"mazo-playable",ok:true,...data,errors});
+  }catch(e){results.push({scene:"mazo-playable",ok:false,error:String(e),errors});}finally{await page.close();}
+ }
  // Actual browser DOM + real logical clock; deterministic manual ticks,
  // not a measurement of physical audio or LCD timing.
  {
