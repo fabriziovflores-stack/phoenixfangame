@@ -10,7 +10,7 @@ function fixture(sections){
 function test(){
  const c=A.createFrameClock(),events=[],notices=[];let result;
  const p=fixture([[0,0x0b,3,0x91,0x92,0x0c,4,0x08,129,130,0x0d],[0,0x06,4,1,0x0d],[0,0x1c,0,0x0d]]);
- const host={glyph:n=>events.push(["glyph",n,c.frame()]),glyphFrames:n=>n===255?undefined:n,instructions:{sound:(...a)=>events.push(["sound",...a,c.frame()]),textbox:v=>events.push(["box",v,c.frame()])},onInput:x=>notices.push(x)};
+ const host={glyph:n=>events.push(["glyph",n,c.frame()]),glyphFrames:n=>n===0?undefined:n,instructions:{sound:(...a)=>events.push(["sound",...a,c.frame()]),textbox:v=>events.push(["box",v,c.frame()])},onInput:x=>notices.push(x)};
  const v=A.ndsScript.createSectionRunner(c,p,F,host,r=>result=r);
  v.start();assert.deepEqual(events,[["glyph",145,0]]);assert.equal(v.resume("elapsed",100,v.stats().ticket),false);
  c.stepTicks(2);assert.equal(events.length,1);c.pause();c.stepTicks(20);assert.equal(events.length,1);c.pause(false);c.stepTicks(1);assert.deepEqual(events.at(-1),["glyph",146,3]);
@@ -18,7 +18,8 @@ function test(){
  assert.equal(v.resume("choose",5,s.ticket),false);assert.equal(v.resume("choose",1,s.ticket),true);assert.equal(v.resume("choose",0,s.ticket),false);
  assert.equal(result.status,"complete");assert.deepEqual(events.at(-1),["box",true,10]);assert.equal(c.stats().pending,0);
  const w=A.ndsScript.createSectionRunner(c,fixture([[0,0x0c,30,13]]),F,{},r=>result=r);w.start();c.stepTicks(2);w.cancel();c.stepTicks(50);assert.equal(result.status,"cancelled");assert.equal(c.stats().pending,0);
- const bad=A.ndsScript.createSectionRunner(c,fixture([[0,0x0b,255,0x92,13]]),F,host,r=>result=r);bad.start();assert.equal(result.status,"error");assert.ok(result.error.includes("255"));
+ const alias=A.ndsScript.createSectionRunner(c,fixture([[0,0x0b,255,0x92,13]]),F,host,r=>result=r);alias.start();assert.equal(alias.stats().speed,3);c.stepTicks(3);assert.equal(result.status,"complete");
+ const bad=A.ndsScript.createSectionRunner(c,fixture([[0,0x0b,0,0x92,13]]),F,host,r=>result=r);bad.start();assert.equal(result.status,"error");assert.ok(result.error.includes("0"));
  const missing=A.ndsScript.createSectionRunner(c,fixture([[0,0x27,30,1,13]]),F,{},r=>result=r);missing.start();assert.equal(result.status,"error");assert.ok(result.error.includes("shake"));
  const cycle=A.ndsScript.createSectionRunner(c,fixture([[0,0x2c,128,13]]),F,{},r=>result=r,{maxBurst:16});cycle.start();assert.equal(result.status,"error");assert.ok(result.error.includes("Presupuesto"));
  const exact=A.ndsScript.createSectionRunner(c,fixture([[0,13]]),F,{},r=>result=r,{maxBurst:2});exact.start();assert.equal(result.status,"complete");
@@ -26,7 +27,7 @@ function test(){
  const raw=[],regs={};const handlers={showEvidence:x=>raw.push(x),shake:(...a)=>raw.push(a),centerText:x=>raw.push(x),newline:()=>raw.push("line")};
  for(const r of [{op:0x13,args:[0x101]},{op:0x27,args:[30,2]},{op:0x5d,args:[1]},{op:1,args:[]}])assert.ok(A.ndsScript.dispatch(r,handlers,regs));
  assert.deepEqual(raw,[257,[30,2],1,"line"]);assert.equal(A.ndsScript.dispatch({op:0x74,args:[1,2]},handlers,regs),false);
- console.log("PASS shared dispatch, glyph cadence, exact wait, pause, choice ticket, cancellation, unresolved speed, missing adapter, loop guard");
+ console.log("PASS shared dispatch, glyph cadence, exact wait, pause, choice ticket, cancellation, ARM9 speed alias, unresolved glyph policy, missing adapter, loop guard");
 }
 test();
 if(process.argv[2]){
