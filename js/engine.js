@@ -968,12 +968,14 @@ function syncTestimonyTag(){
   const tag=$("tag"),label=mode==="cross"?"Contrainterrogatorio":mode==="dialog"&&X?.tag==="Testimonio"?"Testimonio":"";
   if(tag.textContent!==label)tag.textContent=label;
 }
-// BIN waits (7/15, 15) are script delays, not measured blend durations.
-// GBA reference uses 16 brightness levels; the 8-frame black hold is ACTA tuning.
-const CROSS_PACING=Object.freeze({returnOut:16,loopOut:32,returnIn:16,blackHold:8,entryOut:25,entryIn:16,entryHold:30,letterFrames:3});
+// AGYX ARM9 0x020246c8 gates ordinary script dispatch during active blend;
+// mode 2/1 at 0x02017e04/0x02017d80 changes darkness by one level per interval.
+// Thus script wait follows (not replaces) the blend. ACTA chooses the slow
+// return profile for later authored cases, not a claimed episode mapping.
+const CROSS_PACING=Object.freeze({fast:Object.freeze({out:16,black:7,in:16,after:15}),slow:Object.freeze({out:32,black:15,in:16,after:15}),entryOut:25,entryIn:16,entryHold:30,letterFrames:3});
 let crossTransitionCancel=null;
 function cancelCrossTransition(){if(crossTransitionCancel)crossTransitionCancel();}
-function crossTransition(outFrames,inFrames,atBlack,done){
+function crossTransition(outFrames,inFrames,atBlack,done,{black=8,after=0}={}){
  cancelCrossTransition();resetCrossHUD();cancelarTexto();waiting=null;
  const owner=X,d=$("dim"),scope=Symbol("cross-transition"),oldTransition=d.style.transition,oldOpacity=d.style.opacity;
  let live=true;
@@ -991,18 +993,23 @@ function crossTransition(outFrames,inFrames,atBlack,done){
   };gameTime.requestAnimationFrame(step,scope);
  };
  marcaRitmo("cross fade out");
- ramp(outFrames,0,1,()=>{atBlack();marcaRitmo("cross fade swap");
-  gameTime.setTimeout(()=>{if(!valid()){clean();return;}marcaRitmo("cross fade in start");
-   ramp(inFrames,1,0,()=>{clean();marcaRitmo("cross fade in complete");done();});
-  },ndsFrames(CROSS_PACING.blackHold),scope);
+ const hold=(frames,next)=>{if(!valid()){clean();return;}if(frames===0){next();return;}gameTime.setTimeout(()=>{if(!valid()){clean();return;}next();},ndsFrames(frames),scope);};
+ ramp(outFrames,0,1,()=>{marcaRitmo("cross fade black");
+  hold(black,()=>{atBlack();marcaRitmo("cross fade swap");marcaRitmo("cross fade in start");
+   ramp(inFrames,1,0,()=>{marcaRitmo("cross fade in complete");
+    hold(after,()=>{clean();marcaRitmo("cross return ready");done();});
+   });
+  });
  });
 }
 function showStatement(reason){
  if(!X?.list?.[X.idx])return;
- if(ritmoNDS&&reason!=="entry"&&mode!=="cross"&&X.tag==="Contrainterrogatorio"){
+ if(ritmoNDS&&reason!=="entry"&&(mode!=="cross"||reason==="loop")&&X.tag==="Contrainterrogatorio"){
   const s=X.list[X.idx],W=X.def.who||"testigo";
-  return crossTransition(reason==="loop"?CROSS_PACING.loopOut:CROSS_PACING.returnOut,CROSS_PACING.returnIn,
-   ()=>setScene("estrado",W,s.mood||"normal",s.pose,true),()=>showStatementNow(true));
+  const profile=X.def.returnFade??(reason==="loop"||CASO_ID!=="caso1"?"slow":"fast");
+  const p=CROSS_PACING[profile];if(!p||!Number.isInteger(p.out))throw Error("Perfil de fundido inválido: "+profile);
+  return crossTransition(p.out,p.in,
+   ()=>setScene("estrado",W,s.mood||"normal",s.pose,true),()=>showStatementNow(true),p);
  }
  showStatementNow();
 }
@@ -1069,7 +1076,7 @@ function move(d){
       if(h.length){ play(h, X.def.endsAfterLoop&&todas ? fin : ()=>showStatement("loop")); return; } }
     if(X.def.endsAfterLoop && X.list.length>=X.def.statements.length){ const done=X.done; X=null; return done(); }
   } else X.idx=destination.index;
-  showStatement();
+  showStatement(destination.wrapped?"loop":undefined);
 }
 function press(){
   if(!crossReady())return;
@@ -1095,8 +1102,8 @@ function press(){
       SFX.ding();
       play([{who:null,text:nuevasA.length>1?"Se agregaron nuevas declaraciones al testimonio.":"Se agregó una nueva declaración al testimonio."}], showStatement);
     } else {
-      // ACTA authoring extension: default preserves existing cases, explicit routes mirror section destinations.
-      try{X.idx=ACTA.ndsFlow.returnIndex(X.list,X.idx,s.pressReturn);}catch(e){console.error("Destino de presión:",e);}
+      // Explicit author destination wins; in NDS rhythm advance if another visible statement exists.
+      try{X.idx=ACTA.ndsFlow.returnIndex(X.list,X.idx,s.pressReturn,ritmoNDS);}catch(e){console.error("Destino de presión:",e);}
       showStatement();
     }
   }));
