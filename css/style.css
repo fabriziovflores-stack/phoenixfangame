@@ -501,6 +501,7 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 @keyframes ndsArrowL{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-1px)}50%{transform:translateX(-2px)}}
 #tag:not(:empty){animation:tagBlink 1s steps(1) infinite;color:#97f2a1;background:#152b20;padding:.7cqw 1.2cqw;border:.4cqw solid #8fce9b}
 @keyframes tagBlink{0%,75%{opacity:1}76%,100%{opacity:.4}}
+#modal[data-phase="opening"],#modal[data-phase="changing"],#modal[data-phase="closing"]{pointer-events:none}
 #modal.recordEnter{animation:recordIn .2006s steps(12) both;pointer-events:none}
 #modal.recordExit{animation:recordOut .1672s steps(10) both;pointer-events:none}
 @keyframes recordIn{from{transform:translateY(100%)}to{transform:none}}
