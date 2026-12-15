@@ -1437,9 +1437,24 @@ const RAW={}; function rawImg(who,k){ const key=who+"/"+k; if(!RAW[key] && esAtl
 Object.keys(TRANS).forEach(w=>Object.values(TRANS[w]).forEach(t=>t.in.concat(t.out).forEach(k=>rawImg(w,k))));
 /* Reproduce los clips con el reloj de ACTA Engine. Se conserva la resolución, el atlas y el encuadre del motor actual. */
 const SHEET_IMAGES=new Map();
+function slamAssetImage(src){
+  if(!SHEET_IMAGES.has(src)){const a=new Image();a.src=src;SHEET_IMAGES.set(src,a);}
+  return SHEET_IMAGES.get(src);
+}
+for(const f of ACTA.justoSlamFrames||[])if(f.slamAsset)slamAssetImage(f.slamAsset);
 function paintActaFrame(who,f){
   const c=$("spr").getContext("2d");
   let im,cc=null;
+  if(who==="ines"&&f.slamAsset){
+    const a=slamAssetImage(f.slamAsset);
+    if(!a.complete)return false;
+    if(a.naturalWidth===256&&a.naturalHeight===192){
+      c.clearRect(0,0,256,192);c.save();c.imageSmoothingEnabled=false;
+      const [dx,dy,w,h]=CERCA==="juicio"?[-12,-2,333,250]:CERCA==="cerca"?[-27,9,333,250]:[0,0,256,192];
+      c.drawImage(a,dx,dy,w,h);c.restore();
+      $("sprite").dataset.cerca=CERCA==="juicio"?"2":CERCA==="cerca"?"1":"";return true;
+    }
+  }
   if(f.src){
     if(!SHEET_IMAGES.has(f.src)){im=new Image();im.src=f.src;SHEET_IMAGES.set(f.src,im);}else im=SHEET_IMAGES.get(f.src);
     if(!im.complete||!im.naturalWidth)return false;
