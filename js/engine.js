@@ -33,7 +33,7 @@ const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspe
   trasGolpe:500 };        // tras el golpe en la mesa que sigue a la burbuja: la prueba aparece en la esquina y recién sube el cuadro             // tarjeta de cambio de día
 let G={}, pc=0, checkpoint=0, mode="idle", waiting=null, typing=false, tTimer=null, X=null, busy=false;
 
-function resetGame(){sceneDirector.cancel();gameTime.clearScope("scene");CINE.tok++;cancelCamera();courtOccupants.clear(); cancelLogo();resetCrossHUD();$("tag").textContent="";resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();spriteClock.reset(gameTime.now());++spriteRenderEpoch;EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;gameTime.clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); $("stage").style.translate=""; $("dim").classList.remove("on","negro"); for(const id of ["bubble","tcard","loc","gavel","verdict"]){const el=$(id);if(el)el.style.display="none";} $("box").style.visibility=""; $("box").classList.remove("sube"); $("flash").className=""; $("sprite").classList.remove("slam","jump","jumpL","tremble","fall"); $("stage").classList.remove("zoomIn"); $("topS").classList.remove("carta"); drawSprite(null); drawHealth(); }
+function resetGame(){cancelCrossTransition();sceneDirector.cancel();gameTime.clearScope("scene");CINE.tok++;cancelCamera();courtOccupants.clear(); cancelLogo();resetCrossHUD();$("tag").textContent="";resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();spriteClock.reset(gameTime.now());++spriteRenderEpoch;EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;gameTime.clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); $("stage").style.translate=""; $("dim").classList.remove("on","negro"); for(const id of ["bubble","tcard","loc","gavel","verdict"]){const el=$(id);if(el)el.style.display="none";} $("box").style.visibility=""; $("box").classList.remove("sube"); $("flash").className=""; $("sprite").classList.remove("slam","jump","jumpL","tremble","fall"); $("stage").classList.remove("zoomIn"); $("topS").classList.remove("carta"); drawSprite(null); drawHealth(); }
 function drawHealth(hit){
   $("health").innerHTML=Array.from({length:MAXH},(_,i)=>`<i class="${i>=MAXH-G.health?"":"off"} ${hit&&i===MAXH-G.health-1?"hit":""}">!</i>`).join("");
 }
@@ -644,13 +644,18 @@ const CMD = {
     logoCard("assets/hud/titulo-testimonio.png", def.title, ()=>{
       music(def.music||"interrogatorio");                          // el testimonio ya suena con su propia canción
       const W=def.who||"testigo";                                  // como en la DS: primero el título en naranja dentro del cuadro
-      play([{who:W,titulo:true,text:"- "+def.title+" -"}].concat(X.list.map(s=>({who:W,mood:s.mood,pose:s.pose,text:s.text}))), ()=>dim(()=>{
-        X.tag="Contrainterrogatorio";
-        logoCard("assets/hud/titulo-contra.png", def.title, ()=>{
-          music(def.music||"interrogatorio");
-          play(def.tutorial||[], showStatement);
-        }, true);
-      }));
+      play([{who:W,titulo:true,text:"- "+def.title+" -"}].concat(X.list.map(s=>({who:W,mood:s.mood,pose:s.pose,text:s.text,speed:s.speed??(ritmoNDS?ndsFrames(CROSS_PACING.letterFrames):undefined)}))), ()=>{
+        const enter=()=>{
+         X.tag="Contrainterrogatorio";
+         logoCard("assets/hud/titulo-contra.png", def.title, ()=>{
+          const begin=()=>{music(def.music||"interrogatorio");play(def.tutorial||[],()=>showStatement("entry"));};
+          if(!ritmoNDS)return begin();
+          const owner=X;busy=true;CAJA_ESPERA=true;mode="loc";renderControls();marcaRitmo("cross entry hold");
+          gameTime.setTimeout(()=>{if(X!==owner)return;busy=false;CAJA_ESPERA=false;begin();},ndsFrames(CROSS_PACING.entryHold));
+         }, true);
+        };
+        if(ritmoNDS)crossTransition(CROSS_PACING.entryOut,CROSS_PACING.entryIn,()=>{},enter);else dim(enter);
+      });
     });
   },
   choice(st,done){
@@ -963,7 +968,37 @@ function syncTestimonyTag(){
   const tag=$("tag"),label=mode==="cross"?"Contrainterrogatorio":mode==="dialog"&&X?.tag==="Testimonio"?"Testimonio":"";
   if(tag.textContent!==label)tag.textContent=label;
 }
-function showStatement(){
+// Cross pacing: original BIN return waits 7+15 (19 paths) / 15+15 (3 loop paths).
+// CSS interpolation is an ACTA approximation, not a measured ARM9 fade curve.
+const CROSS_PACING=Object.freeze({returnOut:7,loopOut:15,returnIn:15,entryOut:25,entryIn:7,entryHold:30,letterFrames:3});
+let crossTransitionCancel=null;
+function cancelCrossTransition(){if(crossTransitionCancel)crossTransitionCancel();}
+function crossTransition(outFrames,inFrames,atBlack,done){
+ cancelCrossTransition();resetCrossHUD();cancelarTexto();waiting=null;
+ const owner=X,d=$("dim"),scope=Symbol("cross-transition"),oldTransition=d.style.transition;
+ let live=true;
+ busy=true;mode="loc";CAJA_ESPERA=true;renderControls();$("text").textContent="";$("name").textContent="";
+ const clean=()=>{if(!live)return;live=false;gameTime.clearScope(scope);d.classList.remove("negro");d.style.transition=oldTransition;crossTransitionCancel=null;CAJA_ESPERA=false;busy=false;};
+ crossTransitionCancel=clean;
+ const valid=()=>live&&X===owner;
+ d.style.transition="opacity "+ndsFrames(outFrames)+"ms linear";
+ d.classList.add("negro");marcaRitmo("cross fade out");
+ gameTime.setTimeout(()=>{
+  if(!valid()){clean();return;}atBlack();marcaRitmo("cross fade swap");
+  d.style.transition="opacity "+ndsFrames(inFrames)+"ms linear";d.classList.remove("negro");
+  gameTime.setTimeout(()=>{if(!valid()){clean();return;}clean();marcaRitmo("cross fade in complete");done();},ndsFrames(inFrames),scope);
+ },ndsFrames(outFrames),scope);
+}
+function showStatement(reason){
+ if(!X?.list?.[X.idx])return;
+ if(ritmoNDS&&reason!=="entry"&&mode!=="cross"&&X.tag==="Contrainterrogatorio"){
+  const s=X.list[X.idx],W=X.def.who||"testigo";
+  return crossTransition(reason==="loop"?CROSS_PACING.loopOut:CROSS_PACING.returnOut,CROSS_PACING.returnIn,
+   ()=>setScene("estrado",W,s.mood||"normal",s.pose,true),showStatementNow);
+ }
+ showStatementNow();
+}
+function showStatementNow(){
   endEvidenceScene();vuelveMusica();
   resetCrossHUD();mode="cross";setCrossPhase("writing");const epoch=crossEpoch;
   const s=X.list[X.idx];
@@ -971,7 +1006,7 @@ function showStatement(){
   setScene("estrado",W, s.mood||"normal", s.pose);
   $("name").textContent=CHARS[W].name;
   renderControls();
-  canTalk=true; blipWho=W; typeText.vel=velocidadLinea(s);typeText(s.text,"cross",CHARS[W].voice,()=>finishCrossStatement(epoch));
+  canTalk=true; blipWho=W; typeText.vel=ritmoNDS&&s.speed===undefined?ndsFrames(CROSS_PACING.letterFrames):velocidadLinea(s);typeText(s.text,"cross",CHARS[W].voice,()=>finishCrossStatement(epoch));
 }
 /* interrogatorio directo: la fiscalía pregunta, la defensa puede objetar */
 function showQuestion(){
@@ -1023,7 +1058,7 @@ function move(d){
       const h=X.def.loopHint.filter(l=>!(l.ifHidden && X.list.find(x=>x.id===l.ifHidden)));   // ifHidden: solo si esa declaración sigue oculta
       const fin=()=>{ const done=X.done; X=null; done(); };   // endsAfterLoop: testimonio sin contradicción, termina al completar la vuelta
       const todas=X.list.length>=X.def.statements.length;      // endsAfterLoop solo cuando ya salieron las declaraciones ocultas
-      if(h.length){ play(h, X.def.endsAfterLoop&&todas ? fin : showStatement); return; } }
+      if(h.length){ play(h, X.def.endsAfterLoop&&todas ? fin : ()=>showStatement("loop")); return; } }
     if(X.def.endsAfterLoop && X.list.length>=X.def.statements.length){ const done=X.done; X=null; return done(); }
   } else X.idx=destination.index;
   showStatement();
