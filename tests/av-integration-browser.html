@@ -1,0 +1,50 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>ACTA — integración audiovisual</title>
+<style>body{background:#161e2b;color:white;font:16px system-ui;margin:20px}iframe{width:min(100%,800px);height:720px;border:1px solid #8795a6}pre{white-space:pre-wrap}button{padding:12px}</style>
+<h1>Prueba audiovisual de Justo</h1><p>Ejecuta el motor y los recursos reales de la rama, sin guardar ni avanzar el caso.</p>
+<button id="run" disabled>Probar golpe en la mesa</button><pre id="report">Cargando motor...</pre>
+<iframe id="game" src="../index.html?avtest=1" allow="autoplay"></iframe>
+<script>
+const frame=document.querySelector('#game'),btn=document.querySelector('#run'),out=document.querySelector('#report');
+frame.addEventListener('load',()=>{btn.disabled=false;out.textContent='Listo.'});
+btn.onclick=async()=>{
+ btn.disabled=true;out.textContent='Ejecutando...';
+ try{
+  const w=frame.contentWindow;
+  const result=await w.eval(`(async()=>{
+    const delay=ms=>new Promise(r=>setTimeout(r,ms));
+    await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('Inicio de audio agotado')),5000);prepararInicio(()=>{clearTimeout(timeout);resolve();});});
+    resetGame();$('title').style.display='none';
+    setScene('defensa','ines','normal');await delay(1200);
+    ACTA.avTrace.start();
+    say({who:'ines',pos:'defensa',anim:'slam',text:'¡La prueba demuestra lo contrario!'},()=>{});
+    const until=performance.now()+8000;
+    while(performance.now()<until&&!ACTA.avTrace.read().some(x=>x.event==='fin de texto'))await delay(50);
+    const rows=ACTA.avTrace.read(),stats=ACTA.presentationClock.stats();ACTA.avTrace.stop();
+    return {rows,stats,audioState:AC?.state};
+  })()`);
+  const rows=result.rows,first=name=>rows.find(x=>x.event===name);
+  const hit=first('impacto'),shake=first('shake start'),dialog=first('cuadro visible'),letter=first('primer carácter');
+  const sprite=rows.find(x=>x.event==='sprite frame'&&x.action==='slamImpact');
+  const audio=hit&&rows.find(x=>x.tick===hit.tick&&x.id>hit.id&&['audio scheduled','media request'].includes(x.event));
+  const render=hit&&rows.find(x=>x.event==='render boundary'&&x.ids.includes(hit.id));
+  const checks=[
+    ['Fotograma de impacto pintado',!!sprite],
+    ['Impacto y sprite en el mismo tick',!!hit&&!!sprite&&hit.tick===sprite.tick],
+    ['Solicitud de sonido en el mismo tick',!!audio],
+    ['Temblor en el mismo tick',!!shake&&!!hit&&shake.tick===hit.tick],
+    ['Cuadro tras el impacto',!!dialog&&!!hit&&dialog.tick>=hit.tick],
+    ['Texto tras el cuadro',!!letter&&!!dialog&&letter.tick>=dialog.tick],
+    ['Límite de render registrado',!!render],
+    ['AudioContext activo',result.audioState==='running'],
+    ['Adaptador sin errores',result.stats.failed===0]
+  ];
+  const delta=audio?.estimatedOutputMs!=null&&render?audio.estimatedOutputMs-render.wallMs:null;
+  const mediaPlaying=audio?.event==='media request'?rows.find(x=>x.event==='media playing'&&x.request===audio.id):null;
+  out.textContent=checks.map(([label,ok])=>(ok?'PASS ':'FAIL ')+label).join('\n')+
+   '\nResultado: '+(checks.every(x=>x[1])?'PASS':'FAIL')+
+   '\nDesfase estimado salida Web Audio / límite de render: '+(delta===null?'no disponible':delta.toFixed(1)+' ms')+
+   (mediaPlaying?'\nLatencia evento playing: '+mediaPlaying.delayMs.toFixed(1)+' ms':'')+
+   '\nNo equivale a medir altavoces y píxeles físicos.\n\n'+JSON.stringify(result,null,2);
+ }catch(e){out.textContent='ERROR '+String(e);}
+};
+</script></html>
