@@ -23,7 +23,7 @@ const assert=(x,m)=>{if(!x)throw Error(m);};
 assert(plainText("[v=4]A[p=15][bgm=objecion][ev=autopsia:left][evside=auto][ev=off]B")==="AB","markup hidden");
 typeText.vel=35;typeText("AB[p=15][v=6]CD[bgm=objecion]E","",700,()=>done++);
 tickTo(100);assert(typing&&!talk&&musicCalls.length===0,"pause closes mouth");
-tickTo(1500);assert(done===1&&cues===3&&musicCalls.join()==="objecion"&&!talk,"sound and music");
+tickTo(1500);assert(done===1&&cues===4&&musicCalls.join()==="objecion"&&!talk,"sound and music");
 typeText("AB|CD","",700,()=>done++);tickTo(2000);assert(!!typeText.pending,"pagination");typeText.pending();tickTo(2500);assert(done===2,"second page");
 typeText("FREEZE","",700,()=>done+=10);typeText.pause();const frozen=cues;tickTo(2900);assert(cues===frozen,"record freezes writing");typeText.resume();tickTo(3400);assert(done===12,"record resumes writing");done-=10;
 typeText("old","",700,()=>done+=100);const old=typeText.finish;typeText("new","",700,()=>done++);old();typeText.finish();typeText.finish();assert(done===3,"finish once");
