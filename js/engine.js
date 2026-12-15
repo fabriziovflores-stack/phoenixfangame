@@ -1412,7 +1412,7 @@ function renderSprite(state){
   if(!cur.pose){
     const kind=state.kind,clip=ACTA.getClip(cur.who,kind+":"+cur.mood);
     // En una pausa de una frase, sostener el primer cuadro (cerrado) del clip de habla.
-    if(kind==="idle"&&typing&&canTalk){
+    if(kind==="idle"&&typing&&canTalk&&!(cur.who==="ines"&&cur.mood==="sweat")){
       const speech=ACTA.getClip(cur.who,"talk:"+cur.mood);
       if(speech&&paintActaFrame(cur.who,speech.frames[0]))return;
     }
@@ -1469,7 +1469,8 @@ function paintActaFrame(who,f){
   if(!im?.complete||("naturalWidth" in im&&!im.naturalWidth))return false;
   $("sprite").dataset.cerca=cc?(CERCA==="cerca"?"1":"2"):"";
   c.clearRect(0,0,256,192);
-  if(who==="ines"&&f.idlePart!==undefined&&ACTA.paintJustoIdle)ACTA.paintJustoIdle(c,im,f,cc?CERCA:"");
+  if(who==="ines"&&f.sweatLid!==undefined&&ACTA.drawJustoSweat)ACTA.drawJustoSweat(c,im,f,cc?CERCA:"");
+  else if(who==="ines"&&f.idlePart!==undefined&&ACTA.paintJustoIdle)ACTA.paintJustoIdle(c,im,f,cc?CERCA:"");
   else c.drawImage(im,0,0,256,192);return true;
 }
 let seqTimer=null,seqOn=false,seqUntil=0;
