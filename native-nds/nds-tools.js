@@ -111,21 +111,76 @@ function candidates(data,start){
   for(let i=start;i+1<data.length;i+=2){const c=reverse.get(u16(data,i));if(c!==undefined){if(!text)offset=i;text+=c;}else{if(text.length>=4)list.push({offset,text});text="";}}
   if(text.length>=4)list.push({offset,text});return list;
 }
+// NitroFS growth: retain every other script and file, relocate only mes_all.
+const align=(n,a)=>Math.ceil(n/a)*a;
+function crc16(bytes){
+  let crc=0xffff;for(const b of bytes){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xa001:0);}
+  return crc;
+}
+function relocateArchive(rom,f,entry,result){
+  check(rom[0x12]===0,"Solo se amplían cartuchos NDS originales, no DSi.");
+  const old=rom.subarray(f.start,f.end),entries=archive(old);
+  const delta=align(result.length-entry.size,4);
+  check(delta>0,"Ampliación inválida.");
+  const rebuilt=new Uint8Array(old.length+delta);
+  rebuilt.set(old.subarray(0,entry.offset));
+  rebuilt.set(result,entry.offset);
+  rebuilt.set(old.subarray(entry.offset+entry.size),entry.offset+entry.size+delta);
+  put32(rebuilt,8+entry.i*8,result.length);
+  for(const e of entries)if(e.offset>entry.offset)put32(rebuilt,4+e.i*8,e.offset+delta);
+  const newEntries=archive(rebuilt);
+  for(const e of entries)if(e.i!==entry.i){
+    const n=newEntries[e.i];
+    check(same(old.subarray(e.offset,e.offset+e.size),rebuilt.subarray(n.offset,n.offset+n.size)),"Otro guion fue alterado.");
+  }
+  const fat=u32(rom,0x48),fatSize=u32(rom,0x4c),declared=u32(rom,0x80);
+  let lastUsed=Math.max(512,u32(rom,0x40)+u32(rom,0x44),fat+fatSize);
+  for(let i=0;i<fatSize;i+=8){
+    const s=u32(rom,fat+i),e=u32(rom,fat+i+4);check(e>=s&&e<=rom.length,"Entrada FAT fuera de ROM.");lastUsed=Math.max(lastUsed,e);
+  }
+  for(const o of [0x20,0x30,0x50,0x58]){
+    const start=u32(rom,o),len=u32(rom,o+(o===0x20||o===0x30?12:4));
+    check(!len||range(rom,start,len),"Bloque ejecutable o tabla fuera de ROM.");lastUsed=Math.max(lastUsed,start+len);
+  }
+  // Reuse padding only when the declared used length covers all known files and
+  // the whole trailing region is FF. Otherwise append after the physical file.
+  let start=align(rom.length,512);
+  if(declared>=lastUsed&&declared<=rom.length){
+    const candidate=align(declared,512);
+    if(candidate+rebuilt.length<=rom.length&&rom.subarray(declared).every(b=>b===255))start=candidate;
+  }
+  const end=start+rebuilt.length,used=Math.max(declared,lastUsed,end);
+  check(used<=256*1024*1024,"ROM modificada supera el límite de 256 MiB.");
+  let capacity=rom[0x14];check(capacity<=11,"Capacidad NDS no reconocida.");
+  while(2**(17+capacity)<used)capacity++;
+  // Preserve existing file length when using padding; produce aligned trimmed ROM otherwise.
+  const length=Math.max(rom.length,align(end,512));
+  const out=new Uint8Array(length);out.fill(255);out.set(rom);out.set(rebuilt,start);
+  put32(out,fat+8*f.id,start);put32(out,fat+8*f.id+4,end);
+  out[0x14]=capacity;put32(out,0x80,used);put16(out,0x15e,crc16(out.subarray(0,0x15e)));
+  check(u16(out,0x15e)===crc16(out.subarray(0,0x15e)),"CRC de cabecera inválido.");
+  // No old executables, overlays or file contents rewritten.
+  return {out,absolute:start+entry.offset,archiveOffset:start,archiveGrowth:delta};
+}
 function patch(rom,fileId,index,offset,before,after){
   const info=inspect(rom),{f,entry,packed,data,start}=scriptData(rom,info,fileId,index);
   const a=encode(before),b=encode(after);
   check(a.length>=4&&a.length===b.length,"El reemplazo debe tener exactamente los mismos glifos (mín. 4).");
   check(offset%2===0&&offset>=start&&range(data,offset,a.length*2)&&a.every((v,j)=>u16(data,offset+j*2)===v),"Los bytes no coinciden con el original.");
   const changed=data.slice();b.forEach((v,j)=>put16(changed,offset+j*2,v));
-  const result=compress(changed,packed[0]);check(result.length<=entry.size,"El script recomprimido no cabe. No se altera la ROM. Prueba un texto más repetitivo.");
+  const result=compress(changed,packed[0]);
   check(same(decompress(result),changed),"Fallo de verificación LZ.");
-  const out=rom.slice(),absolute=f.start+entry.offset;
-  // Preserve the original archive entry size, FAT, header and all ROM offsets; zero unused bytes.
-  out.fill(0,absolute,absolute+entry.size);out.set(result,absolute);
-  check(same(out.subarray(0,absolute),rom.subarray(0,absolute))&&same(out.subarray(absolute+entry.size),rom.subarray(absolute+entry.size)),"Se alteraron bytes fuera del script.");
+  let out,absolute,archiveGrowth=0;
+  if(result.length<=entry.size){
+    out=rom.slice();absolute=f.start+entry.offset;
+    out.fill(0,absolute,absolute+entry.size);out.set(result,absolute);
+    check(same(out.subarray(0,absolute),rom.subarray(0,absolute))&&same(out.subarray(absolute+entry.size),rom.subarray(absolute+entry.size)),"Se alteraron bytes fuera del script.");
+  }else{
+    const grown=relocateArchive(rom,f,entry,result);({out,absolute,archiveGrowth}=grown);
+  }
   const verify=scriptData(out,inspect(out),fileId,index);
   check(same(verify.data,changed),"No se pudo volver a leer el script parcheado.");
-  return {rom:out,oldSize:entry.size,newSize:result.length,offset:absolute};
+  return {rom:out,oldSize:entry.size,newSize:result.length,offset:absolute,archiveGrowth};
 }
 root.ACTANDS={inspect,archive,decompress,compress,encode,scriptData,findText,candidates,patch};
 })(globalThis);
