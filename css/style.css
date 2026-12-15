@@ -537,3 +537,21 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 /* Sustitución breve solo cuando cambia la imagen. */
 #evbox.on.evSwap img,#evbox.on.evSwap svg{animation:evPictureIn .1337s steps(8,end) both}
 @keyframes evPictureIn{from{opacity:.15;transform:translateY(-2px)}to{opacity:1;transform:none}}
+
+/* Testimony/Questioning — frame-driven title; original ACTA artwork retained. */
+#tcard.logo.frameLogo .lg img{animation:none!important;opacity:1;image-rendering:pixelated;will-change:transform}
+#tcard.logo.frameLogo .lg{top:37.5%}
+#tcard.logo.frameLogo .logoFlash{position:absolute;inset:0;z-index:4;background:white;opacity:0;pointer-events:none}
+#tcard.logo.frameLogo .sub{animation:none}
+#tcard.logo.frameLogo.frameExit .sub{visibility:hidden}
+#vsS.fin{animation:vsGone var(--logo-exit,.3s) steps(12,end) forwards}
+#vsS.fin::after{animation:vsFin var(--logo-exit,.3s) steps(12,end) both}
+#tag:not(:empty){animation:ndsTestimonyIndicator 1.6882s steps(1,end) infinite;background:transparent;border:0;padding:0;color:#58f070}
+@keyframes ndsTestimonyIndicator{0%{visibility:visible}80.198%{visibility:hidden}100%{visibility:visible}}
+#botS[data-hud="cross"] #controls .rowA,#botS[data-hud="cross"] #controls .rowB{animation:none!important}
+#botS[data-hud="cross"][data-crossphase="writing"] #controls .rowA,#botS[data-hud="cross"][data-crossphase="writing"] #controls .rowB{visibility:hidden;pointer-events:none}
+#botS[data-hud="cross"][data-crossphase="entering"] #controls .rowA,#botS[data-hud="cross"][data-crossphase="entering"] #controls .rowB{animation:crossControlsIn .3343s steps(20,end) both!important;pointer-events:none}
+@keyframes crossControlsIn{from{transform:translateY(15.625cqw)}to{transform:none}}
+#botS[data-hud="cross"] #controls .crossAdvance{position:absolute;right:3cqw;bottom:3cqw;width:25cqw;height:14cqw;display:none}
+#botS[data-hud="cross"][data-crossphase="writing"] #controls .crossAdvance{display:block}
+#botS[data-hud="cross"][data-crossphase="idle"] #controls .rowA,#botS[data-hud="cross"][data-crossphase="idle"] #controls .rowB{visibility:hidden}

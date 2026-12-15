@@ -29,7 +29,7 @@ const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspe
   trasGolpe:500 };        // tras el golpe en la mesa que sigue a la burbuja: la prueba aparece en la esquina y recién sube el cuadro             // tarjeta de cambio de día
 let G={}, pc=0, checkpoint=0, mode="idle", waiting=null, typing=false, tTimer=null, X=null, busy=false;
 
-function resetGame(){ resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
+function resetGame(){ cancelLogo();resetCrossHUD();$("tag").textContent="";resetRecordHUD();resetEvidenceHUD();cancelarTexto();stopSeq();EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
 function drawHealth(hit){
   $("health").innerHTML=Array.from({length:MAXH},(_,i)=>`<i class="${i>=MAXH-G.health?"":"off"} ${hit&&i===MAXH-G.health-1?"hit":""}">!</i>`).join("");
 }
@@ -231,7 +231,7 @@ function say(l, done){
        && (l.pan || l.bubble || l.anim==="slam" || l.anim==="hit") && l.pan!==false){
       go.panned=1; busy=true; return swipe(PAN_POS[pos0]>PAN_POS[G.pos], ()=>{ busy=false; go(); });
     }
-    $("tag").textContent = X&&X.tag ? X.tag : "";
+    // El indicador se actualiza junto con el estado del HUD, no con cada frase.
     const tras = !!l.bubble || TRAS_BURBUJA; TRAS_BURBUJA=false; CAJA_ESPERA=tras;   // venimos de un ¡Protesto!: el cuadro sigue escondido hasta el golpe
     $("box").style.visibility = (tras || (l.pos==="cine" && !l.text)) ? "hidden" : "";   // toma muda de la cinemática: sin cuadro de texto
     const enInv = G.inv && X && X.inv;                   // en la investigación todos hablan en el lugar donde está Justo
@@ -320,7 +320,7 @@ function advance(){
   if(mode==="dialog" && waiting){ const w=waiting; waiting=null; w(); }
 }
 function showBubble(kind, then, who, solo){   // solo = la burbuja no viene de una línea (al acertar un señalar): el cuadro vuelve de inmediato
-  marcaRitmo("burbuja visible");$("botS").dataset.hud="transition";$("tag").textContent="";busy=true; const b=$("bubble"); b.innerHTML=bubbleSVG(kind); b.style.display="flex";
+  marcaRitmo("burbuja visible");resetCrossHUD();$("botS").dataset.hud="transition";$("tag").textContent="";busy=true; const b=$("bubble"); b.innerHTML=bubbleSVG(kind); b.style.display="flex";
   if(who==="ines" && kind!=="momento" && curTrack && !MUSICA_TENSA.includes(curTrack)){   // «¡Protesto!» de Justo: la música se corta en seco
     const t=curTrack; music(null,true); MUS_VUELVE=t; }                                   // y vuelve sola si nadie pone otra (ver vuelveMusica)
   if(!(who==="ines" && vozJusto(kind))) kind==="momento"?SFX.hold():SFX.objection();   // Justo grita con su propia voz (ya mezclada con la objeción)
@@ -673,63 +673,107 @@ function titleCard(t1,t2,done){
    y sale separándose en diagonal. Con vs=true, las caras de Justo y Penna se enfrentan en la pantalla de abajo.
    La primera vez que sale cada letrero en la partida no se puede saltar: la música se calla, suena «testimonio» y todo dura
    lo mismo que ese sonido. Las veces siguientes es más corto (LOGO_CORTO) y se puede saltar tocando la pantalla. */
-const LOGO_MS=3050, LOGO_SALE=2600, LOGO_CORTO=1800, logoVistos=new Set();
+// Animación por actualizaciones discretas: patrones de TestimonyAnim y QuestioningAnim (GBA).
+// Se conserva la duración central de ACTA y el enfrentamiento de la pantalla inferior.
+const LOGO_MS=3050,LOGO_CORTO=1800,logoVistos=new Set();
+let logoCancel=null;
+function logoPlan(kind,short){
+  const entry=24,flash=8,exit=kind==="testimony"?22:18;
+  const total=Math.round((short?LOGO_CORTO:LOGO_MS)/ndsFrames(1));
+  return {kind,entry,flash,exit,hold:Math.max(1,total-entry-flash-exit),total};
+}
+function logoPose(plan,frame){
+  const {kind,entry,flash,hold,exit}=plan;
+  if(frame<entry){const x=Math.max(0,240-frame*10);return {phase:"enter",x1:-x,x2:x,y1:0,y2:0,white:0};}
+  const t=frame-entry;
+  if(t<flash)return {phase:"flash",x1:0,x2:0,y1:0,y2:0,white:1-t/flash};
+  if(t<flash+hold)return {phase:"hold",x1:0,x2:0,y1:0,y2:0,white:0};
+  const n=Math.min(exit,Math.max(0,t-flash-hold+1));
+  if(kind==="testimony"){let x=0;for(let i=0;i<n;i++)x+=Math.min(i,12);return {phase:"exit",x1:x,x2:-x,y1:0,y2:0,white:0};}
+  return {phase:"exit",x1:0,x2:0,y1:-7*n,y2:7*n,white:0};
+}
+function cancelLogo(){if(logoCancel)logoCancel();logoCancel=null;}
 function logoCard(img,t2,done,vs){
-  busy=true; const o=$("tcard"), lineas=/interrogatorio\.png$/.test(img)&&!/contra/.test(img)?"uno":"dos";
-  o.className="ov logo";
-  o.innerHTML=`<div class="lg ${lineas}"><img class="h1" src="${img}" alt=""><img class="h2" src="${img}" alt=""><div class="brillo" style="-webkit-mask-image:url(${img});mask-image:url(${img})"></div></div>`+
+  cancelLogo();cancelarTexto();busy=true;
+  const o=$("tcard"),kind=img.includes("titulo-testimonio")?"testimony":img.includes("titulo-contra")?"cross":"direct";
+  const visto=logoVistos.has(img);logoVistos.add(img);const plan=logoPlan(kind,visto);
+  o.className="ov logo frameLogo";
+  o.innerHTML=`<div class="lg ${kind==="direct"?"uno":"dos"}"><img class="h1" src="${img}" alt=""><img class="h2" src="${img}" alt=""></div><div class="logoFlash"></div>`+
     (t2?`<div class="sub"><span></span></div>`:"");
-  o.style.display="block"; $("topS").classList.add("carta"); mode="loc"; renderControls();
-  music(null); SFX.testimony();                                   // silencio: solo el sonido del letrero
-  const sp=o.querySelector(".sub span"), txt=t2?"– "+t2+" –":""; let k=0;
-  const tip=setInterval(()=>{ if(!sp||k>=txt.length){ clearInterval(tip); return; } sp.textContent=txt.slice(0,++k); }, 40);
+  o.style.display="block";$("topS").classList.add("carta");mode="loc";renderControls();
+  music(null);SFX.ultimo=null;SFX.testimony();const snd=SFX.ultimo;
+  const h1=o.querySelector(".h1"),h2=o.querySelector(".h2"),white=o.querySelector(".logoFlash"),sp=o.querySelector(".sub span"),txt=t2?"– "+t2+" –":"";
   let v=null;
   if(vs){
-    v=$("vsS"); if(!v){ v=document.createElement("div"); v.id="vsS"; $("botS").appendChild(v); }
+    v=$("vsS");if(!v){v=document.createElement("div");v.id="vsS";$("botS").appendChild(v);}
     v.className="";
     v.innerHTML=`<div class="vsb a"><img src="assets/hud/vs_justo.png" alt=""></div><div class="vsm"></div><div class="vsb b"><img src="assets/hud/vs_${FISCAL==="fiscal"?"penna":FISCAL}.png" alt=""></div>`;
-    v.style.display="block";
+    v.style.display="block";v.style.setProperty("--logo-exit",ndsFrames(plan.exit)+"ms");
   }
-  const visto=logoVistos.has(img); logoVistos.add(img);               // ¿ya salió antes en esta partida?
-  const snd=SFX.ultimo, dura=visto?LOGO_CORTO:LOGO_MS, sale=dura-450;
-  let fin=false, tA, tB;
-  const salir=()=>{ o.classList.add("sale"); if(v) v.classList.add("fin"); };
-  const cerrar=()=>{ if(fin) return; fin=true; clearTimeout(tA); clearTimeout(tB); document.removeEventListener("pointerdown",saltar,true);
-    if(visto && snd && snd.pause) try{ snd.pause(); }catch(e){}       // el sonido no sigue sonando después del letrero corto
-    clearInterval(tip); o.style.display="none"; o.className="ov"; o.innerHTML=""; if(v){ v.style.display="none"; v.className=""; }
-    $("topS").classList.remove("carta"); busy=false; done(); };
-  const saltar=e=>{ if(fin) return; e.stopPropagation(); e.preventDefault(); clearTimeout(tA); clearTimeout(tB); salir(); tB=setTimeout(cerrar,400); };
-  if(visto) document.addEventListener("pointerdown",saltar,true);
-  tA=setTimeout(salir, visto?sale:LOGO_SALE);
-  tB=setTimeout(cerrar, dura);
-}
-function verdict(text, good, done){
-  const o=$("verdict"); o.className="ov "+(good?"good":"bad"); o.innerHTML=""; o.style.display="flex"; busy=true; mode="loc"; renderControls();
-  $("name").textContent=""; $("text").textContent="";
-  const words=text.split(" "); let k=0;
-  words.forEach((w,wi)=>{ const wrap=document.createElement("div"); wrap.style.display="flex"; wrap.style.margin="0 14px";
-    [...w].forEach(ch=>{ const s=document.createElement("span"); s.textContent=ch; s.style.animationDelay=(k*.2)+"s"; wrap.appendChild(s);
-      setTimeout(()=>{ SFX.thud(); flash(!good); shake(0,150); },k*200+300); k++; });   // como en la consola: la letra llega grande, se achica y golpea
-    o.appendChild(wrap); });
-  setTimeout(()=>{
-    if(good){ SFX.knock(); setTimeout(SFX.knock,250); for(let i=0;i<70;i++){ const c=document.createElement("div"); c.className="conf";
-      c.style.left=Math.random()*100+"%"; c.style.background=["#f2c14e","#6dff8e","#ff6b5a","#6cc6ff","#fff"][i%5]; c.style.animationDelay=Math.random()*.8+"s"; o.appendChild(c);} }
-    busy=false; done && done();
-  }, Math.max(500,(k-1)*200+300+300));
-  const clear=()=>{ o.style.display="none"; };
-  verdict.clear=clear;
+  let frame=0,raf=null,finished=false,leaving=false,skipped=false,deadline=null;
+  const paint=p=>{
+    const transform=(x,y)=>"translate("+x*100/256+"cqw,"+y*100/256+"cqw)";
+    h1.style.transform=transform(p.x1,p.y1);h2.style.transform=transform(p.x2,p.y2);white.style.opacity=p.white;
+    if(sp)sp.textContent=txt.slice(0,Math.max(0,Math.floor((frame-plan.entry)*ndsFrames(1)/40)));
+    if(p.phase==="exit"&&!leaving){leaving=true;if(v)v.classList.add("fin");o.classList.add("frameExit");}
+  };
+  const cleanup=(complete)=>{
+    if(finished)return;finished=true;if(raf!==null)cancelAnimationFrame(raf);
+    document.removeEventListener("pointerdown",skip,true);
+    if((visto||skipped||!complete)&&snd?.pause)try{snd.pause();}catch(_){}
+    o.style.display="none";o.className="ov";o.innerHTML="";
+    if(v){v.style.display="none";v.className="";}
+    $("topS").classList.remove("carta");logoCancel=null;busy=false;
+    if(complete)done();
+  };
+  const skip=ev=>{if(finished||leaving)return;ev.stopPropagation();ev.preventDefault();skipped=true;frame=Math.max(frame,plan.entry+plan.flash+plan.hold);};
+  const step=now=>{
+    if(finished)return;
+    if(deadline===null)deadline=now;
+    if(now+0.5>=deadline){
+      if(frame>=plan.total){cleanup(true);return;}
+      paint(logoPose(plan,frame++));
+      deadline+=ndsFrames(1);if(now-deadline>ndsFrames(2))deadline=now+ndsFrames(1);
+    }
+    raf=requestAnimationFrame(step);
+  };
+  logoCancel=()=>cleanup(false);
+  if(visto)document.addEventListener("pointerdown",skip,true);
+  paint(logoPose(plan,0));raf=requestAnimationFrame(step);
 }
 
-/* contrainterrogatorio */
+// Los controles solo se activan al llegar al final de la declaración.
+let crossPhase="idle",crossReadyTimer=null,crossEpoch=0;
+function setCrossPhase(phase){
+  crossPhase=phase;$("botS").dataset.crossphase=phase;
+  const controls=$("controls");
+  controls.querySelectorAll(".rowA button,.rowB button").forEach(b=>b.disabled=phase!=="ready");
+  const next=$("crossAdvance");if(next)next.disabled=phase!=="writing";
+}
+function resetCrossHUD(){crossEpoch++;clearTimeout(crossReadyTimer);crossReadyTimer=null;setCrossPhase("idle");}
+function crossReady(){return mode==="cross"&&crossPhase==="ready"&&!busy&&!typing&&!typeText.pending&&recordPhase==="closed";}
+function advanceCrossText(){
+  if(mode!=="cross"||busy||recordPhase!=="closed"||crossPhase!=="writing")return;
+  if(typing)typeText.finish();else if(typeText.pending)typeText.pending();
+}
+function finishCrossStatement(epoch){
+  if(epoch!==crossEpoch||mode!=="cross")return;
+  setCrossPhase("entering");
+  crossReadyTimer=setTimeout(()=>{if(epoch===crossEpoch&&mode==="cross")setCrossPhase("ready");},ndsFrames(20));
+}
+function syncTestimonyTag(){
+  const tag=$("tag"),label=mode==="cross"?"Contrainterrogatorio":mode==="dialog"&&X?.tag==="Testimonio"?"Testimonio":"";
+  if(tag.textContent!==label)tag.textContent=label;
+}
 function showStatement(){
   endEvidenceScene();vuelveMusica();
-  mode="cross";
+  resetCrossHUD();mode="cross";setCrossPhase("writing");const epoch=crossEpoch;
   const s=X.list[X.idx];
   const W=X.def.who||"testigo";
   setScene("estrado",W, s.mood||"normal", s.pose);
   $("name").textContent=CHARS[W].name;
   renderControls();
-  canTalk=true; blipWho=W; typeText.vel=velocidadLinea(s);typeText(s.text,"cross",CHARS[W].voice);
+  canTalk=true; blipWho=W; typeText.vel=velocidadLinea(s);typeText(s.text,"cross",CHARS[W].voice,()=>finishCrossStatement(epoch));
 }
 /* interrogatorio directo: la fiscalía pregunta, la defensa puede objetar */
 function showQuestion(){
@@ -772,7 +816,7 @@ function objectQuestion(){
   });
 }
 function move(d){
-  if(busy||recordPhase!=="closed")return;
+  if(!crossReady()){if(d>0)advanceCrossText();return;}
   if(d<0 && X.idx===0) return;
   SFX.ok&&SFX.ok();                        // como en la consola: no se retrocede antes de la primera declaración
   if(d>0 && X.idx===X.list.length-1){
@@ -787,7 +831,7 @@ function move(d){
   showStatement();
 }
 function press(){
-  if(busy||recordPhase!=="closed")return;
+  if(!crossReady())return;
   const s=X.list[X.idx];
   if(X.def.pressOnce){                                   // testimonio donde repetir una pregunta cuesta credibilidad
     X.presionadas=X.presionadas||new Set();
@@ -903,7 +947,7 @@ function recordChange(change,direction="desdeDer"){
 }
 function renderRecord(){
   const items=recItems(), n=items.length, per=8;
-  const canPresent = ["cross","present","invpresent","silpresent"].includes(mode);
+  const canPresent = (mode==="cross"&&crossPhase==="ready")||["present","invpresent","silpresent"].includes(mode);
   REC.sel=Math.max(0,Math.min(REC.sel,n-1)); const it=items[REC.sel]; const page=Math.floor(REC.sel/per), pages=Math.max(1,Math.ceil(n/per));
   const head=`<div id="rhead"><div class="tabs"><button data-t="pruebas" class="${recTab==="pruebas"?"on":""}">Pruebas</button><button data-t="perfiles" class="${recTab==="perfiles"?"on":""}">Perfiles</button></div>${canPresent&&it?`<button class="obj" id="mact">¡Presentar!</button>`:""}</div>`
     +(REC.prompt?`<div id="mprompt">${REC.prompt}</div>`:"");
@@ -967,7 +1011,7 @@ function renderControls(){
   const add=(t,cls,fn,parent)=>{ const b=document.createElement("button"); b.innerHTML=t; if(cls) b.className=cls; b.onclick=()=>{if(recordPhase==="closed"&&!evAcquire)fn();}; (parent||c).appendChild(b); return b; };
   const row=cls=>{ const d=document.createElement("div"); d.className=cls; c.appendChild(d); return d; };
   $("hudlabel").textContent = G.inv ? "Investigación" : (X&&X.tag) ? X.tag : (["defensa","fiscalia","estrado","juez","rayos"].includes(G.pos) ? "Juicio" : "");
-  $("tag").textContent=mode==="cross"?"Contrainterrogatorio":X?.tag==="Testimonio"&&mode==="dialog"?"Testimonio":"";
+  if(mode!=="cross")resetCrossHUD();syncTestimonyTag();
   $("botS").classList.toggle("enInv", !!G.inv); $("hudlabel").classList.toggle("largo", $("hudlabel").textContent.length>14);
   if(mode==="dialog"){
     add('<span class="dlgimg"></span>',"adv",()=>$("box").onclick());
@@ -977,6 +1021,7 @@ function renderControls(){
     const dots=document.createElement("div"); dots.id="dots";
     X.list.forEach((_,i)=>{ const d=document.createElement("div"); d.className="dot"+(i===X.idx?" cur":""); dots.appendChild(d); }); b.appendChild(dots);
     add('<span class="arrowGlyph">▶</span>',"nav next",()=>move(1),b);
+    const adv=add('<span class="arrowGlyph">▶</span>',"crossAdvance",advanceCrossText);adv.id="crossAdvance";adv.setAttribute("aria-label","Continuar declaración");setCrossPhase(crossPhase);
   } else if(mode==="direct"){
     const a=row("rowA"); add("Dejar pasar","hold",letPass,a); add("¡Protestar!","obj",objectQuestion,a);
   } else if(mode==="reason"){
@@ -1341,12 +1386,12 @@ setInterval(()=>{ if(!cur||blink||seqOn) return; blink=1;blinkStart=Date.now();r
 setInterval(()=>{if(cur&&!seqOn&&!cur.pose){const kind=blink?"blink":talk&&typing&&canTalk?"talk":"idle";if((!typing||talk||blink)&&ACTA.getClip(cur.who,kind+":"+cur.mood))renderSprite();}},40);
 
 /* entradas */
-$("box").onclick=()=>{if(recordPhase!=="closed")return;if(mode==="dialog"){ verdict.clear&&$("verdict").style.display==="flex"&&!busy&&verdict.clear(); advance(); } else if(mode==="cross"||mode==="direct"){ if(typing) typeText.finish(); else if(typeText.pending&&!busy) typeText.pending(); } };
+$("box").onclick=()=>{if(recordPhase!=="closed")return;if(mode==="dialog"){ verdict.clear&&$("verdict").style.display==="flex"&&!busy&&verdict.clear(); advance(); } else if(mode==="cross"){advanceCrossText();}else if(mode==="direct"){if(!busy&&typing)typeText.finish();else if(typeText.pending&&!busy)typeText.pending();} };
 $("recBtn").onclick=()=>{ if(busy) return; if(mode==="cross") openRecord("pruebas"); else if(mode==="present") openRecord(X.prompt.tab,X.prompt.prompt); else openRecord(); };
 $("muteBtn").onclick=()=>{ muted=!muted; if(master) master.gain.value=muted?0:.8; musicEls.forEach(m=>m.muted=muted);preparedSFX.forEach(m=>m.muted=muted); $("muteBtn").textContent=muted?"🔇":"🔊"; };
 document.addEventListener("keydown",e=>{
   if(recordPhase!=="closed"){if(e.key==="Escape"&&mode!=="present"&&mode!=="silpresent")closeRecord(()=>{if(mode==="invpresent")invMenu();});return;}
-  if(e.key===" "||e.key==="Enter"){ e.preventDefault(); $("box").onclick(); }
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();if(mode==="cross"&&crossReady())move(1);else $("box").onclick();}
   if(mode==="cross"){ if(e.key==="ArrowLeft") move(-1); if(e.key==="ArrowRight") move(1); }
 });
 $("saveBtn").onclick=()=>{ if($("title").style.display==="none") saveGame(true); };
