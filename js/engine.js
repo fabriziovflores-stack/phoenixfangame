@@ -221,11 +221,6 @@ function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 /* ---------- Pruebas en pantalla ---------- */
 let evBoxId=null,evSideMode="auto",evAcquire=false,evAcquireToken=0;
 function evPic(it){ return EVIMG[it.id]?`<img src="${EVIMG[it.id]}">`:(it.icon||miniFace(it.who)||""); }
-function showEvPanel(it,by){        // panel que baja cuando una prueba entra al expediente
-  const p=$("evpanel"); p.querySelector(".pic").innerHTML=evPic(it); p.querySelector(".nm").textContent=it.name;
-  p.querySelector(".ds").textContent="Tipo: Prueba"+(by?"\nAportada por "+by+".":"")+"\n"+it.desc.split(". ")[0].slice(0,90)+".";
-  p.classList.add("on");duckEvidenceMusic();SFX.ding();
-}
 // Evidencia dirigida por guion. No caduca por número de frases.
 function setEvSide(side){
   if(["auto","left","right"].includes(side))evSideMode=side;
@@ -247,7 +242,7 @@ function showEvBox(id,side,updated=false){
   if(updated)b.classList.add("evUpdated");
   evBoxId=id;b.classList.add("on");return true;
 }
-function hideEvBox(){evBoxId=null;evSideMode="auto";$("evbox").classList.remove("on","evSwap","evWide","evUpdated");}
+function hideEvBox(){evBoxId=null;evSideMode="auto";$("evbox").classList.remove("on","evSwap","evWide","evUpdated","acquiring");}
 function hideEv(){$("evpanel").classList.remove("on");hideEvBox();}
 function resetEvidenceHUD(){evAcquireToken++;evAcquire=false;const p=$("evAcquire");if(p){p.hidden=true;p.className="";p.replaceChildren();}resetEvidenceDuck();}
 function tickEv(l){if(l.evHide===true)endEvidenceScene();setEvSide(l.evSide);}
@@ -260,13 +255,21 @@ function endEvidenceScene(){EV_PEND=null;hideEvBox();}
 function evidenceBoundary(st){if(st.cmd&&st.cmd!=="music"&&st.cmd!=="cine")endEvidenceScene();if(st.evHide)endEvidenceScene();}
 function evBeat(it,by,done){
   if(!EVIDENCE.some(x=>x.id===it.id))EVIDENCE.push(it);
-  hideEvBox();showEvPanel(it,by);evAcquire=true;const token=++evAcquireToken;
+  hideEvBox();showEvBox(it.id,"auto");$("evbox").classList.add("acquiring");
+  duckEvidenceMusic();SFX.ding();evAcquire=true;const token=++evAcquireToken;
   const p=$("evAcquire"),index=EVIDENCE.findIndex(x=>x.id===it.id),start=Math.floor(index/8)*8;
-  p.innerHTML='<div class="acqHead">Expediente · Pruebas</div><div class="acqName">'+esc(it.name)+'</div><div class="acqGrid">'+Array.from({length:8},(_,i)=>{const x=EVIDENCE[start+i];return '<div class="acqCell'+(start+i===index?' new':'')+'">'+(x?recPic(x):'')+'</div>';}).join("")+'</div><button class="acqNext">Continuar ▶</button>';
+  const cells=Array.from({length:8},(_,i)=>{
+    const x=EVIDENCE[start+i];
+    return '<div class="acqCell'+(start+i===index?' new':'')+'">'+(x?recPic(x):'')+'</div>';
+  });
+  p.innerHTML='<div class="acqHead"><span>Expediente</span><span>Pruebas</span></div>'+
+    '<div class="acqGrid">'+cells.join("")+'</div>'+
+    '<div class="acqCount">'+(index+1)+' / '+EVIDENCE.length+'</div>'+
+    '<button type="button" class="adv acqNext" aria-label="Continuar"><span class="dlgimg"></span></button>';
   p.hidden=false;p.className="acqEnter";p.querySelector("button").onclick=()=>advance();
   recordSelection.pruebas=it.id;
   $("name").textContent="";canTalk=false;mode="dialog";renderControls();
-  waiting=()=>{busy=true;$("evpanel").classList.remove("on");p.className="acqExit";gameTime.setTimeout(()=>{if(token!==evAcquireToken)return;resetEvidenceHUD();busy=false;done();},ndsFrames(18));};
+  waiting=()=>{busy=true;hideEvBox();p.className="acqExit";gameTime.setTimeout(()=>{if(token!==evAcquireToken)return;resetEvidenceHUD();busy=false;done();},ndsFrames(18));};
   typeText.vel=T.letra;typeText("«"+it.name+"» se agregó al expediente.","narr","type",()=>{ if(mode==="dialog") $("next").classList.add("on"); });
 }
 function say(l, done){
