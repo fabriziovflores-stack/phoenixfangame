@@ -28,7 +28,6 @@ jobs:
           node tests/interruption-arm9.test.cjs
           node tests/presentation-arm9.test.cjs
           node tests/record-arm9.test.cjs
-          node tests/record-arm9.test.cjs
           node tests/scene-director.test.cjs
           node tests/scene-director-engine.test.cjs
       - name: Install Chromium
