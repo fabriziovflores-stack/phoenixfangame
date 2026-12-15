@@ -1,1 +1,106 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ACTA CERO · Laboratorio de pruebas</title><link rel="stylesheet" href="css/style.css?v=evidenceart1"><style>body{height:auto;min-height:100vh;padding:12px}#ds{--w:min(94vw,560px);margin:auto}#topS{background:linear-gradient(90deg,#694b36 0 12%,#ad9478 12% 88%,#694b36 88%)}.mockdesk{position:absolute;bottom:21%;width:100%;height:15%;background:linear-gradient(#795034 0 18%,#412b20 18% 100%)}.mocktext{position:absolute;bottom:0;width:100%;height:24%;background:#101c31;border:3px solid #bd9750;padding:3cqw;font-size:5cqw}#botS{height:auto;min-height:calc(var(--w)*.55);padding:12px;display:grid;gap:8px;background:#101a30}#botS button{position:static;padding:9px;font:inherit;background:#263b60;color:#ffe4ad;border:2px solid #ac8540;cursor:pointer}#botS h2{font-size:18px}#botS .buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}.hint2{font-size:13px;color:#ccc}#evbox{z-index:8}</style><div id="ds"><div class="screen" id="topS"><div class="mockdesk"></div><div class="mocktext">Justo Valdivia<br>Esta prueba merece nuestra atención.</div><div id="evpanel"><div class="pic"></div><div class="tx"><div class="nm"></div><div class="ds"></div></div></div><div id="evbox" class="R"></div></div><div class="screen" id="botS"><h2>Laboratorio · Evidencias</h2><div class="buttons"><button id="square">Prueba cuadrada</button><button id="wide">Fotografía</button><button id="update">Actualizar prueba</button><button id="side">Cambiar esquina</button><button id="acquire">Obtener prueba</button><button id="hide">Ocultar</button></div><p class="hint2">Vista aislada de los estilos del juego. Las ilustraciones y el fondo son de prueba.</p></div></div><script>const b=document.getElementById('evbox'),p=document.getElementById('evpanel');let wide=false,left=false,updated=false;const art=()=>wide?'<svg viewBox="0 0 80 44" width="100%" height="100%"><rect width="80" height="44" fill="#9cb8c6"/><path d="M0 44V25L25 9 45 32 60 15 80 35V44" fill="#465f70"/><circle cx="64" cy="10" r="5" fill="#f7dc9a"/></svg>':'<svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M9 3H25L32 10V37H9Z" fill="#efe3ba" stroke="#625444" stroke-width="2"/><path d="M14 16H27M14 21H27M14 26H24" stroke="#6e6a61" stroke-width="2"/></svg>';function show(){p.classList.remove('on');b.className=(left?'L':'R')+(wide?' evWide':'')+(updated?' evUpdated':'');b.innerHTML='<div class="evVisual">'+art()+'</div><div class="evName">'+(wide?'Fotografía':'Informe policial')+'</div>';void b.offsetWidth;b.classList.add('on','evSwap')}document.getElementById('square').onclick=()=>{wide=false;updated=false;show()};document.getElementById('wide').onclick=()=>{wide=true;updated=false;show()};document.getElementById('update').onclick=()=>{updated=!updated;show()};document.getElementById('side').onclick=()=>{left=!left;show()};document.getElementById('hide').onclick=()=>{b.classList.remove('on');p.classList.remove('on')};document.getElementById('acquire').onclick=()=>{b.classList.remove('on');wide=false;p.querySelector('.pic').innerHTML=art();p.querySelector('.nm').textContent='Informe policial';p.querySelector('.ds').textContent='Nueva prueba añadida al expediente.';p.classList.add('on')};show();</script></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACTA CERO · Prueba dentro del juicio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=evidenceart1">
+</head>
+<body>
+<div id="ds">
+  <div class="screen" id="topS">
+    <div id="stage" class="pos-negro">
+      <canvas id="bg" width="256" height="192"></canvas>
+      <div id="sprite"><canvas id="spr" width="256" height="192"></canvas></div>
+      <canvas id="desk" width="256" height="192"></canvas>
+      <div id="cap"></div>
+      <div id="dim"></div>
+      <div id="tag"></div>
+      <div id="flash"></div>
+      <div class="ov" id="bubble"></div>
+      <div class="ov" id="tcard"></div>
+      <div class="ov" id="loc"><div></div></div>
+      <div class="ov" id="verdict"></div>
+      <div class="ov" id="gavel"></div>
+      <div id="mira"></div>
+      <div id="verPrueba"></div>
+    </div>
+    <div id="health"></div>
+    <div id="evpanel"><div class="pic"></div><div class="tx"><div class="nm"></div><div class="ds"></div></div></div>
+    <div id="evbox" class="R"></div>
+    <div id="box"><div id="name"></div><div id="text"></div><div id="next">▼</div></div>
+  </div>
+  <div class="screen" id="botS">
+    <div id="bar"><div id="hudlabel"></div><div id="barR"><button id="muteBtn" title="Sonido">🔊</button><button id="saveBtn" title="Guardar">💾</button><button id="recBtn" aria-label="Expediente" title="Expediente"></button></div></div>
+    <div id="toast"></div>
+    <div id="controls"></div>
+    <div id="modal"><div id="mbox"></div></div>
+    <div id="evAcquire" hidden></div>
+  </div>
+  <div id="title">
+    <h1><small id="casoSub">CASO 1 · LA SIRENA DEL PUERTO</small>ACTA CERO</h1>
+    <div id="casoSel"></div>
+    <p id="casoIntro">Valparaíso. Un defensor en su primer juicio. Y un cuadro de casi dos metros que habría salido por una ventana de sesenta centímetros.</p>
+    <button class="gold" id="contBtn" style="display:none">▶ Continuar partida</button>
+    <button class="gold" id="startBtn">▶ Nueva partida</button>
+    <button id="musBtn">🎵 Mi música</button>
+    <div id="musPanel"></div>
+    <div class="hint">Activa el sonido · toca la pantalla de abajo para avanzar</div>
+  </div>
+</div>
+<script src="js/acta/core.js?v=223"></script>
+<script src="js/acta/frame-clock.js?v=clock032"></script>
+<script src="js/acta/nds-script.js?v=arm9present1"></script>
+<script src="js/acta/nds-flow.js?v=arm9record2"></script>
+<script src="js/acta/presentation-clock.js?v=clock034"></script>
+<script src="js/acta/scene-director.js?v=director1"></script>
+<script src="js/acta/animation.js?v=anim1"></script>
+<script src="js/casos.js?v=223"></script>
+<script src="casos/caso1.js?v=evscope1"></script>
+<script src="casos/caso2.js?v=evscope1"></script>
+<script src="casos/caso3.js?v=evscope1"></script>
+<script src="js/audio.js?v=clock032"></script>
+<script src="js/sprites.js?v=223"></script>
+<script src="assets/hd/atlas.js?v=223"></script>
+<script src="assets/cerca/atlas.js?v=223"></script>
+<script src="assets/juicio/atlas.js?v=223"></script>
+<script src="assets/personajes/atlas.js?v=223"></script>
+<script src="js/assets.js?v=223"></script>
+<script src="js/acta/clips.js?v=justosweat1"></script><script src="js/acta/justo-nds.js?v=pointv4"></script>
+<script src="js/engine.js?v=evidenceart1"></script>
+<script src="js/investigacion.js?v=clock03"></script>
+<script src="js/musica.js?v=ritmo2"></script>
+<script>
+/* Prueba independiente: mismo motor, mismo HUD y mismos recursos del juego.
+   No ejecutamos run() ni guardamos el progreso del caso. */
+(function(){
+ const title = $("title");
+ $("casoSel").style.display="none";
+ $("contBtn").style.display="none";
+ $("musBtn").style.display="none";
+ $("musPanel").style.display="none";
+ $("saveBtn").style.display="none";
+ $("casoSub").textContent="CAÍDA FINAL · PRUEBA DE INTERFAZ";
+ $("casoIntro").textContent="Prueba la aparición, incorporación y actualización de las evidencias dentro del juicio real.";
+ $("startBtn").textContent="▶ Iniciar prueba";
+ const lines=[
+   {who:"ines",text:"Su Señoría, revisemos las pruebas incorporadas al expediente.",show:"credencial",evSide:"right"},
+   {who:"fallas",text:"La fiscalía aporta el informe de autopsia.",evidence:"autopsia",evHide:true},
+   {who:"ines",text:"Ya podemos examinar el informe.",show:"autopsia",evSide:"right"},
+   {who:"fallas",text:"El informe tiene una observación adicional.",read:["autopsia","Informe actualizado durante la prueba."],evSide:"left"},
+   {who:"jueza",text:"Incorporemos ahora la fotografía de la escena.",evidence:"escena",evHide:true},
+   {who:"ines",text:"Esta es la fotografía aportada al expediente.",show:"escena",evSide:"right"},
+   {who:"fallas",text:"La misma prueba debe permanecer visible al cambiar la cámara.",evSide:"auto"},
+   {who:"ines",text:"Prueba terminada. Pulse continuar para repetirla.",evHide:true}
+ ];
+ function begin(){
+   useCase("caso1");resetGame();
+   title.style.display="none";
+   play(lines,begin);
+ }
+ $("startBtn").onclick=()=>prepararInicio(begin);
+})();
+</script>
+</body>
+</html>
