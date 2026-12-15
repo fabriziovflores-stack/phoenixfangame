@@ -116,7 +116,8 @@ try{
    await page.locator("#controls button.hold").click();await until(()=>mode==="cross");await ready();
    assert.equal(await page.evaluate(()=>X.list[X.idx].id),"c2");
    const fades=await page.evaluate(()=>ACTA.avTrace.read().filter(e=>e.event.startsWith("cross fade")));
-   const last=fades.slice(-4);assert.deepEqual(last.map(e=>e.event),["cross fade out","cross fade swap","cross fade in start","cross fade in complete"]);assert.equal(last[1].tick-last[0].tick,16);assert.equal(last[2].tick-last[1].tick,8);assert.equal(last[3].tick-last[2].tick,16);
+   const last=fades.slice(-5);assert.deepEqual(last.map(e=>e.event),["cross fade out","cross fade black","cross fade swap","cross fade in start","cross fade in complete"]);assert.equal(last[1].tick-last[0].tick,16);assert.equal(last[2].tick-last[1].tick,7);assert.equal(last[4].tick-last[3].tick,16);
+   const readyEvents=await page.evaluate(()=>ACTA.avTrace.read().filter(e=>e.event==="cross return ready"));assert.equal(readyEvents.at(-1).tick-last[4].tick,15);
    await page.screenshot({path:out+"/minijuicio-cross.png",fullPage:true});
    await present("autopsia");
    await until(()=>!playingScene,180);
