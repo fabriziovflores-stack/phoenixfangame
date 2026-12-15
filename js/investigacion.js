@@ -136,7 +136,7 @@ $("stage").addEventListener("click", ev=>{
   if(mode!=="invexam" || busy) return;
   const r=$("stage").getBoundingClientRect(), x=(ev.clientX-r.left)/r.width*256, y=(ev.clientY-r.top)/r.height*192;
   const m=$("mira"); m.style.left=(x/256*100)+"%"; m.style.top=(y/192*100)+"%"; m.style.display="block";
-  busy=true; setTimeout(()=>{ m.style.display="none"; busy=false; invTap(x,y); },260);
+  busy=true; gameTime.setTimeout(()=>{ m.style.display="none"; busy=false; invTap(x,y); },260);
 });
 /* Hablar */
 function invTalk(){
