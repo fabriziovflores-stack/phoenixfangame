@@ -64,7 +64,20 @@ function vidaVisible(){const fuera=G.pos==="negro"||((G.inv||$("stage").classLis
   if(fuera){if(before==="in"){h.style.visibility="";h.classList.add("hudLifeOut");}else h.style.visibility="hidden";}
   else{h.style.visibility="";void h.offsetWidth;h.classList.add("entra");}}   // la vida entra deslizándose desde la derecha
 function anim(name){
-  const clip=cur&&ACTA.getClip(cur.who,"action:"+name);if(clip&&Number.isFinite(clip.loops)){if(name==="slam")muestraEvPend();playActaClip(cur.who,clip);return;}
+  const clip=cur&&ACTA.getClip(cur.who,"action:"+name);
+  if(name==="slam"&&cur?.who==="ines"&&ritmoNDS&&clip&&Number.isFinite(clip.loops)){
+    const actor=cur,epoch=textEpoch,sp=$("sprite");
+    sp.classList.remove("slam","jump","jumpL","tremble");
+    marcaRitmo("golpe");
+    let impacted=false;
+    playActaClip(cur.who,clip,(frame)=>{
+      if(frame.event!=="slamImpact"||impacted||cur!==actor||epoch!==textEpoch)return;
+      impacted=true;marcaRitmo("impacto");SFX.slam();shake();muestraEvPend();
+      if(MUS_TRAS_GOLPE){clearTimeout(musGolpeTimer);musGolpeTimer=setTimeout(()=>{if(cur===actor&&epoch===textEpoch)sueltaMusica();},Math.max(0,GOLPE_MUS_MS-ndsFrames(8)));}
+    });
+    return;
+  }
+  if(clip&&Number.isFinite(clip.loops)&&!(name==="slam"&&cur?.who==="ines"&&!ritmoNDS)){if(name==="slam")muestraEvPend();playActaClip(cur.who,clip);return;}
   const sp=$("sprite"), st=$("stage");
   sp.classList.remove("slam","jump","jumpL","tremble"); void sp.offsetWidth;
   if(name==="slam"){marcaRitmo("golpe");sp.classList.add("slam");
@@ -289,13 +302,13 @@ function say(l, done){
     if(tras){                                               // ritmo de la DS tras ¡Protesto!: pose quieta → ¡golpe! + prueba en la esquina → sube el cuadro → habla
       $("text").textContent=""; busy=true;
       setTimeout(()=>{ if(lineEpoch!==textEpoch)return;if(golpeTarde)anim("slam");else muestraEvPend();
-        if(slamNDS&&golpeTarde)setTimeout(()=>{if(lineEpoch!==textEpoch)return;CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");busy=false;start();},NDS_SLAM_MS);
+        if(slamNDS&&golpeTarde){CAJA_ESPERA=true;$("box").style.visibility="hidden";const showAfterSlam=()=>{if(lineEpoch!==textEpoch)return;if(seqOn){setTimeout(showAfterSlam,16);return;}CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");busy=false;start();};setTimeout(showAfterSlam,NDS_SLAM_MS);}
         else setTimeout(()=>{if(lineEpoch!==textEpoch)return; CAJA_ESPERA=false; $("box").style.visibility="";marcaRitmo("cuadro visible"); subeCuadro(); setTimeout(()=>{if(lineEpoch!==textEpoch)return;busy=false;start();},220); }, golpeTarde?T.trasGolpe:0);
       }, Math.max(T.trasBurbuja, anima));
       return; }
     const camara = pos!==prevPos && prevPos!=="negro" && ["defensa","fiscalia","estrado","juez"].includes(pos);
     const espera=Math.max(entra?ENTRADA_MS+T.trasAparecer:0, anima, slamNDS?NDS_SLAM_MS:l.anim?T.anim:0, camara?(go.panComplete?0:ritmoNDS&&go.panned?ndsFrames(30)/2:T.camara):0, reveal?T.revelacion:0)+(l.wait||0);
-    if(espera>0){ $("text").textContent="";busy=true;setTimeout(()=>{if(lineEpoch!==textEpoch)return;if(slamNDS){CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");}busy=false;start();},espera); } else start();
+    if(espera>0){ $("text").textContent="";busy=true;const showAfterWait=()=>{if(lineEpoch!==textEpoch)return;if(slamNDS&&seqOn){setTimeout(showAfterWait,16);return;}if(slamNDS){CAJA_ESPERA=false;$("box").style.visibility="";marcaRitmo("cuadro visible");}busy=false;start();};setTimeout(showAfterWait,espera); } else start();
   };
   const R=REACT[l.who], rk=R && (l.pose && R["pose:"+l.pose] ? "pose:"+l.pose : (R[l.mood||"normal"] ? (l.mood||"normal") : null));
   if(rk && !(plainText(l.text).startsWith("(") && l.who==="ines")){
@@ -1448,7 +1461,7 @@ function playSeq(who,frames,ms){
   stopSeq();if(!frames.length){renderSprite();return;}
   playActaClip(who,ACTA.normalizeClip({frames,frameDuration:ms}));
 }
-function playActaClip(who,clip){
+function playActaClip(who,clip,onFrame){
   stopSeq();let index=0,cycle=0,shownAt=null,missAt=null;
   seqOn=true;seqUntil=Date.now()+clip.length*clip.loops;
   const draw=()=>{
@@ -1464,6 +1477,7 @@ function playActaClip(who,clip){
       if(now-missAt<500){seqUntil=Math.max(seqUntil,now+next.duration);return;}
       console.warn("ACTA: fotograma no disponible",who,next.key||next.src);
     }else if(next.sound&&typeof SFX[next.sound]==="function")SFX[next.sound]();
+    if(onFrame)onFrame(next);
     shownAt=now;missAt=null;
     if(Number.isFinite(clip.loops))seqUntil=now+clip.frames.slice(index).reduce((n,x)=>n+x.duration,0)+(clip.loops-cycle-1)*clip.length;
   };
