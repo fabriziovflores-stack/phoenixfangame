@@ -53,6 +53,76 @@ try{
    results.push({scene,ok:false,error:String(e),errors,missing});
   }finally{await page.close();}
  }
+ // Full mini trial: actual browser controls, real case, wrong and correct choices,
+ // pressure, hidden statement, tutorial warning, penalty and successful contradiction.
+ {
+  const page=await browser.newPage({viewport:{width:1000,height:960}}),errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:25000});
+  async function until(predicate,limit=100){
+   for(let i=0;i<limit;i++){
+    await wait(()=>!busy&&recordPhase==="closed"&&!evAcquire&&(mode==="dialog"||mode==="choice"||mode==="cross"||mode==="gameover"||!playingScene));
+    if(await page.evaluate(predicate))return;
+    const m=await page.evaluate(()=>mode);
+    if(m!=="dialog")throw Error("Unexpected mode "+m);
+    await page.locator("#controls button.adv").click();
+   }
+   throw Error("Dialogue limit");
+  }
+  async function ready(){
+   for(let i=0;i<30;i++){
+    await wait(()=>mode==="cross"&&!busy&&recordPhase==="closed");
+    if(await page.evaluate(()=>crossReady()))return;
+    if(await page.evaluate(()=>crossPhase==="writing"))await page.locator("#crossAdvance").click();
+    else await wait(()=>crossReady()||crossPhase==="writing");
+   }
+   throw Error("Statement not ready");
+  }
+  async function present(id){
+   await page.locator("#controls button").filter({hasText:"Presentar"}).click();
+   await wait(()=>recordPhase==="open");
+   const index=await page.evaluate(id=>EVIDENCE.findIndex(e=>e.id===id),id);
+   assert.ok(index>=0);
+   for(let i=0;i<20;i++){
+    if(await page.locator('.rcell[data-i="'+index+'"]').count())break;
+    await page.locator('.rarrow[data-d="1"]').click();
+   }
+   await page.locator('.rcell[data-i="'+index+'"]').click();
+   await page.locator("#mact").click();
+   await wait(()=>recordPhase==="closed");
+  }
+  try{
+   await page.goto(base+"/prueba-escenas.html?escena=minijuicio",{waitUntil:"load"});
+   assert.equal(await page.locator("#scenePick").inputValue(),"minijuicio");
+   await page.locator("#scenePlay").click();
+   await wait(()=>playingScene);
+   await until(()=>mode==="choice");
+   await page.locator("#controls button.opt").nth(0).click();
+   await until(()=>mode==="choice");
+   await page.locator("#controls button.opt").nth(2).click();
+   await until(()=>mode==="cross");
+   await ready();
+   // First invalid presentation is free; second costs credibility.
+   const health=await page.evaluate(()=>G.health);
+   await present("autopsia");await until(()=>mode==="cross");await ready();
+   assert.equal(await page.evaluate(()=>G.health),health);
+   await present("autopsia");await until(()=>mode==="cross");await ready();
+   assert.equal(await page.evaluate(()=>G.health),health-1);
+   // Navigate to the third statement and press to reveal c2.
+   for(let i=0;i<2;i++){await page.locator("#controls button.nav.next").click();await ready();}
+   assert.equal(await page.evaluate(()=>X.list[X.idx].id),"c");
+   await page.locator("#controls button.hold").click();await until(()=>mode==="cross");await ready();
+   assert.equal(await page.evaluate(()=>X.list[X.idx].id),"c2");
+   await page.screenshot({path:out+"/minijuicio-cross.png",fullPage:true});
+   await present("autopsia");
+   await until(()=>!playingScene,180);
+   assert.match(await page.locator("#sceneStatus").textContent(),/Minijuicio completado/);
+   assert.equal(await page.evaluate(()=>SCRIPT===CASOS.caso1.SCRIPT),true);
+   const data=await page.evaluate(()=>({strikes:ACTA.avTrace.read().filter(e=>e.event==="nds instruction"&&e.opcode===6).length,finished:!playingScene}));
+   assert.equal(data.strikes,6);assert.equal(errors.length,0,errors.join("; "));
+   results.push({scene:"minijuicio",ok:true,...data,errors});
+  }catch(e){await page.screenshot({path:out+"/minijuicio-failure.png",fullPage:true}).catch(()=>{});results.push({scene:"minijuicio",ok:false,error:String(e),errors});}finally{await page.close();}
+ }
  // Playable opening scene: use the real case script and player-facing selector.
  {
   const page=await browser.newPage({viewport:{width:1000,height:960}}),errors=[];
