@@ -65,7 +65,7 @@ function createFlow(parsed,host={}){
   const r=sections[state.section].rows[state.index++];
   try{
    if(!r)throw Error("Fin sin delimitador");
-   host.trace?.({section:state.section,offset:r.offset,op:r.op});
+   host.trace?.({section:state.section,offset:r.offset,op:r.op});if(state.status!=="running")return false;
    if(r.glyph!==undefined){if(typeof host.glyph!=="function")throw Error("Falta adaptador glifo");host.glyph(r.glyph);return true;}
    const a=r.args;
    switch(r.op){
