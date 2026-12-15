@@ -1244,13 +1244,13 @@ let recordPhase="closed",recordSelection={pruebas:null,perfiles:null},recordOwne
 const recordProcess=ACTA.ndsFlow.createRecordSession(gameTime,p=>{recordPhase=p;$("modal").dataset.phase=p;marcaRitmo("record "+p);});
 function recordIndex(){return Math.max(0,recItems().findIndex(x=>x.id===recordSelection[recTab]));}
 function rememberRecord(){const it=recItems()[REC.sel];if(it)recordSelection[recTab]=it.id;}
-function recordCurrent(){return !!recordOwner&&recordOwner.game===G&&recordOwner.mode===mode&&recordOwner.cross===X&&recordOwner.pc===pc;}
+function recordCurrent(){return !!recordOwner&&recordOwner.game===G&&recordOwner.mode===mode&&recordOwner.cross===X&&recordOwner.pc===pc&&(mode!=="cross"||recordOwner.statement===X?.list?.[X.idx]);}
 function recordUsable(){return recordPhase==="open"&&recordCurrent()&&$("verPrueba").style.display!=="flex";}
 function recordCanPresent(){return recordCurrent()&&recordOwner.canPresent;}
 function resetRecordHUD(){recordProcess.reset();recordOwner=null;REC={};recTab="pruebas";recordSelection={pruebas:null,perfiles:null};const m=$("modal");m.classList.remove("recordEnter","recordExit");$("mbox").classList.remove("recFromLeft","recFromRight","recPage");m.style.display="none";$("verPrueba").style.display="none";}
 function openRecord(tab,prompt){
  if(busy||evAcquire||recordPhase!=="closed")return;
- const owner={game:G,mode,cross:X,pc,canPresent:(mode==="cross"&&crossReady())||["present","invpresent","silpresent"].includes(mode)};
+ const owner={game:G,mode,cross:X,pc,statement:mode==="cross"?X?.list?.[X.idx]:null,canPresent:(mode==="cross"&&crossReady())||["present","invpresent","silpresent"].includes(mode)};
  recordProcess.open(owner,()=>{
   recordOwner=owner;typeText.pause?.();recTab=["pruebas","perfiles"].includes(tab)?tab:recTab;REC={prompt,sel:recordIndex(),view:"grid",anim:""};
   SFX.ok&&SFX.ok();const m=$("modal");$("mbox").classList.remove("recFromLeft","recFromRight","recPage");renderRecord();m.style.display="flex";m.classList.remove("recordExit","recordEnter");void m.offsetWidth;m.classList.add("recordEnter");
@@ -1312,6 +1312,23 @@ function renderRecord(){
   const q=$("mquit"); if(q)q.onclick=()=>closeRecord(()=>play([{who:"ines",mood:"sweat",text:"(Mejor vuelvo cuando tenga cómo hacerlo hablar.)"}],invMenu),true);
   const a=$("mact");if(a)a.onclick=()=>recordConfirm();
 }
+// Horizontal swipe is an ACTA touch adapter. ARM9 tracks an 8-unit
+// accumulated drag before changing selection; the CSS grid stays our own.
+let recordDrag=null,recordSwallowClick=false;
+$("modal").addEventListener("pointerdown",e=>{
+ recordDrag=null;recordSwallowClick=false;
+ if(!recordUsable()||REC.view!=="grid"||!e.target.closest(".rcells"))return;
+ recordDrag={x:e.clientX,y:e.clientY,id:e.pointerId,serial:recordProcess.stats().serial};
+});
+$("modal").addEventListener("pointerup",e=>{
+ const d=recordDrag;recordDrag=null;
+ if(!d||d.id!==e.pointerId||!recordUsable()||d.serial!==recordProcess.stats().serial)return;
+ const dx=e.clientX-d.x,dy=e.clientY-d.y,threshold=$("modal").getBoundingClientRect().width*8/256;
+ if(Math.abs(dx)<=threshold||Math.abs(dx)<=Math.abs(dy))return;
+ recordSwallowClick=true;recordMove(dx<0?"right":"left");
+});
+$("modal").addEventListener("pointercancel",()=>{recordDrag=null;});
+$("modal").addEventListener("click",e=>{if(recordSwallowClick){recordSwallowClick=false;e.preventDefault();e.stopImmediatePropagation();}},true);
 /* ver una prueba en grande en la pantalla de arriba (tocar para cerrar) */
 function senalar(){}
 $("stage").addEventListener("click", ev=>{
