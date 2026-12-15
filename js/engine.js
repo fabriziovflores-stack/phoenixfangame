@@ -488,13 +488,13 @@ function showBubble(kind, then, who, solo,pressure=false){
    if(ritmoNDS&&pressure&&kind==="momento")flash();
    shake(2,650);bx.style.visibility="hidden";CAJA_ESPERA=true;
   },
-  hide:()=>{b.style.display="none";marcaRitmo("burbuja oculta");if(!solo)TRAS_BURBUJA=true;},
+  hide:()=>{b.style.display="none";marcaRitmo("burbuja oculta");if(!solo)TRAS_BURBUJA=true;else if(!ritmoNDS){CAJA_ESPERA=false;bx.style.visibility="";subeCuadro();}},
   cancel:()=>{b.style.display="none";}
  });
  interruptionController=controller;
  controller.start(kind,()=>{if(interruptionController!==controller)return;interruptionController=null;
   const finish=()=>{busy=false;then();};
-  if(solo){CAJA_ESPERA=false;bx.style.visibility="";if(ritmoNDS)subeCuadro(finish);else{subeCuadro();finish();}}
+  if(solo&&ritmoNDS){CAJA_ESPERA=false;bx.style.visibility="";subeCuadro(finish);}
   else finish();
  },{pressure:ritmoNDS&&pressure&&kind==="momento",legacy:!ritmoNDS});
 }
@@ -640,7 +640,7 @@ const sceneDirector=ACTA.createSceneDirector(gameTime,{
  camera:{validate(n){directorPos(n);directorWho(n);},run(n,ctx,done){const who=directorWho(n),actor=who?{who,mood:n.mood||"normal",pose:n.pose||""}:null;swipe(n.pos,actor,()=>{if(!ctx.live())return;setScene(n.pos,who,n.mood,n.pose,true);done();});}},
  animate:{validate(n){if(typeof n.name!=="string"||!n.name)throw Error("Animación inválida");if(n.who!==undefined)directorWho(n);},run(n,ctx,done){if(n.who!==undefined&&cur?.who!==directorWho(n))return done(Error("El personaje de la animación no está en escena"));anim(n.name);done();}},
  waitAnimation:{run(n,ctx,done){const deadline=ctx.frame()+(n.timeoutFrames??600);const poll=()=>{if(!seqOn)return done();if(ctx.frame()>=deadline)return done(Error("Animación agotó el tiempo"));ctx.afterFrames(1,poll);};poll();},validate(n){if(n.timeoutFrames!==undefined&&(!Number.isInteger(n.timeoutFrames)||n.timeoutFrames<1))throw Error("Tiempo inválido");}},
- objection:{validate(n){directorWho(n);if(typeof n.kind!=="string"||!n.kind)throw Error("Objeción inválida");},run(n,ctx,done){showBubble(n.kind,()=>{if(!ctx.live())return;busy=true;mode="loc";done();},directorWho(n),true);}},
+ objection:{validate(n){directorWho(n);if(typeof n.kind!=="string"||!n.kind)throw Error("Objeción inválida");},run(n,ctx,done){showBubble(n.kind,()=>{if(!ctx.live())return;busy=true;mode="loc";done();},directorWho(n),true);ctx.defer(status=>{if(status!=="completed")cancelInterruption();});}},
  dialogue:{validate(n){if(!n.line||typeof n.line.text!=="string"||n.line.cmd)throw Error("Diálogo inválido");directorWho(n.line);},run(n,ctx,done){const line={...n.line,who:directorWho(n.line)};say(line,()=>{if(!ctx.live())return;busy=true;mode="loc";done();});}},
  evidence:{validate(n){if(typeof n.id!=="string"||!n.id)throw Error("Prueba inválida");},run(n,ctx,done){if(!showEvBox(n.id,n.side))return done(Error("Prueba no disponible: "+n.id));done();}},
  gavelOpen:{run(n,ctx,done){const o=$("gavel");o.style.display="flex";o.innerHTML=GAVEL_SVG;$("name").textContent="";$("text").textContent="";ctx.defer(()=>{o.style.display="none";});done();}}
