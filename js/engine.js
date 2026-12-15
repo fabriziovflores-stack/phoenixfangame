@@ -232,13 +232,22 @@ function setEvSide(side){
   const left=evSideMode==="left"||(evSideMode==="auto"&&G.pos==="fiscalia"),b=$("evbox");
   b.classList.toggle("L",left);b.classList.toggle("R",!left);
 }
-function showEvBox(id,side){
+function showEvBox(id,side,updated=false){
   const it=EVIDENCE.find(x=>x.id===id)||PROFILES.find(x=>x.id===id);if(!it)return false;
   const b=$("evbox");setEvSide(side);
-  if(evBoxId!==id){b.innerHTML=evPic(it);b.classList.remove("evSwap");void b.offsetWidth;b.classList.add("evSwap");}
+  if(evBoxId!==id){
+    b.classList.remove("evWide","evUpdated","evSwap");
+    const visual=document.createElement("div");visual.className="evVisual";visual.innerHTML=evPic(it);
+    const label=document.createElement("div");label.className="evName";label.textContent=it.name||"";
+    b.replaceChildren(visual,label);
+    const img=visual.querySelector("img");
+    if(img){const size=()=>{if(b.contains(img))b.classList.toggle("evWide",img.naturalWidth>img.naturalHeight*1.25);};img.addEventListener("load",size,{once:true});if(img.complete)size();}
+    void b.offsetWidth;b.classList.add("evSwap");
+  }
+  if(updated)b.classList.add("evUpdated");
   evBoxId=id;b.classList.add("on");return true;
 }
-function hideEvBox(){evBoxId=null;evSideMode="auto";$("evbox").classList.remove("on","evSwap");}
+function hideEvBox(){evBoxId=null;evSideMode="auto";$("evbox").classList.remove("on","evSwap","evWide","evUpdated");}
 function hideEv(){$("evpanel").classList.remove("on");hideEvBox();}
 function resetEvidenceHUD(){evAcquireToken++;evAcquire=false;const p=$("evAcquire");if(p){p.hidden=true;p.className="";p.replaceChildren();}resetEvidenceDuck();}
 function tickEv(l){if(l.evHide===true)endEvidenceScene();setEvSide(l.evSide);}
@@ -307,7 +316,7 @@ function say(l, done){
     if(l.damage) takeDamage();
     if(l.confetti) confetti();
     if(l.sfx && SFX[l.sfx]) SFX[l.sfx]();                   // sonido puntual: sfx:"badum", etc.
-    if(l.read){ G.notes[l.read[0]]=l.read[1]; SFX.realize(); showEvBox(l.read[0],l.evSide); }
+    if(l.read){ G.notes[l.read[0]]=l.read[1]; SFX.realize(); showEvBox(l.read[0],l.evSide,true); }
     if(l.desc) G.notes["desc:"+l.desc[0]]=l.desc[1];          // cambia el texto de la ficha (ej. la foto ya leída)
     if(l.show){showEvBox(l.show,l.evSide);EV_PEND=null;}                          // muestra una prueba que ya está en el expediente
     if(l.flag) [].concat(l.flag).forEach(f=>G.flags[f]=1);                       // marca: algo ya pasó
