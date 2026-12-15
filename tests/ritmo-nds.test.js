@@ -6,11 +6,11 @@ const cfg=slice("const NDS_HZ=","let G={},");
 const say=slice("function say(","/* Barrido rápido");
 const run=new Function("reference","hasBubble",`
 let now=0,events=[],jobs=[],order=0;
-const location={search:reference?"?ritmo=nds":""},performance={now:()=>now},setTimeout=(f,ms)=>jobs.push({f,t:now+ms,order:order++});
+const location={search:reference?"?ritmo=nds":"?ritmo=actual"},performance={now:()=>now},setTimeout=(f,ms)=>jobs.push({f,t:now+ms,order:order++});
 const el={style:{},classList:{toggle(){},remove(){},contains(){return false;},add(){}}},$=()=>el;
 let G={pos:"defensa",notes:{},flags:{},met:{}},X=null,cur={who:"ines"},TRAS_BURBUJA=false,CAJA_ESPERA=false,MUS_TRAS_GOLPE=null,seqUntil=0,mode="",waiting=null,busy=false,canTalk=false,blipWho=null;
 const PAN_MS=260,PAN_POS={defensa:0,estrado:1,fiscalia:2},CHARS={ines:{name:"Justo",pos:"defensa",voice:700}},vistos=new Set(["ines"]),REACT={},EVIDENCE=[],EVX={},PROFILES=[],CMD={},SFX={};
-const Date={now:()=>now};
+const Date={now:()=>now};let seqOn=false,tTimer=null;const clearTimeout=()=>{},clearInterval=()=>{},setTalk=()=>{};let typing=false;
 const setScene=()=>{},sueltaMusica=()=>{},music=()=>{},musicaAuto=()=>{},tickEv=()=>{},muestraEvPend=()=>{},showEvBox=()=>{},renderControls=()=>{},subeCuadro=()=>{},plainText=s=>s;
 function typeText(){events.push(["text",now]);}function anim(n){events.push(["slam",now]);}
 function showBubble(k,n){setTimeout(n,1070);}

@@ -7,9 +7,16 @@ const MAXH=5;
 /* A/B opcional. script-0.bin: person(2,7,8), wait(70), hidetextbox(0) x15.
    Espera desde la selección de animación, no medición del impacto acústico. */
 const NDS_HZ=59.8261, NDS_SLAM_MS=70*1000/NDS_HZ, NDS_LETTER_MS=3*1000/NDS_HZ;
-let ritmoNDS=/(?:^|[?&])ritmo=nds(?:&|$)/.test(location.search),ritmoTrace=null;
+let ritmoNDS=!/(?:^|[?&])ritmo=actual(?:&|$)/.test(location.search),ritmoTrace=null;
 function marcaRitmo(evento){if(ritmoTrace)ritmoTrace.push({evento,ms:Math.round(performance.now())});}
 function esperaGolpeNDS(l){return ritmoNDS&&l.who==="ines"&&l.anim==="slam";}
+const ndsFrames=n=>Math.max(0,n)*1000/NDS_HZ;
+function velocidadLinea(l){return typeof l.speed==="number"&&l.speed>0?l.speed:({rapido:T.rapido,nervioso:T.nervioso,drama:T.drama}[l.speed]||T.letra);}
+let textEpoch=0,mouthTimer=null;
+function cancelarTexto(){
+  textEpoch++;clearTimeout(tTimer);clearInterval(mouthTimer);mouthTimer=null;
+  typing=false;typeText.pending=null;typeText.finish=()=>{};setTalk(0);
+}
 const ENTRADA_MS=300;     // fundido cuando aparece un personaje nuevo en el mismo lugar
 const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspensivos:450, pausa:450,
   trasAparecer:120,       // empieza a hablar después de aparecer
@@ -22,7 +29,7 @@ const T={ letra:35, rapido:20, nervioso:50, drama:75, coma:100, punto:180, suspe
   trasGolpe:500 };        // tras el golpe en la mesa que sigue a la burbuja: la prueba aparece en la esquina y recién sube el cuadro             // tarjeta de cambio de día
 let G={}, pc=0, checkpoint=0, mode="idle", waiting=null, typing=false, tTimer=null, X=null, busy=false;
 
-function resetGame(){ hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
+function resetGame(){ cancelarTexto();stopSeq();clearTimeout(EV_PEND_T);EV_PEND=null;CAJA_ESPERA=false;TRAS_BURBUJA=false;MUS_TRAS_GOLPE=null;clearTimeout(musGolpeTimer);waiting=null;X=null;busy=false;mode="idle";hideEv(); EVIDENCE.splice(EV0); G={notes:{}, health:MAXH, nocap:false, pos:"negro", flags:{}, met:{}, inv:null}; pc=0; checkpoint=0; vistos.clear(); drawHealth(); }
 function drawHealth(hit){
   $("health").innerHTML=Array.from({length:MAXH},(_,i)=>`<i class="${i<G.health?"":"off"} ${hit&&i===G.health?"hit":""}">!</i>`).join("");
 }
@@ -57,8 +64,11 @@ function anim(name){
   const clip=cur&&ACTA.getClip(cur.who,"action:"+name);if(clip&&Number.isFinite(clip.loops)){playActaClip(cur.who,clip);return;}
   const sp=$("sprite"), st=$("stage");
   sp.classList.remove("slam","jump","jumpL","tremble"); void sp.offsetWidth;
-  if(name==="slam"){ marcaRitmo("golpe");sp.classList.add("slam"); SFX.slam(); shake();
-    if(MUS_TRAS_GOLPE){ const f=MUS_TRAS_GOLPE; MUS_TRAS_GOLPE=null; setTimeout(f, GOLPE_MUS_MS); } }
+  if(name==="slam"){marcaRitmo("golpe");sp.classList.add("slam");
+    const actor=cur;const impact=()=>{if(cur!==actor)return;marcaRitmo("impacto");SFX.slam();shake();};
+    if(ritmoNDS)setTimeout(impact,120);else impact();
+    if(MUS_TRAS_GOLPE){clearTimeout(musGolpeTimer);musGolpeTimer=setTimeout(sueltaMusica,GOLPE_MUS_MS);}
+  }
   if(name==="hit"){ sp.classList.add(G.pos==="fiscalia"?"jumpL":"jump"); SFX.hit(); shake(); flash(); }
   if(name==="jump"){ sp.classList.add("jump"); SFX.hit(); }
   if(name==="tremble"){ sp.classList.add("tremble"); shake(0,600); }
@@ -75,14 +85,14 @@ function flash(red){ const f=$("flash"); f.className=""; void f.offsetWidth; f.c
 /* texto con efecto máquina de escribir */
 /* Códigos dentro de una línea (como en la DS, la escena cambia mientras se escribe):
    [r]…[/r] rojo · [p] pausa · [m=emoción] cambia la cara · [a=slam|hit|tremble] animación · [s] temblor · [f] destello */
-const CODE_RE=/\[(\/?r|p|s|f|m=[\w:]+|a=\w+)\]/g;
+const CODE_RE=/\[(\/?r|p(?:=\d+)?|v=\d+|bgm=[\w]+|s|f|m=[\w:]+|a=\w+)\]/g;
 function plainText(t){ return t.replace(CODE_RE,""); }
 function parseText(t){
   const out=[]; let cls=""; let i=0;
   while(i<t.length){
     if(t.startsWith("[r]",i)){ cls="r"; i+=3; continue; }
     if(t.startsWith("[/r]",i)){ cls=""; i+=4; continue; }
-    const m=/^\[(p|s|f|m=[\w:]+|a=\w+)\]/.exec(t.slice(i,i+24));
+    const m=/^\[(p(?:=\d+)?|v=\d+|bgm=[\w]+|s|f|m=[\w:]+|a=\w+)\]/.exec(t.slice(i,i+48));
     if(m){ out.push({ctl:m[1]}); i+=m[0].length; continue; }
     out.push({ch:t[i],cls}); i++;
   }
@@ -105,40 +115,45 @@ function partirFrase(el,t){
   }
   return null;
 }
-function typeText(t, style, voice, done){
-  const el=$("text"); el.className=style||""; el.innerHTML=""; el.style.fontSize=""; typeText.pending=null;
+function typeText(t,style,voice,done){
+  const initial=Number.isFinite(typeText.vel)&&typeText.vel>0?typeText.vel:T.letra;
+  cancelarTexto();const epoch=textEpoch;
+  const el=$("text");el.className=style||"";el.innerHTML="";el.style.fontSize="";
+  let vel=initial,finished=false,moving=false;
   const partes=partirFrase(el,t);
-  if(partes){ t=partes[0]; const fin=done;
-    done=()=>{ $("next").classList.add("on"); typeText.pending=()=>{ typeText.pending=null; typeText(partes[1], style, voice, fin); }; }; }
-  const all=parseText(t), chars=all.filter(c=>!c.ctl); el.innerHTML=""; let i=0, span=null, spanCls=null; typing=true; $("next").classList.remove("on");
-  clearTimeout(tTimer);
-  const ctlAt={}; let k=0; all.forEach(c=>{ if(c.ctl) (ctlAt[k]=ctlAt[k]||[]).push(c.ctl); else k++; });
+  if(partes){t=partes[0];const fin=done;done=()=>{$("next").classList.add("on");typeText.pending=()=>{typeText.pending=null;typeText.vel=vel;typeText(partes[1],style,voice,fin);};};}
+  const all=parseText(t),chars=all.filter(c=>!c.ctl);el.innerHTML="";
+  let i=0,span=null,spanCls=null;typing=true;$("next").classList.remove("on");
+  const ctlAt={};let k=0;all.forEach(c=>{if(c.ctl)(ctlAt[k]=ctlAt[k]||[]).push(c.ctl);else k++;});
+  const mouth=v=>{moving=!!v&&canTalk;if(!moving)setTalk(0);};
+  mouthTimer=setInterval(()=>{if(epoch===textEpoch&&moving&&!seqOn)setTalk(!talk);},100);
   const runCtl=(c,quiet)=>{
-    if(c==="s"){ if(!quiet) shake(); }
-    else if(c==="f"){ if(!quiet) flash(); }
-    else if(c.startsWith("m=") && cur){ let v=c.slice(2); if(v.startsWith("np:")){ v=v.slice(3); cur.pose=""; } cur.mood=v; renderSprite(); }
-    else if(c.startsWith("a=") && !quiet) anim(c.slice(2));
+    if(c==="s"){if(!quiet)shake();}
+    else if(c==="f"){if(!quiet)flash();}
+    else if(c.startsWith("v=")){if(ritmoNDS)vel=ndsFrames(Math.max(1,Math.min(60,Number(c.slice(2)))));}
+    else if(c.startsWith("bgm=")&&ritmoNDS){const key=c.slice(4);if(key==="stop")music(null,true);else if(MUSIC_GAME[key]||TRACKS[key]||TRACK_ALIAS[key])music(key,true);}
+    else if(c.startsWith("m=")&&cur){let v=c.slice(2);if(v.startsWith("np:")){v=v.slice(3);cur.pose="";}cur.mood=v;renderSprite();}
+    else if(c.startsWith("a=")&&!quiet)anim(c.slice(2));
   };
-  const finish=()=>{ marcaRitmo("fin de texto");clearTimeout(tTimer); setTalk(0);
-    Object.keys(ctlAt).forEach(n=>{ if(+n>=i) ctlAt[n].forEach(c=>{ if(c.startsWith("m=")) runCtl(c,true); }); }); i=chars.length+1; el.innerHTML=chars.map(c=>c.cls?`<span class="r">${esc(c.ch)}</span>`:esc(c.ch)).join(""); typing=false; renderSprite(); done&&done(); };
+  const finish=()=>{
+    if(finished||epoch!==textEpoch)return;finished=true;marcaRitmo("fin de texto");
+    clearTimeout(tTimer);clearInterval(mouthTimer);mouthTimer=null;mouth(false);
+    Object.keys(ctlAt).forEach(n=>{if(+n>=i&&!ctlAt[n].done)ctlAt[n].forEach(c=>{if(c.startsWith("m=")||c.startsWith("v=")||c.startsWith("bgm="))runCtl(c,true);});});
+    i=chars.length+1;el.innerHTML=chars.map(c=>c.cls?'<span class="r">'+esc(c.ch)+'</span>':esc(c.ch)).join("");typing=false;renderSprite();done&&done();
+  };
   typeText.finish=finish;
   const step=()=>{
-    let pausa=0;
-    if(ctlAt[i] && !ctlAt[i].done){ ctlAt[i].done=1; ctlAt[i].forEach(x=>{ if(x==="p") pausa+=450; else runCtl(x); }); }
-    if(pausa){ setTalk(0); tTimer=setTimeout(step,pausa*T.pausa/450); return; }
-    if(i>=chars.length){ finish(); return; }
-    const c=chars[i];
-    if(!span||spanCls!==c.cls){ span=document.createElement("span"); if(c.cls) span.className=c.cls; spanCls=c.cls; el.appendChild(span); }
-    span.textContent+=c.ch;
+    if(finished||epoch!==textEpoch)return;let pausa=0;
+    if(ctlAt[i]&&!ctlAt[i].done){ctlAt[i].done=1;ctlAt[i].forEach(x=>{if(x==="p")pausa+=T.pausa;else if(x.startsWith("p=")){if(ritmoNDS)pausa+=ndsFrames(Math.min(600,Number(x.slice(2))));}else runCtl(x);});}
+    if(pausa){mouth(false);tTimer=setTimeout(step,pausa);return;}
+    if(i>=chars.length){finish();return;}
+    const c=chars[i];if(!span||spanCls!==c.cls){span=document.createElement("span");if(c.cls)span.className=c.cls;spanCls=c.cls;el.appendChild(span);}span.textContent+=c.ch;
     if(i===0)marcaRitmo("primer carácter");
-    if(c.ch!==" " && i%2===0){marcaRitmo("blip solicitado");voice==="type"?SFX.type():SFX.blip(voice);}
-    if(canTalk && i%3===0) setTalk((i/3)%2===0);
-    i++;
-    const nx=chars[i]&&chars[i].ch;
-    const pv=chars[i-2]&&chars[i-2].ch;
-    const d = c.ch==="…" || (c.ch==="." && pv==="." && nx!==".") ? T.suspensivos     // puntos suspensivos
-            : c.ch==="." && nx==="." ? typeText.vel
-            : ".!?".includes(c.ch) && (nx===" "||nx===undefined) ? T.punto : c.ch===","? T.coma : typeText.vel;
+    if(c.ch!==" "&&i%2===0){marcaRitmo("blip solicitado");voice==="type"?SFX.type():SFX.blip(voice);}
+    if(!moving&&canTalk&&c.ch.trim()&&!/[.,!?…]/.test(c.ch)){mouth(true);setTalk(1);}
+    i++;const nx=chars[i]?.ch,pv=chars[i-2]?.ch;
+    const d=c.ch==="…"||(c.ch==="."&&pv==="."&&nx!==".")?T.suspensivos:c.ch==="."&&nx==="."?vel:".!?".includes(c.ch)&&(nx===" "||nx===undefined)?T.punto:c.ch===","?T.coma:vel;
+    if(d>Math.max(vel,100))mouth(false);
     tTimer=setTimeout(step,d);
   };
   step();
@@ -167,9 +182,10 @@ function evBeat(it,by,done){
   EVIDENCE.push(it); showEvPanel(it,by);
   $("name").textContent=""; canTalk=false; mode="dialog"; renderControls();
   waiting=()=>{ $("evpanel").classList.remove("on"); busy=true; setTimeout(()=>{ busy=false; done(); },320); };
-  typeText("«"+it.name+"» se agregó al expediente.","narr","type",()=>{ if(mode==="dialog") $("next").classList.add("on"); });
+  typeText.vel=T.letra;typeText("«"+it.name+"» se agregó al expediente.","narr","type",()=>{ if(mode==="dialog") $("next").classList.add("on"); });
 }
 function say(l, done){
+  cancelarTexto();
   if(l.cmd && CMD[l.cmd]) return CMD[l.cmd](l, done);        // un comando simple dentro de una lista de líneas (ej. negro)
   $("box").classList.toggle("mudo", l.pos==="cine" && !l.text && !!l.auto);   // toma muda de una cinemática: sin cuadro de texto
   if(l.evidence && EVX[l.evidence] && !EVIDENCE.find(e=>e.id===l.evidence)){
@@ -228,8 +244,13 @@ function say(l, done){
     typeText.vel = typeof l.speed==="number" ? l.speed : l.speed==="rapido" ? T.rapido : l.speed==="nervioso" ? T.nervioso : l.speed==="drama" ? T.drama
       : reveal ? T.drama : ["sweat","worried","panic","nervous"].includes(l.mood) ? T.nervioso : T.letra;
     if(slamNDS && l.speed===undefined)typeText.vel=NDS_LETTER_MS;
-    const start=()=>typeText(l.text, style, ch?ch.voice:(l.who===null?700:700), ()=>{ if(mode==="dialog") $("next").classList.add("on");
-      if(l.auto) setTimeout(()=>{ if(mode==="dialog" && waiting===done && !busy && !typing) advance(); }, l.auto); });   // auto:ms = pasa sola, sin tocar
+    const lineEpoch=textEpoch;
+    const start=()=>{
+      if(lineEpoch!==textEpoch)return;
+      if(seqOn&&Number.isFinite(seqUntil)){busy=true;setTimeout(start,16);return;}
+      busy=false;typeText(l.text, style, ch?ch.voice:(l.who===null?700:700), ()=>{if(mode==="dialog")$("next").classList.add("on");
+      if(l.auto)setTimeout(()=>{if(mode==="dialog"&&waiting===done&&!busy&&!typing)advance();},l.auto);});
+    };   // auto:ms = pasa sola, sin tocar
     const anima=Math.max(0, seqUntil-Date.now());          // el texto espera a que termine la animación (apuntar, lentes...)
     if(tras){                                               // ritmo de la DS tras ¡Protesto!: pose quieta → ¡golpe! + prueba en la esquina → sube el cuadro → habla
       $("text").textContent=""; busy=true;
@@ -239,7 +260,7 @@ function say(l, done){
       }, Math.max(T.trasBurbuja, anima));
       return; }
     const camara = pos!==prevPos && prevPos!=="negro" && ["defensa","fiscalia","estrado","juez"].includes(pos);
-    const espera=Math.max(entra?ENTRADA_MS+T.trasAparecer:0, anima, slamNDS?NDS_SLAM_MS:l.anim?T.anim:0, camara?T.camara:0, reveal?T.revelacion:0)+(l.wait||0);
+    const espera=Math.max(entra?ENTRADA_MS+T.trasAparecer:0, anima, slamNDS?NDS_SLAM_MS:l.anim?T.anim:0, camara?(ritmoNDS&&go.panned?ndsFrames(30)/2:T.camara):0, reveal?T.revelacion:0)+(l.wait||0);
     if(espera>0){ $("text").textContent=""; busy=true; setTimeout(()=>{if(slamNDS){$("box").style.visibility="";marcaRitmo("cuadro visible");}busy=false; start(); }, espera); } else start();
   };
   const R=REACT[l.who], rk=R && (l.pose && R["pose:"+l.pose] ? "pose:"+l.pose : (R[l.mood||"normal"] ? (l.mood||"normal") : null));
@@ -252,10 +273,10 @@ function say(l, done){
 /* Barrido rápido de cámara (como en la DS cuando alguien interrumpe). PAN_MS=0 lo apaga: todo vuelve a ser corte directo. */
 const PAN_MS=260, PAN_POS={defensa:0, estrado:1, fiscalia:2};
 function swipe(derecha, done){
-  const st=$("stage"), cls=derecha?"swR":"swL";
+  const st=$("stage"), cls=derecha?"swR":"swL";const half=ritmoNDS?ndsFrames(30)/2:PAN_MS/2;st.style.setProperty("--pan-half",half+"ms");
   st.classList.remove("swR","swL","swInR","swInL"); void st.offsetWidth; st.classList.add(cls); SFX.whoosh&&SFX.whoosh();
   setTimeout(()=>{ st.classList.remove(cls); done(); st.classList.add(derecha?"swInR":"swInL");
-    setTimeout(()=>st.classList.remove("swInR","swInL"), PAN_MS/2); }, PAN_MS/2);
+    setTimeout(()=>st.classList.remove("swInR","swInL"),half); },half);
 }
 /* La escena se oscurece (fin de un testimonio, silencio dramático) */
 function dim(done){ const d=$("dim"); d.classList.add("on"); setTimeout(()=>{ d.classList.remove("on"); done(); }, 700); }
@@ -280,7 +301,7 @@ function showBubble(kind, then, who, solo){   // solo = la burbuja no viene de u
 /* tras un «¡Protesto!» que cortó la música: si al volver al testimonio o a la pregunta nadie puso otra canción, vuelve la de antes */
 function vuelveMusica(){ sueltaMusica(); if(MUS_VUELVE && !curTrack) music(MUS_VUELVE); MUS_VUELVE=null; }
 /* música que espera el golpe en la mesa de Justo (anim:"slam" o [a=slam]); si el golpe no llegó (texto saltado), entra igual en la frase siguiente */
-let MUS_TRAS_GOLPE=null; const GOLPE_MUS_MS=380;
+let MUS_TRAS_GOLPE=null,musGolpeTimer=null; const GOLPE_MUS_MS=380;
 /* tras una burbuja, la línea siguiente arranca con el cuadro escondido; la prueba presentada espera el golpe en la mesa */
 let CAJA_ESPERA=false, TRAS_BURBUJA=false, EV_PEND=null, EV_PEND_T=null;
 function muestraEvPend(){ clearTimeout(EV_PEND_T); if(EV_PEND){ const id=EV_PEND; EV_PEND=null; showEvBox(id,5); } }
@@ -288,13 +309,12 @@ function muestraEvPend(){ clearTimeout(EV_PEND_T); if(EV_PEND){ const id=EV_PEND
 function sacudeTestigo(lines){ let hecho=false;
   return (lines||[]).map(l=>{ if(hecho || !l || l.cmd || !l.who || l.who==="ines" || l.who==="jueza" || l.who===FISCAL || l.voz || l.phone || l.anim) return l;
     hecho=true; return Object.assign({},l,{sacudon:true}); }); }
-function sueltaMusica(){ if(MUS_TRAS_GOLPE){ const f=MUS_TRAS_GOLPE; MUS_TRAS_GOLPE=null; f(); } }
+function sueltaMusica(){ clearTimeout(musGolpeTimer);musGolpeTimer=null;if(MUS_TRAS_GOLPE){const f=MUS_TRAS_GOLPE;MUS_TRAS_GOLPE=null;f();} }
 /* voz grabada de Justo para la burbuja: «¡Protesto!» o «¡Un momento!»; si falla, vuelve el sonido de siempre */
 function vozJusto(kind){
   const f = typeof SFX_FILES!=="undefined" && SFX_FILES[kind==="momento"?"justoHold":(kind==="tomaya"||kind==="mire")?"justoTake":"justoObj"];
   if(!f || muted) return !!f;
-  try{ const a=new Audio(f); a.volume=1; a.addEventListener("error",()=>{ kind==="momento"?SFX.hold():SFX.objection(); }); a.play().catch(()=>{}); return true; }
-  catch(e){ return false; }
+  playPreparedEffect(f,1,()=>kind==="momento"?SFX.hold():SFX.objection());return true;
 }
 /* el cuadro de texto entra deslizándose desde abajo (como en la consola tras una objeción) */
 function subeCuadro(){ const bx=$("box"); bx.classList.remove("sube"); void bx.offsetWidth; bx.classList.add("sube");
@@ -663,7 +683,7 @@ function verdict(text, good, done){
     if(good){ SFX.knock(); setTimeout(SFX.knock,250); for(let i=0;i<70;i++){ const c=document.createElement("div"); c.className="conf";
       c.style.left=Math.random()*100+"%"; c.style.background=["#f2c14e","#6dff8e","#ff6b5a","#6cc6ff","#fff"][i%5]; c.style.animationDelay=Math.random()*.8+"s"; o.appendChild(c);} }
     busy=false; done && done();
-  }, k*130+500);
+  }, Math.max(500,(k-1)*200+300+300));
   const clear=()=>{ o.style.display="none"; };
   verdict.clear=clear;
 }
@@ -677,7 +697,7 @@ function showStatement(){
   setScene("estrado",W, s.mood||"normal", s.pose);
   $("name").textContent=CHARS[W].name;
   renderControls();
-  canTalk=true; blipWho=W; typeText(s.text,"cross",CHARS[W].voice);
+  canTalk=true; blipWho=W; typeText.vel=velocidadLinea(s);typeText(s.text,"cross",CHARS[W].voice);
 }
 /* interrogatorio directo: la fiscalía pregunta, la defensa puede objetar */
 function showQuestion(){
@@ -690,7 +710,7 @@ function showQuestion(){
   $("name").textContent=CHARS[W].name;
   renderControls();
   canTalk=true; blipWho=W;
-  typeText(q.text,"",CHARS[W].voice, ()=>{          // coach = consejo que aparece una sola vez (tutorial)
+  typeText.vel=velocidadLinea(q);typeText(q.text,"",CHARS[W].voice, ()=>{          // coach = consejo que aparece una sola vez (tutorial)
     X.coached=X.coached||{};
     if(q.coach && !X.coached[X.qi]){ X.coached[X.qi]=1; busy=true; setTimeout(()=>{ busy=false; play(q.coach, showQuestion); }, 400); }
   });
@@ -768,6 +788,7 @@ function musicaAuto(t){ if(!MUSICA_TENSA.includes(curTrack)) music(t); }
 function conMusica(lines, track){
   if(!lines || !lines.length) return lines;
   if(lines[0].music!==undefined || lines[0].cmd) return lines;
+  if(ritmoNDS&&lines.slice(0,2).some(l=>/\[bgm=/.test(l.text||""))){if(!MUSICA_TENSA.includes(curTrack))music(null,true);return lines;}
   if(curTrack===track) return lines;                            // ya suena: no se reinicia
   if(!MUSICA_TENSA.includes(curTrack)) music(null, true);      // ¡Objeción!: la música se corta en seco; la primera frase va en silencio
   const golpe0 = lines[0].anim==="slam" || /\[a=slam\]/.test(lines[0].text||"");
@@ -1227,15 +1248,25 @@ function playSeq(who,frames,ms){
   playActaClip(who,ACTA.normalizeClip({frames,frameDuration:ms}));
 }
 function playActaClip(who,clip){
-  stopSeq();const start=Date.now();let last=-1;
-  seqOn=true;seqUntil=start+clip.length*clip.loops;
+  stopSeq();let index=0,cycle=0,shownAt=null,missAt=null;
+  seqOn=true;seqUntil=Date.now()+clip.length*clip.loops;
   const draw=()=>{
-    const state=ACTA.sample(clip,Date.now()-start);
-    if(state.ended){stopSeq();renderSprite();return;}
-    const key=state.cycle*clip.frames.length+state.index;
-    if(key!==last&&paintActaFrame(who,state.frame)){last=key;if(state.frame.sound&&typeof SFX[state.frame.sound]==="function")SFX[state.frame.sound]();}
+    const now=Date.now(),frame=clip.frames[index];
+    if(shownAt!==null){
+      if(now-shownAt<frame.duration)return;
+      index++;shownAt=null;missAt=null;
+      if(index>=clip.frames.length){index=0;cycle++;if(cycle>=clip.loops){stopSeq();renderSprite();return;}}
+    }
+    const next=clip.frames[index];
+    if(!paintActaFrame(who,next)){
+      if(missAt===null)missAt=now;
+      if(now-missAt<500){seqUntil=Math.max(seqUntil,now+next.duration);return;}
+      console.warn("ACTA: fotograma no disponible",who,next.key||next.src);
+    }else if(next.sound&&typeof SFX[next.sound]==="function")SFX[next.sound]();
+    shownAt=now;missAt=null;
+    if(Number.isFinite(clip.loops))seqUntil=now+clip.frames.slice(index).reduce((n,x)=>n+x.duration,0)+(clip.loops-cycle-1)*clip.length;
   };
-  draw();seqTimer=setInterval(draw,16);
+  draw();if(seqOn)seqTimer=setInterval(draw,16);
 }
 const ULTIMA_POSE={};   // última pose de cada personaje en la escena (se borra al pasar a negro o a una cinemática)
 function drawSprite(who,mood,pose){
@@ -1268,15 +1299,15 @@ setInterval(()=>{if(cur&&!seqOn&&!cur.pose){const kind=blink?"blink":talk&&typin
 /* entradas */
 $("box").onclick=()=>{ if(mode==="dialog"){ verdict.clear&&$("verdict").style.display==="flex"&&!busy&&verdict.clear(); advance(); } else if(mode==="cross"||mode==="direct"){ if(typing) typeText.finish(); else if(typeText.pending&&!busy) typeText.pending(); } };
 $("recBtn").onclick=()=>{ if(busy) return; if(mode==="cross") openRecord("pruebas"); else if(mode==="present") openRecord(X.prompt.tab,X.prompt.prompt); else openRecord(); };
-$("muteBtn").onclick=()=>{ muted=!muted; if(master) master.gain.value=muted?0:.8; musicEls.forEach(m=>m.muted=muted); $("muteBtn").textContent=muted?"🔇":"🔊"; };
+$("muteBtn").onclick=()=>{ muted=!muted; if(master) master.gain.value=muted?0:.8; musicEls.forEach(m=>m.muted=muted);preparedSFX.forEach(m=>m.muted=muted); $("muteBtn").textContent=muted?"🔇":"🔊"; };
 document.addEventListener("keydown",e=>{
   if($("modal").style.display==="flex"){ if(e.key==="Escape"&&mode!=="present") closeRecord(); return; }
   if(e.key===" "||e.key==="Enter"){ e.preventDefault(); $("box").onclick(); }
   if(mode==="cross"){ if(e.key==="ArrowLeft") move(-1); if(e.key==="ArrowRight") move(1); }
 });
 $("saveBtn").onclick=()=>{ if($("title").style.display==="none") saveGame(true); };
-$("contBtn").onclick=()=>{ initAudio(); unlockMusic(); if(AC&&AC.state==="suspended") AC.resume(); $("title").style.display="none"; continueGame(); };
-$("startBtn").onclick=()=>{ initAudio(); unlockMusic(); if(AC&&AC.state==="suspended") AC.resume(); $("title").style.display="none"; resetGame(); run(); };
+$("contBtn").onclick=()=>prepararInicio(()=>{$("title").style.display="none";continueGame();});
+$("startBtn").onclick=()=>prepararInicio(()=>{$("title").style.display="none";resetGame();run();});
 /* portada: elegir caso */
 function selectCase(id){
   const c=useCase(id); SAVEKEY="actacero_"+CASO_ID+"_v"+(c.guardado||1);   // guardado: sube cuando el guion cambia de forma

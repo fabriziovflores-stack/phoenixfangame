@@ -11,16 +11,41 @@ function localBlip(k){                         // blip elegido por el jugador en
     fetch(url).then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(buf=>{ LOCALBLIP[k]=buf; }).catch(()=>{}).finally(()=>{ LOCALBLIP_PEND[k]=0; }); }
   return null;
 }
+let blipsReady=Promise.resolve();
 function initAudio(){
-  if(AC) return;
+  if(AC) return blipsReady;
   try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
   master=AC.createGain(); master.gain.value=.8; master.connect(AC.destination);
   musicG=AC.createGain(); musicG.gain.value=.55; musicG.connect(master);
   sfxG=AC.createGain(); sfxG.gain.value=.9; sfxG.connect(master);
   noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
   const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
-  if(typeof BLIP_FILE!=="undefined") fetch(BLIP_FILE).then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(buf=>{ blipBuf=buf; }).catch(()=>{});
-  if(typeof BLIP_F_FILE!=="undefined") fetch(BLIP_F_FILE).then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(buf=>{ blipFBuf=buf; }).catch(()=>{});
+  const decode=(url,set)=>fetch(url).then(r=>{if(!r.ok)throw Error("Audio "+r.status);return r.arrayBuffer();}).then(b=>AC.decodeAudioData(b)).then(set).catch(()=>{});
+  blipsReady=Promise.all([typeof BLIP_FILE!=="undefined"?decode(BLIP_FILE,b=>blipBuf=b):null,typeof BLIP_F_FILE!=="undefined"?decode(BLIP_F_FILE,b=>blipFBuf=b):null]);return blipsReady;
+}
+const preparedSFX=new Map();
+function prepareEffect(url){if(!url)return null;if(!preparedSFX.has(url)){const a=new Audio();a.preload="auto";a.src=url;preparedSFX.set(url,a);}return preparedSFX.get(url);}
+function playPreparedEffect(url,volume,fallback){
+  if(muted)return null;
+  try{
+    const a=prepareEffect(url);if(!a){fallback?.();return null;}
+    if(a._actaError)a.removeEventListener("error",a._actaError);
+    const token=(a._actaToken||0)+1;a._actaToken=token;let used=false;
+    const error=()=>{if(used||a._actaToken!==token)return;used=true;a.removeEventListener("error",error);if(!muted)fallback?.();};
+    a._actaError=error;a.addEventListener("error",error);
+    a.pause();a.currentTime=0;a.volume=volume;a.muted=muted;a.play().catch(error);return a;
+  }catch(_){fallback?.();return null;}
+}
+function forgetEffect(url){const a=preparedSFX.get(url);if(a){a.pause();a._actaToken=(a._actaToken||0)+1;preparedSFX.delete(url);}}
+let startingAudio=false;
+async function prepararInicio(done){
+  if(startingAudio)return;startingAudio=true;
+  try{initAudio();unlockMusic();const resume=AC?.state==="suspended"?AC.resume().catch(()=>{}):Promise.resolve();
+    if(typeof SFX_FILES!=="undefined")Object.values(SFX_FILES).forEach(prepareEffect);
+    if(typeof LOCALMUS!=="undefined")Object.entries(LOCALMUS).filter(([k])=>k.startsWith("sfx_")&&!k.includes("blip")).forEach(([,url])=>prepareEffect(url));
+    await Promise.race([Promise.all([resume,blipsReady]),new Promise(r=>setTimeout(r,1800))]);
+    done();
+  }finally{startingAudio=false;}
 }
 function osc(type,f,t,dur,g,dest,f2){
   if(!AC) return;

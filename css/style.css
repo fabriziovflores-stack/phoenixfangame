@@ -248,10 +248,10 @@ button.back{background:#283458!important}
 #mver{display:block;margin:0 0 1.5cqw;font-size:3.8cqw;padding:1cqw 2.5cqw;background:#405078}
 
 /* barrido de cámara (momentos tensos) */
-#stage.swR{animation:swR .13s ease-in forwards}
-#stage.swL{animation:swL .13s ease-in forwards}
-#stage.swInR{animation:swInR .13s ease-out}
-#stage.swInL{animation:swInL .13s ease-out}
+#stage.swR{animation:swR var(--pan-half,.13s) ease-in forwards}
+#stage.swL{animation:swL var(--pan-half,.13s) ease-in forwards}
+#stage.swInR{animation:swInR var(--pan-half,.13s) ease-out}
+#stage.swInL{animation:swInL var(--pan-half,.13s) ease-out}
 @keyframes swR{to{transform:translateX(-40%);filter:blur(1.4cqw)}}
 @keyframes swL{to{transform:translateX(40%);filter:blur(1.4cqw)}}
 @keyframes swInR{from{transform:translateX(40%);filter:blur(1.4cqw)}to{transform:none;filter:none}}
