@@ -999,11 +999,13 @@ function logoCard(img,t2,done,vs){
 
 // Los controles solo se activan al llegar al final de la declaración.
 let crossPhase="idle",crossReadyTimer=null,crossEpoch=0;
+let trialHudButtons=[],trialHudStart=0;
 function setCrossPhase(phase){
   crossPhase=phase;$("botS").dataset.crossphase=phase;
   const controls=$("controls");
-  controls.querySelectorAll(".rowA button,.rowB button").forEach(b=>b.disabled=phase!=="ready");
-  const next=$("crossAdvance");if(next)next.disabled=phase!=="writing";
+  controls.querySelectorAll("[data-hud-action]").forEach(b=>b.disabled=b.dataset.hudAction==="continue"?phase!=="writing":phase!=="ready");
+  if(phase==="entering")trialHudStart=gameTime.frame();
+  updateTrialHUD();
 }
 function resetCrossHUD(){crossEpoch++;gameTime.clearTimeout(crossReadyTimer);crossReadyTimer=null;setCrossPhase("idle");}
 function crossReady(){return mode==="cross"&&crossPhase==="ready"&&!busy&&!typing&&!typeText.pending&&recordPhase==="closed";}
@@ -1448,6 +1450,81 @@ function closeRecord(done,present=false){
  },{...recordTrack("close"),delay:1});
 }
 
+/* HUD táctil de juicio.
+ * Referencia geométrica AGYX (ARM9): 0x020baf90 avance 224×112;
+ * 0x020baf5c dos zonas de 106×80; descriptores L/R 0x020b4f30/50.
+ * Arte, dibujo y acciones propios de ACTA. La pantalla lógica sigue siendo 256×192.
+ */
+function trialHUDButton(add,label,action,rect,onClick){
+  const b=add("","trialHit",onClick),[x,y,w,h]=rect;
+  b.id="trialHud-"+action;b.dataset.hudAction=action;b.setAttribute("aria-label",label);
+  b.style.left=(x/256*100)+"%";b.style.top=(y/192*100)+"%";
+  b.style.width=(w/256*100)+"%";b.style.height=(h/192*100)+"%";
+  const canvas=document.createElement("canvas");
+  canvas.width=w*4;canvas.height=h*4;canvas.setAttribute("aria-hidden","true");b.appendChild(canvas);
+  const item={b,canvas,label,action,w,h,down:false,signature:""};
+  trialHudButtons.push(item);
+  const down=()=>{if(!b.disabled){item.down=true;paintTrialHUD(item,true);}};
+  const up=()=>{item.down=false;paintTrialHUD(item,true);};
+  b.addEventListener("pointerdown",down);for(const event of ["pointerup","pointercancel","pointerleave","blur"])b.addEventListener(event,up);
+  paintTrialHUD(item,true);
+  document.fonts?.load("12px Igiari").then(()=>{if(b.isConnected)paintTrialHUD(item,true);}).catch(()=>{});
+  return b;
+}
+function paintTrialHUD(item,force=false){
+ const {canvas,w,h,action,label,down}=item;
+ const arrow=!["press","present"].includes(action),left=action==="prev";
+ const pulse=arrow&&!down&&!(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches)?[0,1,2,1][Math.floor(gameTime.frame()/5)%4]:0;
+ const sig=down+":"+pulse;if(!force&&item.signature===sig)return;item.signature=sig;
+ const ctx=canvas.getContext("2d");ctx.setTransform(4,0,0,4,0,0);ctx.clearRect(0,0,w,h);
+ const inset=arrow?2:1,dy=down?2:0;
+ function shape(x,y,width,height,cut){
+  ctx.beginPath();ctx.moveTo(x+cut,y);ctx.lineTo(x+width-cut,y);ctx.lineTo(x+width,y+cut);
+  ctx.lineTo(x+width,y+height-cut);ctx.lineTo(x+width-cut,y+height);ctx.lineTo(x+cut,y+height);
+  ctx.lineTo(x,y+height-cut);ctx.lineTo(x,y+cut);ctx.closePath();
+ }
+ const hh=h-2*inset-3,ww=w-2*inset,cut=arrow?7:4;
+ shape(inset,inset+3,ww,hh,cut);ctx.fillStyle="#080f1c";ctx.fill();
+ shape(inset,inset+dy,ww,hh,cut);
+ let grad=ctx.createLinearGradient(0,0,0,h);
+ grad.addColorStop(0,action==="present"?"#70414b":down?"#26394b":"#435b78");
+ grad.addColorStop(.46,action==="present"?"#4c2639":"#243650");
+ grad.addColorStop(1,action==="present"?"#291a30":"#142237");
+ ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle=down?"#fff0c1":"#d9b878";ctx.lineWidth=1.25;ctx.stroke();
+ shape(inset+3,inset+3+dy,ww-6,hh-6,Math.max(1,cut-2));ctx.strokeStyle="#a9906177";ctx.lineWidth=.65;ctx.stroke();
+ if(arrow){
+  const sz=action==="advance"||action==="continue"?17:15;
+  const cx=w/2+(left?-pulse:pulse),cy=h/2-2+dy;
+  const dir=left?-1:1;
+  ctx.beginPath();ctx.moveTo(cx-dir*sz*.65,cy-sz);ctx.lineTo(cx+dir*sz*.85,cy);ctx.lineTo(cx-dir*sz*.65,cy+sz);ctx.closePath();
+  ctx.fillStyle="#0b1220";ctx.save();ctx.translate(0,2);ctx.fill();ctx.restore();
+  ctx.fillStyle="#f4dba0";ctx.fill();ctx.strokeStyle="#fff1cd";ctx.lineWidth=.75;ctx.stroke();
+ }else{
+  ctx.font="12px Igiari, monospace";ctx.textBaseline="middle";ctx.textAlign="center";
+  ctx.fillStyle="#0b1220";ctx.fillText(label,w/2,h/2+dy,w-8);
+  ctx.fillStyle="#f5f0df";ctx.fillText(label,w/2,h/2-1+dy,w-8);
+ }
+}
+function updateTrialHUD(){
+ const hud=$("botS").dataset.hud;
+ if(hud!=="dialog"&&hud!=="cross")return;
+ const entering=hud==="cross"&&crossPhase==="entering";
+ const remaining=entering?Math.max(0,20-(gameTime.frame()-trialHudStart)):0;
+ for(const item of trialHudButtons){
+  const {b,action}=item;
+  const isContinue=action==="continue";
+  const visible=hud==="dialog"?action==="advance":isContinue?crossPhase==="writing":crossPhase==="ready"||entering;
+  const available=visible&&!busy&&recordPhase==="closed"&&!evAcquire&&!entering;
+  b.style.visibility=visible?"visible":"hidden";b.disabled=!available;
+  // Las flechas entran desde los laterales, los comandos desde arriba.
+  const dx=entering?(action==="prev"?-remaining*8:action==="next"?remaining*8:0):0;
+  const dy=entering&&["press","present"].includes(action)?-remaining*4:0;
+  b.style.translate=(dx/256*100)+"cqw "+(dy/256*100)+"cqw";
+  paintTrialHUD(item);
+ }
+}
+gameTime.onTick(updateTrialHUD);
+
 /* botones */
 function renderControls(){
   const c=$("controls"),bot=$("botS"),prev=bot.dataset.hud;bot.dataset.hud=mode;c.innerHTML="";c.classList.remove("muchos","hudEnter");if(prev!==mode){void c.offsetWidth;c.classList.add("hudEnter");}
@@ -1462,15 +1539,17 @@ function renderControls(){
   $("hudlabel").textContent = G.inv ? "Investigación" : (X&&X.tag) ? X.tag : (["defensa","fiscalia","estrado","juez","rayos"].includes(G.pos) ? "Juicio" : "");
   if(mode!=="cross")resetCrossHUD();syncTestimonyTag();
   $("botS").classList.toggle("enInv", !!G.inv); $("hudlabel").classList.toggle("largo", $("hudlabel").textContent.length>14);
+  trialHudButtons=[];
+  c.classList.toggle("trialTouchHUD",mode==="dialog"||mode==="cross");
   if(mode==="dialog"){
-    add('<span class="dlgimg"></span>',"adv",()=>$("box").onclick());
+    trialHUDButton(add,"Adelantar diálogo","advance",[16,40,224,112],()=>$("box").onclick());
   } else if(mode==="cross"){
-    const a=row("rowA"); add("Presionar","hold",press,a); add("Presentar","hudimg k3",()=>openRecord("pruebas"),a);
-    const b=row("rowB"); const izq=add('<span class="arrowGlyph">◀</span>',"nav prev",()=>move(-1),b); if(X.idx===0) izq.style.visibility="hidden";
-    const dots=document.createElement("div"); dots.id="dots";
-    X.list.forEach((_,i)=>{ const d=document.createElement("div"); d.className="dot"+(i===X.idx?" cur":""); dots.appendChild(d); }); b.appendChild(dots);
-    add('<span class="arrowGlyph">▶</span>',"nav next",()=>move(1),b);
-    const adv=add('<span class="arrowGlyph">▶</span>',"crossAdvance",advanceCrossText);adv.id="crossAdvance";adv.setAttribute("aria-label","Continuar declaración");setCrossPhase(crossPhase);
+    trialHUDButton(add,"Presionar","press",[0,0,80,30],press);
+    trialHUDButton(add,"Presentar","present",[176,0,80,30],()=>{if(crossReady())openRecord("pruebas");});
+    if(X.idx>0)trialHUDButton(add,"Declaración anterior","prev",[16,65,106,80],()=>move(-1));
+    trialHUDButton(add,"Declaración siguiente","next",[134,65,106,80],()=>move(1));
+    trialHUDButton(add,"Continuar declaración","continue",[16,40,224,112],advanceCrossText);
+    setCrossPhase(crossPhase);
   } else if(mode==="direct"){
     const a=row("rowA"); add("Dejar pasar","hold",letPass,a); add("¡Protestar!","obj",objectQuestion,a);
   } else if(mode==="reason"){
@@ -1491,6 +1570,7 @@ function renderControls(){
   } else if(mode==="end"){
     add("↺ Jugar de nuevo","gold",()=>{ verdict.clear&&verdict.clear(); resetGame(); run(); });
   }
+  updateTrialHUD();
 }
 
 /* ---------- gráficos estilo DS: todo se dibuja a 256x192 ---------- */
@@ -1927,7 +2007,7 @@ document.addEventListener("keydown",e=>{
    return;
   }
   if(e.key===" "||e.key==="Enter"){e.preventDefault();if(mode==="cross"&&crossReady())move(1);else $("box").onclick();}
-  if(mode==="cross"){ if(e.key==="ArrowLeft") move(-1); if(e.key==="ArrowRight") move(1); }
+  if(mode==="cross"){ if(e.key==="ArrowLeft") move(-1); if(e.key==="ArrowRight") move(1); if(!e.repeat&&e.key.toLowerCase()==="l")press(); if(!e.repeat&&e.key.toLowerCase()==="r"&&crossReady())openRecord("pruebas"); }
 });
 $("saveBtn").onclick=()=>{ if($("title").style.display==="none") saveGame(true); };
 $("contBtn").onclick=()=>prepararInicio(()=>{$("title").style.display="none";continueGame();});
