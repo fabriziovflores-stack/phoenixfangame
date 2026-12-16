@@ -1,0 +1,58 @@
+name: Publicar prueba de expediente junto al juego
+on:
+  push:
+    branches: [acta-expediente-fidelidad-nds]
+    paths: ['.github/workflows/expediente-pages.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}preview-expediente-nds.html
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ca89e22be3e880279a821ffd318f16472ac9fbff
+          lfs: true
+          path: stable
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: preview
+          sparse-checkout: |
+            index.html
+            js/engine.js
+            js/acta/record-display.js
+            css/style.css
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Mantener la portada y aislar los archivos de la prueba
+        run: |
+          set -eu
+          mkdir _site
+          tar -C stable --exclude=.git --exclude=node_modules --exclude=.github -cf - . | tar -C _site -xf -
+          touch _site/.nojekyll
+          cp preview/js/engine.js _site/js/engine-expediente.js
+          cp preview/js/acta/record-display.js _site/js/acta/record-expediente.js
+          cp preview/css/style.css _site/css/expediente.css
+          sed -e 's|js/engine.js?|js/engine-expediente.js?|' -e 's|js/acta/record-display.js?|js/acta/record-expediente.js?|' -e 's|css/style.css?|css/expediente.css?|' preview/index.html > _site/preview-expediente-nds.html
+          cmp stable/index.html _site/index.html
+          test -s _site/assets/musica/juicio.mp3
+          grep -q 'trialRecord' _site/preview-expediente-nds.html
+          grep -q 'engine-expediente.js' _site/preview-expediente-nds.html
+          grep -q 'record-expediente.js' _site/preview-expediente-nds.html
+          node --check _site/js/engine-expediente.js
+          node --check _site/js/acta/record-expediente.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
