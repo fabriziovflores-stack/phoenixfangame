@@ -1,9 +1,8 @@
-name: Publicar vista previa ACTA CERO
+name: Publicar ACTA CERO completo
 on:
   push:
     branches: [main]
     paths:
-      - 'preview-expediente-nds.html'
       - '.github/workflows/pages-preview.yml'
   workflow_dispatch:
 permissions:
@@ -20,20 +19,26 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Obtener repositorio
+      - name: Obtener juego completo, incluyendo su musica
         uses: actions/checkout@v4
+        with:
+          ref: acta-expediente-fidelidad-nds
+          lfs: true
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Preparar sitio mínimo
+      - name: Preparar juego completo
         run: |
           mkdir -p _site
-          cp preview-expediente-nds.html _site/preview-expediente-nds.html
+          tar --exclude=.git --exclude=_site --exclude=node_modules --exclude=.github -cf - . | (cd _site && tar -xf -)
           touch _site/.nojekyll
-          printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=preview-expediente-nds.html"><a href="preview-expediente-nds.html">Abrir expediente</a>' > _site/index.html
-      - name: Subir sitio
+          test -f _site/index.html
+          test -f _site/js/musica.js
+          test -f _site/assets/musica/juicio.mp3
+          test -f _site/preview-expediente-nds.html || cp _site/demo-evidence.html _site/preview-expediente-nds.html
+      - name: Subir sitio completo
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      - name: Publicar sitio
+      - name: Publicar sitio completo
         id: deployment
         uses: actions/deploy-pages@v4
