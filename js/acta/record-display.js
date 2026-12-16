@@ -122,7 +122,11 @@ function init(){
    c.putImageData(pixels,0,0);tex.ready=true;refresh?.();
   };image.src=uri;
  }
- document.fonts?.ready.then(()=>refresh?.());
+ // Explicitly request the two actual record font sizes before the first stable repaint.
+ // document.fonts.ready alone does not guarantee a face has been requested yet.
+ if(document.fonts?.load){
+  Promise.all([document.fonts.load("12px Igiari"),document.fonts.load("11px Igiari")]).then(()=>refresh?.()).catch(()=>refresh?.());
+ }else document.fonts?.ready.then(()=>refresh?.());
 }
 function icon(c,item,x,y,w,h){
  if(!item)return;
