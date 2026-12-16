@@ -1250,48 +1250,103 @@ function rememberRecord(){const it=recItems()[REC.sel];if(it)recordSelection[rec
 function recordCurrent(){return !!recordOwner&&recordOwner.game===G&&recordOwner.mode===mode&&recordOwner.cross===X&&recordOwner.pc===pc&&(mode!=="cross"||recordOwner.statement===X?.list?.[X.idx]);}
 function recordUsable(){return recordPhase==="open"&&recordCurrent()&&!recordInspection&&$("verPrueba").style.display!=="flex";}
 function recordCanPresent(){return recordCurrent()&&recordOwner.canPresent;}
-function clearRecordGhost(){recordGhost?.remove();recordGhost=null;}
+function clearRecordGhost(){
+ recordGhost?.remove();recordGhost=null;
+ const box=$("mbox");box.style.transform="";box.style.opacity="";box.style.visibility="";
+ for(const node of box.querySelectorAll(".ric,.rnm,.rtipo,#rdesc,.acqNew")){
+  node.style.transform="";node.style.clipPath="";node.style.visibility="";node.style.opacity="";
+ }
+}
+function recordTrack(kind,back=false,drag=0){
+ const box=$("mbox"),reduced=globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+ const frames=ACTA.ndsFlow.recordARM9.motion(kind,REC.sel,back,recTab==="perfiles",drag);
+ function draw(f){
+  if(reduced)return;
+  const old=recordGhost?.style,style=box.style;
+  const shift=x=>"translateX("+x*100/256+"%)";
+  if(kind==="open"||kind==="close"){
+   style.transform="scaleX("+Math.abs(Math.cos(f.angle*Math.PI/180))+")";
+  }else if(kind==="tab"){
+   const scale=Math.cos(f.angle*Math.PI/180);
+   if(old){old.transform="scaleX("+Math.max(0,scale)+")";old.visibility=scale>0?"visible":"hidden";}
+   style.transform="scaleX("+Math.max(0,-scale)+")";
+  }else if(kind==="sheet"||kind==="page"){
+   style.transform=shift(f.incoming);if(old)old.transform=shift(f.outgoing);
+  }else{
+   const entering=kind==="detail",detail=entering?box:recordGhost;
+   if(!detail)return;
+   const grid=entering?recordGhost:box;
+   if(grid)grid.style.transform=shift(f.offset-256);
+   detail.style.transform=shift(f.offset);
+   const icon=detail.querySelector(".ric"),desc=detail.querySelector(entering?"#rdesc":'[data-record-copy="rdesc"]');
+   if(icon&&entering)icon.style.transform="translate("+((f.x-19)*100/64)+"%,"+((f.y-38)*100/64)+"%)";
+   if(desc)desc.style.clipPath="inset(0 0 "+(100-Math.min(48,f.height)*100/48)+"% 0)";
+   if(entering)for(const el of detail.querySelectorAll(".rtipo"))el.style.clipPath="inset(0 0 "+(100-Math.min(66,f.panel)*100/66)+"% 0)";
+  }
+ }
+ return {frames,draw};
+}
 function resetRecordHUD(){if(evAcquire){resetEvidenceHUD();hideEvBox();}clearRecordGhost();recordConfirmation?.cancel();recordConfirmation=null;recordInspection=null;recordProcess.reset();recordOwner=null;REC={};recTab="pruebas";recordSelection={pruebas:null,perfiles:null};const m=$("modal");m.classList.remove("recordEnter","recordExit");$("mbox").classList.remove("recFromLeft","recFromRight","recPage");m.style.display="none";$("verPrueba").style.display="none";}
 function openRecord(tab,prompt,acquisition=null){
  if(busy||evAcquire||recordPhase!=="closed")return;
  const owner={game:G,mode,cross:X,pc,acquisition,statement:mode==="cross"?X?.list?.[X.idx]:null,canPresent:(mode==="cross"&&crossReady())||["present","invpresent","silpresent"].includes(mode)};
  recordProcess.open(owner,()=>{
   recordOwner=owner;evAcquire=!!acquisition;if(!acquisition)typeText.pause?.();recTab=["pruebas","perfiles"].includes(tab)?tab:recTab;REC={prompt,sel:recordIndex(),view:"grid",anim:""};
-  if(!acquisition)SFX.ok&&SFX.ok();const m=$("modal");$("mbox").classList.remove("recFromLeft","recFromRight","recPage");renderRecord();m.style.display="flex";m.classList.remove("recordExit","recordEnter");void m.offsetWidth;m.classList.add("recordEnter");
- },()=>{$("modal").classList.remove("recordEnter");});
+  if(!acquisition)SFX.ok&&SFX.ok();const m=$("modal");$("mbox").classList.remove("recFromLeft","recFromRight","recPage");renderRecord();m.style.display="flex";m.classList.remove("recordExit","recordEnter");void m.offsetWidth;m.classList.add("recordEnter");m.style.animation="none";if(!globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches)$("mbox").style.transform="scaleX(0)";
+ },()=>{
+   $("modal").classList.remove("recordEnter");clearRecordGhost();
+   if(acquisition){
+    renderRecord();
+    const selected=$("mbox").querySelector(".rcell.sel");
+    if(selected&&!globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches){
+     selected.classList.add("acqNew");
+     recordProcess.blink(f=>{selected.style.opacity=f.hidden?"0":"";});
+    }
+   }
+ },{...recordTrack("open"),delay:2});
 }
-function recordChange(change,direction="desdeDer",page=false){
+function recordChange(change,direction="desdeDer",page=false,kind="",drag=0){
  if(!recordUsable())return false;
+ const track=kind?recordTrack(kind,direction==="desdeIzq",drag):null;
  return recordProcess.change(()=>{
   const box=$("mbox");clearRecordGhost();
-  // Two panels slide together. The old snapshot has no live IDs or inputs.
-  if(page&&typeof box.cloneNode==="function"){
+  if(track&&typeof box.cloneNode==="function"){
    recordGhost=box.cloneNode(true);recordGhost.removeAttribute("id");
-   recordGhost.className="recordGhost "+(direction==="desdeIzq"?"ghostToRight":"ghostToLeft");
+   recordGhost.className="recordGhost";
    recordGhost.setAttribute("aria-hidden","true");recordGhost.inert=true;
    recordGhost.querySelectorAll("[id]").forEach(el=>{el.dataset.recordCopy=el.id;el.removeAttribute("id");});
    $("modal").appendChild(recordGhost);
   }
   rememberRecord();change();rememberRecord();renderRecord();
-  box.classList.remove("recFromLeft","recFromRight","recPage");box.classList.toggle("recPage",page);void box.offsetWidth;box.classList.add(direction==="desdeIzq"?"recFromLeft":"recFromRight");
- },()=>{clearRecordGhost();$("mbox").classList.remove("recFromLeft","recFromRight","recPage");},page);
+  if(track&&recordGhost){
+   if(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches)recordGhost.style.visibility="hidden";
+   else box.style.transform="scaleX(0)";
+  }
+ },clearRecordGhost,page,track);
 }
+function recordSwitch(){
+ if(!recordUsable())return false;
+ const frames=ACTA.ndsFlow.recordARM9.motion("tab",0,false,recTab==="perfiles");
+ const next=frames.at(-1).profiles?"perfiles":"pruebas";
+ return recordChange(()=>{recTab=next;REC.sel=recordIndex();REC.view="grid";SFX.pestana?.();},"desdeDer",false,"tab");
+}
+function recordBack(){return recordChange(()=>{REC.view="grid";},"desdeIzq",false,"back");}
 function recordSelect(i){
  if(!recordUsable()||!Number.isInteger(i)||!recItems()[i])return false;
- if(i===REC.sel)return recordChange(()=>{REC.view="det";});
+ if(i===REC.sel)return recordChange(()=>{REC.view="det";},"desdeDer",false,"detail");
  REC.sel=i;rememberRecord();renderRecord();return true;
 }
-function recordMove(action){
+function recordMove(action,drag=0){
  if(!recordUsable())return false;
  const n=recItems().length;if(n<2)return false;
- const next=ACTA.ndsFlow.recordNavigate(REC.sel,n,action,REC.view==="det");if(next===REC.sel)return false;
+ const next=ACTA.ndsFlow.recordNavigate(REC.sel,n,action,REC.view==="det",recTab==="perfiles",drag);if(next===REC.sel)return false;
  const flip=REC.view==="det"||Math.floor(next/8)!==Math.floor(REC.sel/8);
- if(flip)return recordChange(()=>{REC.sel=next;SFX.hoja&&SFX.hoja();},action==="left"||action==="up"||action==="pagePrev"?"desdeIzq":"desdeDer",REC.view==="grid");
+ if(flip)return recordChange(()=>{REC.sel=next;SFX.hoja&&SFX.hoja();},action==="left"||action==="pagePrev"||drag>0?"desdeIzq":"desdeDer",REC.view==="grid",REC.view==="grid"?"page":"sheet",Math.sign(drag)*8);
  REC.sel=next;rememberRecord();SFX.ok&&SFX.ok();renderRecord();return true;
 }
 function recordConfirm(){
  if(!recordUsable()||!recordCanPresent())return false;
- const it=recItems()[REC.sel];if(!it)return false;
+ const it=recItems()[ACTA.ndsFlow.recordARM9.selection(REC.sel,recTab==="perfiles")];if(!it)return false;
  const id=it.id,category=recTab,owner=recordOwner;
  const ticket=ACTA.ndsFlow.recordTicket(owner,category,id,(snapshot,tab,item)=>{
   const inventory=tab==="pruebas"?EVIDENCE:PROFILES.filter(p=>!p.hidden||G.met[p.id]);
@@ -1334,21 +1389,36 @@ function renderRecord(){
     $("mcontinue").onclick=()=>closeRecord();
     if(recordPhase==="opening")$("mbox").querySelector(".rcell.sel")?.classList.add("acqNew");
   }
-  $("mbox").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ if(recTab===b.dataset.t)return;recordChange(()=>{recTab=b.dataset.t;REC.sel=recordIndex();REC.view="grid";SFX.pestana&&SFX.pestana();},b.dataset.t==="pruebas"?"desdeIzq":"desdeDer"); });
+  $("mbox").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ if(recTab!==b.dataset.t)recordSwitch(); });
+  // 0x020aea28 supplies the hit rectangles, including the two-pixel rim.
+  const cells=$("mbox").querySelector(".rcells");
+  if(cells){
+   Object.assign(cells.style,{inset:"0",width:"100%",height:"100%",display:"block",pointerEvents:"none"});
+   Array.from(cells.children).forEach((el,i)=>{
+    const [x,y,w,h]=ACTA.ndsFlow.recordARM9.cells[i];
+    Object.assign(el.style,{position:"absolute",left:x/2.56+"%",top:y/1.92+"%",width:w/2.56+"%",height:h/1.92+"%",padding:2/2.56+"%",pointerEvents:"auto"});
+   });
+  }
+  if(REC.view==="det")$("mbox").style.touchAction="pan-y";
+  else $("mbox").style.touchAction="";
   $("mbox").querySelectorAll(".rcell[data-i]").forEach(c=>c.onclick=()=>{ if(!recordUsable())return;SFX.ok&&SFX.ok();recordSelect(+c.dataset.i); });
   $("mbox").querySelectorAll(".rarrow").forEach(bt=>bt.onclick=()=>{ recordMove(+bt.dataset.d>0?"pageNext":"pagePrev"); });
   const v=$("mver"); if(v)v.onclick=()=>{if(recordUsable())verPrueba(it.ver);};
-  const bk=$("mback"); if(bk)bk.onclick=()=>recordChange(()=>{REC.view="grid";},"desdeIzq");
+  const bk=$("mback"); if(bk)bk.onclick=()=>recordBack();
   const c=$("mclose"); if(c)c.onclick=()=>closeRecord(()=>{if(mode==="invpresent")invMenu();});
   const q=$("mquit"); if(q)q.onclick=()=>closeRecord(()=>play([{who:"ines",mood:"sweat",text:"(Mejor vuelvo cuando tenga cómo hacerlo hablar.)"}],invMenu),true);
   const a=$("mact");if(a)a.onclick=()=>recordConfirm();
 }
-// Horizontal swipe is an ACTA touch adapter. ARM9 tracks an 8-unit
-// accumulated drag before changing selection; the CSS grid stays our own.
+// Convert browser coordinates into the logical DS touch surface.
 let recordDrag=null,recordSwallowClick=false;
 $("modal").addEventListener("pointerdown",e=>{
  recordDrag=null;recordSwallowClick=false;
- if(!recordUsable()||REC.view!=="grid"||!e.target.closest(".rcells"))return;
+ if(!recordUsable()||e.target.closest("button"))return;
+ if(REC.view==="grid"&&!e.target.closest(".rcells"))return;
+ if(REC.view==="det"){
+  const bounds=$("modal").getBoundingClientRect(),y=(e.clientY-bounds.top)*192/bounds.height;
+  if(y<32||y>112)return;
+ }
  recordDrag={x:e.clientX,y:e.clientY,id:e.pointerId,serial:recordProcess.stats().serial};
 });
 $("modal").addEventListener("pointerup",e=>{
@@ -1356,7 +1426,9 @@ $("modal").addEventListener("pointerup",e=>{
  if(!d||d.id!==e.pointerId||!recordUsable()||d.serial!==recordProcess.stats().serial)return;
  const dx=e.clientX-d.x,dy=e.clientY-d.y,threshold=$("modal").getBoundingClientRect().width*8/256;
  if(Math.abs(dx)<=threshold||Math.abs(dx)<=Math.abs(dy))return;
- recordSwallowClick=true;recordMove(dx<0?"right":"left");
+ recordSwallowClick=true;
+ if(REC.view==="det")recordMove("drag",Math.sign(dx)*Math.ceil(Math.abs(dx)*8/threshold));
+ else recordMove(dx<0?"pageNext":"pagePrev");
 });
 $("modal").addEventListener("pointercancel",()=>{recordDrag=null;});
 $("modal").addEventListener("click",e=>{if(recordSwallowClick){recordSwallowClick=false;e.preventDefault();e.stopImmediatePropagation();}},true);
@@ -1398,10 +1470,10 @@ function closeRecord(done,present=false){
  }
  return recordProcess.close(()=>{rememberRecord();const m=$("modal");$("verPrueba").style.display="none";m.classList.remove("recordEnter");m.classList.add("recordExit");
   if(!present)SFX.atras&&SFX.atras();else SFX.ok&&SFX.ok();
- },()=>{const valid=recordOwner===owner&&recordCurrent(),m=$("modal");m.style.display="none";m.classList.remove("recordExit");recordOwner=null;
+ },()=>{clearRecordGhost();const valid=recordOwner===owner&&recordCurrent(),m=$("modal");m.style.display="none";m.classList.remove("recordExit");recordOwner=null;
   if(owner.acquisition){resetEvidenceHUD();if(valid){cancelarTexto();owner.acquisition.done?.();}return;}
   if(!valid){recordConfirmation?.cancel();recordConfirmation=null;return;}if(!present)typeText.resume?.();else cancelarTexto();done?.();
- });
+ },{...recordTrack("close"),delay:1});
 }
 
 /* botones */
@@ -1874,12 +1946,12 @@ document.addEventListener("keydown",e=>{
    else if(action==="inspectPrevious")recordInspectMove(-1);
    else if(action==="inspectNext")recordInspectMove(1);
    else if(!recordUsable())return;
-   else if(action==="back")recordChange(()=>{REC.view="grid";},"desdeIzq");
+   else if(action==="back")recordBack();
    else if(action==="close"&&mode!=="present"&&mode!=="silpresent")closeRecord(()=>{if(mode==="invpresent")invMenu();});
    else if(["left","right","up","down"].includes(action))recordMove(action);
    else if(action==="detail")recordSelect(REC.sel);
    else if(action==="present")recordConfirm();
-   else if(action==="tab")recordChange(()=>{recTab=recTab==="pruebas"?"perfiles":"pruebas";REC.sel=recordIndex();REC.view="grid";SFX.pestana&&SFX.pestana();},recTab==="pruebas"?"desdeDer":"desdeIzq");
+   else if(action==="tab")recordSwitch();
    return;
   }
   if(e.key===" "||e.key==="Enter"){e.preventDefault();if(mode==="cross"&&crossReady())move(1);else $("box").onclick();}

@@ -12,7 +12,7 @@ const ACTA={ndsFlow:F};const gameTime={step:1000/59.8261,clearScope:scope=>{for(
 let now=0,id=0,jobs=new Map(),paused=0,resumed=0,cancelled=0,opened=0,completed=0,jingles=0,ducked=0,restored=0;
 const setTimeout=(fn,ms,scope)=>{jobs.set(++id,{fn,at:now+ms,scope});return id;},clearTimeout=k=>jobs.delete(k);
 function tick(ms){const end=now+ms;for(;;){const next=[...jobs].sort((a,b)=>a[1].at-b[1].at)[0];if(!next||next[1].at>end)break;jobs.delete(next[0]);now=next[1].at;next[1].fn();}now=end;}
-const nodes=new Map();function $(k){if(!nodes.has(k)){const cls=new Set();nodes.set(k,{style:{},dataset:{},innerHTML:"",textContent:"",hidden:true,className:"",classList:{add(...v){v.forEach(x=>cls.add(x));},remove(...v){v.forEach(x=>cls.delete(x));},contains:x=>cls.has(x),toggle(x,b){if(b)cls.add(x);else cls.delete(x);}},querySelector:s=>$(k+s),replaceChildren(){this.innerHTML="";}});}return nodes.get(k);}
+const nodes=new Map();function $(k){if(!nodes.has(k)){const cls=new Set();nodes.set(k,{style:{},dataset:{},innerHTML:"",textContent:"",hidden:true,className:"",classList:{add(...v){v.forEach(x=>cls.add(x));},remove(...v){v.forEach(x=>cls.delete(x));},contains:x=>cls.has(x),toggle(x,b){if(b)cls.add(x);else cls.delete(x);}},querySelectorAll:()=>[],querySelector:s=>$(k+s),replaceChildren(){this.innerHTML="";}});}return nodes.get(k);}
 // Minimal DOM for the real evidence-overlay nodes (including image load and dimensions).
 const document={createElement(tag){
   const node={tagName:tag.toUpperCase(),className:"",textContent:"",innerHTML:"",img:null,
@@ -43,7 +43,7 @@ const b={id:"b",name:"Cinturón",desc:"Objeto."};evBeat(b,"Fallas",()=>completed
 assert(EVIDENCE.length===2&&evAcquire&&recordPhase==="opening"&&jingles===1&&ducked===1,"dual-screen acquisition");
 assert(evBoxId==="b"&&$("evbox").classList.contains("acquiring")&&!$("evpanel").classList.contains("on"),"corner instead of panel");
 openRecord();tick(210);assert(recordUsable()&&REC.sel===1&&!recordCanPresent(),"real record opens on new evidence");
-recordSelect(1);tick(180);assert(REC.view==="det","inspect acquired item");
+recordSelect(1);tick(290);assert(REC.view==="det","inspect acquired item");
 recordChange(()=>{REC.view="grid";recTab="perfiles";REC.sel=0;});tick(180);
 assert(recItems()[REC.sel].name==="Justo","profiles accessible during acquisition");
 closeRecord();closeRecord();tick(180);assert(!evAcquire&&recordPhase==="closed"&&completed===3&&restored===1,"acquisition returns once");
