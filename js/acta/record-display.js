@@ -200,58 +200,114 @@ function drawRows(c,rows,x,y,step,color,highlight,count=rows.length){
   drawText(c,s,x+dx,y+i*step,r?highlight:color);
  }));
 }
-function title(c,name,x,y,w,h){
- framePanel(c,x,y,w,h,palette.panel);
- font(c,11);
- const split=lines(c,name,w-10);
- if(split.length===1){label(c,name,x+5,y+Math.floor(h/2),w-10,palette.light,12);return;}
- const strings=split.map(r=>r.map(t=>t[1]).join(" "));
- label(c,strings[0],x+5,y+7,w-10,palette.light,11);
- label(c,strings.slice(1).join(" "),x+5,y+17,w-10,palette.light,11);
-}
-function arrow(c,x,y,w,h,d){
- framePanel(c,x,y,w,h,"#263c56");
- // Continuous strokes are antialiased at the output resolution.
- const cx=x+w/2,cy=y+h/2;
- c.save();c.strokeStyle=palette.light;c.lineWidth=1.7;c.lineJoin="round";c.lineCap="round";
- c.beginPath();c.moveTo(cx-d*2.5,cy-5);c.lineTo(cx+d*3,cy);c.lineTo(cx-d*2.5,cy+5);c.stroke();c.restore();
-}
-function drawGrid(c,m){
- const {items,index,hidden}=m,page=index>>3,selected=items[index];
- title(c,selected?.name||"(Sin registros)",24,33,208,26);
- framePanel(c,28,59,200,101,"#16263b");
- for(let slot=0;slot<8;slot++){
-  const x=34+48*(slot%4),y=62+48*(slot>>2),i=page*8+slot,item=items[i];
-  const active=!!item&&i===index&&!hidden;
-  framePanel(c,x,y,44,44,item?palette.paper:"#22354b",active?palette.light:item?palette.edge:"#3b4b5e");
-  if(active){
-   rect(c,x,y,44,2,palette.light);rect(c,x,y+42,44,2,palette.light);
-   rect(c,x,y,2,44,palette.light);rect(c,x+42,y,2,44,palette.light);
+// Translate the record routine's draw calls into ACTA artwork.
+// No independent grid, detail coordinates or transition choreography here.
+function drawCommands(c,model,phase,sample){
+ const {items,index,detail,profiles,previous,other,hidden}=model;
+ const transition=phase==="detail"||phase==="back";
+ const isDetail=detail&&!transition,slot=index&7,page=index>>3;
+ const prior=previous?.items?previous:{...model,index:previous?.index??index};
+ const otherPage=phase==="tab"?(prior.index>>3):0;
+ const stream=commands({
+  detail:isDetail,profiles,count:items.length,slot,page,
+  tick:gameTime.frame(),phase,sample,hidden:hidden||!items[index],
+  otherCount:other?.length||0,otherSlot:prior.index&7,otherPage,previousPage:prior.index>>3
+ });
+ // The arrows' presence is dictated by the procedure, including its blink state.
+ // Side rails should be invisible only when navigation is unavailable.
+ const canNavigate=isDetail?items.length>1:items.length>8;
+ const ordered=stream.slice().sort((a,b)=>a[5]-b[5]);
+ const infoFor=(m,it)=>[it?.tipo?"Tipo: "+it.tipo:m.profiles?"Perfil":"",it?.origen?"Origen: "+it.origen:""].filter(Boolean).join("\n");
+ const sheetModel=phase==="sheet"?prior:model;
+ const nameModel=(id)=>phase==="sheet"?prior:phase==="tab"&&((id===72)!==profiles)?prior:model;
+ for(const [id,x,y,w,h,z,u,v,sw,sh,angle] of ordered){
+  if(id<0||w<=0||h<=0)continue;
+  c.save();
+  if(angle){
+   const k=Math.abs(Math.cos(angle*Math.PI/32768));
+   c.translate(128,0);c.scale(Math.max(.004,k),1);c.translate(-128,0);
   }
-  if(item&&!(i===index&&hidden))icon(c,item,x+4,y+4,36,36);
+  if(id>=22&&id<=29){
+   if(canNavigate){
+    if(id===25||id===29){
+     const cx=x+w/2,cy=y+h/2,d=id===25?-1:1;
+     c.strokeStyle=palette.light;c.lineWidth=1.7;c.lineJoin="round";c.lineCap="round";
+     c.beginPath();c.moveTo(cx-d*2.5,cy-5);c.lineTo(cx+d*3,cy);c.lineTo(cx-d*2.5,cy+5);c.stroke();
+    }else{
+     rect(c,x+1,y,w-2,h,"#263c56");rect(c,x+1,y,1,h,palette.edge);rect(c,x+w-2,y,1,h,palette.edge);
+     if(id===22||id===26)rect(c,x+1,y,w-2,1,palette.gold);
+     if(id===24||id===28)rect(c,x+1,y+h-1,w-2,1,palette.edge);
+    }
+   }
+  }else if(id>=30&&id<=32){
+   rect(c,x,y,w,h,palette.panel);
+   if(id===30)rect(c,x,y,1,h,palette.edge);
+   if(id===31)rect(c,x+w-1,y,1,h,palette.edge);
+   if(id===32){
+    // The original routine emits one 48-pixel-wide column tile.
+    // Decorate its two cells using ACTA's own palette.
+    const inset=4,cell=w-8;
+    for(let top=y+8;top+cell<=y+h;top+=w)framePanel(c,x+inset,top,cell,cell,"#22354b","#3b4b5e");
+   }
+  }else if(id===34){
+   if(z<0)rect(c,x,y,w,h,palette.panel);
+  }else if(id>=35&&id<=38){
+   const l=id===35||id===37,t=id===35||id===36;
+   // Only draw the outside edges of each corner tile.
+   rect(c,l?x:x+w-1,y,1,h,palette.light);
+   rect(c,x,t?y:y+h-1,w,1,palette.light);
+  }else if(id>=39&&id<=44){
+   rect(c,x,y,w,h,palette.panel);
+   if(id===39||id===42)rect(c,x,y,1,h,palette.edge);
+   if(id===40||id===43)rect(c,x+w-1,y,1,h,palette.edge);
+   if(id<=41)rect(c,x,y,w,1,palette.gold);
+   else rect(c,x,y+h-1,w,1,palette.edge);
+  }else if(id>=45&&id<=47){
+   rect(c,x,y,w,h,palette.panel);
+   rect(c,x,y,w,1,palette.gold);rect(c,x,y+h-1,w,1,palette.edge);
+   if(id===45)rect(c,x,y,1,h,palette.edge);
+   if(id===46)rect(c,x+w-1,y,1,h,palette.edge);
+  }else if(id===48){
+   rect(c,x,y,w,h,palette.bg);rect(c,x,y+h-1,w,1,palette.edge);
+  }else if(id>=50&&id<=65){
+   const alternate=(id>=58)!==profiles;
+   const src=phase==="page"?(alternate?model:prior):alternate?(phase==="tab"?prior:{items:other||[],index:0}):model;
+   const item=src.items[(src.index>>3)*8+(id-50)%8];
+   if(item){
+    framePanel(c,x,y,w,h,palette.paper);
+    const hide=hidden&&src===model&&item===items[index];
+    if(!hide)icon(c,item,x+2,y+2,w-4,h-4);
+   }
+  }else if(id===66||id===70){
+   const it=model.items[index];
+   framePanel(c,x,y,w,h,palette.paper);
+   if(it&&!hidden)icon(c,it,x+2,y+2,w-4,h-4);
+  }else if(id===68||id===72){
+   const m=nameModel(id),name=m.items[m.index]?.name||"(Sin registros)";
+   // Use the emitted area; reduce font only if a long name needs it.
+   font(c,12);const size=Math.max(9,Math.min(12,12*(w-4)/Math.max(1,width(c,name))));
+   label(c,name,x+2,y+h/2,w-4,palette.light,size);
+  }else if(id===67||id===71){
+   const m=sheetModel,it=m.items[m.index],info=infoFor(m,it);
+   rect(c,x,y,w,h-2,palette.paper);
+   font(c,11);
+   const rows=lines(c,info,w-8),limit=Math.floor((h-5)/11),overflow=rows.length>limit;
+   drawRows(c,rows,x+4,y+6,11,palette.ink,palette.ink,overflow?limit-1:limit);
+   if(overflow)label(c,"+ Ver descripción",x+4,y+h-7,w-8,palette.ink,10,"left");
+  }else if(id===69||id===73){
+   const m=model,it=m.items[m.index],info=infoFor(m,it);
+   font(c,11);
+   const overflow=lines(c,info,120).length>4;
+   const rows=lines(c,[overflow?info:"",m.description||""].filter(Boolean).join("\n"),w-38);
+   const max=Math.max(0,rows.length-3),scroll=Math.min(max,Math.max(0,m.scroll||0));
+   model.maxScroll=max;
+   drawRows(c,rows.slice(scroll,scroll+3),x+14,y+8,14,palette.white,"#ffb9a4");
+   if(scroll)label(c,"▲",x+w-21,y+7,9,palette.light,10);
+   if(scroll<max)label(c,"▼",x+w-21,y+h-10,9,palette.light,10);
+  }
+  c.restore();
  }
- if(items.length>8){arrow(c,3,56,18,96,-1);arrow(c,235,56,18,96,1);}
-}
-function drawDetail(c,m,recordScroll=false){
- const {items,index}=m,item=items[index];
- framePanel(c,20,34,70,74,palette.paper);
- if(item&&!m.hidden)icon(c,item,24,40,62,62);
- title(c,item?.name||"(Sin registros)",94,34,142,26);
- framePanel(c,94,61,142,47,palette.paper);
- font(c,11);
- const info=[item?.tipo?"Tipo: "+item.tipo:m.profiles?"Perfil":"",item?.origen?"Origen: "+item.origen:""].filter(Boolean).join("\n");
- const metadata=lines(c,info,132),overflow=metadata.length>4;
- drawRows(c,metadata,99,67,10,palette.ink,palette.ink,overflow?3:4);
- if(overflow)label(c,"+ Ver descripción",99,99,132,palette.ink,10,"left");
- if(items.length>1){arrow(c,2,40,16,64,-1);arrow(c,238,40,16,64,1);}
- framePanel(c,8,112,240,48,palette.panel);
- font(c,11);
- const desc=[overflow?info:"",m.description||""].filter(Boolean).join("\n");
- const rows=lines(c,desc,218),max=Math.max(0,rows.length-3),scroll=Math.min(max,Math.max(0,m.scroll||0));
- if(recordScroll)m.maxScroll=max;
- drawRows(c,rows.slice(scroll,scroll+3),14,121,14,palette.white,"#ffb9a4");
- if(scroll)label(c,"▲",235,120,9,palette.light,10);
- if(scroll<max)label(c,"▼",235,151,9,palette.light,10);
+ return stream;
 }
 function drawControls(c,m){
  for(const {text,x,y,w,h,active} of m.controls){
@@ -272,28 +328,11 @@ function paint(canvas,model,phase="",sample={}){
  c.setTransform(scale,0,0,scale,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.textBaseline="middle";
  rect(c,0,0,256,192,palette.bg);
  rect(c,0,31,256,1,palette.edge);rect(c,0,162,256,1,palette.edge);
- // Reuse the central clock's motion samples, while composing ACTA's own art.
- const prev=model.previous?.items?model.previous:{...model,index:model.previous?.index??model.index};
- const draw=(m,detail,dx=0)=>{
-  c.save();c.translate(Math.round(dx),0);
-  detail?drawDetail(c,m,m===model):drawGrid(c,m);c.restore();
- };
+ // The interpreter is the sole source of on-screen record drawing orders.
  c.save();c.beginPath();c.rect(0,32,256,130);c.clip();
- if((phase==="page"||phase==="sheet")&&Number.isFinite(sample.incoming)){
-  draw(prev,phase==="sheet",sample.outgoing);draw(model,phase==="sheet",sample.incoming);
- }else if(phase==="tab"||phase==="open"||phase==="close"){
-  const a=Number.isFinite(sample.angle)?sample.angle:180;
-  const scale=Math.abs(Math.cos(a*Math.PI/180));
-  c.translate(128,0);c.scale(Math.max(scale,0.004),1);c.translate(-128,0);
-  draw(phase==="tab"&&a<90?prev:model,model.detail);
- }else if(phase==="detail"||phase==="back"){
-  const fraction=Math.min(1,Math.max(0,(sample.height||0)/48));
-  // The expanding description follows the original frame schedule.
-  draw(model,false);
-  c.save();c.beginPath();c.rect(0,32,Math.round(256*fraction),130);c.clip();
-  draw(model,true);c.restore();
- }else draw(model,model.detail);
+ const stream=drawCommands(c,model,phase,sample);
  c.restore();
+ if(canvas.dataset){canvas.dataset.arm9=model.detail&&phase!=="detail"&&phase!=="back"?"0207b120":"0207f560";canvas.dataset.drawCommands=String(stream.length);}
  drawControls(c,model);
 
 }
