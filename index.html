@@ -6,6 +6,7 @@
 <title>ACTA CERO</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=recordHD3">
+<style>#title{overflow-y:auto;justify-content:safe center}#title>*{flex-shrink:0}#title #trialRecord{font-size:clamp(14px,4cqw,19px)}</style>
 </head>
 <body>
 <div id="ds">
@@ -42,6 +43,7 @@
     <div id="casoSel"></div>
     <p id="casoIntro">Valparaíso. Un defensor en su primer juicio. Y un cuadro de casi dos metros que habría salido por una ventana de sesenta centímetros.</p>
     <button class="gold" id="contBtn" style="display:none">▶ Continuar partida</button>
+    <button class="gold" id="trialRecord">Probar expediente · Caso 1</button>
     <button class="gold" id="startBtn">▶ Nueva partida</button>
     <button id="musBtn">🎵 Mi música</button>
     <div id="musPanel"></div>
@@ -67,9 +69,26 @@
 <script src="assets/personajes/atlas.js?v=223"></script>
 <script src="js/assets.js?v=223"></script>
 <script src="js/acta/clips.js?v=justosweat1"></script><script src="js/acta/justo-nds.js?v=pointv4"></script>
-<script src="js/acta/record-display.js?v=recordARM9Adapter"></script>
-<script src="js/engine.js?v=actaComposition2"></script>
+<script src="js/acta/record-display.js?v=courtClock4"></script>
+<script src="js/engine.js?v=courtClock4"></script>
 <script src="js/investigacion.js?v=clock03"></script>
 <script src="js/musica.js?v=ritmo2"></script>
+<script>
+// Experimental branch only. Resume the existing case just before the autopsy.
+$("trialRecord").onclick=()=>prepararInicio(()=>{
+ selectCase("caso1");
+ const report=SCRIPT.findIndex(line=>line.evidence==="autopsia");
+ if(report<2)throw Error("No se encontró la entrega del informe");
+ SAVEKEY="actacero_pruebas_expediente_caso1";
+ pc=report-2;
+ for(const line of SCRIPT.slice(0,pc)){
+  if(line.evidence&&EVX[line.evidence]&&!EVIDENCE.some(it=>it.id===line.evidence))EVIDENCE.push(EVX[line.evidence]);
+  if(line.meet)G.met[line.meet]=1;
+ }
+ checkpoint=pc;
+ $("title").style.display="none";
+ music("corte");run();
+});
+</script>
 </body>
 </html>
