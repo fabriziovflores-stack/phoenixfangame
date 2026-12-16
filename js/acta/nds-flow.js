@@ -408,7 +408,9 @@ function createRecordSession(clock,phaseChanged=()=>{}){
   if(track)track.frames.forEach((sample,i)=>clock.setTimeout(()=>{
    if(token===serial)track.draw(sample);
   },(1+i+(track.delay||0))*clock.step,scope));
-  clock.setTimeout(()=>{if(token!==serial)return;if(to==="closed")owner=null;set(to);finish?.();},frames*clock.step,scope);
+  // Finish only after the final ARM9-derived animation sample has been painted.
+  const duration=track?Math.max(frames,track.frames.length+(track.delay||0)+1):frames;
+  clock.setTimeout(()=>{if(token!==serial)return;if(to==="closed")owner=null;set(to);finish?.();},duration*clock.step,scope);
   return true;
  }
  return {
