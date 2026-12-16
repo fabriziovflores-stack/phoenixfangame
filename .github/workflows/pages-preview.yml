@@ -22,7 +22,7 @@ jobs:
       - name: Obtener juego completo, incluyendo su musica
         uses: actions/checkout@v4
         with:
-          ref: acta-expediente-fidelidad-nds
+          ref: ca89e22be3e880279a821ffd318f16472ac9fbff
           lfs: true
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
