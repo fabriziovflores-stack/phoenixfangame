@@ -1459,7 +1459,11 @@ function recordInspectMove(delta){
  const next=state.index+delta;if(next<0)return false;if(next>=state.list.length)return closeRecordInspection();
  state.index=next;SFX.hoja&&SFX.hoja();marcaRitmo("record inspect page");return paintRecordInspection();
 }
-function miniFace(who){ if(ART[who]) return `<img src="${ART[who].face}" style="height:9cqw;image-rendering:pixelated">`; return sprite(who,"normal",null,0,0).replace('viewBox="0 0 256 192"','viewBox="96 2 64 72" shape-rendering="crispEdges"'); }
+function miniFace(who){
+ const art=ART[who];
+ if(art?.face)return `<img src="${art.face}" style="height:9cqw;image-rendering:pixelated">`;
+ if(art?.base)return `<img src="${art.base}" style="width:100%;height:100%;object-fit:cover;object-position:50% 0%;image-rendering:pixelated">`;
+ return sprite(who,"normal",null,0,0).replace('viewBox="0 0 256 192"','viewBox="96 2 64 72" shape-rendering="crispEdges"'); }
 function closeRecord(done,present=false){
  if(!recordUsable())return false;
  const owner=recordOwner;
