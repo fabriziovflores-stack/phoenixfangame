@@ -1325,7 +1325,7 @@ function renderRecord(){
  box.replaceChildren(canvas);
  const controls=[],prompt=String(REC.prompt||"").replace(/<[^>]*>/g,"");
  const description=it?[prompt,G.notes["desc:"+it.id]||it.desc,G.notes[it.id]].filter(Boolean).join("\n"):"";
- const model={items,index:REC.sel,detail,profiles,previous:previous&&{index:previous.index},other:profiles?EVIDENCE:PROFILES.filter(p=>!p.hidden||G.met[p.id]),controls,scroll:0,description,prompt};
+ const model={items,index:REC.sel,detail,profiles,previous:previous&&{items:previous.items,index:previous.index,detail:previous.detail,profiles:previous.profiles,description:previous.description,scroll:previous.scroll,hidden:previous.hidden},other:profiles?EVIDENCE:PROFILES.filter(p=>!p.hidden||G.met[p.id]),controls,scroll:0,description,prompt};
  const info=document.createElement("span");info.className="recordSR";info.setAttribute("aria-live","polite");
  info.textContent=[it?.name,detail?description:prompt].filter(Boolean).join(". ");box.append(info);
  function control(id,name,x,y,w,h,fn,text="",active=false){
@@ -1342,8 +1342,8 @@ function renderRecord(){
  });
  if(items.length>(detail?1:8)){
   const [w,y,h]=detail?[20,40,64]:[24,56,96];
-  control("prev",detail?"Ficha anterior":"Página anterior",0,y,w,h,()=>recordMove("pagePrev"));
-  control("next",detail?"Ficha siguiente":"Página siguiente",256-w,y,w,h,()=>recordMove("pageNext"));
+  control("recordPrev",detail?"Ficha anterior":"Página anterior",0,y,w,h,()=>recordMove("pagePrev"));
+  control("recordNext",detail?"Ficha siguiente":"Página siguiente",256-w,y,w,h,()=>recordMove("pageNext"));
  }
  if(detail)control("mback","Volver",0,164,80,28,recordBack,"Volver");
  else if(evAcquire)control("mcontinue","Continuar",165,164,91,28,()=>closeRecord(),"Continuar");
