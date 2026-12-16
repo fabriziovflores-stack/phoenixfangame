@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}preview-expediente-nds.html
+      url: ${{ steps.deployment.outputs.page_url }}caida-final-c669c2e.html
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,6 +46,7 @@ jobs:
           cp preview/js/acta/record-display.js _site/js/acta/record-expediente.js
           cp preview/css/style.css _site/css/expediente.css
           sed -e 's|js/engine.js?|js/engine-expediente.js?|' -e 's|js/acta/record-display.js?|js/acta/record-expediente.js?|' -e 's|css/style.css?|css/expediente.css?|' preview/index.html > _site/preview-expediente-nds.html
+          cp _site/preview-expediente-nds.html _site/caida-final-c669c2e.html
           cmp stable/index.html _site/index.html
           test -s _site/assets/musica/juicio.mp3
           grep -q 'trialRecord' _site/preview-expediente-nds.html
