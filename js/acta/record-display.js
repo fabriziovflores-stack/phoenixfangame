@@ -109,6 +109,13 @@ function commands({detail=false,profiles=false,count=1,slot=0,page=0,tick=0,phas
 // The web host supplies textures for ACTA items, names and translated controls.
 // Everything in the record viewport is composited into one 256 x 192 surface.
 const textures=[],cache=new Map();
+// Compose every ARM9-derived layer at the native NDS framebuffer resolution.
+const framebuffers=new WeakMap();
+function framebuffer(canvas){
+ let frame=framebuffers.get(canvas);
+ if(!frame){frame=document.createElement("canvas");frame.width=256;frame.height=192;framebuffers.set(canvas,frame);}
+ return frame;
+}
 let refresh=null;
 function init(){
  if(textures.length)return;
@@ -163,8 +170,9 @@ function lines(c,value,width){
 }
 function paint(canvas,model,phase="",sample={}){
  init();
- const c=canvas.getContext("2d"),{items,index,detail,profiles,previous,other,controls,scroll,description,hidden}=model;
+ const target=canvas.getContext("2d"),frame=framebuffer(canvas),c=frame.getContext("2d",{alpha:false}),{items,index,detail,profiles,previous,other,controls,scroll,description,hidden}=model;
  const selected=items[index],page=index>>3,slot=index&7;
+ c.setTransform(1,0,0,1,0,0);
  c.imageSmoothingEnabled=false;c.textBaseline="middle";c.font="12px Igiari, monospace";
  c.fillStyle="#b4b4b4";c.fillRect(0,0,256,192);
  const transition=phase==="detail"||phase==="back";
@@ -222,8 +230,13 @@ function paint(canvas,model,phase="",sample={}){
   label(text,x+4,y+h/2,w-8,active?"#ffe490":"#fff");
  }
  if(!detail){
+  c.font="12px Igiari, monospace";
   label(model.prompt||((page+1)+"/"+Math.max(1,Math.ceil(items.length/8))),84,178,88,"#222");
  }
+ // Present a single native-resolution surface with nearest-neighbor sampling.
+ target.imageSmoothingEnabled=false;
+ target.clearRect(0,0,canvas.width,canvas.height);
+ target.drawImage(frame,0,0,canvas.width,canvas.height);
 }
 function mount(canvas,model){
  const repaint=()=>{if(canvas.isConnected)paint(canvas,model,model.phase,model.sample);};
