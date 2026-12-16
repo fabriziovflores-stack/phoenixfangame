@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}caida-final-c669c2e.html
+      url: ${{ steps.deployment.outputs.page_url }}hud-pruebas-4f6f23c.html
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: c669c2e4a52c532da4d139a4da0b9d205f705572
+          ref: 4f6f23c7ecd91e85a1bf800e9cdaae9d1335d2ad
           path: preview
           sparse-checkout: |
             index.html
@@ -47,6 +47,8 @@ jobs:
           cp preview/css/style.css _site/css/expediente.css
           sed -e 's|js/engine.js?|js/engine-expediente.js?|' -e 's|js/acta/record-display.js?|js/acta/record-expediente.js?|' -e 's|css/style.css?|css/expediente.css?|' preview/index.html > _site/preview-expediente-nds.html
           cp _site/preview-expediente-nds.html _site/caida-final-c669c2e.html
+          cp _site/preview-expediente-nds.html _site/hud-pruebas-4f6f23c.html
+          grep -q 'trialCross' _site/hud-pruebas-4f6f23c.html
           cmp stable/index.html _site/index.html
           test -s _site/assets/musica/juicio.mp3
           grep -q 'trialRecord' _site/preview-expediente-nds.html
