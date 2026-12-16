@@ -36,7 +36,7 @@ function commands({detail=false,profiles=false,count=1,slot=0,page=0,tick=0,phas
    ram[proc+1]=4;ram[proc+2]=1;ram[state+9]=page;ram[state+tab*3]=previousPage;
    ram[proc+184]=sample.incoming<0?16:32;put(screen+8,sample.outgoing);put(screen+20,sample.incoming);ram[work+31]=1;
   }
-  if(phase==="tab"){ram[state+8]=1-tab;put(state+6,sample.angle);ram[work+31]=1;ram[proc+1]=5;}
+  if(phase==="tab"){ram[state+8]=sample.angle<90?1-tab:tab;put(state+6,sample.angle);ram[work+31]=1;ram[proc+1]=5;}
   if(phase==="open"||phase==="close"){put(state+6,sample.angle%180);put(work+114,sample.edge);put(work+138,sample.edge);ram[work+31]=1;}
   if(phase==="detail"||phase==="back"){
    put(work+34,sample.x);put(work+36,sample.y);put(work+38,sample.width??34);
@@ -218,8 +218,8 @@ function drawCommands(c,model,phase,sample){
  const canNavigate=isDetail?items.length>1:items.length>8;
  const ordered=stream.slice().sort((a,b)=>a[5]-b[5]);
  const infoFor=(m,it)=>[it?.tipo?"Tipo: "+it.tipo:m.profiles?"Perfil":"",it?.origen?"Origen: "+it.origen:""].filter(Boolean).join("\n");
- const sheetModel=phase==="sheet"?prior:model;
- const nameModel=(id)=>phase==="sheet"?prior:phase==="tab"&&((id===72)!==profiles)?prior:model;
+ const sheetModel=model;
+ const nameModel=(id)=>phase==="tab"&&((id===72)!==profiles)?prior:model;
  for(const [id,x,y,w,h,z,u,v,sw,sh,angle] of ordered){
   if(id<0||w<=0||h<=0)continue;
   c.save();
@@ -330,7 +330,16 @@ function paint(canvas,model,phase="",sample={}){
  rect(c,0,31,256,1,palette.edge);rect(c,0,162,256,1,palette.edge);
  // The interpreter is the sole source of on-screen record drawing orders.
  c.save();c.beginPath();c.rect(0,32,256,130);c.clip();
- const stream=drawCommands(c,model,phase,sample);
+ let stream;
+ if(phase==="sheet"&&model.previous?.items&&Number.isFinite(sample.incoming)&&Number.isFinite(sample.outgoing)){
+  // Each page has its own item, metadata, notes and scroll position.
+  // Use the two displacements supplied by the game clock for the whole sheet.
+  stream=[];
+  for(const [sheet,offset] of [[model.previous,sample.outgoing],[model,sample.incoming]]){
+   c.save();c.translate(offset,0);c.beginPath();c.rect(0,0,256,192);c.clip();
+   stream.push(...drawCommands(c,sheet,"",{}));c.restore();
+  }
+ }else stream=drawCommands(c,model,phase,sample);
  c.restore();
  if(canvas.dataset){canvas.dataset.arm9=model.detail&&phase!=="detail"&&phase!=="back"?"0207b120":"0207f560";canvas.dataset.drawCommands=String(stream.length);}
  drawControls(c,model);
