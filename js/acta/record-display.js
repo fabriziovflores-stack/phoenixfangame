@@ -185,7 +185,7 @@ function paint(canvas,model,phase="",sample={}){
   }else if(id<66){
    const alt=(id>=58)!==profiles;
    const src=alt?(phase==="page"?items:other):items;
-   const first=phase==="page"?(alt?page:previous.index>>3):alt?(previous?.index||0)>>3:page;
+   const first=phase==="page"?(alt?page:(previous?.index||0)>>3):alt?(previous?.index||0)>>3:page;
    c.fillStyle="#b4b4b4";c.fillRect(x,y,w,h);
    icon(c,src[first*8+(id-50)%8],x,y,w,h);
   }else if(id===66||id===70){
@@ -198,7 +198,8 @@ function paint(canvas,model,phase="",sample={}){
    c.textAlign="left";c.fillStyle="#272727";c.font="11px Igiari, monospace";
    lines(c,info,w-5).slice(0,4).forEach((row,j)=>row.forEach(([dx,s])=>c.fillText(s,x+3+dx,y+6+j*12,w-4)));
   }else if(id===69||id===73){
-   const rows=lines(c,description,221);
+   c.font="11px Igiari, monospace";
+    const rows=lines(c,description||"",221);
    model.maxScroll=Math.max(0,rows.length-3);
    c.textAlign="left";
    rows.slice(scroll,scroll+3).forEach((row,j)=>row.forEach(([dx,s,red])=>{
@@ -217,6 +218,7 @@ function paint(canvas,model,phase="",sample={}){
    c.drawImage(t,7,224,1,32,x+6,y,w-12,h);
    c.drawImage(t,106,224,6,32,x+w-6,y,6,h);
   }
+  c.font="12px Igiari, monospace";
   label(text,x+4,y+h/2,w-8,active?"#ffe490":"#fff");
  }
  if(!detail){
