@@ -381,10 +381,10 @@ function motion(mode,slot=0,back=false,profiles=false,drag=0){
    r[1]=1;r[2]=1;
    if(get(work+92)>0)run(543452,543496);
    else run(543496,543680);
-   frames.push({x:get(work+34),y:get(work+36),offset:get(work+60),height:get(work+92)});
+   frames.push({nameX:get(work+8),nameY:get(work+10),nameWidth:get(work+12),panel:get(work+14),x:get(work+34),y:get(work+36),offset:get(work+60),height:get(work+92)});
    if(get(work+60)===256&&get(work+14)===19)break;
   }else{
-   run(544732);frames.push({x:get(work+34),y:get(work+36),offset:get(work+60),height:get(work+92),width:get(work+38),panel:get(work+14)});
+   run(544732);frames.push({nameX:get(work+8),nameY:get(work+10),nameWidth:get(work+12),panel:get(work+14),x:get(work+34),y:get(work+36),offset:get(work+60),height:get(work+92),width:get(work+38)});
   }
   if(!closing&&mem[proc+2])break;
  }

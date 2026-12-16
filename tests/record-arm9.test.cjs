@@ -80,3 +80,33 @@ for(let i=0;i<8;i++){
  const f=A.motion("detail",i);assert.equal(f.length,17);assert.deepEqual([f.at(-1).x,f.at(-1).y],[19,38]);
 }
 console.log("PASS AGYX grid, profiles, sheets, gestures and motion");
+
+// Drive both original draw procedures without a browser or a GPU.
+require("../js/acta/record-display.js");
+const {commands}=globalThis.ActaRecordDisplay;
+if(process.env.AGYX_NDS){
+ const rom=fs.readFileSync(process.env.AGYX_NDS),src=read("js/acta/record-display.js");
+ let blocks=0,bytes=0;
+ for(const [,offset,b64] of src.matchAll(/load\((\d+),'([^']+)'\);/g)){
+  const chunk=Buffer.from(b64,"base64");assert.deepEqual(chunk,rom.subarray(+offset,+offset+chunk.length));
+  blocks++;bytes+=chunk.length;
+ }
+ assert.equal(blocks,8);console.log("AGYX draw code and data verified",bytes,"bytes");
+}
+for(const profiles of [false,true]){
+ const grid=commands({count:8,slot:6,profiles});
+ const icons=grid.filter(([id])=>id>=50&&id<66);
+ assert.equal(icons.length,8);
+ assert.deepEqual(icons.map(o=>o.slice(1,5)),A.cells.map(([x,y])=>[x+2,y+2,40,40]));
+ assert.deepEqual(grid.find(o=>o[0]===35).slice(1,3),[130,110]);
+ const det=commands({count:8,detail:true,profiles});
+ assert.deepEqual(det.find(o=>o[0]===(profiles?70:66)).slice(1,5),[21,40,64,64]);
+ assert.deepEqual(det.find(o=>o[0]===(profiles?73:69)).slice(1,5),[0,113,256,48]);
+ for(const phase of ["open","close","tab","sheet","page","detail","back"]){
+  for(const sample of A.motion(phase,3,false,profiles)){
+   const trace=commands({phase,sample,count:12,otherCount:3,detail:phase==="sheet",page:1,slot:3,profiles});
+   assert.ok(trace.length>0&&trace.every(op=>op.every(Number.isFinite)));
+  }
+ }
+}
+console.log("PASS AGYX original display routines");
