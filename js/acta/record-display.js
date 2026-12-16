@@ -107,14 +107,12 @@ function commands({detail=false,profiles=false,count=1,slot=0,page=0,tick=0,phas
  throw Error("DS draw budget "+pc);
 }
 // The web host supplies textures for ACTA items, names and translated controls.
-// Everything in the record viewport is composited into one 256 x 192 surface.
+// The coordinate system stays 256 x 192 for record controls and animation.
 const cache=new Map();let initialized=false;
-// Compose every ARM9-derived layer at the native NDS framebuffer resolution.
-const framebuffers=new WeakMap();
-function framebuffer(canvas){
- let frame=framebuffers.get(canvas);
- if(!frame){frame=document.createElement("canvas");frame.width=256;frame.height=192;framebuffers.set(canvas,frame);}
- return frame;
+const RECORD_W=256,RECORD_H=192;
+function displayScale(canvas){
+ const box=canvas.getBoundingClientRect?.(),dpr=Number(root.devicePixelRatio)||1;
+ return Math.max(3,Math.min(8,Math.ceil(Math.max((box?.width||0)/RECORD_W,(box?.height||0)/RECORD_H)*dpr)));
 }
 let refresh=null;
 function init(){
@@ -122,7 +120,7 @@ function init(){
  // Explicitly request the two actual record font sizes before the first stable repaint.
  // document.fonts.ready alone does not guarantee a face has been requested yet.
  if(document.fonts?.load){
-  Promise.all([document.fonts.load("12px Igiari"),document.fonts.load("11px Igiari"),document.fonts.load("10px Igiari")]).then(()=>{textCache.clear();refresh?.();}).catch(()=>refresh?.());
+  Promise.all([document.fonts.load("12px Igiari"),document.fonts.load("11px Igiari"),document.fonts.load("10px Igiari")]).then(()=>refresh?.()).catch(()=>refresh?.());
  }else document.fonts?.ready.then(()=>refresh?.());
 }
 function icon(c,item,x,y,w,h){
@@ -157,27 +155,13 @@ function framePanel(c,x,y,w,h,fill=palette.panel,edge=palette.edge){
  rect(c,x+2,y+2,w-4,1,palette.gold);
 }
 function font(c,size){c.font=size+"px Igiari, monospace";c.textBaseline="middle";}
-function width(c,s){return Math.ceil(c.measureText(s).width);}
-// Rasterize each text run once and quantize its coverage to opaque pixels.
-// This keeps the native canvas crisp even on browsers with antialiased fonts.
-const textCache=new Map();
-function pixelText(c,s,x,y,color){
+function width(c,s){return c.measureText(s).width;}
+// Draw the original game font directly on the high-resolution canvas.
+function drawText(c,s,x,y,color){
  if(!s)return;
- const key=c.font+"|"+color+"|"+s;
- let bitmap=textCache.get(key);
- if(!bitmap){
-  const w=width(c,s)+4,h=24;
-  bitmap=document.createElement("canvas");bitmap.width=w;bitmap.height=h;
-  const b=bitmap.getContext("2d");b.font=c.font;b.textBaseline="middle";
-  b.textAlign="left";b.fillStyle=color;b.fillText(s,2,12);
-  const pixels=b.getImageData(0,0,w,h);
-  const data=pixels.data;
-  for(let i=3;i<data.length;i+=4)data[i]=data[i]>=48?255:0;
-  b.putImageData(pixels,0,0);
-  if(textCache.size>=512)textCache.clear();
-  textCache.set(key,bitmap);
- }
- c.drawImage(bitmap,Math.round(x)-2,Math.round(y)-12);
+ c.fillStyle=color;
+ c.textAlign="left";
+ c.fillText(s,x,y);
 }
 function fit(c,value,max){
  const s=String(value??"");if(width(c,s)<=max)return s;
@@ -186,10 +170,10 @@ function fit(c,value,max){
 }
 function label(c,value,x,y,w,color=palette.white,size=12,align="center"){
  c.save();font(c,size);c.textAlign="left";c.fillStyle=color;
- const s=fit(c,value,w);const dx=align==="center"?Math.floor((w-width(c,s))/2):0;
- pixelText(c,s,x+dx,y,color);c.restore();
+ const s=fit(c,value,w);const dx=align==="center"?(w-width(c,s))/2:0;
+ drawText(c,s,x+dx,y,color);c.restore();
 }
-// Measure on the same integer grid used to draw. Long words are split instead
+// Measure using the same font and scale used to draw. Long words are split instead
 // of being squeezed by fillText's maxWidth or clipped outside their panel.
 function lines(c,value,max){
  const result=[];let red=false,row=[],used=0;
@@ -213,7 +197,7 @@ function lines(c,value,max){
 function drawRows(c,rows,x,y,step,color,highlight,count=rows.length){
  c.textAlign="left";
  rows.slice(0,count).forEach((row,i)=>row.forEach(([dx,s,r])=>{
-  pixelText(c,s,x+dx,y+i*step,r?highlight:color);
+  drawText(c,s,x+dx,y+i*step,r?highlight:color);
  }));
 }
 function title(c,name,x,y,w,h){
@@ -227,12 +211,10 @@ function title(c,name,x,y,w,h){
 }
 function arrow(c,x,y,w,h,d){
  framePanel(c,x,y,w,h,"#263c56");
- // Pixel-stepped chevron, with a fixed inset from both screen edges.
- const cx=x+(w>>1),cy=y+(h>>1);
- for(let dy=-5;dy<=5;dy++){
-  const dx=5-Math.abs(dy);
-  rect(c,cx+d*dx-1,cy+dy,2,1,palette.light);
- }
+ // Continuous strokes are antialiased at the output resolution.
+ const cx=x+w/2,cy=y+h/2;
+ c.save();c.strokeStyle=palette.light;c.lineWidth=1.7;c.lineJoin="round";c.lineCap="round";
+ c.beginPath();c.moveTo(cx-d*2.5,cy-5);c.lineTo(cx+d*3,cy);c.lineTo(cx-d*2.5,cy+5);c.stroke();c.restore();
 }
 function drawGrid(c,m){
  const {items,index,hidden}=m,page=index>>3,selected=items[index];
@@ -284,8 +266,10 @@ function drawControls(c,m){
 }
 function paint(canvas,model,phase="",sample={}){
  init();
- const target=canvas.getContext("2d"),frame=framebuffer(canvas),c=frame.getContext("2d",{alpha:false});
- c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;c.textBaseline="middle";
+ const scale=displayScale(canvas);
+ if(canvas.width!==RECORD_W*scale||canvas.height!==RECORD_H*scale){canvas.width=RECORD_W*scale;canvas.height=RECORD_H*scale;}
+ const c=canvas.getContext("2d",{alpha:false});
+ c.setTransform(scale,0,0,scale,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.textBaseline="middle";
  rect(c,0,0,256,192,palette.bg);
  rect(c,0,31,256,1,palette.edge);rect(c,0,162,256,1,palette.edge);
  // Reuse the central clock's motion samples, while composing ACTA's own art.
@@ -311,15 +295,16 @@ function paint(canvas,model,phase="",sample={}){
  }else draw(model,model.detail);
  c.restore();
  drawControls(c,model);
- target.imageSmoothingEnabled=false;target.clearRect(0,0,canvas.width,canvas.height);
- target.drawImage(frame,0,0,canvas.width,canvas.height);
+
 }
 function mount(canvas,model){
  const repaint=()=>{if(canvas.isConnected)paint(canvas,model,model.phase,model.sample);};
  refresh=repaint;
+ const observer=typeof ResizeObserver==="function"?new ResizeObserver(()=>repaint()):null;
+ observer?.observe(canvas);
  const draw=(phase="",sample={})=>{model.phase=phase;model.sample=sample;repaint();};
  draw();
- return {draw,model,release(){if(refresh===repaint)refresh=null;}};
+ return {draw,model,release(){observer?.disconnect();if(refresh===repaint)refresh=null;}};
 }
 root.ActaRecordDisplay=Object.freeze({commands,mount});
 })(globalThis);
