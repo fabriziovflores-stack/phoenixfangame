@@ -1461,6 +1461,15 @@ function recordInspectMove(delta){
 }
 function miniFace(who){
  const art=ART[who];
+ const ref=art?.face||art?.base;
+ if(ref&&esAtlas(ref)){
+  const [kind,key]=ref.split(":"),[actor,pose]=key.split("/");
+  const small=kind==="peq";
+  const [x,y,w,h]=(small?PEQ_ATLAS:HD_ATLAS)[actor][pose];
+  const url=small?"assets/personajes/atlas/"+actor+".webp"+VER_PEQ:"assets/hd/atlas/"+actor+".png";
+  const size=art.face?Math.min(w,h):Math.min(w,h,small?88:176);
+  return `<svg viewBox="${x+(w-size)/2} ${y} ${size} ${size}" style="width:9cqw;height:9cqw;overflow:hidden"><image href="${url}"/></svg>`;
+ }
  if(art?.face)return `<img src="${art.face}" style="height:9cqw;image-rendering:pixelated">`;
  if(art?.base)return `<img src="${art.base}" style="width:100%;height:100%;object-fit:cover;object-position:50% 0%;image-rendering:pixelated">`;
  return sprite(who,"normal",null,0,0).replace('viewBox="0 0 256 192"','viewBox="96 2 64 72" shape-rendering="crispEdges"'); }
