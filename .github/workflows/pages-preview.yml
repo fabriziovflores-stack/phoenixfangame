@@ -1,0 +1,39 @@
+name: Publicar vista previa ACTA CERO
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'preview-expediente-nds.html'
+      - '.github/workflows/pages-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener repositorio
+        uses: actions/checkout@v4
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Preparar sitio mínimo
+        run: |
+          mkdir -p _site
+          cp preview-expediente-nds.html _site/preview-expediente-nds.html
+          touch _site/.nojekyll
+          printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=preview-expediente-nds.html"><a href="preview-expediente-nds.html">Abrir expediente</a>' > _site/index.html
+      - name: Subir sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publicar sitio
+        id: deployment
+        uses: actions/deploy-pages@v4
