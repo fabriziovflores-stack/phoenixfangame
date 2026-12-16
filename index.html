@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACTA CERO</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=recordHD3">
+<link rel="stylesheet" href="css/style.css?v=trialHud1">
 <style>#title{overflow-y:auto;justify-content:safe center}#title>*{flex-shrink:0}#title #trialRecord{font-size:clamp(14px,4cqw,19px)}</style>
 </head>
 <body>
@@ -43,6 +43,7 @@
     <div id="casoSel"></div>
     <p id="casoIntro">Valparaíso. Un defensor en su primer juicio. Y un cuadro de casi dos metros que habría salido por una ventana de sesenta centímetros.</p>
     <button class="gold" id="contBtn" style="display:none">▶ Continuar partida</button>
+    <button class="gold" id="trialCross">Probar contrainterrogatorio · Caso elegido</button>
     <button class="gold" id="trialRecord">Probar expediente · Caso 1</button>
     <button class="gold" id="startBtn">▶ Nueva partida</button>
     <button id="musBtn">🎵 Mi música</button>
@@ -70,7 +71,7 @@
 <script src="js/assets.js?v=223"></script>
 <script src="js/acta/clips.js?v=justosweat1"></script><script src="js/acta/justo-nds.js?v=pointv4"></script>
 <script src="js/acta/record-display.js?v=courtClock4"></script>
-<script src="js/engine.js?v=courtClock4"></script>
+<script src="js/engine.js?v=trialHud1"></script>
 <script src="js/investigacion.js?v=clock03"></script>
 <script src="js/musica.js?v=ritmo2"></script>
 <script>
@@ -88,6 +89,22 @@ $("trialRecord").onclick=()=>prepararInicio(()=>{
  checkpoint=pc;
  $("title").style.display="none";
  music("corte");run();
+});
+// Acceso de pruebas al contrainterrogatorio real del caso seleccionado.
+$("trialCross").onclick=()=>prepararInicio(()=>{
+ selectCase(CASO_ID);
+ const first=SCRIPT.findIndex(line=>line.cmd==="cross");
+ if(first<0){alert("Este caso todavía no contiene contrainterrogatorios.");return;}
+ SAVEKEY="actacero_pruebas_hud_"+CASO_ID;
+ for(const line of SCRIPT.slice(0,first)){
+  if(line.evidence&&EVX[line.evidence]&&!EVIDENCE.some(it=>it.id===line.evidence))EVIDENCE.push(EVX[line.evidence]);
+  if(line.meet)G.met[line.meet]=1;
+ }
+ checkpoint=first;pc=first+1;
+ const def=CROSS[SCRIPT[first].ref];
+ X={def,list:def.statements.filter(s=>!s.hidden),idx:0,hinted:false,done:run,tag:"Contrainterrogatorio"};
+ $("title").style.display="none";
+ music(def.music||"interrogatorio");showStatement("entry");
 });
 </script>
 </body>
