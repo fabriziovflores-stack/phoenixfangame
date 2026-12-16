@@ -1251,6 +1251,12 @@ function recordCurrent(){return !!recordOwner&&recordOwner.game===G&&recordOwner
 function recordUsable(){return recordPhase==="open"&&recordCurrent()&&!recordInspection&&$("verPrueba").style.display!=="flex";}
 function recordCanPresent(){return recordCurrent()&&recordOwner.canPresent;}
 function finishRecordMotion(){recordDisplay?.draw();}
+// Idle navigation arrows are driven by the same clock as dialogue and poses.
+gameTime.onTick(()=>{
+ if(recordPhase!=="open"||!recordDisplay||recordInspection||gameTime.frame()%3)return;
+ const m=recordDisplay.model;
+ if(m.items.length>(m.detail?1:8)&&!globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches)recordDisplay.draw();
+});
 function releaseRecordDisplay(){recordDisplay?.release();recordDisplay=null;}
 function recordTrack(kind,back=false,drag=0){
  const reduced=globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
@@ -1263,7 +1269,7 @@ function openRecord(tab,prompt,acquisition=null){
  const owner={game:G,mode,cross:X,pc,acquisition,statement:mode==="cross"?X?.list?.[X.idx]:null,canPresent:(mode==="cross"&&crossReady())||["present","invpresent","silpresent"].includes(mode)};
  recordProcess.open(owner,()=>{
   recordOwner=owner;evAcquire=!!acquisition;if(!acquisition)typeText.pause?.();recTab=["pruebas","perfiles"].includes(tab)?tab:recTab;REC={prompt,sel:recordIndex(),view:"grid",anim:""};
-  if(!acquisition)SFX.ok&&SFX.ok();const m=$("modal");$("mbox").classList.remove("recFromLeft","recFromRight","recPage");renderRecord();m.style.display="flex";m.classList.remove("recordExit","recordEnter");void m.offsetWidth;m.classList.add("recordEnter");m.style.animation="none";
+  if(!acquisition)SFX.ok&&SFX.ok();const m=$("modal");$("mbox").classList.remove("recFromLeft","recFromRight","recPage");renderRecord();if(!globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches)recordDisplay.draw("open",{angle:90,edge:-50});m.style.display="flex";m.classList.remove("recordExit","recordEnter");void m.offsetWidth;m.classList.add("recordEnter");m.style.animation="none";
  },()=>{
    $("modal").classList.remove("recordEnter");finishRecordMotion();
    if(acquisition&&recordDisplay&&!globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches){
