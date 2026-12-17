@@ -43,7 +43,7 @@
     <div id="casoSel"></div>
     <p id="casoIntro">Valparaíso. Un defensor en su primer juicio. Y un cuadro de casi dos metros que habría salido por una ventana de sesenta centímetros.</p>
     <button class="gold" id="contBtn" style="display:none">▶ Continuar partida</button>
-    <div style="display:flex;gap:1cqw;flex-wrap:wrap;justify-content:center"><button id="ritmoOriginal">A/B · golpe actual</button><button id="ritmoNDS">A/B · golpe NDS (70f)</button><button id="probarContra">Probar entrada y HUD del contrainterrogatorio</button><button id="camaraNueva">Cámara nueva · prueba</button><button id="camaraVieja">Cámara anterior · prueba</button></div><div id="ritmoResultado" style="white-space:pre-wrap;font-size:2.5cqw;max-width:95%;text-align:center"></div><div id="saltos" style="display:flex;flex-wrap:wrap;gap:1.2cqw;justify-content:center;margin:1cqw 0;max-height:46cqw;overflow-y:auto;flex-shrink:1;min-height:0"></div>
+    <div style="display:none"><button id="ritmoOriginal">A/B · golpe actual</button><button id="ritmoNDS">A/B · golpe NDS (70f)</button><button id="probarContra">Probar entrada y HUD del contrainterrogatorio</button><button id="camaraNueva">Cámara nueva · prueba</button><button id="camaraVieja">Cámara anterior · prueba</button></div><div id="ritmoResultado" style="display:none;white-space:pre-wrap;font-size:2.5cqw;max-width:95%;text-align:center"></div><div id="saltos" style="display:flex;flex-wrap:wrap;gap:1.2cqw;justify-content:center;margin:1cqw 0;max-height:46cqw;overflow-y:auto;flex-shrink:1;min-height:0"></div>
     <button class="gold" id="startBtn">▶ Nueva partida</button>
     <button id="musBtn">🎵 Mi música</button>
     <div id="musPanel"></div>
@@ -53,8 +53,9 @@
 <script src="js/acta/core.js?v=223"></script>
 <script src="js/acta/frame-clock.js?v=clock032"></script>
 <script src="js/acta/nds-script.js?v=arm9present1"></script>
-<script src="js/acta/nds-flow.js?v=arm9record2"></script>
-<script src="js/acta/presentation-clock.js?v=clock032"></script>
+<script src="js/acta/nds-flow.js?v=ndsDraw1"></script>
+<script src="js/acta/presentation-clock.js?v=clock034"></script>
+<script src="js/acta/scene-director.js?v=director1"></script>
 <script src="js/acta/animation.js?v=anim1"></script>
 <script src="js/casos.js?v=223"></script>
 <script src="casos/caso1.js?v=evscope1"></script>
@@ -68,8 +69,8 @@
 <script src="assets/personajes/atlas.js?v=223"></script>
 <script src="js/assets.js?v=223"></script>
 <script src="js/acta/clips.js?v=justosweat1"></script><script src="js/acta/justo-nds.js?v=pointv4"></script>
-<script src="js/acta/scene-director.js?v=director1"></script>
-<script src="js/engine.js?v=recordart1"></script>
+<script src="js/acta/record-display.js?v=courtClock4"></script>
+<script src="js/engine.js?v=trialHud1"></script>
 <script src="js/investigacion.js?v=clock03"></script>
 <script src="js/musica.js?v=ritmo2"></script>
 <script>
