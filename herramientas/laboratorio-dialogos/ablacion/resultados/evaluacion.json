@@ -1,0 +1,9 @@
+{
+  "evaluador": "director creativo (a ciegas)",
+  "tipo": "notas globales editoriales, exploratorias",
+  "notas": {"I": {"A": 7.7, "B": 8.5, "C": 7.2, "D": 8.4}, "II": {"A": 8.0, "B": 7.6, "C": 8.6, "D": 7.2},
+            "III": {"A": 7.8, "B": 8.7, "C": 8.4, "D": 7.7}, "IV": {"A": 8.0, "B": 7.7, "C": 8.2, "D": 9.0}},
+  "preferencia": {"I": "B>D>A>C", "II": "C>A>B>D", "III": "B>C>A>D", "IV": "D>C>A>B"},
+  "clave_revelada": {"I": {"A": "C1", "B": "C3", "C": "C0", "D": "C2"}, "II": {"A": "C3", "B": "C1", "C": "C2", "D": "C0"},
+                     "III": {"A": "C0", "B": "C2", "C": "C3", "D": "C1"}, "IV": {"A": "C2", "B": "C0", "C": "C1", "D": "C3"}}
+}

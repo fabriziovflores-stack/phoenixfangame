@@ -1,0 +1,32 @@
+id,preferida,motivo,cita_o_momento,correccion,aprobada
+01,C (sobre A y B),"Notas A 6,1 · B 5,3 · C 7,8. Más economía; humor desde las relaciones; Justo reacciona; la jueza resuelve con una decisión.",,,candidata (pendiente)
+09,A (sobre B),"Notas A 7,8 · B 5,9. Candidatos: «¿El tribunal no sabe quién soy?»/«Por eso le estamos preguntando»; juramento por el paladar.",,,"fragmentos candidatos (pendiente)"
+02,A general / B cierre emocional,"Notas A 8,4 (base) · B 8,0 (calibrada). Ver preferencias/candidatos.md",,,"fragmentos candidatos (pendiente)"
+10,B calibrada 7,0 ≈ A base 6,9,"Ninguna aprobada; exceso de largo. Candidato: Justo interroga al sacapuntas.",,,"fragmento candidato (pendiente)"
+11,A calibrada 8,0 / B base 6,5,ventilador,,,
+12,A calibrada 9,0 / B base 7,0,máquina expendedora,,,candidato 12-A (pendiente)
+13,A calibrada 8,0 / B base 7,0,retrato,,,
+14,A calibrada 8,0 / B base 6,5,paraguas,,,candidato 14-A (pendiente)
+15,B base 8,0 / A calibrada 7,0,planta,,,candidato 15-B fragmento (pendiente)
+16,A calibrada 6,5 / B base 6,0,teléfono; ninguna aprobada,,,
+17,A calibrada 7,9 / B base 5,9,"objeciones; ver candidatos 17-A1 a A3",,,"fragmentos candidatos (pendiente)"
+18,B calibrada 8,4 / A base 7,1,"transición comedia-tensión; candidatos 18-B1, B2, A1, A2",,,"fragmentos candidatos (pendiente)"
+19,A calibrada 8,5 / B base 7,0,monólogos internos (provisional),P5 «Doce años. Yo llevo once días.»,,candidato (pendiente)
+20,B base 8,5 / A calibrada 8,0,monólogos internos (provisional),,,
+21,B calibrada 8,5 / A base 7,5,monólogos internos (provisional),P7 «¿Qué punto? Grité primero y pensé después.»,,candidato (pendiente)
+22,A calibrada 8,5 / B base 7,5,monólogos internos (provisional),P4 «Gracias, Chispita...»,,candidato (pendiente)
+23,B calibrada 9,0 / A base 7,5,monólogos internos (provisional),P5 «...el Toro tenía dos pies.»,,candidato (pendiente)
+24,empate A calibrada 8,5 / B base 8,5,monólogos internos (provisional),A P4 el luchador admirado por su tata,,candidato (pendiente)
+25,B base 8,0 / A calibrada 7,5,reacciones ante revelaciones (provisional),,,
+26,A calibrada 8,5 / B base 7,0,reacciones ante revelaciones (provisional),Chayo «La hora sí. Lo que sale en la foto no»,,candidato (pendiente)
+27,B calibrada 8,0 / A base 7,5,reacciones ante revelaciones (provisional),Fallas «El arma». / grupo no es identidad,,candidato (pendiente)
+28,B calibrada 9,0 / A base 7,5,reacciones ante revelaciones (provisional),Chispita baja el brazo; Ossandón cuestiona a Fallas,,candidatos (pendiente)
+29,B base 7,5 / A calibrada 7,0,reacciones ante revelaciones (provisional),«no hacía falta ser luchador...»,,candidato (pendiente)
+30,A calibrada 8,5 / B base 8,0,escena emocional: confesión (provisional),Don Tito «Si me siento no me paro más»; el ruido,«una semana» → nueve días,candidatos (pendiente)
+31,B calibrada 9,0 / A base 8,0,escena emocional: Chispita (provisional),«disfraz de pila» / «nunca se lo voy a poder ganar»,,candidato (pendiente)
+32,B calibrada 8,5 / A base 7,5,escena emocional: absolución y Fallas (provisional),«La prueba cambió» / «No me ayude» / la mochila,,candidatos (pendiente)
+33,B calibrada 8,5 / A base 8,0,escena emocional: epílogo (provisional),fotos / editor / almuerzo,«hasta las tres de la mañana» contradice 08:40 del lunes,candidato (pendiente)
+abl-I,B (C3) 8,5 > D (C2) 8,4 > A (C1) 7,7 > C (C0) 7,2,ablación: investigación (exploratoria),Baltazar «Desde agosto»; Justo «Mis condolencias»,,candidatos (pendiente)
+abl-II,C (C2) 8,6 > A (C3) 8,0 > B (C1) 7,6 > D (C0) 7,2,ablación: contrainterrogatorio (exploratoria),manos en los bolsillos; «Entonces nos va a contar desde dónde»,,candidatos (pendiente)
+abl-III,B (C2) 8,7 > C (C3) 8,4 > A (C0) 7,8 > D (C1) 7,7,ablación: conversación cotidiana (exploratoria),turno 48; «Se nota»; cuarenta y cinco,,candidatos (pendiente)
+abl-IV,D (C3) 9,0 > C (C1) 8,2 > A (C2) 8,0 > B (C0) 7,7,ablación: escena emocional (exploratoria),anexos; «Esto era mío igual»; «Es tu correo»,,candidatos (pendiente)

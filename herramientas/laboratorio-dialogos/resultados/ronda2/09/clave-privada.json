@@ -1,0 +1,15 @@
+{
+  "id": "09",
+  "mapping": {
+    "A": "aprendizajes",
+    "B": "base"
+  },
+  "model": "claude-opus-5-5",
+  "seed": 42,
+  "timestamp": "2026-12-13T03:50:38.730007+00:00",
+  "mode": "claude-cli",
+  "sha256": {
+    "A": "b0694938410704445ac1d70bb3578753ac56938957f96ca5e1f1ffce2e9145f4",
+    "B": "0c8efce2cc1f4ec2c3f8bffd0649cebae9d1fce14c9bb692087ad11ac1d94154"
+  }
+}

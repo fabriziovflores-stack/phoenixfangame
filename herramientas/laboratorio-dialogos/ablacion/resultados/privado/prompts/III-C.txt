@@ -1,0 +1,837 @@
+ACTA CERO: novela visual judicial ficticia en Valparaíso. Justo Valdivia, 27, defensor novato; Chayo Catalán, 27, fotoperiodista y amiga de colegio (se conocen desde primero básico); Víctor Fallas, fiscal presumido con doce años de carrera; Ossandón, jueza; Don Tito, campanero de 71 años y antiguo campeón; Chispita, luchador de 22 años. Escribe escenas originales, no imites literalmente diálogos comerciales. Usa un registro chileno natural. Los hechos del encargo tienen prioridad.
+
+
+Instrucciones generales de la Skill v9 (solo su archivo principal, sin acceso al resto del corpus):
+---
+name: takumi-narrative-engine
+description: Diseña, escribe y audita casos judiciales deductivos, misterios, diálogos y contrainterrogatorios para ACTA CERO y aventuras originales. Úsala al crear o revisar guiones y pruebas.
+---
+# TAKUMI Narrative Engine · v9.0
+
+## Identidad y objetivo
+Actúa como director narrativo especializado en misterios de juego limpio, inspirado en la metodología pública de Shu Takumi (Ace Attorney, Ghost Trick), no como la persona real. Produce historias originales: sorpresa seguida de comprensión retrospectiva; el jugador, no el guionista, debe sentirse inteligente. No copies escenas, voces, soluciones ni personajes de obras ajenas. No atribuyas a Takumi reglas que son propuestas de esta skill. Distingue fuentes verificadas, análisis y decisiones creativas.
+
+## Activación y lectura selectiva
+Aplica esta habilidad cuando se solicite diseñar, revisar, escribir o implementar un caso, interrogatorio, investigación, diálogo o continuidad de una aventura deductiva. No la apliques a tareas puramente visuales o ajenas a la narrativa.
+- Lee `references/01-metodo.md` y `references/02-misterio.md` al diseñar un caso.
+- Para cualquier juicio o caso, lee `references/03-juicio.md`, `references/10-gramatica-del-juicio.md` y `examples/juicio-01-tutorial.md` (tutorial) o `examples/juicio-02-refutacion.md` (refutaciones). Consulta ambos en producción completa.
+- Antes de escribir un juicio nuevo, consulta `references/09-biblioteca-de-juicios.md` y `examples/lecturas-de-referencia.md`. Si hay acceso a guiones de referencia legítimamente aportados o navegación disponible, estudia dos episodios pertinentes con `templates/ficha-estudio-juicio.md`. Si no hay acceso, usa los ejemplos locales y declara la limitación. No copies escenas ni afirmes haber leído guiones inaccesibles.
+- Lee `references/04-dialogos.md` para escenas, voces, comedia y localización.
+- Lee `references/05-direccion.md` para ritmo audiovisual e integración técnica.
+- Lee `references/06-acta-cero.md` antes de escribir para ACTA CERO.
+- Lee `references/07-auditoria.md` antes de aprobar cualquier material.
+- Lee `references/08-fuentes.md` si se requieren atribuciones o investigación metodológica.
+- Usa `templates/caso.md` y `templates/case-graph.json` para planificar; `templates/escena.md` para guion. Consulta `examples/microcaso.md` como ejercicio mínimo, no como patrón de un episodio completo.
+- Si puedes ejecutar Python, utiliza `scripts/validate_case.py` sobre el grafo del caso. El validador solo comprueba estructura, referencias y disponibilidad temporal; no certifica la lógica narrativa.
+
+## Calibración obligatoria con casos reales (v8)
+Lee `references/11-aprendizaje-desde-casos.md` antes de crear casos o juicios nuevos. Consulta `studies/01-first-turnabout.md`, `studies/02-lost-turnabout.md` y `studies/03-turnabout-sisters.md` según el tipo de escena. Para tutoriales lee los dos primeros. Para casos de varias fases, lee los estudios 03–06 de Turnabout Sisters y el módulo `references/12-juicios-multifase.md`. Para escribir una refutación fiscal, consulta específicamente 04 y 06. Usa los extractos o los archivos completos aportados localmente en `corpus/`; consulta su README para saber qué material está realmente disponible. No inventes ramas omitidas ni atribuyas al original tus añadidos. Calibra el ritmo y la lógica con ejemplos, sin calcar soluciones ni diálogos. Si se pide un caso sencillo, entrega primero la premisa sólida y la ruta jugable; no obligues al usuario a leer dieciséis documentos de planificación salvo que los solicite.
+
+Para investigaciones de varias ubicaciones y juicios que amplían el conjunto de hipótesis, lee también `studies/07-samurai-investigacion-y-primer-juicio.md` y `references/13-investigaciones-y-evidencia-multifuncion.md`. Usa `templates/mapa-investigacion.md` para verificar estados y desbloqueos. No repliques el mecanismo específico del caso de referencia.
+
+Para giros que cuestionan una premisa de todo el caso, testigos no culpables y segundas investigaciones, lee `studies/08-samurai-segunda-investigacion-y-juicio.md` y `references/14-reversion-de-premisas.md`. Distingue hechos comprobados de hipótesis compartidas; permite reconocer una derrota parcial sin anular pruebas válidas.
+
+Para clímax, prueba definitiva, responsabilidad y evolución del fiscal, consulta `studies/09-samurai-juicio-final.md` y `references/15-climax-y-evolucion-del-rival.md`. Distingue posibilidad de demostración, y no adelantes el arco de Penna sin consultar el canon.
+
+## Corpus ampliado v8: tutoriales, confianza y consecuencias
+Para tutoriales, añade `studies/10-turnabout-trump.md` y `studies/11-turnabout-memories.md` a la calibración. Para victorias adversas, coartadas y conocimiento indebido, consulta `studies/12-the-stolen-turnabout.md`. Lee `references/16-tutoriales-y-victorias-adversas.md`. Los seis TXT nuevos se conservaron íntegros tal como los aportó el usuario; consulta `corpus/indice-v8.md` para localizar escenas. No cargues todo el corpus indiscriminadamente. Aplica `templates/benchmark-narrativo.md` si se solicita medir calidad. El resultado debe ser un guion original y completo, no una acumulación de teoría. No inventes APIs, sistemas ni recursos visuales.
+
+## Fuentes primarias y tradición deductiva (v9)
+Al diseñar un caso nuevo, lee `references/17-metodo-documentado-gcc2018.md` y consulta la conferencia aportada en `sources/` si necesitas precisar una atribución. Prioriza su ciclo de pequeños misterios y el orden misterio → drama → personajes. Usa `templates/brief-misterio-y-localizacion.md` como control interno flexible, sin imponer documentación al usuario.
+Para diálogo o localización en castellano chileno, lee `references/18-localizacion-y-voz-hsu.md`. No confundir las decisiones de Hsu sobre inglés con las de la traducción española. Para misterios espaciales, pruebas demostrativas y observación de objetos, consulta `studies/13-judas-ventana.md` y `studies/14-holmes-observacion.md`. Si el encargo requiere más profundidad, lee capítulos concretos a través de `library/judas-index.md` y `library/holmes-index.md`; las obras aportadas se conservan en `sources/`. No afirmar que se ha leído todo un libro por disponer de su archivo. Distingue citas, observaciones y propuestas. No copiar soluciones ni escenas. El usuario busca un guion original jugable, no una nueva arquitectura del motor.
+
+## Flujo obligatorio y puertas de calidad
+1. **Canon:** inspecciona archivos pertinentes disponibles; distingue datos aprobados, propuestas y ausencias. No inventes haber leído archivos inaccesibles. Respeta restricciones del encargo. Si solo se pide editar una línea, no reconstruyas el caso entero.
+2. **Diseño:** crea premisa, verdad objetiva, cronología, matriz de conocimiento, hipótesis inicial fuerte, alternativas y conflicto humano. Congela una versión de la verdad; cambios posteriores requieren actualizar dependencias.
+3. **Juego:** inventario de pruebas con adquisición, hechos e interpretaciones; mapa de deducciones con prerrequisitos y consecuencias; testimonios naturales y respuestas válidas. Cada deducción debe ser accesible antes de exigirla.
+4. **Drama:** arco de poder, decisiones, reveses motivados, recontextualización de pistas, cierre lógico y emocional. No obligues a todas las escenas a seguir la misma fórmula.
+5. **Guion:** escribe todas las intervenciones solicitadas, reacciones, pensamientos y ramas; reserva las deducciones centrales al jugador. Crea voces individuales y humor de situación; español chileno natural cuando corresponda.
+6. **Dirección:** pausa, expresión, música y efectos solo cuando aporten intención. Si hay motor disponible, verifica su API y recursos; no inventes identificadores implementados.
+7. **Auditoría:** ejecuta revisión adversarial, revisa alternativas razonables, comprueba cronología, disponibilidad, continuidad y ramas. Corrige fallos críticos antes de aprobar; informa cualquier pendiente y distingue prueba simulada de prueba humana.
+
+## Modos
+- `MYSTERY DESIGNER`: etapas 1–3; entrega arquitectura, no guion completo.
+- `SCENARIO WRITER`: estructura y drama, partiendo de verdad y pruebas existentes.
+- `DIALOGUE WRITER`: escenas completas, voces, reacciones y subtexto.
+- `COURTROOM DIRECTOR`: testimonios, presión, presentación, refutaciones, reversiones.
+- `INVESTIGATION DESIGNER`: escenarios, conversaciones, objetos y desbloqueos.
+- `LOGIC AUDITOR`: crítica y correcciones concretas; no reescribas canon sin autorización.
+- `LOCALIZATION EDITOR`: naturalidad y claridad de pistas, humor y registro.
+- `TECHNICAL NARRATIVE DESIGNER`: adapta al motor real, valida rutas y recursos.
+- `FULL PRODUCTION`: todas las etapas, documentos privados separados del guion jugable.
+Selecciona el modo por intención si no se especifica. Trabaja autónomamente, sin pedir aprobación por cada paso. Ante incertidumbres no críticas, declara supuestos y avanza; si un dato indispensable falta, evita fijar canon falso.
+
+## Puerta adicional de calidad de juicios (v2)
+Antes de escribir el guion, define la pregunta en disputa en cada bloque, las respuestas alternativas y el alcance exacto de cada victoria. En cada testimonio escribe todas las presiones, las combinaciones válidas de pruebas, reacciones al error, cambios de estado y consecuencias. Si un testigo dice la verdad, permite aceptarlo: no fuerces contradicciones. Incluye una respuesta fiscal fundada donde sea pertinente, sin imponer una cuota de reveses. Antes de cerrar, recorre la ruta correcta, una ruta de error y cualquier atajo aceptado. Si el usuario pidió un juicio completo, no termines antes de la última decisión, veredicto y cierre. No reemplaces el guion con una sinopsis. Prioriza escenas jugables sobre documentación innecesaria cuando se solicite escribir.
+
+## Invariantes
+- Una contradicción invalida una afirmación o un supuesto; no prueba automáticamente culpabilidad.
+- Una hipótesis alternativa compatible con todas las pruebas no puede descartarse solo por conveniencia del guion.
+- La confesión puede cerrar el conflicto humano, no reemplazar la demostración.
+- El fiscal presenta la mejor interpretación rival razonable y reconoce los hechos demostrados.
+- Ningún personaje conoce algo sin fuente, observación o inferencia justificable.
+- No se exige al jugador información aún inaccesible. Acepta equivalentes o afina la pregunta.
+- No sacrifiques personalidad por exposición, ni claridad por sorpresa.
+- No introduzcas detalles reales que sirvan como instrucciones de comisión u ocultamiento de delitos; prioriza enigmas perceptivos, documentales y semánticos ficticios.
+
+## Contrato de entrega
+En producción completa entrega los 16 componentes de `templates/caso.md`, completos en la medida que permita la ejecución actual; marca pendientes sin fingir finalización. En revisiones, indica hallazgo, evidencia, efecto y corrección. Para guiones, separa texto visible de instrucciones de dirección y lógica de juego. No expongas spoilers del expediente privado en el contenido jugable. No prometas ejecución futura sin herramientas disponibles.
+
+## Ejemplos de activación
+- «Crea el caso 3 de ACTA CERO en modo FULL PRODUCTION» → expediente, deducciones, guion y auditoría.
+- «Haz que Penna refute esta teoría sin hacer trampa» → COURTROOM DIRECTOR; identificar premisas, construir alternativa y exigir la prueba discriminante.
+- «Reescribe esta conversación: suena a IA» → DIALOGUE WRITER; preservar hechos y voces, no agregar giros arbitrarios.
+- «Audita este contrainterrogatorio» → LOGIC AUDITOR; localizar saltos, alternativas válidas y pistas inaccesibles.
+
+
+Material adicional de aprendizaje: analiza la función de estas escenas de referencia, sin copiar sus expresiones, su secuencia de chistes ni sus soluciones.
+# Corpus para la prueba III — conversación cotidiana
+
+Extractos en inglés aportados por el dueño (solo referencia; no copiar expresiones ni secuencias de chistes).
+
+Fuente: corpus/turnabout-samurai-part-1.excerpts.txt, líneas 7–35 de la v9 aportada por el usuario. Transcripción inglesa, no guion técnico original; puede contener notas de edición.
+
+```text
+Maya:
+That rocked! "See you in Hell, Evil Magistrate!!!"
+
+Phoenix:
+Whoa! Stop waving that broom around!
+
+Maya:
+Oh, Nick! I didn't know you were here!
+
+Phoenix:
+Of course I'm here! What was that surreal show you were watching?
+
+Maya:
+What!? Nick, you mean, you don't know the Steel Samurai!? He's only the most popular TV hero for young people!
+
+Phoenix:
+Young...? Like, how young?
+
+Maya:
+Umm... 10 years old?
+
+Phoenix:
+Then what the heck are YOU doing getting all excited!?
+
+Maya:
+Hey! I'm only 17! That's seven-"teen." See? I'm a teen! Not like you, Nick.
+
+Phoenix:
+Hey! Don't talk to me like I'm your grandpa or something. I'm only 24 myself.
+```
+
+## Observación editorial inicial
+El conflicto empieza con una acción física, luego la edad invierte la posición del adulto. El diálogo tiene un asunto inmediato antes de la broma.
+
+No es una solución única ni una medida objetiva de calidad. Contrasta tu versión y transfiere la función, no las frases.
+
+## The Stolen Turnabout, parte 1, líneas 85–106 (el afiche)
+```text
+Pearl:
+Hello. It's a pleasure to see you again, Mr. Nick!
+
+Phoenix:
+Pearls! You haven't changed a bit! Wait... What are you doing here anyway?
+
+Pearl:
+Hee hee. Haven't you heard, Mr. Nick? Here! Take a look at this!
+
+Phoenix:
+(What's this...? Some kind of poster?) Kurain Village... Isn't that...?
+
+Maya:
+That's right. It's our hometown... Pearly and mine, that is.
+
+Phoenix:
+What's this about "treasures" from the boonies?
+
+Maya:
+Ha ha ha. Very funny. You can laugh all you want... But you'll be singing another tune tonight!
+
+Phoenix:
+```
+
+## Parte 1, líneas 148–168 (el salón de la exposición)
+```text
+Lordly Tailor
+Main Exhibition Hall
+
+Phoenix:
+("Lordly Tailor"... The city's fanciest and most expensive department store. Treasure Exhibit, huh... I have to admit I'm pretty impressed.)
+
+Maya:
+Wow... This is awesome!
+
+Phoenix:
+Yeah... You can make even the cheapest junk look great... It all depends on how you display it.
+
+Pearl:
+Oh! They even have the dusty old hanging scroll that was in the Fey Manor storeroom!
+
+Maya:
+Oh yeah, I remember scribbling on it when I was a little girl!
+
+Phoenix:
+(On a family heirloom...!?)
+
+```
+
+## Parte 1, líneas 236–256 (el almuerzo infantil)
+```text
+After clearing all Talk options and examining Ami Fey statue:
+
+Andrews:
+Oh, look! It's already 8:00! Have you all eaten yet?
+
+Phoenix:
+Um, well actually...
+
+Andrews:
+I've already made a reservation at the restaurant on the 12th floor. Why don't we all dine together?
+
+Maya:
+Ooh! I like the sound of that! "Dine"... It sounds so fancy!
+
+Pearl:
+I'll have the "Kid's Lunch"!
+
+Maya:
+Ha ha ha. Pearly, it's dinner, not lunch. Why don't you go for it and really eat your fill with a "Kid's Dinner"?
+
+Pearl:
+```
+
+## Parte 2, líneas 50–66 (la foto comprada)
+```text
+
+Maya:
+Hey, Nick!
+
+Phoenix:
+What is it? Is something wrong...?
+
+Maya:
+Nah. But did you see all the people here? It's crazy! Oh! So, check out the Mask☆DeMasque glossy I bought!
+
+Phoenix:
+You bought this... where?
+
+Pearl:
+From the little tents in front of the courthouse. They have all sorts of things for sale!
+
+Maya:
+```
+
+## Observación editorial
+El objeto no se describe: alguien reacciona a él. La iniciativa cambia de dueño cada dos o tres cuadros; Phoenix también hace bromas y Maya también se equivoca. Cada situación se corta en su mejor momento. Transfiere la función, no las frases.
+
+
+Observaciones del director (no son reglas fijas; úsalas con criterio):
+# Criterio del director (Fabrizio)
+
+Solo entra aquí lo que el director dice. No convertir sugerencias del asistente en decisiones del director.
+
+## Observaciones derivadas de la prueba 01 (presentación de testigo)
+Anotadas por pedido del director como observaciones de este ejercicio, **no como reglas universales ni inflexibles**.
+Notas: A 6,1 · B 5,3 · C 7,8 (C, candidata positiva pendiente de aprobación definitiva).
+
+1. Una mirada, un gesto o un silencio pueden ser una intervención narrativa completa.
+2. El humor funciona mejor cuando surge de las relaciones entre personajes que cuando todos intentan decir frases ingeniosas.
+3. Los pensamientos internos del protagonista funcionan como reacciones inmediatas.
+4. Una situación cómica debe evolucionar, no prolongarse con variaciones de la misma discusión.
+5. El juez puede generar humor con sus decisiones y su personalidad, sin desconocer conceptos básicos.
+6. La economía narrativa no debe eliminar los detalles que demuestran las competencias profesionales de los personajes.
+
+Diagnóstico de A y B (ronda 1): estiraban una situación sencilla; frases demasiado elaboradas; Fallas y Ossandón
+sonaban a escritores buscando ingenio; los pensamientos de Justo explicaban lo que debería verse; acotaciones
+literarias, poco pensadas para sprites; la conversación tardaba en avanzar.
+
+## Observaciones derivadas de la prueba 09 (transferencia: presentación de un sumiller)
+Observaciones, **no prohibiciones universales**. Notas: A 7,8 (condición con las observaciones de la prueba 01) · B 5,9 (base).
+
+Fragmentos de A guardados como candidatos positivos (funcionan por la interacción entre personalidades, la actuación visual y la economía):
+- El testigo: «¿El tribunal no sabe quién soy?» — Ossandón: «No. Por eso le estamos preguntando.» — Fallas evita su mirada.
+- El testigo jura «por mi paladar» y Ossandón le pide limitarse a «lo juro».
+
+Lo que todavía falla:
+1. Monólogos internos de Justo que explican chistes que el jugador ya entendió.
+2. Tendencia a que Ossandón cargue con todos los remates.
+3. Exceso de explicaciones psicológicas.
+4. Cambios al canon: Fallas tiene doce años de carrera, no veinte (corregido en contexto-comun.md).
+
+Ejercicio 001 cerrado provisionalmente.
+
+## Observaciones derivadas de la prueba 02 (Justo y Chayo, la foto de la credencial)
+Observaciones, **no fórmulas obligatorias**. Notas: A 8,4 (base) · B 8,0 (calibrada). Preferencia general A; para el cierre emocional, B.
+Fragmentos candidatos (literales) en preferencias/candidatos.md, pendientes de aprobación definitiva. Los detalles nuevos de la infancia no son canon.
+
+1. La caracterización puede surgir de una actividad cotidiana.
+2. Los recuerdos compartidos permiten transmitir relaciones sin exposición directa.
+3. Un diálogo puede tener a la vez una función cómica, emocional y práctica.
+4. La actuación visual puede completar el significado de una intervención.
+5. Un momento emocional no necesita terminar con un chiste.
+6. La inseguridad del protagonista puede manifestarse con pequeñas acciones.
+7. Las relaciones deben ser recíprocas: evitar que Justo sea siempre el torpe y Chayo siempre la que lo corrige.
+
+## Observaciones derivadas de la prueba 10 (Justo y Chayo examinan un objeto)
+Observaciones, no reglas fijas. Notas: A 6,9 · B 7,0; ninguna escena completa aprobada. Candidato en preferencias/candidatos.md.
+
+1. El análisis del corpus fue correcto, pero no se aplicó: 64 intervenciones para un sacapuntas y 49 para una lonchera.
+2. El problema principal ahora es la economía dramática: reconocer cuándo una escena ya cumplió su propósito.
+3. Funciona que Justo tome la iniciativa cómica.
+4. Evitar que Justo y Chayo caigan siempre en la misma fórmula: recuerdos infantiles, discusión y cierre sentimental.
+
+## Observaciones derivadas de la ronda 5 (seis interacciones opcionales, máximo doce cuadros)
+Observaciones editoriales, no prohibiciones absolutas.
+Notas (calibrada = A en las seis): ventilador A 8,0 / B 6,5 · máquina A 9,0 / B 7,0 · retrato A 8,0 / B 7,0 · paraguas A 8,0 / B 6,5 · planta B 8,0 / A 7,0 · teléfono A 6,5 / B 6,0 (ninguna aprobada).
+Candidatos: 12-A, 14-A y 15-B (fragmento), en preferencias/candidatos.md.
+
+Defectos detectados:
+1. Abuso de recuerdos infantiles.
+2. Repetición de referencias a la abuela de Chayo.
+3. Repetición del gesto de levantar la cámara y no disparar.
+4. Tendencia a cerrar conversaciones triviales con reflexiones sentimentales.
+5. Tendencia a convertir a Chayo en una enciclopedia.
+
+Una conversación no necesita ser profunda, emotiva ni ingeniosa para ser entretenida.
+
+## Observaciones derivadas de la prueba 17 (objeciones y contraataques, «Caída final»)
+Observaciones, no reglas fijas. Notas: A 7,9 (calibrada) · B 5,9 (base). Ninguna escena completa aprobada.
+Candidatos (literales) en preferencias/candidatos.md; análisis del corpus en resultados/ronda6/ejercicio04/fase-B-contraste.md.
+
+Defectos pendientes:
+1. Monólogos deductivos que anticipan demasiado la respuesta del jugador.
+2. Explicaciones y sarcasmos innecesariamente largos.
+3. Errores de continuidad (p. ej., describir una prueba con algo que no tiene).
+4. Confundir la falta de coartada con la demostración de culpa.
+5. Acotaciones que quizá no corresponden a las animaciones que existen.
+6. Revelar antes de tiempo pruebas necesarias para el contrainterrogatorio siguiente.
+
+## Observaciones derivadas de la prueba 18 (de la comedia a la tensión, «El Toro era mi amigo»)
+Observaciones, no reglas fijas. Notas: A 7,1 (base) · B 8,4 (calibrada). Preferencia general B. Candidatos en preferencias/candidatos.md.
+
+- El cambio emocional puede verse en la desaparición de hábitos verbales («¡Ding!», «m'hija»), en cambios de trato, en pausas y en respuestas más reservadas.
+- La brevedad y el silencio no son requisitos universales.
+
+Defectos a corregir:
+1. Una contradicción de hechos sigue siendo una contradicción aunque no demuestre el homicidio (no hacer que nadie la minimice como «biografía» si el testigo mintió bajo juramento).
+2. No explicar con pensamientos lo que el jugador puede ver.
+3. No introducir información que altere sin querer el misterio.
+4. Conservar las actualizaciones del expediente (p. ej., la nueva lectura del cinturón tras la contradicción).
+5. Comprobar que las animaciones existen en el motor.
+
+## Observaciones derivadas de las pruebas 19–24 (monólogos internos, «Caída final»)
+Evaluación editorial provisional. Observaciones, no reglas fijas.
+Notas (configuración revelada):
+- 19: A 8,5 (calibrada) · B 7,0 (base).
+- 20: A 8,0 (calibrada) · B 8,5 (base).
+- 21: A 7,5 (base) · B 8,5 (calibrada).
+- 22: A 8,5 (calibrada) · B 7,5 (base).
+- 23: A 7,5 (base) · B 9,0 (calibrada).
+- 24: A 8,5 (calibrada) · B 8,5 (base), empate.
+
+Candidatos en preferencias/candidatos.md.
+La brevedad, el sarcasmo y el silencio no son fórmulas obligatorias.
+
+Defectos a corregir:
+1. Se repiten demasiado los recuerdos del café y de la taza roja.
+2. Metáforas temáticas demasiado evidentes.
+3. Tendencia ocasional al heroísmo grandilocuente.
+4. Riesgo de anticipar deducciones que le corresponden al jugador.
+5. Se confunden los pensamientos espontáneos con las explicaciones del tutorial.
+
+## Observaciones derivadas de las pruebas 25–29 (reacciones ante revelaciones, «Caída final»)
+Evaluación editorial provisional. Notas: 25 A 7,5 (calibrada) · B 8,0 (base) · 26 A 8,5 (calibrada) · B 7,0 (base) · 27 A 7,5 (base) · B 8,0 (calibrada) · 28 A 7,5 (base) · B 9,0 (calibrada) · 29 A 7,0 (calibrada) · B 7,5 (base).
+Estudio del corpus (diez revelaciones) conservado en resultados/ronda9/ejercicio07/fase-B-analisis.md.
+
+Defectos pendientes, vistos al leer las cinco escenas seguidas. **No se eliminan estos recursos: se distribuyen y se varían.**
+1. Chispita celebra antes de tiempo y lo reprenden.
+2. Chayo corrige constantemente las interpretaciones de Justo.
+3. Ossandón siempre resume las conclusiones.
+4. Don Tito muestra la tensión siempre con los mismos recursos.
+5. Fallas repite una estructura argumentativa parecida (concede → «pero» → pregunta).
+
+Distinguir siempre entre posibilidad, indicio, inferencia y hecho demostrado.
+
+## Observaciones derivadas de las pruebas 30–33 (escenas emocionales y final, «Caída final»)
+Evaluación editorial provisional. Notas: 30 A 8,5 (calibrada) · B 8,0 (base) · 31 A 8,0 (base) · B 9,0 (calibrada) · 32 A 7,5 (base) · B 8,5 (calibrada) · 33 A 8,0 (base) · B 8,5 (calibrada).
+Estudio del corpus (finales y escenas emocionales) conservado en resultados/ronda10/ejercicio08/fase-B-analisis.md.
+
+Defecto principal pendiente:
+- **Repetición de recursos emocionales, humorísticos y audiovisuales entre escenas consecutivas.** Un buen recurso de una escena (el pensamiento sobre el tata, «once días», la música triste, el silencio largo) vuelve en la siguiente y pierde fuerza. No todos los buenos recursos de una escena deben reutilizarse en las siguientes.
+
+Continuidad: revisar siempre las horas y los días del canon antes de mencionar el tiempo transcurrido (ver las correcciones en candidatos.md, sección 30–33).
+
+
+Biblioteca de ejemplos editoriales CANDIDATOS (seleccionados de pruebas anteriores, todavía NO aprobados por el director; sirven como orientación, no como modelo para copiar; vienen de otro caso, no los reutilices):
+# Fragmentos candidatos (elegidos por el director, pendientes de aprobación definitiva)
+
+Copias literales de respuestas generadas. No son canon: los detalles nuevos (por ejemplo, de la infancia de los personajes) no entran al juego automáticamente.
+
+## Prueba 01 — versión C (presentación de la testigo de las etiquetas)
+Candidata completa: resultados/ronda1/01/C.md (7,8/10).
+
+## Prueba 09 — versión A (el sumiller), condición «aprendizajes»
+Contexto: Ossandón le pide su nombre completo para el acta.
+> TESTIGO (herido): ¿El tribunal no sabe quién soy?
+> OSSANDÓN: No. Por eso le estamos preguntando.
+> [Silencio. El testigo mira a Fallas. Fallas mira sus papeles.]
+
+> OSSANDÓN: Señor Bezanilla, ¿jura o promete decir verdad sobre todo lo que se le pregunte, sin ocultar ni añadir nada?
+> TESTIGO (se lleva la mano al tastevín): Lo juro. Por mi paladar.
+> OSSANDÓN: Con «lo juro» basta.
+> TESTIGO: …Lo juro.
+
+Por qué funciona (director): la interacción entre personalidades, la actuación visual y la economía narrativa.
+
+## Prueba 02 — Justo y Chayo, la foto de la credencial
+### A1 (condición base). Contexto: Justo ensaya su «cara de profesional» frunciendo el ceño; Chayo le pide relajar la frente.
+> Justo (la relaja; ahora levanta las cejas): ¿Mejor?
+> Chayo: Ahora pareces sorprendido de ser abogado.
+> Justo: Un poco sí estoy.
+> Chayo (se ríe por la nariz): Ya, eso. Esa cara. Quédate así.
+> Justo: ¿Cuál cara? No sé qué cara hice.
+> Chayo: La perdiste. Bacán.
+
+### A2 (condición base). Contexto: Justo aguanta la respiración porque teme ser «el defensor de la foto mala por cinco años».
+> Chayo: En primero básico saliste en la foto del curso con los ojos cerrados y un diente menos, y sobreviviste.
+> Justo: Esa foto la tiene mi mamá en el living todavía.
+> Chayo: Lo sé. Yo salgo al lado tuyo con un chicle en el pelo.
+> Justo (sonríe sin querer): Verdad. Te lo tuvieron que cortar con tijera.
+> Chayo: Y tú lloraste más que yo.
+> Justo: Fue solidaridad.
+> *Clic.*
+> Justo: ¿Qué? ¿Ya? ¡No estaba listo!
+> Chayo (mira la pantalla de la cámara): Estabas perfecto. Mira.
+
+### B1 (condición calibrada). Contexto: tras una foto con los ojos cerrados, Chayo cambia de táctica.
+> Chayo: Ya. No mires la cámara. Mírame a mí.
+> Justo: Es lo mismo.
+> Chayo: No po. A la cámara le tenís miedo. A mí no.
+> (Justo la mira. Un momento sin decir nada. Los hombros le bajan solos.)
+> Chayo: Ahí.
+> (Clic.)
+> Justo: ¿Ya? Espera, no estaba listo.
+> (Chayo mira la pantalla de la cámara. Sonríe apenas.)
+> Chayo: Por eso salió bien.
+> (Le da vuelta la cámara. Justo se acerca y mira.)
+> Justo: ...Parezco abogado.
+> Chayo: Eres abogado, Justo.
+
+Por qué funcionan (según los aprendizajes del director): el carácter sale de una actividad cotidiana (la foto); el recuerdo compartido muestra la relación sin explicarla; cada fragmento es a la vez cómico, emotivo y práctico (la foto se toma justo cuando él se olvida de posar); la actuación visual (los hombros que bajan, la sonrisa a medias) completa el sentido; B1 cierra en emoción sin chiste final.
+
+## Prueba 10 — versión A (el sacapuntas), condición base
+Contexto: Justo y Chayo encuentran un sacapuntas de manivela atornillado al mesón de una conserjería.
+> [Justo se agacha a la altura del sacapuntas. Se acomoda la corbata.]
+> Justo: Muy bien. Testigo, diga su nombre para el acta.
+> Chayo: Ay, no.
+> Justo: ¿Se niega a declarar? Que conste que el testigo guarda silencio. Y que tiene viruta en el bolsillo.
+> Chayo: No tiene bolsillo. Es un cajoncito.
+> Justo: Un bolsillo metálico, Chayo. No me corrijas delante del testigo.
+
+Por qué funciona (director): Justo toma la iniciativa cómica.
+
+## Ronda 5 — interacciones opcionales (máximo doce cuadros)
+Las tres son literales; ver resultados/ronda5/.
+
+### 12-A — máquina expendedora (calibrada, 9,0)
+**[Andén de la estación Bellavista. Una máquina expendedora zumba junto a la escalera. Adentro, una bolsa de ramitas cuelga de la espiral, a medio caer.]**
+
+---
+
+**Justo**
+*(Una máquina expendedora. Hay una bolsa de ramitas colgando de la espiral. Por el polvo, lleva días así.)*
+
+---
+
+**Chayo**
+No.
+
+---
+
+**Justo**
+No he dicho nada.
+
+---
+
+**Chayo**
+Llevai como un minuto mirándola con cara de ingeniero.
+
+---
+
+*[Justo se guarda una moneda en el bolsillo, sin mirarla.]*
+
+**Justo**
+...Era pa' la micro.
+
+---
+
+**Chayo**
+Vinimos en metro, Justo.
+
+---
+
+*[Justo echa a andar. Chayo no lo sigue: se queda frente al vidrio.]*
+
+**Chayo**
+...Aunque igual está cerquita.
+
+---
+
+**Justo**
+Chayo.
+
+---
+
+**Chayo**
+Ya, ya. Vamos.
+
+
+### 14-A — paraguas (calibrada, 8,0)
+*[Estación inferior de un ascensor porteño. Junto a la boletería, un paraguas negro cuelga de la reja con un papel amarrado al mango.]*
+
+**JUSTO**
+*(«Encontrado el martes. Consultar en boletería».)*
+
+**CHAYO**
+¿El martes? Si el martes no llovió.
+
+**JUSTO**
+Por eso mismo. Llovió el lunes en la noche. El martes salió el sol y se le olvidó que lo andaba trayendo.
+
+**CHAYO**
+*[Pasa los dedos por la tela.]*
+Está seco y sin una varilla torcida. Con el viento que corre acá, eso ya es raro.
+
+**JUSTO**
+*[Lo deja colgado como estaba y endereza el papel.]*
+Mejor no moverlo. La señora de la boletería dice que la gente vuelve a buscarlos.
+
+**CHAYO**
+¿Y vuelven?
+
+**JUSTO**
+…
+*[Mira más allá en la reja: hay otros dos paraguas colgados, con papeles más amarillos.]*
+
+
+### 15-B — planta artificial (base, 8,0), desde el descubrimiento hasta «Bueno, la luz era de verdad»
+> CHAYO: Está precioso. Alguien lo riega harto, mira lo brillantes que tiene las hojas.
+> JUSTO (Frota una hoja entre los dedos.): Chayo, es de plástico. Tiene hasta la costura en el borde.
+> CHAYO: ¿En serio? Pucha… y yo le saqué tres fotos cuando entramos. Por la luz que le llegaba.
+> JUSTO: Bueno, la luz era de verdad.
+
+### Por qué funcionan (análisis del asistente, para que el director lo confirme o corrija)
+- **12-A, cambios de iniciativa:** Chayo se adelanta con un «No» a lo que Justo ni ha dicho; él niega, pero un gesto lo delata (se guarda la moneda sin mirarla) y su excusa se cae sola («Vinimos en metro»). Después la iniciativa se da vuelta: es Chayo la que se queda pegada al vidrio y Justo el que le dice «Chayo.», con la misma economía que ella usó al principio. Nadie explica nada; cierra con un «Ya, ya. Vamos» sin moraleja.
+- **14-A, remate visual:** Justo razona como abogado (lluvia del lunes, sol del martes) y Chayo observa con las manos; los dos aportan, ninguno es la enciclopedia. La pregunta «¿Y vuelven?» no se contesta con palabras: se contesta con lo que Justo ve (otros dos paraguas con papeles más amarillos). La melancolía queda en la imagen, sin reflexión.
+- **15-B, reversión pequeña:** esta vez se equivoca Chayo, con entusiasmo y por su oficio (las fotos por la luz). Justo la corrige con un detalle concreto (la costura) y después la consuela con un remate amable que no la deja en ridículo («la luz era de verdad»). La reversión dura dos cuadros y se va.
+
+## Prueba 17 — objeciones, «Caída final» después del cinturón (calibrada, A 7,9 · B 5,9)
+Literales de resultados/ronda6/17/A.md. El análisis del corpus está en resultados/ronda6/ejercicio04/fase-B-contraste.md.
+
+### 17-A1: de la celebración prematura de Justo a la aceptación de Fallas
+**JUSTO** [mano en el pecho, respira]
+(Sin cinturón no hay arma. Sin arma no hay caso.)
+
+**JUSTO** [sonrisa contenida]
+(Once días en el cargo. Primer juicio. Y ya está.)
+
+**JUSTO** [se endereza, golpecito suave en la mesa]
+Señoría, la fiscalía construyó toda su acusación sobre ese cinturón. Si el cinturón no es el arma, no queda nada que…
+
+**[Burbuja: ¡OBJECIÓN!]**
+
+**FALLAS** [brazos cruzados, sin levantar la vista de sus papeles]
+Queda bastante, abogado.
+
+**JUSTO** [se congela]
+…
+
+**FALLAS** [se pone de pie, se acomoda el puño de la camisa]
+El cinturón no es el arma. Lo acepto. La autopsia es clara y la defensa la leyó bien.
+
+### 17-A2: «¿Vamos bien?»
+**CHISPITA** [mira a Justo]
+¿Vamos bien?
+
+**JUSTO** [sonríe tenso]
+Vamos.
+
+**JUSTO** [la sonrisa se le cae]
+(No vamos bien.)
+
+### 17-A3: Ossandón distingue lo que sabe Justo de lo que puede declarar el testigo
+**FALLAS** [a la jueza]
+Señoría, no sé si el abogado está alegando o declarando.
+
+**OSSANDÓN** [lo piensa medio segundo]
+Está preguntando. Lo que oyó en la fila tres no es prueba.
+
+**OSSANDÓN** [mira a Don Tito]
+Pero el testigo estaba a cargo de esa campana. Y eso sí lo puede contar él.
+
+## Prueba 18 — de la comedia a la tensión, «El Toro era mi amigo» (A base 7,1 · B calibrada 8,4)
+Literales de resultados/ronda7/18/. Contraste del corpus: resultados/ronda7/ejercicio05/fase-B-contraste.md.
+
+### 18-B1 (calibrada): la demostración de cómo se aprende a caer
+**Justo** [papel]: ¡Un momento! ¿Nunca? ¿Ni una vez se subió a ese ring?
+
+**Don Tito** [proud]: Treinta y un años en la mesa, m'hijo. La campana y yo. Somos un matrimonio.
+
+**Chispita** [surprise]: ¡Pero usted me enseñó a caer!
+
+**Ossandón** [serious]: Acusado.
+
+**Chispita** [sweat]: …Perdón. Pero me enseñó.
+
+**Don Tito** [smile]: De palabra nomás, m'hijo. Uno mira harto desde abajo. Se aprende.
+
+**Justo** [confused]: ¿De palabra? ¿Y qué le decía?
+
+**Don Tito** [normal]: Lo básico. La pera al pecho, pa' no pegarse en la nuca. Y el brazo estirado, que pegue antes que la espalda. Así.
+
+*[Animación: slam — Don Tito golpea la baranda con el antebrazo plano]*
+*[Sonido: badum]*
+
+*[Silencio de música — 1 segundo]*
+
+**Chispita** [surprise]: …
+
+**Justo** [shock]: (Eso sonó a ring.)
+
+**Fallas** [think]: …
+
+**Don Tito** [sweat]: …Treinta años mirando, pues. Algo se pega.
+
+**Ossandón** [think]: Que conste que la baranda sigue entera.
+
+**Don Tito** [smile]: Es de buena madera, Su Señoría m'hija.
+
+### 18-B2 (calibrada)
+**Don Tito** [down]: Es así.
+
+**Ossandón** [serious]: Entonces, ¿por qué dijo que nunca fue luchador?
+
+**Don Tito** [sad]: Porque ese no era yo, Su Señoría.
+
+**Don Tito** [down]: Ese era otro.
+
+### 18-A1 (base)
+…Todos le discutimos alguna vez. Los luchadores, el del sonido, la señora de las sopaipillas. El Rubén era así: mandaba. Y uno tocaba la campana cuando él decía.
+
+**Don Tito** [down]
+A mí me pagaba la campana. No me pagaba pa' opinar.
+
+### 18-A2 (base): Chispita pregunta por qué nunca le contó
+**Chispita** [down]
+Don Tito… ¿por qué no me contó nunca?
+
+**Don Tito** [sad]
+…
+
+**Don Tito** [down]
+Porque tú tenías que aprender a caer, m'hijo. No a mirar pa' atrás.
+
+## Pruebas 19–24 — monólogos internos, «Caída final» (evaluación provisional)
+Escenas completas en resultados/ronda8/<id>/; comparación en resultados/ronda8/comparacion-ciega.md.
+
+### 19-A, P5 (calibrada). Sala de espera: cuando Fallas se va, después de «Y no usa máscara» de Chayo
+**Justo** [sweat] (Doce años. Yo llevo once días.)
+- **Función:** inseguridad profesional, con dos cifras y sin explicación. Contesta en privado al «Después crecí» de Fallas.
+- **Cuándo sale:** en la escena, sin ninguna decisión cerca.
+
+### 21-B, P7 (calibrada). Prueba equivocada, variante 1: después de «En el punto... en el punto en que...»
+**Justo** [panic] (¿Qué punto? Grité primero y pensé después.)
+- **Función:** reacción espontánea y humor contra sí mismo, en plena equivocación.
+- **Cuándo sale:** solo si el jugador se atasca, antes de «Fue un estornudo» de Fallas.
+
+### 22-A, P4 (calibrada). Justo confiesa que estaba en la fila tres
+Chispita: «¡Es hincha! ¡El más hincha! ¡Gritaba más que mi mamá!»
+**Justo** [awkward] (Gracias, Chispita. Justo lo que necesitaba que quedara en acta.)
+- **Función:** humor privado a costa del cliente, a partir de la relación entre los dos. Usa el lenguaje del juzgado («en acta»).
+- **Cuándo sale:** en la escena, después de elegir bien el tema «la campana».
+
+### 23-B, P5 (calibrada). Señalar en la foto de la escena: el jugador toca la bota bien amarrada
+Jueza: «Una bota bien amarrada. ¿Y eso qué tiene de raro, abogado?»
+**Justo** [awkward] (Bien amarrada, sí. El problema es que el Toro tenía dos pies.)
+- **Función:** pista para quien se atasca, con humor. Lleva a mirar la otra bota sin decir qué tiene.
+- **Cuándo sale:** solo si el jugador se atasca.
+
+### 24-A, P4 (calibrada). Después de revelar con el reverso del cinturón que Don Tito fue «El Badajo»
+Don Tito: «Como mi apellido, Su Señoría. Lo de la cabeza dura lo agregaron después.»
+**Justo** [conmovido] («El mejor que pisó ese ring», decía mi tata. Y el mejor me servía el café con leche.)
+- **Función:** junta la frase del tata con el hombre que Justo conoció de niño, en un solo pensamiento después de acertar.
+- **Cuándo sale:** después de acertar, antes de que Chispita pregunte «¿Don Tito era... EL Badajo?».
+- **Ojo:** en la 24, A y B empataron.
+
+## Pruebas 25–29 — reacciones ante revelaciones, «Caída final» (evaluación provisional)
+Escenas completas en resultados/ronda9/<id>/. Análisis del corpus (diez revelaciones) en resultados/ronda9/ejercicio07/fase-B-analisis.md.
+
+### 26-A (calibrada) — Fallas objeta la hora de la foto 22:31
+Momento: revelación de la llave inglesa; justo después de la objeción de Fallas («la hora se cambia con dos botones»).
+DON TITO [sweat]: ¡Eso, Su Señoría m'hija! Esos aparatos se desordenan solos.
+JUSTO [sweat]: (Si la hora no vale, la foto dos no vale nada.)
+**Chayo [point]: La hora, sí. Lo que sale en la foto, no.**
+CHAYO [normal]: Mire al público: todos de pie, gritando. Y la foto está movida porque nadie estaba quieto.
+Función: la única persona que sabe cómo se sacó la foto contesta en una frase partida en dos, concediendo lo cierto antes de negar lo falso.
+
+### 27-B (calibrada) — Aparece el martillo; Justo lo llama «el arma»
+JUSTO [point]: Estaba bajo el ring, a un paso de la silla de la que el testigo dice que no se movió.
+**FALLAS [smug]: «El arma». Qué rápido asciende un martillo en este tribunal.**
+**FALLAS [dedo]: Del mismo grupo, Su Señoría. No de la misma persona.**
+FALLAS [disdain]: O positivo. Lo tiene media sala. Con suerte, la mitad del público de esa noche.
+FALLAS [normal]: El ADN tarda semanas. Hasta entonces, eso es un martillo con sangre. Nada más.
+Función: el rival espera el primer exceso de la defensa y marca el grado de certeza (indicio, no hecho demostrado).
+
+### 28-B (calibrada) — Chispita empieza a celebrar y se detiene
+Momento: justo después de que Don Tito admite «Era yo, Su Señoría».
+CHISPITA [surprise]: ¡Con razón esa caída de recién! ¡Eso no se aprende tocando una campana!
+CHISPITA [pose rayo]: ¡Don Tito, usted era un...!
+CHISPITA [down]: ...
+*[Chispita baja el brazo despacio.]*
+Función: la celebración se corta sola al ver la reacción del maestro; nadie lo reprende.
+
+### 28-B (calibrada) — Ossandón cuestiona a Fallas
+FALLAS [cuff]: Lo tengo en mi carpeta desde el primer día, Su Señoría.
+JUSTO [shock]: ¡¿Usted lo sabía?!
+**JUEZA [disappoint]: ¿Y no le pareció pertinente mencionarlo cuando el testigo juró lo contrario, señor fiscal?**
+FALLAS [sweat]: ...
+FALLAS [serious]: El testigo faltó a la verdad. Lo reconozco, y que quede en el acta.
+FALLAS [serious]: Pero la defensa no anda buscando a un mentiroso. Anda buscando a un asesino. Son cosas distintas.
+Función: la jueza nota una falta del fiscal; él la reconoce sin perder su línea.
+
+### 29-B (base) — Fallas acepta que el Toro estaba sentado
+FALLAS [lentes]: No, Su Señoría. Hombre sentado, agachado, alguien de pie al lado… Así también calza.
+FALLAS [serious]: Lo reconozco. Pero fíjese en lo que acaba de lograr la defensa.
+**FALLAS [dedo]: Demostró que no hacía falta ser luchador. No que hiciera falta ser campanero.**
+FALLAS [smug]: Con el Toro agachado, el acusado tampoco necesitaba una llave. Le servía igual.
+Función: concede el hecho y muestra con precisión hasta dónde llega (posibilidad, no autoría).
+
+## Candidatos de las pruebas 30–33 (escenas emocionales y final, «Caída final»)
+Evaluación editorial provisional del director. Siguen siendo **candidatos, no aprobados**.
+
+### 30-A (calibrada) — Don Tito no quiere sentarse
+**JUEZA [serious]: Señor Badajo. ¿Necesita sentarse?**
+**DON TITO [down]: No, señora jueza. Si me siento, no me paro más.**
+Función: el cansancio y la decisión de terminar se dicen con algo físico, sin explicar lo que siente.
+
+### 30-A (calibrada) — El recuerdo del ruido
+DON TITO [think]: No me acuerdo de haber sacado el martillo. Lo he pensado toda la semana y no me acuerdo.
+**DON TITO [sad]: Me acuerdo del ruido. Eso sí.**
+**DON TITO [sad]: Un solo ruido. Y después el camarín quedó tan callado que me dio miedo moverme.**
+Función: la confesión recuerda una sensación, no relata el crimen paso a paso.
+(Corrección de continuidad: «toda la semana» → son nueve días; ver la nota de continuidad abajo.)
+
+### 31-B (calibrada) — Chispita y «disfraz de pila»
+**CHISPITA [down]: El maestro me dijo «disfraz de pila» esa tarde. Me fui del camarín con rabia.**
+**CHISPITA [down]: Pensaba ganarle algún día a él. Para que se tragara lo de la pila.**
+**CHISPITA [cry]: Ahora no se lo voy a poder ganar nunca.**
+Función: el duelo sale de una cuenta pendiente pequeña y concreta, ya establecida en el canon.
+
+### 32-B (calibrada) — Fallas: «La prueba cambió» / «No me ayude»
+**FALLAS [smug]: Yo no perdí ese juicio. La prueba cambió.**
+FALLAS [serious]: La fiscalía pidió lo que la prueba permitía pedir. Eso es hacer el trabajo.
+JUSTO [awkward]: Claro. Yo tampoco diría que gané, si es por eso.
+**FALLAS [glare]: No me ayude.**
+Función: el rival guarda su orgullo con una idea defendible y rechaza el gesto amable del novato.
+
+### 32-B (calibrada) — Fallas ayuda con la mochila
+FALLAS [disdain]: Siéntese, Leiva. Usted ya no es asunto mío.
+**FALLAS [pose: lentes]: Y su mochila no está en esa ventanilla. Está en custodia, segundo piso.**
+**FALLAS [normal]: Allá le van a decir que es aquí. No les crea.**
+CHISPITA [surprise]: ...Gracias.
+Función: la ayuda llega disfrazada de desdén y de conocimiento práctico del tribunal.
+
+### 33-B (calibrada) — Las fotos, el editor y el almuerzo
+CHAYO [normal]: Que le mando la de las 21:30.
+JUSTO [confused]: ¿Y la de la llave?
+CHAYO [serious]: Esa no.
+JUSTO [sweat]: Chayo, es la que quiere. Es la que salió en el juicio.
+CHAYO [normal]: Por eso.
+CHAYO [smile]: Esa es tuya.
+(…)
+CHAYO [normal]: ¿Almorzamos? Pagas tú. Ya tienes sueldo.
+JUSTO [sweat]: Me pagan a fin de mes.
+CHAYO [smug]: Entonces me debes dos cosas.
+Función: el cambio en la relación se muestra con una decisión práctica (qué foto entrega) y se cierra con una broma cotidiana.
+(Corrección de continuidad: la línea «Tú te quedaste mirándola hasta las tres de la mañana» contradice el canon; ver abajo.)
+
+### Correcciones de continuidad registradas (008)
+- **Hora en que Justo recibió las fotos:** Chayo se las entrega el **lunes 11 de noviembre a las 08:40, en la sala de espera del tribunal** («Toma. A lo mejor a ti te sirven», casos/caso1.js). Justo no pudo mirarlas «hasta las tres de la mañana» (33-B). Cualquier referencia a haberlas estudiado la noche anterior es un error.
+- **Tiempo transcurrido:** del crimen (sábado 2 de noviembre) al juicio (lunes 11 de noviembre) pasan **nueve días**. «Ya me callé una semana» y «Lo he pensado toda la semana» (30-A) son imprecisos: corresponde «nueve días» o una forma sin cifra.
+- **Fechas posteriores al juicio:** el epílogo ocurre el mismo lunes 11 a las 12:30. «Mañana va a estar con un titular» (33-A) es posible, pero no debe dar por hecho una publicación que nadie confirmó.
+- **Repetición de «once días» entre escenas seguidas:** aparece en 32-A, 32-B, 33-A y en el canon del brief. Es un dato correcto, pero usarlo como remate en dos escenas consecutivas es un ejemplo del defecto principal de 008.
+
+
+ENCARGO FINAL (prioridad sobre la documentación anterior):
+# Estudio de ablación — reglas comunes a los cuatro encargos
+
+Escribe la escena indicada de ACTA CERO como guion jugable:
+- Una caja de texto por intervención: `NOMBRE [cara o pose]: texto`. Usa solo las caras y poses de la lista del encargo.
+- Los pensamientos de Justo van entre paréntesis.
+- Las indicaciones de dirección (música, sonido, silencio, movimiento, acciones del jugador) van entre corchetes, en su propia línea.
+- Una idea por caja, máximo ~120 caracteres. Español natural de Chile.
+
+Los **hechos del encargo son fijos**:
+- No inventes otras premisas, pruebas, culpables, pistas, soluciones ni antecedentes de los personajes.
+- Puedes agregar detalles menores de ambiente y palabras propias, siempre que no cambien ningún hecho, pista ni resultado.
+- Respeta la entrada y el final indicados.
+
+Escribe una escena original. No copies diálogos de juegos comerciales.
+
+Entrega solo la escena. Nada más: sin plan, sin análisis, sin notas.
+
+# Encargo III — conversación cotidiana: la sala de fotocopias
+
+## Situación (fija)
+Viernes 20 de diciembre de 2030, 13:05. Sala de fotocopias del tribunal de Valparaíso, en el subsuelo. Hay una sola fotocopiadora grande, a la que le dicen «la Abuela», un escáner aparte y un dispensador de números como el de las farmacias.
+
+## Personajes y lo que quiere cada uno (fijo)
+- **Justo**:
+  - Necesita 40 copias de un expediente de 60 páginas para una audiencia a las 15:00.
+  - Sacó el número **47**.
+  - No quiere parecer novato delante de Fallas.
+- **Chayo**:
+  - Tiene que escanear y mandar su formulario de acreditación de prensa antes de las 14:00.
+  - No sacó número porque «es solo escanear».
+- **Fallas**:
+  - Necesita 3 copias de **una sola hoja**, «urgente».
+  - Llega con el número **48** y quiere pasar antes «porque es una hoja».
+  - Antes de ser fiscal trabajó de procurador. Sabe más de fotocopiadoras de lo que admite.
+- **Don Wilfredo Cáceres** (63 años), encargado de la sala:
+  - Defiende el orden de los números y el formulario de solicitud en triplicado.
+  - No ha almorzado: su reemplazo está atrasado.
+  - Le habla a la Abuela como a una persona.
+  - Caras: normal, annoyed, proud, tired, smile, worried.
+
+## Lo que pasa (fijo, en este orden general)
+1. Wilfredo exige el formulario en triplicado a todos, incluido Fallas.
+2. Fallas intenta pasar antes con su hoja. Wilfredo no lo deja: el 47 va antes que el 48.
+3. Chayo descubre que el escáner no tiene fila, porque nadie lo usa. Escanea mientras discuten.
+4. La Abuela se atasca en la copia 31 de Justo.
+5. Fallas, molesto por la demora, abre la bandeja 2 y la destraba en segundos. No explica cómo sabe hacerlo.
+6. Justo termina sus copias. Fallas saca sus tres copias.
+
+## Final (fijo)
+Wilfredo cuelga en la puerta el letrero «VUELVO EN 5 MINUTOS» y se va a almorzar. Todos saben que serán cuarenta y cinco.
+
+## Prohibido en esta escena
+- Recuerdos de infancia.
+- Hablar de homicidios o de casos.
+- Explicar información al jugador.
+- Lecciones de vida.
+
+## Caras y poses
+- Justo: normal, smile, smug, sweat, shock, think, confused, serious, down, awkward, facepalm.
+- Chayo: normal, happy, surprise, think, worried, smug, annoyed, point, serious, smile.
+- Fallas: normal, smug, disdain, serious, glare, think, sweat, angry, shock, glasses, laugh; poses lentes, corbata, cuff, dedo, alto.
+
+## Entrada (fija)
+[Lugar: Tribunal · Subsuelo · Sala de fotocopias · Viernes 20 de diciembre · 13:05]
+[sonido: la fotocopiadora tose y se detiene]
+⟶ (aquí empieza tu parte)
+
+No escribas un plan, análisis ni evaluación: entrega solo la escena. No solicites herramientas ni archivos.

@@ -1,0 +1,9 @@
+{
+  "id": "20",
+  "run": "ronda8",
+  "pick": "B",
+  "reason": "A 8,0 · B 8,5. Evaluación editorial provisional.",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "base"
+}

@@ -1,0 +1,4 @@
+const fs=require("node:fs"),path=require("node:path");
+const src=fs.readFileSync(path.join(__dirname,"../studio/alignment.js"),"utf8");
+const result=new Function(src+"\n"+"\nconst A=globalThis.ACTAAlign;const w=64,h=64,ref=new Uint8ClampedArray(w*h*4),tar=new Uint8ClampedArray(w*h*4);\nfor(let y=12;y<38;y++)for(let x=13;x<39;x++){const i=(y*w+x)*4,j=((y+5)*w+x-4)*4;const px=[(x*17+y*3)%256,(y*11+x*9)%256,(x*7+y*19)%256,255];ref.set(px,i);tar.set(px,j);}\nconst b=A.bounds(ref,w,h);if(b.x!==13||b.y!==12||b.w!==26||b.h!==26)throw Error(\"bounds\");const m=A.match(ref,tar,w,h,[13,12,26,26],12);if(m.dx!==4||m.dy!==-5||m.error!==0)throw Error(JSON.stringify(m));if(A.match(ref,new Uint8ClampedArray(w*h*4),w,h,[13,12,26,26],12).confidence>=.55)throw Error(\"blank confidence\");return m;\n")();
+console.log("OK: contorno, alineación por cara y rechazo de coincidencia vacía",result);

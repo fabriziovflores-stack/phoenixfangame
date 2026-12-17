@@ -1,0 +1,9 @@
+{
+  "id": "32",
+  "run": "ronda10",
+  "pick": "B",
+  "reason": "A 7,5 · B 8,5. Evaluación editorial provisional. Candidatos: Fallas «la prueba cambió» / «No me ayude»; Fallas ayuda a Chispita con su mochila.",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "calibrada"
+}

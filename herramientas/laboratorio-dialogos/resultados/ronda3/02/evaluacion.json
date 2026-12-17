@@ -1,0 +1,9 @@
+{
+  "id": "02",
+  "run": "ronda3",
+  "pick": "A",
+  "reason": "Preferencia general A (8,4/10) sobre B (8,0/10); para el cierre emocional, B. Candidatos: A «Ahora pareces sorprendido de ser abogado»…«La perdiste. Bacán»; A, el chicle en el pelo de la foto escolar con el clic; B «No mires la cámara. Mírame a mí»…«Eres abogado, Justo». Pendientes de aprobación definitiva.",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "base"
+}

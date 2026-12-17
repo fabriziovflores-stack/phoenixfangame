@@ -1,0 +1,15 @@
+{
+  "id": "29",
+  "mapping": {
+    "A": "calibrada",
+    "B": "base"
+  },
+  "model": "claude-opus-5-5",
+  "seed": 979747384,
+  "timestamp": "2026-12-13T05:39:02.650084+00:00",
+  "mode": "claude-cli",
+  "sha256": {
+    "A": "b364e7928a980243af644ceeda56e2e52d34f133d4d3a68809979a8badbf6e37",
+    "B": "91fa298c446bcd0dde1d8bd91824e87bbd6d8f2156678f014642ee36c8fd124d"
+  }
+}

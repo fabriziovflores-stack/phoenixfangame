@@ -1,0 +1,9 @@
+{
+  "id": "31",
+  "run": "ronda10",
+  "pick": "B",
+  "reason": "A 8,0 · B 9,0. Evaluación editorial provisional. Candidato: Chispita recuerda «disfraz de pila» y que nunca podrá ganarle al Toro.",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "calibrada"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "19",
+  "run": "ronda8",
+  "pick": "A",
+  "reason": "A 8,5 · B 7,0. Evaluación editorial provisional. Candidato: P5 «Doce años. Yo llevo once días.»",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "calibrada"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "27",
+  "run": "ronda9",
+  "pick": "B",
+  "reason": "A 7,5 · B 8,0. Evaluación editorial provisional. Candidato: Fallas cuestiona que Justo llame arma al martillo; grupo sanguíneo no es identidad.",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "calibrada"
+}

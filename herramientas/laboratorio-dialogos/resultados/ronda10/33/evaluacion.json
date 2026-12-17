@@ -1,0 +1,9 @@
+{
+  "id": "33",
+  "run": "ronda10",
+  "pick": "B",
+  "reason": "A 8,0 · B 8,5. Evaluación editorial provisional. Candidato: conversación final sobre fotos, editor y almuerzo. Error de continuidad: Justo recibió las fotos esa mañana (08:40), no la noche anterior.",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "calibrada"
+}

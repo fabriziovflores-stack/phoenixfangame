@@ -1,0 +1,9 @@
+{
+  "id": "21",
+  "run": "ronda8",
+  "pick": "B",
+  "reason": "A 7,5 · B 8,5. Evaluación editorial provisional. Candidato: P7 «¿Qué punto? Grité primero y pensé después.»",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "calibrada"
+}

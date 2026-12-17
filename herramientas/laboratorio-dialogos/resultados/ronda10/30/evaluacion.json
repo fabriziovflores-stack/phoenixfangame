@@ -1,0 +1,9 @@
+{
+  "id": "30",
+  "run": "ronda10",
+  "pick": "A",
+  "reason": "A 8,5 · B 8,0. Evaluación editorial provisional. Candidatos: respuesta de Don Tito cuando la jueza pregunta si necesita sentarse; el recuerdo del ruido.",
+  "critical_failure": false,
+  "approved": false,
+  "condition": "calibrada"
+}

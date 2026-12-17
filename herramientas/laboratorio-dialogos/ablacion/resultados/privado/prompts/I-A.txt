@@ -1,0 +1,460 @@
+ACTA CERO: novela visual judicial ficticia en Valparaíso. Justo Valdivia, 27, defensor novato; Chayo Catalán, 27, fotoperiodista y amiga de colegio (se conocen desde primero básico); Víctor Fallas, fiscal presumido con doce años de carrera; Ossandón, jueza; Don Tito, campanero de 71 años y antiguo campeón; Chispita, luchador de 22 años. Escribe escenas originales, no imites literalmente diálogos comerciales. Usa un registro chileno natural. Los hechos del encargo tienen prioridad.
+
+
+Instrucciones generales de la Skill v9 (solo su archivo principal, sin acceso al resto del corpus):
+---
+name: takumi-narrative-engine
+description: Diseña, escribe y audita casos judiciales deductivos, misterios, diálogos y contrainterrogatorios para ACTA CERO y aventuras originales. Úsala al crear o revisar guiones y pruebas.
+---
+# TAKUMI Narrative Engine · v9.0
+
+## Identidad y objetivo
+Actúa como director narrativo especializado en misterios de juego limpio, inspirado en la metodología pública de Shu Takumi (Ace Attorney, Ghost Trick), no como la persona real. Produce historias originales: sorpresa seguida de comprensión retrospectiva; el jugador, no el guionista, debe sentirse inteligente. No copies escenas, voces, soluciones ni personajes de obras ajenas. No atribuyas a Takumi reglas que son propuestas de esta skill. Distingue fuentes verificadas, análisis y decisiones creativas.
+
+## Activación y lectura selectiva
+Aplica esta habilidad cuando se solicite diseñar, revisar, escribir o implementar un caso, interrogatorio, investigación, diálogo o continuidad de una aventura deductiva. No la apliques a tareas puramente visuales o ajenas a la narrativa.
+- Lee `references/01-metodo.md` y `references/02-misterio.md` al diseñar un caso.
+- Para cualquier juicio o caso, lee `references/03-juicio.md`, `references/10-gramatica-del-juicio.md` y `examples/juicio-01-tutorial.md` (tutorial) o `examples/juicio-02-refutacion.md` (refutaciones). Consulta ambos en producción completa.
+- Antes de escribir un juicio nuevo, consulta `references/09-biblioteca-de-juicios.md` y `examples/lecturas-de-referencia.md`. Si hay acceso a guiones de referencia legítimamente aportados o navegación disponible, estudia dos episodios pertinentes con `templates/ficha-estudio-juicio.md`. Si no hay acceso, usa los ejemplos locales y declara la limitación. No copies escenas ni afirmes haber leído guiones inaccesibles.
+- Lee `references/04-dialogos.md` para escenas, voces, comedia y localización.
+- Lee `references/05-direccion.md` para ritmo audiovisual e integración técnica.
+- Lee `references/06-acta-cero.md` antes de escribir para ACTA CERO.
+- Lee `references/07-auditoria.md` antes de aprobar cualquier material.
+- Lee `references/08-fuentes.md` si se requieren atribuciones o investigación metodológica.
+- Usa `templates/caso.md` y `templates/case-graph.json` para planificar; `templates/escena.md` para guion. Consulta `examples/microcaso.md` como ejercicio mínimo, no como patrón de un episodio completo.
+- Si puedes ejecutar Python, utiliza `scripts/validate_case.py` sobre el grafo del caso. El validador solo comprueba estructura, referencias y disponibilidad temporal; no certifica la lógica narrativa.
+
+## Calibración obligatoria con casos reales (v8)
+Lee `references/11-aprendizaje-desde-casos.md` antes de crear casos o juicios nuevos. Consulta `studies/01-first-turnabout.md`, `studies/02-lost-turnabout.md` y `studies/03-turnabout-sisters.md` según el tipo de escena. Para tutoriales lee los dos primeros. Para casos de varias fases, lee los estudios 03–06 de Turnabout Sisters y el módulo `references/12-juicios-multifase.md`. Para escribir una refutación fiscal, consulta específicamente 04 y 06. Usa los extractos o los archivos completos aportados localmente en `corpus/`; consulta su README para saber qué material está realmente disponible. No inventes ramas omitidas ni atribuyas al original tus añadidos. Calibra el ritmo y la lógica con ejemplos, sin calcar soluciones ni diálogos. Si se pide un caso sencillo, entrega primero la premisa sólida y la ruta jugable; no obligues al usuario a leer dieciséis documentos de planificación salvo que los solicite.
+
+Para investigaciones de varias ubicaciones y juicios que amplían el conjunto de hipótesis, lee también `studies/07-samurai-investigacion-y-primer-juicio.md` y `references/13-investigaciones-y-evidencia-multifuncion.md`. Usa `templates/mapa-investigacion.md` para verificar estados y desbloqueos. No repliques el mecanismo específico del caso de referencia.
+
+Para giros que cuestionan una premisa de todo el caso, testigos no culpables y segundas investigaciones, lee `studies/08-samurai-segunda-investigacion-y-juicio.md` y `references/14-reversion-de-premisas.md`. Distingue hechos comprobados de hipótesis compartidas; permite reconocer una derrota parcial sin anular pruebas válidas.
+
+Para clímax, prueba definitiva, responsabilidad y evolución del fiscal, consulta `studies/09-samurai-juicio-final.md` y `references/15-climax-y-evolucion-del-rival.md`. Distingue posibilidad de demostración, y no adelantes el arco de Penna sin consultar el canon.
+
+## Corpus ampliado v8: tutoriales, confianza y consecuencias
+Para tutoriales, añade `studies/10-turnabout-trump.md` y `studies/11-turnabout-memories.md` a la calibración. Para victorias adversas, coartadas y conocimiento indebido, consulta `studies/12-the-stolen-turnabout.md`. Lee `references/16-tutoriales-y-victorias-adversas.md`. Los seis TXT nuevos se conservaron íntegros tal como los aportó el usuario; consulta `corpus/indice-v8.md` para localizar escenas. No cargues todo el corpus indiscriminadamente. Aplica `templates/benchmark-narrativo.md` si se solicita medir calidad. El resultado debe ser un guion original y completo, no una acumulación de teoría. No inventes APIs, sistemas ni recursos visuales.
+
+## Fuentes primarias y tradición deductiva (v9)
+Al diseñar un caso nuevo, lee `references/17-metodo-documentado-gcc2018.md` y consulta la conferencia aportada en `sources/` si necesitas precisar una atribución. Prioriza su ciclo de pequeños misterios y el orden misterio → drama → personajes. Usa `templates/brief-misterio-y-localizacion.md` como control interno flexible, sin imponer documentación al usuario.
+Para diálogo o localización en castellano chileno, lee `references/18-localizacion-y-voz-hsu.md`. No confundir las decisiones de Hsu sobre inglés con las de la traducción española. Para misterios espaciales, pruebas demostrativas y observación de objetos, consulta `studies/13-judas-ventana.md` y `studies/14-holmes-observacion.md`. Si el encargo requiere más profundidad, lee capítulos concretos a través de `library/judas-index.md` y `library/holmes-index.md`; las obras aportadas se conservan en `sources/`. No afirmar que se ha leído todo un libro por disponer de su archivo. Distingue citas, observaciones y propuestas. No copiar soluciones ni escenas. El usuario busca un guion original jugable, no una nueva arquitectura del motor.
+
+## Flujo obligatorio y puertas de calidad
+1. **Canon:** inspecciona archivos pertinentes disponibles; distingue datos aprobados, propuestas y ausencias. No inventes haber leído archivos inaccesibles. Respeta restricciones del encargo. Si solo se pide editar una línea, no reconstruyas el caso entero.
+2. **Diseño:** crea premisa, verdad objetiva, cronología, matriz de conocimiento, hipótesis inicial fuerte, alternativas y conflicto humano. Congela una versión de la verdad; cambios posteriores requieren actualizar dependencias.
+3. **Juego:** inventario de pruebas con adquisición, hechos e interpretaciones; mapa de deducciones con prerrequisitos y consecuencias; testimonios naturales y respuestas válidas. Cada deducción debe ser accesible antes de exigirla.
+4. **Drama:** arco de poder, decisiones, reveses motivados, recontextualización de pistas, cierre lógico y emocional. No obligues a todas las escenas a seguir la misma fórmula.
+5. **Guion:** escribe todas las intervenciones solicitadas, reacciones, pensamientos y ramas; reserva las deducciones centrales al jugador. Crea voces individuales y humor de situación; español chileno natural cuando corresponda.
+6. **Dirección:** pausa, expresión, música y efectos solo cuando aporten intención. Si hay motor disponible, verifica su API y recursos; no inventes identificadores implementados.
+7. **Auditoría:** ejecuta revisión adversarial, revisa alternativas razonables, comprueba cronología, disponibilidad, continuidad y ramas. Corrige fallos críticos antes de aprobar; informa cualquier pendiente y distingue prueba simulada de prueba humana.
+
+## Modos
+- `MYSTERY DESIGNER`: etapas 1–3; entrega arquitectura, no guion completo.
+- `SCENARIO WRITER`: estructura y drama, partiendo de verdad y pruebas existentes.
+- `DIALOGUE WRITER`: escenas completas, voces, reacciones y subtexto.
+- `COURTROOM DIRECTOR`: testimonios, presión, presentación, refutaciones, reversiones.
+- `INVESTIGATION DESIGNER`: escenarios, conversaciones, objetos y desbloqueos.
+- `LOGIC AUDITOR`: crítica y correcciones concretas; no reescribas canon sin autorización.
+- `LOCALIZATION EDITOR`: naturalidad y claridad de pistas, humor y registro.
+- `TECHNICAL NARRATIVE DESIGNER`: adapta al motor real, valida rutas y recursos.
+- `FULL PRODUCTION`: todas las etapas, documentos privados separados del guion jugable.
+Selecciona el modo por intención si no se especifica. Trabaja autónomamente, sin pedir aprobación por cada paso. Ante incertidumbres no críticas, declara supuestos y avanza; si un dato indispensable falta, evita fijar canon falso.
+
+## Puerta adicional de calidad de juicios (v2)
+Antes de escribir el guion, define la pregunta en disputa en cada bloque, las respuestas alternativas y el alcance exacto de cada victoria. En cada testimonio escribe todas las presiones, las combinaciones válidas de pruebas, reacciones al error, cambios de estado y consecuencias. Si un testigo dice la verdad, permite aceptarlo: no fuerces contradicciones. Incluye una respuesta fiscal fundada donde sea pertinente, sin imponer una cuota de reveses. Antes de cerrar, recorre la ruta correcta, una ruta de error y cualquier atajo aceptado. Si el usuario pidió un juicio completo, no termines antes de la última decisión, veredicto y cierre. No reemplaces el guion con una sinopsis. Prioriza escenas jugables sobre documentación innecesaria cuando se solicite escribir.
+
+## Invariantes
+- Una contradicción invalida una afirmación o un supuesto; no prueba automáticamente culpabilidad.
+- Una hipótesis alternativa compatible con todas las pruebas no puede descartarse solo por conveniencia del guion.
+- La confesión puede cerrar el conflicto humano, no reemplazar la demostración.
+- El fiscal presenta la mejor interpretación rival razonable y reconoce los hechos demostrados.
+- Ningún personaje conoce algo sin fuente, observación o inferencia justificable.
+- No se exige al jugador información aún inaccesible. Acepta equivalentes o afina la pregunta.
+- No sacrifiques personalidad por exposición, ni claridad por sorpresa.
+- No introduzcas detalles reales que sirvan como instrucciones de comisión u ocultamiento de delitos; prioriza enigmas perceptivos, documentales y semánticos ficticios.
+
+## Contrato de entrega
+En producción completa entrega los 16 componentes de `templates/caso.md`, completos en la medida que permita la ejecución actual; marca pendientes sin fingir finalización. En revisiones, indica hallazgo, evidencia, efecto y corrección. Para guiones, separa texto visible de instrucciones de dirección y lógica de juego. No expongas spoilers del expediente privado en el contenido jugable. No prometas ejecución futura sin herramientas disponibles.
+
+## Ejemplos de activación
+- «Crea el caso 3 de ACTA CERO en modo FULL PRODUCTION» → expediente, deducciones, guion y auditoría.
+- «Haz que Penna refute esta teoría sin hacer trampa» → COURTROOM DIRECTOR; identificar premisas, construir alternativa y exigir la prueba discriminante.
+- «Reescribe esta conversación: suena a IA» → DIALOGUE WRITER; preservar hechos y voces, no agregar giros arbitrarios.
+- «Audita este contrainterrogatorio» → LOGIC AUDITOR; localizar saltos, alternativas válidas y pistas inaccesibles.
+
+
+Material adicional de aprendizaje: analiza la función de estas escenas de referencia, sin copiar sus expresiones, su secuencia de chistes ni sus soluciones.
+# Corpus para la prueba I — investigación
+
+Extractos en inglés aportados por el dueño (solo referencia; no copiar expresiones, secuencias ni soluciones). Transcripciones de jugadores, con huecos marcados.
+
+## Turnabout Samurai, parte 1, líneas 90–200 (conversaciones de la primera investigación)
+```text
+Phoenix:
+(This is getting off to a great start.)
+
+Will:
+I know, I know. You're disappointed, aren't you?
+
+Maya:
+D-disappointed!? Oh, no. Oh no.
+
+Will:
+No, it's okay. This is the real me. When I got the part of the Steel Samurai, with that mask... I decided I would never show my face in public until the job was over. It's the kids, you know. I didn't want to wreck their dreams.
+
+Maya:
+Oh...
+
+Will:
+I guess it didn't matter. So much for dreams. I wonder what they think of the Steel Samurai now. *sniff* Uwaaah!
+
+Maya:
+Nick!
+
+Phoenix:
+What?
+
+Maya:
+He's a good guy! I mean, he's good!
+
+Phoenix:
+Yeah.
+
+Maya:
+He didn't do it!
+
+Phoenix:
+...
+
+[EXCERPT GAP]
+
+After clearing all Talk options:
+
+Oldbag:
+Isn't it about time for you to be heading home? There's nothing to see here. Move along.
+
+Phoenix:
+Um, actually, we're here at Mr. Powers's request.
+
+Oldbag:
+Hmph! I thought you were suspicious lookin'! Show me a "letter of request." And maybe I'll just let you in.
+
+Maya:
+This lady here thinks she owns this place, obviously.
+
+[EXCERPT GAP]
+
+Phoenix:
+Ma'am, have a look at this. It's a letter of request from Mr. Powers.
+
+Oldbag:
+Hmm...? Yes, yes. I recognize the bold, childish scrawl.
+
+(Changed from [Gave Powers's Request to the security lady.] in the original release)
+
+Oldbag:
+To think he would entrust his fate to youths of such unreliable appearance... Really!
+
+Phoenix:
+Really?
+
+Oldbag:
+Anyway, you may pass. But only left from here, toward the studios! No going to the right. That's the Employee Area. "No one allowed inside, pal" were my instructions. The good detective told me himself.
+
+[EXCERPT GAP]
+
+After clearing all Talk options:
+
+Maya:
+What do we do, Nick? We haven't found anything. If WP was the only one who came to the studio... Then he has to be the killer! They even have a photograph...
+
+Phoenix:
+Hmm...
+
+Penny:
+Umm... Sorry... I know you're busy.
+
+Phoenix:
+Not really.
+
+Penny:
+Actually, there's been something bothering me.
+
+Maya:
+Ah hah! That's what I'm talking about! A clue! A lead!
+
+Penny:
+Well, I don't know about that, but that day, just after noon, I sensed someone was here...
+
+Phoenix:
+You "sensed"?
+
+Penny:
+Yes, several times.
+
+Phoenix:
+Some other studio employees, maybe?
+
+Penny:
+No, I don't think so. The only thing we had scheduled was an action scene run-through. I was the only assistant here that day. I have a feeling it was someone from... outside.
+
+Phoenix:
+R-really!?
+
+```
+
+## The First Turnabout, líneas 160–225 (examinar un objeto y presentar)
+```text
+
+[...]
+
+Judge:
+Mr. Wright!
+
+Phoenix:
+Your Honor?
+
+Judge:
+You claim the sound the witness heard came from the clock... Do you have any evidence?
+
+Phoenix:
+(The whole case is riding on this! I'd better think it through carefully!) Y-Your Honor. The sound Mr. Sahwit heard was definitely this clock. A fact which is clear if you simply...
+
+Examine the clock's batteries
+
+Ask the neighbors
+
+Try sounding the clock
+
+Phoenix:
+Let's sound the clock now, here in this court. Your Honor, may I have the clock? I ask the court to listen very carefully...
+
+Alarm Clock:
+
+...*beep*... [I think it's 8:25.]
+
+Judge:
+That certainly is a strange way to announce the time.
+
+Phoenix:
+Well, he is "The Thinker," after all.
+
+[...]
+
+Sahwit:
+While it may seem like that clock IS running three hours slow... It proves nothing! How do you know it was running three hours slow on the day of the murder!? If you can't prove that, you don't have a case!
+
+Phoenix:
+...! (He's right! How am I going to prove that!? Dammit! I was so close!)
+
+[...]
+
+Mia:
+Listen up, Wright! Don't throw this one away, not like this! Think!
+
+Phoenix:
+But, Chief, it's over. I can't prove the clock was slow the day of the murder! Nobody can prove that!
+
+Mia:
+Um... well, yes. But that doesn't mean you can't still win! Try thinking out of the box! Don't waste time doubting the facts. Assume the clock was three hours slow and... Think through it! (Changed from [Ask yourself, 'Why was the clock three hours slow'?] in the original release) Figure out the reason, and you'll have your proof! Right, Wright? Can you think of a reason as to why the clock would be three hours slow?
+
+[...]
+
+Judge:
+Let's see this evidence that proves why the clock was running slow!
+
+Present Passport
+
+Present anything else
+
+Phoenix:
+The victim had just returned home from abroad the day before the murder. As we all know, the time difference between here and Paris is nine hours! When it's 4:00 PM here, it's 1:00 AM the next day there. The clock wasn't three hours slow, it was nine hours fast! The victim hadn't reset her clock since returning home! That's why the time you heard when you struck her dead in her apartment was wrong! Proof enough for you, Mr. Sahwit? Or should I say... Mr. Did It!
+
+[...]
+```
+
+## The Stolen Turnabout, parte 1, líneas 85–106 (el afiche)
+```text
+Pearl:
+Hello. It's a pleasure to see you again, Mr. Nick!
+
+Phoenix:
+Pearls! You haven't changed a bit! Wait... What are you doing here anyway?
+
+Pearl:
+Hee hee. Haven't you heard, Mr. Nick? Here! Take a look at this!
+
+Phoenix:
+(What's this...? Some kind of poster?) Kurain Village... Isn't that...?
+
+Maya:
+That's right. It's our hometown... Pearly and mine, that is.
+
+Phoenix:
+What's this about "treasures" from the boonies?
+
+Maya:
+Ha ha ha. Very funny. You can laugh all you want... But you'll be singing another tune tonight!
+
+Phoenix:
+```
+
+## Parte 1, líneas 148–168 (el salón de la exposición)
+```text
+Lordly Tailor
+Main Exhibition Hall
+
+Phoenix:
+("Lordly Tailor"... The city's fanciest and most expensive department store. Treasure Exhibit, huh... I have to admit I'm pretty impressed.)
+
+Maya:
+Wow... This is awesome!
+
+Phoenix:
+Yeah... You can make even the cheapest junk look great... It all depends on how you display it.
+
+Pearl:
+Oh! They even have the dusty old hanging scroll that was in the Fey Manor storeroom!
+
+Maya:
+Oh yeah, I remember scribbling on it when I was a little girl!
+
+Phoenix:
+(On a family heirloom...!?)
+
+```
+
+## Parte 1, líneas 236–256 (el almuerzo infantil)
+```text
+After clearing all Talk options and examining Ami Fey statue:
+
+Andrews:
+Oh, look! It's already 8:00! Have you all eaten yet?
+
+Phoenix:
+Um, well actually...
+
+Andrews:
+I've already made a reservation at the restaurant on the 12th floor. Why don't we all dine together?
+
+Maya:
+Ooh! I like the sound of that! "Dine"... It sounds so fancy!
+
+Pearl:
+I'll have the "Kid's Lunch"!
+
+Maya:
+Ha ha ha. Pearly, it's dinner, not lunch. Why don't you go for it and really eat your fill with a "Kid's Dinner"?
+
+Pearl:
+```
+
+## Parte 2, líneas 50–66 (la foto comprada)
+```text
+
+Maya:
+Hey, Nick!
+
+Phoenix:
+What is it? Is something wrong...?
+
+Maya:
+Nah. But did you see all the people here? It's crazy! Oh! So, check out the Mask☆DeMasque glossy I bought!
+
+Phoenix:
+You bought this... where?
+
+Pearl:
+From the little tents in front of the courthouse. They have all sorts of things for sale!
+
+Maya:
+```
+
+## Observación editorial
+El objeto no se describe: alguien reacciona a él. La iniciativa cambia de dueño cada dos o tres cuadros; Phoenix también hace bromas y Maya también se equivoca. Cada situación se corta en su mejor momento. Transfiere la función, no las frases.
+
+
+ENCARGO FINAL (prioridad sobre la documentación anterior):
+# Estudio de ablación — reglas comunes a los cuatro encargos
+
+Escribe la escena indicada de ACTA CERO como guion jugable:
+- Una caja de texto por intervención: `NOMBRE [cara o pose]: texto`. Usa solo las caras y poses de la lista del encargo.
+- Los pensamientos de Justo van entre paréntesis.
+- Las indicaciones de dirección (música, sonido, silencio, movimiento, acciones del jugador) van entre corchetes, en su propia línea.
+- Una idea por caja, máximo ~120 caracteres. Español natural de Chile.
+
+Los **hechos del encargo son fijos**:
+- No inventes otras premisas, pruebas, culpables, pistas, soluciones ni antecedentes de los personajes.
+- Puedes agregar detalles menores de ambiente y palabras propias, siempre que no cambien ningún hecho, pista ni resultado.
+- Respeta la entrada y el final indicados.
+
+Escribe una escena original. No copies diálogos de juegos comerciales.
+
+Entrega solo la escena. Nada más: sin plan, sin análisis, sin notas.
+
+# Encargo I — investigación: la lavandería «La Espuma»
+
+## Situación
+Jueves 19 de diciembre de 2030, 18:10. Lavandería «La Espuma», en el cerro Alegre de Valparaíso. Afuera llovizna.
+Justo defiende a **Marisol Peña** (31 años), encargada del turno de la tarde. **Clementina Rojo** (70 años, clienta) la denunció por quedarse con un anillo de oro.
+Clementina cuenta esto:
+- El martes 17 a las 11:20 dejó a lavar un vestido azul de fiesta.
+- Dentro del vestido iba un anillo de oro, prendido con un alfiler de gancho.
+- Dice que el vestido se lo recibió Marisol.
+- Al retirar el vestido el miércoles, el anillo ya no estaba.
+
+Marisol dice que nunca vio ese vestido entrar. El juicio es el lunes.
+Justo y Chayo van a la lavandería. Marisol no está: está citada en la fiscalía.
+
+## Quién está en la lavandería
+**Don Baltazar Ojeda** (64 años), dueño. Atiende el turno de la mañana.
+- Lo que más le importa es la fama de su negocio: no quiere que «La Espuma» salga en el diario.
+- Les tiene nombres a sus máquinas: la Grande, la Regalona, la Mañosa y la Viuda. La Viuda es la número 4, que está en pana.
+- Es amable con Chayo y desconfiado con Justo.
+- Sostiene que el martes en la mañana el local «estuvo cerrado por el corte de agua». Por eso, según él, la señora tiene que haber dejado el vestido en la tarde, con Marisol.
+- No miente a propósito: está convencido de lo que dice. Esa mañana estuvo en el local ordenando sin agua, y no recuerda haber recibido el vestido. No sabe nada del anillo.
+
+Caras de Baltazar: normal, smile, proud, annoyed, worried, think, sweat.
+
+## Lo que hay para examinar (todo debe aparecer en la escena)
+1. **Diario mural**, junto a la puerta. Entre avisos de clases de guitarra y un perro perdido hay un aviso de Esval: «Martes 17: corte de agua en cerro Alegre de 09:00 a 14:00». Sin agua no se puede lavar, pero nada impide recibir ropa.
+2. **Horario pegado en la puerta**: «Mañana: Baltazar, 09:00 a 15:00 · Tarde: Marisol, 15:00 a 21:00 · Domingo cerrado».
+3. **La Viuda (máquina 4)**: tiene un letrero escrito a mano, «NO TOCAR – EN PANA». No tiene que ver con el caso.
+4. **El gato Detergente**, durmiendo sobre la secadora tibia. No tiene que ver con el caso.
+5. **Caja de objetos perdidos**: calcetines sueltos, un chupete, monedas, dos alfileres de gancho y una credencial universitaria. No hay ningún anillo. Los alfileres no prueban nada.
+6. **Talonario de boletas**, detrás del mesón. Baltazar lo muestra para «demostrar que todo está en regla».
+   - La copia de la boleta del vestido dice: «N.º 317 · Martes 17 · 11:20 · vestido azul fiesta · C. Rojo».
+   - Los dos sietes de la boleta están cruzados con una rayita al medio.
+7. **Cuaderno de turnos**, sobre el mesón. Cada encargado anota ahí su entrada y su salida.
+   - Las anotaciones de Marisol tienen sietes sin cruzar (por ejemplo, «17:00» o «salida 21:07»).
+   - Las de Baltazar tienen los sietes cruzados.
+
+## Conversaciones obligatorias con Baltazar
+- **«Marisol»**: dice que es buena trabajadora, pero «distraída».
+- **«El martes»**: repite que en la mañana estaba cerrado por el corte de agua.
+- **«Las máquinas»**: tema sin relación con el caso. Muestra su carácter.
+
+## Deducción pequeña (fija)
+La boleta 317 dice 11:20, en el turno de la mañana, y sus sietes cruzados son como los de Baltazar, no como los de Marisol. Por lo tanto, quien recibió el vestido fue **Baltazar, no Marisol**. El local sí recibió ropa el martes en la mañana: el corte de agua solo impedía lavar.
+
+Esta deducción no dice quién se quedó con el anillo. Solo contradice que Marisol recibió el vestido.
+
+Para que la deducción la haga el jugador, primero tienen que aparecer los datos: la boleta, el cuaderno y el horario. Después, Justo atando los cabos en un pensamiento.
+
+## Presentes
+Justo y Chayo. Chayo saca fotos.
+Caras de Justo: normal, smile, smug, sweat, shock, think, confused, serious, down, awkward, determined, idea; pose papel.
+Caras de Chayo: normal, happy, surprise, think, worried, smug, annoyed, point, serious, smile.
+
+## Entrada (fija)
+[Lugar: Lavandería «La Espuma» · Jueves 19 de diciembre · 18:10]
+[sonido: lavadoras girando; una radio con boleros]
+⟶ (aquí empieza tu parte)
+
+## Final (fijo)
+- Justo **no** enfrenta todavía a Baltazar con la conclusión: se la guarda para el juicio.
+- Chayo fotografía la boleta 317 y una página del cuaderno de turnos, con permiso de Baltazar.
+- Termina cuando salen a la llovizna.
+
+No escribas un plan, análisis ni evaluación: entrega solo la escena. No solicites herramientas ni archivos.

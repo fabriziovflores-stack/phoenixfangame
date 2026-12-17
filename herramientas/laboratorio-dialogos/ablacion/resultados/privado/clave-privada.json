@@ -1,0 +1,80 @@
+{
+  "modelo": "claude-opus-5-5",
+  "semilla": 741560895,
+  "preparado": "2026-12-13T06:01:29.256404+00:00",
+  "asignacion": {
+    "I": {
+      "A": "C1",
+      "B": "C3",
+      "C": "C0",
+      "D": "C2"
+    },
+    "II": {
+      "A": "C3",
+      "B": "C1",
+      "C": "C2",
+      "D": "C0"
+    },
+    "III": {
+      "A": "C0",
+      "B": "C2",
+      "C": "C3",
+      "D": "C1"
+    },
+    "IV": {
+      "A": "C2",
+      "B": "C0",
+      "C": "C1",
+      "D": "C3"
+    }
+  },
+  "sha256_prompts": {
+    "I-A": "fb37318c134d0485772a4121180199288e58940ed05265f6b1f91a3d7e930bcb",
+    "I-B": "dd8115bfe357ea571fac2c71d2f5854f47b2b20894c102f6cb78f3e63c020e96",
+    "I-C": "72372b7ffcaa7edaae5124fe4a8d6bf6d4e25cca8c8d0af9963728069e5c630a",
+    "I-D": "63b3fa0edcebdd7d018fe12cc288ae37bed379ab673f4911d865e36e0f4f237b",
+    "II-A": "9e51dbffa94920b4e24ecb53011ce5cebbe9af40c9c54507585bf3087ab1c469",
+    "II-B": "e5b6e64bdd28067eb9a72db0101078c0e4c94e97de1865c6ddf2cdcf2bc090b0",
+    "II-C": "be044c61911fef6c12ec3bbf37582f30c367eda551af4464523351ded112f4f0",
+    "II-D": "01034499d448011cf976776df92633409033f191b5cb98e9e00d0cc91cddf109",
+    "III-A": "15dff507ed7e1c923fba67c51b55468337029e29267fa109df3efd67c91a2d65",
+    "III-B": "0dd02a4a0c50986e7329d41625e1919bac6756c2ba6e8bcf6ed749c2cb010a48",
+    "III-C": "35e860ceba461d2bccafacc7c187ac3a4b9dff97418108d552d753f2d35c3a20",
+    "III-D": "fe1ca685f479384c45d09d5f94b96e374e1d4942f2fdc08543ecdf5461bb20cf",
+    "IV-A": "ea3252ffc67fe2391f730e347a9198d31e3481b27c43f5a00f92399f0d305627",
+    "IV-B": "2610ba15ed89b9affa5f080c7783daa537e5cc625f1f6367abd408b66f3af6b4",
+    "IV-C": "c463d90d322f14e5d20d874c56441456ca9d169f9cfd2568ad9e21c0f4d31bc7",
+    "IV-D": "0ab5c99b7721880ce63416291b2c78688507802e9610820f8a7af6744a7c7a02"
+  },
+  "sha256_componentes": {
+    "componentes/biblioteca-candidatos.md": "f0433eccf96ef74300ff728697e472375e6cf258c6e2bfa67efc51a838f35d1e",
+    "componentes/contexto-comun.md": "2ca63bc90919f4e7b0f40387596a14c9505bedf6bf5db470a7e11851f9063c91",
+    "componentes/corpus/I.md": "2c92ad264ea230c8b2e79c0a1f76cfbd9c21aeb153641e38eae7e17a1f47e498",
+    "componentes/corpus/II.md": "a77a39c0293d457838836ff0ac873523f81a7f6501ad37e1e6b54079ae812227",
+    "componentes/corpus/III.md": "d0fd0de4b69bfa1698176f70c9e382a5ba96558e705d7a8956723ea450eb516e",
+    "componentes/corpus/IV.md": "b845a6d442fc89d5082ad3add0dbed704f0d97e0650ae52e94d60912f6dc2bb8",
+    "componentes/criterio.md": "299f65b1926def260bc3c9427f09fa5574b453bbba6eeae4fdfa4173302e8751",
+    "componentes/skill-v9-contexto.md": "5703c4598dff2c6124b1ad614f22600c64f0841731f2ade17a157fac943a35a6",
+    "encargos/I.md": "40ee07cff8d51581b429e96ddf2c03eb07e23475c9f88147d1ff1b9e748e2076",
+    "encargos/II.md": "f85930738415889b83adf614f4b0d31a816de7085d9e349a9e44086883fb0e54",
+    "encargos/III.md": "e672d29a1a4fc721a58b1bda9b8e346345739f44a99ab2fde1cf47079ba366a7",
+    "encargos/IV.md": "b5d75d680f0d5fdb5d0e0fa29fcfab3a47449e4a03ce5cdd1e4893fff5a7513e",
+    "encargos/comun.md": "5777e6a7b6ab123a4557559e8f71869dee2503be337bdb927bde86956ad680d9"
+  },
+  "comando": [
+    "claude",
+    "--restricted",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--tools",
+    "",
+    "--disallowedTools",
+    "mcp__*",
+    "--strict-mcp-config",
+    "--output-format",
+    "text",
+    "Escribe la escena solicitada en el texto recibido por stdin."
+  ],
+  "nota": "Una generación por prompt, cada una en un directorio temporal nuevo. Sin selección entre varias."
+}

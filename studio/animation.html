@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ACTA Animation Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101621;color:#e7edf7;font:15px system-ui,sans-serif}header{padding:20px 28px;border-bottom:1px solid #344052}h1{margin:0;font-size:24px;letter-spacing:.04em;color:#ffca73}header p{margin:7px 0 0;color:#b6c3d9}main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;padding:20px;max-width:1250px;margin:auto}section{border:1px solid #344052;border-radius:10px;padding:18px;background:#1b2534}h2{font-size:16px;margin:0 0 12px}label{display:block;margin:12px 0 5px;color:#d8e0ed}input,select,button,textarea{font:inherit;max-width:100%;color:#edf3ff;background:#111927;border:1px solid #46546c;border-radius:6px;padding:8px}input[type=number],input[type=text],textarea{width:100%}button{cursor:pointer;background:#344d70;border-color:#526f95}button:disabled{opacity:.4;cursor:default}button.primary{background:#e9b45e;color:#161b26;font-weight:700}button:hover:not(:disabled){filter:brightness(1.15)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.caption{color:#a8b7cc;font-size:13px;line-height:1.4}canvas{image-rendering:pixelated;background-color:#303b4e;background-image:conic-gradient(#49566b 25%,#303b4e 0 50%,#49566b 0 75%,#303b4e 0);background-size:20px 20px;border:1px solid #536278}#preview{display:block;width:min(100%,512px);height:auto;margin:12px auto}#thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}#thumbs button{background:#111927;padding:5px;font-size:12px}#thumbs button.active,#thumbs div.active{outline:2px solid #ffca73}#thumbs canvas{width:100%;height:auto;display:block}#status{min-height:40px;white-space:pre-wrap}textarea{font-family:monospace;min-height:110px}a{color:#ffca73}@media(max-width:760px){main{grid-template-columns:1fr;padding:10px}}
+</style></head><body>
+<header><h1>ACTA / ANIMATION STUDIO 0.2</h1><p>Procesamiento local de hojas de sprites · salida Nintendo DS 256 × 192</p><p style="margin-top:12px"><a href="modular.html" style="display:inline-block;background:#e9b45e;color:#151b26;padding:9px 14px;border-radius:6px;text-decoration:none;font-weight:700">Abrir editor modular de personajes →</a></p></header>
+<main><section><h2>1. Importar hoja</h2><label for="file">Imagen original (PNG, WebP o JPG)</label><input id="file" type="file" accept="image/*">
+<div class="grid"><div><label for="cols">Columnas</label><input id="cols" type="number" min="1" max="16" value="4"></div><div><label for="rows">Filas</label><input id="rows" type="number" min="1" max="16" value="2"></div><div><label for="count">Cuadros usados</label><input id="count" type="number" min="1" max="256" value="8"></div><div><label for="ms">Duración (ms)</label><input id="ms" type="number" min="20" max="5000" value="120"></div></div>
+<label><input id="chroma" type="checkbox" checked> Quitar fondo verde</label><label for="threshold">Tolerancia del croma</label><input id="threshold" type="range" min="0" max="180" value="70">
+<label><input id="align" type="checkbox"> Alinear por contorno al importar (opcional)</label>
+<label for="scale">Escala global (%)</label><input id="scale" type="number" min="10" max="200" value="100">
+<div class="buttons"><button class="primary" id="process" disabled>Procesar hoja</button></div><p class="caption">La escala es común a todos los cuadros. No se deforma ni se redibuja al personaje. La alineación es aproximada: revísala especialmente en poses con brazos extendidos.</p>
+<h2>2. Organizar animaciones</h2>
+<label for="kind">Tipo de clip</label><select id="kind"><option value="idle">Reposo / idle</option><option value="talk">Hablar</option><option value="blink">Parpadear</option><option value="action">Acción</option></select>
+<label for="mood">Expresión o acción</label><input id="mood" list="moods" value="normal"><datalist id="moods"><option value="normal">Normal</option><option value="sweat">Nervioso</option><option value="shock">Sorprendido</option><option value="angry">Enojado</option><option value="serious">Serio</option><option value="think">Pensativo</option><option value="smug">Arrogante</option><option value="sad">Triste</option><option value="slam">Golpear escritorio</option><option value="point">Apuntar</option><option value="breakdown">Derrota</option></datalist>
+<div class="buttons"><button id="assign" disabled>Asignar a seleccionados</button><button id="selectAll" disabled>Seleccionar todos</button><button id="selectNone" disabled>Limpiar selección</button></div><p class="caption">Marca los cuadros que forman cada animación. Puedes crear varios clips en una sola hoja. El orden de reproducción es el de la cuadrícula.</p>
+<label for="group">Previsualizar clip</label><select id="group"><option value="">Toda la hoja</option></select>
+<h2 style="margin-top:20px">3. Exportar</h2><label for="who">ID de personaje</label><input id="who" value="fallas"><label for="name">Nombre de la hoja (sin extensión)</label><input id="name" value="idle-sheet"><p class="caption">Idle y hablar se repiten; parpadeo y acción se ejecutan una vez. Se exportan todos los clips registrados.</p>
+<div class="buttons"><button id="png" disabled>Hoja PNG</button><button id="json" disabled>Config. JSON</button><button id="js" disabled>Registro JS</button></div><p class="caption">Los archivos se descargan localmente. Para integrar, coloca la hoja en la ruta indicada en el registro JS y añade ese registro a js/acta/clips.js. No se sube nada a GitHub desde esta página.</p><p id="status" role="status" class="caption">Selecciona una imagen.</p><a href="../index.html">Volver al juego</a></section>
+<section><h2>4. Alineación inteligente y edición</h2><canvas id="preview" width="256" height="192"></canvas>
+<div class="buttons"><button id="reference" disabled>Fijar cuadro de referencia</button><button id="faceRect" disabled>Marcar zona de cara</button><button id="autoAlign" class="primary" disabled>Alinear automáticamente</button><button id="contourAlign" disabled>Alinear por contorno</button><button id="undo" disabled>Deshacer</button></div>
+<label><input id="onion" type="checkbox"> Superponer referencia (piel de cebolla)</label><p class="caption" id="refLabel">Referencia: cuadro 1. Para alinear por cara, marca dos esquinas de una zona estable (ojos, nariz, pelo); evita la boca y las manos. Se intenta corregir hasta 24 px de desplazamiento, sin deformar.</p>
+<h2 style="margin-top:16px">Boca estable</h2><div class="grid"><div><label for="donor">Cuadro donante de boca</label><select id="donor"></select></div><div><label for="base">Cuadro base (boca cerrada)</label><select id="base"></select></div></div>
+<div class="buttons"><button id="mouthRect" disabled>Marcar zona de boca</button><button id="mouthCopy" disabled>Crear par de boca</button></div><p class="caption">Copia únicamente el rectángulo de la boca del donante sobre una copia del cuadro base. El resto del cuerpo permanece idéntico. Alinea ambos cuadros primero. Se añade un par cerrado/abierto al final, sin modificar los originales.</p>
+<div class="buttons"><button id="play" disabled>▶ Reproducir</button><button id="prev" disabled>◀</button><button id="next" disabled>▶</button><strong id="frameLabel">—</strong></div>
+<div class="grid"><div><label for="dx">Desplazamiento X (px)</label><input id="dx" type="number" min="-256" max="256" value="0"></div><div><label for="dy">Desplazamiento Y (px)</label><input id="dy" type="number" min="-192" max="192" value="0"></div></div><label for="dur">Duración de este cuadro (ms)</label><input id="dur" type="number" min="20" max="5000" value="120"><div class="buttons"><button id="apply" disabled>Aplicar ajuste</button></div>
+<p id="metrics" class="caption"></p><div id="thumbs"></div><h2 style="margin-top:20px">Registro para ACTA Engine</h2><textarea readonly id="output"></textarea></section></main>
+<script src="../js/acta/core.js"></script><script src="../js/acta/animation.js"></script><script src="alignment.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),mk=(w,h)=>Object.assign(document.createElement("canvas"),{width:w,height:h});
+let source=null,frames=[],index=0,timer=null,selected=new Set(),reference=0,faceRect=null,mouthRect=null,mark=null,first=null,history=[];
+const number=(id,min,max)=>Math.max(min,Math.min(max,Math.round(Number($(id).value)||0)));
+function stop(){clearTimeout(timer);timer=null;$("play").textContent="▶ Reproducir";}
+function safe(s,fallback){return s.trim().replace(/[^a-zA-Z0-9_-]/g,"")||fallback;}
+function status(t){$("status").textContent=t;}
+function enabled(v){["png","json","js","play","prev","next","apply","assign","selectAll","selectNone","reference","faceRect","autoAlign","contourAlign","mouthRect","mouthCopy"].forEach(id=>$(id).disabled=!v);}
+function data(c){return c.getContext("2d").getImageData(0,0,c.width,c.height).data;}
+function bounds(c){return ACTAAlign.bounds(data(c),c.width,c.height);}
+function renderFrame(f){const c=mk(256,192),ctx=c.getContext("2d");ctx.imageSmoothingEnabled=false;ctx.drawImage(f.base,f.dx,f.dy);return c;}
+function snap(){history.push({frames:frames.map(f=>({...f})),index,reference,faceRect:faceRect&&[...faceRect],mouthRect:mouthRect&&[...mouthRect],selected:[...selected]});if(history.length>20)history.shift();$("undo").disabled=false;}
+function groups(){const g={};frames.forEach((f,i)=>{if(f.clip)(g[f.clip]??=[]).push(i);});return g;}
+function spec(){
+ const who=safe($("who").value,"personaje"),name=safe($("name").value,"sprite-sheet"),columns=Math.min(number("cols",1,16),frames.length||1),rows=Math.ceil(frames.length/columns),src="assets/personajes/"+who+"/"+name+".png";
+ const clips={};for(const [key,ids] of Object.entries(groups()))clips[key]={frames:ids.map(i=>({src,rect:[i%columns*256,Math.floor(i/columns)*192,256,192],duration:frames[i].duration})),loop:/^(idle|talk):/.test(key)};
+ return {who,name,columns,rows,src,clips};
+}
+function config(){if(!frames.length){$("output").value="";return;}const d=spec();$("output").value=Object.entries(d.clips).map(([k,v])=>"ACTA.registerClip("+JSON.stringify(d.who)+", "+JSON.stringify(k)+", "+JSON.stringify(v,null,2)+");").join("\n\n");}
+function refreshLists(){
+ const old=$("group").value;$("group").replaceChildren(new Option("Toda la hoja",""));Object.keys(groups()).forEach(k=>$("group").add(new Option(k,k)));if(Object.hasOwn(groups(),old))$("group").value=old;
+ for(const id of ["base","donor"]){const v=$(id).value;$(id).replaceChildren(...frames.map((_,i)=>new Option("Cuadro "+(i+1),i)));$(id).value=v!==""&&Number(v)<frames.length?v:String(id==="base"?reference:Math.min(1,frames.length-1));}
+}
+function drawRect(ctx,r,color){if(!r)return;ctx.strokeStyle=color;ctx.lineWidth=1;ctx.strokeRect(...r);}
+function show(){if(!frames.length)return;const f=frames[index],ctx=$("preview").getContext("2d");ctx.clearRect(0,0,256,192);ctx.drawImage(renderFrame(f),0,0);
+ if($("onion").checked&&index!==reference){ctx.globalAlpha=.38;ctx.drawImage(renderFrame(frames[reference]),0,0);ctx.globalAlpha=1;}
+ drawRect(ctx,faceRect,"#ffca73");drawRect(ctx,mouthRect,"#4de8c0");
+ $("frameLabel").textContent=(index+1)+" / "+frames.length+" · "+(f.clip||"sin asignar");$("dx").value=f.dx;$("dy").value=f.dy;$("dur").value=f.duration;
+ [...$("thumbs").children].forEach((b,i)=>b.classList.toggle("active",i===index));$("refLabel").textContent="Referencia: cuadro "+(reference+1)+". Cara: "+(faceRect?"zona marcada":"zona superior automática")+". "+(mark?"Marca dos esquinas en la vista previa.":"");
+}
+function thumbs(){
+ const p=$("thumbs");p.replaceChildren();frames.forEach((f,i)=>{const b=document.createElement("div");b.style.cssText="padding:5px;border:1px solid #46546c;border-radius:5px;background:#111927";const c=renderFrame(f);c.style.cssText="width:100%;height:auto;display:block;cursor:pointer";c.onclick=()=>{stop();index=i;show();};const check=document.createElement("input");check.type="checkbox";check.checked=selected.has(i);check.onchange=()=>{if(check.checked)selected.add(i);else selected.delete(i);};const l=document.createElement("label");l.style.cssText="margin:4px 0;font-size:12px";l.append(check,document.createTextNode(" #"+(i+1)));const t=document.createElement("div");t.textContent=(f.clip||"Sin asignar")+" · "+f.duration+" ms";t.style.cssText="font-size:11px;overflow-wrap:anywhere";b.append(c,l,t);p.append(b);});
+ refreshLists();show();config();const ys=frames.map(f=>bounds(renderFrame(f))).filter(Boolean).map(b=>b.y+b.h);$("metrics").textContent=ys.length?"Variación del borde inferior: "+(Math.max(...ys)-Math.min(...ys))+" px.":"No se detectaron píxeles opacos.";
+}
+function process(){if(!source)return;stop();try{
+ const cols=number("cols",1,16),rows=number("rows",1,16),n=Math.min(cols*rows,number("count",1,128)),w=Math.floor(source.width/cols),h=Math.floor(source.height/rows);
+ if(w<1||h<1||source.width*source.height>32000000)throw Error("Usa una imagen de hasta 32 megapíxeles.");
+ const scale=number("scale",10,200)/100,cut=number("threshold",0,180),raw=[];
+ for(let i=0;i<n;i++){const c=mk(w,h),ctx=c.getContext("2d");ctx.drawImage(source,i%cols*w,Math.floor(i/cols)*h,w,h,0,0,w,h);if($("chroma").checked){const d=ctx.getImageData(0,0,w,h),a=d.data;for(let j=0;j<a.length;j+=4)if(a[j+1]>90&&a[j+1]-Math.max(a[j],a[j+2])>cut)a[j+3]=0;ctx.putImageData(d,0,0);}raw.push({canvas:c,box:bounds(c)});}
+ const s=Math.min(256/w,192/h)*scale,align=$("align").checked;
+ frames=raw.map(({canvas,box})=>{const base=mk(256,192),ctx=base.getContext("2d");ctx.imageSmoothingEnabled=false;const dw=w*s,dh=h*s;let x=(256-dw)/2,y=192-dh;if(align&&box){x=128-(box.x+box.w/2)*s;y=192-(box.y+box.h)*s;}ctx.drawImage(canvas,Math.round(x),Math.round(y),Math.round(dw),Math.round(dh));return {base,dx:0,dy:0,duration:number("ms",20,5000),clip:null};});
+ index=reference=0;faceRect=mouthRect=mark=first=null;selected=new Set(frames.map((_,i)=>i));history=[];$("undo").disabled=true;enabled(true);thumbs();status(n+" cuadros importados. Selecciona y asigna una expresión; después alinea y revisa.");
+ }catch(e){status(e.message);}}
+$("file").onchange=()=>{const f=$("file").files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(url);source=im;$("process").disabled=false;status(im.width+" × "+im.height+" px. Configura la cuadrícula.");};im.onerror=()=>{URL.revokeObjectURL(url);status("No se pudo abrir la imagen.");};im.src=url;};
+$("process").onclick=process;
+function playIds(){return $("group").value?groups()[$("group").value]||[]:frames.map((_,i)=>i);}
+function move(d){stop();const ids=playIds();if(!ids.length)return;const p=ids.indexOf(index);index=ids[(p<0?0:(p+d+ids.length)%ids.length)];show();}
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);
+$("apply").onclick=()=>{stop();snap();const f=frames[index];f.dx=number("dx",-256,256);f.dy=number("dy",-192,192);f.duration=number("dur",20,5000);thumbs();};
+$("assign").onclick=()=>{if(!selected.size){status("Marca al menos un cuadro.");return;}stop();snap();const k=$("kind").value+":"+safe($("mood").value,"normal");for(const i of selected)frames[i].clip=k;thumbs();$("group").value=k;status(selected.size+" cuadros asignados a "+k+".");};
+$("selectAll").onclick=()=>{selected=new Set(frames.map((_,i)=>i));thumbs();};$("selectNone").onclick=()=>{selected.clear();thumbs();};
+$("group").onchange=()=>{stop();const ids=playIds();if(ids.length)index=ids[0];show();};
+$("play").onclick=()=>{if(timer){stop();return;}const ids=playIds();if(!ids.length)return;let p=Math.max(0,ids.indexOf(index));const loop=!$("group").value||/^(idle|talk):/.test($("group").value);$("play").textContent="■ Detener";const step=()=>{index=ids[p];show();timer=setTimeout(()=>{if(p===ids.length-1&&!loop){stop();return;}p=(p+1)%ids.length;step();},frames[index].duration);};step();};
+$("reference").onclick=()=>{stop();reference=index;faceRect=null;show();status("Referencia fijada: cuadro "+(index+1)+".");};
+$("onion").onchange=show;
+function startMark(which){stop();mark=which;first=null;if(which==="face")index=reference;else index=Number($("base").value);show();}
+$("faceRect").onclick=()=>startMark("face");$("mouthRect").onclick=()=>startMark("mouth");
+$("preview").onclick=e=>{if(!mark)return;const r=$("preview").getBoundingClientRect(),p=[Math.max(0,Math.min(255,Math.round((e.clientX-r.left)/r.width*256))),Math.max(0,Math.min(191,Math.round((e.clientY-r.top)/r.height*192)))];if(!first){first=p;status("Marca la esquina opuesta.");return;}const rect=[Math.min(p[0],first[0]),Math.min(p[1],first[1]),Math.abs(p[0]-first[0]),Math.abs(p[1]-first[1])];if(rect[2]<4||rect[3]<4){first=null;status("Marca una zona de al menos 4 × 4 px.");return;}if(mark==="face")faceRect=rect;else mouthRect=rect;mark=first=null;show();status("Zona marcada.");};
+function alignFrames(useFace){
+ if(!frames.length)return;stop();snap();const ref=renderFrame(frames[reference]),rb=bounds(ref);if(!rb){status("La referencia está vacía.");return;}
+ const rect=faceRect||[Math.max(0,Math.round(rb.x+rb.w*.30)),Math.max(0,rb.y),Math.max(6,Math.round(rb.w*.40)),Math.max(6,Math.round(rb.h*.35))],rd=data(ref);let good=0,low=0,skip=0;const ids=selected.size?[...selected]:frames.map((_,i)=>i);
+ for(const i of ids){if(i===reference)continue;const f=frames[i],target=renderFrame(f),b=bounds(target);if(!b){skip++;continue;}if(useFace){const m=ACTAAlign.match(rd,data(target),256,192,rect,24);if(!m||m.confidence<.55){low++;continue;}f.dx+=m.dx;f.dy+=m.dy;}else{f.dx+=Math.round(rb.x+rb.w/2-b.x-b.w/2);f.dy+=rb.y+rb.h-b.y-b.h;}good++;}
+ thumbs();status(good+" cuadros ajustados; "+low+" coincidencias débiles sin tocar; "+skip+" vacíos. Superpón la referencia y corrige a mano.");
+}
+$("autoAlign").onclick=()=>alignFrames(true);$("contourAlign").onclick=()=>alignFrames(false);
+$("mouthCopy").onclick=()=>{if(!mouthRect){status("Marca primero el rectángulo de la boca.");return;}if(frames.length>126){status("Se requieren dos espacios libres (máximo 128 cuadros).");return;}stop();snap();const base=frames[Number($("base").value)],donor=frames[Number($("donor").value)],out=renderFrame(base),src=renderFrame(donor),c=out.getContext("2d"),[x,y,w,h]=mouthRect;c.clearRect(x,y,w,h);c.drawImage(src,x,y,w,h,x,y,w,h);const mood=safe($("mood").value,"normal");frames.push({base:renderFrame(base),dx:0,dy:0,duration:base.duration,clip:"talk:"+mood},{base:out,dx:0,dy:0,duration:donor.duration,clip:"talk:"+mood});index=frames.length-1;selected=new Set([index-1,index]);thumbs();$("group").value="talk:"+mood;status("Par cerrado/abierto creado. El cuadro original conserva su clip; fuera de la región marcada, ambos nuevos cuadros son idénticos.");};
+$("undo").onclick=()=>{if(!history.length)return;stop();const s=history.pop();frames=s.frames;index=s.index;reference=s.reference;faceRect=s.faceRect;mouthRect=s.mouthRect;selected=new Set(s.selected);$("undo").disabled=!history.length;thumbs();status("Cambio deshecho.");};
+["who","name","cols"].forEach(id=>$(id).addEventListener("change",config));
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+$("png").onclick=()=>{const d=spec(),c=mk(d.columns*256,d.rows*192),ctx=c.getContext("2d");frames.forEach((f,i)=>ctx.drawImage(renderFrame(f),i%d.columns*256,Math.floor(i/d.columns)*192));c.toBlob(b=>{if(b)download(b,d.name+".png");},"image/png");};
+$("json").onclick=()=>download(new Blob([JSON.stringify(spec(),null,2)],{type:"application/json"}),spec().name+".json");
+$("js").onclick=()=>{config();if(!$("output").value){status("Asigna al menos un clip antes de exportar.");return;}download(new Blob([$("output").value],{type:"text/javascript"}),spec().name+".js");};
+</script></body></html>
