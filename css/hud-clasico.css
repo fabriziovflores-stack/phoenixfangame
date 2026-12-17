@@ -1,0 +1,116 @@
+/* Variante visual aislada. Usa los estados y eventos V5, sin sustituir el motor.
+   Coordenadas en unidades relativas a 256 px (1 px = .390625cqw). */
+#botS[data-hud]{--metal:#d3d3c9;--wood1:rgba(133,72,28,.89);--wood2:rgba(78,34,12,.90);
+ background:#a5a49a!important}
+#botS[data-hud]::before{content:"";position:absolute;inset:0;opacity:1;pointer-events:none;
+ background:repeating-linear-gradient(0deg,#ffffff13 0 .4cqw,#00000012 .4cqw .8cqw),linear-gradient(#b9b7a38c,#8b897d96),url(../assets/fondos/juez.png) center/100% 100% no-repeat;
+ filter:grayscale(.65) sepia(.25)}
+#botS[data-hud]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:6cqw;background:var(--metal);pointer-events:none;z-index:0}
+#botS[data-hud] #bar{position:relative;height:10.94cqw;min-height:10.94cqw!important;padding:0!important;background:var(--metal)!important;align-items:flex-start;border:0;z-index:2}
+#botS #hudlabel{visibility:hidden!important}
+#botS #barR{height:100%;margin-left:auto;gap:1cqw}
+#botS #bar #muteBtn,#botS #bar #saveBtn{width:7cqw!important;height:7cqw;border-radius:0!important;background:#777971!important;border:1px solid #eeeee4!important;box-shadow:none!important;margin-top:1cqw}
+#botS #recBtn,#botS[data-hud] #controls .rowA button,#botS #modal button,#botS #evAcquire button{
+ font-family:'Igiari','Pixelify Sans',monospace!important;font-weight:normal!important;color:#fff9e9!important;
+ background:repeating-linear-gradient(0deg,#fff1 0 .39cqw,transparent .39cqw 1.17cqw),linear-gradient(var(--wood1),var(--wood2))!important;
+ border:.65cqw solid #eeeade!important;border-radius:0!important;box-shadow:none!important;text-shadow:.39cqw .39cqw #3c1c0c!important;
+}
+#botS #recBtn{height:10.94cqw;width:31.25cqw!important;margin:0;padding:0 1cqw!important;font-size:4.6875cqw!important;clip-path:polygon(0 0,100% 0,100% 100%,17% 100%,0 58%)!important}
+#botS #recBtn:active,#botS #controls button:active{filter:brightness(1.22)!important;transform:none!important;box-shadow:none!important}
+#botS[data-hud="dialog"] #controls .adv .dlgimg{
+ position:absolute!important;left:6.25cqw;right:auto!important;top:12.5cqw;bottom:auto!important;width:87.5cqw!important;height:42.2cqw!important;
+ background:repeating-linear-gradient(0deg,#fff1 0 .39cqw,transparent .39cqw 1.17cqw),linear-gradient(var(--wood1),var(--wood2))!important;
+ border:.65cqw solid #eeeee4!important;border-radius:1cqw!important;box-shadow:none!important;transform:none!important;
+}
+#botS[data-hud="dialog"] #controls .adv .dlgimg::after{left:44%;top:38%;border-width:5.5cqw 0 5.5cqw 10cqw;border-color:transparent transparent transparent #fff}
+#botS[data-hud="cross"] #controls{inset:0!important;z-index:3;pointer-events:none}
+#botS[data-hud="cross"] #controls button{pointer-events:auto}
+#botS[data-hud="cross"] #controls .rowA{top:0;left:0;right:0;height:10.94cqw;gap:0;justify-content:space-between}
+#botS[data-hud="cross"] #controls .rowA button{
+ width:32.03cqw!important;height:10.94cqw!important;font-size:4.6875cqw!important;padding:0!important;align-self:stretch;flex:none;
+}
+#botS[data-hud="cross"] #controls .rowA button.hold{clip-path:polygon(0 0,100% 0,100% 58%,83% 100%,0 100%)!important}
+#botS[data-hud="cross"] #controls .rowA button.k3{clip-path:polygon(0 0,100% 0,100% 100%,17% 100%,0 58%)!important}
+#botS[data-hud="cross"][data-crossphase="ready"] #recBtn,#botS[data-hud="cross"][data-crossphase="entering"] #recBtn{visibility:hidden!important}
+#botS[data-hud="cross"] #controls .rowB{top:25.78cqw;bottom:auto;left:6.25cqw;right:6.25cqw;gap:4.68cqw;height:31.25cqw}
+#botS[data-hud="cross"] #controls .nav,#botS[data-hud="cross"] #controls .crossAdvance{
+ width:41.4cqw!important;height:31.25cqw!important;padding:0!important;
+ background:repeating-linear-gradient(0deg,#fff1 0 .39cqw,transparent .39cqw 1.17cqw),linear-gradient(var(--wood1),var(--wood2))!important;
+ border:.65cqw solid #eeeee4!important;border-radius:1cqw!important;box-shadow:none!important;color:white!important;font-size:12cqw!important;line-height:1;
+}
+#botS[data-hud="cross"] #controls .crossAdvance{top:25.78cqw;bottom:auto;right:6.25cqw;width:87.5cqw!important}
+#botS[data-hud="cross"] #dots{display:none}
+#botS[data-hud="cross"] #controls .nav .arrowGlyph{font-size:0}
+#botS[data-hud="cross"] #controls .nav .arrowGlyph::before{content:"";display:block;width:0;height:0;border-style:solid;border-width:5.5cqw 0 5.5cqw 10cqw;border-color:transparent transparent transparent #fff}
+#botS[data-hud="cross"] #controls .nav.prev .arrowGlyph::before{border-width:5.5cqw 10cqw 5.5cqw 0;border-color:transparent #fff transparent transparent}
+#botS[data-hud="cross"][data-crossphase="entering"] #controls .rowA{animation:classicTabsIn .3343s steps(20,end) both!important}
+@keyframes classicTabsIn{from{transform:translateY(-10.94cqw)}to{transform:none}}
+/* Expediente: papel, madera y marcos discretos, sin cambiar selección ni paginación. */
+#botS #modal,#botS #evAcquire{background:repeating-linear-gradient(0deg,#ffffff15 0 .39cqw,#0000000d .39cqw .78cqw),linear-gradient(#9c9789,#b6aa8e)!important;border:0;color:#25241e}
+#botS #mbox{padding:1.5cqw 2cqw;gap:1.2cqw}
+#botS #rhead{background:#d3d3c9;min-height:9.5cqw;padding:.8cqw;flex-shrink:0}
+#botS #rhead button{font-size:4cqw!important;padding:.8cqw 1.2cqw}
+#botS #rhead .tabs button.on{background:#545653!important;border-color:#f0eee6!important}
+#botS #rname,#botS .acqName,#botS .rnm{background:#555650;color:#f6d48b;border:.55cqw solid #e6e3d7;border-radius:0;font-weight:normal}
+#botS .rcell,#botS .acqCell,#botS .ric{background:#a5a7a0;border:.45cqw solid #ddd9cd;box-shadow:none}
+#botS .rcell.sel,#botS .acqCell.new{border-color:white;background:#d1d2c9;box-shadow:none}
+#botS .rcell.vacia{background:#b5a88a;border:1px solid #bcb29b}
+#botS .rcard{background:#b6b8ac;border:.5cqw solid #e8e5d9}
+#botS #rdesc{background:#c6cfab;color:#272d20;border:.5cqw solid #e5e8d5;font-family:'Igiari',monospace}
+#botS #rhint,#botS .rtipo{color:#292921}
+#botS #evAcquire .acqHead{color:#333;background:#d3d3c9;padding:1cqw}
+
+/* Corrección del juicio normal según las capturas DS, no el layout de cross.
+   Área 256x192: pestaña 78x28, panel de avance x16 y41 w224 h110.
+   Los controles quedan anclados a la pantalla, no al flujo flex de la barra. */
+#botS[data-hud="dialog"]:not(.enInv),#botS[data-hud="cross"],#botS[data-hud="present"]{
+ background:#d3d3c9!important;
+}
+#botS[data-hud="dialog"]:not(.enInv)::before,#botS[data-hud="cross"]::before,#botS[data-hud="present"]::before{
+ inset:7.03cqw 0 6.25cqw;
+ background:repeating-linear-gradient(0deg,#ffffff20 0 .39cqw,#00000010 .39cqw .78cqw),linear-gradient(#b6b4a3a6,#a09b8b99),url(../assets/hd/sala/fondo.png) center/100% 100% no-repeat;
+ filter:grayscale(.72) sepia(.18);
+}
+#botS[data-hud="dialog"]:not(.enInv) #bar,#botS[data-hud="cross"] #bar,#botS[data-hud="present"] #bar{
+ height:10.94cqw;min-height:10.94cqw!important;background:linear-gradient(#d3d3c9 0 64%,transparent 64%)!important;
+}
+#botS[data-hud="dialog"]:not(.enInv) #bar #muteBtn,#botS[data-hud="dialog"]:not(.enInv) #bar #saveBtn{
+ visibility:hidden;
+}
+#botS[data-hud="dialog"]:not(.enInv) #recBtn,#botS[data-hud="cross"] #recBtn,#botS[data-hud="present"] #recBtn{
+ width:31.25cqw!important;height:10.94cqw!important;color:#fff9e9!important;
+ background:linear-gradient(#985624,#733712)!important;border:.65cqw solid #eeece2!important;border-radius:0!important;
+ box-shadow:none!important;font-size:4.6875cqw!important;
+}
+#botS[data-hud="dialog"]:not(.enInv) #controls{
+ position:absolute;inset:0!important;padding:0!important;z-index:1;pointer-events:none;
+}
+#botS[data-hud="dialog"]:not(.enInv) #controls button.adv{
+ inset:0!important;pointer-events:auto;
+}
+#botS[data-hud="dialog"]:not(.enInv) #controls .adv .dlgimg{
+ left:6.25cqw!important;top:16.016cqw!important;right:auto!important;bottom:auto!important;
+ width:87.5cqw!important;height:42.969cqw!important;
+ background:
+ repeating-linear-gradient(0deg,#ffffff12 0 .39cqw,transparent .39cqw 1.17cqw),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 224 110'%3E%3Cg fill='%233b1f12' opacity='.32'%3E%3Cpath d='M12 54 L24 40 45 32 57 42 69 54 63 67 51 72 47 105 13 105Z'/%3E%3Cpath d='M55 50L101 39 132 24 157 29 172 35 201 34 216 41 199 48 173 51 155 61 137 62 103 76 65 73Z'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat,
+ linear-gradient(rgba(133,72,28,.84),rgba(83,39,15,.88))!important;
+ border:.59cqw solid #eeeade!important;border-radius:1cqw!important;box-shadow:none!important;
+}
+#botS[data-hud="dialog"]:not(.enInv) #controls .adv .dlgimg::after{
+ left:44%;top:38%;border-width:5.47cqw 0 5.47cqw 10.16cqw;border-color:transparent transparent transparent white!important;
+}
+#botS[data-hud="cross"] #controls .rowA button{
+ color:#fff9e9!important;background:linear-gradient(#985624,#733712)!important;
+ border:.65cqw solid #eeece2!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;
+}
+#botS[data-hud="cross"] #controls .rowB{top:16.016cqw;bottom:auto;left:6.25cqw;right:6.25cqw;height:42.969cqw}
+#botS[data-hud="cross"] #controls .nav,#botS[data-hud="cross"] #controls .crossAdvance{
+ height:42.969cqw!important;box-shadow:none!important;
+}
+#botS[data-hud="cross"] #controls .crossAdvance{top:16.016cqw}
+#botS[data-hud="cross"] #controls .rowA{height:10.94cqw}
+#botS[data-hud="cross"] #controls .rowA button.hold{clip-path:polygon(0 0,100% 0,100% 58%,83% 100%,0 100%)!important}
+#botS[data-hud="cross"] #controls .rowA button.k3{clip-path:polygon(0 0,100% 0,100% 100%,17% 100%,0 58%)!important}
+#botS[data-hud="cross"] #controls .rowB .nav{background:repeating-linear-gradient(0deg,#fff1 0 .39cqw,transparent .39cqw 1.17cqw),linear-gradient(rgba(133,72,28,.86),rgba(78,34,12,.89))!important;border:.59cqw solid #eeece2!important}
+#botS[data-hud="cross"] #controls .rowB .nav:disabled{pointer-events:none}
