@@ -597,3 +597,5 @@ html.hd canvas, html.hd #verPrueba img{image-rendering:auto}
 #botS[data-hud="cross"] #hudlabel::before{content:none}
 #botS[data-hud="dialog"] #bar{z-index:2}
 #botS[data-hud="transition"] #controls.trialTouchHUD{visibility:hidden}
+/* Fallas: colores y contorno más parecidos a Justo y Penna (arreglo rápido, sin redibujar) */
+#sprite[data-who=fallas]{filter:saturate(1.25) contrast(1.12) drop-shadow(.3cqw 0 0 #1b1420) drop-shadow(-.3cqw 0 0 #1b1420) drop-shadow(0 -.3cqw 0 #1b1420)}
