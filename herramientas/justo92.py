@@ -3,15 +3,20 @@ Uso: python3 herramientas/justo92.py <carpeta con N.png>"""
 import sys, json
 from PIL import Image
 SRC = sys.argv[1]
-M = {"base":0,"talk":3,"smug":8,"smugTalk":11,"relieved":49,"relievedTalk":50,"sweat":20,"sweatTalk":99,
- "shock":102,"shockTalk":29,"hit":29,"hitTalk":29,"cruzado":4,"cruzadoTalk":7,"think":5,"thinkTalk":6,
- "confused":62,"confusedTalk":85,"nuca":32,"nucaTalk":85,"serious":58,"seriousTalk":59,"angry2":30,"angry2Talk":48,
- "sad":24,"sadTalk":83,"sombra":25,"sombraTalk":84,"desesperado":63,"desesperadoTalk":64,"decidido":31,"decididoTalk":86,
- "conmovido":87,"conmovidoTalk":95,"frente":46,"frenteTalk":52,"farol":9,"farolTalk":10,"idea":28,"ideaTalk":28,
- "point":44,"pointTalk":45,"papel":12,"papelTalk":15,"papelThink":13,"papelThinkTalk":14,"slam":38,"slamTalk":39,
- "ld1":12,"ld2":13,"ld3":14,"ld4":15}
-seq = [40,40,41,41,41,42,42,42,43,43,43,44,44,44,44,44]
-for i, n in enumerate(seq): M["ap%d" % (i+1)] = n
+# Revisado cuadro por cuadro (grupos de 4 = quieto, parpadeo, boca a medias, boca abierta)
+M = {"base":0,"talk":3,"think":4,"thinkTalk":7,"cruzado":4,"cruzadoTalk":7,
+ "smug":9,"smugTalk":11,"farol":10,"farolTalk":11,"idea":10,"ideaTalk":11,
+ "papel":12,"papelTalk":15,"papelThink":13,"papelThinkTalk":14,
+ "relieved":49,"relievedTalk":50,"sweat":103,"sweatTalk":99,"shock":30,"shockTalk":102,"hit":29,"hitTalk":29,
+ "confused":48,"confusedTalk":61,"nuca":62,"nucaTalk":85,"serious":59,"seriousTalk":95,"decidido":86,"decididoTalk":31,
+ "angry2":21,"angry2Talk":87,"sad":84,"sadTalk":84,"sombra":27,"sombraTalk":28,"desesperado":63,"desesperadoTalk":64,
+ "conmovido":83,"conmovidoTalk":98,"frente":81,"frenteTalk":82,"point":44,"pointTalk":45,"slam":97,"slamTalk":88,
+ "ld1":12,"ld2":12,"ld3":13,"ld4":13}
+ap = {1:44,2:40,3:40,4:41,5:41,6:42,7:42,8:43,9:44,10:44,11:44,12:42,13:41,14:41,15:40,16:40}
+for i, n in ap.items(): M["ap%d" % i] = n
+import glob, os
+for f in glob.glob(SRC + "/*.png"):
+    n = int(os.path.basename(f)[:-4]); M["n%d" % n] = n
 cuad = {}
 for n in sorted(set(M.values())):
     im = Image.open(f"{SRC}/{n}.png").convert("RGBA").resize((256,192), Image.LANCZOS)
