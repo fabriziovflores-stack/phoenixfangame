@@ -1,4 +1,5 @@
 {
+ "_lugar": [1.1, -69, 0],
  "normal":       {"base": 0,  "parpadeo": "48:2 1:5 48:3", "habla": "2:5 3:7 2:5 0:6 2:6 0:6"},
  "confianza":    {"base": 49, "parpadeo": "8:5", "habla": "9:4 50:5 9:5 49:3"},
  "firme":        {"base": 10, "habla": "11:8 10:5 11:6 10:5"},

@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
 /* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
 function hoja(quien){
-  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=11`; HOJAS[quien]=im; }
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=12`; HOJAS[quien]=im; }
   return HOJAS[quien];
 }
 /* Un gesto (ver gestos.json): entrada (una vez, el texto la espera) -> quieto con parpadeo / habla -> salida.
@@ -73,15 +73,15 @@ function cuadroActual(ahora){
 }
 const lienzo=$("personaje"), ctx=lienzo.getContext("2d");
 ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
-const ESC=ALTO/384, DX=(ANCHO-512*ESC)/2;   // el dibujo de 512×384 ocupa el alto completo, centrado
+const ESC=ALTO/384;   // 384 px de dibujo = alto de la pantalla; cada personaje trae su escala y su puesto (lugar)
 function dibuja(ahora){
   avanzaEntrada(ahora); escribeHasta(ahora);
   const f=cuadroActual(ahora);
   if(f){
-    const im=hoja(actor.quien), r=PERSONAJES_HD[actor.quien].cuadros[f[0]], off=actor.g.off;
+    const im=hoja(actor.quien), P=PERSONAJES_HD[actor.quien], r=P.cuadros[f[0]], off=actor.g.off, [z,px,py]=P.lugar, k=ESC*z;
     if(im.complete&&im.naturalWidth){      // si la hoja aún no llega, queda el cuadro anterior
       ctx.clearRect(0,0,ANCHO,ALTO);
-      ctx.drawImage(im,r[0],r[1],r[2],r[3],DX+(r[4]+off[0]+f[2])*ESC,(r[5]+off[1])*ESC,r[2]*ESC,r[3]*ESC);
+      ctx.drawImage(im,r[0],r[1],r[2],r[3],ANCHO/2+(r[4]+off[0]+f[2]-256)*k+px*ESC,(r[5]+off[1])*k+py*ESC,r[2]*k,r[3]*k);
     }
   }
   requestAnimationFrame(dibuja);
@@ -168,6 +168,7 @@ function empieza(caso){ audio(); CASO=caso; pc=0; $("portada").style.display="no
 /* Precarga: todas las hojas de los personajes del caso se bajan antes de empezar, para que nada aparezca tarde */
 function precarga(caso,avance){
   const ims=[...new Set(Object.values(caso.personajes).map(ch=>ch.hoja))].map(hoja);
+  for(const f of new Set(caso.guion.map(p=>p.fondo).filter(Boolean))){ const im=new Image(); im.src=f; ims.push(im); }
   let listas=0; const una=()=>avance(++listas,ims.length);
   return Promise.all(ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(una)));
 }

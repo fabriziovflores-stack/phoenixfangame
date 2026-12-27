@@ -1,0 +1,89 @@
+{
+  "vista": "Frente",
+  "frames": [
+    {
+      "archivo": "frames/Frente_00.png",
+      "ticks": 36
+    },
+    {
+      "archivo": "frames/Frente_01.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Frente_00.png",
+      "ticks": 10
+    },
+    {
+      "archivo": "frames/Frente_02.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Frente_03.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Frente_04.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Frente_05.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Frente_06.png",
+      "ticks": 18
+    },
+    {
+      "archivo": "frames/Frente_07.png",
+      "ticks": 26
+    },
+    {
+      "archivo": "frames/Frente_09.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Frente_07.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Frente_09.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/Frente_07.png",
+      "ticks": 16
+    },
+    {
+      "archivo": "frames/Frente_08.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/Frente_07.png",
+      "ticks": 30
+    },
+    {
+      "archivo": "frames/Frente_06.png",
+      "ticks": 12
+    },
+    {
+      "archivo": "frames/Frente_05.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Frente_04.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Frente_03.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Frente_02.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Frente_00.png",
+      "ticks": 20
+    }
+  ]
+}

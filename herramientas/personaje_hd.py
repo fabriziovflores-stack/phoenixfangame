@@ -6,25 +6,28 @@ gestos.json dice qué parte del clip original es cada cosa (nada se adivina):
   entrada  movimiento al cambiar a este gesto, una vez; el texto espera a que termine ("junto": true = no espera)
   base     dibujo quieto      parpadeo  se ve cada tanto      quieto  secuencia que se repite callado (en vez de base)
   habla    bocas              salida/final  lo que hace al terminar de hablar y dónde queda      impacto  tick del golpe
+  clip  de qué clip sale, si el gesto se llama distinto
+"_lugar": [escala, x, y] = tamaño y puesto del personaje, para que todos tengan la cabeza igual y el corte no se vea
 "#0-3" = cuadros 0 a 3 del clip original con sus tiempos; "2:7 0:5" = dibujo 2 por 7 ticks, luego el 0 por 5."""
 import sys, os, glob, json
 from PIL import Image
 SRC, GES, QUIEN = sys.argv[1:4]
 OUT = f"assets-hd/personajes/{QUIEN}"; os.makedirs(OUT, exist_ok=True)
-ident = lambda f: f["id"] if "id" in f else int(os.path.basename(f["archivo"])[:-4])
-gestos = {}; usados = set(); mal = 0
-defs = json.load(open(GES))
+num = lambda t: int(t) if t.isdigit() else t      # "012" o "Frente_12"
+ident = lambda f: f["id"] if "id" in f else num(os.path.basename(f["archivo"])[:-4])
+gestos = {}; usados = set(); todos = set()
+defs = json.load(open(GES)); lugar = defs.pop("_lugar", [1, 0, 0])
 clips = {os.path.basename(c)[:-5].lower(): json.load(open(c)) for c in glob.glob(SRC + "/clips/*.json")}
-assert set(defs) == set(clips), set(defs) ^ set(clips)
+assert not set(clips) - {d.get("clip", g) for g, d in defs.items()}, "clip sin gesto"
 for g, d in defs.items():
-    c = clips[g]; fr = [[ident(f), f["ticks"], f.get("dx", 0)] for f in c["frames"]]
+    c = clips[d.get("clip", g)]; fr = [[ident(f), f["ticks"], f.get("dx", 0)] for f in c["frames"]]
     dxs = {}
     for i, _, x in fr: dxs[i] = x
     def sec(t):
         out = []
         for p in (t or "").split():
             if p[0] == "#": a, b = map(int, p[1:].split("-")); out += [list(x) for x in fr[a:b + 1]]
-            else: i, n = map(int, p.split(":")); out.append([i, n, dxs.get(i, 0)])
+            else: i, n = p.split(":"); i = num(i); n = int(n); out.append([i, n, dxs.get(i, 0)])
         return out
     r = {k: sec(d.get(k)) for k in ("entrada", "quieto", "parpadeo", "habla", "salida")}
     r["base"] = [d["base"], 1, dxs[d["base"]] if d["base"] in dxs else 0]
@@ -33,8 +36,8 @@ for g, d in defs.items():
         if k in d: r[k] = d[k]
     r["off"] = c.get("offset", [0, 0])
     ids = {x[0] for k in ("entrada", "quieto", "parpadeo", "habla", "salida") for x in r[k]} | {r["base"][0]} | ({r["final"][0]} if "final" in r else set())
-    falta = {i for i, _, _ in fr} - ids; mal += len(falta); usados |= ids
-    print(f"{g:14} entrada {sum(x[1] for x in r['entrada'])*1000//60:5} ms   {'FALTAN ' + str(falta) if falta else 'todos los dibujos'}  off {r['off']}  dx {sorted({x[2] for x in fr})}")
+    usados |= ids; todos |= {i for i, _, _ in fr}
+    print(f"{g:14} entrada {sum(x[1] for x in r['entrada'])*1000//60:5} ms  off {r['off']}  dx {sorted({x[2] for x in fr})}")
     gestos[g] = {k: v for k, v in r.items() if v != []}
 # posición propia de cada dibujo (manifest "stage.registration"): sin esto el cuerpo salta de lado entre cuadros
 man = SRC + "/manifest_original.json"; reg = (json.load(open(man)).get("stage", {}).get("registration", []) if os.path.exists(man) else [])
@@ -42,12 +45,12 @@ def corre(i): return (reg[i]["x"] - reg[0]["x"] + 256 - centro, reg[i]["y"]) if 
 if reg: b0 = Image.open(f"{SRC}/frames/000.png").getbbox(); centro = (b0[0] + b0[2]) // 2
 W = 4096; x = y = fila = 0; rect = {}; img = {}
 for i in sorted(usados):
-    im = Image.open(f"{SRC}/frames/{i:03d}.png").convert("RGBA"); b = im.getbbox(); im = im.crop(b); w, h = im.size
+    im = Image.open(f"{SRC}/frames/{i if isinstance(i, str) else format(i, "03d")}.png").convert("RGBA"); b = im.getbbox(); im = im.crop(b); w, h = im.size
     if x + w > W: x = 0; y += fila + 2; fila = 0
     rect[i] = [x, y, w, h, b[0] + corre(i)[0], b[1] + corre(i)[1]]; img[i] = im; x += w + 2; fila = max(fila, h)
 hoja = Image.new("RGBA", (W, y + fila))
 for i, im in img.items(): hoja.paste(im, tuple(rect[i][:2]))
 hoja.save(f"{OUT}/hoja.webp", lossless=True, method=4)
 open(f"{OUT}/indice.js", "w").write("/* Generado por herramientas/personaje_hd.py */\nPERSONAJES_HD[" + json.dumps(QUIEN) + "]="
-    + json.dumps({"cuadros": rect, "gestos": gestos}, separators=(",", ":")) + ";\n")
-print(len(usados), "dibujos,", mal, "sin usar")
+    + json.dumps({"lugar": lugar, "cuadros": rect, "gestos": gestos}, separators=(",", ":")) + ";\n")
+print(len(usados), "dibujos; sin usar:", sorted(todos - usados) or "ninguno")

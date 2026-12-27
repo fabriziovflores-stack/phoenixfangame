@@ -1,0 +1,636 @@
+{
+  "personaje": "Mentor",
+  "nota": "El original completo está incluido. Los recortes son píxeles idénticos a los originales; no se han reescalado ni modificado. Algunas hojas son material previo a las correcciones finales.",
+  "hojas": [
+    {
+      "archivo": "hojas/01_Caballero_de_sombrero_nueve_gestos.png",
+      "nombre_fuente": "Caballero de sombrero: nueve gestos.png",
+      "ancho": 1254,
+      "alto": 1254,
+      "sha256": "2d4d96d30a4d0df5b43feb704e3ad2a528dc2cb097cfa00774ad3d423b73a68e",
+      "recortes": [
+        {
+          "archivo": "recortes/01_Caballero_de_sombrero_nueve_gestos/pose_01.png",
+          "rectangulo": [
+            65,
+            7,
+            290,
+            405
+          ],
+          "dibujo_ancho": 282,
+          "dibujo_alto": 397,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_Caballero_de_sombrero_nueve_gestos/pose_02.png",
+          "rectangulo": [
+            482,
+            7,
+            291,
+            405
+          ],
+          "dibujo_ancho": 283,
+          "dibujo_alto": 397,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_Caballero_de_sombrero_nueve_gestos/pose_03.png",
+          "rectangulo": [
+            909,
+            7,
+            274,
+            405
+          ],
+          "dibujo_ancho": 266,
+          "dibujo_alto": 397,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_Caballero_de_sombrero_nueve_gestos/pose_04.png",
+          "rectangulo": [
+            65,
+            426,
+            290,
+            405
+          ],
+          "dibujo_ancho": 282,
+          "dibujo_alto": 397,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_Caballero_de_sombrero_nueve_gestos/pose_05.png",
+          "rectangulo": [
+            455,
+            426,
+            318,
+            404
+          ],
+          "dibujo_ancho": 310,
+          "dibujo_alto": 396,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_Caballero_de_sombrero_nueve_gestos/pose_06.png",
+          "rectangulo": [
+            874,
+            427,
+            321,
+            403
+          ],
+          "dibujo_ancho": 313,
+          "dibujo_alto": 395,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_Caballero_de_sombrero_nueve_gestos/pose_07.png",
+          "rectangulo": [
+            62,
+            844,
+            295,
+            404
+          ],
+          "dibujo_ancho": 287,
+          "dibujo_alto": 396,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_Caballero_de_sombrero_nueve_gestos/pose_08.png",
+          "rectangulo": [
+            481,
+            850,
+            292,
+            398
+          ],
+          "dibujo_ancho": 284,
+          "dibujo_alto": 390,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_Caballero_de_sombrero_nueve_gestos/pose_09.png",
+          "rectangulo": [
+            893,
+            870,
+            301,
+            378
+          ],
+          "dibujo_ancho": 293,
+          "dibujo_alto": 370,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        }
+      ]
+    },
+    {
+      "archivo": "hojas/02_Hoja_de_sprites_del_caballero_gesticulante.png",
+      "nombre_fuente": "Hoja de sprites del caballero gesticulante.png",
+      "ancho": 1254,
+      "alto": 1254,
+      "sha256": "822cd2eca59cd74f380f1a72fd923deb0bdb6eb299f17d882b2d8f279a67c87f",
+      "recortes": [
+        {
+          "archivo": "recortes/02_Hoja_de_sprites_del_caballero_gesticulante/pose_01.png",
+          "rectangulo": [
+            98,
+            3,
+            309,
+            402
+          ],
+          "dibujo_ancho": 301,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_Hoja_de_sprites_del_caballero_gesticulante/pose_02.png",
+          "rectangulo": [
+            480,
+            14,
+            343,
+            391
+          ],
+          "dibujo_ancho": 335,
+          "dibujo_alto": 383,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_Hoja_de_sprites_del_caballero_gesticulante/pose_03.png",
+          "rectangulo": [
+            880,
+            26,
+            352,
+            379
+          ],
+          "dibujo_ancho": 344,
+          "dibujo_alto": 371,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_Hoja_de_sprites_del_caballero_gesticulante/pose_04.png",
+          "rectangulo": [
+            98,
+            421,
+            309,
+            402
+          ],
+          "dibujo_ancho": 301,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_Hoja_de_sprites_del_caballero_gesticulante/pose_05.png",
+          "rectangulo": [
+            483,
+            421,
+            279,
+            402
+          ],
+          "dibujo_ancho": 271,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_Hoja_de_sprites_del_caballero_gesticulante/pose_06.png",
+          "rectangulo": [
+            846,
+            421,
+            385,
+            402
+          ],
+          "dibujo_ancho": 377,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_Hoja_de_sprites_del_caballero_gesticulante/pose_07.png",
+          "rectangulo": [
+            98,
+            839,
+            309,
+            402
+          ],
+          "dibujo_ancho": 301,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_Hoja_de_sprites_del_caballero_gesticulante/pose_08.png",
+          "rectangulo": [
+            437,
+            839,
+            348,
+            402
+          ],
+          "dibujo_ancho": 340,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_Hoja_de_sprites_del_caballero_gesticulante/pose_09.png",
+          "rectangulo": [
+            877,
+            839,
+            377,
+            402
+          ],
+          "dibujo_ancho": 369,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        }
+      ]
+    },
+    {
+      "archivo": "hojas/03_Nueve_gestos_del_abogado_animado.png",
+      "nombre_fuente": "Nueve gestos del abogado animado.png",
+      "ancho": 1254,
+      "alto": 1254,
+      "sha256": "4524211007e4056da93c476a6f06618759b726fd2b3b314c6acd9060eb3d3bb6",
+      "recortes": [
+        {
+          "archivo": "recortes/03_Nueve_gestos_del_abogado_animado/pose_01.png",
+          "rectangulo": [
+            65,
+            6,
+            290,
+            408
+          ],
+          "dibujo_ancho": 282,
+          "dibujo_alto": 400,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_Nueve_gestos_del_abogado_animado/pose_02.png",
+          "rectangulo": [
+            485,
+            6,
+            288,
+            408
+          ],
+          "dibujo_ancho": 280,
+          "dibujo_alto": 400,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_Nueve_gestos_del_abogado_animado/pose_03.png",
+          "rectangulo": [
+            911,
+            6,
+            271,
+            408
+          ],
+          "dibujo_ancho": 263,
+          "dibujo_alto": 400,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_Nueve_gestos_del_abogado_animado/pose_04.png",
+          "rectangulo": [
+            63,
+            425,
+            292,
+            407
+          ],
+          "dibujo_ancho": 284,
+          "dibujo_alto": 399,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_Nueve_gestos_del_abogado_animado/pose_05.png",
+          "rectangulo": [
+            458,
+            425,
+            315,
+            407
+          ],
+          "dibujo_ancho": 307,
+          "dibujo_alto": 399,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_Nueve_gestos_del_abogado_animado/pose_06.png",
+          "rectangulo": [
+            877,
+            424,
+            317,
+            408
+          ],
+          "dibujo_ancho": 309,
+          "dibujo_alto": 400,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_Nueve_gestos_del_abogado_animado/pose_07.png",
+          "rectangulo": [
+            63,
+            844,
+            291,
+            405
+          ],
+          "dibujo_ancho": 283,
+          "dibujo_alto": 397,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_Nueve_gestos_del_abogado_animado/pose_08.png",
+          "rectangulo": [
+            482,
+            844,
+            291,
+            405
+          ],
+          "dibujo_ancho": 283,
+          "dibujo_alto": 397,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_Nueve_gestos_del_abogado_animado/pose_09.png",
+          "rectangulo": [
+            894,
+            869,
+            300,
+            380
+          ],
+          "dibujo_ancho": 292,
+          "dibujo_alto": 372,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        }
+      ]
+    },
+    {
+      "archivo": "hojas/04_Nueve_poses_del_abogado.png",
+      "nombre_fuente": "Nueve poses del abogado.png",
+      "ancho": 1254,
+      "alto": 1254,
+      "sha256": "bb2580101995aded2fea241ff27dda5c57625cc1b4c749fc987c685fefaa3dcc",
+      "recortes": [
+        {
+          "archivo": "recortes/04_Nueve_poses_del_abogado/pose_01.png",
+          "rectangulo": [
+            74,
+            4,
+            340,
+            403
+          ],
+          "dibujo_ancho": 332,
+          "dibujo_alto": 395,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_Nueve_poses_del_abogado/pose_02.png",
+          "rectangulo": [
+            466,
+            5,
+            353,
+            402
+          ],
+          "dibujo_ancho": 345,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_Nueve_poses_del_abogado/pose_03.png",
+          "rectangulo": [
+            874,
+            28,
+            359,
+            379
+          ],
+          "dibujo_ancho": 351,
+          "dibujo_alto": 371,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_Nueve_poses_del_abogado/pose_04.png",
+          "rectangulo": [
+            83,
+            422,
+            332,
+            402
+          ],
+          "dibujo_ancho": 324,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_Nueve_poses_del_abogado/pose_05.png",
+          "rectangulo": [
+            429,
+            421,
+            398,
+            403
+          ],
+          "dibujo_ancho": 390,
+          "dibujo_alto": 395,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_Nueve_poses_del_abogado/pose_06.png",
+          "rectangulo": [
+            821,
+            422,
+            433,
+            402
+          ],
+          "dibujo_ancho": 428,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_Nueve_poses_del_abogado/pose_07.png",
+          "rectangulo": [
+            49,
+            840,
+            363,
+            402
+          ],
+          "dibujo_ancho": 355,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_Nueve_poses_del_abogado/pose_08.png",
+          "rectangulo": [
+            450,
+            840,
+            380,
+            402
+          ],
+          "dibujo_ancho": 372,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_Nueve_poses_del_abogado/pose_09.png",
+          "rectangulo": [
+            859,
+            839,
+            395,
+            403
+          ],
+          "dibujo_ancho": 390,
+          "dibujo_alto": 395,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        }
+      ]
+    },
+    {
+      "archivo": "hojas/05_Nueve_poses_del_caballero_con_baston.png",
+      "nombre_fuente": "Nueve poses del caballero con bastón.png",
+      "ancho": 1254,
+      "alto": 1254,
+      "sha256": "c9dcd68076b882f4bc639f302e8f288b3f4f93ae2cc7d9c466fad96ccf710805",
+      "recortes": [
+        {
+          "archivo": "recortes/05_Nueve_poses_del_caballero_con_baston/pose_01.png",
+          "rectangulo": [
+            59,
+            4,
+            296,
+            411
+          ],
+          "dibujo_ancho": 288,
+          "dibujo_alto": 403,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/05_Nueve_poses_del_caballero_con_baston/pose_02.png",
+          "rectangulo": [
+            490,
+            5,
+            275,
+            410
+          ],
+          "dibujo_ancho": 267,
+          "dibujo_alto": 402,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/05_Nueve_poses_del_caballero_con_baston/pose_03.png",
+          "rectangulo": [
+            911,
+            5,
+            272,
+            410
+          ],
+          "dibujo_ancho": 264,
+          "dibujo_alto": 402,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/05_Nueve_poses_del_caballero_con_baston/pose_04.png",
+          "rectangulo": [
+            54,
+            425,
+            302,
+            409
+          ],
+          "dibujo_ancho": 294,
+          "dibujo_alto": 401,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/05_Nueve_poses_del_caballero_con_baston/pose_05.png",
+          "rectangulo": [
+            476,
+            425,
+            300,
+            408
+          ],
+          "dibujo_ancho": 292,
+          "dibujo_alto": 400,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/05_Nueve_poses_del_caballero_con_baston/pose_06.png",
+          "rectangulo": [
+            890,
+            446,
+            306,
+            387
+          ],
+          "dibujo_ancho": 298,
+          "dibujo_alto": 379,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/05_Nueve_poses_del_caballero_con_baston/pose_07.png",
+          "rectangulo": [
+            29,
+            841,
+            362,
+            404
+          ],
+          "dibujo_ancho": 354,
+          "dibujo_alto": 396,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/05_Nueve_poses_del_caballero_con_baston/pose_08.png",
+          "rectangulo": [
+            471,
+            839,
+            321,
+            406
+          ],
+          "dibujo_ancho": 313,
+          "dibujo_alto": 398,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/05_Nueve_poses_del_caballero_con_baston/pose_09.png",
+          "rectangulo": [
+            866,
+            840,
+            378,
+            405
+          ],
+          "dibujo_ancho": 370,
+          "dibujo_alto": 397,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        }
+      ]
+    }
+  ]
+}

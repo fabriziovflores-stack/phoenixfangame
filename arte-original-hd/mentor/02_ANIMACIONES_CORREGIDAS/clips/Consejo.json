@@ -1,0 +1,101 @@
+{
+  "vista": "Tribunal",
+  "frames": [
+    {
+      "archivo": "frames/Tribunal_00.png",
+      "ticks": 24
+    },
+    {
+      "archivo": "frames/Tribunal_01.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Tribunal_00.png",
+      "ticks": 11
+    },
+    {
+      "archivo": "frames/Tribunal_02.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Tribunal_03.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Tribunal_04.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/Tribunal_05.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/Tribunal_06.png",
+      "ticks": 11
+    },
+    {
+      "archivo": "frames/Tribunal_07.png",
+      "ticks": 4
+    },
+    {
+      "archivo": "frames/Tribunal_08.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Tribunal_07.png",
+      "ticks": 4
+    },
+    {
+      "archivo": "frames/Tribunal_06.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/Tribunal_08.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Tribunal_07.png",
+      "ticks": 4
+    },
+    {
+      "archivo": "frames/Tribunal_06.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/Tribunal_07.png",
+      "ticks": 4
+    },
+    {
+      "archivo": "frames/Tribunal_08.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/Tribunal_07.png",
+      "ticks": 4
+    },
+    {
+      "archivo": "frames/Tribunal_06.png",
+      "ticks": 24
+    },
+    {
+      "archivo": "frames/Tribunal_05.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/Tribunal_04.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/Tribunal_03.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Tribunal_02.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/Tribunal_00.png",
+      "ticks": 22
+    }
+  ]
+}

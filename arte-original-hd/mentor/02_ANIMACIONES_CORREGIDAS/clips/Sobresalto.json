@@ -1,0 +1,69 @@
+{
+  "vista": "Tribunal",
+  "frames": [
+    {
+      "archivo": "frames/Tribunal_00.png",
+      "ticks": 32
+    },
+    {
+      "archivo": "frames/Tribunal_12.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/Tribunal_13.png",
+      "ticks": 4
+    },
+    {
+      "archivo": "frames/Tribunal_14.png",
+      "ticks": 4
+    },
+    {
+      "archivo": "frames/Tribunal_15.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Tribunal_16.png",
+      "ticks": 27
+    },
+    {
+      "archivo": "frames/Tribunal_17.png",
+      "ticks": 13
+    },
+    {
+      "archivo": "frames/Tribunal_18.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/Tribunal_19.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/Tribunal_20.png",
+      "ticks": 28
+    },
+    {
+      "archivo": "frames/Tribunal_21.png",
+      "ticks": 27
+    },
+    {
+      "archivo": "frames/Tribunal_23.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Tribunal_04.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/Tribunal_03.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/Tribunal_02.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/Tribunal_00.png",
+      "ticks": 21
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "_lugar": [0.9, 0, -19],
+ "frente":       {"clip": "saludo", "base": "Frente_00", "parpadeo": "Frente_01:5"},
+ "perfil":       {"clip": "consejo", "base": "Tribunal_00", "parpadeo": "Tribunal_01:5"},
+ "saludo":       {"entrada": "#1-11", "base": "Frente_00", "parpadeo": "Frente_01:5", "junto": true},
+ "duda":         {"entrada": "#3-7", "base": "Frente_07", "parpadeo": "Frente_08:9", "habla": "Frente_09:5 Frente_07:5 Frente_09:6 Frente_07:5"},
+ "baston":       {"entrada": "#1-6", "base": "Frente_16", "parpadeo": "Frente_18:9"},
+ "pesar":        {"clip": "baston", "entrada": "#7-10", "base": "Frente_21"},
+ "consejo":      {"entrada": "#3-7", "base": "Tribunal_06", "habla": "Tribunal_07:4 Tribunal_08:5 Tribunal_07:4 Tribunal_06:7"},
+ "alto":         {"entrada": "#1-4", "base": "Tribunal_10", "habla": "Tribunal_22:3 Tribunal_11:8 Tribunal_22:4 Tribunal_10:4"},
+ "sobresalto":   {"entrada": "#1-9", "base": "Tribunal_21", "salida": "#11-14", "final": "Tribunal_00"}
+}

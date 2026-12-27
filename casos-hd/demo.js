@@ -1,10 +1,20 @@
-/* Demo: muestra los 18 gestos de Justo. Los casos de verdad los escribe el dueño. */
+/* Demo: muestra todos los gestos de cada personaje. Los casos de verdad los escribe el dueño. */
 CASOS_HD.demo={
-  titulo:"Demo de Justo",
-  personajes:{ justo:{nombre:"Justo", hoja:"justo", gesto:"normal"},
+  titulo:"Demo",
+  personajes:{ mentor:{nombre:"Mentor", hoja:"mentor", gesto:"frente"},
+    justo:{nombre:"Justo", hoja:"justo", gesto:"normal"},
     rask:{nombre:"Raskolnikov", hoja:"raskolnikov", gesto:"reposo"} },
   guion:[
-    {quien:"justo", gesto:"normal",        texto:"Hola. Soy Justo, y este es el motor nuevo en pantalla ancha.", musica:"lobby"},
+    {quien:"mentor", gesto:"frente", texto:"Esta es la sala de espera. Así me veo de frente, tranquilo.", fondo:"assets-hd/fondos/sala-espera.webp", musica:"lobby"},
+    {quien:"mentor", gesto:"saludo", texto:"Gesto «saludo»: me toco el sombrero."},
+    {quien:"mentor", gesto:"duda", texto:"Gesto «duda»: cruzo los brazos y hablo. Aquí se me mueve la boca."},
+    {quien:"mentor", gesto:"baston", texto:"Gesto «bastón»: apoyo las manos y miro de reojo."},
+    {quien:"mentor", gesto:"pesar", texto:"Gesto «pesar»: bajo la cabeza."},
+    {quien:"mentor", gesto:"perfil", texto:"Y así me veo de perfil, para el tribunal."},
+    {quien:"mentor", gesto:"consejo", texto:"Gesto «consejo»: te hablo al oído, con la mano en la boca."},
+    {quien:"mentor", gesto:"alto", texto:"Gesto «alto»: ¡Detente ahí! También se me mueve la boca."},
+    {quien:"mentor", gesto:"sobresalto", texto:"Gesto «sobresalto»: me asusto y después me acomodo el sombrero."},
+    {quien:"justo", gesto:"normal",        texto:"Hola. Soy Justo, y este es el motor nuevo en pantalla ancha."},
     {quien:"justo", gesto:"normal",        texto:"Cuando hablo se me mueve la boca; cuando callo, parpadeo de vez en cuando."},
     {quien:"justo", gesto:"pensativo",     texto:"(Gesto «pensativo»: mano en el mentón.)"},
     {quien:"justo", gesto:"confianza",     texto:"Gesto «confianza»: manos en la cintura."},
