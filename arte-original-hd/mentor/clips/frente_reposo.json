@@ -1,0 +1,35 @@
+{
+ "title": "Reposo",
+ "offset": [
+  0,
+  0
+ ],
+ "fps": 60,
+ "frames": [
+  {
+   "dx": 0,
+   "ticks": 128,
+   "archivo": "frames/frente_000.png"
+  },
+  {
+   "dx": 0,
+   "ticks": 2,
+   "archivo": "frames/frente_004.png"
+  },
+  {
+   "dx": 0,
+   "ticks": 5,
+   "archivo": "frames/frente_001.png"
+  },
+  {
+   "dx": 0,
+   "ticks": 3,
+   "archivo": "frames/frente_004.png"
+  },
+  {
+   "dx": 0,
+   "ticks": 94,
+   "archivo": "frames/frente_000.png"
+  }
+ ]
+}

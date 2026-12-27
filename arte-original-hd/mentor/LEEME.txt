@@ -1,9 +1,13 @@
-ACTA CERO · Mentor · V8
+ACTA CERO  /  Mentor
 
-01_DIBUJOS_ORIGINALES: hojas fuente sin modificaciones y recortes de cada pose, a resolución nativa, con sus dimensiones en catalogo.json. Los recortes se verificaron píxel por píxel. Son material de trabajo; las hojas pueden contener variantes anteriores a las correcciones. No todas las poses están a 900 px de alto.
+Investigacion contiene la vista frontal. Tribunal contiene la vista en tres cuartos hacia la izquierda de la pantalla, con Justo a su izquierda.
 
-02_ANIMACIONES_CORREGIDAS: dibujos finales existentes, extraídos directamente de los PNG de producción (no del GIF), respetando sus dimensiones de 512×448 y su secuencia original a 60 ticks/s. Cada clip tiene su JSON, con duración en ticks y enlace a cada PNG. No se han cambiado los gestos, la anatomía ni el anclaje.
+Cada vista tiene 13 PNG transparentes de 1440 × 1080 en frames. Coloca el ancla inferior central (720, 1080) en la misma posición para todos. Conserva la escala. No recentres cada dibujo por separado.
 
-No se ha generado ningún dibujo nuevo ni escalado artificialmente ninguno. Para disponer de todos los fotogramas finales a 900 px de altura real será necesario recomponer/redibujar los que originalmente se consolidaron a menos resolución.
+También se incluye atlas.png con las mismas imágenes, sin reescalar. Cada recuadro de 800 × 1080 omite únicamente margen transparente. El origen de cada recuadro está en (400, 1080). Consulta manifest.json para obtener las coordenadas según el identificador.
 
-Hojas fuente: 5; recortes: 45; PNG finales: 47; animaciones: 6.
+En clips, los tiempos están en ticks de 1/60 s. Las rutas de los PNG parten de la carpeta de cada vista. La secuencia normal usa los tiempos de la secuencia normal de Justo, con los identificadores adaptados. Reposo, hablar y consejo son secuencias que se pueden reproducir por separado.
+
+Las demás expresiones son poses de cambio directo. El gesto de preocupación sostiene la corbata y el de determinación la envuelve en la mano. Risa, pensativo y suspiro se mantienen hasta el siguiente cambio de pose.
+
+El recorte inferior está pensado para quedar detrás del estrado o del cuadro de diálogo.

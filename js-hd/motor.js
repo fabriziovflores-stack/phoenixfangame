@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
 /* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
 function hoja(quien){
-  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=15`; HOJAS[quien]=im; }
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=16`; HOJAS[quien]=im; }
   return HOJAS[quien];
 }
 /* Un gesto (ver gestos.json): entrada (una vez, el texto la espera) -> quieto con parpadeo / habla -> salida.
@@ -19,10 +19,11 @@ const actor={quien:null,gesto:null,g:null,fase:"nada",desde:0,golpe:null,alEntra
 const proximoParpadeo=ahora=>ahora+2400+Math.random()*2600;
 const largo=l=>l.reduce((n,f)=>n+f[1],0)*TICK;
 function enSecuencia(l,t){ for(const f of l){ if(t<f[1]*TICK) return f; t-=f[1]*TICK; } return null; }
+/* Un personaje puede traer el mismo gesto en dos vistas: "tribunal_x" detrás de una mesa, "frente_x" en lo demás */
+function buscaGesto(quien,gesto,p){ const G=PERSONAJES_HD[quien]?.gestos||{}; return G[(PUESTOS[p]?.mesa?"tribunal_":"frente_")+gesto]||G[gesto]; }
 /* listo() se llama cuando el texto puede empezar; golpe() en el cuadro exacto del impacto */
 function ponGesto(quien,gesto,listo,golpe){
-  const ahora=performance.now(), igual=actor.quien===quien&&actor.gesto===gesto;
-  const g=PERSONAJES_HD[quien]?.gestos[gesto];
+  const ahora=performance.now(), g=buscaGesto(quien,gesto,puesto), igual=actor.quien===quien&&actor.g===g;
   if(!g){ console.warn("Gesto no existe:",quien,gesto); golpe?.(); listo(); return; }
   hoja(quien);
   Object.assign(actor,{quien,gesto,g,desde:ahora,hablando:false,boca:-1,parpadeo:proximoParpadeo(ahora),alEntrar:null,golpe:null});
@@ -75,8 +76,8 @@ const lienzo=$("personaje"), ctx=lienzo.getContext("2d");
 ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
 const ESC=ALTO/384;   // 384 px de dibujo = alto de la pantalla; cada personaje trae su escala y su puesto (lugar)
 function pintaActor(c,quien,g,f,p,dx=0){     // f = [dibujo, ticks, corrimiento]; p = puesto; dx = cámara
-  const im=hoja(quien), P=PERSONAJES_HD[quien], r=P.cuadros[f[0]], [z,px,py]=PUESTOS[p]?.mesa?P.tribunal:P.lugar, k=ESC*z;
-  c.drawImage(im,r[0],r[1],r[2],r[3],ANCHO/2+(r[4]+g.off[0]+f[2]-256)*k+px*ESC+dx,(r[5]+g.off[1])*k+py*ESC,r[2]*k,r[3]*k);
+  const im=hoja(quien), P=PERSONAJES_HD[quien], r=P.cuadros[f[0]], [z,px,py]=PUESTOS[p]?.mesa?P.tribunal:P.lugar, k=ESC*z, e=k/P.res;
+  c.drawImage(im,r[0],r[1],r[2],r[3],ANCHO/2+r[4]*e+(g.off[0]+f[2]-256)*k+px*ESC+dx,r[5]*e+g.off[1]*k+py*ESC,r[2]*e,r[3]*e);
 }
 function dibuja(ahora){
   requestAnimationFrame(dibuja);
@@ -211,7 +212,7 @@ function corre(){
   const sigue=()=>dice(p,ch,golpe), a=p.puesto||(puesto||p.lugar==="tribunal"?ch?.puesto:null);
   if(p.fondo!==undefined){ enFondo(p.fondo); sigue(); }
   else if(a&&p.barrido&&ch){
-    const g=PERSONAJES_HD[ch.hoja].gestos[gestoDe(p,ch)];
+    const g=buscaGesto(ch.hoja,gestoDe(p,ch),a);
     barre(a,{quien:ch.hoja,g,f:g.entrada?.[0]||g.base},sigue);
   }
   else { if(a) enPuesto(a); sigue(); }

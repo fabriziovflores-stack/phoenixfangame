@@ -1,0 +1,9 @@
+ACTA CERO · Mentor · V8
+
+01_DIBUJOS_ORIGINALES: hojas fuente sin modificaciones y recortes de cada pose, a resolución nativa, con sus dimensiones en catalogo.json. Los recortes se verificaron píxel por píxel. Son material de trabajo; las hojas pueden contener variantes anteriores a las correcciones. No todas las poses están a 900 px de alto.
+
+02_ANIMACIONES_CORREGIDAS: dibujos finales existentes, extraídos directamente de los PNG de producción (no del GIF), respetando sus dimensiones de 512×448 y su secuencia original a 60 ticks/s. Cada clip tiene su JSON, con duración en ticks y enlace a cada PNG. No se han cambiado los gestos, la anatomía ni el anclaje.
+
+No se ha generado ningún dibujo nuevo ni escalado artificialmente ninguno. Para disponer de todos los fotogramas finales a 900 px de altura real será necesario recomponer/redibujar los que originalmente se consolidaron a menos resolución.
+
+Hojas fuente: 5; recortes: 45; PNG finales: 47; animaciones: 6.

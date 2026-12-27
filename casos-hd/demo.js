@@ -1,19 +1,24 @@
 /* Demo: muestra todos los gestos de cada personaje. Los casos de verdad los escribe el dueño. */
 CASOS_HD.demo={
   titulo:"Demo",
-  personajes:{ mentor:{nombre:"Mentor", hoja:"mentor", puesto:"ayudante", gesto:"frente"},
+  personajes:{ mentor:{nombre:"Mentor", hoja:"mentor", puesto:"ayudante", gesto:"normal"},
     justo:{nombre:"Justo", hoja:"justo", puesto:"defensa", gesto:"normal"},
     rask:{nombre:"Raskolnikov", hoja:"raskolnikov", puesto:"fiscalia", gesto:"reposo"} },
   guion:[
-    {quien:"mentor", gesto:"frente", texto:"Esta es la sala de espera. Así me veo de frente, tranquilo.", fondo:"assets-hd/fondos/sala-espera.webp", musica:"lobby"},
-    {quien:"mentor", gesto:"saludo", texto:"Gesto «saludo»: me toco el sombrero."},
-    {quien:"mentor", gesto:"duda", texto:"Gesto «duda»: cruzo los brazos y hablo. Aquí se me mueve la boca."},
-    {quien:"mentor", gesto:"baston", texto:"Gesto «bastón»: apoyo las manos y miro de reojo."},
-    {quien:"mentor", gesto:"pesar", texto:"Gesto «pesar»: bajo la cabeza."},
-    {quien:"mentor", gesto:"perfil", lugar:"tribunal", musica:"juicio", texto:"Y así me veo de perfil, en el tribunal, al lado de la defensa."},
-    {quien:"mentor", gesto:"consejo", texto:"Gesto «consejo»: te hablo al oído, con la mano en la boca."},
-    {quien:"mentor", gesto:"alto", texto:"Gesto «alto»: ¡Detente ahí! También se me mueve la boca."},
-    {quien:"mentor", gesto:"sobresalto", texto:"Gesto «sobresalto»: me asusto y después me acomodo el sombrero."},
+    {quien:"mentor", gesto:"normal", fondo:"assets-hd/fondos/sala-espera.webp", musica:"lobby", texto:"Hola. Este soy yo ahora, de frente. Hablo un poco para que veas la boca y el parpadeo."},
+    {quien:"mentor", gesto:"consejo", texto:"Gesto «consejo»: escúchame bien, que esto te va a servir. Aquí también muevo la boca."},
+    {quien:"mentor", gesto:"pensativo", texto:"Gesto «pensativo»: mmm..."},
+    {quien:"mentor", gesto:"risa", texto:"Gesto «risa»: ¡ja, ja, ja!"},
+    {quien:"mentor", gesto:"preocupacion", texto:"Gesto «preocupación»: aprieto la corbata."},
+    {quien:"mentor", gesto:"determinacion", texto:"Gesto «determinación»: me la enrollo en la mano."},
+    {quien:"mentor", gesto:"suspiro", texto:"Gesto «suspiro»: ...qué día."},
+    {quien:"mentor", gesto:"normal", lugar:"tribunal", musica:"juicio", texto:"Y en el tribunal, al lado de la defensa, me veo de lado. Los mismos gestos, sin que tengas que pedirlo."},
+    {quien:"mentor", gesto:"consejo", texto:"Gesto «consejo»: escúchame bien, que esto te va a servir. Aquí también muevo la boca."},
+    {quien:"mentor", gesto:"pensativo", texto:"Gesto «pensativo»: mmm..."},
+    {quien:"mentor", gesto:"risa", texto:"Gesto «risa»: ¡ja, ja, ja!"},
+    {quien:"mentor", gesto:"preocupacion", texto:"Gesto «preocupación»: aprieto la corbata."},
+    {quien:"mentor", gesto:"determinacion", texto:"Gesto «determinación»: me la enrollo en la mano."},
+    {quien:"mentor", gesto:"suspiro", texto:"Gesto «suspiro»: ...qué día."},
     {quien:"justo", gesto:"normal",        texto:"Hola. Soy Justo, y este es el motor nuevo en pantalla ancha."},
     {quien:"justo", gesto:"normal",        texto:"Cuando hablo se me mueve la boca; cuando callo, parpadeo de vez en cuando."},
     {quien:"justo", gesto:"pensativo",     texto:"(Gesto «pensativo»: mano en el mentón.)"},
@@ -51,9 +56,9 @@ CASOS_HD.demo={
     {quien:"rask", gesto:"contraataque",  texto:"Gesto «contraataque». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     {quien:"rask", gesto:"recuperacion",  texto:"Gesto «recuperación». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     {quien:"rask", gesto:"derrota",       texto:"Gesto «derrota». Fin de la demo.", musica:"tristeza"},
-    {quien:"mentor", gesto:"frente", puesto:"estrado", musica:"moderato", texto:"Ahora el estrado, visto de frente. Digamos que soy un testigo y que estoy mintiendo."},
+    {quien:"mentor", gesto:"normal", puesto:"estrado", musica:"moderato", texto:"Ahora el estrado, visto de frente. Digamos que soy un testigo y que estoy mintiendo."},
     {quien:"justo", gesto:"protesto", barrido:true, sfx:"justo-protesto-mix", musica:"objecion", seco:true, texto:"¡Protesto! La cámara barre hacia la defensa."},
     {quien:"rask", gesto:"interrupcion", barrido:true, texto:"¡Un momento! Y ahora cruza toda la sala hasta la fiscalía."},
-    {quien:"mentor", gesto:"sobresalto", puesto:"estrado", barrido:true, texto:"¡¿Q-qué?! ...Fin de la demo."}
+    {quien:"mentor", gesto:"preocupacion", puesto:"estrado", barrido:true, texto:"¡¿Q-qué?! ...Fin de la demo."}
   ]
 };
