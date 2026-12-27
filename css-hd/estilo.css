@@ -7,6 +7,8 @@ body{display:grid;place-items:center;font-family:"Noto Sans",system-ui,sans-seri
   background:#1d2240;user-select:none;cursor:pointer}
 #fondo{position:absolute;inset:0;background:linear-gradient(#3a4a7a,#1b2140);background-size:cover;background-position:center}
 #personaje{position:absolute;inset:0;width:100%;height:100%}
+#mesa{position:absolute;inset:0;background-size:100% 100%;pointer-events:none}
+#barrido{position:absolute;left:0;top:0;height:100%;width:250%;background:url(../assets-hd/tribunal/panorama.webp) 0 0/100% 100%;display:none;will-change:transform}
 #cuadro{position:absolute;left:4%;right:4%;bottom:3%;height:26%;background:var(--caja);border:.18cqw solid var(--borde);
   border-radius:1cqw;padding:2.2cqw 3cqw;color:var(--tinta);font-size:2.4cqw;font-weight:600;line-height:1.45;opacity:0}
 #cuadro.ve{opacity:1}

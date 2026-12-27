@@ -1,5 +1,6 @@
 {
  "_lugar": [0.9, 0, -19],
+ "_tribunal": [0.83, 0, 0],
  "frente":       {"clip": "saludo", "base": "Frente_00", "parpadeo": "Frente_01:5"},
  "perfil":       {"clip": "consejo", "base": "Tribunal_00", "parpadeo": "Tribunal_01:5"},
  "saludo":       {"entrada": "#1-11", "base": "Frente_00", "parpadeo": "Frente_01:5", "junto": true},

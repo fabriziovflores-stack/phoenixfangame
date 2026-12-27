@@ -8,6 +8,8 @@ gestos.json dice qué parte del clip original es cada cosa (nada se adivina):
   habla    bocas              salida/final  lo que hace al terminar de hablar y dónde queda      impacto  tick del golpe
   clip  de qué clip sale, si el gesto se llama distinto
 "_lugar": [escala, x, y] = tamaño y puesto del personaje, para que todos tengan la cabeza igual y el corte no se vea
+"_tribunal" = lo mismo, detrás de una mesa del tribunal
+"_rellena" = en esos dibujos el cuerpo sigue hacia abajo hasta esa altura (queda tras la mesa: tapa el hueco del corte)
 "#0-3" = cuadros 0 a 3 del clip original con sus tiempos; "2:7 0:5" = dibujo 2 por 7 ticks, luego el 0 por 5."""
 import sys, os, glob, json
 from PIL import Image
@@ -16,7 +18,7 @@ OUT = f"assets-hd/personajes/{QUIEN}"; os.makedirs(OUT, exist_ok=True)
 num = lambda t: int(t) if t.isdigit() else t      # "012" o "Frente_12"
 ident = lambda f: f["id"] if "id" in f else num(os.path.basename(f["archivo"])[:-4])
 gestos = {}; usados = set(); todos = set()
-defs = json.load(open(GES)); lugar = defs.pop("_lugar", [1, 0, 0])
+defs = json.load(open(GES)); lugar = defs.pop("_lugar", [1, 0, 0]); trib = defs.pop("_tribunal", lugar); rel = defs.pop("_rellena", {"dibujos": []})
 clips = {os.path.basename(c)[:-5].lower(): json.load(open(c)) for c in glob.glob(SRC + "/clips/*.json")}
 assert not set(clips) - {d.get("clip", g) for g, d in defs.items()}, "clip sin gesto"
 for g, d in defs.items():
@@ -43,14 +45,22 @@ for g, d in defs.items():
 man = SRC + "/manifest_original.json"; reg = (json.load(open(man)).get("stage", {}).get("registration", []) if os.path.exists(man) else [])
 def corre(i): return (reg[i]["x"] - reg[0]["x"] + 256 - centro, reg[i]["y"]) if reg else (0, 0)
 if reg: b0 = Image.open(f"{SRC}/frames/000.png").getbbox(); centro = (b0[0] + b0[2]) // 2
+def rellena(im):
+    px = im.load(); y1 = rel["hasta"]
+    for x in range(*rel["x"]):
+        y = next((y for y in range(y1, 0, -1) if px[x, y][3] > 200), 0)
+        if y > y1 - 40 and y < y1:                   # el corte del cuerpo, no las manos ni el aire
+            c = px[x, y - 5]
+            for k in range(y - 4, y1 + 1): px[x, k] = c
+    return im
 W = 4096; x = y = fila = 0; rect = {}; img = {}
 for i in sorted(usados):
-    im = Image.open(f"{SRC}/frames/{i if isinstance(i, str) else format(i, "03d")}.png").convert("RGBA"); b = im.getbbox(); im = im.crop(b); w, h = im.size
+    im = Image.open(f"{SRC}/frames/{i if isinstance(i, str) else format(i, "03d")}.png").convert("RGBA"); im = rellena(im) if i in rel["dibujos"] else im; b = im.getbbox(); im = im.crop(b); w, h = im.size
     if x + w > W: x = 0; y += fila + 2; fila = 0
     rect[i] = [x, y, w, h, b[0] + corre(i)[0], b[1] + corre(i)[1]]; img[i] = im; x += w + 2; fila = max(fila, h)
 hoja = Image.new("RGBA", (W, y + fila))
 for i, im in img.items(): hoja.paste(im, tuple(rect[i][:2]))
 hoja.save(f"{OUT}/hoja.webp", lossless=True, method=4)
 open(f"{OUT}/indice.js", "w").write("/* Generado por herramientas/personaje_hd.py */\nPERSONAJES_HD[" + json.dumps(QUIEN) + "]="
-    + json.dumps({"lugar": lugar, "cuadros": rect, "gestos": gestos}, separators=(",", ":")) + ";\n")
+    + json.dumps({"lugar": lugar, "tribunal": trib, "cuadros": rect, "gestos": gestos}, separators=(",", ":")) + ";\n")
 print(len(usados), "dibujos; sin usar:", sorted(todos - usados) or "ninguno")
