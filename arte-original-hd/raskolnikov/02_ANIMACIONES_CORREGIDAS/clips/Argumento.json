@@ -1,0 +1,49 @@
+{
+  "frames": [
+    {
+      "archivo": "frames/013.png",
+      "ticks": 17
+    },
+    {
+      "archivo": "frames/012.png",
+      "ticks": 13
+    },
+    {
+      "archivo": "frames/014.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/012.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/014.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/012.png",
+      "ticks": 13
+    },
+    {
+      "archivo": "frames/013.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/012.png",
+      "ticks": 18
+    },
+    {
+      "archivo": "frames/014.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/012.png",
+      "ticks": 10
+    },
+    {
+      "archivo": "frames/013.png",
+      "ticks": 15
+    }
+  ],
+  "loop": true
+}

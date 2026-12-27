@@ -8,20 +8,24 @@ SRC, QUIEN = sys.argv[1], sys.argv[2]
 OUT = f"assets-hd/personajes/{QUIEN}"; os.makedirs(OUT, exist_ok=True)
 for f in glob.glob(OUT + "/*.webp"): os.remove(f)
 MS = 1000 / 60
+CARA = int(os.environ.get("CARA", 83))   # alto (desde la coronilla) que separa ojos de boca; Justo = 83
 img = {}
 def cuadro(i):
     if i not in img: img[i] = Image.open(f"{SRC}/frames/{i:03d}.png").convert("RGBA")
     return img[i]
 def tipo(i, base):
     if i == base: return "quieto"
-    d = ImageChops.difference(cuadro(i), cuadro(base)).convert("L").point(lambda v: 255 if v > 40 else 0).getbbox()
+    m = ImageChops.difference(cuadro(i), cuadro(base)).convert("L").point(lambda v: 255 if v > 40 else 0)
+    d = m.getbbox()
     if not d: return "quieto"
-    if d[3] - d[1] > 40 or d[2] - d[0] > 60: return "accion"
+    if os.environ.get("VER"): print("   ", i, "vs", base, d)
+    if d[3] - d[1] > 75 or d[2] - d[0] > 90: return "accion"      # cambia el cuerpo
     top = cuadro(base).getbbox()[1]
-    return "parpadeo" if (d[1] + d[3]) / 2 < top + 83 else "habla"
+    boca = m.crop((0, top + CARA, 512, 384)).getbbox()  # de la boca hacia abajo
+    return "habla" if boca else "parpadeo"
 gestos = {}
 for cf in sorted(glob.glob(SRC + "/clips/*.json")):
-    g = os.path.basename(cf)[:-5]; seq = [(f["id"], f["ticks"]) for f in json.load(open(cf))["frames"]]
+    g = os.path.basename(cf)[:-5].lower(); seq = [(f.get("id", int(os.path.basename(f.get("archivo", "0"))[:-4] or 0)), f["ticks"]) for f in json.load(open(cf))["frames"]]
     tot = {}
     for i, t in seq: tot[i] = tot.get(i, 0) + t
     base = max(tot, key=tot.get)                        # el cuadro donde más rato se queda = su pose de reposo

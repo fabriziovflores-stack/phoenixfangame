@@ -1,7 +1,8 @@
 /* Demo: muestra los 18 gestos de Justo. Los casos de verdad los escribe el dueño. */
 CASOS_HD.demo={
   titulo:"Demo de Justo",
-  personajes:{ justo:{nombre:"Justo", hoja:"justo", voz:520, gesto:"normal"} },
+  personajes:{ justo:{nombre:"Justo", hoja:"justo", voz:520, gesto:"normal"},
+    rask:{nombre:"Raskolnikov", hoja:"raskolnikov", voz:430, gesto:"reposo"} },
   guion:[
     {quien:"justo", gesto:"normal",        texto:"Hola. Soy Justo, y este es el motor nuevo en pantalla ancha.", musica:"lobby"},
     {quien:"justo", gesto:"normal",        texto:"Cuando hablo se me mueve la boca; cuando callo, parpadeo de vez en cuando."},
@@ -21,6 +22,24 @@ CASOS_HD.demo={
     {quien:"justo", gesto:"desesperacion", texto:"Gesto «desesperación»: no puede ser...", musica:"tristeza"},
     {quien:"justo", gesto:"salpicadura",   texto:"Gesto «salpicadura»: ¡¿Me tiraron café?!", sfx:"golpe"},
     {quien:"justo", gesto:"goteo",         texto:"Gesto «goteo»: ...está caliente."},
-    {quien:"justo", gesto:"primer_plano",  texto:"Y por último, «primer plano». Fin de la demo."}
+    {quien:"justo", gesto:"primer_plano",  texto:"Y por último, «primer plano». Ahora, el fiscal."},
+    {quien:"rask", gesto:"reposo",        texto:"Raskolnikov. Gesto «reposo».", musica:"moderato"},
+    {quien:"rask", gesto:"habla",         texto:"Gesto «habla»."},
+    {quien:"rask", gesto:"ironia",        texto:"Gesto «ironía»."},
+    {quien:"rask", gesto:"soberbia",      texto:"Gesto «soberbia»."},
+    {quien:"rask", gesto:"pensativo",     texto:"Gesto «pensativo»."},
+    {quien:"rask", gesto:"argumento",     texto:"Gesto «argumento»."},
+    {quien:"rask", gesto:"alegato",       texto:"Gesto «alegato»."},
+    {quien:"rask", gesto:"lectura",       texto:"Gesto «lectura»."},
+    {quien:"rask", gesto:"interrupcion",  texto:"Gesto «interrupción»."},
+    {quien:"rask", gesto:"presion",       texto:"Gesto «presión»."},
+    {quien:"rask", gesto:"acusacion",     texto:"Gesto «acusación»: ¡usted!"},
+    {quien:"rask", gesto:"risa",          texto:"Gesto «risa»."},
+    {quien:"rask", gesto:"retroceso",     texto:"Gesto «retroceso».", sfx:"shock"},
+    {quien:"rask", gesto:"desconcierto",  texto:"Gesto «desconcierto»."},
+    {quien:"rask", gesto:"golpe",         texto:"Gesto «golpe».", sfx:"deskslam"},
+    {quien:"rask", gesto:"contraataque",  texto:"Gesto «contraataque»."},
+    {quien:"rask", gesto:"recuperacion",  texto:"Gesto «recuperación»."},
+    {quien:"rask", gesto:"derrota",       texto:"Gesto «derrota». Fin de la demo.", musica:"tristeza"}
   ]
 };

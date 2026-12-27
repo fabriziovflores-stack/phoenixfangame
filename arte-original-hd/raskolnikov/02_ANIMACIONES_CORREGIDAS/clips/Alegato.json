@@ -1,0 +1,109 @@
+{
+  "frames": [
+    {
+      "archivo": "frames/000.png",
+      "ticks": 25
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 16
+    },
+    {
+      "archivo": "frames/002.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/002.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 15
+    },
+    {
+      "archivo": "frames/007.png",
+      "ticks": 14
+    },
+    {
+      "archivo": "frames/039.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/007.png",
+      "ticks": 12
+    },
+    {
+      "archivo": "frames/006.png",
+      "ticks": 19
+    },
+    {
+      "archivo": "frames/036.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/006.png",
+      "ticks": 12
+    },
+    {
+      "archivo": "frames/030.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/031.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/032.png",
+      "ticks": 4
+    },
+    {
+      "archivo": "frames/033.png",
+      "ticks": 14
+    },
+    {
+      "archivo": "frames/034.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/033.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/035.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/033.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/035.png",
+      "ticks": 30
+    },
+    {
+      "archivo": "frames/032.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/031.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/030.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 23
+    }
+  ],
+  "loop": true
+}

@@ -1,0 +1,25 @@
+{
+  "frames": [
+    {
+      "archivo": "frames/003.png",
+      "ticks": 22
+    },
+    {
+      "archivo": "frames/018.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/019.png",
+      "ticks": 12
+    },
+    {
+      "archivo": "frames/020.png",
+      "ticks": 23
+    },
+    {
+      "archivo": "frames/018.png",
+      "ticks": 16
+    }
+  ],
+  "loop": false
+}

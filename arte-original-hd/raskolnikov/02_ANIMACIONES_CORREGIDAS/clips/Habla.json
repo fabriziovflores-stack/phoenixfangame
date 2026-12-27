@@ -1,0 +1,41 @@
+{
+  "frames": [
+    {
+      "archivo": "frames/003.png",
+      "ticks": 14
+    },
+    {
+      "archivo": "frames/005.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/003.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/005.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/003.png",
+      "ticks": 10
+    },
+    {
+      "archivo": "frames/004.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/003.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/005.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/003.png",
+      "ticks": 15
+    }
+  ],
+  "loop": true
+}

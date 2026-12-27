@@ -1,0 +1,510 @@
+{
+  "personaje": "Raskolnikov",
+  "nota": "El original completo está incluido. Los recortes son píxeles idénticos a los originales; no se han reescalado ni modificado. Algunas hojas son material previo a las correcciones finales.",
+  "hojas": [
+    {
+      "archivo": "hojas/01_reposo_y_habla.png",
+      "nombre_fuente": "exec-d825161e-feb7-4c04-bcd5-8980d9f17dc8.png",
+      "ancho": 1271,
+      "alto": 1238,
+      "sha256": "e14c059887dd011c0379ee3dd80a0414a38533e779fb45a3bb2d427c0f400b9f",
+      "recortes": [
+        {
+          "archivo": "recortes/01_reposo_y_habla/pose_01.png",
+          "rectangulo": [
+            57,
+            6,
+            355,
+            400
+          ],
+          "dibujo_ancho": 347,
+          "dibujo_alto": 392,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_reposo_y_habla/pose_02.png",
+          "rectangulo": [
+            480,
+            6,
+            355,
+            400
+          ],
+          "dibujo_ancho": 347,
+          "dibujo_alto": 392,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_reposo_y_habla/pose_03.png",
+          "rectangulo": [
+            904,
+            6,
+            355,
+            400
+          ],
+          "dibujo_ancho": 347,
+          "dibujo_alto": 392,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_reposo_y_habla/pose_04.png",
+          "rectangulo": [
+            56,
+            419,
+            356,
+            402
+          ],
+          "dibujo_ancho": 348,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_reposo_y_habla/pose_05.png",
+          "rectangulo": [
+            480,
+            420,
+            356,
+            401
+          ],
+          "dibujo_ancho": 348,
+          "dibujo_alto": 393,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_reposo_y_habla/pose_06.png",
+          "rectangulo": [
+            903,
+            419,
+            356,
+            402
+          ],
+          "dibujo_ancho": 348,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_reposo_y_habla/pose_07.png",
+          "rectangulo": [
+            59,
+            833,
+            353,
+            401
+          ],
+          "dibujo_ancho": 345,
+          "dibujo_alto": 393,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_reposo_y_habla/pose_08.png",
+          "rectangulo": [
+            480,
+            833,
+            355,
+            401
+          ],
+          "dibujo_ancho": 347,
+          "dibujo_alto": 393,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_reposo_y_habla/pose_09.png",
+          "rectangulo": [
+            906,
+            833,
+            353,
+            401
+          ],
+          "dibujo_ancho": 345,
+          "dibujo_alto": 393,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        }
+      ]
+    },
+    {
+      "archivo": "hojas/02_razonamiento_y_gestos.png",
+      "nombre_fuente": "exec-d190f23a-92a9-4d4b-aa86-e1614811c772.png",
+      "ancho": 1271,
+      "alto": 1237,
+      "sha256": "d2c4c1c2070079f730b06a6f517db8ab639dbb033c00ce314a47b4ff04326cbd",
+      "recortes": [
+        {
+          "archivo": "recortes/02_razonamiento_y_gestos/pose_01.png",
+          "rectangulo": [
+            77,
+            8,
+            307,
+            399
+          ],
+          "dibujo_ancho": 299,
+          "dibujo_alto": 391,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_razonamiento_y_gestos/pose_02.png",
+          "rectangulo": [
+            486,
+            8,
+            306,
+            399
+          ],
+          "dibujo_ancho": 298,
+          "dibujo_alto": 391,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_razonamiento_y_gestos/pose_03.png",
+          "rectangulo": [
+            894,
+            8,
+            306,
+            399
+          ],
+          "dibujo_ancho": 298,
+          "dibujo_alto": 391,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_razonamiento_y_gestos/pose_04.png",
+          "rectangulo": [
+            12,
+            419,
+            406,
+            388
+          ],
+          "dibujo_ancho": 398,
+          "dibujo_alto": 380,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_razonamiento_y_gestos/pose_05.png",
+          "rectangulo": [
+            422,
+            419,
+            404,
+            388
+          ],
+          "dibujo_ancho": 396,
+          "dibujo_alto": 380,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_razonamiento_y_gestos/pose_06.png",
+          "rectangulo": [
+            834,
+            419,
+            406,
+            388
+          ],
+          "dibujo_ancho": 398,
+          "dibujo_alto": 380,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_razonamiento_y_gestos/pose_07.png",
+          "rectangulo": [
+            13,
+            821,
+            429,
+            408
+          ],
+          "dibujo_ancho": 421,
+          "dibujo_alto": 400,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_razonamiento_y_gestos/pose_08.png",
+          "rectangulo": [
+            426,
+            821,
+            429,
+            408
+          ],
+          "dibujo_ancho": 421,
+          "dibujo_alto": 400,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_razonamiento_y_gestos/pose_09.png",
+          "rectangulo": [
+            852,
+            822,
+            418,
+            407
+          ],
+          "dibujo_ancho": 410,
+          "dibujo_alto": 399,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        }
+      ]
+    },
+    {
+      "archivo": "hojas/03_reacciones.png",
+      "nombre_fuente": "exec-011a9fe6-0612-4f17-96e7-2874abd7f207.png",
+      "ancho": 1254,
+      "alto": 1254,
+      "sha256": "2231c3aac6a2e14dd5e0ab4b621006deca03df38b87022087f9d193ca8704074",
+      "recortes": [
+        {
+          "archivo": "recortes/03_reacciones/pose_01.png",
+          "rectangulo": [
+            48,
+            6,
+            368,
+            404
+          ],
+          "dibujo_ancho": 360,
+          "dibujo_alto": 396,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_reacciones/pose_02.png",
+          "rectangulo": [
+            415,
+            6,
+            411,
+            405
+          ],
+          "dibujo_ancho": 403,
+          "dibujo_alto": 397,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_reacciones/pose_03.png",
+          "rectangulo": [
+            911,
+            40,
+            324,
+            372
+          ],
+          "dibujo_ancho": 316,
+          "dibujo_alto": 364,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_reacciones/pose_04.png",
+          "rectangulo": [
+            11,
+            432,
+            410,
+            389
+          ],
+          "dibujo_ancho": 402,
+          "dibujo_alto": 381,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_reacciones/pose_05.png",
+          "rectangulo": [
+            429,
+            426,
+            407,
+            395
+          ],
+          "dibujo_ancho": 399,
+          "dibujo_alto": 387,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_reacciones/pose_06.png",
+          "rectangulo": [
+            857,
+            570,
+            384,
+            233
+          ],
+          "dibujo_ancho": 376,
+          "dibujo_alto": 225,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_reacciones/pose_07.png",
+          "rectangulo": [
+            11,
+            842,
+            408,
+            403
+          ],
+          "dibujo_ancho": 400,
+          "dibujo_alto": 395,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_reacciones/pose_08.png",
+          "rectangulo": [
+            417,
+            890,
+            405,
+            355
+          ],
+          "dibujo_ancho": 397,
+          "dibujo_alto": 347,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/03_reacciones/pose_09.png",
+          "rectangulo": [
+            836,
+            891,
+            404,
+            354
+          ],
+          "dibujo_ancho": 396,
+          "dibujo_alto": 346,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        }
+      ]
+    },
+    {
+      "archivo": "hojas/04_documento_y_acusacion.png",
+      "nombre_fuente": "exec-045f9be1-9a2b-4a27-bc28-e7024a97b39d.png",
+      "ancho": 1271,
+      "alto": 1237,
+      "sha256": "9091c1e10774705f00f70a42648e7238f37f99ac6286c9028673f34e21d12814",
+      "recortes": [
+        {
+          "archivo": "recortes/04_documento_y_acusacion/pose_01.png",
+          "rectangulo": [
+            25,
+            4,
+            398,
+            405
+          ],
+          "dibujo_ancho": 390,
+          "dibujo_alto": 397,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_documento_y_acusacion/pose_02.png",
+          "rectangulo": [
+            481,
+            4,
+            364,
+            404
+          ],
+          "dibujo_ancho": 356,
+          "dibujo_alto": 396,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_documento_y_acusacion/pose_03.png",
+          "rectangulo": [
+            891,
+            4,
+            376,
+            405
+          ],
+          "dibujo_ancho": 368,
+          "dibujo_alto": 397,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_documento_y_acusacion/pose_04.png",
+          "rectangulo": [
+            103,
+            417,
+            325,
+            405
+          ],
+          "dibujo_ancho": 317,
+          "dibujo_alto": 397,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_documento_y_acusacion/pose_05.png",
+          "rectangulo": [
+            464,
+            417,
+            387,
+            405
+          ],
+          "dibujo_ancho": 379,
+          "dibujo_alto": 397,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_documento_y_acusacion/pose_06.png",
+          "rectangulo": [
+            814,
+            417,
+            457,
+            405
+          ],
+          "dibujo_ancho": 451,
+          "dibujo_alto": 397,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_documento_y_acusacion/pose_07.png",
+          "rectangulo": [
+            2,
+            832,
+            476,
+            400
+          ],
+          "dibujo_ancho": 468,
+          "dibujo_alto": 392,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_documento_y_acusacion/pose_08.png",
+          "rectangulo": [
+            408,
+            832,
+            472,
+            400
+          ],
+          "dibujo_ancho": 464,
+          "dibujo_alto": 392,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/04_documento_y_acusacion/pose_09.png",
+          "rectangulo": [
+            817,
+            832,
+            454,
+            400
+          ],
+          "dibujo_ancho": 450,
+          "dibujo_alto": 392,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        }
+      ]
+    }
+  ]
+}

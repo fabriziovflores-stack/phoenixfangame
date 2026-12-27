@@ -6,7 +6,7 @@ const ANCHO=1920, ALTO=1080, LETRA_MS=30;
 /* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
 function hoja(quien){
-  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=2`; HOJAS[quien]=im; }
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=3`; HOJAS[quien]=im; }
   return HOJAS[quien];
 }
 const sec=l=>l.map(([i,ms])=>({i,ms}));
