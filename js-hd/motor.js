@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
 /* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
 function hoja(quien){
-  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=13`; HOJAS[quien]=im; }
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=15`; HOJAS[quien]=im; }
   return HOJAS[quien];
 }
 /* Un gesto (ver gestos.json): entrada (una vez, el texto la espera) -> quieto con parpadeo / habla -> salida.
@@ -74,35 +74,67 @@ function cuadroActual(ahora){
 const lienzo=$("personaje"), ctx=lienzo.getContext("2d");
 ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
 const ESC=ALTO/384;   // 384 px de dibujo = alto de la pantalla; cada personaje trae su escala y su puesto (lugar)
+function pintaActor(c,quien,g,f,p,dx=0){     // f = [dibujo, ticks, corrimiento]; p = puesto; dx = cámara
+  const im=hoja(quien), P=PERSONAJES_HD[quien], r=P.cuadros[f[0]], [z,px,py]=PUESTOS[p]?.mesa?P.tribunal:P.lugar, k=ESC*z;
+  c.drawImage(im,r[0],r[1],r[2],r[3],ANCHO/2+(r[4]+g.off[0]+f[2]-256)*k+px*ESC+dx,(r[5]+g.off[1])*k+py*ESC,r[2]*k,r[3]*k);
+}
 function dibuja(ahora){
+  requestAnimationFrame(dibuja);
+  if(barrido&&!pintaBarrido(ahora)) return;
   avanzaEntrada(ahora); escribeHasta(ahora);
   const f=cuadroActual(ahora);
-  if(f){
-    const im=hoja(actor.quien), P=PERSONAJES_HD[actor.quien], r=P.cuadros[f[0]], off=actor.g.off, [z,px,py]=PUESTOS[puesto]?.mesa?P.tribunal:P.lugar, k=ESC*z;
-    if(im.complete&&im.naturalWidth){      // si la hoja aún no llega, queda el cuadro anterior
-      ctx.clearRect(0,0,ANCHO,ALTO);
-      ctx.drawImage(im,r[0],r[1],r[2],r[3],ANCHO/2+(r[4]+off[0]+f[2]-256)*k+px*ESC,(r[5]+off[1])*k+py*ESC,r[2]*k,r[3]*k);
-    }
+  if(f&&hoja(actor.quien).naturalWidth){      // si la hoja aún no llega, queda el cuadro anterior
+    ctx.clearRect(0,0,ANCHO,ALTO); pintaActor(ctx,actor.quien,actor.g,f,puesto);
   }
-  requestAnimationFrame(dibuja);
 }
 
 /* ---------- Escena: un fondo suelto, o el tribunal con sus puestos (herramientas/tribunal_hd.py) ---------- */
 const TRIB="assets-hd/tribunal/";
-const PUESTOS={ defensa:{mesa:true,x:0}, estrado:{x:1440}, fiscalia:{mesa:true,x:2880}, ayudante:{mesa:true} };   // x = lugar en el panorama del barrido
-const BARRIDO_MS=260;
-let puesto=null, barriendo=false;          // puesto=null: fuera del tribunal
+const PUESTOS={ defensa:{mesa:true,x:0}, estrado:{x:3360}, fiscalia:{mesa:true,x:6720}, ayudante:{mesa:true} };   // x = dónde está en el recorrido de la cámara
+const BARRIDO=30*CUADRO_DS;               // 30 cuadros, como en la DS (docs/camara-nds.md)
+let puesto=null, barrido=null;          // puesto=null: fuera del tribunal
+const IMG={};
+function img(ruta){ if(!IMG[ruta]){ IMG[ruta]=new Image(); IMG[ruta].src=ruta; } return IMG[ruta]; }
 function imagen(id,ruta){ $(id).style.backgroundImage=ruta?`url(${ruta})`:"none"; }
 function enFondo(ruta){ puesto=null; imagen("fondo",ruta); imagen("mesa",null); }
 function enPuesto(p){ if(p===puesto) return; puesto=p; imagen("fondo",`${TRIB}${p}.webp`); imagen("mesa",PUESTOS[p].mesa?`${TRIB}mesa-${p}.webp`:null); }
-/* Barrido rápido de cámara (cuando alguien interrumpe). El resto de los cambios son corte directo. */
-function barre(a,fin){
-  const de=PUESTOS[puesto]?.x, x=PUESTOS[a].x;
-  if(de===undefined||x===undefined||de===x){ enPuesto(a); fin(); return; }
-  barriendo=true; actor.quien=actor.gesto=actor.g=null; ctx.clearRect(0,0,ANCHO,ALTO); $("cuadro").classList.remove("ve");
-  const b=$("barrido"), pos=v=>`translateX(${-v/4800*100}%)`; b.style.display="block";
-  b.animate([{transform:pos(de)},{transform:pos(x)}],{duration:BARRIDO_MS*(Math.abs(x-de)>2000?1.5:1),easing:"cubic-bezier(.3,0,.3,1)",fill:"forwards"})
-    .onfinish=()=>{ enPuesto(a); b.style.display="none"; barriendo=false; fin(); };
+/* Barrido de cámara (cuando alguien interrumpe): la escena sale con su personaje, la sala pasa borrosa y entra la otra
+   escena con el suyo ya en pose. Parte y llega suave; lo borroso depende de la velocidad. El resto de los cambios es corte. */
+function barre(a,llega,fin){
+  const de=puesto, x0=PUESTOS[de]?.x, x1=PUESTOS[a].x;
+  if(x0===undefined||x1===undefined||a===de||!hoja(llega.quien).naturalWidth){ enPuesto(a); fin(); return; }
+  const ahora=performance.now(), f=actor.quien&&cuadroActual(ahora);
+  const gente={[a]:llega}; if(f) gente[de]={quien:actor.quien,g:actor.g,f};
+  barrido={desde:ahora,x0,x1,gente,fin,ms:BARRIDO*(Math.abs(x1-x0)>4000?1.3:1)};
+  pintaBarrido(ahora); $("barrido").style.display="block"; $("cuadro").classList.remove("ve");
+  actor.quien=actor.gesto=actor.g=null; actor.fase="nada"; ctx.clearRect(0,0,ANCHO,ALTO); enPuesto(a);
+}
+const bctx=$("barrido").getContext("2d");
+const mctx=document.createElement("canvas").getContext("2d"); mctx.canvas.width=ANCHO/2; mctx.canvas.height=ALTO/2;
+function movido(ancho,pinta){                // foto movida: promedio de varias copias repartidas a lo ancho
+  if(ancho<12){ pinta(bctx,0); return; }
+  const n=Math.min(16,Math.ceil(ancho/12));
+  mctx.setTransform(1,0,0,1,0,0); mctx.clearRect(0,0,ANCHO/2,ALTO/2); mctx.setTransform(.5,0,0,.5,0,0);
+  mctx.globalCompositeOperation="lighter"; mctx.globalAlpha=1/n;
+  for(let i=0;i<n;i++) pinta(mctx,((i+.5)/n-.5)*ancho);
+  mctx.globalCompositeOperation="source-over"; bctx.drawImage(mctx.canvas,0,0,ANCHO,ALTO);
+}
+function pintaBarrido(ahora){                // devuelve true al llegar
+  const b=barrido, t=Math.min(1,(ahora-b.desde)/b.ms);
+  if(t>=1){ barrido=null; b.fin(); $("barrido").style.display="none"; return true; }
+  const cam=Math.round(b.x0+(b.x1-b.x0)*(1-Math.cos(Math.PI*t))/2), borroso=Math.min(1,Math.max(0,(Math.sin(Math.PI*t)-.2)/.45));
+  const estela=Math.min(260,Math.abs(b.x1-b.x0)*Math.PI/2*Math.sin(Math.PI*t)*TICK/b.ms);   // cuánto avanza la cámara en un cuadro
+  const cerca=Object.keys(PUESTOS).filter(n=>PUESTOS[n].x!==undefined&&Math.abs(PUESTOS[n].x-cam)<ANCHO+estela).map(n=>({n,mesa:PUESTOS[n].mesa,dx:PUESTOS[n].x-cam,g:b.gente[n]}));
+  if(borroso<1){
+    bctx.drawImage(img(TRIB+"panorama.webp"),ANCHO-cam,0);
+    for(const q of cerca) if(q.mesa) bctx.drawImage(img(`${TRIB}${q.n}.webp`),q.dx,0);
+  }
+  if(borroso>0){ bctx.globalAlpha=borroso; bctx.drawImage(img(TRIB+"barrido.webp"),cam/8,0,ANCHO/8,ALTO,0,0,ANCHO,ALTO); bctx.globalAlpha=1; }
+  for(const q of cerca){                      // la gente y las mesas, movidas igual que el fondo
+    if(q.g) movido(estela,(c,m)=>pintaActor(c,q.g.quien,q.g.g,q.g.f,q.n,q.dx+m));
+    if(q.mesa) movido(estela,(c,m)=>c.drawImage(img(`${TRIB}mesa-${q.n}.webp`),q.dx+m,0));
+  }
+  return false;
 }
 
 /* ---------- Sonido: los mismos archivos del juego (assets/sonidos, assets/musica) ---------- */
@@ -162,7 +194,7 @@ function escribeHasta(ahora){              // lo llama cada cuadro de pantalla: 
 }
 function terminaTexto(){ $("texto").textContent=tx.texto; tx=null; habla(false); $("sigue").classList.add("ve"); }
 function avanza(){
-  if(barriendo) return;
+  if(barrido) return;
   if(actor.fase==="entrada"&&actor.alEntrar){ terminaEntrada(performance.now()); return; }   // saltar el movimiento
   if(tx){ terminaTexto(); return; }
   const f=alSeguir; alSeguir=null; f&&f();
@@ -178,12 +210,16 @@ function corre(){
   const golpe=p.sfx?()=>sfx(p.sfx):null, ch=CASO.personajes[p.quien];
   const sigue=()=>dice(p,ch,golpe), a=p.puesto||(puesto||p.lugar==="tribunal"?ch?.puesto:null);
   if(p.fondo!==undefined){ enFondo(p.fondo); sigue(); }
-  else if(a&&p.barrido) barre(a,sigue);
+  else if(a&&p.barrido&&ch){
+    const g=PERSONAJES_HD[ch.hoja].gestos[gestoDe(p,ch)];
+    barre(a,{quien:ch.hoja,g,f:g.entrada?.[0]||g.base},sigue);
+  }
   else { if(a) enPuesto(a); sigue(); }
 }
+const gestoDe=(p,ch)=>p.gesto||(actor.quien===ch.hoja?actor.gesto:ch.gesto)||"normal";
 function dice(p,ch,golpe){
   if(ch){
-    const gesto=p.gesto||(actor.quien===ch.hoja?actor.gesto:ch.gesto)||"normal";
+    const gesto=gestoDe(p,ch);
     $("cuadro").classList.remove("ve");    // mientras se mueve no hay cuadro, como en la DS
     ponGesto(ch.hoja,gesto,()=>escribe(ch.nombre,p.texto,!!ch.fem,corre),golpe);
   } else { golpe?.(); escribe(p.nombre||"",p.texto,false,corre); }
@@ -193,8 +229,8 @@ function empieza(caso){ audio(); CASO=caso; pc=0; $("portada").style.display="no
 function precarga(caso,avance){
   const ims=[...new Set(Object.values(caso.personajes).map(ch=>ch.hoja))].map(hoja);
   const fondos=caso.guion.map(p=>p.fondo).filter(Boolean);
-  if(caso.guion.some(p=>p.lugar==="tribunal")) for(const [n,q] of Object.entries(PUESTOS)) fondos.push(TRIB+n+".webp",...(q.mesa?[`${TRIB}mesa-${n}.webp`]:[]),TRIB+"panorama.webp");
-  for(const f of new Set(fondos)){ const im=new Image(); im.src=f; ims.push(im); }
+  if(caso.guion.some(p=>p.lugar==="tribunal")) for(const [n,q] of Object.entries(PUESTOS)) fondos.push(TRIB+n+".webp",...(q.mesa?[`${TRIB}mesa-${n}.webp`]:[]),TRIB+"panorama.webp",TRIB+"barrido.webp");
+  for(const f of new Set(fondos))ims.push(img(f));
   let listas=0; const una=()=>avance(++listas,ims.length);
   return Promise.all(ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(una)));
 }
