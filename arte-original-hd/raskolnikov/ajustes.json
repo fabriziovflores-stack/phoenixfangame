@@ -1,0 +1,14 @@
+{
+ "reposo":       {"reposo": 0, "parpadeo": [1], "habla": [5, 4]},
+ "habla":        {"reposo": 3, "parpadeo": [], "habla": [5, 4]},
+ "ironia":       {"reposo": 0, "parpadeo": [1], "habla": [2]},
+ "alegato":      {"entrada_completa": true, "parpadeo": [1], "habla": [5, 4]},
+ "recuperacion": {"parpadeo": [1], "habla": [5, 4]},
+ "argumento":    {"reposo": 12, "parpadeo": [13], "habla": [14]},
+ "acusacion":    {"reposo": 35, "parpadeo": [], "habla": [33, 34]},
+ "lectura":      {"reposo": 28, "parpadeo": [37], "habla": [29]},
+ "golpe":        {"habla": [26]},
+ "contraataque": {"habla": [26]},
+ "risa":         {"bucle": true},
+ "soberbia":     {"bucle": true}
+}

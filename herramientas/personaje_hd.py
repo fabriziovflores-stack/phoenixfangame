@@ -23,30 +23,68 @@ def tipo(i, base):
     top = cuadro(base).getbbox()[1]
     boca = m.crop((0, top + CARA, 512, 384)).getbbox()  # de la boca hacia abajo
     return "habla" if boca else "parpadeo"
-gestos = {}
+# Ajustes a mano por gesto (opcional): <carpeta>/../ajustes.json o AJUSTES=ruta
+#   {"gesto": {"bucle": true}}  = estando quieto repite el clip completo (risa, soberbia...)
+#   {"gesto": {"reposo": id}}   = pose donde se queda
+#   {"gesto": {"habla": [ids], "parpadeo": [ids]}} = bocas y parpadeos de esa pose, a mano
+#   {"gesto": {"entrada_completa": true}} = al ponerse, se ve el clip entero y queda en su último cuadro
+AJ = {}
+for ruta in [os.environ.get("AJUSTES", ""), SRC + "/../ajustes.json"]:
+    if ruta and os.path.exists(ruta): AJ = json.load(open(ruta)); break
+clips = {}
 for cf in sorted(glob.glob(SRC + "/clips/*.json")):
-    g = os.path.basename(cf)[:-5].lower(); seq = [(f.get("id", int(os.path.basename(f.get("archivo", "0"))[:-4] or 0)), f["ticks"]) for f in json.load(open(cf))["frames"]]
-    tot = {}
-    for i, t in seq: tot[i] = tot.get(i, 0) + t
-    base = max(tot, key=tot.get)                        # el cuadro donde más rato se queda = su pose de reposo
-    k = next(n for n, (i, _) in enumerate(seq) if i == base)
-    entrada = [[i, round(t * MS)] for i, t in seq[:k]]
-    resto = seq[k:]
-    tipos = {i: tipo(i, base) for i, _ in resto}
-    quieto = [[i, round(t * MS)] for i, t in resto if tipos[i] in ("quieto", "parpadeo")]
-    habla = [[i, round(t * MS)] for i, t in resto if tipos[i] in ("quieto", "habla")]
-    # una vez en reposo, cortar lo que viene después de un nuevo movimiento (el clip de muestra vuelve al inicio)
-    if any(tipos[i] == "accion" for i, _ in resto):
-        corte = next(n for n, (i, _) in enumerate(resto) if tipos[i] == "accion")
-        tramo = resto[:corte]
-        quieto = [[i, round(t * MS)] for i, t in tramo if tipos[i] in ("quieto", "parpadeo")] or [[base, 1000]]
-        hab = [[i, round(t * MS)] for i, t in resto if tipos[i] == "habla"]
-        habla = [x for p in hab for x in ([base, 90], p)] if hab else []
-    if not any(tipos.get(i) == "habla" for i, _ in habla): habla = []
+    g = os.path.basename(cf)[:-5].lower()
+    clips[g] = [(f.get("id", int(os.path.basename(f.get("archivo", "0"))[:-4] or 0)), f["ticks"]) for f in json.load(open(cf))["frames"]]
+# 1) caras: para cada pose, qué cuadros son solo parpadeo o solo boca (se juntan de todos los clips)
+caras = {}
+for seq in clips.values():
+    for n in range(1, len(seq)):
+        a, b = seq[n - 1][0], seq[n][0]
+        for p, v in ((a, b), (b, a)):
+            if p != v:
+                t = tipo(v, p)
+                if t in ("parpadeo", "habla"): caras.setdefault(p, {"parpadeo": [], "habla": []})[t].append(v)
+def variantes(p, t):   # también las caras de las caras (0 -> 48 -> 1), clasificadas contra la pose p
+    vistos, cola, out = {p}, [p], []
+    while cola:
+        q = cola.pop(0)
+        for v in caras.get(q, {}).get("parpadeo", []) + caras.get(q, {}).get("habla", []):
+            if v not in vistos:
+                vistos.add(v); cola.append(v)
+                if tipo(v, p) == t: out.append(v)
+    return out
+def cuerpo(seq):   # la secuencia sin los cambios de cara: solo los movimientos del cuerpo
+    out = []
+    for i, t in seq:
+        if out and (i == out[-1][0] or i in variantes(out[-1][0], "parpadeo") + variantes(out[-1][0], "habla")):
+            out[-1][1] += t
+        else: out.append([i, t])
+    return out
+gestos = {}
+for g, seq in clips.items():
+    aj = AJ.get(g, {}); cu = cuerpo(seq)
+    if aj.get("entrada_completa"): base = seq[-1][0]
+    elif aj.get("reposo") is not None: base = aj["reposo"]
+    elif len(cu) > 1 and cu[0][0] == cu[-1][0]:            # el clip vuelve al inicio: es una muestra en bucle
+        tot = {}
+        for i, t in seq: tot[i] = tot.get(i, 0) + t
+        base = max(tot, key=tot.get)
+    else: base = seq[-1][0]                                # el clip termina en otra pose: ahí se queda
+    if aj.get("entrada_completa"): entrada = [[i, round(t * MS)] for i, t in seq[:-1]]
+    else:
+        grupo = lambda i: i == base or base in variantes(i, "parpadeo") + variantes(i, "habla")
+        k = next((n for n, (i, _) in enumerate(cu) if grupo(i)), len(cu) - 1)
+        entrada = [[i, round(t * MS)] for i, t in cu[:k]]
+    if aj.get("bucle"):
+        quieto = [[i, round(t * MS)] for i, t in seq]
+    else:
+        pb = aj.get("parpadeo", variantes(base, "parpadeo"))
+        quieto = [[base, 2500]] + ([[pb[0], 70], [pb[-1], 90], [pb[0], 70]] if pb else [])
+    habla = aj.get("habla", variantes(base, "habla"))   # bocas: avanzan una por cada letra que suena
     gestos[g] = {"base": base, "entrada": entrada, "quieto": quieto, "habla": habla}
-    print(f"{g:14} reposo {base:3}  entrada {[i for i,_ in entrada]}  parpadeo {sorted({i for i,_ in quieto if i!=base})}  habla {sorted({i for i,_ in habla if i!=base})}")
+    print(f"{g:14} reposo {base:3}  entrada {[i for i,_ in entrada]}  parpadeo {aj.get('parpadeo', variantes(base,'parpadeo'))}  habla {habla}{'  (bucle)' if aj.get('bucle') else ''}")
 # hoja con todos los cuadros usados, recortados a lo que se ve
-usados = sorted({i for g in gestos.values() for k in ("entrada", "quieto", "habla") for i, _ in g[k]} | {g["base"] for g in gestos.values()})
+usados = sorted({i for g in gestos.values() for k in ("entrada", "quieto") for i, _ in g[k]} | {i for g in gestos.values() for i in g["habla"]} | {g["base"] for g in gestos.values()})
 W = 4096; x = y = fila = 0; rect = {}
 for i in usados:
     b = cuadro(i).getbbox(); w, h = b[2] - b[0], b[3] - b[1]

@@ -1,8 +1,8 @@
 /* Demo: muestra los 18 gestos de Justo. Los casos de verdad los escribe el dueño. */
 CASOS_HD.demo={
   titulo:"Demo de Justo",
-  personajes:{ justo:{nombre:"Justo", hoja:"justo", voz:520, gesto:"normal"},
-    rask:{nombre:"Raskolnikov", hoja:"raskolnikov", voz:430, gesto:"reposo"} },
+  personajes:{ justo:{nombre:"Justo", hoja:"justo", voz:820, gesto:"normal"},
+    rask:{nombre:"Raskolnikov", hoja:"raskolnikov", voz:820, gesto:"reposo"} },
   guion:[
     {quien:"justo", gesto:"normal",        texto:"Hola. Soy Justo, y este es el motor nuevo en pantalla ancha.", musica:"lobby"},
     {quien:"justo", gesto:"normal",        texto:"Cuando hablo se me mueve la boca; cuando callo, parpadeo de vez en cuando."},

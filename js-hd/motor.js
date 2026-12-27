@@ -6,17 +6,19 @@ const ANCHO=1920, ALTO=1080, LETRA_MS=30;
 /* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
 function hoja(quien){
-  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=3`; HOJAS[quien]=im; }
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=4`; HOJAS[quien]=im; }
   return HOJAS[quien];
 }
 const sec=l=>l.map(([i,ms])=>({i,ms}));
-const actor={quien:null,gesto:null,g:null,fase:"quieto",desde:0,hablando:false};
+const actor={quien:null,gesto:null,g:null,fase:"quieto",desde:0,hablando:false,boca:-1};
+/* Bocas como en la DS: cada letra que suena avanza la boca un paso (abre, más abierta, vuelve, cierra) */
+function patronBoca(h,base){ return !h.length?[]:h.length===1?[h[0],base]:[...h,...h.slice(0,-1).reverse(),base]; }
 function ponGesto(quien,gesto){
   if(actor.quien===quien&&actor.gesto===gesto) return;
   const g=PERSONAJES_HD[quien]?.gestos[gesto]; if(!g){ console.warn("Gesto no existe:",quien,gesto); return; }
   hoja(quien);
-  Object.assign(actor,{quien,gesto,desde:performance.now(),
-    g:{entrada:sec(g.entrada), quieto:g.quieto.length>1?sec(g.quieto):[{i:g.base,ms:1e9}], habla:sec(g.habla)}});
+  Object.assign(actor,{quien,gesto,desde:performance.now(),boca:-1,
+    g:{base:g.base,entrada:sec(g.entrada),quieto:sec(g.quieto),boca:patronBoca(g.habla,g.base)}});
   actor.fase=actor.g.entrada.length?"entrada":"quieto";
 }
 function cuadroActual(ahora){
@@ -26,10 +28,11 @@ function cuadroActual(ahora){
     for(const f of s.entrada){ if(t<f.ms) return f.i; t-=f.ms; }
     actor.fase="quieto"; actor.desde=ahora;
   }
-  const lista=(actor.hablando&&s.habla.length)?s.habla:s.quieto;
-  const total=lista.reduce((n,f)=>n+f.ms,0); let t=(ahora-actor.desde)%total;
-  for(const f of lista){ if(t<f.ms) return f.i; t-=f.ms; }
-  return lista[0].i;
+  if(actor.hablando&&s.boca.length&&actor.boca>=0) return s.boca[actor.boca%s.boca.length];
+  if(actor.hablando&&s.boca.length) return s.base;
+  const total=s.quieto.reduce((n,f)=>n+f.ms,0); let t=(ahora-actor.desde)%total;
+  for(const f of s.quieto){ if(t<f.ms) return f.i; t-=f.ms; }
+  return s.quieto[0].i;
 }
 const lienzo=$("personaje"), ctx=lienzo.getContext("2d");
 ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
@@ -59,7 +62,10 @@ function suena(ruta,vol=1,vel=1){
   carga(ruta).then(b=>{ if(!b)return; const s=AC.createBufferSource(),g=AC.createGain(); s.buffer=b; s.playbackRate.value=vel; g.gain.value=vol; s.connect(g).connect(AC.destination); s.start(); });
 }
 /* voz: número = tono (520 = normal); fem:true usa la voz femenina */
-function blip(voz=520,fem=false){ suena(fem?"assets/sonidos/blip_f.wav":"assets/sonidos/blip.mp3",.6,voz/520); }
+function blip(voz=820,fem=false){
+  if(fem) return suena("assets/sonidos/blip_f.wav",.55,1);
+  suena("assets/sonidos/blip.mp3",.55,Math.min(1.16,Math.max(1,1.08*(1+(voz-820)/820*.08))));   // casi igual para todos los hombres, como en el juego DS
+}
 function sfx(nombre){ suena(`assets/sonidos/${nombre}${nombre==="objecion"||nombre==="testimonio"?".wav":".mp3"}`); }
 /* Música: dos reproductores para pasar de una canción a otra con fundido */
 const MUS=[new Audio(),new Audio()]; let musAct=0, musNombre=null;
@@ -80,11 +86,12 @@ function escribe(nombre,texto,voz,fin){
   $("nombre").textContent=nombre||""; $("nombre").style.visibility=nombre?"visible":"hidden";
   const t=$("texto"); t.textContent=""; t.classList.toggle("pensamiento",texto.startsWith("("));
   $("sigue").classList.remove("ve"); $("cuadro").classList.add("ve");
-  let i=0; actor.hablando=!texto.startsWith("("); actor.desde=performance.now(); alTerminar=fin;
+  let i=0; actor.hablando=!texto.startsWith("("); actor.boca=-1; alTerminar=fin;
   const paso=()=>{
     if(i>=texto.length){ termina(); return; }
     const ch=texto[i++]; t.textContent=texto.slice(0,i);
-    if(/\S/.test(ch)&&i%2) blip(voz,escribe.fem);
+    if(/\S/.test(ch)&&i%2){ blip(voz,escribe.fem); actor.boca++; }   // la boca se mueve con cada blip
+    if(/[,.!?…;:]/.test(ch)) actor.boca=-1;                            // en las pausas, boca cerrada
     const pausa=ch===","?120:/[.!?…]/.test(ch)?220:LETRA_MS;
     escribiendo=setTimeout(paso,pausa);
   };
