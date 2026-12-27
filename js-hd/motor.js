@@ -42,11 +42,12 @@ function cuadroActual(ahora){
 }
 const lienzo=$("personaje"), ctx=lienzo.getContext("2d");
 function dibuja(ahora){
-  ctx.clearRect(0,0,ANCHO,ALTO);
   const f=actor.quien&&cuadroActual(ahora);
-  if(f){
+  if(!f) ctx.clearRect(0,0,ANCHO,ALTO);
+  else{
     const info=actor.info, im=hoja(actor.quien,actor.gesto);
-    if(im.complete&&im.naturalWidth){
+    if(im.complete&&im.naturalWidth){      // si la hoja aún no llega, queda el cuadro anterior (nunca en blanco)
+      ctx.clearRect(0,0,ANCHO,ALTO);
       const sx=(f.i%info.cols)*info.w, sy=Math.floor(f.i/info.cols)*info.h;
       ctx.drawImage(im,sx,sy,info.w,info.h,info.x+(ANCHO-1440)/2,info.y,info.w,info.h);
     }
@@ -120,4 +121,11 @@ function corre(){
   } else escribe(p.nombre||"",p.texto,500,corre);
 }
 function empieza(caso){ audio(); CASO=caso; pc=0; $("portada").style.display="none"; corre(); }
-$("empezar").addEventListener("click",e=>{ e.stopPropagation(); empieza(CASOS_HD.demo); });
+/* Precarga: todas las hojas de los personajes del caso se bajan antes de empezar, para que nada aparezca tarde */
+function precarga(caso,avance){
+  const ims=[]; Object.values(caso.personajes).forEach(ch=>Object.keys(PERSONAJES_HD[ch.hoja]||{}).forEach(g=>ims.push(hoja(ch.hoja,g))));
+  let listas=0; const una=()=>avance(++listas,ims.length);
+  return Promise.all(ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(una)));
+}
+$("empezar").addEventListener("click",e=>{ e.stopPropagation(); const b=$("empezar"); b.disabled=true;
+  precarga(CASOS_HD.demo,(n,t)=>b.textContent=`Cargando ${Math.round(n*100/t)} %`).then(()=>empieza(CASOS_HD.demo)); });
