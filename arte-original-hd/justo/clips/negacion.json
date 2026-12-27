@@ -1,0 +1,75 @@
+{
+  "title": "Negación",
+  "offset": [
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "id": 84,
+      "dx": 0,
+      "ticks": 32,
+      "archivo": "frames/084.png"
+    },
+    {
+      "id": 24,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/024.png"
+    },
+    {
+      "id": 25,
+      "dx": 0,
+      "ticks": 9,
+      "archivo": "frames/025.png"
+    },
+    {
+      "id": 24,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/024.png"
+    },
+    {
+      "id": 98,
+      "dx": 0,
+      "ticks": 3,
+      "archivo": "frames/098.png"
+    },
+    {
+      "id": 83,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/083.png"
+    },
+    {
+      "id": 98,
+      "dx": 0,
+      "ticks": 3,
+      "archivo": "frames/098.png"
+    },
+    {
+      "id": 24,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/024.png"
+    },
+    {
+      "id": 25,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/025.png"
+    },
+    {
+      "id": 24,
+      "dx": 0,
+      "ticks": 10,
+      "archivo": "frames/024.png"
+    },
+    {
+      "id": 84,
+      "dx": 0,
+      "ticks": 47,
+      "archivo": "frames/084.png"
+    }
+  ]
+}

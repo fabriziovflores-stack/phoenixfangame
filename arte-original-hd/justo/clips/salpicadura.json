@@ -1,0 +1,111 @@
+{
+  "title": "Salpicadura",
+  "offset": [
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "id": 16,
+      "dx": 0,
+      "ticks": 50,
+      "archivo": "frames/016.png"
+    },
+    {
+      "id": 17,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/017.png"
+    },
+    {
+      "id": 68,
+      "dx": 0,
+      "ticks": 2,
+      "archivo": "frames/068.png"
+    },
+    {
+      "id": 69,
+      "dx": 0,
+      "ticks": 3,
+      "archivo": "frames/069.png"
+    },
+    {
+      "id": 70,
+      "dx": 0,
+      "ticks": 2,
+      "archivo": "frames/070.png"
+    },
+    {
+      "id": 71,
+      "dx": 0,
+      "ticks": 2,
+      "archivo": "frames/071.png"
+    },
+    {
+      "id": 72,
+      "dx": 0,
+      "ticks": 2,
+      "archivo": "frames/072.png"
+    },
+    {
+      "id": 73,
+      "dx": 0,
+      "ticks": 2,
+      "archivo": "frames/073.png"
+    },
+    {
+      "id": 74,
+      "dx": 0,
+      "ticks": 1,
+      "archivo": "frames/074.png"
+    },
+    {
+      "id": 75,
+      "dx": 0,
+      "ticks": 2,
+      "archivo": "frames/075.png"
+    },
+    {
+      "id": 76,
+      "dx": 0,
+      "ticks": 2,
+      "archivo": "frames/076.png"
+    },
+    {
+      "id": 77,
+      "dx": 0,
+      "ticks": 2,
+      "archivo": "frames/077.png"
+    },
+    {
+      "id": 78,
+      "dx": 0,
+      "ticks": 2,
+      "archivo": "frames/078.png"
+    },
+    {
+      "id": 79,
+      "dx": 0,
+      "ticks": 1,
+      "archivo": "frames/079.png"
+    },
+    {
+      "id": 80,
+      "dx": 0,
+      "ticks": 2,
+      "archivo": "frames/080.png"
+    },
+    {
+      "id": 67,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/067.png"
+    },
+    {
+      "id": 100,
+      "dx": 0,
+      "ticks": 94,
+      "archivo": "frames/100.png"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "title": "Impacto y retroceso",
+  "offset": [
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "id": 58,
+      "dx": 0,
+      "ticks": 43,
+      "archivo": "frames/058.png"
+    },
+    {
+      "id": 28,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/028.png"
+    },
+    {
+      "id": 102,
+      "dx": 0,
+      "ticks": 3,
+      "archivo": "frames/102.png"
+    },
+    {
+      "id": 29,
+      "dx": -3,
+      "ticks": 3,
+      "archivo": "frames/029.png"
+    },
+    {
+      "id": 29,
+      "dx": -7,
+      "ticks": 4,
+      "archivo": "frames/029.png"
+    },
+    {
+      "id": 29,
+      "dx": -5,
+      "ticks": 6,
+      "archivo": "frames/029.png"
+    },
+    {
+      "id": 29,
+      "dx": -3,
+      "ticks": 16,
+      "archivo": "frames/029.png"
+    },
+    {
+      "id": 29,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/029.png"
+    },
+    {
+      "id": 30,
+      "dx": -4,
+      "ticks": 4,
+      "archivo": "frames/030.png"
+    },
+    {
+      "id": 30,
+      "dx": -2,
+      "ticks": 7,
+      "archivo": "frames/030.png"
+    },
+    {
+      "id": 30,
+      "dx": 0,
+      "ticks": 34,
+      "archivo": "frames/030.png"
+    },
+    {
+      "id": 103,
+      "dx": 0,
+      "ticks": 64,
+      "archivo": "frames/103.png"
+    }
+  ]
+}

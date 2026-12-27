@@ -1,0 +1,63 @@
+{
+  "title": "Firmeza",
+  "offset": [
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "id": 10,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/010.png"
+    },
+    {
+      "id": 11,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/011.png"
+    },
+    {
+      "id": 10,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/010.png"
+    },
+    {
+      "id": 11,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/011.png"
+    },
+    {
+      "id": 10,
+      "dx": 0,
+      "ticks": 18,
+      "archivo": "frames/010.png"
+    },
+    {
+      "id": 11,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/011.png"
+    },
+    {
+      "id": 10,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/010.png"
+    },
+    {
+      "id": 11,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/011.png"
+    },
+    {
+      "id": 10,
+      "dx": 0,
+      "ticks": 275,
+      "archivo": "frames/010.png"
+    }
+  ]
+}

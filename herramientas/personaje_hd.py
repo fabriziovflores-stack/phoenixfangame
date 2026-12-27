@@ -1,36 +1,56 @@
-"""Personaje HD (Trilogy): una carpeta con un GIF por gesto (1440x1080, fondo transparente)
--> assets-hd/personajes/<quien>/<gesto>.webp (tira de cuadros recortados) + <quien>.js (índice).
-Separa solo cada cuadro en: quieto, parpadeo (cambian los ojos) o habla (cambia la boca).
-Uso: python3 herramientas/personaje_hd.py <carpeta_gifs> <quien>"""
+"""Personaje HD: carpeta con frames/NNN.png (512x384) y clips/<gesto>.json (secuencia en ticks de 60/s)
+-> assets-hd/personajes/<quien>/hoja.webp (todos los cuadros, recortados) + indice.js.
+Cada gesto se reparte en: entrada (movimiento del cuerpo, se ve una vez), quieto (con parpadeo) y habla (bocas).
+Uso: python3 herramientas/personaje_hd.py <carpeta> <quien>"""
 import sys, os, glob, json
 from PIL import Image, ImageChops
 SRC, QUIEN = sys.argv[1], sys.argv[2]
 OUT = f"assets-hd/personajes/{QUIEN}"; os.makedirs(OUT, exist_ok=True)
-indice = {}
-for f in sorted(glob.glob(SRC + "/*.gif")):
-    g = os.path.basename(f)[:-4]; im = Image.open(f)
-    cuadros = []
-    for i in range(im.n_frames):
-        im.seek(i); cuadros.append((im.convert("RGBA"), im.info.get("duration", 100)))
-    caja = None
-    for c, _ in cuadros:
-        b = c.getbbox(); caja = b if not caja else (min(caja[0],b[0]),min(caja[1],b[1]),max(caja[2],b[2]),max(caja[3],b[3]))
-    base = cuadros[0][0]
-    # cabeza: franja de arriba del personaje (los primeros ~40 % de su alto)
-    alto = caja[3] - caja[1]; corte = caja[1] + int(alto * .22)
-    lista = []
-    for i, (c, ms) in enumerate(cuadros):
-        d = ImageChops.difference(c, base).convert("L").point(lambda v: 255 if v > 40 else 0).getbbox()
-        if not d or i == 0: tipo = "quieto"
-        elif d[3] - d[1] > alto * .25 or d[2] - d[0] > 500: tipo = "accion"   # cambia el cuerpo
-        elif (d[1] + d[3]) / 2 < corte: tipo = "parpadeo"
-        else: tipo = "habla"
-        lista.append({"tipo": tipo, "ms": ms})
-    w, h = caja[2] - caja[0], caja[3] - caja[1]
-    cols = max(1, min(len(cuadros), 16000 // w)); filas = -(-len(cuadros) // cols)
-    tira = Image.new("RGBA", (w * cols, h * filas))
-    for i, (c, _) in enumerate(cuadros): tira.paste(c.crop(caja), ((i % cols) * w, (i // cols) * h))
-    tira.save(f"{OUT}/{g}.webp", quality=92, method=6)
-    indice[g] = {"x": caja[0], "y": caja[1], "w": w, "h": h, "cols": cols, "cuadros": lista}
-    print(g, len(cuadros), "cuadros:", " ".join(x["tipo"][0] for x in lista))
-open(f"{OUT}/indice.js", "w").write(f"/* Generado por herramientas/personaje_hd.py */\nPERSONAJES_HD[{json.dumps(QUIEN)}]=" + json.dumps(indice, separators=(",", ":")) + ";\n")
+for f in glob.glob(OUT + "/*.webp"): os.remove(f)
+MS = 1000 / 60
+img = {}
+def cuadro(i):
+    if i not in img: img[i] = Image.open(f"{SRC}/frames/{i:03d}.png").convert("RGBA")
+    return img[i]
+def tipo(i, base):
+    if i == base: return "quieto"
+    d = ImageChops.difference(cuadro(i), cuadro(base)).convert("L").point(lambda v: 255 if v > 40 else 0).getbbox()
+    if not d: return "quieto"
+    if d[3] - d[1] > 40 or d[2] - d[0] > 60: return "accion"
+    top = cuadro(base).getbbox()[1]
+    return "parpadeo" if (d[1] + d[3]) / 2 < top + 83 else "habla"
+gestos = {}
+for cf in sorted(glob.glob(SRC + "/clips/*.json")):
+    g = os.path.basename(cf)[:-5]; seq = [(f["id"], f["ticks"]) for f in json.load(open(cf))["frames"]]
+    tot = {}
+    for i, t in seq: tot[i] = tot.get(i, 0) + t
+    base = max(tot, key=tot.get)                        # el cuadro donde más rato se queda = su pose de reposo
+    k = next(n for n, (i, _) in enumerate(seq) if i == base)
+    entrada = [[i, round(t * MS)] for i, t in seq[:k]]
+    resto = seq[k:]
+    tipos = {i: tipo(i, base) for i, _ in resto}
+    quieto = [[i, round(t * MS)] for i, t in resto if tipos[i] in ("quieto", "parpadeo")]
+    habla = [[i, round(t * MS)] for i, t in resto if tipos[i] in ("quieto", "habla")]
+    # una vez en reposo, cortar lo que viene después de un nuevo movimiento (el clip de muestra vuelve al inicio)
+    if any(tipos[i] == "accion" for i, _ in resto):
+        corte = next(n for n, (i, _) in enumerate(resto) if tipos[i] == "accion")
+        tramo = resto[:corte]
+        quieto = [[i, round(t * MS)] for i, t in tramo if tipos[i] in ("quieto", "parpadeo")] or [[base, 1000]]
+        hab = [[i, round(t * MS)] for i, t in resto if tipos[i] == "habla"]
+        habla = [x for p in hab for x in ([base, 90], p)] if hab else []
+    if not any(tipos.get(i) == "habla" for i, _ in habla): habla = []
+    gestos[g] = {"base": base, "entrada": entrada, "quieto": quieto, "habla": habla}
+    print(f"{g:14} reposo {base:3}  entrada {[i for i,_ in entrada]}  parpadeo {sorted({i for i,_ in quieto if i!=base})}  habla {sorted({i for i,_ in habla if i!=base})}")
+# hoja con todos los cuadros usados, recortados a lo que se ve
+usados = sorted({i for g in gestos.values() for k in ("entrada", "quieto", "habla") for i, _ in g[k]} | {g["base"] for g in gestos.values()})
+W = 4096; x = y = fila = 0; rect = {}
+for i in usados:
+    b = cuadro(i).getbbox(); w, h = b[2] - b[0], b[3] - b[1]
+    if x + w > W: x = 0; y += fila + 2; fila = 0
+    rect[i] = [x, y, w, h, b[0], b[1]]; x += w + 2; fila = max(fila, h)
+hoja = Image.new("RGBA", (W, y + fila))
+for i in usados: hoja.paste(cuadro(i).crop(cuadro(i).getbbox()), tuple(rect[i][:2]))
+hoja.save(f"{OUT}/hoja.webp", lossless=True, method=6)
+open(f"{OUT}/indice.js", "w").write("/* Generado por herramientas/personaje_hd.py */\nPERSONAJES_HD[" + json.dumps(QUIEN) + "]="
+    + json.dumps({"lienzo": [512, 384], "cuadros": rect, "gestos": gestos}, separators=(",", ":")) + ";\n")
+print(len(usados), "cuadros, hoja", hoja.size)

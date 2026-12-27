@@ -3,53 +3,45 @@
 const $=id=>document.getElementById(id);
 const ANCHO=1920, ALTO=1080, LETRA_MS=30;
 
-/* ---------- Personajes: hojas de cuadros hechas con herramientas/personaje_hd.py ---------- */
+/* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
-function hoja(quien,gesto){
-  const k=quien+"/"+gesto;
-  if(!HOJAS[k]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/${gesto}.webp`; HOJAS[k]=im; }
-  return HOJAS[k];
+function hoja(quien){
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=2`; HOJAS[quien]=im; }
+  return HOJAS[quien];
 }
-/* Un gesto se reparte en tres secuencias: entrada (se ve una vez al cambiar de gesto, si el cuerpo se mueve),
-   quieto (con parpadeo) y habla (bocas). */
-function secuencias(info){
-  const c=info.cuadros.map((f,i)=>({...f,i}));
-  const hayAccion=c.some(f=>f.tipo==="accion");
-  if(hayAccion) return {entrada:c, quieto:[{...c[c.length-1],ms:1e9}], habla:[]};
-  const quieto=c.filter(f=>f.tipo!=="habla"), habla=c.filter(f=>f.tipo==="habla");
-  if(quieto.length===1) quieto[0]={...quieto[0],ms:1e9};
-  return {entrada:[], quieto, habla:habla.length?[c[0],...habla].map(f=>({...f,ms:Math.min(f.ms,120)})):[]};
-}
-const actor={quien:null,gesto:null,seq:null,fase:"quieto",paso:0,desde:0,hablando:false};
+const sec=l=>l.map(([i,ms])=>({i,ms}));
+const actor={quien:null,gesto:null,g:null,fase:"quieto",desde:0,hablando:false};
 function ponGesto(quien,gesto){
   if(actor.quien===quien&&actor.gesto===gesto) return;
-  const info=PERSONAJES_HD[quien]?.[gesto]; if(!info){ console.warn("Gesto no existe:",quien,gesto); return; }
-  hoja(quien,gesto);
-  Object.assign(actor,{quien,gesto,info,seq:secuencias(info),paso:0,desde:performance.now()});
-  actor.fase=actor.seq.entrada.length?"entrada":"quieto";
+  const g=PERSONAJES_HD[quien]?.gestos[gesto]; if(!g){ console.warn("Gesto no existe:",quien,gesto); return; }
+  hoja(quien);
+  Object.assign(actor,{quien,gesto,desde:performance.now(),
+    g:{entrada:sec(g.entrada), quieto:g.quieto.length>1?sec(g.quieto):[{i:g.base,ms:1e9}], habla:sec(g.habla)}});
+  actor.fase=actor.g.entrada.length?"entrada":"quieto";
 }
 function cuadroActual(ahora){
-  const s=actor.seq; if(!s) return null;
+  const s=actor.g; if(!s) return null;
   if(actor.fase==="entrada"){
     let t=ahora-actor.desde;
-    for(const f of s.entrada){ if(t<f.ms) return f; t-=f.ms; }
+    for(const f of s.entrada){ if(t<f.ms) return f.i; t-=f.ms; }
     actor.fase="quieto"; actor.desde=ahora;
   }
   const lista=(actor.hablando&&s.habla.length)?s.habla:s.quieto;
   const total=lista.reduce((n,f)=>n+f.ms,0); let t=(ahora-actor.desde)%total;
-  for(const f of lista){ if(t<f.ms) return f; t-=f.ms; }
-  return lista[0];
+  for(const f of lista){ if(t<f.ms) return f.i; t-=f.ms; }
+  return lista[0].i;
 }
 const lienzo=$("personaje"), ctx=lienzo.getContext("2d");
+ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
+const ESC=ALTO/384, DX=(ANCHO-512*ESC)/2;   // el dibujo de 512×384 ocupa el alto completo, centrado
 function dibuja(ahora){
-  const f=actor.quien&&cuadroActual(ahora);
-  if(!f) ctx.clearRect(0,0,ANCHO,ALTO);
+  const i=actor.quien!=null?cuadroActual(ahora):null;
+  if(i==null) ctx.clearRect(0,0,ANCHO,ALTO);
   else{
-    const info=actor.info, im=hoja(actor.quien,actor.gesto);
-    if(im.complete&&im.naturalWidth){      // si la hoja aún no llega, queda el cuadro anterior (nunca en blanco)
+    const im=hoja(actor.quien), r=PERSONAJES_HD[actor.quien].cuadros[i];
+    if(im.complete&&im.naturalWidth&&r){   // si la hoja aún no llega, queda el cuadro anterior (nunca en blanco)
       ctx.clearRect(0,0,ANCHO,ALTO);
-      const sx=(f.i%info.cols)*info.w, sy=Math.floor(f.i/info.cols)*info.h;
-      ctx.drawImage(im,sx,sy,info.w,info.h,info.x+(ANCHO-1440)/2,info.y,info.w,info.h);
+      ctx.drawImage(im,r[0],r[1],r[2],r[3],DX+r[4]*ESC,r[5]*ESC,r[2]*ESC,r[3]*ESC);
     }
   }
   requestAnimationFrame(dibuja);
@@ -123,7 +115,7 @@ function corre(){
 function empieza(caso){ audio(); CASO=caso; pc=0; $("portada").style.display="none"; corre(); }
 /* Precarga: todas las hojas de los personajes del caso se bajan antes de empezar, para que nada aparezca tarde */
 function precarga(caso,avance){
-  const ims=[]; Object.values(caso.personajes).forEach(ch=>Object.keys(PERSONAJES_HD[ch.hoja]||{}).forEach(g=>ims.push(hoja(ch.hoja,g))));
+  const ims=[...new Set(Object.values(caso.personajes).map(ch=>ch.hoja))].map(hoja);
   let listas=0; const una=()=>avance(++listas,ims.length);
   return Promise.all(ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(una)));
 }

@@ -1,0 +1,51 @@
+{
+  "title": "Desesperación",
+  "offset": [
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "id": 63,
+      "dx": 0,
+      "ticks": 22,
+      "archivo": "frames/063.png"
+    },
+    {
+      "id": 64,
+      "dx": 0,
+      "ticks": 9,
+      "archivo": "frames/064.png"
+    },
+    {
+      "id": 65,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/065.png"
+    },
+    {
+      "id": 66,
+      "dx": 0,
+      "ticks": 189,
+      "archivo": "frames/066.png"
+    },
+    {
+      "id": 65,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/065.png"
+    },
+    {
+      "id": 64,
+      "dx": 0,
+      "ticks": 11,
+      "archivo": "frames/064.png"
+    },
+    {
+      "id": 63,
+      "dx": 0,
+      "ticks": 12,
+      "archivo": "frames/063.png"
+    }
+  ]
+}

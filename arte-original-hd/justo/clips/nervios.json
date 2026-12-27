@@ -1,0 +1,63 @@
+{
+  "title": "Nervios",
+  "offset": [
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "id": 20,
+      "dx": 0,
+      "ticks": 9,
+      "archivo": "frames/020.png"
+    },
+    {
+      "id": 99,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/099.png"
+    },
+    {
+      "id": 20,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/020.png"
+    },
+    {
+      "id": 21,
+      "dx": 0,
+      "ticks": 21,
+      "archivo": "frames/021.png"
+    },
+    {
+      "id": 20,
+      "dx": 0,
+      "ticks": 23,
+      "archivo": "frames/020.png"
+    },
+    {
+      "id": 61,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/061.png"
+    },
+    {
+      "id": 20,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/020.png"
+    },
+    {
+      "id": 61,
+      "dx": 0,
+      "ticks": 9,
+      "archivo": "frames/061.png"
+    },
+    {
+      "id": 20,
+      "dx": 0,
+      "ticks": 91,
+      "archivo": "frames/020.png"
+    }
+  ]
+}

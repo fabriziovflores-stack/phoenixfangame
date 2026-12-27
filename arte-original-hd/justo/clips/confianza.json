@@ -1,0 +1,123 @@
+{
+  "title": "Confianza",
+  "offset": [
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "id": 49,
+      "dx": 0,
+      "ticks": 23,
+      "archivo": "frames/049.png"
+    },
+    {
+      "id": 9,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/009.png"
+    },
+    {
+      "id": 50,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/050.png"
+    },
+    {
+      "id": 9,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/009.png"
+    },
+    {
+      "id": 49,
+      "dx": 0,
+      "ticks": 3,
+      "archivo": "frames/049.png"
+    },
+    {
+      "id": 9,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/009.png"
+    },
+    {
+      "id": 50,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/050.png"
+    },
+    {
+      "id": 9,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/009.png"
+    },
+    {
+      "id": 49,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/049.png"
+    },
+    {
+      "id": 9,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/009.png"
+    },
+    {
+      "id": 50,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/050.png"
+    },
+    {
+      "id": 9,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/009.png"
+    },
+    {
+      "id": 49,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/049.png"
+    },
+    {
+      "id": 9,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/009.png"
+    },
+    {
+      "id": 50,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/050.png"
+    },
+    {
+      "id": 9,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/009.png"
+    },
+    {
+      "id": 49,
+      "dx": 0,
+      "ticks": 35,
+      "archivo": "frames/049.png"
+    },
+    {
+      "id": 8,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/008.png"
+    },
+    {
+      "id": 49,
+      "dx": 0,
+      "ticks": 69,
+      "archivo": "frames/049.png"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "title": "Primer plano",
+  "offset": [
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "id": 46,
+      "dx": 0,
+      "ticks": 13,
+      "archivo": "frames/046.png"
+    },
+    {
+      "id": 81,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/081.png"
+    },
+    {
+      "id": 82,
+      "dx": 0,
+      "ticks": 9,
+      "archivo": "frames/082.png"
+    },
+    {
+      "id": 52,
+      "dx": 0,
+      "ticks": 12,
+      "archivo": "frames/052.png"
+    },
+    {
+      "id": 51,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/051.png"
+    },
+    {
+      "id": 46,
+      "dx": 0,
+      "ticks": 22,
+      "archivo": "frames/046.png"
+    },
+    {
+      "id": 51,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/051.png"
+    },
+    {
+      "id": 46,
+      "dx": 0,
+      "ticks": 15,
+      "archivo": "frames/046.png"
+    },
+    {
+      "id": 81,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/081.png"
+    },
+    {
+      "id": 82,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/082.png"
+    },
+    {
+      "id": 81,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/081.png"
+    },
+    {
+      "id": 46,
+      "dx": 0,
+      "ticks": 16,
+      "archivo": "frames/046.png"
+    },
+    {
+      "id": 81,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/081.png"
+    },
+    {
+      "id": 82,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/082.png"
+    },
+    {
+      "id": 81,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/081.png"
+    },
+    {
+      "id": 46,
+      "dx": 0,
+      "ticks": 17,
+      "archivo": "frames/046.png"
+    },
+    {
+      "id": 81,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/081.png"
+    },
+    {
+      "id": 82,
+      "dx": 0,
+      "ticks": 9,
+      "archivo": "frames/082.png"
+    },
+    {
+      "id": 81,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/081.png"
+    },
+    {
+      "id": 46,
+      "dx": 0,
+      "ticks": 101,
+      "archivo": "frames/046.png"
+    }
+  ]
+}

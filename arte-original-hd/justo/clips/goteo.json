@@ -1,0 +1,123 @@
+{
+  "title": "Goteo",
+  "offset": [
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "id": 89,
+      "dx": 0,
+      "ticks": 26,
+      "archivo": "frames/089.png"
+    },
+    {
+      "id": 90,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/090.png"
+    },
+    {
+      "id": 91,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/091.png"
+    },
+    {
+      "id": 92,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/092.png"
+    },
+    {
+      "id": 93,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/093.png"
+    },
+    {
+      "id": 94,
+      "dx": 0,
+      "ticks": 3,
+      "archivo": "frames/094.png"
+    },
+    {
+      "id": 89,
+      "dx": 0,
+      "ticks": 54,
+      "archivo": "frames/089.png"
+    },
+    {
+      "id": 90,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/090.png"
+    },
+    {
+      "id": 91,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/091.png"
+    },
+    {
+      "id": 92,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/092.png"
+    },
+    {
+      "id": 93,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/093.png"
+    },
+    {
+      "id": 94,
+      "dx": 0,
+      "ticks": 3,
+      "archivo": "frames/094.png"
+    },
+    {
+      "id": 89,
+      "dx": 0,
+      "ticks": 54,
+      "archivo": "frames/089.png"
+    },
+    {
+      "id": 90,
+      "dx": 0,
+      "ticks": 9,
+      "archivo": "frames/090.png"
+    },
+    {
+      "id": 91,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/091.png"
+    },
+    {
+      "id": 92,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/092.png"
+    },
+    {
+      "id": 93,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/093.png"
+    },
+    {
+      "id": 94,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/094.png"
+    },
+    {
+      "id": 89,
+      "dx": 0,
+      "ticks": 83,
+      "archivo": "frames/089.png"
+    }
+  ]
+}

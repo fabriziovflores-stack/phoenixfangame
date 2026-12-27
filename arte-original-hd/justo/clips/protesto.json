@@ -1,0 +1,147 @@
+{
+  "title": "¡Protesto!",
+  "offset": [
+    128,
+    2
+  ],
+  "frames": [
+    {
+      "id": 40,
+      "dx": 0,
+      "ticks": 10,
+      "archivo": "frames/040.png"
+    },
+    {
+      "id": 41,
+      "dx": -5,
+      "ticks": 6,
+      "archivo": "frames/041.png"
+    },
+    {
+      "id": 42,
+      "dx": -2,
+      "ticks": 3,
+      "archivo": "frames/042.png"
+    },
+    {
+      "id": 101,
+      "dx": 2,
+      "ticks": 2,
+      "archivo": "frames/101.png"
+    },
+    {
+      "id": 43,
+      "dx": 6,
+      "ticks": 4,
+      "archivo": "frames/043.png"
+    },
+    {
+      "id": 43,
+      "dx": 0,
+      "ticks": 12,
+      "archivo": "frames/043.png"
+    },
+    {
+      "id": 45,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/045.png"
+    },
+    {
+      "id": 44,
+      "dx": 0,
+      "ticks": 27,
+      "archivo": "frames/044.png"
+    },
+    {
+      "id": 45,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/045.png"
+    },
+    {
+      "id": 43,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/043.png"
+    },
+    {
+      "id": 45,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/045.png"
+    },
+    {
+      "id": 44,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/044.png"
+    },
+    {
+      "id": 45,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/045.png"
+    },
+    {
+      "id": 44,
+      "dx": 0,
+      "ticks": 18,
+      "archivo": "frames/044.png"
+    },
+    {
+      "id": 45,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/045.png"
+    },
+    {
+      "id": 43,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/043.png"
+    },
+    {
+      "id": 45,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/045.png"
+    },
+    {
+      "id": 44,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/044.png"
+    },
+    {
+      "id": 45,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/045.png"
+    },
+    {
+      "id": 44,
+      "dx": 0,
+      "ticks": 100,
+      "archivo": "frames/044.png"
+    },
+    {
+      "id": 42,
+      "dx": 0,
+      "ticks": 3,
+      "archivo": "frames/042.png"
+    },
+    {
+      "id": 41,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/041.png"
+    },
+    {
+      "id": 40,
+      "dx": 0,
+      "ticks": 14,
+      "archivo": "frames/040.png"
+    }
+  ]
+}

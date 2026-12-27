@@ -1,0 +1,39 @@
+{
+  "title": "Inclinación",
+  "offset": [
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "id": 27,
+      "dx": 0,
+      "ticks": 47,
+      "archivo": "frames/027.png"
+    },
+    {
+      "id": 24,
+      "dx": 0,
+      "ticks": 12,
+      "archivo": "frames/024.png"
+    },
+    {
+      "id": 26,
+      "dx": 0,
+      "ticks": 117,
+      "archivo": "frames/026.png"
+    },
+    {
+      "id": 24,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/024.png"
+    },
+    {
+      "id": 27,
+      "dx": 0,
+      "ticks": 20,
+      "archivo": "frames/027.png"
+    }
+  ]
+}

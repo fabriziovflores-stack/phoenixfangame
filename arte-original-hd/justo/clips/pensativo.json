@@ -1,0 +1,87 @@
+{
+  "title": "Pensativo",
+  "offset": [
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "id": 4,
+      "dx": 0,
+      "ticks": 12,
+      "archivo": "frames/004.png"
+    },
+    {
+      "id": 5,
+      "dx": 0,
+      "ticks": 31,
+      "archivo": "frames/005.png"
+    },
+    {
+      "id": 7,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/007.png"
+    },
+    {
+      "id": 5,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/005.png"
+    },
+    {
+      "id": 7,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/007.png"
+    },
+    {
+      "id": 5,
+      "dx": 0,
+      "ticks": 21,
+      "archivo": "frames/005.png"
+    },
+    {
+      "id": 7,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/007.png"
+    },
+    {
+      "id": 5,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/005.png"
+    },
+    {
+      "id": 7,
+      "dx": 0,
+      "ticks": 9,
+      "archivo": "frames/007.png"
+    },
+    {
+      "id": 5,
+      "dx": 0,
+      "ticks": 38,
+      "archivo": "frames/005.png"
+    },
+    {
+      "id": 6,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/006.png"
+    },
+    {
+      "id": 5,
+      "dx": 0,
+      "ticks": 63,
+      "archivo": "frames/005.png"
+    },
+    {
+      "id": 4,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/004.png"
+    }
+  ]
+}

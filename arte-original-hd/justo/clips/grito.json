@@ -1,0 +1,123 @@
+{
+  "title": "Grito",
+  "offset": [
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "id": 59,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/059.png"
+    },
+    {
+      "id": 86,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/086.png"
+    },
+    {
+      "id": 95,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/095.png"
+    },
+    {
+      "id": 87,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/087.png"
+    },
+    {
+      "id": 31,
+      "dx": 0,
+      "ticks": 10,
+      "archivo": "frames/031.png"
+    },
+    {
+      "id": 86,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/086.png"
+    },
+    {
+      "id": 59,
+      "dx": 0,
+      "ticks": 26,
+      "archivo": "frames/059.png"
+    },
+    {
+      "id": 86,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/086.png"
+    },
+    {
+      "id": 31,
+      "dx": 0,
+      "ticks": 10,
+      "archivo": "frames/031.png"
+    },
+    {
+      "id": 86,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/086.png"
+    },
+    {
+      "id": 59,
+      "dx": 0,
+      "ticks": 99,
+      "archivo": "frames/059.png"
+    },
+    {
+      "id": 86,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/086.png"
+    },
+    {
+      "id": 31,
+      "dx": 0,
+      "ticks": 10,
+      "archivo": "frames/031.png"
+    },
+    {
+      "id": 86,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/086.png"
+    },
+    {
+      "id": 59,
+      "dx": 0,
+      "ticks": 20,
+      "archivo": "frames/059.png"
+    },
+    {
+      "id": 86,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/086.png"
+    },
+    {
+      "id": 31,
+      "dx": 0,
+      "ticks": 10,
+      "archivo": "frames/031.png"
+    },
+    {
+      "id": 86,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/086.png"
+    },
+    {
+      "id": 59,
+      "dx": 0,
+      "ticks": 71,
+      "archivo": "frames/059.png"
+    }
+  ]
+}

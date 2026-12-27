@@ -1,0 +1,99 @@
+{
+  "title": "Risa incómoda",
+  "offset": [
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "id": 32,
+      "dx": 0,
+      "ticks": 24,
+      "archivo": "frames/032.png"
+    },
+    {
+      "id": 62,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/062.png"
+    },
+    {
+      "id": 85,
+      "dx": 0,
+      "ticks": 9,
+      "archivo": "frames/085.png"
+    },
+    {
+      "id": 62,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/062.png"
+    },
+    {
+      "id": 85,
+      "dx": 0,
+      "ticks": 12,
+      "archivo": "frames/085.png"
+    },
+    {
+      "id": 62,
+      "dx": 0,
+      "ticks": 15,
+      "archivo": "frames/062.png"
+    },
+    {
+      "id": 32,
+      "dx": 0,
+      "ticks": 18,
+      "archivo": "frames/032.png"
+    },
+    {
+      "id": 62,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/062.png"
+    },
+    {
+      "id": 85,
+      "dx": 0,
+      "ticks": 10,
+      "archivo": "frames/085.png"
+    },
+    {
+      "id": 62,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/062.png"
+    },
+    {
+      "id": 85,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/085.png"
+    },
+    {
+      "id": 62,
+      "dx": 0,
+      "ticks": 15,
+      "archivo": "frames/062.png"
+    },
+    {
+      "id": 32,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/032.png"
+    },
+    {
+      "id": 62,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/062.png"
+    },
+    {
+      "id": 32,
+      "dx": 0,
+      "ticks": 42,
+      "archivo": "frames/032.png"
+    }
+  ]
+}

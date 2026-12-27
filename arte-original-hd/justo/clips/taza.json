@@ -1,0 +1,39 @@
+{
+  "title": "Beber café",
+  "offset": [
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "id": 16,
+      "dx": 0,
+      "ticks": 47,
+      "archivo": "frames/016.png"
+    },
+    {
+      "id": 17,
+      "dx": 0,
+      "ticks": 14,
+      "archivo": "frames/017.png"
+    },
+    {
+      "id": 18,
+      "dx": 0,
+      "ticks": 46,
+      "archivo": "frames/018.png"
+    },
+    {
+      "id": 17,
+      "dx": 0,
+      "ticks": 16,
+      "archivo": "frames/017.png"
+    },
+    {
+      "id": 16,
+      "dx": 0,
+      "ticks": 55,
+      "archivo": "frames/016.png"
+    }
+  ]
+}
