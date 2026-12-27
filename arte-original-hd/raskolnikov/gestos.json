@@ -1,0 +1,20 @@
+{
+ "reposo":       {"base": 0,  "parpadeo": "1:5",  "habla": "2:7 0:5 2:10 0:5", "quieto": "#0-6"},
+ "habla":        {"base": 3,  "parpadeo": "4:5",  "habla": "5:7 3:5 5:7 3:10 5:8 3:5"},
+ "ironia":       {"base": 0,  "parpadeo": "1:5",  "habla": "2:7 0:5 2:10 0:5"},
+ "soberbia":     {"entrada": "#0-0", "base": 10, "parpadeo": "9:5", "habla": "38:8 9:5 38:8 9:17 11:7 10:5 11:9 10:10"},
+ "argumento":    {"entrada": "#0-0", "base": 12, "parpadeo": "13:8", "habla": "14:7 12:5 14:9 12:13"},
+ "lectura":      {"entrada": "#0-0", "base": 28, "parpadeo": "37:5", "habla": "29:8 28:5 29:7 28:15"},
+ "pensativo":    {"entrada": "#0-1", "base": 6,  "parpadeo": "36:6"},
+ "risa":         {"entrada": "#0-6", "base": 7,  "parpadeo": "39:6", "habla": "8:13 39:5 8:10 39:8"},
+ "interrupcion": {"entrada": "#0-0", "base": 15, "habla": "16:9 15:6 16:8 15:6", "salida": "#4-4", "final": 17},
+ "acusacion":    {"entrada": "#0-3", "base": 35, "habla": "33:13 34:5 33:9 35:8 34:5"},
+ "presion":      {"entrada": "#0-4", "base": 22, "impacto": 21},
+ "golpe":        {"entrada": "#0-0", "base": 25, "habla": "26:12 25:6 26:9 25:6", "impacto": 15},
+ "contraataque": {"entrada": "#0-9", "base": 25, "habla": "26:14 25:8 26:10 25:5", "impacto": 163},
+ "retroceso":    {"entrada": "#0-3", "base": 18},
+ "desconcierto": {"entrada": "#0-3", "base": 21},
+ "derrota":      {"entrada": "#0-1", "base": 23},
+ "recuperacion": {"entrada": "#0-6", "base": 0,  "parpadeo": "1:5", "habla": "2:7 0:5 2:10 0:5"},
+ "alegato":      {"entrada": "#0-23", "base": 0, "parpadeo": "1:5", "habla": "2:7 0:5 2:10 0:5", "junto": true}
+}

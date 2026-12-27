@@ -1,5 +1,0 @@
-{
- "primer_plano": {"reposo": 46, "parpadeo": [51], "habla": [81, 82]},
- "grito":        {"habla": [86, 31]},
- "goteo":        {"bucle": true}
-}

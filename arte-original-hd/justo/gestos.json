@@ -1,0 +1,20 @@
+{
+ "normal":       {"base": 0,  "parpadeo": "48:2 1:5 48:3", "habla": "2:5 3:7 2:5 0:6 2:6 0:6"},
+ "confianza":    {"base": 49, "parpadeo": "8:5", "habla": "9:4 50:5 9:5 49:3"},
+ "firme":        {"base": 10, "habla": "11:8 10:5 11:6 10:5"},
+ "pensativo":    {"entrada": "#0-0", "base": 5, "parpadeo": "6:7", "habla": "7:6 5:6 7:8 5:6"},
+ "documento":    {"entrada": "#0-2", "base": 57, "habla": "15:8 57:7 15:5 57:7"},
+ "grito":        {"base": 59, "habla": "86:5 95:6 87:7 31:10 86:6 59:6 86:5 31:10 86:7 59:6"},
+ "nervios":      {"entrada": "#0-3", "base": 20, "habla": "61:7 20:4 61:9 20:4"},
+ "risa":         {"base": 32, "parpadeo": "62:7", "habla": "62:7 85:9 62:6 85:12 62:6 32:6"},
+ "primer_plano": {"base": 46, "parpadeo": "51:6", "habla": "81:4 82:9 52:12 81:5 46:6 81:5 82:8 81:6 46:6"},
+ "mesa":         {"entrada": "#0-4", "base": 39, "habla": "60:5 88:8 60:5 39:7", "impacto": 23},
+ "protesto":     {"entrada": "#0-6", "base": 44, "habla": "43:7 45:5 44:7 45:5"},
+ "impacto":      {"entrada": "#0-10", "base": 103},
+ "salpicadura":  {"entrada": "#0-15", "base": 100, "impacto": 58},
+ "goteo":        {"base": 89, "quieto": "#0-17"},
+ "desesperacion":{"entrada": "#0-2", "base": 66},
+ "negacion":     {"entrada": "#0-9", "base": 84},
+ "inclinacion":  {"entrada": "#0-1", "base": 26, "salida": "#3-3", "final": 27},
+ "taza":         {"entrada": "#0-3", "base": 16}
+}

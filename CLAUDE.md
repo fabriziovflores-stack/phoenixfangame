@@ -269,3 +269,8 @@ Un clip `idle:<emoción>` (js/acta/clips.js) reemplaza al personaje mientras est
 `herramientas/laboratorio-dialogos/` (ver su README): ejercicios y pruebas A/B para juzgar escenas escritas; `python3 lab.py run|review|report`.
 No toca el juego ni la skill. `referencias/` y `ejercicios/` traen extractos en inglés de Ace Attorney, solo como referencia (permitido por el dueño: proyecto personal sin fines de lucro, autorización por correo; ver docs/creditos.md). Se suben al repo; los `resultados/` quedan locales.
 Las preferencias (`preferencias/criterio.md`, `aprobadas.jsonl`) las aprueba solo el dueño; no anotar ahí juicios propios.
+
+## Versión nueva HD (rama `claude/trilogy-hd`)
+`hd.html` + `js-hd/motor.js` + `casos-hd/` (pantalla 1920×1080, aparte del motor DS). Personajes: `python3 herramientas/personaje_hd.py <carpeta con frames/ y clips/> arte-original-hd/<quien>/gestos.json <quien>`
+(Raskolnikov: carpeta `arte-original-hd/raskolnikov/02_ANIMACIONES_CORREGIDAS`). `gestos.json` se escribe a mano mirando los dibujos: qué parte del clip es entrada, base, parpadeo, boca y salida; **los tiempos de los clips del dueño no se inventan ni se cambian**, y la herramienta avisa si algún dibujo queda sin usar. La posición de cada dibujo sale de `manifest_original.json` (`stage.registration`) y del `offset`/`dx` de los clips.
+**Ritmo medido en la DS:** 3 cuadros por letra (~50 ms), blip letra por medio, coma 10 cuadros, punto 20. La boca cambia solo cuando suena un blip y se cierra en las pausas; el texto espera a que termine la entrada del gesto. Todos los hombres usan el mismo blip.
