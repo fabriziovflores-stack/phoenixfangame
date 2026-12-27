@@ -11,6 +11,7 @@ gestos.json dice qué parte del clip original es cada cosa (nada se adivina):
 "_tribunal" = lo mismo, detrás de una mesa del tribunal
 "_res" = píxeles del dibujo por cada píxel de un lienzo de 512x384 (los de 1440x1080: 2.8125)
 "frente_x" y "tribunal_x" = el mismo gesto x en dos vistas: el motor usa la de tribunal detrás de una mesa y la de frente en lo demás
+"_tono" = {"color": [r,g,b], "borde": n}: cambia el naranja de la ropa por ese color y le quita n px al contorno de afuera (sin tocar los originales)
 "_rellena" = en esos dibujos el cuerpo sigue hacia abajo hasta esa altura (queda tras la mesa: tapa el hueco del corte)
 "#0-3" = cuadros 0 a 3 del clip original con sus tiempos; "2:7 0:5" = dibujo 2 por 7 ticks, luego el 0 por 5."""
 import sys, os, glob, json
@@ -20,7 +21,7 @@ OUT = f"assets-hd/personajes/{QUIEN}"; os.makedirs(OUT, exist_ok=True)
 num = lambda t: int(t) if t.isdigit() else t      # "012" o "Frente_12"
 ident = lambda f: f["id"] if "id" in f else num(os.path.basename(f["archivo"])[:-4])
 gestos = {}; usados = set(); todos = {num(os.path.basename(f)[:-4]) for f in glob.glob(SRC + "/frames/*.png")}
-defs = json.load(open(GES)); lugar = defs.pop("_lugar", [1, 0, 0]); trib = defs.pop("_tribunal", lugar); res = defs.pop("_res", 1); rel = defs.pop("_rellena", {"dibujos": []})
+defs = json.load(open(GES)); lugar = defs.pop("_lugar", [1, 0, 0]); trib = defs.pop("_tribunal", lugar); res = defs.pop("_res", 1); ton = defs.pop("_tono", None); rel = defs.pop("_rellena", {"dibujos": []})
 clips = {os.path.basename(c)[:-5].lower(): json.load(open(c)) for c in glob.glob(SRC + "/clips/*.json")}
 print("clips sin gesto propio:", sorted(set(clips) - {d.get("clip", g) for g, d in defs.items()}) or "ninguno")
 for g, d in defs.items():
@@ -47,6 +48,20 @@ for g, d in defs.items():
 man = SRC + "/manifest_original.json"; reg = (json.load(open(man)).get("stage", {}).get("registration", []) if os.path.exists(man) else [])
 def corre(i): return (reg[i]["x"] - reg[0]["x"] + 256 - centro, reg[i]["y"]) if reg else (0, 0)
 if reg: b0 = Image.open(f"{SRC}/frames/000.png").getbbox(); centro = (b0[0] + b0[2]) // 2
+def tono(im):
+    import numpy as np
+    from scipy.ndimage import label
+    from PIL import ImageFilter
+    v = np.asarray(im)[..., :3].astype(np.float32) / 255; r, g, b = v[..., 0], v[..., 1], v[..., 2]
+    mx, c = v.max(2), v.max(2) - v.min(2); sat = c / np.maximum(mx, 1e-3)
+    hue = np.where((mx == r) & (c > .02), 60 * (g - b) / np.maximum(c, 1e-3), 999)
+    rampa = lambda t: np.clip(t, 0, 1)
+    m = rampa((sat - .6) / .1) * rampa((hue - 5) / 4) * rampa((25.5 - hue) / 3) * rampa((mx - .16) / .1)
+    et, _ = label(m > .05); q = et.ravel(); area = np.maximum(np.bincount(q), 1)     # por trozos: la sombra de la piel es más amarilla que la tela
+    m *= (np.bincount(q, np.where(hue.ravel() < 360, hue.ravel(), 0)) / area < 20.9)[et]
+    nuevo = np.array(ton["color"]) / 255 * (mx / .88)[..., None] ** .9
+    o = Image.fromarray(((v * (1 - m[..., None]) + nuevo * m[..., None]).clip(0, 1) * 255).astype(np.uint8)); al = im.getchannel("A"); n = ton["borde"]
+    fino = al.filter(ImageFilter.MinFilter(2 * n + 1)).filter(ImageFilter.GaussianBlur(.8)); o.putalpha(Image.fromarray(np.minimum(np.asarray(al), np.asarray(fino)))); return o
 def rellena(im):
     px = im.load(); y1 = rel["hasta"]
     for x in range(*rel["x"]):
@@ -57,7 +72,7 @@ def rellena(im):
     return im
 W = 4096; x = y = fila = 0; rect = {}; img = {}
 for i in sorted(usados):
-    im = Image.open(f"{SRC}/frames/{i if isinstance(i, str) else format(i, "03d")}.png").convert("RGBA"); im = rellena(im) if i in rel["dibujos"] else im; b = im.getbbox(); im = im.crop(b); w, h = im.size
+    im = Image.open(f"{SRC}/frames/{i if isinstance(i, str) else format(i, "03d")}.png").convert("RGBA"); im = rellena(im) if i in rel["dibujos"] else im; im = tono(im) if ton else im; b = im.getbbox(); im = im.crop(b); w, h = im.size
     if x + w > W: x = 0; y += fila + 2; fila = 0
     rect[i] = [x, y, w, h, b[0] + corre(i)[0], b[1] + corre(i)[1]]; img[i] = im; x += w + 2; fila = max(fila, h)
 hoja = Image.new("RGBA", (W, y + fila))

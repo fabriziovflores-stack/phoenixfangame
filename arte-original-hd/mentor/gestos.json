@@ -2,6 +2,7 @@
  "_lugar": [1.22, 0, -28],
  "_tribunal": [1.09, 0, -14],
  "_res": 2.8125,
+ "_tono": {"color": [130, 56, 44], "borde": 3},
  "frente_normal": {"base": "frente_000", "parpadeo": "frente_004:2 frente_001:5 frente_004:3", "habla": "frente_002:5 frente_003:7 frente_002:5 frente_000:6 frente_002:6 frente_000:6 frente_002:4 frente_003:8 frente_002:4 frente_000:7"},
  "frente_consejo": {"base": "frente_011", "habla": "frente_012:6 frente_006:8 frente_012:5 frente_011:6 frente_012:5 frente_006:7 frente_012:4 frente_011:6"},
  "frente_pensativo": {"clip": "frente_normal", "base": "frente_005"},
