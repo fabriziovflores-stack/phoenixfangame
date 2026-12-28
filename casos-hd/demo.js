@@ -2,7 +2,7 @@
 CASOS_HD.demo={
   titulo:"Demo",
   personajes:{ mentor:{nombre:"Magnum", hoja:"mentor", puesto:"ayudante", gesto:"normal"},
-    justo:{nombre:"Justo", hoja:"justo", puesto:"defensa", gesto:"normal"},
+    justo:{nombre:"Cross", hoja:"justo", puesto:"defensa", gesto:"normal"},
     rask:{nombre:"Raskolnikov", hoja:"raskolnikov", puesto:"fiscalia", gesto:"reposo"},
     juez:{nombre:"Juez", hoja:"juez", puesto:"juez", gesto:"reposo"},
     fiscal:{nombre:"Fiscal", hoja:"fiscal-tutorial", puesto:"fiscalia", gesto:"reposo"} },
@@ -62,7 +62,7 @@ CASOS_HD.demo={
     {quien:"mentor", gesto:"suspiro", texto:"Gesto «suspiro»: ...qué día."},
     {quien:"mentor", gesto:"relajado", texto:"Gesto «relajado»: este es nuevo."},
     {quien:"mentor", gesto:"protesto", sfx:"objecion", texto:"¡Protesto! Hablo un poco más, para que veas la boca con el brazo estirado."},
-    {quien:"justo", gesto:"normal",        texto:"Hola. Soy Justo, y este es el motor nuevo en pantalla ancha."},
+    {quien:"justo", gesto:"normal",        texto:"Hola. Soy Cross Hayes, y este es el motor nuevo en pantalla ancha."},
     {quien:"justo", gesto:"normal",        texto:"Cuando hablo se me mueve la boca; cuando callo, parpadeo de vez en cuando."},
     {quien:"justo", gesto:"pensativo",     texto:"(Gesto «pensativo»: mano en el mentón.)"},
     {quien:"justo", gesto:"confianza",     texto:"Gesto «confianza»: manos en la cintura."},

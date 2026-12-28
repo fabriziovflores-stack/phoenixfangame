@@ -3,7 +3,7 @@ CASOS_HD.tutorial={
   titulo:"Tutorial",
   personajes:{ juez:{nombre:"Juez", hoja:"juez", puesto:"juez", gesto:"reposo"},
     fiscal:{nombre:"Fiscal", hoja:"fiscal-tutorial", puesto:"fiscalia", gesto:"reposo"},
-    justo:{nombre:"Justo", hoja:"justo", puesto:"defensa", gesto:"normal"},
+    justo:{nombre:"Cross", hoja:"justo", puesto:"defensa", gesto:"normal"},
     magnum:{nombre:"Magnum", hoja:"mentor", puesto:"ayudante", gesto:"normal"} },
   guion:[
     {quien:"juez", gesto:"mazo", lugar:"tribunal", musica:"juicio", sfx:"mazo", texto:"Se abre la sesión."},
@@ -15,10 +15,10 @@ CASOS_HD.tutorial={
     {quien:"juez", gesto:"pregunta", texto:"Dije: ¿y la defensa?"},
     {quien:"justo", gesto:"nervios", texto:"¿Eh? ¡Ah! ¡S-sí! ¡La defensa está lista! Creo."},
     {quien:"juez", gesto:"pregunta", texto:"¿Cree? A usted no lo había visto nunca. Preséntese."},
-    {quien:"justo", gesto:"firme", texto:"Me llamo Justo, su señoría. Soy abogado. Desde hace poquito."},
+    {quien:"justo", gesto:"firme", texto:"Me llamo Cross Hayes, su señoría. Soy abogado. Desde hace poquito."},
 
     {quien:"fiscal", gesto:"carcajada", texto:"¡Ja, ja, ja, ja!"},
-    {quien:"fiscal", gesto:"indice", texto:"¿Justo? ¿Justo qué? ¿Justo hoy se le ocurrió venir?"},
+    {quien:"fiscal", gesto:"indice", texto:"¿Cross? ¿Como el motocross? ¿Y dónde dejó la moto?"},
     {quien:"justo", gesto:"normal", texto:"(Ese chiste me lo hacen desde el colegio.)"},
     {quien:"fiscal", gesto:"brazos", texto:"Guarde sus papeles, joven. Yo no vine a enfrentarme a usted."},
     {quien:"fiscal", gesto:"seriedad", musica:"suspenso", seco:true, texto:"Vine por el hombre que tiene al lado."},
@@ -41,7 +41,7 @@ CASOS_HD.tutorial={
     {quien:"magnum", gesto:"risa", texto:"Tranquilo, muchacho. Yo te sujeto el termo."},
 
     {quien:"fiscal", gesto:"recuperacion", texto:"Ejem. Da lo mismo. Primero el alumno. Después, el maestro."},
-    {quien:"juez", gesto:"veredicto", musica:"juicio", sfx:"mazo", texto:"Que conste en acta: el señor Justo está a cargo de la defensa."},
+    {quien:"juez", gesto:"veredicto", musica:"juicio", sfx:"mazo", texto:"Que conste en acta: el señor Hayes está a cargo de la defensa."},
     {quien:"justo", gesto:"desesperacion", texto:"(Que conste también que yo nunca dije que sí.)"}
   ]
 };
