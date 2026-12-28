@@ -444,7 +444,52 @@ CASOS_HD.caso1={
     {quien:"justo", gesto:"confianza", texto:"Es decir..."},
     {quien:"justo", gesto:"protesto", primerPlano:true, sfx:"dramapound", velocidad:"normal", texto:"¡Solo el asesino puede haber visto ese número, desde atrás!"},
     {quien:"justo", gesto:"protesto", primerPlano:true, sfx:"murmullo", texto:"¡Antes de asesinar a la víctima!"},
-    /* Falta que el dueño escriba lo que sigue */
+    {punto:"El motivo", quien:"fiscal", gesto:"retroceso", sfx:"shock", musica:"verdad", texto:"¡Esto es inaudito!"},
+    {quien:"fiscal", gesto:"sudor", texto:"¿C-cómo una torta... va a ser la forma en que se resuelve este caso?"},
+    {quien:"justo", gesto:"confianza", sfx:"revelacion", texto:"Si conectamos las tres pruebas..."},
+    {quien:"justo", gesto:"firme", texto:"La única forma de asesinar al señor Víctor..."},
+    {quien:"justo", gesto:"firme", texto:"Fue por detrás."},
+    {quien:"justo", gesto:"protesto", texto:"¿Y quién entró por detrás?"},
+    {quien:"magnum", gesto:"determinacion", texto:"Solo usted, señor Peeker."},
+    {quien:"magnum", gesto:"protesto", texto:"¡Bien hecho, cachorro!"},
+    {quien:"magnum", gesto:"normal", texto:"No te detengas, este es el estilo que buscas."},
+    {quien:"justo", gesto:"confianza", texto:"Gracias."},
+    {quien:"justo", gesto:"protesto", muestra:"assets-hd/pruebas/torta-atras.webp", texto:"¡La única forma de ver la torta con el número 15... es por atrás!"},
+    {quien:"justo", gesto:"firme", texto:"El señor Peeker entró en la casa."},
+    {quien:"justo", gesto:"protesto", texto:"¡Y tuvo que asesinar al señor Víctor a sangre fría!"},
+    {quien:"justo", gesto:"mesa", sfx:"deskslam", muestra:"assets-hd/pruebas/cuchillo.webp", texto:"¡Con el cuchillo de la torta!"},
+    {quien:"fiscal", gesto:"retroceso", sfx:"shock", tiembla:2, texto:"E-esto... es... ¡I-N-A-U-D-I-T-OOOOOOO!"},
+    {quien:"justo", gesto:"firme", texto:"¡Solo queda el motivo! ¡Usted no conocía a la víctima ni al acusado!"},
+    {quien:"justo", gesto:"confianza", texto:"Pero yo sí lo conozco a usted."},
+    {quien:"warren", gesto:"furioso", sfx:"dano1", texto:"¡Cómo te atreves, niñato!"},
+    {quien:"justo", gesto:"firme", texto:"Una persona que entra por detrás, a escondidas, es..."},
+    /* La opción equivocada usa la respuesta de siempre del juez: falta que el dueño escriba una propia */
+    {opciones:[
+      {texto:"Un ladrón", lineas:[
+        {quien:"justo", gesto:"protesto", sfx:"dramapound", velocidad:"normal", texto:"Usted es un ladrón."}]},
+      {texto:"Una fiesta sorpresa", mal:true, lineas:ERROR_ELEGIR} ]},
+    {quien:"justo", gesto:"confianza", texto:"De poca monta."},
+    {quien:"justo", gesto:"protesto", texto:"¡Usted entró a robar a la casa con la idea de que mi cliente ya había salido!"},
+    {quien:"justo", gesto:"mesa", sfx:"deskslam", texto:"¡Ahí se equivocó!"},
+    {quien:"justo", gesto:"firme", texto:"Comenzó a robar y, de pronto, se giró."},
+    {quien:"justo", gesto:"firme", texto:"Él estaba ahí, el señor, pensando que su sobrino había vuelto."},
+    {quien:"justo", gesto:"firme", muestra:"assets-hd/pruebas/cuchillo.webp", texto:"Usted tomó rápidamente el cuchillo que estaba clavado en la torta."},
+    {quien:"justo", gesto:"protesto", sfx:"badum", texto:"Y lo apuñaló."},
+    {quien:"magnum", gesto:"determinacion", texto:"¡Entró en pánico y asesinó a sangre fría a un pobre tío que celebraba a su sobrino!"},
+    {quien:"magnum", gesto:"protesto", texto:"¡Usía, mire cómo está reaccionando el testigo!"},
+    {reacciones:[["warren","tension"]], ms:1100},
+    {quien:"magnum", gesto:"determinacion", velocidad:"pausado", texto:"O debería decir... [x=dramapound][r]el asesino[/r]."},
+    {reacciones:[["warren","quiebre"]], sfx:"grito", musica:null, seco:true, ms:3600},      // durante el quiebre no hay cuadro de texto
+    {reacciones:[["warren","derrotado"]], ms:1200},
+    {quien:"justo", gesto:"confianza", texto:"¡Lo tenemos!"},
+    {quien:"justo", gesto:"risa", texto:"¡Lo logré!"},
+    {quien:"fiscal", gesto:"sudor", texto:"¡N-no! Diez años me demoré en conseguir un juicio contra ti."},
+    {quien:"fiscal", gesto:"corbata", texto:"¡Y a pesar de no ser en contra de ti, contra tu mentor!"},
+    {quien:"fiscal", gesto:"ultimo_intento", sfx:"grito", texto:"¡Y vuelvo a perdeeeer!"},
+    {reacciones:[["fiscal","derrota"]], ms:2800},      // quiebre de Blunder
+    {quien:"justo", gesto:"confianza", texto:"(Toma, gordito. He arruinado tu carrera.)"},
+    {quien:"justo", gesto:"firme", texto:"Su señoría, pido, por favor, que se retiren los cargos hacia mi cliente."},
+    /* Falta que el dueño escriba lo que sigue (el veredicto) */
     {letrero:["Continuará..."]}
   ]
 };
