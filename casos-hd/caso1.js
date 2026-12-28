@@ -1,5 +1,5 @@
 /* Caso 1: guion del dueño (28 de diciembre de 2026). No cambiar sus frases sin preguntarle.
-   Música del juicio: siempre Trial ("juicio"), sin cambiar a otra (pedido del dueño); solo se corta con el ¡Protesto! y vuelve.
+   Música (pedido del dueño): Trial ("juicio") al conversar; Moderato en el primer testimonio de Warren y Allegro en los otros dos; Objection! y Cornered donde él los marcó.
    Cross no se ve fuera de la sala de audiencias (pedido del dueño): "oculto".
    Al principio no hay nadie en pantalla; desde que llega Magnum, sigue a la vista mientras Cross le habla. */
 CASOS_HD.caso1={
@@ -235,9 +235,9 @@ CASOS_HD.caso1={
     {quien:"justo", gesto:"nervios", texto:"(Aquí viene... No, no, no. Vamos a apuntar.)"},
     {punto:"Testimonio 1", quien:"fiscal", gesto:"indice", texto:"Testigo, cuéntenos cómo llegó a la escena del crimen."},
 
-    {testimonio:"Cómo llegué a la escena del crimen", quien:"warren", silencio:900,
+    {testimonio:"Cómo llegué a la escena del crimen", quien:"warren", musica:"moderato", silencio:900,
       entre:[
-        {quien:"juez", gesto:"deliberacion", texto:"Mmm... Sí, es verdad."},
+        {quien:"juez", gesto:"deliberacion", musica:"juicio", texto:"Mmm... Sí, es verdad."},
         {quien:"juez", gesto:"izquierda", texto:"Bien. Ahora, señor Hayes."},
         {quien:"justo", gesto:"normal", texto:"¿Sí, su señoría?"},
         {quien:"juez", gesto:"pregunta", texto:"Viene su contrainterrogatorio."},
@@ -309,7 +309,7 @@ CASOS_HD.caso1={
     {quien:"justo", gesto:"pensativo", texto:"(Esto no hace inocente a mi cliente.)"},
 
     /* Segundo testimonio. Falta que el dueño escriba las presiones de la 1, la 2 y la 4, y lo que dice Magnum al dar la vuelta (hoy no se puede presionar ahí) */
-    {testimonio:"Mi entrada", quien:"warren", musica:"juicio", declaraciones:[
+    {testimonio:"Mi entrada", quien:"warren", musica:"allegro", declaraciones:[
       {gesto:"nervioso", texto:"¡C-cuando entré a ver si el señor estaba bien, estaba... todo el suelo con sangre!"},
       {gesto:"testimonio", texto:"Primero pensé que tenía una herida, y le hablé suavemente."},
       {gesto:"incomodo", texto:"Cuando me acerqué estaba de espaldas, y por su pelo pensé que estaba de frente. El pobre... ya estaba muerto.", presionar:[
@@ -323,7 +323,7 @@ CASOS_HD.caso1={
         {quien:"juez", gesto:"asentimiento", texto:"Por favor, Peeker. Añádalo a su testimonio.", revela:"filo"}]},
       {oculta:"filo", gesto:"testimonio", texto:"Cuando me acerqué vi el cuchillo, tenía un filo muy blanco.", contra:"cuchillo", contraLineas:[
         {quien:"justo", gesto:"protesto", texto:"[m=firme]El arma del crimen. Ahí está la clave."},
-        {quien:"warren", gesto:"desesperado", texto:"¿Q-qué?"},
+        {quien:"warren", gesto:"desesperado", musica:null, texto:"¿Q-qué?"},
         {quien:"fiscal", gesto:"sudor", texto:"E-el cuchillo..."},
         {quien:"justo", gesto:"mesa", sfx:"deskslam", texto:"Su señoría, quiero que observe el cuchillo."},
         {quien:"juez", gesto:"sorpresa", muestra:"assets-hd/pruebas/cuchillo.webp", texto:"¡...! ¡Lo veo, señor Hayes!"},
@@ -376,7 +376,7 @@ CASOS_HD.caso1={
     {quien:"justo", gesto:"firme", texto:"(Ahora nos contará «su verdadera entrada».)"},
     {punto:"Testimonio 3", quien:"juez", gesto:"asentimiento", texto:"Prosiga, señor ladrón."},
 
-    {testimonio:"Mi entrada (como ladrón)", quien:"warren", musica:"juicio",
+    {testimonio:"Mi entrada (como ladrón)", quien:"warren", musica:"allegro",
       pista:[
         {quien:"magnum", gesto:"relajado", texto:"Ya he resuelto el caso, polluelo."},
         {quien:"justo", gesto:"nervios", texto:"¡...! ¿Y c-cómo?"},
@@ -408,7 +408,7 @@ CASOS_HD.caso1={
         {quien:"magnum", gesto:"relajado", texto:"Continúe, señor ladrón."}],
        contraLineas:[
         {quien:"justo", gesto:"protesto", texto:"¡...!"},
-        {quien:"warren", gesto:"impacto", sfx:"shock", texto:"¡...!"}]},
+        {quien:"warren", gesto:"impacto", sfx:"shock", musica:null, texto:"¡...!"}]},
       {gesto:"desesperado", texto:"Pero inmediatamente vi el cuerpo, y me asusté. Por eso llamé a la policía.", presionar:[
         {quien:"justo", gesto:"firme", texto:"¿Por qué se asustó? Usted es un ladrón."},
         {quien:"warren", gesto:"desesperado", texto:"¡P-pero no un asesino! Amigo, deje de tratarme como mala persona."},
