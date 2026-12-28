@@ -41,9 +41,13 @@ def estilo(im):
     tela = tela*(1-.27*som[..., None])
     for q, t in (("piel", tinte(PIEL, L)), ("claro", tinte(CLARO, L)), ("pelo", tinte(PELO, L)), ("tela", tela), ("roja", v[..., :3]*(.98, 1.05, .92))):
         s = suave(w[q], 1.1); out += t*s[..., None]; tot += s
-    out = np.where(tot[..., None] > .05, out/np.maximum(tot, .05)[..., None], v[..., :3])
+    # ojos y boca: lo que está rodeado de piel conserva su color (el iris es café), apenas más claro para que no se funda con la ceja
+    cara = np.clip((nd.grey_closing(suave(calido & ~roja, 6)[::4, ::4], size=(17, 17))-.45)*5, 0, 1); cara = nd.zoom(cara, 4, order=1)[:L.shape[0], :L.shape[1]]*(~calido)
+    ojo = v[..., :3]*1.0; iris = (r-b > 5) & (L > 22) & (L < 110); ojo += suave(iris, 1.2)[..., None]*np.array([46, 20, 8])
+    s_ = suave((cara > .5) & ((L > 70) | (r-b > 5)), 1.2)[..., None]; out = np.where(tot[..., None] > .05, out/np.maximum(tot, .05)[..., None], v[..., :3])
+    out = out*(1-s_)+ojo*s_
     # contorno negro parejo por fuera
-    a2 = nd.grey_dilation(al, footprint=np.hypot(*np.mgrid[-4:5, -4:5]) <= 3.6); f = (al/255)[..., None]; out = out*f + np.array([7, 5, 8])*(1-f)
+    a2 = nd.grey_dilation(al, footprint=np.hypot(*np.mgrid[-4:5, -4:5]) <= 2.6); f = (al/255)[..., None]; out = out*f + np.array([7, 5, 8])*(1-f)
     im2 = Image.fromarray(np.dstack([out, a2]).clip(0, 255).round().astype(np.uint8))
     P = np.asarray(im2).astype(np.float32); P[..., :3] *= P[..., 3:]/255                   # achicar sin borde claro
     ch = [np.asarray(Image.fromarray(P[..., i]).resize((1440, 1080), Image.LANCZOS)) for i in range(4)]; A = np.clip(ch[3], 0, 255)
