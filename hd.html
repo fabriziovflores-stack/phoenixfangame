@@ -4,25 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACTA CERO HD</title>
-<link rel="stylesheet" href="css-hd/estilo.css?v=42">
+<link rel="stylesheet" href="css-hd/estilo.css?v=43">
 </head>
 <body>
 <div id="pantalla">
-  <div id="fondo"></div>
-  <canvas id="personaje" width="1920" height="1080"></canvas>
-  <div id="mesa"></div>
-  <canvas id="barrido" width="1920" height="1080"></canvas>
+  <div id="escena">
+    <div id="fondo"></div>
+    <canvas id="rayos" width="960" height="540"></canvas>
+    <canvas id="personaje" width="1920" height="1080"></canvas>
+    <div id="mesa"></div>
+    <canvas id="barrido" width="1920" height="1080"></canvas>
+  </div>
+  <div id="etiqueta">Testimonio</div>
   <div id="cuadro">
     <div id="nombre"></div>
     <div id="texto"></div>
     <button id="atras" class="flecha" tabindex="-1" aria-label="Declaración anterior"><svg viewBox="0 0 40 44"><path d="M20 5 6 22l14 17M36 5 22 22l14 17"/></svg></button>
     <button id="sigue" class="flecha" tabindex="-1" aria-label="Seguir"><svg viewBox="0 0 40 44"><path d="m4 5 14 17L4 39M20 5l14 17-14 17"/></svg></button>
-    <div class="atajos">
+    <div id="mide"></div>
+    <div id="riel"><div class="atajos">
       <button id="b-salir" tabindex="-1"><kbd>Esc</kbd>Portada</button>
       <button id="b-presionar" tabindex="-1" hidden><kbd>W</kbd>Presionar</button>
       <button id="b-historial" tabindex="-1"><kbd>H</kbd>Historial</button>
       <button id="b-expediente" tabindex="-1"><kbd>Q</kbd><span id="t-expediente">Expediente</span></button>
-    </div>
+    </div></div>
   </div>
   <img id="objeto" alt="">
   <div id="opciones"></div>
@@ -38,31 +43,37 @@
     </div>
   </div>
   <div id="historial"><h2>Historial</h2><div id="h-lista"></div><div class="atajos"><button id="b-cerrar" tabindex="-1"><kbd>H</kbd>Volver</button></div></div>
+  <div id="senal"><img id="s-img" alt=""><p id="s-ayuda"></p><i id="s-marca"></i></div>
   <div id="vida"><i></i><i></i><i></i><i></i><i></i></div>
   <div id="negro"><div id="letrero"></div></div>
+  <div id="tarjeta"></div>
+  <div id="veredicto"></div>
   <img id="burbuja" alt="">
   <div id="destello"></div>
   <div id="portada">
     <h1>ACTA CERO</h1>
-    <button data-caso="caso1">▶ Caso 1</button>
-    <button data-caso="tutorial">▶ Tutorial</button>
-    <button data-caso="relevo">▶ Magnum protesta</button>
-    <button data-caso="testimonio">▶ Probar un testimonio</button>
-    <button data-caso="demo">▶ Todos los gestos</button>
+    <div class="casos"><button data-caso="caso1">▶ Caso 1</button></div>
+    <div class="casos"><button data-caso="tutorial">▶ Tutorial</button></div>
+    <div class="casos"><button data-caso="relevo">▶ Magnum protesta</button></div>
+    <div class="casos"><button data-caso="testimonio">▶ Probar el motor</button></div>
+    <div class="casos"><button data-caso="demo">▶ Todos los gestos</button></div>
   </div>
 </div>
 <script>const PERSONAJES_HD={}, CASOS_HD={};</script>
-<script src="assets-hd/personajes/justo/indice.js?v=42"></script>
-<script src="assets-hd/personajes/raskolnikov/indice.js?v=42"></script>
-<script src="assets-hd/personajes/mentor/indice.js?v=42"></script>
-<script src="assets-hd/personajes/fiscal-tutorial/indice.js?v=42"></script>
-<script src="assets-hd/personajes/juez/indice.js?v=42"></script>
-<script src="assets-hd/personajes/silueta/indice.js?v=42"></script>
-<script src="casos-hd/tutorial.js?v=42"></script>
-<script src="casos-hd/caso1.js?v=42"></script>
-<script src="casos-hd/relevo.js?v=42"></script>
-<script src="casos-hd/testimonio.js?v=42"></script>
-<script src="casos-hd/demo.js?v=42"></script>
-<script src="js-hd/motor.js?v=42"></script>
+<script src="assets-hd/personajes/justo/indice.js?v=43"></script>
+<script src="assets-hd/personajes/raskolnikov/indice.js?v=43"></script>
+<script src="assets-hd/personajes/mentor/indice.js?v=43"></script>
+<script src="assets-hd/personajes/fiscal-tutorial/indice.js?v=43"></script>
+<script src="assets-hd/personajes/juez/indice.js?v=43"></script>
+<script src="assets-hd/personajes/silueta/indice.js?v=43"></script>
+<script src="casos-hd/tutorial.js?v=43"></script>
+<script src="casos-hd/caso1.js?v=43"></script>
+<script src="casos-hd/relevo.js?v=43"></script>
+<script src="casos-hd/testimonio.js?v=43"></script>
+<script src="casos-hd/demo.js?v=43"></script>
+<script src="assets-hd/personajes/caras.js?v=43"></script>
+<script>const $=id=>document.getElementById(id);</script>
+<script src="js-hd/juicio.js?v=43"></script>
+<script src="js-hd/motor.js?v=43"></script>
 </body>
 </html>

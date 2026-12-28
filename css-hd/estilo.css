@@ -1,11 +1,15 @@
 /* ACTA CERO HD — pantalla única 16:9. Todo se mide en cqw (1cqw = 1/100 del ancho). */
 @font-face{font-family:"Noto Serif";font-weight:500;src:url(../assets-hd/fuentes/noto-serif-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif";font-weight:900;font-style:italic;src:url(../assets-hd/fuentes/noto-serif-latin-900-italic.woff2) format("woff2")}
 :root{--tinta:#f4f1ea;--borde:#c9b98a;--nombre:#2e4c8c;--pensar:#8fd3ff}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
 body{display:grid;place-items:center;font-family:"Noto Serif",Georgia,serif;font-weight:500}
 #pantalla{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;
   background:#000;user-select:none;cursor:pointer}
+#escena,#rayos{position:absolute;inset:0;width:100%;height:100%}
+#rayos{display:none}
+.cerca #rayos{display:block} .cerca #fondo,.cerca #mesa{visibility:hidden}
 #fondo{position:absolute;inset:0;background:linear-gradient(#3a4a7a,#1b2140);background-size:cover;background-position:center}
 #personaje{position:absolute;inset:0;width:100%;height:100%}
 #mesa{position:absolute;inset:0;background-size:100% 100%;pointer-events:none}
@@ -25,10 +29,17 @@ body{display:grid;place-items:center;font-family:"Noto Serif",Georgia,serif;font
 #texto.titulo{color:#ffb347;text-align:center;top:4.4cqw}
 .flecha{position:absolute;top:50%;width:4cqw;height:4.4cqw;margin-top:-2.6cqw;padding:0;border:0;background:none;cursor:pointer;visibility:hidden}
 .flecha svg{display:block;width:100%;height:100%;fill:none;stroke:#f3c552;stroke-width:5;filter:drop-shadow(0 .15cqw 0 #6b4a10)}
-#cuadro.ve .flecha.ve{visibility:visible}
+#cuadro.ve:not(.quieto) .flecha.ve{visibility:visible}
+/* La barra de botones sube desde el borde del cuadro; lo que queda por debajo no se ve */
+#riel{position:absolute;right:0;bottom:0;height:2.4cqw;overflow:hidden}
+#riel .atajos{position:relative}
+#cuadro.quieto #riel{visibility:hidden}
+#mide{position:absolute;left:16cqw;right:14cqw;top:2.2cqw;height:10.3cqw;overflow:hidden;font-size:2.6cqw;line-height:1.32;visibility:hidden;pointer-events:none}
 #sigue{right:6cqw} #atras{left:6cqw}
 #sigue:not(.medio){top:auto;bottom:2.6cqw}
-#sigue.ve{animation:adelante .5s infinite alternate} #atras.ve{animation:atras .5s infinite alternate}
+/* Las flechas aparecen de a poco: 6 cuadros después de la última letra, en 10 (video) */
+#sigue.ve{animation:aparece .167s .1s linear both,adelante .5s .27s infinite alternate} #atras.ve{animation:aparece .167s .1s linear both,atras .5s .27s infinite alternate}
+@keyframes aparece{from{opacity:0}}
 @keyframes adelante{to{transform:translateX(.45cqw)}} @keyframes atras{to{transform:translateX(-.45cqw)}}
 .atajos{position:absolute;right:0;bottom:0;height:2.4cqw;display:flex;align-items:center;gap:2.6cqw;padding:0 2.4cqw 0 3.6cqw;
   background:#f3eddc;clip-path:polygon(1.8cqw 0,100% 0,100% 100%,0 100%)}
@@ -48,17 +59,26 @@ body{display:grid;place-items:center;font-family:"Noto Serif",Georgia,serif;font
 #fila{position:absolute;left:2.4cqw;right:2.4cqw;bottom:2.75cqw;display:grid;grid-template-columns:repeat(10,1fr);gap:.45cqw}
 #fila button{aspect-ratio:1;padding:.5cqw;border:.16cqw solid rgba(243,237,220,.75);background:#3f8544;cursor:pointer}
 #fila button:disabled{background:#173d1c;border-color:rgba(243,237,220,.3);cursor:default}
-#fila button.sel{background:#8cc48a;border-color:#f3c552;box-shadow:0 0 0 .16cqw #f3c552}
+#fila button{position:relative}
+#fila button.sel{background:#8cc48a;border-color:#f3eddc}
+/* La elegida: triángulo arriba y cuatro esquinas doradas */
+#fila button.sel::before{content:"";position:absolute;left:50%;top:-1.35cqw;margin-left:-.7cqw;border:.7cqw solid transparent;border-top-color:#1c5a2a;border-bottom:0}
+#fila button.sel::after{content:"";position:absolute;inset:-.45cqw;--o:linear-gradient(#f3c552,#f3c552);
+  background:var(--o) 0 0/1.6cqw .3cqw,var(--o) 0 0/.3cqw 1.6cqw,var(--o) 100% 0/1.6cqw .3cqw,var(--o) 100% 0/.3cqw 1.6cqw,var(--o) 0 100%/1.6cqw .3cqw,var(--o) 0 100%/.3cqw 1.6cqw,var(--o) 100% 100%/1.6cqw .3cqw,var(--o) 100% 100%/.3cqw 1.6cqw;background-repeat:no-repeat;animation:esquinas .45s infinite alternate}
+@keyframes esquinas{to{inset:-.6cqw}}
 #fila img{display:block;width:100%;height:100%;object-fit:contain}
 /* Vida: cinco tramos; se ve solo en el contrainterrogatorio */
-#vida{position:absolute;right:2.6%;top:4%;width:14.6cqw;height:2.2cqw;display:none;gap:.25cqw;padding:.25cqw;background:#173d1c;border:.16cqw solid var(--borde);transform:skewX(-14deg);pointer-events:none}
-#vida.ve{display:flex}
-#vida i{flex:1;background:linear-gradient(#7fd07a,#2f8a38);transition:opacity .5s .3s}
-#vida i.no{opacity:0}
+#vida{position:absolute;right:2.6%;top:4%;width:14.6cqw;height:2.2cqw;display:flex;gap:.25cqw;padding:.25cqw;background:#173d1c;border:.16cqw solid var(--borde);transform:translateX(125%) skewX(-14deg);transition:transform .233s linear;pointer-events:none}      /* entra y sale por la derecha en 14 cuadros (video) */
+#vida.ve{transform:skewX(-14deg)}
+#vida i{flex:1;background:linear-gradient(#7fd07a,#2f8a38);}
+#vida i.no{opacity:0;animation:pierde .7s steps(1,end)}
+@keyframes pierde{0%,28%,56%{opacity:1}14%,42%,70%{opacity:0}}
 #burbuja{position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;width:77%;display:none;pointer-events:none}
 #destello{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 #portada{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.7cqw;
   background:radial-gradient(#2b3566,#0d1022);color:var(--tinta)}
+.casos{display:flex;gap:1.2cqw}
+#portada button[data-sigue]{background:#2c6a30;font-size:2cqw;padding:1cqw 2cqw}
 #portada h1{margin:0;font-size:8cqw;font-weight:800;letter-spacing:.1em}
 #portada button{font:inherit;font-size:2.6cqw;font-weight:800;padding:1cqw 4cqw;border-radius:1cqw;border:.2cqw solid var(--borde);
   background:var(--nombre);color:var(--tinta);cursor:pointer}
@@ -86,3 +106,27 @@ body{display:grid;place-items:center;font-family:"Noto Serif",Georgia,serif;font
 #opciones.ve{display:flex}
 #opciones button{width:52cqw;padding:1.3cqw 3cqw;font:inherit;font-size:2.4cqw;line-height:1.25;color:#221a10;background:#faf6ea;border:.3cqw solid #2c6a30;outline:.16cqw solid var(--borde);cursor:pointer}
 #opciones button.sel{background:#e9bd4b}
+/* Etiqueta del testimonio: titila mientras se lee */
+#etiqueta{position:absolute;left:0;top:4%;padding:.55cqw 3cqw .6cqw 2.4cqw;font-size:1.9cqw;line-height:1;color:var(--tinta);background:linear-gradient(#3b7a3a,#1f4f24);border:.16cqw solid var(--borde);border-left:0;clip-path:polygon(0 0,100% 0,calc(100% - 1.2cqw) 100%,0 100%);display:none;pointer-events:none}
+#etiqueta.ve{display:block;animation:titila 1.4s steps(1,end) infinite}
+@keyframes titila{0%,70%{opacity:1}71%,100%{opacity:0}}
+/* Letreros */
+#tarjeta{position:absolute;inset:0;overflow:hidden;display:none}
+#tarjeta.ve{display:block}
+#tarjeta .mitad{position:absolute;left:0;width:100%;height:15.6cqw} #tarjeta svg{display:block;width:100%;height:100%;overflow:visible}
+#tarjeta .mitad.a{top:12.4cqw} #tarjeta .mitad.b{top:25.6cqw}
+#tarjeta .banda{position:absolute;left:0;width:100%;height:18.75cqw}
+#tarjeta .banda.a{top:0;clip-path:polygon(0 0,100% 0,100% 62%,0 100%)} #tarjeta .banda.b{bottom:0;clip-path:polygon(0 38%,100% 0,100% 100%,0 100%)}
+/* Señalar en una imagen */
+#senal{position:absolute;inset:0;background:rgba(8,12,24,.86);display:none;cursor:crosshair}
+#senal.ve{display:block}
+#s-img{position:absolute;left:0;right:0;top:4%;margin:auto;height:82%;max-width:90%;object-fit:contain;background:#faf6ea;border:.3cqw solid #2c6a30;outline:.16cqw solid var(--borde)}
+#s-ayuda{position:absolute;left:0;right:0;bottom:3.5%;margin:0;text-align:center;font-size:2.3cqw;color:var(--tinta)}
+#s-marca{position:absolute;width:5cqw;height:5cqw;margin:-2.5cqw;border:.45cqw solid #e2362a;border-radius:50%;display:none}
+/* Veredicto */
+#veredicto{position:absolute;inset:0;overflow:hidden;display:none;align-items:center;justify-content:center;background:rgba(8,12,24,.6)}
+#veredicto.ve{display:flex}
+#veredicto div{display:flex;font-weight:900;font-style:italic;line-height:1;color:#fffaf0;-webkit-text-stroke:.1em #7d1410;paint-order:stroke;filter:drop-shadow(.04em .05em 0 #000)}
+#veredicto.bueno div{-webkit-text-stroke-color:#1c5a2a}
+#veredicto i{width:.35em} #veredicto span{display:inline-block}
+#veredicto b{position:absolute;top:0;width:1.1cqw;height:.7cqw}
