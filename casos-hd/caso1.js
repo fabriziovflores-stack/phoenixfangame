@@ -108,7 +108,7 @@ CASOS_HD.caso1={
     {quien:"fiscal", gesto:"alegato", texto:"Su señoría, si me lo permite, daré el alegato inicial."},
     {quien:"juez", gesto:"asentimiento", texto:"¡Todo suyo el micrófono!"},
     {quien:"juez", gesto:"sorpresa", texto:"¡EJEM! ¡Digo, la voz!"},
-    {quien:"fiscal", gesto:"seriedad", texto:"El crimen se llevó a cabo el día 6 de abril."},
+    {quien:"fiscal", gesto:"seriedad", texto:"El crimen se llevó a cabo el día 7 de abril."},
     {quien:"fiscal", gesto:"seriedad", texto:"[r]Ayer[/r] se celebraba el cumpleaños del acusado. El cumpleaños número 21."},
     {quien:"juez", gesto:"carcajada", texto:"¡Oh, la juventud eterna, los 21 años!"},
     {quien:"juez", gesto:"asentimiento", texto:"¡Yo, a los 21 años, era un humilde abogado!"},
