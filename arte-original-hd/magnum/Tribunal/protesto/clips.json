@@ -1,0 +1,189 @@
+{
+  "fps": 60,
+  "frames": [
+    {
+      "id": 0,
+      "archivo": "0.png"
+    },
+    {
+      "id": 1,
+      "archivo": "1.png"
+    },
+    {
+      "id": 2,
+      "archivo": "2.png"
+    },
+    {
+      "id": 3,
+      "archivo": "3.png"
+    },
+    {
+      "id": 4,
+      "archivo": "4.png"
+    },
+    {
+      "id": 5,
+      "archivo": "5.png"
+    },
+    {
+      "id": 6,
+      "archivo": "6.png"
+    },
+    {
+      "id": 7,
+      "archivo": "7.png"
+    }
+  ],
+  "clips": {
+    "idle": {
+      "loop": true,
+      "seq": [
+        {
+          "id": 0,
+          "ticks": 118,
+          "archivo": "0.png"
+        },
+        {
+          "id": 3,
+          "ticks": 6,
+          "archivo": "3.png"
+        },
+        {
+          "id": 0,
+          "ticks": 80,
+          "archivo": "0.png"
+        }
+      ]
+    },
+    "hablar": {
+      "loop": true,
+      "seq": [
+        {
+          "id": 2,
+          "ticks": 19,
+          "archivo": "2.png"
+        },
+        {
+          "id": 1,
+          "ticks": 5,
+          "archivo": "1.png"
+        },
+        {
+          "id": 0,
+          "ticks": 17,
+          "archivo": "0.png"
+        },
+        {
+          "id": 3,
+          "ticks": 6,
+          "archivo": "3.png"
+        },
+        {
+          "id": 0,
+          "ticks": 8,
+          "archivo": "0.png"
+        },
+        {
+          "id": 1,
+          "ticks": 5,
+          "archivo": "1.png"
+        },
+        {
+          "id": 2,
+          "ticks": 8,
+          "archivo": "2.png"
+        },
+        {
+          "id": 1,
+          "ticks": 6,
+          "archivo": "1.png"
+        },
+        {
+          "id": 0,
+          "ticks": 49,
+          "archivo": "0.png"
+        }
+      ]
+    },
+    "parpadeo": {
+      "loop": false,
+      "seq": [
+        {
+          "id": 0,
+          "ticks": 8,
+          "archivo": "0.png"
+        },
+        {
+          "id": 3,
+          "ticks": 6,
+          "archivo": "3.png"
+        },
+        {
+          "id": 0,
+          "ticks": 8,
+          "archivo": "0.png"
+        }
+      ]
+    },
+    "protesto": {
+      "loop": false,
+      "seq": [
+        {
+          "id": 6,
+          "ticks": 9,
+          "archivo": "6.png"
+        },
+        {
+          "id": 7,
+          "ticks": 3,
+          "archivo": "7.png"
+        },
+        {
+          "id": 2,
+          "ticks": 19,
+          "archivo": "2.png"
+        },
+        {
+          "id": 1,
+          "ticks": 5,
+          "archivo": "1.png"
+        },
+        {
+          "id": 0,
+          "ticks": 17,
+          "archivo": "0.png"
+        },
+        {
+          "id": 3,
+          "ticks": 6,
+          "archivo": "3.png"
+        },
+        {
+          "id": 0,
+          "ticks": 8,
+          "archivo": "0.png"
+        },
+        {
+          "id": 1,
+          "ticks": 5,
+          "archivo": "1.png"
+        },
+        {
+          "id": 2,
+          "ticks": 8,
+          "archivo": "2.png"
+        },
+        {
+          "id": 1,
+          "ticks": 6,
+          "archivo": "1.png"
+        },
+        {
+          "id": 0,
+          "ticks": 49,
+          "archivo": "0.png"
+        }
+      ]
+    }
+  }
+}

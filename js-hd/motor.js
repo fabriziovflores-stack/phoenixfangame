@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
 /* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
 function hoja(quien){
-  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=35`; HOJAS[quien]=im; }
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=36`; HOJAS[quien]=im; }
   return HOJAS[quien];
 }
 /* Un gesto (ver gestos.json): entrada (una vez, el texto la espera) -> quieto con parpadeo / habla -> salida.
@@ -65,7 +65,14 @@ function cuadroActual(ahora){
   if(actor.fase==="entrada") return enSecuencia(g.entrada,t)||g.base;
   if(actor.cierra&&ahora>=actor.cierra) bocaCierra();
   if(actor.fase==="salida") return enSecuencia(g.salida||[],t)||g.final;
-  if(actor.hablando) return actor.boca>=0?g.habla[actor.boca]:g.base;
+  if(actor.hablando){
+    const f=actor.boca>=0?g.habla[actor.boca]:g.base;
+    if(g.ojos&&ahora>=actor.parpadeo){       // parpadea sin dejar de hablar: la misma boca con los ojos cerrados
+      if(ahora-actor.parpadeo<6*TICK) return [g.ojos[f[0]],f[1],f[2]];
+      actor.parpadeo=proximoParpadeo(ahora);
+    }
+    return f;
+  }
   if(g.quieto) return enSecuencia(g.quieto,t%largo(g.quieto))||g.base;
   if(g.parpadeo&&ahora>=actor.parpadeo){
     const f=enSecuencia(g.parpadeo,ahora-actor.parpadeo); if(f) return f;

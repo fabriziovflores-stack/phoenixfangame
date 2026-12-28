@@ -1,0 +1,136 @@
+{
+  "fps": 60,
+  "frames": [
+    {
+      "id": 0,
+      "archivo": "0.png"
+    },
+    {
+      "id": 1,
+      "archivo": "1.png"
+    },
+    {
+      "id": 2,
+      "archivo": "2.png"
+    },
+    {
+      "id": 3,
+      "archivo": "3.png"
+    },
+    {
+      "id": 4,
+      "archivo": "4.png"
+    },
+    {
+      "id": 5,
+      "archivo": "5.png"
+    }
+  ],
+  "clips": {
+    "idle": {
+      "loop": true,
+      "seq": [
+        {
+          "id": 0,
+          "ticks": 118,
+          "archivo": "0.png"
+        },
+        {
+          "id": 3,
+          "ticks": 6,
+          "archivo": "3.png"
+        },
+        {
+          "id": 0,
+          "ticks": 80,
+          "archivo": "0.png"
+        }
+      ]
+    },
+    "hablar": {
+      "loop": true,
+      "seq": [
+        {
+          "id": 0,
+          "ticks": 18,
+          "archivo": "0.png"
+        },
+        {
+          "id": 1,
+          "ticks": 5,
+          "archivo": "1.png"
+        },
+        {
+          "id": 2,
+          "ticks": 8,
+          "archivo": "2.png"
+        },
+        {
+          "id": 1,
+          "ticks": 5,
+          "archivo": "1.png"
+        },
+        {
+          "id": 0,
+          "ticks": 9,
+          "archivo": "0.png"
+        },
+        {
+          "id": 1,
+          "ticks": 5,
+          "archivo": "1.png"
+        },
+        {
+          "id": 5,
+          "ticks": 5,
+          "archivo": "5.png"
+        },
+        {
+          "id": 2,
+          "ticks": 4,
+          "archivo": "2.png"
+        },
+        {
+          "id": 1,
+          "ticks": 6,
+          "archivo": "1.png"
+        },
+        {
+          "id": 0,
+          "ticks": 12,
+          "archivo": "0.png"
+        },
+        {
+          "id": 3,
+          "ticks": 6,
+          "archivo": "3.png"
+        },
+        {
+          "id": 0,
+          "ticks": 25,
+          "archivo": "0.png"
+        }
+      ]
+    },
+    "parpadeo": {
+      "loop": false,
+      "seq": [
+        {
+          "id": 0,
+          "ticks": 8,
+          "archivo": "0.png"
+        },
+        {
+          "id": 3,
+          "ticks": 6,
+          "archivo": "3.png"
+        },
+        {
+          "id": 0,
+          "ticks": 8,
+          "archivo": "0.png"
+        }
+      ]
+    }
+  }
+}

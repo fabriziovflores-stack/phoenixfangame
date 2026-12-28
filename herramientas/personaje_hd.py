@@ -71,11 +71,16 @@ def rellena(im):
             for k in range(y - 4, y1 + 1): px[x, k] = c
     return im
 # variantes de un mismo dibujo (x_c quieto, x_m/_a bocas, x_p parpadeo): se guarda x_c entero y de las otras solo el pedazo que cambia
-es_var = lambda i: isinstance(i, str) and i[-2:] in ("_m", "_a", "_p") and os.path.exists(f"{SRC}/frames/{i[:-1]}c.png")
-usados |= {i[:-1] + "c" for i in list(usados) if es_var(i)}
+madre = lambda i: i.rsplit("_", 1)[0] + "_c"
+es_var = lambda i: isinstance(i, str) and i.rsplit("_", 1)[-1] in ("m", "a", "p", "pm", "pa") and os.path.exists(f"{SRC}/frames/{madre(i)}.png")
+# si hay bocas con los ojos cerrados (_p, _pm, _pa), el gesto puede parpadear mientras habla: ojos = {dibujo: el mismo con los ojos cerrados}
+for g in gestos.values():
+    pares = {i: madre(i)[:-1] + {"c": "p", "m": "pm", "a": "pa"}[i.rsplit("_", 1)[1]] for i in {x[0] for x in g.get("habla", [])} | {g["base"][0]} if isinstance(i, str) and i.rsplit("_", 1)[1] in ("c", "m", "a")}
+    if pares and all(os.path.exists(f"{SRC}/frames/{p}.png") for p in pares.values()): g["ojos"] = pares; usados |= set(pares.values())
+usados |= {madre(i) for i in list(usados) if es_var(i)}
 def parche(i, im):
     from PIL import ImageChops
-    b = Image.open(f"{SRC}/frames/{i[:-1]}c.png").convert("RGBA"); d = ImageChops.difference(im, b); d = max_canal(d).point(lambda v: 255 if v > 24 else 0).getbbox()
+    b = Image.open(f"{SRC}/frames/{madre(i)}.png").convert("RGBA"); d = ImageChops.difference(im, b); d = max_canal(d).point(lambda v: 255 if v > 24 else 0).getbbox()
     return (max(d[0] - 4, 0), max(d[1] - 4, 0), min(d[2] + 4, im.width), min(d[3] + 4, im.height))
 def max_canal(d):
     from PIL import ImageChops
@@ -84,7 +89,7 @@ W = 4096; x = y = fila = 0; rect = {}; img = {}
 for i in sorted(usados):
     im = Image.open(f"{SRC}/frames/{i if isinstance(i, str) else format(i, "03d")}.png").convert("RGBA"); im = rellena(im) if i in rel["dibujos"] else im; im = tono(im) if ton else im; var = es_var(i); b = parche(i, im) if var else im.getbbox(); im = im.crop(b); w, h = im.size
     if x + w > W: x = 0; y += fila + 2; fila = 0
-    rect[i] = [x, y, w, h, b[0] + corre(i)[0], b[1] + corre(i)[1]] + ([i[:-1] + "c"] if var else []); img[i] = im; x += w + 2; fila = max(fila, h)
+    rect[i] = [x, y, w, h, b[0] + corre(i)[0], b[1] + corre(i)[1]] + ([madre(i)] if var else []); img[i] = im; x += w + 2; fila = max(fila, h)
 hoja = Image.new("RGBA", (W, y + fila))
 for i, im in img.items(): hoja.paste(im, tuple(rect[i][:2]))
 hoja.save(f"{OUT}/hoja.webp", method=4, **({"lossless": True} if res == 1 else {"quality": 92}))

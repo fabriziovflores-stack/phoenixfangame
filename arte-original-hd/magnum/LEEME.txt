@@ -1,0 +1,6 @@
+ACTA CERO  /  Magnum Clint Magnum
+Cada pose contiene seis cuadros PNG transparentes de 1440 × 1080. Mantén el lienzo completo. El centro de referencia está en x=720 durante la investigación y x=965 en el tribunal, con la base en y=1080.
+0, 1, 2 corresponden a ojos abiertos con boca cerrada, entreabierta y abierta.
+3, 4, 5 son las mismas bocas durante el parpadeo.
+En Tribunal/protesto, 6 y 7 preparan la extensión del brazo.
+Cada clips.json define idle, hablar y parpadeo. Para el gesto completo usa protesto. Cada entrada de seq indica el PNG relativo a su carpeta y la duración en ticks a 60 Hz. Usa cambios de cuadro directos. Para parpadear durante un diálogo sincronizado, suma 3 al índice de boca durante 5 o 6 ticks y vuelve al índice de habla. Para sostener la risa usa 5 y para el suspiro, 3.
