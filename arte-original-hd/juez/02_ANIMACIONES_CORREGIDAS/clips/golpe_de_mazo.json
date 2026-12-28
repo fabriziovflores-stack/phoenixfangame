@@ -1,0 +1,42 @@
+{
+  "name": "Golpe de mazo",
+  "frames": [
+    {
+      "archivo": "frames/000.png",
+      "ticks": 19
+    },
+    {
+      "archivo": "frames/019.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/020.png",
+      "ticks": 10
+    },
+    {
+      "archivo": "frames/021.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/024.png",
+      "ticks": 2
+    },
+    {
+      "archivo": "frames/022.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/023.png",
+      "ticks": 22
+    },
+    {
+      "archivo": "frames/024.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 23
+    }
+  ],
+  "loop": false
+}

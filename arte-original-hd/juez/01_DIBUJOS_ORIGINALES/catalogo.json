@@ -1,0 +1,219 @@
+{
+  "personaje": "Juez",
+  "nota": "El original completo está incluido. Los recortes son píxeles idénticos a los originales; no se han reescalado ni modificado. Algunas hojas son material previo a las correcciones finales.",
+  "hojas": [
+    {
+      "archivo": "hojas/01_cuerpo_y_mazo.png",
+      "nombre_fuente": "ja.png",
+      "ancho": 1536,
+      "alto": 1024,
+      "sha256": "cfc7425b93745e5851aaca61898103c832b77dd9e313b278345b907421ff4d29",
+      "recortes": [
+        {
+          "archivo": "recortes/01_cuerpo_y_mazo/pose_01.png",
+          "rectangulo": [
+            4,
+            10,
+            503,
+            489
+          ],
+          "dibujo_ancho": 495,
+          "dibujo_alto": 481,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_cuerpo_y_mazo/pose_02.png",
+          "rectangulo": [
+            516,
+            9,
+            503,
+            490
+          ],
+          "dibujo_ancho": 495,
+          "dibujo_alto": 482,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_cuerpo_y_mazo/pose_03.png",
+          "rectangulo": [
+            1029,
+            9,
+            504,
+            487
+          ],
+          "dibujo_ancho": 496,
+          "dibujo_alto": 479,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_cuerpo_y_mazo/pose_04.png",
+          "rectangulo": [
+            4,
+            520,
+            504,
+            491
+          ],
+          "dibujo_ancho": 496,
+          "dibujo_alto": 483,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_cuerpo_y_mazo/pose_05.png",
+          "rectangulo": [
+            507,
+            522,
+            513,
+            489
+          ],
+          "dibujo_ancho": 505,
+          "dibujo_alto": 481,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_cuerpo_y_mazo/pose_06.png",
+          "rectangulo": [
+            1023,
+            561,
+            513,
+            447
+          ],
+          "dibujo_ancho": 505,
+          "dibujo_alto": 439,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        }
+      ]
+    },
+    {
+      "archivo": "hojas/02_expresiones_cabeza.png",
+      "nombre_fuente": "jb.png",
+      "ancho": 1254,
+      "alto": 1254,
+      "sha256": "aaa0ce5dc8839fb3d2c5d25db037d145483d5075876ba481ad54b205457c3716",
+      "recortes": [
+        {
+          "archivo": "recortes/02_expresiones_cabeza/pose_01.png",
+          "rectangulo": [
+            20,
+            9,
+            380,
+            384
+          ],
+          "dibujo_ancho": 372,
+          "dibujo_alto": 376,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_expresiones_cabeza/pose_02.png",
+          "rectangulo": [
+            438,
+            10,
+            380,
+            383
+          ],
+          "dibujo_ancho": 372,
+          "dibujo_alto": 375,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_expresiones_cabeza/pose_03.png",
+          "rectangulo": [
+            856,
+            10,
+            380,
+            390
+          ],
+          "dibujo_ancho": 372,
+          "dibujo_alto": 382,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_expresiones_cabeza/pose_04.png",
+          "rectangulo": [
+            28,
+            427,
+            367,
+            382
+          ],
+          "dibujo_ancho": 359,
+          "dibujo_alto": 374,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_expresiones_cabeza/pose_05.png",
+          "rectangulo": [
+            438,
+            428,
+            380,
+            380
+          ],
+          "dibujo_ancho": 372,
+          "dibujo_alto": 372,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_expresiones_cabeza/pose_06.png",
+          "rectangulo": [
+            860,
+            427,
+            366,
+            381
+          ],
+          "dibujo_ancho": 358,
+          "dibujo_alto": 373,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_expresiones_cabeza/pose_07.png",
+          "rectangulo": [
+            20,
+            846,
+            380,
+            383
+          ],
+          "dibujo_ancho": 372,
+          "dibujo_alto": 375,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_expresiones_cabeza/pose_08.png",
+          "rectangulo": [
+            435,
+            850,
+            386,
+            388
+          ],
+          "dibujo_ancho": 378,
+          "dibujo_alto": 380,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_expresiones_cabeza/pose_09.png",
+          "rectangulo": [
+            855,
+            847,
+            383,
+            383
+          ],
+          "dibujo_ancho": 375,
+          "dibujo_alto": 375,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,796 @@
+{
+  "fps": 60,
+  "version": "Juez",
+  "width": 512,
+  "height": 512,
+  "anchor": [
+    256,
+    494
+  ],
+  "clips": {
+    "reposo": {
+      "name": "Reposo",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 61
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 69
+        }
+      ],
+      "loop": true
+    },
+    "habla": {
+      "name": "Habla",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 10
+        },
+        {
+          "archivo": "frames/002.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/003.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/002.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 8
+        },
+        {
+          "archivo": "frames/002.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 12
+        },
+        {
+          "archivo": "frames/002.png",
+          "ticks": 4
+        },
+        {
+          "archivo": "frames/003.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/002.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 19
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 17
+        }
+      ],
+      "loop": true
+    },
+    "deliberacion": {
+      "name": "Deliberación",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 11
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 17
+        },
+        {
+          "archivo": "frames/025.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/026.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/025.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 10
+        },
+        {
+          "archivo": "frames/025.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 27
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 20
+        }
+      ],
+      "loop": false
+    },
+    "asentimiento": {
+      "name": "Asentimiento",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 16
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/011.png",
+          "ticks": 15
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 29
+        }
+      ],
+      "loop": false
+    },
+    "mira_a_la_izquierda": {
+      "name": "Mira a la izquierda",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 12
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 4
+        },
+        {
+          "archivo": "frames/007.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/010.png",
+          "ticks": 42
+        },
+        {
+          "archivo": "frames/007.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 16
+        }
+      ],
+      "loop": false
+    },
+    "mira_a_la_derecha": {
+      "name": "Mira a la derecha",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 12
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 4
+        },
+        {
+          "archivo": "frames/008.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/009.png",
+          "ticks": 42
+        },
+        {
+          "archivo": "frames/008.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 16
+        }
+      ],
+      "loop": false
+    },
+    "negacion": {
+      "name": "Negación",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 11
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/007.png",
+          "ticks": 10
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/008.png",
+          "ticks": 11
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/007.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 15
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 19
+        }
+      ],
+      "loop": false
+    },
+    "pensativo": {
+      "name": "Pensativo",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/009.png",
+          "ticks": 11
+        },
+        {
+          "archivo": "frames/017.png",
+          "ticks": 57
+        },
+        {
+          "archivo": "frames/009.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 14
+        }
+      ],
+      "loop": false
+    },
+    "pregunta": {
+      "name": "Pregunta",
+      "frames": [
+        {
+          "archivo": "frames/017.png",
+          "ticks": 16
+        },
+        {
+          "archivo": "frames/018.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/029.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/018.png",
+          "ticks": 4
+        },
+        {
+          "archivo": "frames/017.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/018.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/017.png",
+          "ticks": 10
+        },
+        {
+          "archivo": "frames/018.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/029.png",
+          "ticks": 8
+        },
+        {
+          "archivo": "frames/018.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/017.png",
+          "ticks": 28
+        }
+      ],
+      "loop": true
+    },
+    "preocupacion": {
+      "name": "Preocupación",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 10
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/012.png",
+          "ticks": 45
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/012.png",
+          "ticks": 34
+        }
+      ],
+      "loop": false
+    },
+    "comprension": {
+      "name": "Comprensión",
+      "frames": [
+        {
+          "archivo": "frames/012.png",
+          "ticks": 17
+        },
+        {
+          "archivo": "frames/013.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/014.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/013.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/012.png",
+          "ticks": 11
+        },
+        {
+          "archivo": "frames/013.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/012.png",
+          "ticks": 17
+        },
+        {
+          "archivo": "frames/013.png",
+          "ticks": 4
+        },
+        {
+          "archivo": "frames/014.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/013.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/012.png",
+          "ticks": 25
+        }
+      ],
+      "loop": true
+    },
+    "sorpresa": {
+      "name": "Sorpresa",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 16
+        },
+        {
+          "archivo": "frames/004.png",
+          "ticks": 4
+        },
+        {
+          "archivo": "frames/005.png",
+          "ticks": 21
+        },
+        {
+          "archivo": "frames/006.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/004.png",
+          "ticks": 23
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 21
+        }
+      ],
+      "loop": false
+    },
+    "incredulidad": {
+      "name": "Incredulidad",
+      "frames": [
+        {
+          "archivo": "frames/004.png",
+          "ticks": 18
+        },
+        {
+          "archivo": "frames/006.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/005.png",
+          "ticks": 8
+        },
+        {
+          "archivo": "frames/006.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/004.png",
+          "ticks": 20
+        },
+        {
+          "archivo": "frames/006.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/005.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/006.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/004.png",
+          "ticks": 33
+        }
+      ],
+      "loop": true
+    },
+    "carcajada": {
+      "name": "Carcajada",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 14
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/016.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/015.png",
+          "ticks": 11
+        },
+        {
+          "archivo": "frames/016.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/015.png",
+          "ticks": 10
+        },
+        {
+          "archivo": "frames/016.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/015.png",
+          "ticks": 8
+        },
+        {
+          "archivo": "frames/016.png",
+          "ticks": 15
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 10
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 21
+        }
+      ],
+      "loop": false
+    },
+    "advertencia": {
+      "name": "Advertencia",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 16
+        },
+        {
+          "archivo": "frames/019.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/020.png",
+          "ticks": 20
+        },
+        {
+          "archivo": "frames/028.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/021.png",
+          "ticks": 8
+        },
+        {
+          "archivo": "frames/028.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/020.png",
+          "ticks": 14
+        },
+        {
+          "archivo": "frames/028.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/020.png",
+          "ticks": 24
+        },
+        {
+          "archivo": "frames/024.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 18
+        }
+      ],
+      "loop": false
+    },
+    "golpe_de_mazo": {
+      "name": "Golpe de mazo",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 19
+        },
+        {
+          "archivo": "frames/019.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/020.png",
+          "ticks": 10
+        },
+        {
+          "archivo": "frames/021.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/024.png",
+          "ticks": 2
+        },
+        {
+          "archivo": "frames/022.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/023.png",
+          "ticks": 22
+        },
+        {
+          "archivo": "frames/024.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 23
+        }
+      ],
+      "loop": false
+    },
+    "orden_en_la_sala": {
+      "name": "Orden en la sala",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 14
+        },
+        {
+          "archivo": "frames/019.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/020.png",
+          "ticks": 10
+        },
+        {
+          "archivo": "frames/024.png",
+          "ticks": 2
+        },
+        {
+          "archivo": "frames/022.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/023.png",
+          "ticks": 11
+        },
+        {
+          "archivo": "frames/024.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/020.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/024.png",
+          "ticks": 2
+        },
+        {
+          "archivo": "frames/022.png",
+          "ticks": 12
+        },
+        {
+          "archivo": "frames/027.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/023.png",
+          "ticks": 11
+        },
+        {
+          "archivo": "frames/027.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/022.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/027.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/023.png",
+          "ticks": 20
+        },
+        {
+          "archivo": "frames/024.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 25
+        }
+      ],
+      "loop": false
+    },
+    "veredicto": {
+      "name": "Veredicto",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 14
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/011.png",
+          "ticks": 24
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/025.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/026.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/025.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 17
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 16
+        },
+        {
+          "archivo": "frames/002.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/003.png",
+          "ticks": 8
+        },
+        {
+          "archivo": "frames/002.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 15
+        },
+        {
+          "archivo": "frames/019.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/020.png",
+          "ticks": 22
+        },
+        {
+          "archivo": "frames/024.png",
+          "ticks": 2
+        },
+        {
+          "archivo": "frames/023.png",
+          "ticks": 35
+        },
+        {
+          "archivo": "frames/024.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 25
+        }
+      ],
+      "loop": false
+    }
+  }
+}

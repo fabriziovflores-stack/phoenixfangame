@@ -1,0 +1,50 @@
+{
+  "name": "Pregunta",
+  "frames": [
+    {
+      "archivo": "frames/017.png",
+      "ticks": 16
+    },
+    {
+      "archivo": "frames/018.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/029.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/018.png",
+      "ticks": 4
+    },
+    {
+      "archivo": "frames/017.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/018.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/017.png",
+      "ticks": 10
+    },
+    {
+      "archivo": "frames/018.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/029.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/018.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/017.png",
+      "ticks": 28
+    }
+  ],
+  "loop": true
+}

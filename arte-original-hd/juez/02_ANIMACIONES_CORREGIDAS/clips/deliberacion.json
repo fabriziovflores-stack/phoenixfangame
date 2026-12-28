@@ -1,0 +1,42 @@
+{
+  "name": "Deliberación",
+  "frames": [
+    {
+      "archivo": "frames/000.png",
+      "ticks": 11
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 17
+    },
+    {
+      "archivo": "frames/025.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/026.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/025.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 10
+    },
+    {
+      "archivo": "frames/025.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 27
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 20
+    }
+  ],
+  "loop": false
+}

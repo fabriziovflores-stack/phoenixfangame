@@ -1,0 +1,26 @@
+{
+  "name": "Levanta el índice",
+  "frames": [
+    {
+      "archivo": "frames/000.png",
+      "ticks": 18
+    },
+    {
+      "archivo": "frames/010.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/011.png",
+      "ticks": 36
+    },
+    {
+      "archivo": "frames/014.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/011.png",
+      "ticks": 24
+    }
+  ],
+  "loop": false
+}

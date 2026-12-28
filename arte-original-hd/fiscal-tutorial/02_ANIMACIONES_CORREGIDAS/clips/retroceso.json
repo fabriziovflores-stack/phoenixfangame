@@ -1,0 +1,34 @@
+{
+  "name": "Retroceso",
+  "frames": [
+    {
+      "archivo": "frames/006.png",
+      "ticks": 10
+    },
+    {
+      "archivo": "frames/025.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/033.png",
+      "ticks": 11
+    },
+    {
+      "archivo": "frames/034.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/033.png",
+      "ticks": 14
+    },
+    {
+      "archivo": "frames/025.png",
+      "ticks": 12
+    },
+    {
+      "archivo": "frames/027.png",
+      "ticks": 21
+    }
+  ],
+  "loop": false
+}

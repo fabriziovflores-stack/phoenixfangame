@@ -1,0 +1,42 @@
+{
+  "name": "Brazos cruzados",
+  "frames": [
+    {
+      "archivo": "frames/017.png",
+      "ticks": 31
+    },
+    {
+      "archivo": "frames/020.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/017.png",
+      "ticks": 15
+    },
+    {
+      "archivo": "frames/018.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/019.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/018.png",
+      "ticks": 4
+    },
+    {
+      "archivo": "frames/017.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/018.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/017.png",
+      "ticks": 24
+    }
+  ],
+  "loop": true
+}

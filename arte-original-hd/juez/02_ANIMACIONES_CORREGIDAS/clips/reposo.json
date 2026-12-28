@@ -1,0 +1,18 @@
+{
+  "name": "Reposo",
+  "frames": [
+    {
+      "archivo": "frames/000.png",
+      "ticks": 61
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 69
+    }
+  ],
+  "loop": true
+}

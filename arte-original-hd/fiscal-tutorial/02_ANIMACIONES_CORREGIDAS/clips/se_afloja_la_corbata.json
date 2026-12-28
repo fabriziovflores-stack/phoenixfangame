@@ -1,0 +1,46 @@
+{
+  "name": "Se afloja la corbata",
+  "frames": [
+    {
+      "archivo": "frames/027.png",
+      "ticks": 10
+    },
+    {
+      "archivo": "frames/029.png",
+      "ticks": 14
+    },
+    {
+      "archivo": "frames/030.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/031.png",
+      "ticks": 14
+    },
+    {
+      "archivo": "frames/032.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/030.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/029.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/031.png",
+      "ticks": 18
+    },
+    {
+      "archivo": "frames/030.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/027.png",
+      "ticks": 19
+    }
+  ],
+  "loop": false
+}

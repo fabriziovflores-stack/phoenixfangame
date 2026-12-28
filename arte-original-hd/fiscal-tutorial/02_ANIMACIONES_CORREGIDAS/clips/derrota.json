@@ -1,0 +1,26 @@
+{
+  "name": "Derrota",
+  "frames": [
+    {
+      "archivo": "frames/036.png",
+      "ticks": 13
+    },
+    {
+      "archivo": "frames/037.png",
+      "ticks": 16
+    },
+    {
+      "archivo": "frames/038.png",
+      "ticks": 12
+    },
+    {
+      "archivo": "frames/039.png",
+      "ticks": 20
+    },
+    {
+      "archivo": "frames/040.png",
+      "ticks": 49
+    }
+  ],
+  "loop": false
+}

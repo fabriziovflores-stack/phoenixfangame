@@ -1,0 +1,34 @@
+{
+  "name": "Sorpresa",
+  "frames": [
+    {
+      "archivo": "frames/000.png",
+      "ticks": 16
+    },
+    {
+      "archivo": "frames/004.png",
+      "ticks": 4
+    },
+    {
+      "archivo": "frames/005.png",
+      "ticks": 21
+    },
+    {
+      "archivo": "frames/006.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/004.png",
+      "ticks": 23
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 21
+    }
+  ],
+  "loop": false
+}

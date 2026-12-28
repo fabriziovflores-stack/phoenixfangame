@@ -1,0 +1,58 @@
+{
+  "name": "Lección",
+  "frames": [
+    {
+      "archivo": "frames/011.png",
+      "ticks": 12
+    },
+    {
+      "archivo": "frames/012.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/013.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/012.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/011.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/012.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/011.png",
+      "ticks": 12
+    },
+    {
+      "archivo": "frames/012.png",
+      "ticks": 4
+    },
+    {
+      "archivo": "frames/013.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/012.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/011.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/014.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/011.png",
+      "ticks": 18
+    }
+  ],
+  "loop": true
+}

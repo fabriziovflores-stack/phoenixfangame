@@ -1,0 +1,26 @@
+{
+  "name": "Preocupación",
+  "frames": [
+    {
+      "archivo": "frames/000.png",
+      "ticks": 10
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/012.png",
+      "ticks": 45
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/012.png",
+      "ticks": 34
+    }
+  ],
+  "loop": false
+}

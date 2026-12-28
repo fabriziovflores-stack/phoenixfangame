@@ -1,0 +1,18 @@
+{
+  "name": "Seriedad",
+  "frames": [
+    {
+      "archivo": "frames/006.png",
+      "ticks": 47
+    },
+    {
+      "archivo": "frames/007.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/006.png",
+      "ticks": 64
+    }
+  ],
+  "loop": true
+}

@@ -1,0 +1,50 @@
+{
+  "name": "Advertencia",
+  "frames": [
+    {
+      "archivo": "frames/000.png",
+      "ticks": 16
+    },
+    {
+      "archivo": "frames/019.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/020.png",
+      "ticks": 20
+    },
+    {
+      "archivo": "frames/028.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/021.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/028.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/020.png",
+      "ticks": 14
+    },
+    {
+      "archivo": "frames/028.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/020.png",
+      "ticks": 24
+    },
+    {
+      "archivo": "frames/024.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 18
+    }
+  ],
+  "loop": false
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Pensativo",
+  "frames": [
+    {
+      "archivo": "frames/000.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/009.png",
+      "ticks": 11
+    },
+    {
+      "archivo": "frames/017.png",
+      "ticks": 57
+    },
+    {
+      "archivo": "frames/009.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 14
+    }
+  ],
+  "loop": false
+}

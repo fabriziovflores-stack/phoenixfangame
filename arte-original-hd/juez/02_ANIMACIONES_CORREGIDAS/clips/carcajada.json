@@ -1,0 +1,50 @@
+{
+  "name": "Carcajada",
+  "frames": [
+    {
+      "archivo": "frames/000.png",
+      "ticks": 14
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/016.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/015.png",
+      "ticks": 11
+    },
+    {
+      "archivo": "frames/016.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/015.png",
+      "ticks": 10
+    },
+    {
+      "archivo": "frames/016.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/015.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/016.png",
+      "ticks": 15
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 10
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 21
+    }
+  ],
+  "loop": false
+}

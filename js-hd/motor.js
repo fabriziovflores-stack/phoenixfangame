@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
 /* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
 function hoja(quien){
-  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=21`; HOJAS[quien]=im; }
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=22`; HOJAS[quien]=im; }
   return HOJAS[quien];
 }
 /* Un gesto (ver gestos.json): entrada (una vez, el texto la espera) -> quieto con parpadeo / habla -> salida.
@@ -29,6 +29,7 @@ function ponGesto(quien,gesto,listo,golpe){
   Object.assign(actor,{quien,gesto,g,desde:ahora,hablando:false,boca:-1,parpadeo:proximoParpadeo(ahora),alEntrar:null,golpe:null});
   if(igual||!g.entrada){ actor.fase="quieto"; golpe?.(); listo(); return; }
   actor.fase="entrada";
+  actor.golpes=[].concat(g.impacto||[]);              // un gesto puede golpear más de una vez
   if(golpe){ if(g.impacto) actor.golpe=golpe; else golpe(); }
   if(g.junto) listo(); else actor.alEntrar=listo;
 }
@@ -55,7 +56,7 @@ function habla(si){
 function avanzaEntrada(ahora){
   if(actor.fase!=="entrada") return;
   const g=actor.g, t=ahora-actor.desde;
-  if(actor.golpe&&t>=g.impacto*TICK){ actor.golpe(); actor.golpe=null; }
+  if(actor.golpe&&t>=actor.golpes[0]*TICK){ actor.golpe(); actor.golpes.shift(); if(!actor.golpes.length) actor.golpe=null; }
   if(t>=largo(g.entrada)) terminaEntrada(ahora);
 }
 function cuadroActual(ahora){
@@ -93,7 +94,7 @@ function dibuja(ahora){
 
 /* ---------- Escena: un fondo suelto, o el tribunal con sus puestos (herramientas/tribunal_hd.py) ---------- */
 const TRIB="assets-hd/tribunal/";
-const PUESTOS={ defensa:{mesa:true,x:0}, estrado:{x:3360}, fiscalia:{mesa:true,x:6720}, ayudante:{mesa:true, delante:true} };   // x = dónde está en el recorrido de la cámara; delante = el personaje va por delante de la mesa
+const PUESTOS={ defensa:{mesa:true,x:0}, estrado:{x:3360}, fiscalia:{mesa:true,x:6720}, ayudante:{mesa:true, delante:true}, juez:{mesa:true, delante:true} };   // x = dónde está en el recorrido de la cámara; delante = el personaje va por delante de la mesa
 const BARRIDO=30*CUADRO_DS;               // 30 cuadros, como en la DS (docs/camara-nds.md)
 let puesto=null, barrido=null;          // puesto=null: fuera del tribunal
 const IMG={};

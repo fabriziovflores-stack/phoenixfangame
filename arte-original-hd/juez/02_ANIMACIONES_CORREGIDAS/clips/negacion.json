@@ -1,0 +1,42 @@
+{
+  "name": "Negación",
+  "frames": [
+    {
+      "archivo": "frames/000.png",
+      "ticks": 11
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/007.png",
+      "ticks": 10
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/008.png",
+      "ticks": 11
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/007.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 15
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 19
+    }
+  ],
+  "loop": false
+}

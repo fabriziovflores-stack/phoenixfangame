@@ -1,0 +1,42 @@
+{
+  "name": "Incredulidad",
+  "frames": [
+    {
+      "archivo": "frames/004.png",
+      "ticks": 18
+    },
+    {
+      "archivo": "frames/006.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/005.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/006.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/004.png",
+      "ticks": 20
+    },
+    {
+      "archivo": "frames/006.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/005.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/006.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/004.png",
+      "ticks": 33
+    }
+  ],
+  "loop": true
+}

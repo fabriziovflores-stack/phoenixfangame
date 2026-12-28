@@ -1,0 +1,82 @@
+{
+  "name": "Veredicto",
+  "frames": [
+    {
+      "archivo": "frames/000.png",
+      "ticks": 14
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/011.png",
+      "ticks": 24
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/025.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/026.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/025.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 17
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 16
+    },
+    {
+      "archivo": "frames/002.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/003.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/002.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 15
+    },
+    {
+      "archivo": "frames/019.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/020.png",
+      "ticks": 22
+    },
+    {
+      "archivo": "frames/024.png",
+      "ticks": 2
+    },
+    {
+      "archivo": "frames/023.png",
+      "ticks": 35
+    },
+    {
+      "archivo": "frames/024.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 25
+    }
+  ],
+  "loop": false
+}

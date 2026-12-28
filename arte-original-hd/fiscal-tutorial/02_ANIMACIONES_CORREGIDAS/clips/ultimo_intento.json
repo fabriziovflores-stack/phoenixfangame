@@ -1,0 +1,42 @@
+{
+  "name": "Último intento",
+  "frames": [
+    {
+      "archivo": "frames/027.png",
+      "ticks": 10
+    },
+    {
+      "archivo": "frames/030.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/036.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/035.png",
+      "ticks": 12
+    },
+    {
+      "archivo": "frames/036.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/035.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/036.png",
+      "ticks": 11
+    },
+    {
+      "archivo": "frames/035.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/036.png",
+      "ticks": 21
+    }
+  ],
+  "loop": false
+}

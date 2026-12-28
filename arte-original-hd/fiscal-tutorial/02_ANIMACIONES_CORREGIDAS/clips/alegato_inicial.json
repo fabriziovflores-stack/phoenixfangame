@@ -1,0 +1,66 @@
+{
+  "name": "Alegato inicial",
+  "frames": [
+    {
+      "archivo": "frames/000.png",
+      "ticks": 13
+    },
+    {
+      "archivo": "frames/002.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/003.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/002.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/002.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 14
+    },
+    {
+      "archivo": "frames/002.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/003.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/002.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/002.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 13
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 17
+    }
+  ],
+  "loop": true
+}

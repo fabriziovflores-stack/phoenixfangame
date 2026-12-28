@@ -1,0 +1,46 @@
+{
+  "name": "Réplica",
+  "frames": [
+    {
+      "archivo": "frames/006.png",
+      "ticks": 15
+    },
+    {
+      "archivo": "frames/008.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/009.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/008.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/006.png",
+      "ticks": 12
+    },
+    {
+      "archivo": "frames/008.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/006.png",
+      "ticks": 9
+    },
+    {
+      "archivo": "frames/009.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/008.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/006.png",
+      "ticks": 23
+    }
+  ],
+  "loop": true
+}

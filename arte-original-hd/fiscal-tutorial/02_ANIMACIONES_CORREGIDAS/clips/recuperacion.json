@@ -1,0 +1,62 @@
+{
+  "name": "Recuperación",
+  "frames": [
+    {
+      "archivo": "frames/040.png",
+      "ticks": 16
+    },
+    {
+      "archivo": "frames/039.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/037.png",
+      "ticks": 14
+    },
+    {
+      "archivo": "frames/031.png",
+      "ticks": 16
+    },
+    {
+      "archivo": "frames/029.png",
+      "ticks": 10
+    },
+    {
+      "archivo": "frames/027.png",
+      "ticks": 13
+    },
+    {
+      "archivo": "frames/007.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/006.png",
+      "ticks": 12
+    },
+    {
+      "archivo": "frames/008.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/009.png",
+      "ticks": 8
+    },
+    {
+      "archivo": "frames/008.png",
+      "ticks": 4
+    },
+    {
+      "archivo": "frames/006.png",
+      "ticks": 17
+    },
+    {
+      "archivo": "frames/001.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/000.png",
+      "ticks": 21
+    }
+  ],
+  "loop": false
+}

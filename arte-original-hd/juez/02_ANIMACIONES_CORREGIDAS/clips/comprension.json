@@ -1,0 +1,50 @@
+{
+  "name": "Comprensión",
+  "frames": [
+    {
+      "archivo": "frames/012.png",
+      "ticks": 17
+    },
+    {
+      "archivo": "frames/013.png",
+      "ticks": 6
+    },
+    {
+      "archivo": "frames/014.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/013.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/012.png",
+      "ticks": 11
+    },
+    {
+      "archivo": "frames/013.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/012.png",
+      "ticks": 17
+    },
+    {
+      "archivo": "frames/013.png",
+      "ticks": 4
+    },
+    {
+      "archivo": "frames/014.png",
+      "ticks": 7
+    },
+    {
+      "archivo": "frames/013.png",
+      "ticks": 5
+    },
+    {
+      "archivo": "frames/012.png",
+      "ticks": 25
+    }
+  ],
+  "loop": true
+}

@@ -1,0 +1,752 @@
+{
+  "fps": 60,
+  "version": "V4",
+  "width": 512,
+  "height": 384,
+  "anchor": [
+    256,
+    384
+  ],
+  "clips": {
+    "reposo": {
+      "name": "Reposo",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 55
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 73
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 27
+        }
+      ],
+      "loop": true
+    },
+    "alegato_inicial": {
+      "name": "Alegato inicial",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 13
+        },
+        {
+          "archivo": "frames/002.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/003.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/002.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/002.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 14
+        },
+        {
+          "archivo": "frames/002.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/003.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/002.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/002.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 13
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 17
+        }
+      ],
+      "loop": true
+    },
+    "suficiencia": {
+      "name": "Suficiencia",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 10
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/004.png",
+          "ticks": 19
+        },
+        {
+          "archivo": "frames/005.png",
+          "ticks": 8
+        },
+        {
+          "archivo": "frames/004.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/005.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/004.png",
+          "ticks": 18
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 25
+        }
+      ],
+      "loop": false
+    },
+    "seriedad": {
+      "name": "Seriedad",
+      "frames": [
+        {
+          "archivo": "frames/006.png",
+          "ticks": 47
+        },
+        {
+          "archivo": "frames/007.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/006.png",
+          "ticks": 64
+        }
+      ],
+      "loop": true
+    },
+    "replica": {
+      "name": "Réplica",
+      "frames": [
+        {
+          "archivo": "frames/006.png",
+          "ticks": 15
+        },
+        {
+          "archivo": "frames/008.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/009.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/008.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/006.png",
+          "ticks": 12
+        },
+        {
+          "archivo": "frames/008.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/006.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/009.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/008.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/006.png",
+          "ticks": 23
+        }
+      ],
+      "loop": true
+    },
+    "levanta_el_indice": {
+      "name": "Levanta el índice",
+      "frames": [
+        {
+          "archivo": "frames/000.png",
+          "ticks": 18
+        },
+        {
+          "archivo": "frames/010.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/011.png",
+          "ticks": 36
+        },
+        {
+          "archivo": "frames/014.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/011.png",
+          "ticks": 24
+        }
+      ],
+      "loop": false
+    },
+    "leccion": {
+      "name": "Lección",
+      "frames": [
+        {
+          "archivo": "frames/011.png",
+          "ticks": 12
+        },
+        {
+          "archivo": "frames/012.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/013.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/012.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/011.png",
+          "ticks": 8
+        },
+        {
+          "archivo": "frames/012.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/011.png",
+          "ticks": 12
+        },
+        {
+          "archivo": "frames/012.png",
+          "ticks": 4
+        },
+        {
+          "archivo": "frames/013.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/012.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/011.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/014.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/011.png",
+          "ticks": 18
+        }
+      ],
+      "loop": true
+    },
+    "carcajada": {
+      "name": "Carcajada",
+      "frames": [
+        {
+          "archivo": "frames/011.png",
+          "ticks": 11
+        },
+        {
+          "archivo": "frames/014.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/016.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/015.png",
+          "ticks": 11
+        },
+        {
+          "archivo": "frames/016.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/015.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/016.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/015.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/016.png",
+          "ticks": 17
+        },
+        {
+          "archivo": "frames/014.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/011.png",
+          "ticks": 11
+        },
+        {
+          "archivo": "frames/010.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 20
+        }
+      ],
+      "loop": false
+    },
+    "brazos_cruzados": {
+      "name": "Brazos cruzados",
+      "frames": [
+        {
+          "archivo": "frames/017.png",
+          "ticks": 31
+        },
+        {
+          "archivo": "frames/020.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/017.png",
+          "ticks": 15
+        },
+        {
+          "archivo": "frames/018.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/019.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/018.png",
+          "ticks": 4
+        },
+        {
+          "archivo": "frames/017.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/018.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/017.png",
+          "ticks": 24
+        }
+      ],
+      "loop": true
+    },
+    "se_alisa_el_pelo": {
+      "name": "Se alisa el pelo",
+      "frames": [
+        {
+          "archivo": "frames/017.png",
+          "ticks": 14
+        },
+        {
+          "archivo": "frames/020.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/022.png",
+          "ticks": 18
+        },
+        {
+          "archivo": "frames/021.png",
+          "ticks": 8
+        },
+        {
+          "archivo": "frames/022.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/021.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/022.png",
+          "ticks": 26
+        },
+        {
+          "archivo": "frames/020.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/017.png",
+          "ticks": 21
+        }
+      ],
+      "loop": false
+    },
+    "protesto": {
+      "name": "Protesto",
+      "frames": [
+        {
+          "archivo": "frames/006.png",
+          "ticks": 13
+        },
+        {
+          "archivo": "frames/041.png",
+          "ticks": 8
+        },
+        {
+          "archivo": "frames/024.png",
+          "ticks": 3
+        },
+        {
+          "archivo": "frames/023.png",
+          "ticks": 15
+        },
+        {
+          "archivo": "frames/024.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/023.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/024.png",
+          "ticks": 21
+        },
+        {
+          "archivo": "frames/041.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/006.png",
+          "ticks": 22
+        }
+      ],
+      "loop": false
+    },
+    "sorpresa": {
+      "name": "Sorpresa",
+      "frames": [
+        {
+          "archivo": "frames/006.png",
+          "ticks": 18
+        },
+        {
+          "archivo": "frames/007.png",
+          "ticks": 4
+        },
+        {
+          "archivo": "frames/025.png",
+          "ticks": 16
+        },
+        {
+          "archivo": "frames/026.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/025.png",
+          "ticks": 12
+        },
+        {
+          "archivo": "frames/027.png",
+          "ticks": 27
+        }
+      ],
+      "loop": false
+    },
+    "retroceso": {
+      "name": "Retroceso",
+      "frames": [
+        {
+          "archivo": "frames/006.png",
+          "ticks": 10
+        },
+        {
+          "archivo": "frames/025.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/033.png",
+          "ticks": 11
+        },
+        {
+          "archivo": "frames/034.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/033.png",
+          "ticks": 14
+        },
+        {
+          "archivo": "frames/025.png",
+          "ticks": 12
+        },
+        {
+          "archivo": "frames/027.png",
+          "ticks": 21
+        }
+      ],
+      "loop": false
+    },
+    "sudor_frio": {
+      "name": "Sudor frío",
+      "frames": [
+        {
+          "archivo": "frames/027.png",
+          "ticks": 17
+        },
+        {
+          "archivo": "frames/028.png",
+          "ticks": 21
+        },
+        {
+          "archivo": "frames/029.png",
+          "ticks": 10
+        },
+        {
+          "archivo": "frames/030.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/029.png",
+          "ticks": 16
+        },
+        {
+          "archivo": "frames/030.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/027.png",
+          "ticks": 22
+        }
+      ],
+      "loop": false
+    },
+    "se_afloja_la_corbata": {
+      "name": "Se afloja la corbata",
+      "frames": [
+        {
+          "archivo": "frames/027.png",
+          "ticks": 10
+        },
+        {
+          "archivo": "frames/029.png",
+          "ticks": 14
+        },
+        {
+          "archivo": "frames/030.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/031.png",
+          "ticks": 14
+        },
+        {
+          "archivo": "frames/032.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/030.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/029.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/031.png",
+          "ticks": 18
+        },
+        {
+          "archivo": "frames/030.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/027.png",
+          "ticks": 19
+        }
+      ],
+      "loop": false
+    },
+    "ultimo_intento": {
+      "name": "Último intento",
+      "frames": [
+        {
+          "archivo": "frames/027.png",
+          "ticks": 10
+        },
+        {
+          "archivo": "frames/030.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/036.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/035.png",
+          "ticks": 12
+        },
+        {
+          "archivo": "frames/036.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/035.png",
+          "ticks": 9
+        },
+        {
+          "archivo": "frames/036.png",
+          "ticks": 11
+        },
+        {
+          "archivo": "frames/035.png",
+          "ticks": 8
+        },
+        {
+          "archivo": "frames/036.png",
+          "ticks": 21
+        }
+      ],
+      "loop": false
+    },
+    "derrota": {
+      "name": "Derrota",
+      "frames": [
+        {
+          "archivo": "frames/036.png",
+          "ticks": 13
+        },
+        {
+          "archivo": "frames/037.png",
+          "ticks": 16
+        },
+        {
+          "archivo": "frames/038.png",
+          "ticks": 12
+        },
+        {
+          "archivo": "frames/039.png",
+          "ticks": 20
+        },
+        {
+          "archivo": "frames/040.png",
+          "ticks": 49
+        }
+      ],
+      "loop": false
+    },
+    "recuperacion": {
+      "name": "Recuperación",
+      "frames": [
+        {
+          "archivo": "frames/040.png",
+          "ticks": 16
+        },
+        {
+          "archivo": "frames/039.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/037.png",
+          "ticks": 14
+        },
+        {
+          "archivo": "frames/031.png",
+          "ticks": 16
+        },
+        {
+          "archivo": "frames/029.png",
+          "ticks": 10
+        },
+        {
+          "archivo": "frames/027.png",
+          "ticks": 13
+        },
+        {
+          "archivo": "frames/007.png",
+          "ticks": 7
+        },
+        {
+          "archivo": "frames/006.png",
+          "ticks": 12
+        },
+        {
+          "archivo": "frames/008.png",
+          "ticks": 5
+        },
+        {
+          "archivo": "frames/009.png",
+          "ticks": 8
+        },
+        {
+          "archivo": "frames/008.png",
+          "ticks": 4
+        },
+        {
+          "archivo": "frames/006.png",
+          "ticks": 17
+        },
+        {
+          "archivo": "frames/001.png",
+          "ticks": 6
+        },
+        {
+          "archivo": "frames/000.png",
+          "ticks": 21
+        }
+      ],
+      "loop": false
+    }
+  }
+}
