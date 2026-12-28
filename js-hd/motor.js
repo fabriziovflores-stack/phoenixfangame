@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
 /* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
 function hoja(quien){
-  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=28`; HOJAS[quien]=im; }
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=29`; HOJAS[quien]=im; }
   return HOJAS[quien];
 }
 /* Un gesto (ver gestos.json): entrada (una vez, el texto la espera) -> quieto con parpadeo / habla -> salida.
@@ -190,9 +190,9 @@ function preparaCuadro(nombre,clase){
   $("texto").textContent=""; $("texto").className=clase; $("sigue").classList.remove("ve"); $("atras").classList.remove("ve"); $("sigue").classList.toggle("medio",!!examen);
   $("b-presionar").hidden=!examen; $("b-expediente").hidden=!inventario().length; $("t-expediente").textContent=examen?"Presentar":"Expediente";
 }
-function escribe(nombre,texto,fem,fin,clase="",lento=false){   // clase: "declaracion" (verde) o "titulo" (naranja, al centro)
+function escribe(nombre,texto,fem,fin,clase="",{lento,oculto}={}){   // clase: "declaracion" (verde) o "titulo" (naranja, al centro)
   const pensar=texto.startsWith("(")||clase==="titulo"; preparaCuadro(clase==="titulo"?"":nombre,clase||(pensar?"pensamiento":"")); $("cuadro").classList.add("ve");
-  tx={texto,i:0,toca:performance.now(),suena:true,fem,habla:!pensar,vel:lento?2.2:1}; alSeguir=fin; habla(!pensar);
+  tx={texto,i:0,toca:performance.now(),suena:true,fem,habla:!pensar&&!oculto,vel:lento?2.2:1}; alSeguir=fin; habla(tx.habla);   // oculto: habla alguien que no se ve; la boca del que está en pantalla queda quieta
 }
 function escribeHasta(ahora){              // lo llama cada cuadro de pantalla: así el ritmo no se atrasa
   if(!tx) return;
@@ -277,7 +277,7 @@ function letrero(lineas,fin){
 function escena(e,fin){
   ocupado=true; $("cuadro").classList.remove("ve"); if(e.sonido) bullicio(e.sonido);
   negro(true,600,()=>luego(e.espera||250,()=>{
-    borraActor(); if(e.fondo) enFondo(e.fondo);
+    borraActor(); vistos.clear(); if(e.fondo) enFondo(e.fondo);
     if(e.corte){ ocupado=false; negro(false); fin(); } else negro(false,750,()=>{ ocupado=false; fin(); });
   }));
 }
@@ -295,7 +295,7 @@ function paso(p,fin){
   if(p.escena){ escena(p.escena,fin); return; }
   if(p.apaga){ ocupado=true; $("cuadro").classList.remove("ve"); $("fondo").classList.add("apagado"); luego(1100,()=>{ ocupado=false; fin(); }); return; }
   const golpe=p.sfx?()=>sfx(p.sfx):null, ch=CASO.personajes[p.quien];
-  const sigue=()=>dice(p,ch,golpe,fin), a=p.puesto||(puesto||p.lugar==="tribunal"?ch?.puesto:null);
+  const antes=puesto; const sigue=()=>{ cortado=puesto!==antes; dice(p,ch,golpe,fin); }, a=p.puesto||(puesto||p.lugar==="tribunal"?ch?.puesto:null);
   if(p.fondo!==undefined){ enFondo(p.fondo); sigue(); }
   else if(a&&p.barrido&&ch){
     const g=buscaGesto(ch.hoja,gestoDe(p,ch),a);
@@ -327,17 +327,21 @@ function testimonio(t){
 function retrocede(){ if(!barrido&&!ocupado&&!exp&&examen?.i>0) examen.ir(examen.i-1); }
 function presiona(){ if(!barrido&&!ocupado&&!exp) examen?.presiona(); }
 const gestoDe=(p,ch)=>p.gesto||(actor.quien===ch.hoja?actor.gesto:ch.gesto)||"normal";
+/* Quien aparece por primera vez en un lugar entra con un fundido y después habla (sistema del dueño, igual que en la versión DS).
+   Si la cámara cambió de puesto es corte directo, sin fundido. */
+const ENTRADA_MS=300, TRAS_APARECER=120, vistos=new Set(); let cortado=false;
 function dice(p,ch,golpe,fin){
-  if(ch?.oculto&&!puesto){ if(!p.queda) borraActor(); golpe?.(); escribe(ch.nombre,p.texto,!!ch.fem,fin,p.clase,p.lento); }   // no se le ve: solo el fondo
+  if(ch?.oculto&&!puesto){ golpe?.(); escribe(ch.nombre,p.texto,!!ch.fem,fin,p.clase,{lento:p.lento,oculto:true}); }   // no se le ve: sigue en pantalla la persona con la que habla (o nadie, si aún no llega)
   else if(ch){
-    const gesto=gestoDe(p,ch);
+    const gesto=gestoDe(p,ch), nuevo=!vistos.has(ch.hoja)&&!cortado; vistos.add(ch.hoja);
     $("cuadro").classList.remove("ve");    // mientras se mueve no hay cuadro, como en la DS
-    if(p.enPose) Object.assign(actor,{quien:ch.hoja,g:buscaGesto(ch.hoja,gesto,puesto)});    // llega ya en la pose, sin hacer el movimiento
-    const habla=()=>escribe(ch.nombre,p.texto,!!ch.fem,fin,p.clase,p.lento);
-    ponGesto(ch.hoja,gesto,p.espera?()=>luego(p.espera,habla):habla,golpe);
+    if(p.enPose||nuevo) Object.assign(actor,{quien:ch.hoja,gesto,g:buscaGesto(ch.hoja,gesto,puesto),fase:"quieto",desde:performance.now(),hablando:false,boca:-1,parpadeo:proximoParpadeo(performance.now())});    // llega ya en la pose, sin hacer el movimiento
+    const habla=()=>escribe(ch.nombre,p.texto,!!ch.fem,fin,p.clase,{lento:p.lento});
+    const entra=()=>ponGesto(ch.hoja,gesto,p.espera?()=>luego(p.espera,habla):habla,golpe);
+    if(nuevo){ lienzo.animate([{opacity:0},{opacity:1}],{duration:ENTRADA_MS}); luego(ENTRADA_MS+TRAS_APARECER,entra); } else entra();
   } else { golpe?.(); escribe(p.nombre||"",p.texto,false,fin,p.clase); }
 }
-function empieza(caso){ audio(); CASO=caso; pc=0; puesto=null; vida=5; tengo=[...(caso.expediente||[])]; $("portada").style.display="none"; corre(); }
+function empieza(caso){ audio(); CASO=caso; pc=0; puesto=null; vistos.clear(); borraActor(); vida=5; tengo=[...(caso.expediente||[])]; $("portada").style.display="none"; corre(); }
 /* Precarga: todas las hojas de los personajes del caso se bajan antes de empezar, para que nada aparezca tarde */
 function precarga(caso,avance){
   const ims=[...new Set(Object.values(caso.personajes).map(ch=>ch.hoja))].map(hoja);

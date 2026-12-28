@@ -1,5 +1,6 @@
 /* Caso 1: guion del dueño (28 de diciembre de 2026). No cambiar sus frases sin preguntarle.
-   Cross no se ve fuera de la sala de audiencias (pedido del dueño): "oculto". "queda" = habla él, pero sigue a la vista quien estaba. */
+   Cross no se ve fuera de la sala de audiencias (pedido del dueño): "oculto".
+   Al principio no hay nadie en pantalla; desde que llega Magnum, sigue a la vista mientras Cross le habla. */
 CASOS_HD.caso1={
   titulo:"Caso 1",
   personajes:{ juez:{nombre:"Juez", hoja:"juez", puesto:"juez", gesto:"reposo"},
@@ -43,12 +44,12 @@ CASOS_HD.caso1={
     {quien:"magnum", gesto:"relajado", texto:"Te ayudaré con gusto."},
 
     {apaga:true},
-    {quien:"justo", queda:true, texto:"(Mi nombre es Cross Hayes, abogado defensor.)"},
-    {quien:"justo", queda:true, texto:"(Pasé años sin titularme y hace poco me decidí.)"},
-    {quien:"justo", queda:true, texto:"(Este hombre es... el legendario Clint Magnum.)"},
-    {quien:"justo", queda:true, texto:"(Aunque ahora está desaliñado, antes era el abogado más temible.)"},
-    {quien:"justo", queda:true, texto:"(Por eso quise trabajar con él.)"},
-    {quien:"justo", queda:true, texto:"(¡Aunque llevo un mes entero limpiando su oficina!)"},
+    {quien:"justo", texto:"(Mi nombre es Cross Hayes, abogado defensor.)"},
+    {quien:"justo", texto:"(Pasé años sin titularme y hace poco me decidí.)"},
+    {quien:"justo", texto:"(Este hombre es... el legendario Clint Magnum.)"},
+    {quien:"justo", texto:"(Aunque ahora está desaliñado, antes era el abogado más temible.)"},
+    {quien:"justo", texto:"(Por eso quise trabajar con él.)"},
+    {quien:"justo", texto:"(¡Aunque llevo un mes entero limpiando su oficina!)"},
 
     {escena:{sonido:"murmullo", espera:2600, corte:true}, musica:null},
     {quien:"juez", lugar:"tribunal", gesto:"mazo", sfx:"mazo", texto:"Acusación, defensoría."},
