@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
    Al empezar el caso se bajan todas; de a poco, y sin frenar el juego, se abren las de los gestos que vienen (prepara) y se cierran las más viejas.
    Un paso del guion no empieza hasta que su dibujo está abierto: así la escena, la persona y el texto cambian a tiempo. */
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=54`;
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=55`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
   return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return document.createElement("canvas"); });

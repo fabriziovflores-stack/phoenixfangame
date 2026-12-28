@@ -1,5 +1,5 @@
 /* Caso 1: guion del dueño (28 de diciembre de 2026). No cambiar sus frases sin preguntarle.
-   Música (pedido del dueño): Trial ("juicio") al conversar; Moderato en el primer testimonio de Warren y Allegro en los otros dos; Objection! y Cornered donde él los marcó.
+   Música (pedido del dueño): Trial ("juicio") hasta el primer contrainterrogatorio; desde ahí, las conversaciones van en silencio, o con Suspense cuando Blunder contraargumenta; Moderato en el primer testimonio de Warren y Allegro en los otros dos; Objection! y Cornered donde él los marcó.
    Cross no se ve fuera de la sala de audiencias (pedido del dueño): "oculto".
    Al principio no hay nadie en pantalla; desde que llega Magnum, sigue a la vista mientras Cross le habla. */
 CASOS_HD.caso1={
@@ -293,7 +293,7 @@ CASOS_HD.caso1={
     {quien:"justo", gesto:"confianza", texto:"(Basta de las vocales, lo tengo tras las cuerdas.)"},
 
     {quien:"fiscal", burbuja:"protesto", gesto:"protesto", enPose:true, espera:400, musica:null, texto:"[m=carcajada]... Ja... ja... ja."},
-    {quien:"fiscal", gesto:"suficiencia", musica:"juicio", texto:"Un problema de perspectiva, señor."},
+    {quien:"fiscal", gesto:"suficiencia", musica:"suspenso", texto:"Un problema de perspectiva, señor."},
     {quien:"fiscal", gesto:"alegato", texto:"Nuestro testigo observó mal. Es verdad."},
     {quien:"fiscal", gesto:"indice", texto:"Pero eso no convierte a tu cliente en inocente, Magnum."},
     {quien:"justo", gesto:"nervios", texto:"(¡Te estás enfrentando al señor Hayes! Digo, a mí, ¡gordito!)"},
@@ -356,7 +356,7 @@ CASOS_HD.caso1={
     {quien:"magnum", gesto:"risa", texto:"Ja... Relájate, cachorro. Ya le diste el golpe a Plumber."},
 
     {quien:"warren", burbuja:"un-momento", gesto:"furioso", enPose:true, espera:400, musica:null, texto:"¡SEÑORES! ¡No escuchen a esta jovencita!"},
-    {quien:"justo", gesto:"nervios", musica:"juicio", texto:"(... Me cortaré el pelo después del juicio.)"},
+    {quien:"justo", gesto:"nervios", texto:"(... Me cortaré el pelo después del juicio.)"},
     {quien:"warren", gesto:"testimonio", texto:"¡Ya recuerdo lo que vi, su señoría! ¡No entré por la puerta!"},
     {quien:"juez", gesto:"sorpresa", sfx:"shock", texto:"¿Q-quéeeee?"},
     {quien:"warren", gesto:"nervioso", texto:"Tengo algo que confesar, su señoría."},
