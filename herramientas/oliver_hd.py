@@ -70,5 +70,5 @@ def hoja(T):
     for n in N: json.dump({"frames": [{"id": n + "_c", "ticks": 1}]}, open(f"{T}/clips/{n}.json", "w"))
     open(A + "gestos.json", "w").write("{\n" + ",\n".join(f" {json.dumps(k)}: {json.dumps(x, ensure_ascii=False)}" for k, x in G.items()) + "\n}\n")
     subprocess.run([sys.executable, "herramientas/personaje_hd.py", T, A + "gestos.json", "oliver"], check=True)
-LUGAR = [.675, 0, -2]
+LUGAR = [.76, 0, -2]                                   # encuadre cerrado: abajo termina donde termina el dibujo del dueño (más chico se veía «demasiado torso»)
 if __name__ == "__main__": {"sube": lambda: sube(sys.argv[2], sys.argv[3], sys.argv[4:]), "arma": lambda: arma(sys.argv[2]), "hoja": lambda: hoja(sys.argv[2])}[sys.argv[1]]()
