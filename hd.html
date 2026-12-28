@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACTA CERO HD</title>
-<link rel="stylesheet" href="css-hd/estilo.css?v=24">
+<link rel="stylesheet" href="css-hd/estilo.css?v=25">
 </head>
 <body>
 <div id="pantalla">
@@ -17,12 +17,26 @@
     <div id="texto"></div>
     <button id="atras" class="flecha" tabindex="-1" aria-label="Declaración anterior"><svg viewBox="0 0 40 44"><path d="M20 5 6 22l14 17M36 5 22 22l14 17"/></svg></button>
     <button id="sigue" class="flecha" tabindex="-1" aria-label="Seguir"><svg viewBox="0 0 40 44"><path d="m4 5 14 17L4 39M20 5l14 17-14 17"/></svg></button>
-    <div id="atajos">
+    <div class="atajos">
       <button id="b-salir" tabindex="-1"><kbd>Esc</kbd>Portada</button>
-      <button id="b-seguir" tabindex="-1"><kbd>Espacio</kbd>Seguir</button>
       <button id="b-presionar" tabindex="-1" hidden><kbd>Q</kbd>Presionar</button>
+      <button id="b-expediente" tabindex="-1"><kbd>Tab</kbd><span id="t-expediente">Expediente</span></button>
     </div>
   </div>
+  <div id="velo">
+    <div id="expediente">
+      <h2>Pruebas</h2>
+      <div id="ficha"><img id="f-img" alt=""><div><h3 id="f-nombre"></h3><p id="f-texto"></p></div></div>
+      <div id="fila"></div>
+      <div class="atajos">
+        <button id="b-volver" tabindex="-1"><kbd>Esc</kbd>Volver</button>
+        <button id="b-presentar" tabindex="-1"><kbd>E</kbd>Presentar</button>
+      </div>
+    </div>
+  </div>
+  <div id="vida"><i></i><i></i><i></i><i></i><i></i></div>
+  <img id="burbuja" alt="">
+  <div id="destello"></div>
   <div id="portada">
     <h1>ACTA CERO</h1>
     <button data-caso="tutorial">▶ Tutorial</button>
@@ -31,14 +45,14 @@
   </div>
 </div>
 <script>const PERSONAJES_HD={}, CASOS_HD={};</script>
-<script src="assets-hd/personajes/justo/indice.js?v=24"></script>
-<script src="assets-hd/personajes/raskolnikov/indice.js?v=24"></script>
-<script src="assets-hd/personajes/mentor/indice.js?v=24"></script>
-<script src="assets-hd/personajes/fiscal-tutorial/indice.js?v=24"></script>
-<script src="assets-hd/personajes/juez/indice.js?v=24"></script>
-<script src="casos-hd/tutorial.js?v=24"></script>
-<script src="casos-hd/testimonio.js?v=24"></script>
-<script src="casos-hd/demo.js?v=24"></script>
-<script src="js-hd/motor.js?v=24"></script>
+<script src="assets-hd/personajes/justo/indice.js?v=25"></script>
+<script src="assets-hd/personajes/raskolnikov/indice.js?v=25"></script>
+<script src="assets-hd/personajes/mentor/indice.js?v=25"></script>
+<script src="assets-hd/personajes/fiscal-tutorial/indice.js?v=25"></script>
+<script src="assets-hd/personajes/juez/indice.js?v=25"></script>
+<script src="casos-hd/tutorial.js?v=25"></script>
+<script src="casos-hd/testimonio.js?v=25"></script>
+<script src="casos-hd/demo.js?v=25"></script>
+<script src="js-hd/motor.js?v=25"></script>
 </body>
 </html>
