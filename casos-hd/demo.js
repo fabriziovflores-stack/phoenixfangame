@@ -5,7 +5,7 @@ CASOS_HD.demo={
     justo:{nombre:"Cross", hoja:"justo", puesto:"defensa", gesto:"normal"},
     rask:{nombre:"Raskolnikov", hoja:"raskolnikov", puesto:"fiscalia", gesto:"reposo"},
     juez:{nombre:"Juez", hoja:"juez", puesto:"juez", gesto:"reposo"},
-    fiscal:{nombre:"Fiscal", hoja:"fiscal-tutorial", puesto:"fiscalia", gesto:"reposo"} },
+    fiscal:{nombre:"Blunder", hoja:"fiscal-tutorial", puesto:"fiscalia", gesto:"reposo"} },
   guion:[
     /* juez */
     {quien:"juez", gesto:"reposo", lugar:"tribunal", musica:"juicio", texto:"Soy el juez, y este es mi puesto. Hablo un poco más, para que se vea bien cómo muevo la boca."},

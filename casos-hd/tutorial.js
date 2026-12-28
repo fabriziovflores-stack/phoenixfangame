@@ -2,7 +2,7 @@
 CASOS_HD.tutorial={
   titulo:"Tutorial",
   personajes:{ juez:{nombre:"Juez", hoja:"juez", puesto:"juez", gesto:"reposo"},
-    fiscal:{nombre:"Fiscal", hoja:"fiscal-tutorial", puesto:"fiscalia", gesto:"reposo"},
+    fiscal:{nombre:"Blunder", hoja:"fiscal-tutorial", puesto:"fiscalia", gesto:"reposo"},
     justo:{nombre:"Cross", hoja:"justo", puesto:"defensa", gesto:"normal"},
     magnum:{nombre:"Magnum", hoja:"mentor", puesto:"ayudante", gesto:"normal"} },
   guion:[
