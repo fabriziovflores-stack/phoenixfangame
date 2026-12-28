@@ -46,7 +46,7 @@ for g, d in defs.items():
     gestos[g] = {k: v for k, v in r.items() if v != []}
 # posición propia de cada dibujo (manifest "stage.registration"): sin esto el cuerpo salta de lado entre cuadros
 man = SRC + "/manifest_original.json"; reg = (json.load(open(man)).get("stage", {}).get("registration", []) if os.path.exists(man) else [])
-def corre(i): return (reg[i]["x"] - reg[0]["x"] + 256 - centro, reg[i]["y"]) if reg else (0, 0)
+def corre(i): return (round((reg[i]["x"] - reg[0]["x"]) * res + 256 * res - centro), round(reg[i]["y"] * res)) if reg else (0, 0)
 if reg: b0 = Image.open(f"{SRC}/frames/000.png").getbbox(); centro = (b0[0] + b0[2]) // 2
 def tono(im):
     import numpy as np
@@ -63,12 +63,12 @@ def tono(im):
     o = Image.fromarray(((v * (1 - m[..., None]) + nuevo * m[..., None]).clip(0, 1) * 255).astype(np.uint8)); al = im.getchannel("A"); n = ton["borde"]
     fino = al.filter(ImageFilter.MinFilter(2 * n + 1)).filter(ImageFilter.GaussianBlur(.8)); o.putalpha(Image.fromarray(np.minimum(np.asarray(al), np.asarray(fino)))); return o
 def rellena(im):
-    px = im.load(); y1 = rel["hasta"]
-    for x in range(*rel["x"]):
+    px = im.load(); y1 = min(round(rel["hasta"] * res), im.height - 1); n = round(5 * res)      # medidas dadas para un dibujo de 512x384
+    for x in range(*(round(t * res) for t in rel["x"])):
         y = next((y for y in range(y1, 0, -1) if px[x, y][3] > 200), 0)
-        if y > y1 - 40 and y < y1:                   # el corte del cuerpo, no las manos ni el aire
-            c = px[x, y - 5]
-            for k in range(y - 4, y1 + 1): px[x, k] = c
+        if y > y1 - 40 * res and y < y1:                   # el corte del cuerpo, no las manos ni el aire
+            c = px[x, y - n]
+            for k in range(y - n + 1, y1 + 1): px[x, k] = c
     return im
 # variantes de un mismo dibujo (x_c quieto, x_m/_a bocas, x_p parpadeo): se guarda x_c entero y de las otras solo el pedazo que cambia
 madre = lambda i: i.rsplit("_", 1)[0] + "_c"
