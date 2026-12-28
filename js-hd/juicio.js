@@ -95,7 +95,7 @@ function tarjeta(q,fin){
     mueve(".banda.a",-100); mueve(".banda.b",100);
     const P=CASO.personajes, gente=[[el(".banda.a"),P.justo,"firme","normal",1],[el(".banda.b"),P.fiscal||P[q.frente],"seriedad","normal",-1]];
     const pinta=ahora=>{ if(t!==turno||!caja.classList.contains("ve")||!el(".banda.a")) return;
-      for(const [cv,ch,g1,g2,s] of gente){ if(!ch) continue; const c=cv.getContext("2d"), pu=ch.puesto, g=buscaGesto(ch.hoja,g1,pu)||buscaGesto(ch.hoja,g2,pu)||buscaGesto(ch.hoja,ch.gesto,pu); if(!g||!hoja(ch.hoja).naturalWidth) continue;
+      for(const [cv,ch,g1,g2,s] of gente){ if(!ch) continue; const c=cv.getContext("2d"), pu=ch.puesto, g=buscaGesto(ch.hoja,g1,pu)||buscaGesto(ch.hoja,g2,pu)||buscaGesto(ch.hoja,ch.gesto,pu); if(!g||!hayDibujo(ch.hoja,g.base[0])) continue;
         rapidas(c,960,180,ahora,s>0?"defensa":"fiscalia",s); const [x,y]=cara(ch.hoja,g,pu), z=.78; c.save(); c.setTransform(z,0,0,z,(s>0?300:660)-z*x,92-z*y); pintaActor(c,ch.hoja,g,g.base,pu); c.restore(); }
       requestAnimationFrame(pinta); }; pinta(performance.now());
   }
@@ -137,7 +137,7 @@ function senala(p,fin){
    Con sfx suena en el golpe del gesto (hoy: el quiebre de Warren, {reacciones:[["warren","quiebre"]], sfx:"grito", ms:3600}). Fuera del tribunal también sirve ---------- */
 function reacciones(p,fin){
   let i=0; ocupado=true; cuadroVe(false); primerPlano({}); if(p.musica!==undefined) musica(p.musica,p.seco);
-  const s=()=>{ if(i>=p.reacciones.length){ ocupado=false; fin(); return; } const [q,g]=p.reacciones[i++], c=CASO.personajes[q]; if(puesto) enPuesto(c.puesto); vistos.add(c.hoja); ponGesto(c.hoja,g||c.gesto,()=>{},p.sfx?()=>{ sfx(p.sfx); efectoDe(p.sfx,p); }:null); luego(p.ms||700,s); };
+  const s=()=>{ if(i>=p.reacciones.length){ ocupado=false; fin(); return; } const [q,g]=p.reacciones[i++], c=CASO.personajes[q]; if(puesto) corta(c.puesto); vistos.add(c.hoja); ponGesto(c.hoja,g||c.gesto,()=>{},p.sfx?()=>{ sfx(p.sfx); efectoDe(p.sfx,p); }:null); luego(p.ms||700,s); };
   s();
 }
 

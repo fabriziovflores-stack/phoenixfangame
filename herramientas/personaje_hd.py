@@ -124,3 +124,4 @@ hoja.save(f"{OUT}/hoja.webp", method=4, **({"lossless": True} if res == 1 else {
 open(f"{OUT}/indice.js", "w").write("/* Generado por herramientas/personaje_hd.py */\nPERSONAJES_HD[" + json.dumps(QUIEN) + "]="
     + json.dumps({"lugar": lugar, "tribunal": trib, "res": res, **({"espera": espera} if espera else {}), "cuadros": rect, "gestos": gestos}, separators=(",", ":")) + ";\n")
 print(len(usados), "dibujos; sin usar:", sorted(todos - usados, key=str) or "ninguno")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from partes_hd import parte; parte(QUIEN, hoja)      # láminas por gesto: las que carga el juego

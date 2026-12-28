@@ -10,9 +10,9 @@ body{display:grid;place-items:center;font-family:"Noto Serif",Georgia,serif;font
 #escena,#rayos{position:absolute;inset:0;width:100%;height:100%}
 #rayos{display:none}
 .cerca #rayos{display:block} .cerca #fondo,.cerca #mesa{visibility:hidden}
-#fondo{position:absolute;inset:0;background:linear-gradient(#3a4a7a,#1b2140);background-size:cover;background-position:center}
+#fondo{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(#3a4a7a,#1b2140)}
 #personaje{position:absolute;inset:0;width:100%;height:100%}
-#mesa{position:absolute;inset:0;background-size:100% 100%;pointer-events:none}
+#mesa{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #barrido{position:absolute;inset:0;width:100%;height:100%;display:none}
 /* Barra de diálogo: ancho completo, tela azul noche, placa verde con filo dorado (los colores del tribunal) */
 #cuadro{position:absolute;left:0;right:0;bottom:5%;height:27.5%;color:var(--tinta);visibility:hidden;border-top:.16cqw solid var(--borde);border-bottom:.26cqw solid #f3eddc;
