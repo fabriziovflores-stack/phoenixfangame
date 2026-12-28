@@ -484,7 +484,7 @@ CASOS_HD.caso1={
     {quien:"justo", gesto:"confianza", texto:"¡Lo tenemos!"},
     {quien:"justo", gesto:"risa", texto:"¡Lo logré!"},
     {quien:"fiscal", gesto:"sudor", texto:"¡N-no! Diez años me demoré en conseguir un juicio contra ti."},
-    {quien:"fiscal", gesto:"corbata", texto:"¡Y a pesar de no ser en contra de ti, contra tu mentor!"},
+    {quien:"fiscal", gesto:"corbata", texto:"¡Y a pesar de no ser en contra de ti, contra tu aprendiz!"},
     {quien:"fiscal", gesto:"ultimo_intento", sfx:"grito", texto:"¡Y vuelvo a perdeeeer!"},
     {reacciones:[["fiscal","derrota"]], ms:2800},      // quiebre de Blunder
     {quien:"justo", gesto:"confianza", texto:"(Toma, gordito. He arruinado tu carrera.)"},
