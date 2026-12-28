@@ -46,6 +46,7 @@ CASOS_HD.caso1={
     {nombre:"¿??", velocidad:"rapido", texto:"¡Cumpleaños horrible!"},
     {nombre:"¿??", velocidad:"rapido", texto:"¡QUE LO CUMPLAS DESAFORTUNADO!"},
     {nombre:"¿??", velocidad:"rapido", texto:"¡QUE LO CUMPLAS DESGRACIADO!"},
+    {aparece:"oliver", sale:true, gesto:"suplica"},
     {quien:"oliver", gesto:"suplica", texto:"¿Por qué, señor? ¡SEÑOR DE LAS COLETAS!"},
     {quien:"oliver", gesto:"grito", sfx:"dano1", texto:"¡POR QUÉ ME SUCEDIÓ ESTO A MÍ!"},
     {quien:"oliver", gesto:"suplica", texto:"MI TÍO, MI ÚNICO TÍO."},

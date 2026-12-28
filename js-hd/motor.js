@@ -8,7 +8,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
 /* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
 function hoja(quien){
-  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=48`; HOJAS[quien]=im; }
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=49`; HOJAS[quien]=im; }
   return HOJAS[quien];
 }
 /* Un gesto (ver gestos.json): entrada (una vez, el texto la espera) -> quieto con parpadeo / habla -> salida.
@@ -346,7 +346,7 @@ function marca(i){ if(!opc||opc.sel===i) return; menu("elige"); opc.sel=(i+opc.n
    {escena:{fondo, sonido, espera, corte}}  funde a negro, cambia de lugar y vuelve; con "corte" vuelve de golpe con la línea que sigue.
                            Con quien/puesto/gesto vuelve al tribunal con esa persona a la vista; queda:ms = cuánto se la mira antes de seguir
    {apaga:true, vacio}     se oscurece el fondo y solo queda la persona; con "vacio" no queda nadie
-   {aparece:"quien", gesto}  esa persona aparece de a poco, sin decir nada */
+   {aparece:"quien", gesto}  esa persona aparece de a poco, sin decir nada; con sale:true, quien estaba se desvanece antes */
 const llenaLienzo=()=>lienzo.getAnimations().forEach(a=>{ if(a.id==="vacio") a.cancel(); });
 let cartel=null;
 function negro(si,ms,fin){ const n=$("negro"), de=getComputedStyle(n).opacity; n.style.opacity=si?1:0; if(!ms||+de===(si?1:0)){ fin?.(); return; }
@@ -393,6 +393,7 @@ function paso(p,fin){
   if(p.opciones){ elegirOpcion(p.opciones,fin); return; }
   if(p.apaga){ ocupado=true; cuadroVe(false); $("fondo").classList.add("apagado"); if(p.vacio) lienzo.animate([{opacity:1},{opacity:0}],{duration:1000,fill:"forwards",id:"vacio"});
     luego(1100,()=>{ if(p.vacio){ borraActor(); vistos.clear(); llenaLienzo(); } ocupado=false; fin(); }); return; }
+  if(p.aparece&&p.sale&&actor.quien){ ocupado=true; cuadroVe(false); lienzo.animate([{opacity:1},{opacity:0}],{duration:400,fill:"forwards",id:"vacio"}); luego(500,()=>{ borraActor(); llenaLienzo(); paso({...p,sale:false},fin); }); return; }
   if(p.aparece){ const c=CASO.personajes[p.aparece]; ocupado=true; cuadroVe(false); vistos.add(c.hoja); poneQuieto(c.hoja,p.gesto||c.gesto);
     lienzo.animate([{opacity:0},{opacity:1}],{duration:900}); luego(1000,()=>{ ocupado=false; fin(); }); return; }
   let sono=false;
@@ -470,7 +471,7 @@ function dice(p,ch,golpe,fin){
     const habla=()=>escribe(ch.nombre,p.texto,!!ch.fem,fin,p.clase,{vel:velocidadDe(p,gesto)});
     const entra=()=>ponGesto(ch.hoja,gesto,p.espera?()=>luego(p.espera,habla):habla,golpe);
     if(nuevo){ lienzo.animate([{opacity:0},{opacity:1}],{duration:ENTRADA_MS}); luego(ENTRADA_MS+TRAS_APARECER,entra); } else entra();
-  } else { golpe?.(); escribe(p.nombre||"",p.texto,false,fin,p.clase); }
+  } else { golpe?.(); escribe(p.nombre||"",p.texto,false,fin,p.clase,{vel:velocidadDe(p),oculto:true}); }   // voz de alguien que no está a la vista: quien está en pantalla solo escucha
 }
 function empieza(caso,g){ audio(); CASO=caso; pc=0; fondo=null; puesto=null; vistos.clear(); borraActor(); vida=5; dichos=[]; conHistorial=!caso.sinHistorial; tengo=[...(caso.expediente||[])]; $("portada").style.display="none"; if(g) retoma(g); corre(); }
 /* Precarga: todas las hojas de los personajes del caso se bajan antes de empezar, para que nada aparezca tarde */
