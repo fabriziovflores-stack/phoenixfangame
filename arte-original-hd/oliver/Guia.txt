@@ -1,0 +1,8 @@
+ACTA CERO · OLIVER LUCK
+Seis tiras PNG transparentes, 4096 × 1536 cada una. Cuatro celdas consecutivas de 1024 × 1536 sin separación. No recortar automáticamente.
+Para la maqueta de 723 × 429, dibujar cada celda a 290 × 435 con origen (217, 0). El cuadro de diálogo comienza en y = 289. La frase y el fondo de prueba se usan solo para comprobar el encuadre.
+
+01 a 05 · Base, boca A, boca B, parpadeo sobre la base. Para el grito, pasar de 2 a 3 y después a 1 para abrir la boca.
+06 · Llanto con gorro en el aire, boca A, boca B y dientes apretados sin gorro. Alternar 2, 3 y 4 después del desprendimiento.
+
+Las carpetas contienen las capas a tamaño completo. Superponer a Base.png en (0, 0), sin recortar transparencia. Alternar Boca_A y Boca_B y ocultarlas para volver a la base. Parpadeo funciona también mientras habla. En llanto, Gorro.png se anima por separado. La base de llanto ya tiene el pelo caído. El salto de peinado entre grito y llanto es directo.
