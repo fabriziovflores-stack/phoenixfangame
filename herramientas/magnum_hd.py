@@ -6,10 +6,10 @@ import glob, json, os
 import numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
-from scipy.ndimage import label
+from scipy.ndimage import distance_transform_edt, label
 A = "arte-original-hd/magnum/"; L = A + "listo/"; SUF = dict(enumerate(("c", "m", "a", "p", "pm", "pa")))
 def limpia(im):                # fuera la basura casi transparente y las motas sueltas
-    v = np.array(im); a = v[..., 3]; a[a < 40] = 0; e, _ = label(a > 0); k = np.bincount(e.ravel()); a[k[e] < 400] = 0; return Image.fromarray(v)
+    v = np.array(im); a = v[..., 3]; a[a < 40] = 0; q = a[400:560]; q[(q < 245) & (distance_transform_edt(q < 245) > 2.3)] = 0; e, _ = label(a > 0); k = np.bincount(e.ravel()); a[k[e] < 400] = 0; return Image.fromarray(v)
 def nombre(vista, gesto, n):
     b = f"{vista.lower()}_{'normal' if gesto == 'reposo' else gesto}"
     return f"{b}{n - 5}_c" if n > 5 else f"{b}_{SUF[n]}"
@@ -22,6 +22,7 @@ BASE = {"risa": 5, "suspiro": 3}           # así se sostienen, según el LEEME
 if __name__ == "__main__":
     os.makedirs(L + "frames", exist_ok=True); os.makedirs(L + "clips", exist_ok=True)
     with ProcessPoolExecutor(4) as ex: list(ex.map(uno, glob.glob(A + "*/*/*.webp")))
+    import magnum_arreglos; magnum_arreglos.protesto(); magnum_arreglos.rulos()
     G = {"_lugar": [1.15, 0, -14], "_tribunal": [1.0, -87, 0], "_res": 2.8125}
     for v in ("Frente", "Tribunal"):
         for c in sorted(glob.glob(f"{A}{v}/*/clips.json")):

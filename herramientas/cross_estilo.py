@@ -14,8 +14,10 @@ PELO = [(0,(6,5,8)),(12,(14,12,17)),(24,(38,35,44)),(38,(64,60,74)),(52,(88,83,1
 TELA = [(0,(6,5,8)),(16,(12,10,14)),(27,(30,27,36)),(33,(57,53,65)),(60,(57,53,65)),(80,(84,79,95)),(130,(140,135,160))]
 def tinte(t, L): x = [a for a, _ in t]; return np.dstack([np.interp(L, x, [c[k] for _, c in t]) for k in range(3)])
 def suave(m, r): return nd.gaussian_filter(m.astype(np.float32), r)
-def estilo(im):
-    v = np.asarray(im).astype(np.float32); al = v[..., 3]; r, g, b = v[..., 0], v[..., 1], v[..., 2]
+def estilo(im, cerca=False):
+    v = np.asarray(im).astype(np.float32).copy()
+    if cerca: v[..., 3] = ((nd.gaussian_filter(v[..., 3], 5) - 104)*5.3).clip(0, 255)       # primer plano: el borde venía mordido (dientes de sierra), se empareja
+    al = v[..., 3]; r, g, b = v[..., 0], v[..., 1], v[..., 2]
     L = .3*r + .59*g + .11*b; mx, mn = v[..., :3].max(-1), v[..., :3].min(-1); sat = (mx-mn)/np.maximum(mx, 1); dentro = al > 128
     loza = dentro & (r > b+8) & (sat < .185) & (L > 150); calido = dentro & (r > b+18) & (sat > .1) & ~(nd.binary_opening(loza, iterations=5) & (loza.sum() > 9000)); roja = calido & (g < r*.42) & (mx > 60)
     oscuro = dentro & (L < 82) & (sat < .4) & ~calido; medio = oscuro & (L > 26)
@@ -42,6 +44,7 @@ def estilo(im):
     tela = tela*(1-.27*som[..., None])
     lisa = v[..., :3].copy(); ys, xs = np.where(roja)                                        # corbata lisa, como la de Magnum: fuera los cuadritos claros
     if len(ys): z = (slice(ys.min(), ys.max()+1), slice(xs.min(), xs.max()+1)); lisa[z] = np.dstack([nd.gaussian_filter(nd.grey_opening(lisa[z][..., i], size=(13, 13)), 1) for i in range(3)])
+    if cerca: k = ((L[..., None]-14)/22).clip(0, 1); k[:1000] = 0; lisa = lisa*(1-k) + np.median(v[1000:][(roja & (L > 36))[1000:]][:, :3], 0)*k if roja[1000:].any() else lisa
     w["loza"] = dentro & ~calido & (r > b+8) & (L > 90) & ~w["roja"]; w["claro"] &= ~w["loza"]
     for q, t in (("loza", v[..., :3]), ("piel", tinte(PIEL, L)), ("claro", tinte(CLARO, L)), ("pelo", tinte(PELO, L)), ("tela", tela), ("roja", lisa*(.98, 1.05, .92))):
         s = suave(w[q], 1.1); out += t*s[..., None]; tot += s
@@ -77,12 +80,15 @@ def estilo_rask(im, n=""):
     return Image.fromarray(np.dstack([np.clip(c*255/np.maximum(A, 1), 0, 255) for c in ch[:3]] + [A]).round().astype(np.uint8))
 def uno(a):
     e, s = a; im = Image.open(e).convert("RGBA"); n = os.path.basename(e)
-    if os.environ.get("QUIEN") != "raskolnikov": estilo(im).save(s, compress_level=1); return
+    if os.environ.get("QUIEN") != "raskolnikov": estilo(im, n[:3] in ("046", "051", "052", "081", "082")).save(s, compress_level=1); return
     o = estilo_rask(im, n)
     if n[:3] == "029":                                                                        # el papel y el hombro venían cortados: cuerpo del 028 y cabeza del 029
         b = estilo_rask(Image.open(e.replace("029", "028")).convert("RGBA")); m = Image.new("L", o.size, 0)
         m.paste(255, (464, 0, 1440, 314)); m.paste(255, (506, 314, 1440, 386)); b.paste(o, (0, 0), m); o = b
-    o.save(s, compress_level=1)
+    if n[:3] == "016":                                                                        # corbata, cuello y tirante partidos: cuerpo del 015 y cabeza del 016
+        b = estilo_rask(Image.open(e.replace("016", "015")).convert("RGBA")); m = Image.new("L", o.size, 0); m.paste(255, (440, 0, 1440, 370))
+        b.paste(o.transform(o.size, Image.AFFINE, (1, 0, -8, 0, 1, -1)), (0, 0), m); o = b
+    v = np.array(o); l, k = nd.label(v[..., 3] > 0); c = np.bincount(l.ravel()); v[c[l] < 400] = 0; Image.fromarray(v).save(s, compress_level=1)   # sin motas sueltas
 if __name__ == "__main__":
     E, O = sys.argv[1:3]; os.makedirs(O, exist_ok=True); l = sys.argv[3:] or [os.path.basename(f) for f in sorted(glob.glob(E+"/*.png"))]
     with ProcessPoolExecutor(3) as ex: list(ex.map(uno, [(f"{E}/{n}", f"{O}/{n}") for n in l]))
