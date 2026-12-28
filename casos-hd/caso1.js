@@ -10,6 +10,7 @@ CASOS_HD.caso1={
   personajes:{ juez:{nombre:"Juez", hoja:"juez", puesto:"juez", gesto:"reposo"},
     fiscal:{nombre:"Blunder", hoja:"fiscal-tutorial", puesto:"fiscalia", gesto:"reposo"},
     justo:{nombre:"Cross", hoja:"justo", puesto:"defensa", gesto:"normal", oculto:true},
+    oliver:{nombre:"Oliver", hoja:"silueta", puesto:"estrado", gesto:"normal"},
     magnum:{nombre:"Magnum", hoja:"mentor", puesto:"ayudante", gesto:"normal"} },
   guion:[
     {letrero:["La Capital","8 de abril","Tribunales de justicia – Sala número 1"]},
@@ -121,8 +122,48 @@ CASOS_HD.caso1={
     {quien:"juez", gesto:"preocupacion", texto:"Qué terrible noticia..."},
     {quien:"juez", gesto:"deliberacion", espera:100, texto:"Está claro. Voy a emitir mi veredicto."},
 
-    {quien:"justo", burbuja:"protesto", gesto:"protesto", enPose:true, espera:400, musica:null, texto:"¡Su señoría!"},
-    {quien:"justo", gesto:"protesto", musica:"objecion", texto:"¡Aún no hemos llegado a la verdad de las cosas!"},
-    {quien:"magnum", gesto:"relajado", texto:"Bien... Me prestaste atención la otra vez."}
+    {quien:"magnum", burbuja:"protesto", gesto:"protesto", enPose:true, espera:400, musica:null, texto:"¡Usía!"},
+    {quien:"magnum", gesto:"protesto", musica:"objecion", texto:"Aún no hemos llegado a la verdad de las cosas."},
+    {quien:"juez", gesto:"sorpresa", texto:"¡Lo siento, me dejé llevar por mis recuerdos de la juventud!"},
+    {quien:"magnum", gesto:"determinacion", texto:"¡Debes estar más atento, Cross!"},
+    {quien:"magnum", gesto:"consejo", texto:"¡Cuando hay algo que no te cuadra, debes [r]protestar[/r]!"},
+    {quien:"magnum", gesto:"relajado", texto:"Ahí es donde debe ir tu bala."},
+    {quien:"justo", gesto:"firme", texto:"¡Protestar! Ya comprendo."},
+    {quien:"justo", gesto:"nervios", texto:"(Y esa pose ridícula que debo hacer...)"},
+    {quien:"fiscal", gesto:"carcajada", texto:"Ja... ja... No darías por perdido un caso de tu mismo aprendiz."},
+    {quien:"fiscal", gesto:"indice", texto:"¡Aprendiste de algo del pasado!"},
+    {quien:"fiscal", gesto:"alegato", texto:"Su señoría, si me permite, llamaré al acusado para que responda algunas preguntas."},
+    {quien:"juez", gesto:"asentimiento", texto:"¡Todo suyo el estrado!"},
+
+    /* Oliver todavía no tiene dibujos: se ve una silueta. Entre paréntesis, la cara que pide cada frase */
+    {escena:{quien:"oliver", espera:500, queda:900}, musica:null},
+    {quien:"fiscal", gesto:"seriedad", musica:"moderato", texto:"Nombre y profesión, por favor."},
+    {quien:"oliver", texto:"Oliver Luck, 21 años."},
+    {quien:"fiscal", gesto:"brazos", texto:"Le dije profesión, joven."},
+    {quien:"oliver", sfx:"dano1", texto:"¡Waaa! Yo no lo hice, señor. ¿Por qué me apunta con sus ojos?"},            // (asustado)
+    {quien:"fiscal", gesto:"sorpresa", texto:"¡...!"},
+    {quien:"fiscal", gesto:"replica", texto:"Su señoría, el joven está intentando un sobreseimiento."},
+    {quien:"oliver", texto:"Lo siento. No quise faltarle el respeto."},                                              // (cabizbajo)
+    {quien:"oliver", texto:"Soy Oliver Luck y soy estudiante."},
+    {quien:"oliver", texto:"Yo no lo hice, se lo juro, su comandante."},                                             // (suplica)
+    {quien:"juez", gesto:"incredulidad", texto:"¿Comandante? Ya no estamos en guerra, señor."},
+    {quien:"juez", gesto:"comprension", texto:"Pero le entiendo."},
+    {quien:"fiscal", gesto:"seriedad", texto:"¿Cuál era su relación con la víctima?"},
+    {quien:"justo", gesto:"pensativo", musica:"logica", texto:"(¿Dejo que responda sinceramente?)"},
+    {opciones:[
+      {texto:"Hacerle una mueca para que mienta", lineas:[
+        {quien:"justo", gesto:"mesa", sfx:"deskslam", musica:null, lento:true, texto:"(M-I-E-N-T-E.)"},
+        {quien:"oliver", texto:"Era... mi amigo."},
+        {quien:"juez", gesto:"advertencia", musica:"moderato", texto:"¡¿Por qué dice esa mentira, joven?! Era su tío, por algo está en un caso de parricidio."},
+        {quien:"fiscal", gesto:"carcajada", texto:"Ja... ja."} ]},
+      {texto:"Dejar que sea sincero", lineas:[
+        {quien:"oliver", musica:null, texto:"Era... mi tío."},                                                       // (triste)
+        {quien:"juez", gesto:"preocupacion", musica:"moderato", texto:"¡Oh, joven! Era su tío. ¿Por qué realizó esta acción?"},
+        {quien:"fiscal", gesto:"carcajada", texto:"Ja... ja. Lo tengo contra las cuerdas."} ]} ]},
+
+    {quien:"fiscal", gesto:"suficiencia", texto:"Bien, ya no quiero hacerle más preguntas."},
+    {quien:"fiscal", gesto:"indice", musica:"suspenso", texto:"Hay una persona que vio... toda la escena del crimen."},
+    {quien:"fiscal", gesto:"leccion", texto:"Llamo a testificar al señor Warren Peeker."},
+    {quien:"fiscal", gesto:"leccion", texto:"Un transeúnte que tuvo la mala dicha de encontrarse con el asesino."}
   ]
 };

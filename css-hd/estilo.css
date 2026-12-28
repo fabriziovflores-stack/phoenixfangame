@@ -81,3 +81,8 @@ body{display:grid;place-items:center;font-family:"Noto Serif",Georgia,serif;font
 #h-lista b{color:var(--borde);font-weight:500}
 #h-lista p{margin:0}
 #h-lista .pensamiento{color:var(--pensar)} #h-lista .declaracion{color:#5fe36a}
+/* Elegir una respuesta */
+#opciones{position:absolute;left:0;right:0;top:0;bottom:32.5%;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;background:rgba(0,0,0,.4)}
+#opciones.ve{display:flex}
+#opciones button{width:52cqw;padding:1.3cqw 3cqw;font:inherit;font-size:2.4cqw;line-height:1.25;color:#221a10;background:#faf6ea;border:.3cqw solid #2c6a30;outline:.16cqw solid var(--borde);cursor:pointer}
+#opciones button.sel{background:#e9bd4b}
