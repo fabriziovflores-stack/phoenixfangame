@@ -1,55 +1,25 @@
 {
- "title": "Consejo",
+ "title": "consejo",
  "offset": [
   0,
   0
  ],
- "fps": 60,
+ "loop": false,
  "frames": [
   {
+   "archivo": "frames/tribunal_000.png",
    "dx": 0,
-   "ticks": 22,
-   "archivo": "frames/tribunal_011.png"
+   "ticks": 12
   },
   {
+   "archivo": "frames/tribunal_006.png",
    "dx": 0,
-   "ticks": 6,
-   "archivo": "frames/tribunal_012.png"
+   "ticks": 72
   },
   {
+   "archivo": "frames/tribunal_000.png",
    "dx": 0,
-   "ticks": 8,
-   "archivo": "frames/tribunal_006.png"
-  },
-  {
-   "dx": 0,
-   "ticks": 5,
-   "archivo": "frames/tribunal_012.png"
-  },
-  {
-   "dx": 0,
-   "ticks": 6,
-   "archivo": "frames/tribunal_011.png"
-  },
-  {
-   "dx": 0,
-   "ticks": 5,
-   "archivo": "frames/tribunal_012.png"
-  },
-  {
-   "dx": 0,
-   "ticks": 7,
-   "archivo": "frames/tribunal_006.png"
-  },
-  {
-   "dx": 0,
-   "ticks": 4,
-   "archivo": "frames/tribunal_012.png"
-  },
-  {
-   "dx": 0,
-   "ticks": 50,
-   "archivo": "frames/tribunal_011.png"
+   "ticks": 24
   }
  ]
 }

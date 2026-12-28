@@ -1,0 +1,25 @@
+{
+ "title": "pensativo",
+ "offset": [
+  0,
+  0
+ ],
+ "loop": false,
+ "frames": [
+  {
+   "archivo": "frames/tribunal_000.png",
+   "dx": 0,
+   "ticks": 12
+  },
+  {
+   "archivo": "frames/tribunal_005.png",
+   "dx": 0,
+   "ticks": 72
+  },
+  {
+   "archivo": "frames/tribunal_000.png",
+   "dx": 0,
+   "ticks": 24
+  }
+ ]
+}

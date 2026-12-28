@@ -1,0 +1,125 @@
+{
+ "title": "¡Protesto!",
+ "offset": [
+  0,
+  0
+ ],
+ "loop": false,
+ "frames": [
+  {
+   "archivo": "frames/tribunal_009.png",
+   "dx": 0,
+   "ticks": 10
+  },
+  {
+   "archivo": "frames/tribunal_011.png",
+   "dx": 0,
+   "ticks": 6
+  },
+  {
+   "archivo": "frames/tribunal_011.png",
+   "dx": 0,
+   "ticks": 3
+  },
+  {
+   "archivo": "frames/tribunal_012.png",
+   "dx": 0,
+   "ticks": 2
+  },
+  {
+   "archivo": "frames/tribunal_013.png",
+   "dx": 0,
+   "ticks": 4
+  },
+  {
+   "archivo": "frames/tribunal_013.png",
+   "dx": 0,
+   "ticks": 12
+  },
+  {
+   "archivo": "frames/tribunal_015.png",
+   "dx": 0,
+   "ticks": 5
+  },
+  {
+   "archivo": "frames/tribunal_014.png",
+   "dx": 0,
+   "ticks": 27
+  },
+  {
+   "archivo": "frames/tribunal_015.png",
+   "dx": 0,
+   "ticks": 5
+  },
+  {
+   "archivo": "frames/tribunal_013.png",
+   "dx": 0,
+   "ticks": 7
+  },
+  {
+   "archivo": "frames/tribunal_015.png",
+   "dx": 0,
+   "ticks": 5
+  },
+  {
+   "archivo": "frames/tribunal_014.png",
+   "dx": 0,
+   "ticks": 7
+  },
+  {
+   "archivo": "frames/tribunal_015.png",
+   "dx": 0,
+   "ticks": 5
+  },
+  {
+   "archivo": "frames/tribunal_014.png",
+   "dx": 0,
+   "ticks": 18
+  },
+  {
+   "archivo": "frames/tribunal_015.png",
+   "dx": 0,
+   "ticks": 5
+  },
+  {
+   "archivo": "frames/tribunal_013.png",
+   "dx": 0,
+   "ticks": 7
+  },
+  {
+   "archivo": "frames/tribunal_015.png",
+   "dx": 0,
+   "ticks": 5
+  },
+  {
+   "archivo": "frames/tribunal_014.png",
+   "dx": 0,
+   "ticks": 7
+  },
+  {
+   "archivo": "frames/tribunal_015.png",
+   "dx": 0,
+   "ticks": 5
+  },
+  {
+   "archivo": "frames/tribunal_014.png",
+   "dx": 0,
+   "ticks": 100
+  },
+  {
+   "archivo": "frames/tribunal_011.png",
+   "dx": 0,
+   "ticks": 3
+  },
+  {
+   "archivo": "frames/tribunal_011.png",
+   "dx": 0,
+   "ticks": 5
+  },
+  {
+   "archivo": "frames/tribunal_009.png",
+   "dx": 0,
+   "ticks": 14
+  }
+ ]
+}

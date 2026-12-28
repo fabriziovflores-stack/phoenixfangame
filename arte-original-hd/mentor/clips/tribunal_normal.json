@@ -1,115 +1,115 @@
 {
- "title": "Conversaci\u00f3n",
+ "title": "Conversación",
  "offset": [
   0,
   0
  ],
- "fps": 60,
+ "loop": true,
  "frames": [
   {
+   "archivo": "frames/tribunal_000.png",
    "dx": 0,
-   "ticks": 34,
-   "archivo": "frames/tribunal_000.png"
+   "ticks": 34
   },
   {
+   "archivo": "frames/tribunal_004.png",
    "dx": 0,
-   "ticks": 2,
-   "archivo": "frames/tribunal_004.png"
+   "ticks": 2
   },
   {
+   "archivo": "frames/tribunal_001.png",
    "dx": 0,
-   "ticks": 5,
-   "archivo": "frames/tribunal_001.png"
+   "ticks": 5
   },
   {
+   "archivo": "frames/tribunal_004.png",
    "dx": 0,
-   "ticks": 3,
-   "archivo": "frames/tribunal_004.png"
+   "ticks": 3
   },
   {
+   "archivo": "frames/tribunal_000.png",
    "dx": 0,
-   "ticks": 14,
-   "archivo": "frames/tribunal_000.png"
+   "ticks": 14
   },
   {
+   "archivo": "frames/tribunal_002.png",
    "dx": 0,
-   "ticks": 5,
-   "archivo": "frames/tribunal_002.png"
+   "ticks": 5
   },
   {
+   "archivo": "frames/tribunal_003.png",
    "dx": 0,
-   "ticks": 7,
-   "archivo": "frames/tribunal_003.png"
+   "ticks": 7
   },
   {
+   "archivo": "frames/tribunal_002.png",
    "dx": 0,
-   "ticks": 5,
-   "archivo": "frames/tribunal_002.png"
+   "ticks": 5
   },
   {
+   "archivo": "frames/tribunal_000.png",
    "dx": 0,
-   "ticks": 6,
-   "archivo": "frames/tribunal_000.png"
+   "ticks": 6
   },
   {
+   "archivo": "frames/tribunal_002.png",
    "dx": 0,
-   "ticks": 6,
-   "archivo": "frames/tribunal_002.png"
+   "ticks": 6
   },
   {
+   "archivo": "frames/tribunal_000.png",
    "dx": 0,
-   "ticks": 15,
-   "archivo": "frames/tribunal_000.png"
+   "ticks": 15
   },
   {
+   "archivo": "frames/tribunal_002.png",
    "dx": 0,
-   "ticks": 4,
-   "archivo": "frames/tribunal_002.png"
+   "ticks": 4
   },
   {
+   "archivo": "frames/tribunal_003.png",
    "dx": 0,
-   "ticks": 8,
-   "archivo": "frames/tribunal_003.png"
+   "ticks": 8
   },
   {
+   "archivo": "frames/tribunal_002.png",
    "dx": 0,
-   "ticks": 4,
-   "archivo": "frames/tribunal_002.png"
+   "ticks": 4
   },
   {
+   "archivo": "frames/tribunal_000.png",
    "dx": 0,
-   "ticks": 7,
-   "archivo": "frames/tribunal_000.png"
+   "ticks": 7
   },
   {
+   "archivo": "frames/tribunal_002.png",
    "dx": 0,
-   "ticks": 5,
-   "archivo": "frames/tribunal_002.png"
+   "ticks": 5
   },
   {
+   "archivo": "frames/tribunal_000.png",
    "dx": 0,
-   "ticks": 204,
-   "archivo": "frames/tribunal_000.png"
+   "ticks": 204
   },
   {
+   "archivo": "frames/tribunal_004.png",
    "dx": 0,
-   "ticks": 2,
-   "archivo": "frames/tribunal_004.png"
+   "ticks": 2
   },
   {
+   "archivo": "frames/tribunal_001.png",
    "dx": 0,
-   "ticks": 5,
-   "archivo": "frames/tribunal_001.png"
+   "ticks": 5
   },
   {
+   "archivo": "frames/tribunal_004.png",
    "dx": 0,
-   "ticks": 3,
-   "archivo": "frames/tribunal_004.png"
+   "ticks": 3
   },
   {
+   "archivo": "frames/tribunal_000.png",
    "dx": 0,
-   "ticks": 94,
-   "archivo": "frames/tribunal_000.png"
+   "ticks": 94
   }
  ]
 }

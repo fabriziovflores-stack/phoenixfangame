@@ -1,0 +1,35 @@
+{
+ "title": "En espera",
+ "offset": [
+  0,
+  0
+ ],
+ "loop": true,
+ "frames": [
+  {
+   "archivo": "frames/tribunal_000.png",
+   "dx": 0,
+   "ticks": 129
+  },
+  {
+   "archivo": "frames/tribunal_004.png",
+   "dx": 0,
+   "ticks": 2
+  },
+  {
+   "archivo": "frames/tribunal_001.png",
+   "dx": 0,
+   "ticks": 5
+  },
+  {
+   "archivo": "frames/tribunal_004.png",
+   "dx": 0,
+   "ticks": 3
+  },
+  {
+   "archivo": "frames/tribunal_000.png",
+   "dx": 0,
+   "ticks": 155
+  }
+ ]
+}

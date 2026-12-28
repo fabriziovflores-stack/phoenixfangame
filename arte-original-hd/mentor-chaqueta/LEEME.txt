@@ -1,0 +1,13 @@
+ACTA CERO  /  Mentor
+
+Investigacion contiene la vista frontal. Tribunal contiene la vista en tres cuartos hacia la izquierda de la pantalla, con Justo a su izquierda.
+
+Cada vista tiene 13 PNG transparentes de 1440 × 1080 en frames. Coloca el ancla inferior central (720, 1080) en la misma posición para todos. Conserva la escala. No recentres cada dibujo por separado.
+
+También se incluye atlas.png con las mismas imágenes, sin reescalar. Cada recuadro de 800 × 1080 omite únicamente margen transparente. El origen de cada recuadro está en (400, 1080). Consulta manifest.json para obtener las coordenadas según el identificador.
+
+En clips, los tiempos están en ticks de 1/60 s. Las rutas de los PNG parten de la carpeta de cada vista. La secuencia normal usa los tiempos de la secuencia normal de Justo, con los identificadores adaptados. Reposo, hablar y consejo son secuencias que se pueden reproducir por separado.
+
+Las demás expresiones son poses de cambio directo. El gesto de preocupación sostiene la corbata y el de determinación la envuelve en la mano. Risa, pensativo y suspiro se mantienen hasta el siguiente cambio de pose.
+
+El recorte inferior está pensado para quedar detrás del estrado o del cuadro de diálogo.

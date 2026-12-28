@@ -4,72 +4,57 @@
   0,
   0
  ],
- "fps": 60,
+ "loop": true,
  "frames": [
   {
+   "archivo": "frames/frente_002.png",
    "dx": 0,
-   "ticks": 6,
-   "archivo": "frames/frente_000.png"
+   "ticks": 5
   },
   {
+   "archivo": "frames/frente_003.png",
    "dx": 0,
-   "ticks": 5,
-   "archivo": "frames/frente_002.png"
+   "ticks": 7
   },
   {
+   "archivo": "frames/frente_002.png",
    "dx": 0,
-   "ticks": 7,
-   "archivo": "frames/frente_003.png"
+   "ticks": 5
   },
   {
+   "archivo": "frames/frente_000.png",
    "dx": 0,
-   "ticks": 5,
-   "archivo": "frames/frente_002.png"
+   "ticks": 6
   },
   {
+   "archivo": "frames/frente_002.png",
    "dx": 0,
-   "ticks": 6,
-   "archivo": "frames/frente_000.png"
+   "ticks": 6
   },
   {
+   "archivo": "frames/frente_000.png",
    "dx": 0,
-   "ticks": 6,
-   "archivo": "frames/frente_002.png"
+   "ticks": 15
   },
   {
+   "archivo": "frames/frente_002.png",
    "dx": 0,
-   "ticks": 15,
-   "archivo": "frames/frente_000.png"
+   "ticks": 4
   },
   {
+   "archivo": "frames/frente_003.png",
    "dx": 0,
-   "ticks": 4,
-   "archivo": "frames/frente_002.png"
+   "ticks": 8
   },
   {
+   "archivo": "frames/frente_002.png",
    "dx": 0,
-   "ticks": 8,
-   "archivo": "frames/frente_003.png"
+   "ticks": 4
   },
   {
+   "archivo": "frames/frente_000.png",
    "dx": 0,
-   "ticks": 4,
-   "archivo": "frames/frente_002.png"
-  },
-  {
-   "dx": 0,
-   "ticks": 7,
-   "archivo": "frames/frente_000.png"
-  },
-  {
-   "dx": 0,
-   "ticks": 5,
-   "archivo": "frames/frente_002.png"
-  },
-  {
-   "dx": 0,
-   "ticks": 8,
-   "archivo": "frames/frente_000.png"
+   "ticks": 7
   }
  ]
 }

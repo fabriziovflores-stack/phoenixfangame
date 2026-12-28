@@ -1,13 +1,10 @@
-ACTA CERO  /  Mentor
+ACTA CERO  /  MENTOR
+Investigación frontal y tribunal en tres cuartos hacia la izquierda.
 
-Investigacion contiene la vista frontal. Tribunal contiene la vista en tres cuartos hacia la izquierda de la pantalla, con Justo a su izquierda.
+Cada carpeta incluye los PNG transparentes de juego en frames, el atlas con sus coordenadas, los tiempos en atlas.json y la conversación en normal.json. Nativos conserva cada dibujo a la resolución de origen antes del encuadre de juego. La base frontal es el sprite aportado.
 
-Cada vista tiene 13 PNG transparentes de 1440 × 1080 en frames. Coloca el ancla inferior central (720, 1080) en la misma posición para todos. Conserva la escala. No recentres cada dibujo por separado.
+Cada celda de juego mide 1440 × 1080. El origen de las coordenadas está arriba a la izquierda. El anclaje está en el borde inferior en (720,1080) para investigación y (965,1080) para tribunal. Así cabe el brazo extendido. No recortes ni centres individualmente los cuadros.
 
-También se incluye atlas.png con las mismas imágenes, sin reescalar. Cada recuadro de 800 × 1080 omite únicamente margen transparente. El origen de cada recuadro está en (400, 1080). Consulta manifest.json para obtener las coordenadas según el identificador.
+Reproduce clips[nombre].seq en orden a 60 ticks por segundo. Cada elemento dura ticks/60 segundos. La propiedad id identifica la celda en frames. Usa x, y, w, h del atlas o la ruta archivo del PNG individual. Repite solo si loop es true. El atlas de investigación termina con una celda libre. Si el motor limita las texturas a 4096 px, usa los PNG individuales.
 
-En clips, los tiempos están en ticks de 1/60 s. Las rutas de los PNG parten de la carpeta de cada vista. La secuencia normal usa los tiempos de la secuencia normal de Justo, con los identificadores adaptados. Reposo, hablar y consejo son secuencias que se pueden reproducir por separado.
-
-Las demás expresiones son poses de cambio directo. El gesto de preocupación sostiene la corbata y el de determinación la envuelve en la mano. Risa, pensativo y suspiro se mantienen hasta el siguiente cambio de pose.
-
-El recorte inferior está pensado para quedar detrás del estrado o del cuadro de diálogo.
+En espera, conversación y habla usan sustituciones locales de ojos y boca. Las reacciones son poses sostenidas con cambio directo. En el tribunal, protesto encadena determinación, puño recogido, extensión y gesto de pistola con tres bocas. Las duraciones siguen el gesto de Justo V23 con dos fases de preparación agrupadas en un solo dibujo. No se aplica interpolación.
