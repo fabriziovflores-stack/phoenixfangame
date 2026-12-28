@@ -1,0 +1,20 @@
+{
+ "_lugar": [0.716, 0, 0],
+ "_res": 1.875,
+ "_espera": [118, 198],
+ "normal": {"base": "normal_c", "habla": "normal_m:5 normal_a:8 normal_m:5 normal_c:9 normal_m:5 normal_a:9 normal_m:6 normal_c:12"},
+ "testimonio": {"base": "testimonio_c", "habla": "testimonio_m:5 testimonio_a:8 testimonio_m:5 testimonio_c:9 testimonio_m:5 testimonio_a:9 testimonio_m:6 testimonio_c:12"},
+ "nervioso": {"base": "nervioso_c", "habla": "nervioso_m:5 nervioso_a:8 nervioso_m:5 nervioso_c:9 nervioso_m:5 nervioso_a:9 nervioso_m:6 nervioso_c:12"},
+ "incomodo": {"base": "incomodo_c", "habla": "incomodo_m:5 incomodo_a:8 incomodo_m:5 incomodo_c:9 incomodo_m:5 incomodo_a:9 incomodo_m:6 incomodo_c:12"},
+ "irritado": {"base": "irritado_c", "habla": "irritado_m:5 irritado_a:8 irritado_m:5 irritado_c:9 irritado_m:5 irritado_a:9 irritado_m:6 irritado_c:12", "parpadeo": "irritado_p:6"},
+ "impacto": {"base": "impacto_c", "habla": "impacto_m:5 impacto_a:8 impacto_m:5 impacto_c:9 impacto_m:5 impacto_a:9 impacto_m:6 impacto_c:12", "parpadeo": "impacto_p:6"},
+ "furioso": {"base": "furioso_c", "habla": "furioso_m:5 furioso_a:8 furioso_m:5 furioso_c:9 furioso_m:5 furioso_a:9 furioso_m:6 furioso_c:12", "parpadeo": "furioso_p:6"},
+ "desesperado": {"base": "desesperado_c", "habla": "desesperado_m:5 desesperado_a:8 desesperado_m:5 desesperado_c:9 desesperado_m:5 desesperado_a:9 desesperado_m:6 desesperado_c:12", "parpadeo": "desesperado_p:6"},
+ "tension": {"base": "tension_c", "habla": "tension_m:5 tension_a:8 tension_m:5 tension_c:9 tension_m:5 tension_a:9 tension_m:6 tension_c:12"},
+ "botones": {"base": "botones_c", "habla": "botones_m:5 botones_a:8 botones_m:5 botones_c:9 botones_m:5 botones_a:9 botones_m:6 botones_c:12"},
+ "revelacion": {"base": "revelacion_c", "habla": "revelacion_m:5 revelacion_a:8 revelacion_m:5 revelacion_c:9 revelacion_m:5 revelacion_a:9 revelacion_m:6 revelacion_c:12"},
+ "silencio": {"base": "silencio_c", "habla": "silencio_m:5 silencio_a:8 silencio_m:5 silencio_c:9 silencio_m:5 silencio_a:9 silencio_m:6 silencio_c:12", "parpadeo": "silencio_p:6"},
+ "panico": {"base": "panico_c", "habla": "panico_m:5 panico_a:8 panico_m:5 panico_c:9 panico_m:5 panico_a:9 panico_m:6 panico_c:12", "parpadeo": "panico_p:6"},
+ "derrotado": {"base": "derrotado_c", "habla": "derrotado_m:5 derrotado_a:8 derrotado_m:5 derrotado_c:9 derrotado_m:5 derrotado_a:9 derrotado_m:6 derrotado_c:12", "parpadeo": "derrotado_p:6"},
+ "quiebre": {"clip": "derrotado", "entrada": "desesperado_c:18 tension_c:10 botones_1:2 botones_2:3 revelacion_1:3 revelacion_2:3 revelacion_3:3 revelacion_c:7 silencio_c:54 panico_c:10", "impacto": 28, "base": "derrotado_c", "habla": "derrotado_m:5 derrotado_a:8 derrotado_m:5 derrotado_c:9 derrotado_m:5 derrotado_a:9 derrotado_m:6 derrotado_c:12", "parpadeo": "derrotado_p:6"}
+}

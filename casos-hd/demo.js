@@ -5,8 +5,21 @@ CASOS_HD.demo={
     justo:{nombre:"Cross", hoja:"justo", puesto:"defensa", gesto:"normal"},
     rask:{nombre:"Raskolnikov", hoja:"raskolnikov", puesto:"fiscalia", gesto:"reposo"},
     juez:{nombre:"Juez", hoja:"juez", puesto:"juez", gesto:"reposo"},
-    fiscal:{nombre:"Blunder", hoja:"fiscal-tutorial", puesto:"fiscalia", gesto:"reposo"} },
+    fiscal:{nombre:"Blunder", hoja:"fiscal-tutorial", puesto:"fiscalia", gesto:"reposo"},
+    warren:{nombre:"Warren", hoja:"warren", puesto:"estrado", gesto:"normal"} },
   guion:[
+    /* Warren: sus gestos y el quiebre */
+    {quien:"warren", gesto:"normal", musica:"moderato", lugar:"tribunal", texto:"Gesto «cortesía». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"warren", gesto:"testimonio", texto:"Gesto «testimonio». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"warren", gesto:"nervioso", texto:"Gesto «nervios». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"warren", gesto:"incomodo", texto:"Gesto «incomodidad». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"warren", gesto:"irritado", texto:"Gesto «irritación». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"warren", gesto:"impacto", texto:"Gesto «impacto». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"warren", gesto:"furioso", texto:"Gesto «furia». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"warren", gesto:"desesperado", texto:"Gesto «desesperación». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {reacciones:[["warren","quiebre"]], sfx:"grito", musica:null, seco:true, ms:3600},
+    {quien:"warren", gesto:"derrotado", texto:"Gesto «derrota». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"warren", gesto:"panico", texto:"Gesto «pánico». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     /* juez */
     {quien:"juez", gesto:"reposo", lugar:"tribunal", musica:"juicio", texto:"Soy el juez, y este es mi puesto. Hablo un poco más, para que se vea bien cómo muevo la boca."},
     {quien:"juez", gesto:"orden", sfx:"mazo", texto:"¡Orden! ¡Orden en la sala!"},

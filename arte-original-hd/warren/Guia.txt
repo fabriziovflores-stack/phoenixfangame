@@ -1,0 +1,20 @@
+ACTA CERO · WARREN PEEKER
+14 poses · 42 cuadros de diálogo · 7 poses de quiebre
+Todos los cuadros son PNG RGBA de 960 × 1024 px. No recortes los márgenes transparentes. El anclaje de cintura está en (480,1005).
+
+Cada tira numerada mide 2880 × 1024 px. Corta en tres celdas horizontales iguales de izquierda a derecha. La primera es el gesto principal y las otras dos son variantes de boca. Las poses de grito ya parten de boca abierta. Los ojos de zorro se abren en 05.
+Para diálogo a 723 × 429 usa unos 410 × 437 px con centro inferior en (361,437). Ajusta el encuadre al escenario.
+
+Capas
+Cada subcarpeta contiene su propia Base y dos bocas alternativas. Superpón una sola boca a la vez en (0,0). Ocúltala para recuperar el gesto original. Las poses 05, 06, 07, 08, 12, 13 y 14 incluyen un parpadeo. En la 10 usa Sin_botones con Botones si quieres separar el vuelo. Base ya incluye los botones.
+
+Breakdown.png · 6720 × 1024
+Siete celdas consecutivas de 960 × 1024. Reúne las bases 08–14. Sugerencia de montaje a 60 Hz, sin interpolación.
+08 Anticipación · 18 cuadros. Aferrado a las solapas.
+09 Tensión · 10 cuadros. Encoge los hombros.
+10 Estallido · 5 cuadros. Saltan los botones.
+11 Revelación · 16 cuadros. Quedan a la vista los dos relojes y el collar.
+12 Silencio · 54 cuadros. Mira lo que acaba de enseñar.
+13 Pánico · 10 cuadros. Cruza los brazos para taparlo.
+14 Derrota · mantener. Sonríe con el botín colgando.
+Oculta el cuadro de diálogo de la 10 a la 14 para que se vea el rubí y deja una pausa antes de volver al texto.

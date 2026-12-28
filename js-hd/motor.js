@@ -8,7 +8,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
 /* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
 function hoja(quien){
-  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=46`; HOJAS[quien]=im; }
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=47`; HOJAS[quien]=im; }
   return HOJAS[quien];
 }
 /* Un gesto (ver gestos.json): entrada (una vez, el texto la espera) -> quieto con parpadeo / habla -> salida.
@@ -406,6 +406,7 @@ function paso(p,fin){
   else { if(a) enPuesto(a); sigue(); }
 }
 /* Testimonio: {testimonio:"Título", quien, musica, musicaExamen, pista:[líneas], declaraciones:[{texto, gesto, presionar:[líneas], termina, contra:"prueba", contraLineas:[líneas], error, oculta:"id"}]}
+   entre:[líneas] = lo que se dice entre el testimonio y el contrainterrogatorio (con silencio:ms antes de ir a negro)
    Letrero «Testimonio» → se lee completo → letrero «Contrainterrogatorio» → se recorre con « » y se presiona.
    "termina" = presionar esa declaración cierra el testimonio; "contra" = la prueba que la contradice; "oculta" = no está hasta que una línea trae revela:"id";
    "pista" = lo que se comenta al completar la primera vuelta (pistaVuelta:N para otra). */
@@ -446,8 +447,10 @@ function testimonio(t){
   tarjeta({tipo:"testimonio",debajo:()=>pone(t.declaraciones[0])},()=>{
     musica(t.musica||antes); $("etiqueta").classList.add("ve");
     enFila([{...dec(t.declaraciones[0]),texto:`— ${t.testimonio} —`,clase:"titulo"},...visibles().map(dec)],()=>{
-      $("etiqueta").classList.remove("ve"); musica(null);
-      porNegro(()=>pone(visibles()[0]),()=>tarjeta({tipo:"contra",frente:t.quien},()=>{ musica(t.musicaExamen||t.musica||antes); ir(0); }),0);
+      $("etiqueta").classList.remove("ve");
+      const contra=()=>{ musica(null); porNegro(()=>pone(visibles()[0]),()=>tarjeta({tipo:"contra",frente:t.quien},()=>{ musica(t.musicaExamen||t.musica||antes); ir(0); }),0); };
+      if(!t.entre){ contra(); return; }
+      const c=CASO.personajes[t.entre[0].quien]; ocupado=true; cuadroVe(false); luego(t.silencio||0,()=>porNegro(()=>{ enPuesto(c.puesto); vistos.add(c.hoja); poneQuieto(c.hoja,t.entre[0].gesto||c.gesto); },()=>enFila(t.entre,contra)));
     });
   });
 }

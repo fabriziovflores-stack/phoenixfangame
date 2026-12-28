@@ -133,10 +133,11 @@ function senala(p,fin){
   cuadroVe(false); im.src=s.img; $("s-ayuda").textContent=s.ayuda||"Toca el lugar exacto"; $("s-marca").style.display="none"; $("senal").classList.add("ve"); $("senal").animate([{opacity:0},{opacity:1}],{duration:8*TICK});
 }
 
-/* ---------- Reacciones: se mira a cada uno, sin texto. {reacciones:[["juez","sorpresa"],["fiscal","sorpresa"]], ms:700} ---------- */
+/* ---------- Reacciones: se mira a cada uno, sin texto. {reacciones:[["juez","sorpresa"],["fiscal","sorpresa"]], ms:700}
+   Con sfx suena en el golpe del gesto (hoy: el quiebre de Warren, {reacciones:[["warren","quiebre"]], sfx:"grito", ms:3600}). Fuera del tribunal también sirve ---------- */
 function reacciones(p,fin){
-  let i=0; ocupado=true; cuadroVe(false); primerPlano({});
-  const s=()=>{ if(i>=p.reacciones.length){ ocupado=false; fin(); return; } const [q,g]=p.reacciones[i++], c=CASO.personajes[q]; enPuesto(c.puesto); vistos.add(c.hoja); ponGesto(c.hoja,g||c.gesto,()=>{},null); luego(p.ms||700,s); };
+  let i=0; ocupado=true; cuadroVe(false); primerPlano({}); if(p.musica!==undefined) musica(p.musica,p.seco);
+  const s=()=>{ if(i>=p.reacciones.length){ ocupado=false; fin(); return; } const [q,g]=p.reacciones[i++], c=CASO.personajes[q]; if(puesto) enPuesto(c.puesto); vistos.add(c.hoja); ponGesto(c.hoja,g||c.gesto,()=>{},p.sfx?()=>{ sfx(p.sfx); efectoDe(p.sfx,p); }:null); luego(p.ms||700,s); };
   s();
 }
 
