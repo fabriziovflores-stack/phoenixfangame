@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
 /* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
 function hoja(quien){
-  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=18`; HOJAS[quien]=im; }
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=19`; HOJAS[quien]=im; }
   return HOJAS[quien];
 }
 /* Un gesto (ver gestos.json): entrada (una vez, el texto la espera) -> quieto con parpadeo / habla -> salida.
@@ -91,14 +91,14 @@ function dibuja(ahora){
 
 /* ---------- Escena: un fondo suelto, o el tribunal con sus puestos (herramientas/tribunal_hd.py) ---------- */
 const TRIB="assets-hd/tribunal/";
-const PUESTOS={ defensa:{mesa:true,x:0}, estrado:{x:3360}, fiscalia:{mesa:true,x:6720}, ayudante:{mesa:true} };   // x = dónde está en el recorrido de la cámara
+const PUESTOS={ defensa:{mesa:true,x:0}, estrado:{x:3360}, fiscalia:{mesa:true,x:6720}, ayudante:{mesa:true, delante:true} };   // x = dónde está en el recorrido de la cámara; delante = el personaje va por delante de la mesa
 const BARRIDO=30*CUADRO_DS;               // 30 cuadros, como en la DS (docs/camara-nds.md)
 let puesto=null, barrido=null;          // puesto=null: fuera del tribunal
 const IMG={};
 function img(ruta){ if(!IMG[ruta]){ IMG[ruta]=new Image(); IMG[ruta].src=ruta; } return IMG[ruta]; }
 function imagen(id,ruta){ $(id).style.backgroundImage=ruta?`url(${ruta})`:"none"; }
 function enFondo(ruta){ puesto=null; imagen("fondo",ruta); imagen("mesa",null); }
-function enPuesto(p){ if(p===puesto) return; puesto=p; imagen("fondo",`${TRIB}${p}.webp`); imagen("mesa",PUESTOS[p].mesa?`${TRIB}mesa-${p}.webp`:null); }
+function enPuesto(p){ if(p===puesto) return; puesto=p; $("personaje")[PUESTOS[p].delante?"before":"after"]($("mesa")); imagen("fondo",`${TRIB}${p}.webp`); imagen("mesa",PUESTOS[p].mesa?`${TRIB}mesa-${p}.webp`:null); }
 /* Barrido de cámara (cuando alguien interrumpe): la escena sale con su personaje, la sala pasa borrosa y entra la otra
    escena con el suyo ya en pose. Parte y llega suave; lo borroso depende de la velocidad. El resto de los cambios es corte. */
 function barre(a,llega,fin){
