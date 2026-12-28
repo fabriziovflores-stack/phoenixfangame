@@ -135,7 +135,7 @@ CASOS_HD.caso1={
     {quien:"justo", gesto:"pensativo", historial:true, pulsa:"historial", texto:"(Dejaré anotadas las cosas en esta libreta. Debo apretar H para ver el historial.)"},
     {quien:"magnum", gesto:"relajado", texto:"Bien, polluelo. Es momento de levantar tus alas."},
     {quien:"magnum", gesto:"consejo", prueba:["expediente","corbata"], pulsa:"expediente", texto:"Revisa el expediente que te revisé, con «Q»."},
-    {quien:"justo", gesto:"nervios", pulsa:"expediente", texto:"(¿El que yo preparé? Fijo después de este caso renuncio.)"},
+    {quien:"justo", gesto:"nervios", pulsa:"expediente", texto:"(¿El que preparé? Fijo después de este caso renuncio.)"},
 
     {quien:"fiscal", gesto:"alegato", texto:"Su señoría, si me lo permite, daré el alegato inicial."},
     {quien:"juez", gesto:"asentimiento", texto:"¡Todo suyo el micrófono!"},
