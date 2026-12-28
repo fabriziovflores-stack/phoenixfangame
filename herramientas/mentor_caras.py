@@ -59,7 +59,8 @@ def protesto(a):
     q = lambda im: pre(im)[60:330, 720:1180].sum(2); u, v = q(ref), q(B); z = np.fft.irfft2(np.fft.rfft2(v - v.mean()) * np.conj(np.fft.rfft2(u - u.mean())), u.shape)
     dy, dx = (int(k) - n if k > n / 2 else int(k) for k, n in zip(np.unravel_index(z.argmax(), z.shape), z.shape))      # cuánto se mueve la cabeza en este cuadro
     P1 = np.array([complex(*x) for x, _ in PARES]); P2 = np.array([complex(*y) for _, y in PARES]) + complex(dx, dy)
-    m = ((P2 - P2.mean()) * np.conj(P1 - P1.mean())).sum() / (abs(P1 - P1.mean()) ** 2).sum(); t = P2.mean() - m * P1.mean(); inv = 1 / m
+    m = ((P2 - P2.mean()) * np.conj(P1 - P1.mean())).sum() / (abs(P1 - P1.mean()) ** 2).sum();      # derecha: girada se veía ladeada
+    m = complex(abs(m), 0); t = P2.mean() + 34 - m * P1.mean(); inv = 1 / m
     M = Image.new("L", B.size, 0); ImageDraw.Draw(M).polygon([(x + dx, y + dy) for x, y in VIEJA], fill=255); M = np.asarray(M) > 0
     from scipy.ndimage import binary_dilation; yy, xx = np.mgrid[:1080, :1440]; M |= binary_dilation(M, iterations=11) & (xx < 962 + dx) & (yy > 385)      # restos de la barba vieja
     # lo que tapaba la cabeza vieja se rellena con el color de al lado (sin estirar las líneas negras); a la derecha del cuello, nada
@@ -71,10 +72,14 @@ def protesto(a):
     L = Image.new("RGBA", (B.width * 2, B.height * 2)); d = ImageDraw.Draw(L); z = lambda *q: [(2 * x + 2 * dx, 2 * y + 2 * dy) for x, y in q]; n = (18, 12, 12, 255)
     d.polygon(z((922, 446), (940, 446), (953, 492), (942, 494)), fill=(232, 84, 78, 255)); d.polygon(z((938, 440), (966, 440), (979, 478), (951, 488)), fill=(226, 222, 232, 255)); d.line(z((938, 446), (953, 493)), fill=n, width=6); d.line(z((964, 450), (979, 478)), fill=n, width=5)
     d.line([(2 * xm - 14, 740), (2 * xm, 878)], fill=n, width=8); L = pre(L.resize(B.size, Image.LANCZOS)); L[~binary_dilation(M, iterations=5)] = 0; b = L + b * (1 - L[..., 3:] / 255)
+    from scipy.ndimage import gaussian_filter      # el borde del cuello de la chaqueta que quedó a la vista lleva su línea
+    lleno = gaussian_filter((b[..., 3] > 128).astype(np.float32), 2.5) > .5; borde = binary_dilation(lleno & ~binary_dilation(lleno, iterations=1, border_value=0) | (lleno & binary_dilation(~lleno)), iterations=1)
+    zona = binary_dilation(M, iterations=4) & (xx < 950 + dx) & (yy > 385); b[zona & ~lleno & ~borde] = 0; b[zona & borde] = n
     for s in letras:
         k = caras(11, 190)[s]; w = Image.new("L", k.size, 0); ImageDraw.Draw(w).polygon(CORTE, fill=255); w = np.asarray(w.filter(ImageFilter.GaussianBlur(.6))).astype(np.float32)[..., None] / 255
         kk = pre(k); ropa = np.zeros(w.shape[:2], bool); ropa[222:, 90:184] = (kk[222:, 90:184, :3].max(2) > 112) | (kk[222:, 90:184, 0] - kk[222:, 90:184, 1] > 40); fuera = w[..., 0] < .5
         Z, _ = label(ropa); ids = set(Z[binary_dilation(fuera, iterations=3) & ropa]) - {0}; w[binary_dilation(np.isin(Z, list(ids)), iterations=1)] = 0      # bajo la mandíbula solo pasa la barba, no la ropa de la lámina
+        Z, _ = label((w[..., 0] * kk[..., 3] > 90)); q = np.bincount(Z.ravel()); q[0] = 0; w[~binary_dilation(binary_opening(Z == q.argmax(), iterations=1), iterations=1)] *= (np.mgrid[:w.shape[0], :w.shape[1]][0] < 236)[~binary_dilation(binary_opening(Z == q.argmax(), iterations=1), iterations=1)][:, None]      # pelusas bajo la barba
         g = Image.fromarray((pre(k) * w).astype(np.uint8)); o0 = -t * inv
         g = g.transform(B.size, Image.AFFINE, (inv.real, -inv.imag, o0.real, inv.imag, inv.real, o0.imag), Image.BICUBIC).filter(ImageFilter.UnsharpMask(1.6, 70, 2)); g = np.asarray(g).astype(np.float32)
         o = g + b * (1 - g[..., 3:] / 255); al = o[..., 3:].clip(0, 255); o[..., :3] = np.where(al > 0, o[..., :3] * 255 / np.maximum(al, 1), 0); o[..., 3:] = al
