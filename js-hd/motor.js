@@ -4,12 +4,12 @@ const $=id=>document.getElementById(id);
 const ANCHO=1920, ALTO=1080, TICK=1000/60;
 /* Ritmo del texto, medido en el Phoenix Wright de DS (docs/ritmo-nds.md, docs/auditoria-dialogos-arm9.md):
    una letra cada 3 cuadros (~50 ms), un blip letra por medio (~100 ms) y esperas de 10 y 20 cuadros dentro de las frases. */
-const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_PUNTO=20*CUADRO_DS, BLIP_MS=2*LETRA;
+const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_PUNTO=20*CUADRO_DS, BLIP_MS=2*LETRA, PAUSA_P=27*CUADRO_DS;
 
 /* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
 function hoja(quien){
-  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=40`; HOJAS[quien]=im; }
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=41`; HOJAS[quien]=im; }
   return HOJAS[quien];
 }
 /* Un gesto (ver gestos.json): entrada (una vez, el texto la espera) -> quieto con parpadeo / habla -> salida.
@@ -192,8 +192,30 @@ function pausaTras(t,i){                   // espera después de la letra i
   if(/[,;:]/.test(c)&&sig===" ") return PAUSA_COMA;
   return LETRA;
 }
-/* [r]texto[/r] = rojo */
-function leeRojo(t){ const rojo=[]; let limpio=""; for(const [,a,b] of t.matchAll(/\[r\](.*?)\[\/r\]|((?:(?!\[r\])[^])+)/g)){ if(a!==undefined) rojo.push([limpio.length,limpio.length+a.length]); limpio+=a??b; } return {limpio,rojo}; }
+/* Velocidad según la situación (estudiada en la versión DS): cuadros por letra. Las proporciones son las de la pauta del dueño. */
+const VEL={rapido:2,normal:3,nervioso:4,pausado:4,drama:6};
+const GESTO_NERVIOSO=/^(nervios|sudor|desesperacion|retroceso|desconcierto|goteo)$/, GESTO_RAPIDO=/^(orden|grito)$/;
+function velocidadDe(p,gesto){             // lo que diga la línea manda; si no dice nada, se nota por la situación
+  if(p.velocidad) return VEL[p.velocidad]||+p.velocidad||VEL.normal;
+  const t=p.texto.replace(/\[\/?\w+\]/g,"");
+  if(p.lento||/^(badum|drama)$/.test(p.sfx||"")) return VEL.drama;                         // revelación
+  if(p.clase) return VEL.normal;                                                           // un testimonio se lee parejo
+  if(/(^|[^\p{L}-])(\p{L})-\2/iu.test(t)||GESTO_NERVIOSO.test(gesto||"")) return VEL.nervioso;   // tartamudea («¡S-sí!») o cara de nervios
+  if(GESTO_RAPIDO.test(gesto||"")||(t.length<=32&&/^¡[^¡!]+!$/.test(t))) return VEL.rapido;       // grito corto
+  return VEL.normal;
+}
+/* Marcas dentro del texto: [r]…[/r] = rojo · [rapido]…[/rapido], [nervioso]…, [pausado]…, [drama]… = velocidad de ese pedazo · [p] = pausa */
+function leeMarcas(t){
+  const rojo=[], ritmo=[], pausas={}; let limpio="", ini=0, vel=null, desde=0;
+  for(const parte of t.split(/(\[\/?(?:r|p|rapido|normal|nervioso|pausado|drama)\])/)){
+    const m=parte.match(/^\[(\/?)(\w+)\]$/), n=limpio.length;
+    if(!m) limpio+=parte;
+    else if(m[2]==="p") pausas[n]=PAUSA_P;
+    else if(m[2]==="r"){ if(m[1]) rojo.push([ini,n]); else ini=n; }
+    else if(m[1]) ritmo.push([desde,n,VEL[vel]]); else { vel=m[2]; desde=n; }
+  }
+  return {limpio,rojo,ritmo,pausas};
+}
 function pinta(el,t,rojo,n=t.length){
   if(!rojo.length){ el.textContent=t.slice(0,n); return; }
   const trozos=[]; let i=0;
@@ -205,18 +227,19 @@ function preparaCuadro(nombre,clase){
   $("texto").textContent=""; $("texto").className=clase; $("sigue").classList.remove("ve"); $("atras").classList.remove("ve"); $("sigue").classList.toggle("medio",!!examen);
   $("b-presionar").hidden=!examen; $("b-historial").hidden=!conHistorial; $("b-expediente").hidden=!inventario().length; $("t-expediente").textContent=examen?"Presentar":"Expediente";
 }
-function escribe(nombre,texto,fem,fin,clase="",{lento,oculto}={}){   // clase: "declaracion" (verde) o "titulo" (naranja, al centro)
+function escribe(nombre,texto,fem,fin,clase="",{vel=VEL.normal,oculto}={}){   // clase: "declaracion" (verde) o "titulo" (naranja, al centro)
   const pensar=texto.startsWith("(")||clase==="titulo"; preparaCuadro(clase==="titulo"?"":nombre,clase||(pensar?"pensamiento":"")); $("cuadro").classList.add("ve");
-  const {limpio,rojo}=leeRojo(texto); texto=limpio; if(clase!=="titulo") anota(nombre,texto,rojo,clase||(pensar?"pensamiento":""));
-  tx={texto,rojo,i:0,toca:performance.now(),suena:true,fem,habla:!pensar&&!oculto,vel:lento?2.2:1}; alSeguir=fin; habla(tx.habla);   // oculto: habla alguien que no se ve; la boca del que está en pantalla queda quieta
+  const {limpio,rojo,ritmo,pausas}=leeMarcas(texto); texto=limpio; if(clase!=="titulo") anota(nombre,texto,rojo,clase||(pensar?"pensamiento":""));
+  tx={texto,rojo,i:0,toca:performance.now(),suena:true,fem,habla:!pensar&&!oculto,vel,ritmo,pausas}; alSeguir=fin; habla(tx.habla);   // oculto: habla alguien que no se ve; la boca del que está en pantalla queda quieta
 }
 function escribeHasta(ahora){              // lo llama cada cuadro de pantalla: así el ritmo no se atrasa
   if(!tx) return;
   if(ahora-tx.toca>250) tx.toca=ahora;     // volvió de otra pestaña: seguir desde aquí, sin apurarse
   while(tx&&ahora>=tx.toca){
-    const c=tx.texto[tx.i], p=pausaTras(tx.texto,tx.i)*tx.vel;
-    if(c!==" "){ if(tx.suena){ blip(tx.fem); if(tx.habla&&!/[.,;:!?¡¿…«»]/.test(c)) bocaBlip(); } tx.suena=!tx.suena; }
-    if(p>LETRA*tx.vel){ actor.cierra=ahora+LETRA; tx.suena=true; }                                     // en las pausas, boca cerrada
+    const i=tx.i, c=tx.texto[i], v=tx.ritmo.find(([a,b])=>i>=a&&i<b)?.[2]??tx.vel, corte=pausaTras(tx.texto,i);
+    const p=(corte>LETRA?corte*(v>=6?1.5:v<3?.7:1):v*CUADRO_DS)+(tx.pausas[i+1]||0);   // la velocidad cambia las letras; las pausas, apenas
+    if(c!==" "){ if(tx.suena){ blip(tx.fem); if(tx.habla&&!/[.,;:!?¡¿…«»]/.test(c)) bocaBlip(); } tx.suena=v>=5||!tx.suena; }
+    if(p>8*CUADRO_DS){ actor.cierra=ahora+LETRA; tx.suena=true; }                                     // en las pausas, boca cerrada
     tx.i++; tx.toca+=p; pinta($("texto"),tx.texto,tx.rojo,tx.i);
     if(tx.i>=tx.texto.length) terminaTexto();
   }
@@ -382,12 +405,12 @@ const gestoDe=(p,ch)=>p.gesto||(actor.quien===ch.hoja?actor.gesto:ch.gesto)||"no
 const poneQuieto=(quien,gesto)=>Object.assign(actor,{quien,gesto,g:buscaGesto(quien,gesto,puesto),fase:"quieto",desde:performance.now(),hablando:false,boca:-1,parpadeo:proximoParpadeo(performance.now())});
 const ENTRADA_MS=300, TRAS_APARECER=120, vistos=new Set(); let cortado=false;
 function dice(p,ch,golpe,fin){
-  if(ch?.oculto&&!puesto){ golpe?.(); escribe(ch.nombre,p.texto,!!ch.fem,fin,p.clase,{lento:p.lento,oculto:true}); }   // no se le ve: sigue en pantalla la persona con la que habla (o nadie, si aún no llega)
+  if(ch?.oculto&&!puesto){ golpe?.(); escribe(ch.nombre,p.texto,!!ch.fem,fin,p.clase,{vel:velocidadDe(p),oculto:true}); }   // no se le ve: sigue en pantalla la persona con la que habla (o nadie, si aún no llega)
   else if(ch){
     const gesto=gestoDe(p,ch), nuevo=!vistos.has(ch.hoja)&&!cortado; vistos.add(ch.hoja);
     $("cuadro").classList.remove("ve");    // mientras se mueve no hay cuadro, como en la DS
     if(p.enPose||nuevo) poneQuieto(ch.hoja,gesto);    // llega ya en la pose, sin hacer el movimiento
-    const habla=()=>escribe(ch.nombre,p.texto,!!ch.fem,fin,p.clase,{lento:p.lento});
+    const habla=()=>escribe(ch.nombre,p.texto,!!ch.fem,fin,p.clase,{vel:velocidadDe(p,gesto)});
     const entra=()=>ponGesto(ch.hoja,gesto,p.espera?()=>luego(p.espera,habla):habla,golpe);
     if(nuevo){ lienzo.animate([{opacity:0},{opacity:1}],{duration:ENTRADA_MS}); luego(ENTRADA_MS+TRAS_APARECER,entra); } else entra();
   } else { golpe?.(); escribe(p.nombre||"",p.texto,false,fin,p.clase); }
