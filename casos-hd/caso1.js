@@ -408,7 +408,7 @@ CASOS_HD.caso1={
         {quien:"warren", gesto:"testimonio", texto:"Un rojo pasional, como de juventud."},
         {quien:"magnum", gesto:"risa", texto:"Ja... ja..."},
         {quien:"justo", gesto:"pensativo", sfx:"revelacion", texto:"(¿Él... señor Magnum está riendo?)"},
-        {quien:"magnum", gesto:"relajado", texto:"Continúe, señor ladrón."}],
+        {quien:"magnum", gesto:"relajado", texto:"Continúe, señor."}],
        contraLineas:[
         {quien:"justo", gesto:"protesto", texto:"[m=confianza]Te tengo, Warren Peeker."},
         {quien:"warren", gesto:"nervioso", musica:null, tiembla:false, destello:false, texto:"¿...? ¿Qué tiene?"},
@@ -416,8 +416,8 @@ CASOS_HD.caso1={
         {quien:"warren", gesto:"incomodo", texto:"¿C-cómo que por qué?"},
         {quien:"warren", gesto:"irritado", texto:"¿Acaso están ciegos?"}]},
       {gesto:"desesperado", texto:"Pero inmediatamente vi el cuerpo, y me asusté. Por eso llamé a la policía.", presionar:[
-        {quien:"justo", gesto:"firme", texto:"¿Por qué se asustó? Usted es un ladrón."},
-        {quien:"warren", gesto:"desesperado", texto:"¡P-pero no un asesino! Amigo, deje de tratarme como mala persona."},
+        {quien:"justo", gesto:"firme", texto:"¿Por qué se asustó?"},
+        {quien:"warren", gesto:"desesperado", texto:"¡A-amigo, deje de tratarme como mala persona!"},
         {quien:"justo", gesto:"pensativo", texto:"..."}]}
     ]},
     {quien:"juez", gesto:"incredulidad", texto:"¡Creo que yo lo estoy, señor Hayes! ¡Explíquele a este tribunal por qué está ciego este señor!"},
