@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
    Al empezar el caso se bajan todas; de a poco, y sin frenar el juego, se abren las de los gestos que vienen (prepara) y se cierran las más viejas.
    Un paso del guion no empieza hasta que su dibujo está abierto: así la escena, la persona y el texto cambian a tiempo. */
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=56`;
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=57`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
   return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return document.createElement("canvas"); });
@@ -532,6 +532,7 @@ function precarga(caso,avance){
   if(caso.guion.some(p=>p.lugar==="tribunal")) for(const [n,q] of Object.entries(PUESTOS)) fondos.push(TRIB+n+".webp",...(q.mesa?[`${TRIB}mesa-${n}.webp`]:[]),TRIB+"panorama.webp",TRIB+"barrido.webp");
   fondos.push(...caso.guion.flatMap(p=>[p.senalar?.img,p.muestra]).filter(Boolean),...Object.values(caso.pruebas||{}).map(p=>p.img),...Object.keys(VOZ).map(b=>`assets-hd/burbujas/${b}.webp`));
   for(const f of new Set(fondos))ims.push(img(f));
+  for(const m of JSON.stringify(caso).matchAll(/"sfx":"(\w+)"|\[x=(\w+)\]/g)){ const n=m[1]||m[2]; carga(`assets/sonidos/${n}${n==="objecion"||n==="testimonio"?".wav":".mp3"}`); }   // sus sonidos, para que el golpe no llegue tarde
   let listas=0; const una=()=>avance(++listas,ims.length+lams.length);
   return Promise.all([...lams.map(k=>archivo(k).then(una)),...ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(una))]);
 }

@@ -155,7 +155,7 @@ CASOS_HD.caso1={
     {quien:"fiscal", gesto:"suficiencia", prueba:"autopsia", muestra:"assets-hd/pruebas/autopsia.webp", sfx:"prueba", texto:"Aquí tengo el informe de autopsia."},
     {quien:"fiscal", gesto:"seriedad", muestra:"assets-hd/pruebas/autopsia.webp", texto:"Herida en la espalda, a la altura de la nuca. [drama]Muerte instantánea.[/drama]"},
     {quien:"juez", gesto:"preocupacion", velocidad:"pausado", texto:"Qué terrible noticia..."},
-    {quien:"juez", gesto:"deliberacion", espera:100, texto:"Está claro. [drama]Voy a emitir mi veredicto.[/drama]"},
+    {quien:"juez", gesto:"deliberacion", espera:100, texto:"Está claro. [x=badum][drama]Voy a emitir mi veredicto.[/drama]"},
 
     {quien:"magnum", burbuja:"protesto", gesto:"protesto", enPose:true, espera:400, musica:null, texto:"¡Usía!"},
     {quien:"magnum", gesto:"protesto", musica:"juicio", texto:"Aún no hemos llegado a la verdad de las cosas."},
@@ -175,7 +175,7 @@ CASOS_HD.caso1={
     {quien:"juez", gesto:"sorpresa", sfx:"dano1", texto:"¡OCULTE ESA ARMA, FISCAL!"},
     {quien:"fiscal", gesto:"brazos", texto:"Es una prueba, su señoría."},
     {quien:"juez", gesto:"comprension", texto:"Lo siento."},
-    {quien:"fiscal", gesto:"leccion", texto:"Y como usted ya sabrá, tiene huellas del acusado."},
+    {quien:"fiscal", gesto:"leccion", sfx:"badum", velocidad:"normal", texto:"Y como usted ya sabrá, tiene huellas del acusado."},
     {quien:"justo", gesto:"pensativo", texto:"Un cuchillo..."},
     {quien:"justo", gesto:"pensativo", texto:"Y una torta."},
     {quien:"justo", gesto:"nervios", texto:"(Estas son las pruebas de los «casos imposibles» que suele tomar el señor Magnum.)"},
@@ -208,7 +208,7 @@ CASOS_HD.caso1={
         {quien:"fiscal", gesto:"carcajada", texto:"Ja... ja. Lo tengo contra las cuerdas."} ]} ]},
 
     {quien:"fiscal", gesto:"suficiencia", texto:"Bien, ya no quiero hacerle más preguntas."},
-    {quien:"fiscal", gesto:"indice", texto:"Hay una persona que vio... [drama]toda la escena del crimen.[/drama]"},
+    {quien:"fiscal", gesto:"indice", texto:"Hay una persona que vio... [x=badum][drama]toda la escena del crimen.[/drama]"},
     {quien:"fiscal", gesto:"leccion", texto:"Llamo a testificar al señor Warren Peeker."},
     {quien:"fiscal", gesto:"leccion", texto:"Un transeúnte que tuvo la mala dicha de encontrarse con el asesino."},
 
@@ -232,7 +232,7 @@ CASOS_HD.caso1={
     {quien:"magnum", gesto:"consejo", texto:"Si no te calza algo con el expediente, [r]protesta[/r]."},
     {quien:"magnum", gesto:"normal", texto:"A veces los testigos no cuentan toda la verdad."},
     {quien:"magnum", gesto:"relajado", texto:"No es que mientan, de nerviosos."},
-    {quien:"magnum", gesto:"pensativo", texto:"Y este Warren Peeker... está algo nervioso."},
+    {quien:"magnum", gesto:"pensativo", sfx:"revelacion", texto:"Y este Warren Peeker... está algo nervioso."},
     {quien:"magnum", gesto:"consejo", texto:"Ahí es donde debes [r]presionar[/r]."},
     {quien:"justo", gesto:"pensativo", texto:"(...Ya no soy un polluelo. ¡Lo puedo lograr!)"},
     {quien:"justo", gesto:"nervios", texto:"(Aquí viene... No, no, no. Vamos a apuntar.)"},
@@ -251,7 +251,7 @@ CASOS_HD.caso1={
         {quien:"justo", gesto:"confianza", texto:"(Prepárate, Peeker, y el gordito Blunder.)"}],
       pista:[
         {quien:"magnum", gesto:"consejo", texto:"¿Ya lo tienes, verdad?"},
-        {quien:"justo", gesto:"pensativo", texto:"¿...? S-sí. Creo que ya vi una contradicción."},
+        {quien:"justo", gesto:"pensativo", sfx:"revelacion", texto:"¿...? S-sí. Creo que ya vi una contradicción."},
         {quien:"magnum", gesto:"determinacion", texto:"Detecta bien su error: algo dijo que está fuera de lugar."}],
       declaraciones:[
       {gesto:"normal", texto:"Eran aproximadamente las 13:00 h. Lo había visto en un reloj de la calle.", presionar:[
@@ -263,7 +263,7 @@ CASOS_HD.caso1={
         {quien:"justo", gesto:"firme", texto:"¿Chiquitito?"},
         {quien:"warren", gesto:"incomodo", texto:"Sí, sí. El acusado. Estaba desconcertado."},
         {quien:"warren", gesto:"testimonio", texto:"¿Quién estaría así de furioso en su cumpleaños?"},
-        {quien:"justo", gesto:"pensativo", texto:"(Me llama la atención que le llame «chiquitito».)"},
+        {quien:"justo", gesto:"pensativo", sfx:"revelacion", texto:"(Me llama la atención que le llame «chiquitito».)"},
         {quien:"magnum", gesto:"normal", texto:"Continúe, testigo."}]},
       {gesto:"desesperado", texto:"Iba cubierto de... ¡Sangre! E iba preocupado.", presionar:[
         {quien:"justo", gesto:"firme", texto:"¿Sangre?"},
@@ -283,7 +283,7 @@ CASOS_HD.caso1={
         {quien:"justo", gesto:"firme", musica:"objecion", texto:"Usted menciona que se «asomó» y vio cómo la víctima tenía «el cuchillo clavado en el pecho»."},
         {quien:"juez", gesto:"asentimiento", texto:"Sí, así es. Es lo que usted dijo."},
         {quien:"justo", gesto:"documento", texto:"Según el informe de autopsia, la víctima tenía una herida profunda y letal."},
-        {quien:"justo", gesto:"confianza", texto:"¡Ni más ni menos que en la nuca!"},
+        {quien:"justo", gesto:"confianza", sfx:"dramapound", velocidad:"normal", texto:"¡Ni más ni menos que en la nuca!"},
         {quien:"warren", gesto:"impacto", sfx:"shock", texto:"¿Q-quéeeee?"},
         {quien:"fiscal", gesto:"retroceso", sfx:"shock", texto:"¡T-tiene razón!"}]}
     ]},
@@ -298,7 +298,7 @@ CASOS_HD.caso1={
     {quien:"fiscal", burbuja:"protesto", gesto:"protesto", enPose:true, espera:400, musica:null, texto:"[m=carcajada]... Ja... ja... ja."},
     {quien:"fiscal", gesto:"suficiencia", musica:"suspenso", texto:"Un problema de perspectiva, señor."},
     {quien:"fiscal", gesto:"alegato", texto:"Nuestro testigo observó mal. Es verdad."},
-    {quien:"fiscal", gesto:"indice", texto:"Pero eso no convierte a tu cliente en inocente, Magnum."},
+    {quien:"fiscal", gesto:"indice", sfx:"badum", velocidad:"normal", texto:"Pero eso no convierte a tu cliente en inocente, Magnum."},
     {quien:"justo", gesto:"nervios", texto:"(¡Te estás enfrentando al señor Hayes! Digo, a mí, ¡gordito!)"},
     {quien:"fiscal", gesto:"leccion", texto:"Nuestro testigo sí entró, y observó a la víctima."},
     {quien:"fiscal", gesto:"alegato", texto:"Obviamente quería ver que estuviera bien."},
@@ -319,18 +319,18 @@ CASOS_HD.caso1={
         {quien:"justo", gesto:"firme", texto:"¿Qué tenía la víctima?"},
         {quien:"warren", gesto:"normal", texto:"Bueno, estaba bien vestido. ¡Era una fiesta de cumpleaños!"},
         {quien:"warren", gesto:"testimonio", texto:"Pero además tenía el cuchillo, sí lo vi."},
-        {quien:"warren", gesto:"nervioso", texto:"Vi el cuchillo. ¡El filo era completamente blanco!"},
+        {quien:"warren", gesto:"nervioso", sfx:"badum", velocidad:"nervioso", texto:"Vi el cuchillo. ¡El filo era completamente blanco!"},
         {quien:"magnum", gesto:"pensativo", texto:"..."},
         {quien:"magnum", gesto:"consejo", texto:"Usía, le pido, por favor, si eso lo puede incluir en su testimonio."},
         {quien:"juez", gesto:"comprension", texto:"¡Sí, es verdad! Es una información relevante."},
-        {quien:"juez", gesto:"asentimiento", texto:"Por favor, Peeker. Añádalo a su testimonio.", revela:"filo"}]},
+        {quien:"juez", gesto:"asentimiento", sfx:"revelacion", texto:"Por favor, Peeker. Añádalo a su testimonio.", revela:"filo"}]},
       {oculta:"filo", gesto:"testimonio", texto:"Cuando me acerqué vi el cuchillo, tenía un filo muy blanco.", contra:"cuchillo", contraLineas:[
         {quien:"justo", gesto:"protesto", texto:"[m=firme]El arma del crimen. Ahí está la clave."},
         {quien:"warren", gesto:"desesperado", musica:null, texto:"¿Q-qué?"},
         {quien:"fiscal", gesto:"sudor", texto:"E-el cuchillo..."},
         {quien:"justo", gesto:"mesa", sfx:"deskslam", texto:"Su señoría, quiero que observe el cuchillo."},
         {quien:"juez", gesto:"sorpresa", muestra:"assets-hd/pruebas/cuchillo.webp", texto:"¡...! ¡Lo veo, señor Hayes!"},
-        {quien:"justo", gesto:"confianza", texto:"Creo que la única persona que no lo ve, ¡es... nuestro testigo!"},
+        {quien:"justo", gesto:"confianza", sfx:"revelacion", texto:"Creo que la única persona que no lo ve, ¡es... nuestro testigo!"},
         {quien:"justo", gesto:"protesto", musica:"persecucion", texto:"¡Explíqueme, señor Warren, cómo el filo del cuchillo... ¡es «muy» blanco!"},
         {quien:"warren", gesto:"impacto", sfx:"shock", texto:"Q-quéee, q-quise decir «plateado»."}]}
     ]},
@@ -345,7 +345,7 @@ CASOS_HD.caso1={
     {quien:"warren", gesto:"irritado", texto:"¿Cómo voy a confundir una torta con un cuchillo?"},
     {quien:"justo", gesto:"confianza", texto:"La única forma que tiene de confundirse es si el cuchillo estaba ya clavado en la torta."},
     {quien:"warren", gesto:"tension", texto:"..."},
-    {quien:"justo", gesto:"protesto", texto:"¡Y no en la víctima!"},
+    {quien:"justo", gesto:"protesto", sfx:"dramapound", texto:"¡Y no en la víctima!"},
     {quien:"justo", gesto:"firme", texto:"¡Cómo pudo entonces «entrar» y ver el cuchillo completamente blanco!"},
     {quien:"justo", gesto:"firme", texto:"No tiene sentido."},
     {quien:"juez", gesto:"comprension", texto:"Vaya, señor Hayes. Estoy impresionado."},
@@ -374,7 +374,7 @@ CASOS_HD.caso1={
     {quien:"magnum", gesto:"pensativo", texto:"... Hay algunos roedores que son muy inteligentes."},
     {quien:"justo", gesto:"normal", texto:"¿Sí? ¿Por qué lo dice, señor?"},
     {quien:"magnum", gesto:"determinacion", texto:"Está escapando como puede, royendo cada muro que le pones."},
-    {quien:"justo", gesto:"pensativo", texto:"(Entonces el testigo entró por atrás. Tengo que detenerlo ahí.)"},
+    {quien:"justo", gesto:"pensativo", sfx:"revelacion", texto:"(Entonces el testigo entró por atrás. Tengo que detenerlo ahí.)"},
     {quien:"justo", gesto:"firme", texto:"(Ahora nos contará «su verdadera entrada».)"},
     {punto:"Testimonio 3", quien:"juez", gesto:"asentimiento", texto:"Prosiga, señor."},
 
@@ -383,7 +383,7 @@ CASOS_HD.caso1={
         {quien:"magnum", gesto:"relajado", texto:"Ya he resuelto el caso, polluelo."},
         {quien:"justo", gesto:"nervios", texto:"¡...! ¿Y c-cómo?"},
         {quien:"magnum", gesto:"consejo", texto:"Él es un roedor que entró por detrás."},
-        {quien:"justo", gesto:"firme", texto:"¡Entró por detrás!"},
+        {quien:"justo", gesto:"firme", sfx:"revelacion", texto:"¡Entró por detrás!"},
         {quien:"magnum", gesto:"determinacion", texto:"Exacto, por eso confundió algo."}],
       declaraciones:[
       {gesto:"nervioso", texto:"Sí... no vi el cuchillo. Porque entré por la ventana de atrás.", presionar:[
@@ -404,10 +404,10 @@ CASOS_HD.caso1={
       {gesto:"irritado", texto:"Fue ahí cuando vi la estúpida torta con el número 15 del adolescente.", contra:"torta", presionar:[
         {quien:"justo", gesto:"firme", muestra:"assets-hd/pruebas/torta.webp", texto:"Es... ¿esta torta, cierto?"},
         {quien:"warren", gesto:"normal", texto:"A-absolutamente."},
-        {quien:"warren", gesto:"testimonio", texto:"La recuerdo, tenía las velas con los colores del adolescente."},
+        {quien:"warren", gesto:"testimonio", sfx:"badum", velocidad:"normal", texto:"La recuerdo, tenía las velas con los colores del adolescente."},
         {quien:"warren", gesto:"testimonio", texto:"Un rojo pasional, como de juventud."},
         {quien:"magnum", gesto:"risa", texto:"Ja... ja..."},
-        {quien:"justo", gesto:"pensativo", texto:"(¿Él... señor Magnum está riendo?)"},
+        {quien:"justo", gesto:"pensativo", sfx:"revelacion", texto:"(¿Él... señor Magnum está riendo?)"},
         {quien:"magnum", gesto:"relajado", texto:"Continúe, señor ladrón."}],
        contraLineas:[
         {quien:"justo", gesto:"protesto", texto:"[m=confianza]Te tengo, Warren Peeker."},
@@ -430,7 +430,7 @@ CASOS_HD.caso1={
     {quien:"juez", gesto:"pensativo", muestra:"assets-hd/pruebas/torta.webp", texto:"Mmm... qué rica torta."},
     {quien:"justo", gesto:"nervios", texto:"(Ay, su señoría.)"},
     {quien:"justo", gesto:"firme", texto:"Acaba de confirmarnos el testigo que lo que observó fue «la vela del chiquito»."},
-    {quien:"justo", gesto:"protesto", texto:"¡Observó una vela al revés!"},
+    {quien:"justo", gesto:"protesto", sfx:"dramapound", texto:"¡Observó una vela al revés!"},
     {quien:"juez", gesto:"sorpresa", sfx:"shock", texto:"¡¿A-al revés?!"},
     {quien:"fiscal", gesto:"sorpresa", sfx:"shock", texto:"¿AL REVÉS?"},
     {quien:"justo", gesto:"confianza", texto:"Sí. El asesino, que entró por la ventana de atrás."},
@@ -440,10 +440,10 @@ CASOS_HD.caso1={
     {quien:"juez", gesto:"asentimiento", muestra:"assets-hd/pruebas/torta.webp", texto:"Sí, puedo observar el número 21."},
     {quien:"juez", gesto:"pregunta", muestra:"assets-hd/pruebas/torta.webp", texto:"¿Y lo raro?"},
     {quien:"justo", gesto:"firme", muestra:"assets-hd/pruebas/torta.webp", texto:"Si tomamos la base, la giramos en 180°..."},
-    {quien:"justo", gesto:"firme", muestra:"assets-hd/pruebas/torta-atras.webp", velocidad:"drama", texto:"El número... se transforma en 15."},
+    {quien:"justo", gesto:"firme", muestra:"assets-hd/pruebas/torta-atras.webp", velocidad:"drama", sfx:"revelacion", texto:"El número... se transforma en 15."},
     {quien:"justo", gesto:"confianza", texto:"Es decir..."},
-    {quien:"justo", gesto:"protesto", primerPlano:true, texto:"¡Solo el asesino puede haber visto ese número, desde atrás!"},
-    {quien:"justo", gesto:"protesto", primerPlano:true, texto:"¡Antes de asesinar a la víctima!"},
+    {quien:"justo", gesto:"protesto", primerPlano:true, sfx:"dramapound", velocidad:"normal", texto:"¡Solo el asesino puede haber visto ese número, desde atrás!"},
+    {quien:"justo", gesto:"protesto", primerPlano:true, sfx:"murmullo", texto:"¡Antes de asesinar a la víctima!"},
     /* Falta que el dueño escriba lo que sigue */
     {letrero:["Continuará..."]}
   ]
