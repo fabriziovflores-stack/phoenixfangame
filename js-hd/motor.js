@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
    Al empezar el caso se bajan todas; de a poco, y sin frenar el juego, se abren las de los gestos que vienen (prepara) y se cierran las más viejas.
    Un paso del guion no empieza hasta que su dibujo está abierto: así la escena, la persona y el texto cambian a tiempo. */
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=51`;
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=52`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
   return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return document.createElement("canvas"); });
@@ -151,21 +151,15 @@ function imagen(id,ruta){
   const im=img(ruta); if(!im.naturalWidth){ im.addEventListener("load",()=>{ if(PUESTA[id]===ruta) imagen(id,ruta); },{once:true}); return; }
   const k=Math.max(ANCHO/im.naturalWidth,ALTO/im.naturalHeight), w=im.naturalWidth*k, h=im.naturalHeight*k; x.drawImage(im,(ANCHO-w)/2,(ALTO-h)/2,w,h);
 }
-/* Cambio de puesto al hablar otra persona: se va el cuadro de texto, la escena vieja se funde con la nueva en CORTE_MS, y el texto espera TRAS_CORTE más */
-const CORTE_MS=140, TRAS_CORTE=150; let corteHasta=0;
+/* Cambio de puesto al hablar otra persona: corte seco, como en Trilogy (sin mezclar las escenas: el dueño no lo quiere).
+   Se va el cuadro de texto y vuelve TRAS_CORTE después, cuando la escena nueva ya se ve */
+const TRAS_CORTE=150; let corteHasta=0;
 function corta(a){
   if(!puesto||a===puesto){ enPuesto(a); return; }
   cuadroVe(false); corteHasta=Infinity;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>corteHasta=performance.now()+CORTE_MS+TRAS_CORTE));   // se cuenta desde que la escena nueva ya se ve
-  const b=$("barrido"); quietoCorte();
-  if(!cerca&&!$("fondo").classList.contains("apagado")){
-    bctx.clearRect(0,0,ANCHO,ALTO); bctx.drawImage($("fondo"),0,0);
-    for(const l of PUESTOS[puesto].delante?["mesa","personaje"]:["personaje","mesa"]) bctx.drawImage($(l),0,0);
-    b.style.display="block"; const an=b.animate([{opacity:1},{opacity:0}],{duration:CORTE_MS,fill:"forwards"}); an.onfinish=quietoCorte;
-  }
+  requestAnimationFrame(()=>requestAnimationFrame(()=>corteHasta=performance.now()+TRAS_CORTE));
   enPuesto(a);
 }
-function quietoCorte(){ const b=$("barrido"); b.getAnimations().forEach(a=>a.cancel()); if(!barrido) b.style.display="none"; }
 function borraActor(){ actor.quien=actor.gesto=actor.g=null; actor.fase="nada"; ctx.clearRect(0,0,ANCHO,ALTO); }
 function enFondo(ruta){ fondo=ruta; $("fondo").classList.remove("apagado"); puesto=null; imagen("fondo",ruta); imagen("mesa",null); }
 function enPuesto(p){ $("fondo").classList.remove("apagado"); if(p===puesto) return; puesto=p; $("personaje")[PUESTOS[p].delante?"before":"after"]($("mesa")); imagen("fondo",`${TRIB}${p}.webp`); imagen("mesa",PUESTOS[p].mesa?`${TRIB}mesa-${p}.webp`:null); }
@@ -177,7 +171,7 @@ function barre(a,llega,fin){
   const ahora=performance.now(), f=actor.quien&&cuadroActual(ahora);
   const gente={[a]:llega}; if(f) gente[de]={quien:actor.quien,g:actor.g,f};
   barrido={desde:ahora,x0,x1,gente,fin,ms:BARRIDO*(Math.abs(x1-x0)>4000?1.3:1)};
-  quietoCorte(); pintaBarrido(ahora); $("barrido").style.display="block"; cuadroVe(false);
+  pintaBarrido(ahora); $("barrido").style.display="block"; cuadroVe(false);
   borraActor(); enPuesto(a);
 }
 const bctx=$("barrido").getContext("2d");
