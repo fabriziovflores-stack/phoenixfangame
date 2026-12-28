@@ -36,6 +36,11 @@ CASOS_HD.caso1={
     {quien:"magnum", gesto:"relajado", texto:"21 años atrás, yo era un joven abogado, igual que tú."},
     {quien:"magnum", gesto:"relajado", texto:"Enamorado de los tribunales."},
     {quien:"magnum", gesto:"suspiro", texto:"Pero todo llega a su fin."},
+    {quien:"magnum", gesto:"relajado", texto:"Te traje un regalo."},
+    {quien:"magnum", gesto:"consejo", texto:"Cuando era joven, mi mentor también me regaló una. Es la que llevo puesta, de hecho."},
+    {quien:"magnum", gesto:"relajado", muestra:"assets-hd/pruebas/corbata.svg", sfx:"prueba", texto:"Toma, esta es para ti."},
+    {quien:"justo", muestra:"assets-hd/pruebas/corbata.svg", texto:"G-gracias, señor."},
+    {quien:"justo", muestra:"assets-hd/pruebas/corbata.svg", texto:"(Wow, una corbata.)"},
     {quien:"magnum", gesto:"normal", texto:"En fin. ¿Entramos?"},
     {quien:"justo", texto:"Señor, le pediré antes un favor. Nunca he estado en un juicio."},
     {quien:"justo", texto:"Cuando entremos, ¿me puede explicar cómo es el ajetreo?"},
@@ -58,6 +63,24 @@ CASOS_HD.caso1={
     {quien:"fiscal", gesto:"suficiencia", texto:"La acusación está lista para destruir carreras destruidas."},
     {quien:"juez", gesto:"advertencia", texto:"¡Fiscal Blunder, esas no son maneras de dirigirse a su adversario!"},
     {quien:"fiscal", gesto:"carcajada", texto:"Lo siento, su señoría. Sí, la acusación está lista."},
-    {quien:"juez", gesto:"reposo", texto:"Espero una posición de decoro de su parte."}
+    {quien:"juez", gesto:"reposo", texto:"Espero una posición de decoro de su parte."},
+    {quien:"juez", gesto:"izquierda", texto:"¿La defensa está lista?"},
+    {quien:"magnum", gesto:"normal", musica:null, texto:"..."},
+    {quien:"juez", gesto:"incredulidad", texto:"EJEM. ¿La defensa está lista?"},
+    {quien:"justo", gesto:"normal", texto:"..."},
+    {quien:"justo", gesto:"nervios", sfx:"dano1", texto:"¡S-sí, su señoría!"},
+    {quien:"juez", gesto:"pregunta", texto:"A usted nunca lo había visto. ¿Señor...?"},
+    {quien:"justo", gesto:"nervios", texto:"Cross. Cross Hayes."},
+    {quien:"juez", gesto:"comprension", texto:"Veo que este es su primer caso. Así lo tengo anotado en el expediente."},
+    {quien:"justo", gesto:"impacto", sfx:"shock", texto:"¡¿Q-qué?!"},
+    {quien:"justo", gesto:"desesperacion", texto:"¡Señor Magnum!"},
+
+    {quien:"magnum", gesto:"normal", texto:"..."},
+    {quien:"magnum", gesto:"relajado", musica:"moderato", texto:"¡Usía!"},
+    {quien:"magnum", gesto:"consejo", texto:"Como usted ya debe saberlo, yo me he retirado de los tribunales hace mucho tiempo."},
+    {quien:"magnum", gesto:"relajado", texto:"Ahora solo soy un humilde docente de la práctica."},
+    {quien:"magnum", gesto:"determinacion", texto:"Pido que se registre este juicio a nombre del abogado defensor Cross Hayes."},
+    {quien:"juez", gesto:"sorpresa", texto:"¡Señor Magnum!"},
+    {quien:"juez", gesto:"preocupacion", texto:"¡Y yo que había aplazado mis otros juicios... solo para poder verlo en acción!"}
   ]
 };
