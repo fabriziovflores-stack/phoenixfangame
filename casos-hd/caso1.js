@@ -2,6 +2,9 @@
    Música (pedido del dueño): Trial ("juicio") hasta el primer contrainterrogatorio; desde ahí, las conversaciones van en silencio, o con Suspense cuando Blunder contraargumenta; Moderato en el primer testimonio de Warren y Allegro en los otros dos; Objection! y Cornered donde él los marcó.
    Cross no se ve fuera de la sala de audiencias (pedido del dueño): "oculto".
    Al principio no hay nadie en pantalla; desde que llega Magnum, sigue a la vista mientras Cross le habla. */
+const ERROR_ELEGIR=[
+  {quien:"juez", gesto:"incredulidad", dano:true, texto:"Yo no lo veo así, señor abogado. Y sospecho que usted tampoco."},
+  {quien:"justo", gesto:"nervios", texto:"(Uf. Mejor miro bien las pruebas antes de gritar.)"}];
 CASOS_HD.caso1={
   titulo:"Caso 1", sinHistorial:true,      // la libreta y el expediente llegan durante la escena
   pruebas:{
@@ -357,26 +360,25 @@ CASOS_HD.caso1={
 
     {quien:"warren", burbuja:"un-momento", gesto:"furioso", enPose:true, espera:400, musica:null, texto:"¡SEÑORES! ¡No escuchen a esta jovencita!"},
     {quien:"justo", gesto:"nervios", texto:"(... Me cortaré el pelo después del juicio.)"},
-    {quien:"warren", gesto:"testimonio", texto:"¡Ya recuerdo lo que vi, su señoría! ¡No entré por la puerta!"},
+    {quien:"warren", gesto:"testimonio", texto:"¡Ya recuerdo lo que vi, su señoría! ¡N-no entré por la puerta!"},
     {quien:"juez", gesto:"sorpresa", sfx:"shock", texto:"¿Q-quéeeee?"},
     {quien:"warren", gesto:"nervioso", texto:"Tengo algo que confesar, su señoría."},
-    {quien:"warren", gesto:"nervioso", texto:"No era un simple transeúnte."},
-    {quien:"warren", gesto:"irritado", sfx:"badum", texto:"Yo... yo soy un ladrón."},
+    {quien:"warren", gesto:"nervioso", sfx:"badum", texto:"Yo mentí."},
+    {quien:"warren", gesto:"incomodo", texto:"No entré por la puerta, porque me dio miedo."},
     {quien:"fiscal", gesto:"sorpresa", sfx:"shock", texto:"¡S-señor Warren, por qué ocultó esa información!"},
-    {quien:"warren", gesto:"incomodo", texto:"No quería decirlo, pero... ese día entré a robar."},
-    {quien:"warren", gesto:"desesperado", texto:"¡P-pero no me robé nada, solo encontré la escena del crimen tal cual!"},
+    {quien:"warren", gesto:"nervioso", texto:"No quería decirlo... Me dio miedo."},
+    {quien:"warren", gesto:"desesperado", texto:"¡P-pero no piense nada malo de mí, por favor!"},
     {quien:"warren", gesto:"furioso", texto:"¡PERMÍTAME CORREGIR MI TESTIMONIO!"},
     {quien:"juez", gesto:"advertencia", texto:"¡Usted está aquí en calidad de testigo, señor!"},
-    {quien:"juez", gesto:"deliberacion", texto:"Pero tendré que dejar en claro que usted entró a robar a la casa."},
+    {quien:"juez", gesto:"deliberacion", texto:"Pero tendré que dejar en acta que usted entró por otra parte."},
     {quien:"magnum", gesto:"pensativo", texto:"... Hay algunos roedores que son muy inteligentes."},
     {quien:"justo", gesto:"normal", texto:"¿Sí? ¿Por qué lo dice, señor?"},
-    {quien:"magnum", gesto:"consejo", texto:"Decir que entró a robar evitaría que lo liguen al asesinato."},
-    {quien:"magnum", gesto:"determinacion", texto:"Es una vil jugarreta. Un robo es un crimen menor frente a un homicidio."},
-    {quien:"justo", gesto:"pensativo", texto:"(Entonces el testigo es un ladrón... Tengo que detenerlo ahí.)"},
+    {quien:"magnum", gesto:"determinacion", texto:"Está escapando como puede, royendo cada muro que le pones."},
+    {quien:"justo", gesto:"pensativo", texto:"(Entonces el testigo entró por atrás. Tengo que detenerlo ahí.)"},
     {quien:"justo", gesto:"firme", texto:"(Ahora nos contará «su verdadera entrada».)"},
-    {punto:"Testimonio 3", quien:"juez", gesto:"asentimiento", texto:"Prosiga, señor ladrón."},
+    {punto:"Testimonio 3", quien:"juez", gesto:"asentimiento", texto:"Prosiga, señor."},
 
-    {testimonio:"Mi entrada (como ladrón)", quien:"warren", musica:"allegro",
+    {testimonio:"Mi entrada (cómo entré por atrás)", quien:"warren", musica:"allegro",
       pista:[
         {quien:"magnum", gesto:"relajado", texto:"Ya he resuelto el caso, polluelo."},
         {quien:"justo", gesto:"nervios", texto:"¡...! ¿Y c-cómo?"},
@@ -384,20 +386,21 @@ CASOS_HD.caso1={
         {quien:"justo", gesto:"firme", texto:"¡Entró por detrás!"},
         {quien:"magnum", gesto:"determinacion", texto:"Exacto, por eso confundió algo."}],
       declaraciones:[
-      {gesto:"irritado", texto:"Sí, es verdad. Entré por la ventana trasera.", presionar:[
+      {gesto:"nervioso", texto:"Sí... no vi el cuchillo. Porque entré por la ventana de atrás.", presionar:[
         {quien:"justo", gesto:"firme", texto:"¿Por qué no mencionó eso?"},
         {quien:"warren", gesto:"furioso", texto:"¡Idiota, pelo amarrado, estamos en un juicio de ASESINATO!"},
-        {quien:"warren", gesto:"furioso", texto:"¿Crees que sería tan tonto para decirlo?"},
+        {quien:"warren", gesto:"furioso", texto:"¿Crees que sería tan tonto para decirlo? ¿Entrar en una propiedad privada?"},
         {quien:"justo", gesto:"firme", texto:"Pero ya mintió en el tribunal."},
         {quien:"warren", gesto:"irritado", texto:"Pero... yo no lo maté, con eso es suficiente."}]},
-      {gesto:"irritado", texto:"Esperé que saliera el muchacho, lo había estudiado demasiado.", presionar:[
-        {quien:"justo", gesto:"firme", texto:"¿Siempre estudia sus robos con antelación?"},
-        {quien:"warren", gesto:"irritado", texto:"A veces veo la oportunidad y solo entro. Esta vez lo planeé."}]},
-      {gesto:"normal", texto:"Cuando salió, entré para robar.", presionar:[
+      {gesto:"testimonio", texto:"Esperé que saliera el muchacho, estaba como un loco.", presionar:[
+        {quien:"justo", gesto:"firme", texto:"¿Suele entrar siempre por la ventana cuando tiene miedo?"},
+        {quien:"warren", gesto:"incomodo", texto:"Vi la oportunidad."},
+        {quien:"warren", gesto:"testimonio", texto:"Había un asesinato, quise ayudar a la víctima, para ver si seguía vivo."},
+        {quien:"juez", gesto:"asentimiento", texto:"Qué buena persona que es usted."}]},
+      {gesto:"normal", texto:"Cuando salió, entré por la ventana a ver si estaba todo bien.", presionar:[
         {quien:"justo", gesto:"firme", texto:"¿Entró por la ventana?"},
         {quien:"warren", gesto:"normal", texto:"Sí, por ahí, por la trasera. Veía toda la casa y estaba solitaria."},
         {quien:"warren", gesto:"incomodo", texto:"Lamentablemente, después me encontré con el muerto."}]},
-      /* Falta que el dueño escriba lo que pasa después de este ¡Protesto! */
       {gesto:"irritado", texto:"Fue ahí cuando vi la estúpida torta con el número 15 del adolescente.", contra:"torta", presionar:[
         {quien:"justo", gesto:"firme", muestra:"assets-hd/pruebas/torta.webp", texto:"Es... ¿esta torta, cierto?"},
         {quien:"warren", gesto:"normal", texto:"A-absolutamente."},
@@ -407,13 +410,41 @@ CASOS_HD.caso1={
         {quien:"justo", gesto:"pensativo", texto:"(¿Él... señor Magnum está riendo?)"},
         {quien:"magnum", gesto:"relajado", texto:"Continúe, señor ladrón."}],
        contraLineas:[
-        {quien:"justo", gesto:"protesto", texto:"¡...!"},
-        {quien:"warren", gesto:"impacto", sfx:"shock", musica:null, texto:"¡...!"}]},
+        {quien:"justo", gesto:"protesto", texto:"[m=confianza]Te tengo, Warren Peeker."},
+        {quien:"warren", gesto:"nervioso", musica:null, tiembla:false, destello:false, texto:"¿...? ¿Qué tiene?"},
+        {quien:"justo", gesto:"firme", texto:"Usted continuamente ha llamado a mi cliente «pequeñito», «hombrecito». ¿Por qué?"},
+        {quien:"warren", gesto:"incomodo", texto:"¿C-cómo que por qué?"},
+        {quien:"warren", gesto:"irritado", texto:"¿Acaso están ciegos?"}]},
       {gesto:"desesperado", texto:"Pero inmediatamente vi el cuerpo, y me asusté. Por eso llamé a la policía.", presionar:[
         {quien:"justo", gesto:"firme", texto:"¿Por qué se asustó? Usted es un ladrón."},
         {quien:"warren", gesto:"desesperado", texto:"¡P-pero no un asesino! Amigo, deje de tratarme como mala persona."},
         {quien:"justo", gesto:"pensativo", texto:"..."}]}
     ]},
+    {quien:"juez", gesto:"incredulidad", texto:"¡Creo que yo lo estoy, señor Hayes! ¡Explíquele a este tribunal por qué está ciego este señor!"},
+    /* Las opciones equivocadas usan la respuesta de siempre del juez: falta que el dueño escriba una propia */
+    {opciones:[
+      {texto:"La vela de cumpleaños la vio al revés", lineas:[
+        {quien:"justo", gesto:"protesto", musica:"verdad", texto:"¡Aquí, su señoría!"}]},
+      {texto:"El cuchillo estaba manchado de sangre", mal:true, lineas:ERROR_ELEGIR},
+      {texto:"La torta era de un chocolate rojo", mal:true, lineas:ERROR_ELEGIR} ]},
+    {quien:"juez", gesto:"pensativo", muestra:"assets-hd/pruebas/torta.webp", texto:"Mmm... qué rica torta."},
+    {quien:"justo", gesto:"nervios", texto:"(Ay, su señoría.)"},
+    {quien:"justo", gesto:"firme", texto:"Acaba de confirmarnos el testigo que lo que observó fue «la vela del chiquito»."},
+    {quien:"justo", gesto:"protesto", texto:"¡Observó una vela al revés!"},
+    {quien:"juez", gesto:"sorpresa", sfx:"shock", texto:"¡¿A-al revés?!"},
+    {quien:"fiscal", gesto:"sorpresa", sfx:"shock", texto:"¿AL REVÉS?"},
+    {quien:"justo", gesto:"confianza", texto:"Sí. El asesino, que entró por la ventana de atrás."},
+    {quien:"justo", gesto:"firme", texto:"Vio a la víctima y observó la torta."},
+    {quien:"justo", gesto:"firme", texto:"La torta tenía un número."},
+    {quien:"justo", gesto:"mesa", sfx:"deskslam", texto:"¡Su señoría! ¡Observe el número!"},
+    {quien:"juez", gesto:"asentimiento", muestra:"assets-hd/pruebas/torta.webp", texto:"Sí, puedo observar el número 21."},
+    {quien:"juez", gesto:"pregunta", muestra:"assets-hd/pruebas/torta.webp", texto:"¿Y lo raro?"},
+    {quien:"justo", gesto:"firme", muestra:"assets-hd/pruebas/torta.webp", texto:"Si tomamos la base, la giramos en 180°..."},
+    {quien:"justo", gesto:"firme", muestra:"assets-hd/pruebas/torta-atras.webp", velocidad:"drama", texto:"El número... se transforma en 15."},
+    {quien:"justo", gesto:"confianza", texto:"Es decir..."},
+    {quien:"justo", gesto:"protesto", primerPlano:true, texto:"¡Solo el asesino puede haber visto ese número, desde atrás!"},
+    {quien:"justo", gesto:"protesto", primerPlano:true, texto:"¡Antes de asesinar a la víctima!"},
+    /* Falta que el dueño escriba lo que sigue */
     {letrero:["Continuará..."]}
   ]
 };
