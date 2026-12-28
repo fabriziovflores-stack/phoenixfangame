@@ -23,14 +23,15 @@ if __name__ == "__main__":
     os.makedirs(L + "frames", exist_ok=True); os.makedirs(L + "clips", exist_ok=True)
     with ProcessPoolExecutor(4) as ex: list(ex.map(uno, glob.glob(A + "*/*/*.webp")))
     import magnum_arreglos; magnum_arreglos.protesto(); magnum_arreglos.rulos()
-    G = {"_lugar": [1.15, 0, -14], "_tribunal": [1.0, -87, 0], "_res": 2.8125}
+    G = {"_lugar": [1.15, 0, -14], "_tribunal": [1.0, -87, 0], "_res": 2.8125, "_espera": [118, 198]}
     for v in ("Frente", "Tribunal"):
         for c in sorted(glob.glob(f"{A}{v}/*/clips.json")):
             g = c.split("/")[-2]; q = json.load(open(c))["clips"]; N = lambda n: nombre(v, g, int(n)); n = N(0)[:-2]
             sec = lambda t: " ".join(f"{N(p.split(':')[0])}:{p.split(':')[1]}" for p in t.split())
             json.dump({"frames": [{"id": N(x["id"]), "ticks": x["ticks"]} for x in q["protesto" if g == "protesto" else "hablar"]["seq"]]}, open(f"{L}clips/{n}.json", "w"))
             d = {"base": N(BASE.get(g, 0)), "habla": sec(HABLA.get(g, "1:5 2:8 1:5 0:9 1:5 2:9 1:6 0:12"))}
-            if g not in BASE: d["parpadeo"] = N(3) + ":6"
+            d["parpadeo"] = N(3) + ":6"
+            if g in BASE: d["final"] = N(0)          # al callar vuelve a su reposo («idle» del dueño): ojos abiertos y parpadeo
             if g == "protesto": d["entrada"] = "#0-3"
             G[n] = d
             if g == "reposo": G[v.lower() + "_relajado"] = {"clip": n, **d}      # «relajado» = el mismo reposo: su sonrisa ya viene ahí

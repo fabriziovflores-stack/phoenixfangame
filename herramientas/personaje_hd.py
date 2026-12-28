@@ -13,6 +13,8 @@ gestos.json dice qué parte del clip original es cada cosa (nada se adivina):
 "frente_x" y "tribunal_x" = el mismo gesto x en dos vistas: el motor usa la de tribunal detrás de una mesa y la de frente en lo demás
 "_tono" = {"color": [r,g,b], "borde": n}: cambia el naranja de la ropa por ese color y le quita n px al contorno de afuera (sin tocar los originales)
 "_rellena" = en esos dibujos el cuerpo sigue hacia abajo hasta esa altura (queda tras la mesa: tapa el hueco del corte)
+"_espera" = [primera, siguientes…] ticks con los ojos abiertos entre parpadeo y parpadeo, tomados de su clip de reposo
+"parpadeo" con "final" = parpadea en el dibujo final (ya calló), no en el base
 "#0-3" = cuadros 0 a 3 del clip original con sus tiempos; "2:7 0:5" = dibujo 2 por 7 ticks, luego el 0 por 5."""
 import sys, os, glob, json
 from PIL import Image
@@ -21,7 +23,7 @@ OUT = f"assets-hd/personajes/{QUIEN}"; os.makedirs(OUT, exist_ok=True)
 num = lambda t: int(t) if t.isdigit() else t      # "012" o "Frente_12"
 ident = lambda f: f["id"] if "id" in f else num(os.path.basename(f["archivo"])[:-4])
 gestos = {}; usados = set(); todos = {num(os.path.basename(f)[:-4]) for f in glob.glob(SRC + "/frames/*.png")}
-defs = json.load(open(GES)); lugar = defs.pop("_lugar", [1, 0, 0]); trib = defs.pop("_tribunal", lugar); res = defs.pop("_res", 1); ton = defs.pop("_tono", None); rel = defs.pop("_rellena", {"dibujos": []}); comparte = defs.pop("_comparte", False)
+defs = json.load(open(GES)); lugar = defs.pop("_lugar", [1, 0, 0]); trib = defs.pop("_tribunal", lugar); res = defs.pop("_res", 1); ton = defs.pop("_tono", None); rel = defs.pop("_rellena", {"dibujos": []}); comparte = defs.pop("_comparte", False); espera = defs.pop("_espera", None)
 clips = {os.path.basename(c)[:-5].lower(): json.load(open(c)) for c in glob.glob(SRC + "/clips/*.json")}
 print("clips sin gesto propio:", sorted(set(clips) - {d.get("clip", g) for g, d in defs.items()}) or "ninguno")
 for g, d in defs.items():
@@ -46,7 +48,9 @@ for g, d in defs.items():
     gestos[g] = {k: v for k, v in r.items() if v != []}
 # posición propia de cada dibujo (manifest "stage.registration"): sin esto el cuerpo salta de lado entre cuadros
 man = SRC + "/manifest_original.json"; reg = (json.load(open(man)).get("stage", {}).get("registration", []) if os.path.exists(man) else [])
-def corre(i): return (round((reg[i]["x"] - reg[0]["x"]) * res + 256 * res - centro), round(reg[i]["y"] * res)) if reg else (0, 0)
+def corre(i):
+    if reg and isinstance(i, int) and i >= len(reg): i %= 100          # 2NN y 3NN = la pose NN con los ojos cerrados (cross_parpadeo.py)
+    return (round((reg[i]["x"] - reg[0]["x"]) * res + 256 * res - centro), round(reg[i]["y"] * res)) if reg else (0, 0)
 if reg: b0 = Image.open(f"{SRC}/frames/000.png").getbbox(); centro = (b0[0] + b0[2]) // 2
 def tono(im):
     import numpy as np
@@ -118,5 +122,5 @@ hoja = Image.new("RGBA", (W, y + fila))
 for i, im in img.items(): hoja.paste(im, tuple(rect[i][:2]))
 hoja.save(f"{OUT}/hoja.webp", method=4, **({"lossless": True} if res == 1 else {"quality": 92}))
 open(f"{OUT}/indice.js", "w").write("/* Generado por herramientas/personaje_hd.py */\nPERSONAJES_HD[" + json.dumps(QUIEN) + "]="
-    + json.dumps({"lugar": lugar, "tribunal": trib, "res": res, "cuadros": rect, "gestos": gestos}, separators=(",", ":")) + ";\n")
+    + json.dumps({"lugar": lugar, "tribunal": trib, "res": res, **({"espera": espera} if espera else {}), "cuadros": rect, "gestos": gestos}, separators=(",", ":")) + ";\n")
 print(len(usados), "dibujos; sin usar:", sorted(todos - usados, key=str) or "ninguno")

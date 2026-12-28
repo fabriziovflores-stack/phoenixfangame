@@ -9,14 +9,18 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
 /* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
 function hoja(quien){
-  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=41`; HOJAS[quien]=im; }
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=42`; HOJAS[quien]=im; }
   return HOJAS[quien];
 }
 /* Un gesto (ver gestos.json): entrada (una vez, el texto la espera) -> quieto con parpadeo / habla -> salida.
    Cada cuadro es [dibujo, ticks de 1/60 s, corrimiento en x]: los tiempos son los de los clips originales. */
 const actor={quien:null,gesto:null,g:null,fase:"nada",desde:0,golpe:null,alEntrar:null,cuadro:null,
   hablando:false,boca:-1,falta:0,cierra:0,parpadeo:0};
-const proximoParpadeo=ahora=>ahora+2400+Math.random()*2600;
+/* Cada personaje parpadea al ritmo de su propio clip de reposo ("espera" = ticks con los ojos abiertos: la primera vez y las que siguen) */
+function proximoParpadeo(ahora,quien,sigue){
+  const e=PERSONAJES_HD[quien]?.espera||[118,198]; actor.vez=sigue?(actor.vez||0)+1:0;
+  return ahora+e[actor.vez<e.length?actor.vez:1+(actor.vez-1)%Math.max(1,e.length-1)]*TICK;
+}
 const largo=l=>l.reduce((n,f)=>n+f[1],0)*TICK;
 function enSecuencia(l,t){ for(const f of l){ if(t<f[1]*TICK) return f; t-=f[1]*TICK; } return null; }
 /* Un personaje puede traer el mismo gesto en dos vistas: "tribunal_x" detrás de una mesa, "frente_x" en lo demás */
@@ -26,7 +30,7 @@ function ponGesto(quien,gesto,listo,golpe){
   const ahora=performance.now(), g=buscaGesto(quien,gesto,puesto), igual=actor.quien===quien&&actor.g===g;
   if(!g){ console.warn("Gesto no existe:",quien,gesto); golpe?.(); listo(); return; }
   hoja(quien);
-  Object.assign(actor,{quien,gesto,g,desde:ahora,hablando:false,boca:-1,parpadeo:proximoParpadeo(ahora),alEntrar:null,golpe:null});
+  Object.assign(actor,{quien,gesto,g,desde:ahora,hablando:false,boca:-1,parpadeo:proximoParpadeo(ahora,quien),alEntrar:null,golpe:null});
   if(igual||!g.entrada){ actor.fase="quieto"; golpe?.(); listo(); return; }
   actor.fase="entrada";
   actor.golpes=[].concat(g.impacto||[]);              // un gesto puede golpear más de una vez
@@ -34,7 +38,7 @@ function ponGesto(quien,gesto,listo,golpe){
   if(g.junto) listo(); else actor.alEntrar=listo;
 }
 function terminaEntrada(ahora){
-  actor.golpe?.(); actor.golpe=null; actor.fase="quieto"; actor.desde=ahora; actor.parpadeo=proximoParpadeo(ahora);
+  actor.golpe?.(); actor.golpe=null; actor.fase="quieto"; actor.desde=ahora; actor.parpadeo=proximoParpadeo(ahora,actor.quien);
   const f=actor.alEntrar; actor.alEntrar=null; f?.();
 }
 /* Boca pegada al blip: solo cambia cuando suena uno, y cada dibujo dura los blips que pide su tiempo original */
@@ -49,7 +53,7 @@ function habla(si){
   const ahora=performance.now(); bocaCierra();
   if(actor.hablando&&!si&&actor.g&&actor.fase==="quieto"){
     if(actor.g.final) actor.fase="salida";
-    actor.desde=ahora; actor.parpadeo=proximoParpadeo(ahora);
+    actor.desde=ahora; actor.parpadeo=proximoParpadeo(ahora,actor.quien);
   }
   actor.hablando=si;
 }
@@ -64,21 +68,22 @@ function cuadroActual(ahora){
   const t=ahora-actor.desde;
   if(actor.fase==="entrada") return enSecuencia(g.entrada,t)||g.base;
   if(actor.cierra&&ahora>=actor.cierra) bocaCierra();
-  if(actor.fase==="salida") return enSecuencia(g.salida||[],t)||g.final;
+  if(actor.fase==="salida") return enSecuencia(g.salida||[],t)||parpadea(g,ahora)||g.final;
   if(actor.hablando){
     const f=actor.boca>=0?g.habla[actor.boca]:g.base;
     if(g.ojos&&ahora>=actor.parpadeo){       // parpadea sin dejar de hablar: la misma boca con los ojos cerrados
       if(ahora-actor.parpadeo<6*TICK) return [g.ojos[f[0]],f[1],f[2]];
-      actor.parpadeo=proximoParpadeo(ahora);
+      actor.parpadeo=proximoParpadeo(ahora,actor.quien,true);
     }
     return f;
   }
   if(g.quieto) return enSecuencia(g.quieto,t%largo(g.quieto))||g.base;
-  if(g.parpadeo&&ahora>=actor.parpadeo){
-    const f=enSecuencia(g.parpadeo,ahora-actor.parpadeo); if(f) return f;
-    actor.parpadeo=proximoParpadeo(ahora);
-  }
-  return g.base;
+  return !g.final&&parpadea(g,ahora)||g.base;
+}
+function parpadea(g,ahora){
+  if(!g.parpadeo||ahora<actor.parpadeo) return null;
+  const f=enSecuencia(g.parpadeo,ahora-actor.parpadeo); if(!f) actor.parpadeo=proximoParpadeo(ahora,actor.quien,true);
+  return f;
 }
 const lienzo=$("personaje"), ctx=lienzo.getContext("2d");
 ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
@@ -402,7 +407,7 @@ function presiona(){ if(!barrido&&!ocupado&&!exp) examen?.presiona(); }
 const gestoDe=(p,ch)=>p.gesto||(actor.quien===ch.hoja?actor.gesto:ch.gesto)||"normal";
 /* Quien aparece por primera vez en un lugar entra con un fundido y después habla (sistema del dueño, igual que en la versión DS).
    Si la cámara cambió de puesto es corte directo, sin fundido. */
-const poneQuieto=(quien,gesto)=>Object.assign(actor,{quien,gesto,g:buscaGesto(quien,gesto,puesto),fase:"quieto",desde:performance.now(),hablando:false,boca:-1,parpadeo:proximoParpadeo(performance.now())});
+const poneQuieto=(quien,gesto)=>Object.assign(actor,{quien,gesto,g:buscaGesto(quien,gesto,puesto),fase:"quieto",desde:performance.now(),hablando:false,boca:-1,parpadeo:proximoParpadeo(performance.now(),quien)});
 const ENTRADA_MS=300, TRAS_APARECER=120, vistos=new Set(); let cortado=false;
 function dice(p,ch,golpe,fin){
   if(ch?.oculto&&!puesto){ golpe?.(); escribe(ch.nombre,p.texto,!!ch.fem,fin,p.clase,{vel:velocidadDe(p),oculto:true}); }   // no se le ve: sigue en pantalla la persona con la que habla (o nadie, si aún no llega)
