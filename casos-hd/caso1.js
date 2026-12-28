@@ -1,4 +1,5 @@
 /* Caso 1: guion del dueño (28 de diciembre de 2026). No cambiar sus frases sin preguntarle.
+   Música del juicio: siempre Trial ("juicio"), sin cambiar a otra (pedido del dueño); solo se corta con el ¡Protesto! y vuelve.
    Cross no se ve fuera de la sala de audiencias (pedido del dueño): "oculto".
    Al principio no hay nadie en pantalla; desde que llega Magnum, sigue a la vista mientras Cross le habla. */
 CASOS_HD.caso1={
@@ -72,7 +73,7 @@ CASOS_HD.caso1={
     {quien:"fiscal", gesto:"carcajada", texto:"Lo siento, su señoría. Sí, la acusación está lista."},
     {quien:"juez", gesto:"reposo", texto:"Espero una posición de decoro de su parte."},
     {quien:"juez", gesto:"izquierda", texto:"¿La defensa está lista?"},
-    {quien:"magnum", gesto:"normal", musica:null, texto:"..."},
+    {quien:"magnum", gesto:"normal", texto:"..."},
     {quien:"juez", gesto:"sorpresa", texto:"EJEM."},
     {quien:"juez", gesto:"incredulidad", lento:true, texto:"¿La defensa está lista?"},
     {quien:"justo", gesto:"normal", texto:"..."},
@@ -82,7 +83,7 @@ CASOS_HD.caso1={
     {quien:"justo", gesto:"nervios", texto:"Cross, Cross Hayes."},
     {quien:"juez", gesto:"comprension", texto:"Veo que este es su primer caso. No tengo registro alguno de usted."},
 
-    {quien:"magnum", gesto:"relajado", musica:"moderato", texto:"¡Usía!"},
+    {quien:"magnum", gesto:"relajado", texto:"¡Usía!"},
     {quien:"magnum", gesto:"consejo", texto:"Como usted ya debe saberlo, estoy retirado de los tribunales hace mucho tiempo."},
     {quien:"magnum", gesto:"relajado", texto:"Ahora solo soy un humilde docente de la práctica."},
     {quien:"justo", gesto:"impacto", sfx:"shock", texto:"¡¿Q-qué?!"},
@@ -115,15 +116,15 @@ CASOS_HD.caso1={
     {quien:"juez", gesto:"asentimiento", texto:"¡Yo, a los 21 años, era un humilde abogado!"},
     {quien:"justo", gesto:"pensativo", texto:"(Esa frase ya está para eslogan.)"},
     {quien:"fiscal", gesto:"brazos", texto:"El acusado asestó un golpe letal."},
-    {quien:"fiscal", gesto:"protesto", sfx:"badum", musica:null, texto:"¡Con el mismo cuchillo que cortaría su torta!"},
+    {quien:"fiscal", gesto:"protesto", sfx:"badum", texto:"¡Con el mismo cuchillo que cortaría su torta!"},
     {quien:"justo", gesto:"impacto", sfx:"shock", texto:"¿Q-qué?"},
-    {quien:"fiscal", gesto:"suficiencia", musica:"suspenso", prueba:"autopsia", muestra:"assets-hd/pruebas/autopsia.svg", sfx:"prueba", texto:"Aquí tengo el informe de autopsia."},
+    {quien:"fiscal", gesto:"suficiencia", prueba:"autopsia", muestra:"assets-hd/pruebas/autopsia.svg", sfx:"prueba", texto:"Aquí tengo el informe de autopsia."},
     {quien:"fiscal", gesto:"seriedad", muestra:"assets-hd/pruebas/autopsia.svg", texto:"Herida en la espalda, a la altura de la nuca. Muerte instantánea."},
     {quien:"juez", gesto:"preocupacion", texto:"Qué terrible noticia..."},
     {quien:"juez", gesto:"deliberacion", espera:100, texto:"Está claro. Voy a emitir mi veredicto."},
 
     {quien:"magnum", burbuja:"protesto", gesto:"protesto", enPose:true, espera:400, musica:null, texto:"¡Usía!"},
-    {quien:"magnum", gesto:"protesto", musica:"objecion", texto:"Aún no hemos llegado a la verdad de las cosas."},
+    {quien:"magnum", gesto:"protesto", musica:"juicio", texto:"Aún no hemos llegado a la verdad de las cosas."},
     {quien:"juez", gesto:"sorpresa", texto:"¡Lo siento, me dejé llevar por mis recuerdos de la juventud!"},
     {quien:"magnum", gesto:"determinacion", texto:"¡Debes estar más atento, Cross!"},
     {quien:"magnum", gesto:"consejo", texto:"¡Cuando hay algo que no te cuadra, debes [r]protestar[/r]!"},
@@ -136,8 +137,8 @@ CASOS_HD.caso1={
     {quien:"juez", gesto:"asentimiento", texto:"¡Todo suyo el estrado!"},
 
     /* Oliver todavía no tiene dibujos: se ve una silueta. Entre paréntesis, la cara que pide cada frase */
-    {escena:{quien:"oliver", espera:500, queda:900}, musica:null},
-    {quien:"fiscal", gesto:"seriedad", musica:"moderato", texto:"Nombre y profesión, por favor."},
+    {escena:{quien:"oliver", espera:500, queda:900}},
+    {quien:"fiscal", gesto:"seriedad", texto:"Nombre y profesión, por favor."},
     {quien:"oliver", texto:"Oliver Luck, 21 años."},
     {quien:"fiscal", gesto:"brazos", texto:"Le dije profesión, joven."},
     {quien:"oliver", sfx:"dano1", texto:"¡Waaa! Yo no lo hice, señor. ¿Por qué me apunta con sus ojos?"},            // (asustado)
@@ -149,20 +150,20 @@ CASOS_HD.caso1={
     {quien:"juez", gesto:"incredulidad", texto:"¿Comandante? Ya no estamos en guerra, señor."},
     {quien:"juez", gesto:"comprension", texto:"Pero le entiendo."},
     {quien:"fiscal", gesto:"seriedad", texto:"¿Cuál era su relación con la víctima?"},
-    {quien:"justo", gesto:"pensativo", musica:"logica", texto:"(¿Dejo que responda sinceramente?)"},
+    {quien:"justo", gesto:"pensativo", texto:"(¿Dejo que responda sinceramente?)"},
     {opciones:[
       {texto:"Hacerle una mueca para que mienta", lineas:[
-        {quien:"justo", gesto:"mesa", sfx:"deskslam", musica:null, lento:true, texto:"(M-I-E-N-T-E.)"},
+        {quien:"justo", gesto:"mesa", sfx:"deskslam", lento:true, texto:"(M-I-E-N-T-E.)"},
         {quien:"oliver", texto:"Era... mi amigo."},
-        {quien:"juez", gesto:"advertencia", musica:"moderato", texto:"¡¿Por qué dice esa mentira, joven?! Era su tío, por algo está en un caso de parricidio."},
+        {quien:"juez", gesto:"advertencia", texto:"¡¿Por qué dice esa mentira, joven?! Era su tío, por algo está en un caso de parricidio."},
         {quien:"fiscal", gesto:"carcajada", texto:"Ja... ja."} ]},
       {texto:"Dejar que sea sincero", lineas:[
-        {quien:"oliver", musica:null, texto:"Era... mi tío."},                                                       // (triste)
-        {quien:"juez", gesto:"preocupacion", musica:"moderato", texto:"¡Oh, joven! Era su tío. ¿Por qué realizó esta acción?"},
+        {quien:"oliver", texto:"Era... mi tío."},                                                       // (triste)
+        {quien:"juez", gesto:"preocupacion", texto:"¡Oh, joven! Era su tío. ¿Por qué realizó esta acción?"},
         {quien:"fiscal", gesto:"carcajada", texto:"Ja... ja. Lo tengo contra las cuerdas."} ]} ]},
 
     {quien:"fiscal", gesto:"suficiencia", texto:"Bien, ya no quiero hacerle más preguntas."},
-    {quien:"fiscal", gesto:"indice", musica:"suspenso", texto:"Hay una persona que vio... toda la escena del crimen."},
+    {quien:"fiscal", gesto:"indice", texto:"Hay una persona que vio... toda la escena del crimen."},
     {quien:"fiscal", gesto:"leccion", texto:"Llamo a testificar al señor Warren Peeker."},
     {quien:"fiscal", gesto:"leccion", texto:"Un transeúnte que tuvo la mala dicha de encontrarse con el asesino."}
   ]
