@@ -69,3 +69,15 @@ body{display:grid;place-items:center;font-family:"Noto Serif",Georgia,serif;font
 /* Objeto que alguien muestra (línea con muestra:"ruta") */
 #objeto{position:absolute;left:7%;top:14%;width:21cqw;height:21cqw;padding:1.4cqw;object-fit:contain;background:#faf6ea;border:.3cqw solid #2c6a30;outline:.16cqw solid var(--borde);display:none;pointer-events:none}
 #objeto.ve{display:block}
+.rojo{color:#ff6a5c}
+.atajos button.pulsa{animation:pulsa .55s infinite alternate}
+@keyframes pulsa{to{opacity:.35}}
+/* Historial */
+#historial{position:absolute;inset:0;background:rgba(17,24,46,.97);color:var(--tinta);display:none;cursor:default}
+#historial.ve{display:block}
+#historial h2{margin:0;padding:1.6cqw 8.5cqw 1.1cqw;font-size:2.4cqw;font-weight:500;border-bottom:.16cqw solid var(--borde)}
+#h-lista{position:absolute;left:0;right:0;top:6.6cqw;bottom:2.4cqw;padding:1.6cqw 8.5cqw;overflow-y:auto;scrollbar-color:var(--borde) transparent}
+#h-lista>div{display:grid;grid-template-columns:13cqw 1fr;padding:.65cqw 0;font-size:2cqw;line-height:1.35}
+#h-lista b{color:var(--borde);font-weight:500}
+#h-lista p{margin:0}
+#h-lista .pensamiento{color:var(--pensar)} #h-lista .declaracion{color:#5fe36a}
