@@ -1,0 +1,11 @@
+{
+ "_lugar": [0.675, 0, -2],
+ "_res": 2.8125,
+ "_espera": [118, 198],
+ "normal": {"base": "normal_c", "habla": "normal_m:5 normal_a:8 normal_m:5 normal_c:9 normal_m:5 normal_a:9 normal_m:6 normal_c:12", "parpadeo": "normal_p:6"},
+ "pulgar": {"base": "pulgar_c", "habla": "pulgar_m:5 pulgar_a:8 pulgar_m:5 pulgar_c:9 pulgar_m:5 pulgar_a:9 pulgar_m:6 pulgar_c:12", "parpadeo": "pulgar_p:6"},
+ "suplica": {"base": "suplica_c", "habla": "suplica_m:5 suplica_a:8 suplica_m:5 suplica_c:9 suplica_m:5 suplica_a:9 suplica_m:6 suplica_c:12", "parpadeo": "suplica_p:6"},
+ "duda": {"base": "duda_c", "habla": "duda_m:5 duda_a:8 duda_m:5 duda_c:9 duda_m:5 duda_a:9 duda_m:6 duda_c:12", "parpadeo": "duda_p:6"},
+ "grito": {"entrada": "grito_c:18", "junto": true, "base": "grito_m", "habla": "grito_m:6 grito_a:6 grito_c:10 grito_p:7", "parpadeo": "grito_p:6"},
+ "llanto": {"entrada": "llanto_g:24", "base": "llanto_c", "habla": "llanto_m:7 llanto_a:9 llanto_m:7 llanto_c:10"}
+}

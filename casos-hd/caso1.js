@@ -11,7 +11,7 @@ CASOS_HD.caso1={
   personajes:{ juez:{nombre:"Juez", hoja:"juez", puesto:"juez", gesto:"reposo"},
     fiscal:{nombre:"Blunder", hoja:"fiscal-tutorial", puesto:"fiscalia", gesto:"reposo"},
     justo:{nombre:"Cross", hoja:"justo", puesto:"defensa", gesto:"normal", oculto:true},
-    oliver:{nombre:"Oliver", hoja:"silueta", puesto:"estrado", gesto:"normal"},
+    oliver:{nombre:"Oliver", hoja:"oliver", puesto:"estrado", gesto:"normal"},
     magnum:{nombre:"Magnum", hoja:"mentor", puesto:"ayudante", gesto:"normal"} },
   guion:[
     {letrero:["La Capital","8 de abril","Tribunales de justicia – Sala número 1"]},
@@ -136,17 +136,16 @@ CASOS_HD.caso1={
     {quien:"fiscal", gesto:"alegato", texto:"Su señoría, si me permite, llamaré al acusado para que responda algunas preguntas."},
     {quien:"juez", gesto:"asentimiento", texto:"¡Todo suyo el estrado!"},
 
-    /* Oliver todavía no tiene dibujos: se ve una silueta. Entre paréntesis, la cara que pide cada frase */
     {escena:{quien:"oliver", espera:500, queda:900}},
     {quien:"fiscal", gesto:"seriedad", texto:"Nombre y profesión, por favor."},
-    {quien:"oliver", texto:"Oliver Luck, 21 años."},
+    {quien:"oliver", gesto:"pulgar", texto:"Oliver Luck, 21 años."},
     {quien:"fiscal", gesto:"brazos", texto:"Le dije profesión, joven."},
-    {quien:"oliver", sfx:"dano1", velocidad:"rapido", texto:"¡Waaa! Yo no lo hice, señor. ¿Por qué me apunta con sus ojos?"},            // (asustado)
+    {quien:"oliver", gesto:"grito", sfx:"dano1", velocidad:"rapido", texto:"¡Waaa! Yo no lo hice, señor. ¿Por qué me apunta con sus ojos?"},
     {quien:"fiscal", gesto:"sorpresa", texto:"¡...!"},
     {quien:"fiscal", gesto:"replica", texto:"Su señoría, el joven está intentando un sobreseimiento."},
-    {quien:"oliver", velocidad:"pausado", texto:"Lo siento. No quise faltarle el respeto."},                                              // (cabizbajo)
-    {quien:"oliver", texto:"Soy Oliver Luck y soy estudiante."},
-    {quien:"oliver", velocidad:"nervioso", texto:"Yo no lo hice, se lo juro, su comandante."},                                             // (suplica)
+    {quien:"oliver", gesto:"suplica", velocidad:"pausado", texto:"Lo siento. No quise faltarle el respeto."},
+    {quien:"oliver", gesto:"normal", texto:"Soy Oliver Luck y soy estudiante."},
+    {quien:"oliver", gesto:"suplica", velocidad:"nervioso", texto:"Yo no lo hice, se lo juro, su comandante."},
     {quien:"juez", gesto:"incredulidad", texto:"¿Comandante? Ya no estamos en guerra, señor."},
     {quien:"juez", gesto:"comprension", texto:"Pero le entiendo."},
     {quien:"fiscal", gesto:"seriedad", texto:"¿Cuál era su relación con la víctima?"},
@@ -154,11 +153,11 @@ CASOS_HD.caso1={
     {opciones:[
       {texto:"Hacerle una mueca para que mienta", lineas:[
         {quien:"justo", gesto:"mesa", sfx:"deskslam", lento:true, texto:"(M-I-E-N-T-E.)"},
-        {quien:"oliver", velocidad:"nervioso", texto:"Era... mi amigo."},
+        {quien:"oliver", gesto:"duda", velocidad:"nervioso", texto:"Era... mi amigo."},
         {quien:"juez", gesto:"advertencia", texto:"¡¿Por qué dice esa mentira, joven?! Era su tío, por algo está en un caso de parricidio."},
         {quien:"fiscal", gesto:"carcajada", texto:"Ja... ja."} ]},
       {texto:"Dejar que sea sincero", lineas:[
-        {quien:"oliver", velocidad:"drama", texto:"Era... mi tío."},                                                       // (triste)
+        {quien:"oliver", gesto:"llanto", velocidad:"drama", texto:"Era... mi tío."},
         {quien:"juez", gesto:"preocupacion", texto:"¡Oh, joven! Era su tío. ¿Por qué realizó esta acción?"},
         {quien:"fiscal", gesto:"carcajada", texto:"Ja... ja. Lo tengo contra las cuerdas."} ]} ]},
 

@@ -1,0 +1,19 @@
+OLIVER LUCK · ACTA CERO
+PNG RGBA · 512 × 512 px por cuadro · origen común (0, 0)
+La hoja mide 2048 × 3072 px. Divide en 4 columnas y 6 filas sin margen.
+Cada fila contiene variantes de la pose. Puedes elegir el orden de reproducción.
+
+01 Neutral, 02 Pulgar, 03 Súplica, 04 Duda
+Columnas 1 a 4 — base, boca A, boca B, parpadeo.
+Habla sugerida 1–2–3–2–1. Parpadeo 1–4–1.
+
+05 Grito
+Grito abierto, dientes apretados, boca pequeña, ojos cerrados con dientes apretados.
+Para aumentar la intensidad prueba 2–3–1–4.
+
+06 Llanto
+Gorro en el aire, sollozo corto, sollozo abierto, dientes apretados sin gorro.
+Entra por 1 y luego alterna 2–3–2–4. 
+
+Capas
+Coloca Base.png abajo y las variantes de esa misma carpeta encima, sin recortar los píxeles transparentes. Las bocas se alternan. En 01–04 el parpadeo se puede superponer a cualquier boca. En 05 sustituye toda la expresión. En 06 la base viene sin gorro. Gorro.png contiene el gorro y sus dos líneas de movimiento.
