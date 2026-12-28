@@ -21,7 +21,7 @@ OUT = f"assets-hd/personajes/{QUIEN}"; os.makedirs(OUT, exist_ok=True)
 num = lambda t: int(t) if t.isdigit() else t      # "012" o "Frente_12"
 ident = lambda f: f["id"] if "id" in f else num(os.path.basename(f["archivo"])[:-4])
 gestos = {}; usados = set(); todos = {num(os.path.basename(f)[:-4]) for f in glob.glob(SRC + "/frames/*.png")}
-defs = json.load(open(GES)); lugar = defs.pop("_lugar", [1, 0, 0]); trib = defs.pop("_tribunal", lugar); res = defs.pop("_res", 1); ton = defs.pop("_tono", None); rel = defs.pop("_rellena", {"dibujos": []})
+defs = json.load(open(GES)); lugar = defs.pop("_lugar", [1, 0, 0]); trib = defs.pop("_tribunal", lugar); res = defs.pop("_res", 1); ton = defs.pop("_tono", None); rel = defs.pop("_rellena", {"dibujos": []}); comparte = defs.pop("_comparte", False)
 clips = {os.path.basename(c)[:-5].lower(): json.load(open(c)) for c in glob.glob(SRC + "/clips/*.json")}
 print("clips sin gesto propio:", sorted(set(clips) - {d.get("clip", g) for g, d in defs.items()}) or "ninguno")
 for g, d in defs.items():
@@ -79,19 +79,41 @@ for g in gestos.values():
     if any(not isinstance(i, str) or "_" not in i or i.rsplit("_", 1)[1][0] == "p" for i in usa): continue
     pares = {i: i.rsplit("_", 1)[0] + "_p" + i.rsplit("_", 1)[1].replace("c", "") for i in usa}
     if all(os.path.exists(f"{SRC}/frames/{p}.png") for p in pares.values()): g["ojos"] = pares; usados |= set(pares.values())
+carga_ = {}
+def carga(i):
+    if i not in carga_:
+        im = Image.open(f"{SRC}/frames/{i if isinstance(i, str) else format(i, '03d')}.png").convert("RGBA"); im = rellena(im) if i in rel["dibujos"] else im; carga_[i] = tono(im) if ton else im
+    return carga_[i]
+# "_comparte": true = si un dibujo es casi igual a otro (misma pose, otra boca o una gota), se guarda solo lo que cambia
+pega = {}
+if comparte:
+    import numpy as np
+    enteros = []; ch = {i: np.asarray(carga(i).resize((512, 384), Image.BOX)).astype(int) for i in sorted(usados)}
+    for i in sorted(usados):
+        for j in enteros:
+            if corre(i) != corre(j): continue
+            ys, xs = np.where(np.abs(ch[i] - ch[j]).max(-1) > 14); yy, xx = np.where(ch[i][..., 3] > 0)
+            if not len(ys): pega[i] = j; break
+            z = np.s_[ys.min():ys.max()+1, xs.min():xs.max()+1]
+            if (np.ptp(ys)+1)*(np.ptp(xs)+1) < .4*np.ptp(yy)*np.ptp(xx) and not (ch[j][z][..., 3] > ch[i][z][..., 3] + 40).any(): pega[i] = j; break
+        else: enteros.append(i)
+    print(len(enteros), "enteros y", len(pega), "pedazos")
+    madre_, var_ = madre, es_var; madre = lambda i: pega.get(i) if i in pega else madre_(i); es_var = lambda i: i in pega or var_(i)
 usados |= {madre(i) for i in list(usados) if es_var(i)}
 def parche(i, im):
     from PIL import ImageChops
-    b = Image.open(f"{SRC}/frames/{madre(i)}.png").convert("RGBA"); d = ImageChops.difference(im, b); d = max_canal(d).point(lambda v: 255 if v > 24 else 0).getbbox()
+    b = carga(madre(i)); d = ImageChops.difference(im, b); d = max_canal(d).point(lambda v: 255 if v > 24 else 0).getbbox() or (0, 0, 1, 1)
     return (max(d[0] - 4, 0), max(d[1] - 4, 0), min(d[2] + 4, im.width), min(d[3] + 4, im.height))
 def max_canal(d):
     from PIL import ImageChops
     r, g, b, a = d.split(); return ImageChops.lighter(ImageChops.lighter(r, g), ImageChops.lighter(b, a))
-W = 4096; x = y = fila = 0; rect = {}; img = {}
+W = 4096; x = y = fila = 0; rect = {}; img = {}; caja = {}
 for i in sorted(usados):
-    im = Image.open(f"{SRC}/frames/{i if isinstance(i, str) else format(i, "03d")}.png").convert("RGBA"); im = rellena(im) if i in rel["dibujos"] else im; im = tono(im) if ton else im; var = es_var(i); b = parche(i, im) if var else im.getbbox(); im = im.crop(b); w, h = im.size
+    im = carga(i); b = parche(i, im) if es_var(i) else im.getbbox(); img[i] = im.crop(b); caja[i] = b
+for i in (sorted(usados, key=lambda i: (-img[i].height, str(i))) if comparte else sorted(usados)):      # de alto a bajo: la hoja queda más chica
+    w, h = img[i].size; b = caja[i]
     if x + w > W: x = 0; y += fila + 2; fila = 0
-    rect[i] = [x, y, w, h, b[0] + corre(i)[0], b[1] + corre(i)[1]] + ([madre(i)] if var else []); img[i] = im; x += w + 2; fila = max(fila, h)
+    rect[i] = [x, y, w, h, b[0] + corre(i)[0], b[1] + corre(i)[1]] + ([madre(i)] if es_var(i) else []); x += w + 2; fila = max(fila, h)
 hoja = Image.new("RGBA", (W, y + fila))
 for i, im in img.items(): hoja.paste(im, tuple(rect[i][:2]))
 hoja.save(f"{OUT}/hoja.webp", method=4, **({"lossless": True} if res == 1 else {"quality": 92}))

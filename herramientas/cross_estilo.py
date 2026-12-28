@@ -16,7 +16,7 @@ def suave(m, r): return nd.gaussian_filter(m.astype(np.float32), r)
 def estilo(im):
     v = np.asarray(im).astype(np.float32); al = v[..., 3]; r, g, b = v[..., 0], v[..., 1], v[..., 2]
     L = .3*r + .59*g + .11*b; mx, mn = v[..., :3].max(-1), v[..., :3].min(-1); sat = (mx-mn)/np.maximum(mx, 1); dentro = al > 128
-    calido = dentro & (r > b+18) & (sat > .1); roja = calido & (g < r*.42) & (mx > 60)
+    loza = dentro & (r > b+8) & (sat < .185) & (L > 150); calido = dentro & (r > b+18) & (sat > .1) & ~(nd.binary_opening(loza, iterations=5) & (loza.sum() > 9000)); roja = calido & (g < r*.42) & (mx > 60)
     oscuro = dentro & (L < 82) & (sat < .4) & ~calido; medio = oscuro & (L > 26)
     # pelo (gris neutro) o chaleco (gris azulado): decide el vecindario
     p = suave(medio & (b-r < 9.5), 9); c = suave(medio & (b-r >= 9.5), 9); pelo = p > c
@@ -39,7 +39,10 @@ def estilo(im):
             t = (ys-ys[0])/(ys[-1]-ys[0]); c = xl+(xr-xl)*np.interp(t, [0, .3, .47, .72, 1], [-.2, -.2, .36, .27, .36]); X = np.arange(m.shape[1])[None]
             chica = np.zeros(m.shape, np.float32); chica[ys] = np.clip(c[:, None]-X+.5, 0, 1); som = np.clip((nd.zoom(chica, 4, order=1)[:L.shape[0], :L.shape[1]]-.5)*3+.5, 0, 1)
     tela = tela*(1-.27*som[..., None])
-    for q, t in (("piel", tinte(PIEL, L)), ("claro", tinte(CLARO, L)), ("pelo", tinte(PELO, L)), ("tela", tela), ("roja", v[..., :3]*(.98, 1.05, .92))):
+    lisa = v[..., :3].copy(); ys, xs = np.where(roja)                                        # corbata lisa, como la de Magnum: fuera los cuadritos claros
+    if len(ys): z = (slice(ys.min(), ys.max()+1), slice(xs.min(), xs.max()+1)); lisa[z] = np.dstack([nd.gaussian_filter(nd.grey_opening(lisa[z][..., i], size=(13, 13)), 1) for i in range(3)])
+    w["loza"] = dentro & ~calido & (r > b+8) & (L > 90) & ~w["roja"]; w["claro"] &= ~w["loza"]
+    for q, t in (("loza", v[..., :3]), ("piel", tinte(PIEL, L)), ("claro", tinte(CLARO, L)), ("pelo", tinte(PELO, L)), ("tela", tela), ("roja", lisa*(.98, 1.05, .92))):
         s = suave(w[q], 1.1); out += t*s[..., None]; tot += s
     # ojos y boca: lo que está rodeado de piel conserva su color (el iris es café), apenas más claro para que no se funda con la ceja
     cara = np.clip((nd.grey_closing(suave(calido & ~roja, 6)[::4, ::4], size=(17, 17))-.45)*5, 0, 1); cara = nd.zoom(cara, 4, order=1)[:L.shape[0], :L.shape[1]]*(~calido)

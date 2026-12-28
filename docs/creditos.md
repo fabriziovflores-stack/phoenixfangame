@@ -47,3 +47,6 @@ original (incluidos `readme.txt` y `license.txt`), como pide el autor al redistr
 
 ## Material de referencia
 Extractos en inglés de guiones de Ace Attorney (© Capcom) en `herramientas/laboratorio-dialogos/referencias/` y `ejercicios/`, usados solo como referencia de escritura, no dentro del juego. El dueño declara contar con autorización de Capcom por correo para este proyecto personal y sin fines de lucro.
+
+## Cross en alta calidad (versión HD)
+Los dibujos de Cross se agrandaron con Real-ESRGAN (modelo «anime 6B», Xintao Wang y otros, licencia BSD-3-Clause) a partir de los dibujos del dueño.
