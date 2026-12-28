@@ -1,4 +1,5 @@
 {
+ "_res": 2.8125, "_comparte": true,
  "_lugar": [1.21, 0, 0],
  "_tribunal": [1.1, 70, 0],
  "reposo":       {"base": 0,  "parpadeo": "1:5",  "habla": "2:7 0:5 2:10 0:5", "quieto": "#0-6"},

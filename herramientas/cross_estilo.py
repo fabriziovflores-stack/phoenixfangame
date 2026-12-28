@@ -1,6 +1,7 @@
 """Cross HD a partir de sus dibujos chicos (arte-original-hd/justo/frames, 512x384): ya agrandados x4 y con las líneas redibujadas
 (Real-ESRGAN anime 6B, código abierto), aquí se les ponen los colores, las sombras de borde duro y el contorno de Magnum y Blunder.
-Uso: python3 herramientas/cross_estilo.py <carpeta de los x4> <carpeta de salida> [archivos]      (salida: 1440x1080)"""
+Uso: python3 herramientas/cross_estilo.py <carpeta de los x4> <carpeta de salida> [archivos]      (salida: 1440x1080)
+Con QUIEN=raskolnikov delante, los colores de Raskolnikov."""
 import sys, os, glob
 import numpy as np
 from PIL import Image
@@ -55,7 +56,20 @@ def estilo(im):
     P = np.asarray(im2).astype(np.float32); P[..., :3] *= P[..., 3:]/255                   # achicar sin borde claro
     ch = [np.asarray(Image.fromarray(P[..., i]).resize((1440, 1080), Image.LANCZOS)) for i in range(4)]; A = np.clip(ch[3], 0, 255)
     return Image.fromarray(np.dstack([np.clip(c*255/np.maximum(A, 1), 0, 255) for c in ch[:3]] + [A]).round().astype(np.uint8))
-def uno(a): e, s = a; estilo(Image.open(e).convert("RGBA")).save(s, compress_level=1)
+# Raskolnikov: ropa y guantes oscuros (una sola escala gris-lila, con más diferencia entre luz y sombra), boina y corbata verdes
+ROPA = [(0,(6,5,8)),(9,(9,8,11)),(17,(25,23,28)),(24,(34,31,39)),(36,(48,45,58)),(52,(77,74,93)),(73,(118,114,144)),(100,(150,148,172)),(140,(180,177,197)),(200,(214,211,225)),(255,(252,250,254))]
+VERDE = [(0,(5,6,7)),(12,(10,13,14)),(26,(20,36,36)),(37,(30,57,55)),(54,(44,80,74)),(63,(54,97,88)),(95,(98,148,136))]
+def estilo_rask(im):
+    v = np.asarray(im).astype(np.float32); al = v[..., 3]; r, g, b = v[..., 0], v[..., 1], v[..., 2]; L = .3*r+.59*g+.11*b; mx, mn = v[..., :3].max(-1), v[..., :3].min(-1)
+    calido = (r > b+18) & ((mx-mn)/np.maximum(mx, 1) > .1); roja = calido & (g < r*.45) & (mx > 60)
+    verde = suave((g-r > 8) & (g > b-5) & (L > 22) & (L < 110), 5) > .4
+    w = {"piel": calido & ~roja, "roja": roja, "verde": verde & ~calido, "ropa": ~verde & ~calido}
+    T = {"piel": tinte(PIEL, L), "roja": v[..., :3], "verde": tinte(VERDE, L), "ropa": tinte(ROPA, L)}; out = 0; tot = 0
+    for q in w: s = suave(w[q], 1.1)[..., None]; out = out+T[q]*s; tot = tot+s
+    P = np.dstack([out/np.maximum(tot, .01), al]).clip(0, 255); P[..., :3] *= P[..., 3:]/255
+    ch = [np.asarray(Image.fromarray(P[..., i].astype(np.float32)).resize((1440, 1080), Image.LANCZOS)) for i in range(4)]; A = np.clip(ch[3], 0, 255)
+    return Image.fromarray(np.dstack([np.clip(c*255/np.maximum(A, 1), 0, 255) for c in ch[:3]] + [A]).round().astype(np.uint8))
+def uno(a): e, s = a; (estilo_rask if os.environ.get("QUIEN") == "raskolnikov" else estilo)(Image.open(e).convert("RGBA")).save(s, compress_level=1)
 if __name__ == "__main__":
     E, O = sys.argv[1:3]; os.makedirs(O, exist_ok=True); l = sys.argv[3:] or [os.path.basename(f) for f in sorted(glob.glob(E+"/*.png"))]
     with ProcessPoolExecutor(3) as ex: list(ex.map(uno, [(f"{E}/{n}", f"{O}/{n}") for n in l]))
