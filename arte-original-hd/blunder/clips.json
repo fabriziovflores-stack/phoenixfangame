@@ -1,0 +1,670 @@
+{
+  "01_Reposo": [
+    {
+      "png": "PNG/A.png",
+      "ms": 920
+    },
+    {
+      "png": "PNG/Ax.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/A.png",
+      "ms": 1220
+    },
+    {
+      "png": "PNG/Ax.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/A.png",
+      "ms": 450
+    }
+  ],
+  "02_Alegato_inicial": [
+    {
+      "png": "PNG/A.png",
+      "ms": 220
+    },
+    {
+      "png": "PNG/Aa.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/Ab.png",
+      "ms": 120
+    },
+    {
+      "png": "PNG/Aa.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/A.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/Ab.png",
+      "ms": 120
+    },
+    {
+      "png": "PNG/A.png",
+      "ms": 230
+    },
+    {
+      "png": "PNG/Ax.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/Aa.png",
+      "ms": 120
+    },
+    {
+      "png": "PNG/Ab.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/Aa.png",
+      "ms": 120
+    },
+    {
+      "png": "PNG/A.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/Ab.png",
+      "ms": 220
+    },
+    {
+      "png": "PNG/Aa.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/A.png",
+      "ms": 290
+    }
+  ],
+  "03_Suficiencia": [
+    {
+      "png": "PNG/A.png",
+      "ms": 170
+    },
+    {
+      "png": "PNG/Ax.png",
+      "ms": 110
+    },
+    {
+      "png": "PNG/Aa.png",
+      "ms": 320
+    },
+    {
+      "png": "PNG/Ac.png",
+      "ms": 130
+    },
+    {
+      "png": "PNG/Aa.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/A.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/Ax.png",
+      "ms": 300
+    },
+    {
+      "png": "PNG/Aa.png",
+      "ms": 90
+    },
+    {
+      "png": "PNG/A.png",
+      "ms": 410
+    }
+  ],
+  "04_Seriedad": [
+    {
+      "png": "PNG/M.png",
+      "ms": 780
+    },
+    {
+      "png": "PNG/Mx.png",
+      "ms": 90
+    },
+    {
+      "png": "PNG/M.png",
+      "ms": 1060
+    }
+  ],
+  "05_Replica": [
+    {
+      "png": "PNG/M.png",
+      "ms": 250
+    },
+    {
+      "png": "PNG/Ma.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/Mb.png",
+      "ms": 120
+    },
+    {
+      "png": "PNG/Ma.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/M.png",
+      "ms": 200
+    },
+    {
+      "png": "PNG/Mx.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/Mb.png",
+      "ms": 150
+    },
+    {
+      "png": "PNG/Ma.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/Mb.png",
+      "ms": 90
+    },
+    {
+      "png": "PNG/M.png",
+      "ms": 380
+    }
+  ],
+  "06_Levanta_el_indice": [
+    {
+      "png": "PNG/A.png",
+      "ms": 300
+    },
+    {
+      "png": "PNG/Ax.png",
+      "ms": 120
+    },
+    {
+      "png": "PNG/B.png",
+      "ms": 600
+    },
+    {
+      "png": "PNG/Bx.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/B.png",
+      "ms": 400
+    }
+  ],
+  "07_Leccion": [
+    {
+      "png": "PNG/B.png",
+      "ms": 200
+    },
+    {
+      "png": "PNG/Ba.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/Bb.png",
+      "ms": 120
+    },
+    {
+      "png": "PNG/Ba.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/B.png",
+      "ms": 140
+    },
+    {
+      "png": "PNG/Bb.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/B.png",
+      "ms": 200
+    },
+    {
+      "png": "PNG/Bx.png",
+      "ms": 60
+    },
+    {
+      "png": "PNG/Ba.png",
+      "ms": 120
+    },
+    {
+      "png": "PNG/Bb.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/Ba.png",
+      "ms": 150
+    },
+    {
+      "png": "PNG/Bb.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/B.png",
+      "ms": 300
+    }
+  ],
+  "08_Carcajada": [
+    {
+      "png": "PNG/B.png",
+      "ms": 180
+    },
+    {
+      "png": "PNG/Bx.png",
+      "ms": 120
+    },
+    {
+      "png": "PNG/C.png",
+      "ms": 120
+    },
+    {
+      "png": "PNG/Cc.png",
+      "ms": 180
+    },
+    {
+      "png": "PNG/C.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/Cc.png",
+      "ms": 150
+    },
+    {
+      "png": "PNG/C.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/Cc.png",
+      "ms": 150
+    },
+    {
+      "png": "PNG/C.png",
+      "ms": 280
+    },
+    {
+      "png": "PNG/Cc.png",
+      "ms": 120
+    },
+    {
+      "png": "PNG/C.png",
+      "ms": 180
+    },
+    {
+      "png": "PNG/Bx.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/B.png",
+      "ms": 340
+    }
+  ],
+  "09_Brazos_cruzados": [
+    {
+      "png": "PNG/D.png",
+      "ms": 520
+    },
+    {
+      "png": "PNG/Dx.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/D.png",
+      "ms": 250
+    },
+    {
+      "png": "PNG/Da.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/Db.png",
+      "ms": 110
+    },
+    {
+      "png": "PNG/Da.png",
+      "ms": 70
+    },
+    {
+      "png": "PNG/D.png",
+      "ms": 150
+    },
+    {
+      "png": "PNG/Db.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/D.png",
+      "ms": 400
+    }
+  ],
+  "10_Se_alisa_el_pelo": [
+    {
+      "png": "PNG/D.png",
+      "ms": 230
+    },
+    {
+      "png": "PNG/Dx.png",
+      "ms": 120
+    },
+    {
+      "png": "PNG/E.png",
+      "ms": 300
+    },
+    {
+      "png": "PNG/Ea.png",
+      "ms": 130
+    },
+    {
+      "png": "PNG/E.png",
+      "ms": 120
+    },
+    {
+      "png": "PNG/Ea.png",
+      "ms": 150
+    },
+    {
+      "png": "PNG/E.png",
+      "ms": 430
+    },
+    {
+      "png": "PNG/Dx.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/D.png",
+      "ms": 350
+    }
+  ],
+  "11_Protesto": [
+    {
+      "png": "PNG/M.png",
+      "ms": 220
+    },
+    {
+      "png": "PNG/J.png",
+      "ms": 130
+    },
+    {
+      "png": "PNG/K.png",
+      "ms": 50
+    },
+    {
+      "png": "PNG/Kc.png",
+      "ms": 250
+    },
+    {
+      "png": "PNG/Ka.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/K.png",
+      "ms": 150
+    },
+    {
+      "png": "PNG/Kc.png",
+      "ms": 350
+    },
+    {
+      "png": "PNG/Kx.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/K.png",
+      "ms": 370
+    }
+  ],
+  "12_Sorpresa": [
+    {
+      "png": "PNG/M.png",
+      "ms": 300
+    },
+    {
+      "png": "PNG/Mx.png",
+      "ms": 70
+    },
+    {
+      "png": "PNG/F.png",
+      "ms": 260
+    },
+    {
+      "png": "PNG/Fc.png",
+      "ms": 150
+    },
+    {
+      "png": "PNG/F.png",
+      "ms": 200
+    },
+    {
+      "png": "PNG/F.png",
+      "ms": 450
+    }
+  ],
+  "13_Retroceso": [
+    {
+      "png": "PNG/F.png",
+      "ms": 170
+    },
+    {
+      "png": "PNG/G.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/G1.png",
+      "ms": 180
+    },
+    {
+      "png": "PNG/G2.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/G1.png",
+      "ms": 240
+    },
+    {
+      "png": "PNG/G.png",
+      "ms": 200
+    },
+    {
+      "png": "PNG/Gs.png",
+      "ms": 350
+    }
+  ],
+  "14_Sudor_frio": [
+    {
+      "png": "PNG/F.png",
+      "ms": 280
+    },
+    {
+      "png": "PNG/G.png",
+      "ms": 350
+    },
+    {
+      "png": "PNG/Gs.png",
+      "ms": 170
+    },
+    {
+      "png": "PNG/Gt.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/Gu.png",
+      "ms": 270
+    },
+    {
+      "png": "PNG/Gv.png",
+      "ms": 150
+    },
+    {
+      "png": "PNG/Gw.png",
+      "ms": 360
+    }
+  ],
+  "15_Se_afloja_la_corbata": [
+    {
+      "png": "PNG/Gs.png",
+      "ms": 170
+    },
+    {
+      "png": "PNG/H.png",
+      "ms": 230
+    },
+    {
+      "png": "PNG/H1.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/H2.png",
+      "ms": 230
+    },
+    {
+      "png": "PNG/H1.png",
+      "ms": 150
+    },
+    {
+      "png": "PNG/H.png",
+      "ms": 120
+    },
+    {
+      "png": "PNG/Hx.png",
+      "ms": 150
+    },
+    {
+      "png": "PNG/H2.png",
+      "ms": 300
+    },
+    {
+      "png": "PNG/H1.png",
+      "ms": 120
+    },
+    {
+      "png": "PNG/H.png",
+      "ms": 310
+    }
+  ],
+  "16_Ultimo_intento": [
+    {
+      "png": "PNG/H.png",
+      "ms": 170
+    },
+    {
+      "png": "PNG/J.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/L.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/La.png",
+      "ms": 200
+    },
+    {
+      "png": "PNG/Lc.png",
+      "ms": 80
+    },
+    {
+      "png": "PNG/L.png",
+      "ms": 150
+    },
+    {
+      "png": "PNG/La.png",
+      "ms": 180
+    },
+    {
+      "png": "PNG/Lc.png",
+      "ms": 140
+    },
+    {
+      "png": "PNG/L.png",
+      "ms": 350
+    }
+  ],
+  "17_Derrota": [
+    {
+      "png": "PNG/L.png",
+      "ms": 220
+    },
+    {
+      "png": "PNG/Lc.png",
+      "ms": 260
+    },
+    {
+      "png": "PNG/I.png",
+      "ms": 200
+    },
+    {
+      "png": "PNG/I1.png",
+      "ms": 340
+    },
+    {
+      "png": "PNG/I2.png",
+      "ms": 810
+    }
+  ],
+  "18_Recuperacion": [
+    {
+      "png": "PNG/I2.png",
+      "ms": 270
+    },
+    {
+      "png": "PNG/I1.png",
+      "ms": 110
+    },
+    {
+      "png": "PNG/I.png",
+      "ms": 240
+    },
+    {
+      "png": "PNG/H.png",
+      "ms": 260
+    },
+    {
+      "png": "PNG/Hx.png",
+      "ms": 170
+    },
+    {
+      "png": "PNG/H.png",
+      "ms": 220
+    },
+    {
+      "png": "PNG/Mx.png",
+      "ms": 110
+    },
+    {
+      "png": "PNG/M.png",
+      "ms": 200
+    },
+    {
+      "png": "PNG/Mx.png",
+      "ms": 90
+    },
+    {
+      "png": "PNG/A.png",
+      "ms": 130
+    },
+    {
+      "png": "PNG/Ax.png",
+      "ms": 70
+    },
+    {
+      "png": "PNG/Aa.png",
+      "ms": 280
+    },
+    {
+      "png": "PNG/Ax.png",
+      "ms": 100
+    },
+    {
+      "png": "PNG/A.png",
+      "ms": 350
+    }
+  ]
+}

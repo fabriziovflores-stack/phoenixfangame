@@ -1,0 +1,739 @@
+{
+  "width": 1440,
+  "height": 1080,
+  "anchor": [
+    720,
+    1046
+  ],
+  "timebase": "ms",
+  "clips": {
+    "01_Reposo": [
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 1020
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 1150
+      }
+    ],
+    "02_Habla": [
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 170
+      },
+      {
+        "archivo": "PNG/normal1.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/normal2.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/normal1.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 140
+      },
+      {
+        "archivo": "PNG/normal1.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/normal2.png",
+        "ms": 200
+      },
+      {
+        "archivo": "PNG/normal1.png",
+        "ms": 70
+      },
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 110
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 90
+      },
+      {
+        "archivo": "PNG/normal1.png",
+        "ms": 310
+      },
+      {
+        "archivo": "PNG/normal2.png",
+        "ms": 90
+      },
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 280
+      }
+    ],
+    "03_Deliberacion": [
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 180
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 290
+      },
+      {
+        "archivo": "PNG/cerrado1.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/cerrado2.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/cerrado1.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 170
+      },
+      {
+        "archivo": "PNG/cerrado1.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 450
+      },
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 330
+      }
+    ],
+    "04_Asentimiento": [
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 270
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/asiente0.png",
+        "ms": 250
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 110
+      },
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 490
+      }
+    ],
+    "05_Mira_a_la_izquierda": [
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 200
+      },
+      {
+        "archivo": "PNG/medio0.png",
+        "ms": 70
+      },
+      {
+        "archivo": "PNG/izquierda0.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/izquierda1.png",
+        "ms": 700
+      },
+      {
+        "archivo": "PNG/izquierda_cerrado0.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/izquierda0.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 270
+      }
+    ],
+    "06_Mira_a_la_derecha": [
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 200
+      },
+      {
+        "archivo": "PNG/medio0.png",
+        "ms": 70
+      },
+      {
+        "archivo": "PNG/derecha0.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/derecha1.png",
+        "ms": 700
+      },
+      {
+        "archivo": "PNG/derecha_cerrado0.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/derecha0.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 270
+      }
+    ],
+    "07_Negacion": [
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 150
+      },
+      {
+        "archivo": "PNG/medio0.png",
+        "ms": 40
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 90
+      },
+      {
+        "archivo": "PNG/izquierda_cerrado0.png",
+        "ms": 160
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 60
+      },
+      {
+        "archivo": "PNG/derecha_cerrado0.png",
+        "ms": 160
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 60
+      },
+      {
+        "archivo": "PNG/izquierda_cerrado0.png",
+        "ms": 150
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 60
+      },
+      {
+        "archivo": "PNG/derecha_cerrado0.png",
+        "ms": 130
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 170
+      },
+      {
+        "archivo": "PNG/medio0.png",
+        "ms": 50
+      },
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 250
+      }
+    ],
+    "08_Pensativo": [
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 150
+      },
+      {
+        "archivo": "PNG/piensa_cerrado0.png",
+        "ms": 180
+      },
+      {
+        "archivo": "PNG/piensa0.png",
+        "ms": 950
+      },
+      {
+        "archivo": "PNG/piensa_cerrado0.png",
+        "ms": 150
+      },
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 240
+      }
+    ],
+    "09_Pregunta": [
+      {
+        "archivo": "PNG/piensa0.png",
+        "ms": 270
+      },
+      {
+        "archivo": "PNG/piensa1.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/piensa2.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/piensa1.png",
+        "ms": 60
+      },
+      {
+        "archivo": "PNG/piensa0.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/piensa_cerrado0.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/piensa2.png",
+        "ms": 170
+      },
+      {
+        "archivo": "PNG/piensa1.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/piensa0.png",
+        "ms": 140
+      },
+      {
+        "archivo": "PNG/piensa1.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/piensa0.png",
+        "ms": 470
+      }
+    ],
+    "10_Preocupacion": [
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 170
+      },
+      {
+        "archivo": "PNG/triste0.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/preocupado0.png",
+        "ms": 750
+      },
+      {
+        "archivo": "PNG/triste0.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/preocupado0.png",
+        "ms": 570
+      }
+    ],
+    "11_Comprension": [
+      {
+        "archivo": "PNG/preocupado0.png",
+        "ms": 280
+      },
+      {
+        "archivo": "PNG/triste0.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/sonrisa0.png",
+        "ms": 120
+      },
+      {
+        "archivo": "PNG/sonrisa1.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/sonrisa2.png",
+        "ms": 190
+      },
+      {
+        "archivo": "PNG/sonrisa1.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/sonrisa0.png",
+        "ms": 280
+      },
+      {
+        "archivo": "PNG/alegre0.png",
+        "ms": 70
+      },
+      {
+        "archivo": "PNG/sonrisa1.png",
+        "ms": 120
+      },
+      {
+        "archivo": "PNG/sonrisa0.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 420
+      }
+    ],
+    "12_Sorpresa": [
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 270
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 60
+      },
+      {
+        "archivo": "PNG/asombro1.png",
+        "ms": 350
+      },
+      {
+        "archivo": "PNG/asombro_cerrado1.png",
+        "ms": 120
+      },
+      {
+        "archivo": "PNG/asombro1.png",
+        "ms": 380
+      },
+      {
+        "archivo": "PNG/asombro0.png",
+        "ms": 120
+      },
+      {
+        "archivo": "PNG/asombro1.png",
+        "ms": 350
+      }
+    ],
+    "13_Incredulidad": [
+      {
+        "archivo": "PNG/asombro0.png",
+        "ms": 300
+      },
+      {
+        "archivo": "PNG/asombro1.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/asombro2.png",
+        "ms": 130
+      },
+      {
+        "archivo": "PNG/asombro1.png",
+        "ms": 90
+      },
+      {
+        "archivo": "PNG/asombro0.png",
+        "ms": 330
+      },
+      {
+        "archivo": "PNG/asombro_cerrado0.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/asombro1.png",
+        "ms": 120
+      },
+      {
+        "archivo": "PNG/asombro0.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/preocupado0.png",
+        "ms": 550
+      }
+    ],
+    "14_Carcajada": [
+      {
+        "archivo": "PNG/sonrisa0.png",
+        "ms": 230
+      },
+      {
+        "archivo": "PNG/alegre0.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/alegre1.png",
+        "ms": 120
+      },
+      {
+        "archivo": "PNG/alegre2.png",
+        "ms": 180
+      },
+      {
+        "archivo": "PNG/alegre1.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/alegre2.png",
+        "ms": 170
+      },
+      {
+        "archivo": "PNG/alegre0.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/alegre1.png",
+        "ms": 130
+      },
+      {
+        "archivo": "PNG/alegre2.png",
+        "ms": 250
+      },
+      {
+        "archivo": "PNG/alegre0.png",
+        "ms": 170
+      },
+      {
+        "archivo": "PNG/sonrisa0.png",
+        "ms": 350
+      }
+    ],
+    "15_Advertencia": [
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 270
+      },
+      {
+        "archivo": "PNG/gira0.png",
+        "ms": 110
+      },
+      {
+        "archivo": "PNG/alza0.png",
+        "ms": 340
+      },
+      {
+        "archivo": "PNG/alza1.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/alza2.png",
+        "ms": 130
+      },
+      {
+        "archivo": "PNG/alza1.png",
+        "ms": 90
+      },
+      {
+        "archivo": "PNG/alza0.png",
+        "ms": 230
+      },
+      {
+        "archivo": "PNG/alza_cerrado0.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/alza2.png",
+        "ms": 400
+      },
+      {
+        "archivo": "PNG/alza1.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/alza0.png",
+        "ms": 300
+      }
+    ],
+    "16_Golpe_de_mazo": [
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 320
+      },
+      {
+        "archivo": "PNG/gira0.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/alza0.png",
+        "ms": 160
+      },
+      {
+        "archivo": "PNG/alza2.png",
+        "ms": 90
+      },
+      {
+        "archivo": "PNG/gira2.png",
+        "ms": 30
+      },
+      {
+        "archivo": "PNG/golpe2.png",
+        "ms": 120
+      },
+      {
+        "archivo": "PNG/golpe0.png",
+        "ms": 360
+      },
+      {
+        "archivo": "PNG/gira0.png",
+        "ms": 120
+      },
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 380
+      }
+    ],
+    "17_Orden_en_la_sala": [
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 230
+      },
+      {
+        "archivo": "PNG/gira1.png",
+        "ms": 120
+      },
+      {
+        "archivo": "PNG/alza2.png",
+        "ms": 170
+      },
+      {
+        "archivo": "PNG/gira2.png",
+        "ms": 30
+      },
+      {
+        "archivo": "PNG/golpe2.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/golpe0.png",
+        "ms": 180
+      },
+      {
+        "archivo": "PNG/gira0.png",
+        "ms": 90
+      },
+      {
+        "archivo": "PNG/alza1.png",
+        "ms": 110
+      },
+      {
+        "archivo": "PNG/gira2.png",
+        "ms": 40
+      },
+      {
+        "archivo": "PNG/golpe2.png",
+        "ms": 200
+      },
+      {
+        "archivo": "PNG/golpe1.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/golpe0.png",
+        "ms": 180
+      },
+      {
+        "archivo": "PNG/golpe1.png",
+        "ms": 90
+      },
+      {
+        "archivo": "PNG/golpe2.png",
+        "ms": 150
+      },
+      {
+        "archivo": "PNG/golpe1.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/golpe0.png",
+        "ms": 330
+      },
+      {
+        "archivo": "PNG/gira0.png",
+        "ms": 120
+      },
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 410
+      }
+    ],
+    "18_Veredicto": [
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 230
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 150
+      },
+      {
+        "archivo": "PNG/asiente0.png",
+        "ms": 400
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 150
+      },
+      {
+        "archivo": "PNG/normal1.png",
+        "ms": 90
+      },
+      {
+        "archivo": "PNG/normal2.png",
+        "ms": 110
+      },
+      {
+        "archivo": "PNG/normal1.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 290
+      },
+      {
+        "archivo": "PNG/normal2.png",
+        "ms": 260
+      },
+      {
+        "archivo": "PNG/normal1.png",
+        "ms": 100
+      },
+      {
+        "archivo": "PNG/normal0.png",
+        "ms": 140
+      },
+      {
+        "archivo": "PNG/cerrado0.png",
+        "ms": 80
+      },
+      {
+        "archivo": "PNG/normal1.png",
+        "ms": 250
+      },
+      {
+        "archivo": "PNG/gira1.png",
+        "ms": 120
+      },
+      {
+        "archivo": "PNG/alza2.png",
+        "ms": 360
+      },
+      {
+        "archivo": "PNG/gira2.png",
+        "ms": 40
+      },
+      {
+        "archivo": "PNG/golpe0.png",
+        "ms": 580
+      },
+      {
+        "archivo": "PNG/golpe_cerrado0.png",
+        "ms": 120
+      },
+      {
+        "archivo": "PNG/golpe0.png",
+        "ms": 410
+      }
+    ]
+  }
+}

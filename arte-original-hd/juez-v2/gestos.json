@@ -1,0 +1,22 @@
+{
+ "_lugar": [0.773, 0, 10.5],
+ "reposo": {"clip": "habla", "base": "normal_c", "parpadeo": "normal_p:4.8", "habla": "normal_m:4.8 normal_a:6.0 normal_m:4.8 normal_c:8.4 normal_m:4.8 normal_a:12.0 normal_m:4.2 normal_c:6.6"},
+ "asentimiento": {"entrada": "#0-3", "base": "normal_c", "parpadeo": "normal_p:4.8", "habla": "normal_m:4.8 normal_a:6.0 normal_m:4.8 normal_c:8.4 normal_m:4.8 normal_a:12.0 normal_m:4.2 normal_c:6.6"},
+ "negacion": {"entrada": "#0-11", "base": "normal_c", "parpadeo": "normal_p:4.8", "habla": "normal_m:4.8 normal_a:6.0 normal_m:4.8 normal_c:8.4 normal_m:4.8 normal_a:12.0 normal_m:4.2 normal_c:6.6"},
+ "derecha": {"clip": "mira_a_la_derecha", "entrada": "#0-2", "base": "derecha_c", "parpadeo": "derecha_p:4.8", "habla": "derecha_m:4.8 derecha_a:6.0 derecha_m:4.8 derecha_c:8.4 derecha_m:4.8 derecha_a:12.0 derecha_m:4.2 derecha_c:6.6"},
+ "izquierda": {"clip": "mira_a_la_izquierda", "entrada": "#0-2", "base": "izquierda_c", "parpadeo": "izquierda_p:4.8", "habla": "izquierda_m:4.8 izquierda_a:6.0 izquierda_m:4.8 izquierda_c:8.4 izquierda_m:4.8 izquierda_a:12.0 izquierda_m:4.2 izquierda_c:6.6"},
+ "pensativo": {"entrada": "#0-1", "base": "piensa_c", "parpadeo": "piensa_p:9.0", "habla": "piensa_m:6.0 piensa_a:6.0 piensa_m:3.6 piensa_c:6.0 piensa_a:10.2 piensa_m:4.8 piensa_c:8.4 piensa_m:4.8"},
+ "pregunta": {"base": "piensa_c", "parpadeo": "piensa_p:6.0", "habla": "piensa_m:6.0 piensa_a:6.0 piensa_m:3.6 piensa_c:6.0 piensa_a:10.2 piensa_m:4.8 piensa_c:8.4 piensa_m:4.8"},
+ "sorpresa": {"entrada": "#0-1", "base": "asombro_m", "parpadeo": "asombro_pm:7.2", "habla": "asombro_m:22.8 asombro_c:7.2 asombro_m:21.0", "impacto": 19.8},
+ "incredulidad": {"base": "asombro_c", "parpadeo": "asombro_p:6.0", "habla": "asombro_m:6.0 asombro_a:7.8 asombro_m:5.4 asombro_c:19.8 asombro_m:7.2 asombro_c:4.8"},
+ "preocupacion": {"entrada": "#0-1", "base": "preocupado_c", "parpadeo": "preocupado_p:4.8", "habla": "preocupado_m:4.8 preocupado_a:6.0 preocupado_m:4.8 preocupado_c:8.4 preocupado_m:4.8 preocupado_a:12.0 preocupado_m:4.2 preocupado_c:6.6"},
+ "comprension": {"entrada": "#0-1", "base": "sonrisa_c", "parpadeo": "sonrisa_p:4.2", "habla": "sonrisa_m:4.8 sonrisa_a:11.4 sonrisa_m:4.8 sonrisa_c:16.8"},
+ "deliberacion": {"entrada": "#0-1", "base": "normal_p", "habla": "normal_pm:6.0 normal_pa:6.0 normal_pm:4.8 normal_p:10.2 normal_pm:6.0", "final": "normal_c"},
+ "carcajada": {"entrada": "#0-1", "base": "sonrisa_p", "habla": "sonrisa_pm:7.2 sonrisa_pa:10.8 sonrisa_pm:6.0 sonrisa_pa:10.2 sonrisa_p:6.0 sonrisa_pm:7.8 sonrisa_pa:15.0", "salida": "#9-9", "final": "sonrisa_c"},
+ "advertencia": {"entrada": "#0-1", "base": "alza_c", "parpadeo": "alza_p:6.0", "habla": "alza_m:4.8 alza_a:7.8 alza_m:5.4 alza_c:13.8"},
+ "mazo": {"clip": "golpe_de_mazo", "entrada": "#0-6", "base": "golpe_c", "salida": "#7-7", "final": "normal_c", "impacto": 42.0},
+ "orden": {"clip": "orden_en_la_sala", "entrada": "#0-8", "base": "golpe_c", "habla": "golpe_a:12.0 golpe_m:4.8 golpe_c:10.8 golpe_m:5.4 golpe_a:9.0 golpe_m:6.0 golpe_c:19.8", "salida": "#16-16", "final": "normal_c", "impacto": [33.0, 64.2]},
+ "delibera_veredicto": {"clip": "veredicto", "entrada": "#0-3", "base": "normal_c", "parpadeo": "normal_p:4.8", "habla": "normal_m:5.4 normal_a:6.6 normal_m:6.0 normal_c:17.4 normal_a:15.6 normal_m:6.0 normal_c:8.4"},
+ "veredicto": {"entrada": "#13-16", "base": "golpe_c", "parpadeo": "golpe_p:7.2", "habla": "golpe_a:12.0 golpe_m:4.8 golpe_c:10.8 golpe_m:5.4 golpe_a:9.0 golpe_m:6.0 golpe_c:19.8", "impacto": 31.2},
+ "_res": 2.8125
+}

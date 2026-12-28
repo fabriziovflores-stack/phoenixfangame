@@ -1,0 +1,4 @@
+ACTA CERO  /  Juez
+Las 18 secuencias de clips.json utilizan tiempos en milisegundos. Cada archivo PNG tiene 1440 × 1080 píxeles y transparencia. Mantén el mismo origen para todos los cuadros y coloca la capa del estrado delante del borde inferior de las mangas. El anclaje sugerido para el centro de la base del mazo es (720,1046).
+Los sufijos 0, 1 y 2 de las poses de diálogo indican boca cerrada, intermedia y abierta. Los gestos especiales tienen variantes propias. Los PNG adicionales permiten alternar parpadeos y habla independientemente en poses sostenidas.
+Los 18 GIF individuales de 960 × 720 son previsualizaciones. Para el juego usa los PNG, que conservan el color y el canal alfa.

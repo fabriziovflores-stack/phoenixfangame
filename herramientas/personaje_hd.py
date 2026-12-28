@@ -32,7 +32,7 @@ for g, d in defs.items():
         out = []
         for p in (t or "").split():
             if p[0] == "#": a, b = map(int, p[1:].split("-")); out += [list(x) for x in fr[a:b + 1]]
-            else: i, n = p.split(":"); i = num(i); n = int(n); out.append([i, n, dxs.get(i, 0)])
+            else: i, n = p.split(":"); i = num(i); n = float(n); n = int(n) if n == int(n) else n; out.append([i, n, dxs.get(i, 0)])
         return out
     r = {k: sec(d.get(k)) for k in ("entrada", "quieto", "parpadeo", "habla", "salida")}
     r["base"] = [d["base"], 1, dxs[d["base"]] if d["base"] in dxs else 0]
@@ -72,11 +72,13 @@ def rellena(im):
     return im
 # variantes de un mismo dibujo (x_c quieto, x_m/_a bocas, x_p parpadeo): se guarda x_c entero y de las otras solo el pedazo que cambia
 madre = lambda i: i.rsplit("_", 1)[0] + "_c"
-es_var = lambda i: isinstance(i, str) and i.rsplit("_", 1)[-1] in ("m", "a", "p", "pm", "pa") and os.path.exists(f"{SRC}/frames/{madre(i)}.png")
+es_var = lambda i: isinstance(i, str) and len(i.rsplit("_", 1)[-1]) <= 2 and i[-2:] != "_c" and os.path.exists(f"{SRC}/frames/{madre(i)}.png")
 # si hay bocas con los ojos cerrados (_p, _pm, _pa), el gesto puede parpadear mientras habla: ojos = {dibujo: el mismo con los ojos cerrados}
 for g in gestos.values():
-    pares = {i: madre(i)[:-1] + {"c": "p", "m": "pm", "a": "pa"}[i.rsplit("_", 1)[1]] for i in {x[0] for x in g.get("habla", [])} | {g["base"][0]} if isinstance(i, str) and i.rsplit("_", 1)[1] in ("c", "m", "a")}
-    if pares and all(os.path.exists(f"{SRC}/frames/{p}.png") for p in pares.values()): g["ojos"] = pares; usados |= set(pares.values())
+    usa = {x[0] for x in g.get("habla", [])} | {g["base"][0]}
+    if any(not isinstance(i, str) or "_" not in i or i.rsplit("_", 1)[1][0] == "p" for i in usa): continue
+    pares = {i: i.rsplit("_", 1)[0] + "_p" + i.rsplit("_", 1)[1].replace("c", "") for i in usa}
+    if all(os.path.exists(f"{SRC}/frames/{p}.png") for p in pares.values()): g["ojos"] = pares; usados |= set(pares.values())
 usados |= {madre(i) for i in list(usados) if es_var(i)}
 def parche(i, im):
     from PIL import ImageChops
