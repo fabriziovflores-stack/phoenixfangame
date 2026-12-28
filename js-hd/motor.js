@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
 /* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
 function hoja(quien){
-  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=22`; HOJAS[quien]=im; }
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=23`; HOJAS[quien]=im; }
   return HOJAS[quien];
 }
 /* Un gesto (ver gestos.json): entrada (una vez, el texto la espera) -> quieto con parpadeo / habla -> salida.
@@ -207,9 +207,9 @@ $("pantalla").addEventListener("click",avanza);
 addEventListener("keydown",e=>{ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); avanza(); } });
 
 /* ---------- Guion ---------- */
-let CASO=null, pc=0;
+let CASO=null, pc=0, cargando=false;
 function corre(){
-  const p=CASO.guion[pc++]; if(!p){ $("cuadro").classList.remove("ve"); return; }
+  const p=CASO.guion[pc++]; if(!p){ $("cuadro").classList.remove("ve"); musica(null); $("portada").style.display=""; return; }   // terminó: vuelve a la portada
   if(p.musica!==undefined) musica(p.musica,p.seco);
   const golpe=p.sfx?()=>sfx(p.sfx):null, ch=CASO.personajes[p.quien];
   const sigue=()=>dice(p,ch,golpe), a=p.puesto||(puesto||p.lugar==="tribunal"?ch?.puesto:null);
@@ -238,6 +238,7 @@ function precarga(caso,avance){
   let listas=0; const una=()=>avance(++listas,ims.length);
   return Promise.all(ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(una)));
 }
-$("empezar").addEventListener("click",e=>{ e.stopPropagation(); const b=$("empezar"); b.disabled=true;
-  precarga(CASOS_HD.demo,(n,t)=>b.textContent=`Cargando ${Math.round(n*100/t)} %`).then(()=>empieza(CASOS_HD.demo)); });
+for(const b of document.querySelectorAll("#portada button")) b.addEventListener("click",e=>{ e.stopPropagation(); if(cargando) return; cargando=true;
+  const caso=CASOS_HD[b.dataset.caso], dice=b.textContent;
+  precarga(caso,(n,t)=>b.textContent=`Cargando ${Math.round(n*100/t)} %`).then(()=>{ cargando=false; b.textContent=dice; empieza(caso); }); });
 requestAnimationFrame(dibuja);

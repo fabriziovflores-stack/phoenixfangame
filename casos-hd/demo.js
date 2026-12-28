@@ -1,7 +1,7 @@
 /* Demo: muestra todos los gestos de cada personaje. Los casos de verdad los escribe el dueño. */
 CASOS_HD.demo={
   titulo:"Demo",
-  personajes:{ mentor:{nombre:"Mentor", hoja:"mentor", puesto:"ayudante", gesto:"normal"},
+  personajes:{ mentor:{nombre:"Magnum", hoja:"mentor", puesto:"ayudante", gesto:"normal"},
     justo:{nombre:"Justo", hoja:"justo", puesto:"defensa", gesto:"normal"},
     rask:{nombre:"Raskolnikov", hoja:"raskolnikov", puesto:"fiscalia", gesto:"reposo"},
     juez:{nombre:"Juez", hoja:"juez", puesto:"juez", gesto:"reposo"},
