@@ -170,9 +170,18 @@ function retoma(g){
   if(g.puesto) enPuesto(g.puesto); else if(g.fondo) enFondo(g.fondo); if(g.apagado) $("fondo").classList.add("apagado");
   if(g.actor) poneQuieto(...g.actor); if(g.musica) musica(g.musica);
 }
+function llenaVida(){ try{ const k=claveDe(CASO), g=JSON.parse(localStorage.getItem(k)); if(g) localStorage.setItem(k,JSON.stringify({...g,vida:5})); }catch(_){} }      // tras perder, «Continuar» vuelve al comienzo del testimonio con la vida llena
+/* Puntos de control: punto:"Testimonio 2" en una línea del tribunal = botón en la portada que empieza ahí, con todo lo que ya había entrado al expediente */
+function salta(punto){
+  const G=CASO.guion, n=G.findIndex(p=>p.punto===punto), entra=x=>{ if(Array.isArray(x)) x.forEach(entra); else if(x&&typeof x==="object"){ for(const id of [].concat(x.prueba||[])) if(!tengo.includes(id)) tengo.push(id); if(x.historial) conHistorial=true; Object.values(x).forEach(entra); } };
+  G.slice(0,n).forEach(entra); pc=n; enPuesto(CASO.personajes[G[n].quien].puesto); musica("juicio");
+}
 function pintaPortada(){
+  for(const f of document.querySelectorAll("#portada .puntos")) f.remove();
+  for(const b of document.querySelectorAll("#portada .casos button:not([data-sigue])")){ const L=CASOS_HD[b.dataset.caso].guion.filter(p=>p.punto); if(!L.length) continue;
+    const f=document.createElement("div"); f.className="casos puntos"; for(const p of L){ const c=document.createElement("button"); c.dataset.caso=b.dataset.caso; c.dataset.punto=c.textContent=p.punto; f.append(c); } b.parentNode.after(f); }
   for(const b of document.querySelectorAll("#portada button[data-sigue]")) b.remove();
-  for(const b of document.querySelectorAll("#portada .casos button")) if(leeGuardado(CASOS_HD[b.dataset.caso])){ const c=document.createElement("button"); c.dataset.caso=b.dataset.caso; c.dataset.sigue=1; c.textContent="Continuar"; b.after(c); }
+  for(const b of document.querySelectorAll("#portada .casos:not(.puntos) button")) if(leeGuardado(CASOS_HD[b.dataset.caso])){ const c=document.createElement("button"); c.dataset.caso=b.dataset.caso; c.dataset.sigue=1; c.textContent="Continuar"; b.after(c); }
 }
 function limpiaJuicio(){
   senal=null; primerPlano({}); $("senal").classList.remove("ve"); $("etiqueta").classList.remove("ve"); $("cuadro").classList.remove("quieto");

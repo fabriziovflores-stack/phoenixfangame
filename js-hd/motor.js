@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
    Al empezar el caso se bajan todas; de a poco, y sin frenar el juego, se abren las de los gestos que vienen (prepara) y se cierran las más viejas.
    Un paso del guion no empieza hasta que su dibujo está abierto: así la escena, la persona y el texto cambian a tiempo. */
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=52`;
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=53`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
   return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return document.createElement("canvas"); });
@@ -285,7 +285,7 @@ function subeBarra(){ document.querySelector("#riel .atajos").animate([{transfor
 function preparaCuadro(nombre,clase){
   $("nombre").textContent=nombre||""; $("nombre").style.visibility=nombre?"":"hidden";
   $("texto").textContent=""; $("texto").className=clase; $("sigue").classList.remove("ve"); $("atras").classList.remove("ve"); $("sigue").classList.toggle("medio",!!examen);
-  $("b-presionar").hidden=!examen; $("b-historial").hidden=!conHistorial; $("b-expediente").hidden=!inventario().length; $("t-expediente").textContent=examen||pedido?"Presentar":"Expediente";
+  $("b-presionar").hidden=!examen?.presiona; $("b-historial").hidden=!conHistorial; $("b-expediente").hidden=!inventario().length; $("t-expediente").textContent=examen||pedido?"Presentar":"Expediente";
 }
 function escribe(nombre,texto,fem,fin,clase="",{vel=VEL.normal,oculto}={}){   // clase: "declaracion" (verde) o "titulo" (naranja, al centro)
   const pensar=texto.startsWith("(")||clase==="titulo"; preparaCuadro(clase==="titulo"?"":nombre,clase||(pensar?"pensamiento":"")); cuadroVe(true);
@@ -433,7 +433,7 @@ function paso(p,fin){
   for(const id of [].concat(p.prueba||[])) if(!tengo.includes(id)) tengo.push(id);
   if(p.historial) conHistorial=true;
   for(const b of ["historial","expediente"]) $("b-"+b).classList.toggle("pulsa",p.pulsa===b);   // pulsa:"historial"|"expediente" = ese botón parpadea
-  if(p.dano){ vida=Math.max(0,vida-1); sfx("dano1"); destello("#e0261c",14); temblor(2,450); enContra=danada=true; quitaVida=false; muestraVida(); if(!vida) fin=()=>enFila(CASO.derrota||DERROTA,portada); }
+  if(p.dano){ vida=Math.max(0,vida-1); sfx("dano1"); destello("#e0261c",14); temblor(2,450); enContra=danada=true; quitaVida=false; muestraVida(); if(!vida) fin=()=>enFila(CASO.derrota||DERROTA,()=>{ llenaVida(); portada(); }); }
   const trasGolpe=p.sfx==="deskslam"&&typeof p.musica==="string"&&p.musica!==musNombre;      // la canción espera el golpe en la mesa
   if(p.musica!==undefined&&!trasGolpe) musica(p.musica,p.seco);
   if(p.veredicto){ veredicto(p,fin); return; }
@@ -483,7 +483,7 @@ function testimonio(t){
     const D=visibles(), d=D[i]; prepara([dec(d),...(d.presionar||[]).slice(0,2),dec(D[i+1]||D[0]),{quien:"justo",gesto:"protesto"},...(d.contraLineas||[]).slice(0,2)]);
     const va=()=>{
       examen={i,ir,
-        presiona(){ deja(); const nueva=d.presionar.map(l=>l.revela).find(r=>r&&!abiertas.has(r)); if(nueva) abiertas.add(nueva);
+        presiona:!d.presionar?null:()=>{ deja(); const nueva=d.presionar.map(l=>l.revela).find(r=>r&&!abiertas.has(r)); if(nueva) abiertas.add(nueva);
           enFila(grita("un-momento",d.presionar),d.termina?corre:()=>{ const V=visibles(); ir(nueva?V.findIndex(x=>x.oculta===nueva):(V.indexOf(d)+1)%V.length,true); }); },
         presenta(id){ deja();
           if(![].concat(d.contra||[]).includes(id)){ enFila(grita("protesto",d.error||t.error||ERROR,{enPose:true,espera:24*TICK}),()=>ir(i,true)); return; }
@@ -506,7 +506,7 @@ function testimonio(t){
   });
 }
 function retrocede(){ if(!barrido&&!ocupado&&!exp&&examen?.i>0){ menu("hoja"); examen.ir(examen.i-1); } }
-function presiona(){ if(!barrido&&!ocupado&&!exp) examen?.presiona(); }
+function presiona(){ if(!barrido&&!ocupado&&!exp) examen?.presiona?.(); }
 const gestoDe=(p,ch)=>p.gesto||(actor.quien===ch.hoja?actor.gesto:ch.gesto)||"normal";
 /* Quien aparece por primera vez en un lugar entra con un fundido y después habla (sistema del dueño, igual que en la versión DS).
    Si la cámara cambió de puesto es corte directo, sin fundido. */
@@ -524,7 +524,7 @@ function dice(p,ch,golpe,fin){
     if(nuevo){ lienzo.animate([{opacity:0},{opacity:1}],{duration:ENTRADA_MS}); luego(ENTRADA_MS+TRAS_APARECER,entra); } else entra();
   } else { golpe?.(); escribe(p.nombre||"",p.texto,false,fin,p.clase,{vel:velocidadDe(p),oculto:true}); }   // voz de alguien que no está a la vista: quien está en pantalla solo escucha
 }
-function empieza(caso,g){ audio(); CASO=caso; pc=0; fondo=null; puesto=null; vistos.clear(); borraActor(); vida=5; dichos=[]; conHistorial=!caso.sinHistorial; tengo=[...(caso.expediente||[])]; $("portada").style.display="none"; if(g) retoma(g); corre(); }
+function empieza(caso,g,punto){ audio(); CASO=caso; pc=0; fondo=null; puesto=null; vistos.clear(); borraActor(); vida=5; dichos=[]; conHistorial=!caso.sinHistorial; tengo=[...(caso.expediente||[])]; $("portada").style.display="none"; if(g) retoma(g); else if(punto) salta(punto); corre(); }
 /* Precarga: todas las hojas de los personajes del caso se bajan antes de empezar, para que nada aparezca tarde */
 function precarga(caso,avance){
   const ims=[], lams=[...new Set(Object.values(caso.personajes).map(ch=>ch.hoja))].filter(q=>PERSONAJES_HD[q]).flatMap(q=>Array.from({length:PERSONAJES_HD[q].partes},(_,n)=>`${q}/${n}`));
@@ -536,7 +536,7 @@ function precarga(caso,avance){
   return Promise.all([...lams.map(k=>archivo(k).then(una)),...ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(una))]);
 }
 $("portada").addEventListener("click",e=>{ e.stopPropagation(); const b=e.target.closest("button"); if(!b||cargando) return; cargando=true; audio(); menu("ok");
-  const caso=CASOS_HD[b.dataset.caso], dice=b.textContent, g=b.dataset.sigue?leeGuardado(caso):null;
-  precarga(caso,(n,t)=>b.textContent=`Cargando ${Math.round(n*100/t)} %`).then(()=>{ cargando=false; b.textContent=dice; empieza(caso,g); }); });
+  const caso=CASOS_HD[b.dataset.caso], dice=b.textContent, g=b.dataset.sigue?leeGuardado(caso):null, punto=b.dataset.punto;
+  precarga(caso,(n,t)=>b.textContent=`Cargando ${Math.round(n*100/t)} %`).then(()=>{ cargando=false; b.textContent=dice; empieza(caso,g,punto); }); });
 requestAnimationFrame(dibuja);
 pintaPortada();

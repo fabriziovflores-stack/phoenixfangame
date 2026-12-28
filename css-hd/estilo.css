@@ -75,9 +75,10 @@ body{display:grid;place-items:center;font-family:"Noto Serif",Georgia,serif;font
 @keyframes pierde{0%,28%,56%{opacity:1}14%,42%,70%{opacity:0}}
 #burbuja{position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;width:77%;display:none;pointer-events:none}
 #destello{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-#portada{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.7cqw;
+#portada{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;
   background:radial-gradient(#2b3566,#0d1022);color:var(--tinta)}
 .casos{display:flex;gap:1.2cqw}
+#portada button[data-punto]{font-size:1.5cqw;padding:.6cqw 1.6cqw;background:#2c6a30}
 #portada button[data-sigue]{background:#2c6a30;font-size:2cqw;padding:1cqw 2cqw}
 #portada h1{margin:0;font-size:8cqw;font-weight:800;letter-spacing:.1em}
 #portada button{font:inherit;font-size:2.6cqw;font-weight:800;padding:1cqw 4cqw;border-radius:1cqw;border:.2cqw solid var(--borde);
