@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
 /* ---------- Personajes: una hoja por personaje (herramientas/personaje_hd.py) ---------- */
 const HOJAS={};
 function hoja(quien){
-  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=23`; HOJAS[quien]=im; }
+  if(!HOJAS[quien]){ const im=new Image(); im.src=`assets-hd/personajes/${quien}/hoja.webp?v=24`; HOJAS[quien]=im; }
   return HOJAS[quien];
 }
 /* Un gesto (ver gestos.json): entrada (una vez, el texto la espera) -> quieto con parpadeo / habla -> salida.
@@ -177,12 +177,13 @@ function pausaTras(t,i){                   // espera después de la letra i
   if(/[,;:]/.test(c)&&sig===" ") return PAUSA_COMA;
   return LETRA;
 }
-function preparaCuadro(nombre,pensar){
+function preparaCuadro(nombre,clase){
   $("nombre").textContent=nombre||""; $("nombre").style.visibility=nombre?"visible":"hidden";
-  $("texto").textContent=""; $("texto").classList.toggle("pensamiento",pensar); $("sigue").classList.remove("ve");
+  $("texto").textContent=""; $("texto").className=clase; $("sigue").classList.toggle("ve",!!examen); $("atras").classList.toggle("ve",examen?.i>0);
+  $("b-presionar").hidden=!examen; $("b-seguir").hidden=!!examen;
 }
-function escribe(nombre,texto,fem,fin){
-  const pensar=texto.startsWith("("); preparaCuadro(nombre,pensar); $("cuadro").classList.add("ve");
+function escribe(nombre,texto,fem,fin,clase=""){   // clase: "declaracion" (verde) o "titulo" (naranja, al centro)
+  const pensar=texto.startsWith("(")||clase==="titulo"; preparaCuadro(clase==="titulo"?"":nombre,clase||(pensar?"pensamiento":"")); $("cuadro").classList.add("ve");
   tx={texto,i:0,toca:performance.now(),suena:true,fem,habla:!pensar}; alSeguir=fin; habla(!pensar);
 }
 function escribeHasta(ahora){              // lo llama cada cuadro de pantalla: así el ritmo no se atrasa
@@ -204,15 +205,19 @@ function avanza(){
   const f=alSeguir; alSeguir=null; f&&f();
 }
 $("pantalla").addEventListener("click",avanza);
-addEventListener("keydown",e=>{ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); avanza(); } });
+const enPortada=()=>$("portada").style.display!=="none";
+const TECLAS={" ":avanza, Enter:avanza, ArrowRight:avanza, ArrowLeft:()=>retrocede(), q:()=>presiona(), Q:()=>presiona(), Escape:()=>portada()};
+addEventListener("keydown",e=>{ const f=TECLAS[e.key]; if(!f||enPortada()) return; e.preventDefault(); if(!e.repeat) f(); });
+for(const [id,f] of [["atras",()=>retrocede()],["sigue",avanza],["b-seguir",avanza],["b-presionar",()=>presiona()],["b-salir",()=>portada()]]) $(id).addEventListener("click",e=>{ e.stopPropagation(); f(); });
 
 /* ---------- Guion ---------- */
 let CASO=null, pc=0, cargando=false;
-function corre(){
-  const p=CASO.guion[pc++]; if(!p){ $("cuadro").classList.remove("ve"); musica(null); $("portada").style.display=""; return; }   // terminó: vuelve a la portada
+function portada(){ examen=barrido=tx=alSeguir=null; actor.alEntrar=actor.golpe=null; $("barrido").style.display="none"; $("cuadro").classList.remove("ve"); musica(null); $("portada").style.display=""; }
+function corre(){ const p=CASO.guion[pc++]; if(!p) portada(); else if(p.testimonio) testimonio(p); else paso(p,corre); }
+function paso(p,fin){
   if(p.musica!==undefined) musica(p.musica,p.seco);
   const golpe=p.sfx?()=>sfx(p.sfx):null, ch=CASO.personajes[p.quien];
-  const sigue=()=>dice(p,ch,golpe), a=p.puesto||(puesto||p.lugar==="tribunal"?ch?.puesto:null);
+  const sigue=()=>dice(p,ch,golpe,fin), a=p.puesto||(puesto||p.lugar==="tribunal"?ch?.puesto:null);
   if(p.fondo!==undefined){ enFondo(p.fondo); sigue(); }
   else if(a&&p.barrido&&ch){
     const g=buscaGesto(ch.hoja,gestoDe(p,ch),a);
@@ -220,15 +225,28 @@ function corre(){
   }
   else { if(a) enPuesto(a); sigue(); }
 }
+/* Testimonio: {testimonio:"Título", quien, musica, musicaExamen, declaraciones:[{texto, gesto, presionar:[líneas], termina}]}
+   Primero se lee completo; después se recorre con « » y se presiona. "termina" = presionar esa declaración cierra el testimonio. */
+let examen=null;                           // {i, ir, presiona} mientras se recorren las declaraciones
+function enFila(lineas,fin){ let i=0; const s=()=>i<lineas.length?paso(lineas[i++],s):fin(); s(); }
+function testimonio(t){
+  const D=t.declaraciones, dec=d=>({quien:t.quien,puesto:t.puesto,gesto:d.gesto,texto:d.texto,clase:"declaracion"}), titulo=x=>({quien:t.quien,puesto:t.puesto,gesto:D[0].gesto,texto:x,clase:"titulo"});
+  const ir=i=>{ examen={i,ir,presiona:()=>{ const d=D[i]; examen=null; tx=null;
+    enFila([{quien:"justo",gesto:"protesto",barrido:true,sfx:"justo-momento-mix",texto:"¡Un momento!"},...d.presionar],d.termina?corre:()=>ir((i+1)%D.length)); }};
+    tx=null; paso(dec(D[i]),()=>ir((i+1)%D.length)); };
+  enFila([{...titulo(`— ${t.testimonio} —`),musica:t.musica},...D.map(dec),{...titulo("— Contrainterrogatorio —"),musica:t.musicaExamen}],()=>ir(0));
+}
+function retrocede(){ if(!barrido&&examen?.i>0) examen.ir(examen.i-1); }
+function presiona(){ if(!barrido) examen?.presiona(); }
 const gestoDe=(p,ch)=>p.gesto||(actor.quien===ch.hoja?actor.gesto:ch.gesto)||"normal";
-function dice(p,ch,golpe){
+function dice(p,ch,golpe,fin){
   if(ch){
     const gesto=gestoDe(p,ch);
     $("cuadro").classList.remove("ve");    // mientras se mueve no hay cuadro, como en la DS
-    ponGesto(ch.hoja,gesto,()=>escribe(ch.nombre,p.texto,!!ch.fem,corre),golpe);
-  } else { golpe?.(); escribe(p.nombre||"",p.texto,false,corre); }
+    ponGesto(ch.hoja,gesto,()=>escribe(ch.nombre,p.texto,!!ch.fem,fin,p.clase),golpe);
+  } else { golpe?.(); escribe(p.nombre||"",p.texto,false,fin,p.clase); }
 }
-function empieza(caso){ audio(); CASO=caso; pc=0; $("portada").style.display="none"; corre(); }
+function empieza(caso){ audio(); CASO=caso; pc=0; puesto=null; $("portada").style.display="none"; corre(); }
 /* Precarga: todas las hojas de los personajes del caso se bajan antes de empezar, para que nada aparezca tarde */
 function precarga(caso,avance){
   const ims=[...new Set(Object.values(caso.personajes).map(ch=>ch.hoja))].map(hoja);

@@ -1,23 +1,39 @@
 /* ACTA CERO HD — pantalla única 16:9. Todo se mide en cqw (1cqw = 1/100 del ancho). */
-:root{--tinta:#f4f1ea;--caja:rgba(12,14,28,.86);--borde:#c9b98a;--nombre:#2e4c8c;--pensar:#8fd3ff}
+@font-face{font-family:"Noto Serif";font-weight:500;src:url(../assets-hd/fuentes/noto-serif-latin-500-normal.woff2) format("woff2")}
+:root{--tinta:#f4f1ea;--borde:#c9b98a;--nombre:#2e4c8c;--pensar:#8fd3ff}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
-body{display:grid;place-items:center;font-family:"Noto Sans",system-ui,sans-serif}
+body{display:grid;place-items:center;font-family:"Noto Serif",Georgia,serif;font-weight:500}
 #pantalla{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;
   background:#1d2240;user-select:none;cursor:pointer}
 #fondo{position:absolute;inset:0;background:linear-gradient(#3a4a7a,#1b2140);background-size:cover;background-position:center}
 #personaje{position:absolute;inset:0;width:100%;height:100%}
 #mesa{position:absolute;inset:0;background-size:100% 100%;pointer-events:none}
 #barrido{position:absolute;inset:0;width:100%;height:100%;display:none}
-#cuadro{position:absolute;left:4%;right:4%;bottom:3%;height:26%;background:var(--caja);border:.18cqw solid var(--borde);
-  border-radius:1cqw;padding:2.2cqw 3cqw;color:var(--tinta);font-size:2.4cqw;font-weight:600;line-height:1.45;opacity:0}
-#cuadro.ve{opacity:1}
-#nombre{position:absolute;left:2.5cqw;top:-2.6cqw;background:var(--nombre);border:.15cqw solid var(--borde);border-radius:.6cqw;
-  padding:.3cqw 1.8cqw;font-size:2cqw;font-weight:800;letter-spacing:.05em}
+/* Barra de diálogo: ancho completo, tela azul noche, placa verde con filo dorado (los colores del tribunal) */
+#cuadro{position:absolute;left:0;right:0;bottom:0;height:25%;color:var(--tinta);visibility:hidden;border-top:.16cqw solid var(--borde);
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.022) 0 .11cqw,transparent .11cqw .22cqw),repeating-linear-gradient(-45deg,rgba(0,0,0,.2) 0 .11cqw,transparent .11cqw .22cqw),rgba(17,24,46,.97)}
+#cuadro.ve{visibility:visible}
+#nombre{position:absolute;left:8.5cqw;top:-1.5cqw;min-width:15.5cqw;height:2.9cqw;padding:0 2.4cqw;display:grid;place-items:center;
+  font-size:2.05cqw;line-height:1;isolation:isolate}
+#nombre::before,#nombre::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--borde);
+  clip-path:polygon(0 0,100% 0,calc(100% - 1cqw) 50%,100% 100%,0 100%,1cqw 50%)}      /* cinta con las puntas hacia adentro */
+#nombre::after{inset:.16cqw .3cqw;background:linear-gradient(#3b7a3a,#1f4f24)}
+#texto{position:absolute;left:16cqw;right:14cqw;top:2.2cqw;font-size:2.6cqw;line-height:1.32;font-weight:500}
 #texto.pensamiento{color:var(--pensar)}
-#sigue{position:absolute;right:2cqw;bottom:1.4cqw;font-size:2cqw;color:var(--borde);opacity:0}
-#sigue.ve{opacity:1;animation:rebota .5s infinite alternate}
-@keyframes rebota{to{transform:translateY(-.5cqw)}}
+#texto.declaracion{color:#5fe36a}
+#texto.titulo{color:#ffb347;text-align:center;top:4.4cqw}
+.flecha{position:absolute;top:50%;width:4cqw;height:4.4cqw;margin-top:-2.6cqw;padding:0;border:0;background:none;cursor:pointer;visibility:hidden}
+.flecha svg{display:block;width:100%;height:100%;fill:none;stroke:#f3c552;stroke-width:5;filter:drop-shadow(0 .15cqw 0 #6b4a10)}
+#cuadro.ve .flecha.ve{visibility:visible}
+#sigue{right:6cqw} #atras{left:6cqw}
+#sigue.ve{animation:adelante .5s infinite alternate} #atras.ve{animation:atras .5s infinite alternate}
+@keyframes adelante{to{transform:translateX(.45cqw)}} @keyframes atras{to{transform:translateX(-.45cqw)}}
+#atajos{position:absolute;right:0;bottom:0;height:2.5cqw;display:flex;align-items:center;gap:2.6cqw;padding:0 2.4cqw 0 3.6cqw;
+  background:#f3eddc;clip-path:polygon(1.8cqw 0,100% 0,100% 100%,0 100%)}
+#atajos button{display:flex;align-items:center;gap:.7cqw;border:0;padding:0;background:none;font:inherit;font-size:1.45cqw;line-height:1;color:#33291a;cursor:pointer}
+#atajos button[hidden]{display:none}
+#atajos kbd{font:700 1.05cqw/1 system-ui,sans-serif;color:#fff;background:#2c6a30;border-radius:.3cqw;padding:.35cqw .6cqw}
 #portada{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;
   background:radial-gradient(#2b3566,#0d1022);color:var(--tinta)}
 #portada h1{margin:0;font-size:8cqw;font-weight:800;letter-spacing:.1em}
