@@ -1,0 +1,122 @@
+{
+  "ancho": 896,
+  "alto": 1024,
+  "anclaje": [
+    466,
+    1006
+  ],
+  "dialogo": [
+    {
+      "pose": "Neutral",
+      "tira": "01_Neutral.png",
+      "capas": "Capas/01_Neutral/",
+      "parpadeo": true,
+      "reposo": 0
+    },
+    {
+      "pose": "Pensativa",
+      "tira": "02_Pensativa.png",
+      "capas": "Capas/02_Pensativa/",
+      "parpadeo": true,
+      "reposo": 0
+    },
+    {
+      "pose": "Entusiasmada",
+      "tira": "03_Entusiasmada.png",
+      "capas": "Capas/03_Entusiasmada/",
+      "parpadeo": false,
+      "reposo": 2
+    },
+    {
+      "pose": "Burlona",
+      "tira": "04_Burlona.png",
+      "capas": "Capas/04_Burlona/",
+      "parpadeo": true,
+      "reposo": 0
+    },
+    {
+      "pose": "Sorprendida",
+      "tira": "05_Sorprendida.png",
+      "capas": "Capas/05_Sorprendida/",
+      "parpadeo": true,
+      "reposo": 2
+    },
+    {
+      "pose": "Enfadada",
+      "tira": "06_Enfadada.png",
+      "capas": "Capas/06_Enfadada/",
+      "parpadeo": true,
+      "reposo": 2
+    },
+    {
+      "pose": "Decepcionada",
+      "tira": "07_Decepcionada.png",
+      "capas": "Capas/07_Decepcionada/",
+      "parpadeo": false,
+      "reposo": 0
+    },
+    {
+      "pose": "Inspirada",
+      "tira": "08_Inspirada.png",
+      "capas": "Capas/08_Inspirada/",
+      "parpadeo": true,
+      "reposo": 2
+    },
+    {
+      "pose": "Orgullosa",
+      "tira": "09_Orgullosa.png",
+      "capas": "Capas/09_Orgullosa/",
+      "parpadeo": false,
+      "reposo": 0
+    },
+    {
+      "pose": "Dibujando",
+      "tira": "10_Dibujando.png",
+      "capas": "Capas/10_Dibujando/",
+      "parpadeo": true,
+      "reposo": 0
+    },
+    {
+      "pose": "Señalando",
+      "tira": "11_Senalando.png",
+      "capas": "Capas/11_Senalando/",
+      "parpadeo": true,
+      "reposo": 2
+    },
+    {
+      "pose": "Susurrando",
+      "tira": "12_Susurrando.png",
+      "capas": "Capas/12_Susurrando/",
+      "parpadeo": true,
+      "reposo": 2
+    }
+  ],
+  "gestos": [
+    {
+      "tira": "Gestos/Sobresalto.png",
+      "cuadros": [
+        0,
+        1,
+        2
+      ],
+      "ms": [
+        90,
+        145,
+        360
+      ]
+    },
+    {
+      "tira": "Gestos/Disculpa.png",
+      "cuadros": [
+        0,
+        1,
+        0
+      ],
+      "ms": [
+        240,
+        540,
+        200
+      ]
+    }
+  ]
+}

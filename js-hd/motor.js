@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
    Al empezar el caso se bajan todas; de a poco, y sin frenar el juego, se abren las de los gestos que vienen (prepara) y se cierran las más viejas.
    Un paso del guion no empieza hasta que su dibujo está abierto: así la escena, la persona y el texto cambian a tiempo. */
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=60`;
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=61`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
   return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return document.createElement("canvas"); });
@@ -536,7 +536,10 @@ function precarga(caso,avance){
   let listas=0; const una=()=>avance(++listas,ims.length+lams.length);
   return Promise.all([...lams.map(k=>archivo(k).then(una)),...ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(una))]);
 }
-$("portada").addEventListener("click",e=>{ e.stopPropagation(); const b=e.target.closest("button"); if(!b||cargando) return; cargando=true; audio(); menu("ok");
+/* Visor de un personaje que todavía no está en el juego (data-visor en la portada): su propia página, encima de todo */
+function visor(ruta){ menu("ok"); $("visor").classList.toggle("ve",!!ruta); $("visor").querySelector("iframe").src=ruta||"about:blank"; }
+$("b-visor").addEventListener("click",e=>{ e.stopPropagation(); visor(null); });
+$("portada").addEventListener("click",e=>{ e.stopPropagation(); const b=e.target.closest("button"); if(!b||cargando) return; if(b.dataset.visor){ visor(b.dataset.visor); return; } cargando=true; audio(); menu("ok");
   const caso=CASOS_HD[b.dataset.caso], dice=b.textContent, g=b.dataset.sigue?leeGuardado(caso):null, punto=b.dataset.punto;
   precarga(caso,(n,t)=>b.textContent=`Cargando ${Math.round(n*100/t)} %`).then(()=>{ cargando=false; b.textContent=dice; empieza(caso,g,punto); }); });
 requestAnimationFrame(dibuja);

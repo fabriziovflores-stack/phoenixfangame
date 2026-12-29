@@ -131,3 +131,7 @@ body{display:grid;place-items:center;font-family:"Noto Serif",Georgia,serif;font
 #veredicto.bueno div{-webkit-text-stroke-color:#1c5a2a}
 #veredicto i{width:.35em} #veredicto span{display:inline-block}
 #veredicto b{position:absolute;top:0;width:1.1cqw;height:.7cqw}
+#visor{position:fixed;inset:0;z-index:99;background:#efe6d5;display:none}
+#visor.ve{display:block}
+#visor iframe{width:100%;height:100%;border:0;display:block}
+#b-visor{position:absolute;right:14px;bottom:14px;padding:12px 20px;font:700 16px system-ui;color:#fff3da;background:#492d28;border:1px solid #dbbb76;border-radius:6px;cursor:pointer}

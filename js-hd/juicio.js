@@ -178,10 +178,10 @@ function salta(punto){
 }
 function pintaPortada(){
   for(const f of document.querySelectorAll("#portada .puntos")) f.remove();
-  for(const b of document.querySelectorAll("#portada .casos button:not([data-sigue])")){ const L=CASOS_HD[b.dataset.caso].guion.filter(p=>p.punto); if(!L.length) continue;
+  for(const b of document.querySelectorAll("#portada .casos button[data-caso]:not([data-sigue])")){ const L=CASOS_HD[b.dataset.caso].guion.filter(p=>p.punto); if(!L.length) continue;
     const f=document.createElement("div"); f.className="casos puntos"; for(const p of L){ const c=document.createElement("button"); c.dataset.caso=b.dataset.caso; c.dataset.punto=c.textContent=p.punto; f.append(c); } b.parentNode.after(f); }
   for(const b of document.querySelectorAll("#portada button[data-sigue]")) b.remove();
-  for(const b of document.querySelectorAll("#portada .casos:not(.puntos) button")) if(leeGuardado(CASOS_HD[b.dataset.caso])){ const c=document.createElement("button"); c.dataset.caso=b.dataset.caso; c.dataset.sigue=1; c.textContent="Continuar"; b.after(c); }
+  for(const b of document.querySelectorAll("#portada .casos:not(.puntos) button[data-caso]")) if(leeGuardado(CASOS_HD[b.dataset.caso])){ const c=document.createElement("button"); c.dataset.caso=b.dataset.caso; c.dataset.sigue=1; c.textContent="Continuar"; b.after(c); }
 }
 function limpiaJuicio(){
   senal=null; primerPlano({}); $("senal").classList.remove("ve"); $("etiqueta").classList.remove("ve"); $("cuadro").classList.remove("quieto");
