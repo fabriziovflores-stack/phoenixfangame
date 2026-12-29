@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
    Al empezar el caso se bajan todas; de a poco, y sin frenar el juego, se abren las de los gestos que vienen (prepara) y se cierran las más viejas.
    Un paso del guion no empieza hasta que su dibujo está abierto: así la escena, la persona y el texto cambian a tiempo. */
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=67`;
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=68`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
   return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return document.createElement("canvas"); });
@@ -371,7 +371,7 @@ function luego(ms,f){ const t=turno; setTimeout(()=>{ if(t===turno) f(); },ms); 
 const VOZ={justo:{protesto:"justo-protesto-mix","un-momento":"justo-momento-mix","toma-ya":"justo-tomaya-mix"}, raskolnikov:{protesto:"raskolnikov-protesto-mix","un-momento":"raskolnikov-momento-mix"}};      // por hoja; sin voz propia suena «objecion»
 /* Tema propio al protestar (pedido del dueño, Raskolnikov): su «¡Protesto!» deja todo en silencio, la cámara llega a él ya apuntando, un instante mudo, entra su tema de golpe y recién después habla.
    Sale solo en cualquier caso; con musica:"otra" en la línea manda la línea. TEMA_MS = [silencio desde que llega la cámara, música sola antes de hablar] */
-const TEMA={raskolnikov:"raskolnikov-tema"}, TEMA_MS=[450,1300];
+const TEMA={raskolnikov:"raskolnikov-contraataque"}, TEMA_MS=[450,1300];
 const temaDe=p=>p.burbuja==="protesto"&&typeof p.musica!=="string"?TEMA[CASO.personajes[p.quien]?.hoja]:null;
 function burbuja(cual,quien,fin){
   ocupado=true; cuadroVe(false); $("burbuja").src=`assets-hd/burbujas/${cual}.webp`; $("burbuja").style.display="block";
