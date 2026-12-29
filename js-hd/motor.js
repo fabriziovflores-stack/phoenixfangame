@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
    Al empezar el caso se bajan todas; de a poco, y sin frenar el juego, se abren las de los gestos que vienen (prepara) y se cierran las más viejas.
    Un paso del guion no empieza hasta que su dibujo está abierto: así la escena, la persona y el texto cambian a tiempo. */
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=63`;
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=64`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
   return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return document.createElement("canvas"); });
@@ -227,12 +227,12 @@ const MUS=[new Audio(),new Audio()]; let musAct=0, musNombre=null;
 MUS.forEach(m=>{ m.loop=true; m.volume=0; });
 function fundido(el,hasta,ms,fin){ const de=el.volume,t0=performance.now();
   const f=()=>{ const k=Math.min(1,(performance.now()-t0)/ms); el.volume=de+(hasta-de)*k; k<1?requestAnimationFrame(f):fin&&fin(); }; f(); }
-function musica(nombre,seco=false){
+function musica(nombre,seco=false,degolpe=false){      // degolpe = entra al volumen completo, sin fundido
   if(nombre===musNombre) return; musNombre=nombre;
   const vieja=MUS[musAct]; if(seco){ vieja.pause(); vieja.volume=0; } else fundido(vieja,0,600,()=>vieja.pause());
   if(!nombre) return;
-  musAct=1-musAct; const nueva=MUS[musAct]; nueva.src=`assets/musica/${nombre}.mp3`; nueva.currentTime=0; nueva.volume=0;
-  nueva.play().catch(()=>{}); fundido(nueva,.7,400);
+  musAct=1-musAct; const nueva=MUS[musAct]; nueva.src=`assets/musica/${nombre}.mp3`; nueva.currentTime=0; nueva.volume=degolpe?.7:0;
+  nueva.play().catch(()=>{}); if(!degolpe) fundido(nueva,.7,400);
 }
 
 /* ---------- Diálogo ---------- */
@@ -368,10 +368,14 @@ function presenta(){ if(!exp||!(examen||pedido)) return; const id=tengo[exp.sel]
    destello que se apaga en 4 cuadros, otro igual a los 11, tiembla del 10 al 31, se va a los 60 */
 let ocupado=false, turno=0;
 function luego(ms,f){ const t=turno; setTimeout(()=>{ if(t===turno) f(); },ms); }
-const VOZ={protesto:"justo-protesto-mix","un-momento":"justo-momento-mix","toma-ya":"justo-tomaya-mix"};
+const VOZ={justo:{protesto:"justo-protesto-mix","un-momento":"justo-momento-mix","toma-ya":"justo-tomaya-mix"}, raskolnikov:{protesto:"raskolnikov-protesto-mix"}};      // por hoja; sin voz propia suena «objecion»
+/* Tema propio al protestar (pedido del dueño, Raskolnikov): su «¡Protesto!» deja todo en silencio, la cámara llega a él ya apuntando, un instante mudo, entra su tema de golpe y recién después habla.
+   Sale solo en cualquier caso; con musica:"otra" en la línea manda la línea. TEMA_MS = [silencio desde que llega la cámara, música sola antes de hablar] */
+const TEMA={raskolnikov:"raskolnikov"}, TEMA_MS=[450,1300];
+const temaDe=p=>p.burbuja==="protesto"&&typeof p.musica!=="string"?TEMA[CASO.personajes[p.quien]?.hoja]:null;
 function burbuja(cual,quien,fin){
   ocupado=true; cuadroVe(false); $("burbuja").src=`assets-hd/burbujas/${cual}.webp`; $("burbuja").style.display="block";
-  sfx(quien==="justo"?VOZ[cual]:"objecion");
+  sfx(VOZ[CASO.personajes[quien]?.hoja]?.[cual]||"objecion");
   const c=n=>n/60, azar=()=>`translate(${(Math.random()*3-1.5).toFixed(2)}%,${(Math.random()*5-2.5).toFixed(2)}%)`;
   $("destello").animate([[0,1],[4,0],[10.99,0],[11,1],[15,0],[60,0]].map(([n,o])=>({offset:c(n),opacity:o})),{duration:60*TICK});
   const pasos=[{offset:0,transform:"none"}]; for(let n=10;n<31;n+=3) pasos.push({offset:c(n),transform:azar()}); pasos.push({offset:c(31),transform:"none"},{offset:1,transform:"none"});
@@ -429,6 +433,9 @@ function paso(p,fin){
   if(p.reacciones){ reacciones(p,fin); return; }
   if(p.texto&&!p.clase){ const t=parteFrase(p.texto); if(t){ const {quien,gesto,puesto:u,muestra,velocidad,primerPlano}=p; enFila([{...p,texto:t[0]},{quien,gesto,puesto:u,muestra,velocidad,primerPlano,texto:t[1]}],fin); return; } }
   if(danada){ danada=false; quitaVida=true; }
+  const tema=temaDe(p);
+  if(tema){ const {burbuja:b,musica:_,...q}=p; musica(null,true); callaBulla(); const lista=new Audio(`assets/musica/${tema}.mp3`); lista.preload="auto";
+    burbuja(b,p.quien,()=>paso({barrido:true,enPose:true,...q,tema,espera:TEMA_MS[0]+TEMA_MS[1]},fin)); return; }
   if(p.burbuja){ const {burbuja:b,...q}=p; if(q.musica===null){ musica(null,true); delete q.musica; } burbuja(b,p.quien,()=>paso({barrido:true,...q},fin)); return; }
   for(const id of [].concat(p.prueba||[])) if(!tengo.includes(id)) tengo.push(id);
   if(p.historial) conHistorial=true;
@@ -520,7 +527,7 @@ function dice(p,ch,golpe,fin){
     if(p.enPose||nuevo) poneQuieto(ch.hoja,gesto);    // llega ya en la pose, sin hacer el movimiento
     const di=()=>escribe(ch.nombre,p.texto,!!ch.fem,fin,p.clase,{vel:velocidadDe(p,gesto)});
     const habla=()=>{ const falta=corteHasta-performance.now(); ocupado=falta>0; if(ocupado) luego(Math.min(falta,40),habla); else di(); };   // tras un cambio de puesto, primero se ve la escena y después el texto
-    const entra=()=>ponGesto(ch.hoja,gesto,p.espera?()=>luego(p.espera,habla):habla,golpe);
+    const entra=()=>ponGesto(ch.hoja,gesto,p.espera?()=>{ ocupado=true; if(p.tema) luego(TEMA_MS[0],()=>musica(p.tema,true,true)); luego(p.espera,habla); }:habla,golpe);
     if(nuevo){ lienzo.animate([{opacity:0},{opacity:1}],{duration:ENTRADA_MS}); luego(ENTRADA_MS+TRAS_APARECER,entra); } else entra();
   } else { golpe?.(); escribe(p.nombre||"",p.texto,false,fin,p.clase,{vel:velocidadDe(p),oculto:true}); }   // voz de alguien que no está a la vista: quien está en pantalla solo escucha
 }
@@ -530,9 +537,10 @@ function precarga(caso,avance){
   const ims=[], lams=[...new Set(Object.values(caso.personajes).map(ch=>ch.hoja))].filter(q=>PERSONAJES_HD[q]).flatMap(q=>Array.from({length:PERSONAJES_HD[q].partes},(_,n)=>`${q}/${n}`));
   const fondos=caso.guion.map(p=>p.fondo||p.escena?.fondo).filter(Boolean);
   if(caso.guion.some(p=>p.lugar==="tribunal")) for(const [n,q] of Object.entries(PUESTOS)) fondos.push(TRIB+n+".webp",...(q.mesa?[`${TRIB}mesa-${n}.webp`]:[]),TRIB+"panorama.webp",TRIB+"barrido.webp");
-  fondos.push(...caso.guion.flatMap(p=>[p.senalar?.img,p.muestra]).filter(Boolean),...Object.values(caso.pruebas||{}).map(p=>p.img),...Object.keys(VOZ).map(b=>`assets-hd/burbujas/${b}.webp`));
+  fondos.push(...caso.guion.flatMap(p=>[p.senalar?.img,p.muestra]).filter(Boolean),...Object.values(caso.pruebas||{}).map(p=>p.img),...Object.keys(VOZ.justo).map(b=>`assets-hd/burbujas/${b}.webp`));
   for(const f of new Set(fondos))ims.push(img(f));
   for(const m of JSON.stringify(caso).matchAll(/"sfx":"(\w+)"|\[x=(\w+)\]/g)){ const n=m[1]||m[2]; carga(`assets/sonidos/${n}${n==="objecion"||n==="testimonio"?".wav":".mp3"}`); }   // sus sonidos, para que el golpe no llegue tarde
+  for(const h of new Set(Object.values(caso.personajes).map(c=>c.hoja))){ for(const v of Object.values(VOZ[h]||{})) carga(`assets/sonidos/${v}.mp3`); if(TEMA[h]){ const a=new Audio(`assets/musica/${TEMA[h]}.mp3`); a.preload="auto"; } }
   let listas=0; const una=()=>avance(++listas,ims.length+lams.length);
   return Promise.all([...lams.map(k=>archivo(k).then(una)),...ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(una))]);
 }

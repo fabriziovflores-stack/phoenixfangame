@@ -174,7 +174,7 @@ function llenaVida(){ try{ const k=claveDe(CASO), g=JSON.parse(localStorage.getI
 /* Puntos de control: punto:"Testimonio 2" en una línea del tribunal = botón en la portada que empieza ahí, con todo lo que ya había entrado al expediente */
 function salta(punto){
   const G=CASO.guion, n=G.findIndex(p=>p.punto===punto), entra=x=>{ if(Array.isArray(x)) x.forEach(entra); else if(x&&typeof x==="object"){ for(const id of [].concat(x.prueba||[])) if(!tengo.includes(id)) tengo.push(id); if(x.historial) conHistorial=true; Object.values(x).forEach(entra); } };
-  G.slice(0,n).forEach(entra); pc=n; enPuesto(CASO.personajes[G[n].quien].puesto); musica(G.slice(0,n).filter(p=>p.musica!==undefined).pop()?.musica??null);
+  G.slice(0,n).forEach(entra); pc=n; enPuesto(CASO.personajes[G[n].quien].puesto); const m=G.slice(0,n).filter(p=>p.musica!==undefined||temaDe(p)).pop(); musica(m?temaDe(m)||m.musica:null);
 }
 function pintaPortada(){
   for(const f of document.querySelectorAll("#portada .puntos")) f.remove();
