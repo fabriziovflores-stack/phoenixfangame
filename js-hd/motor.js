@@ -534,7 +534,7 @@ function dice(p,ch,golpe,fin){
     const habla=()=>{ const falta=corteHasta-performance.now(); ocupado=falta>0; if(ocupado) luego(Math.min(falta,40),habla); else di(); };   // tras un cambio de puesto, primero se ve la escena y después el texto
     const entra=()=>ponGesto(ch.hoja,gesto,p.espera?()=>{ ocupado=true; if(p.tema) luego(TEMA_MS[0],()=>musica(p.tema,true,true)); luego(p.espera,habla); }:habla,golpe);
     if(nuevo){ lienzo.animate([{opacity:0},{opacity:1}],{duration:ENTRADA_MS}); luego(ENTRADA_MS+TRAS_APARECER,entra); } else entra();
-  } else { golpe?.(); escribe(p.nombre||"",p.texto,false,fin,p.clase,{vel:velocidadDe(p),oculto:true}); }   // voz de alguien que no está a la vista: quien está en pantalla solo escucha
+  } else { golpe?.(); escribe(p.nombre||"",p.texto,!!p.fem,fin,p.clase,{vel:velocidadDe(p),oculto:true}); }   // voz de alguien que no está a la vista: quien está en pantalla solo escucha
 }
 function empieza(caso,g,punto){ audio(); CASO=caso; pc=0; fondo=null; puesto=null; vistos.clear(); borraActor(); vida=5; dichos=[]; conHistorial=!caso.sinHistorial; tengo=[...(caso.expediente||[])]; $("portada").style.display="none"; if(g) retoma(g); else if(punto) salta(punto); corre(); }
 /* Precarga: todas las hojas de los personajes del caso se bajan antes de empezar, para que nada aparezca tarde */
