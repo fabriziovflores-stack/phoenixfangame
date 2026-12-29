@@ -13,7 +13,10 @@ CASOS_HD.raskolnikov={
     {quien:"juez", gesto:"sorpresa", texto:"Quédese aquí si quiere escucharlo entero. (Texto de prueba)"},
     {quien:"justo", gesto:"firme", musica:"moderato", texto:"Ahora, el «¡Un momento!». La música no se corta."},
     {quien:"rask", gesto:"interrupcion", burbuja:"un-momento", enPose:true, espera:400, texto:"Eso no quedó claro. (Texto de prueba)"},
-    {quien:"justo", gesto:"firme", musica:"objecion", texto:"Otra canción. Ahora protesta de nuevo, para probarlo otra vez."},
+    {quien:"justo", gesto:"protesto", burbuja:"protesto", musica:null, enPose:true, espera:400, texto:"¡Ahora le toca a Cross! (Texto de prueba)"},
+    {quien:"justo", gesto:"mesa", sfx:"deskslam", musica:"objecion", texto:"Este es su tema nuevo. (Texto de prueba)"},
+    {quien:"rask", gesto:"retroceso", texto:"El tema de Cross sigue sonando. (Texto de prueba)"},
+    {quien:"justo", gesto:"firme", texto:"Quédese aquí si quiere escucharlo entero. Después protesta Raskolnikov otra vez."},
     {quien:"rask", gesto:"interrupcion", burbuja:"protesto", texto:"Ahora con el gesto «interrupción». (Texto de prueba)"},
     {quien:"rask", gesto:"risa", texto:"Fin de la prueba."}
   ]

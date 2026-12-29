@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
    Al empezar el caso se bajan todas; de a poco, y sin frenar el juego, se abren las de los gestos que vienen (prepara) y se cierran las más viejas.
    Un paso del guion no empieza hasta que su dibujo está abierto: así la escena, la persona y el texto cambian a tiempo. */
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=68`;
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=69`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
   return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return document.createElement("canvas"); });
@@ -227,11 +227,13 @@ const MUS=[new Audio(),new Audio()]; let musAct=0, musNombre=null;
 MUS.forEach(m=>{ m.loop=true; m.volume=0; });
 function fundido(el,hasta,ms,fin){ const de=el.volume,t0=performance.now();
   const f=()=>{ const k=Math.min(1,(performance.now()-t0)/ms); el.volume=de+(hasta-de)*k; k<1?requestAnimationFrame(f):fin&&fin(); }; f(); }
-function musica(nombre,seco=false,degolpe=false){      // degolpe = entra al volumen completo, sin fundido
+/* Tema de Cross (a prueba, pedido del dueño): en HD, musica:"objecion" suena con su tema. Para volver al Objection! de antes, vaciar CANCION. Parte con un golpe: entra sin fundido (DE_GOLPE). */
+const CANCION={objecion:"cross-objecion"}, DE_GOLPE=["objecion"], rutaMusica=n=>`assets/musica/${CANCION[n]||n}.mp3`;
+function musica(nombre,seco=false,degolpe=DE_GOLPE.includes(nombre)){      // degolpe = entra al volumen completo, sin fundido
   if(nombre===musNombre) return; musNombre=nombre;
   const vieja=MUS[musAct]; if(seco){ vieja.pause(); vieja.volume=0; } else fundido(vieja,0,600,()=>vieja.pause());
   if(!nombre) return;
-  musAct=1-musAct; const nueva=MUS[musAct]; nueva.src=`assets/musica/${nombre}.mp3`; nueva.currentTime=0; nueva.volume=degolpe?.7:0;
+  musAct=1-musAct; const nueva=MUS[musAct]; nueva.src=rutaMusica(nombre); nueva.currentTime=0; nueva.volume=degolpe?.7:0;
   nueva.play().catch(()=>{}); if(!degolpe) fundido(nueva,.7,400);
 }
 
@@ -541,6 +543,7 @@ function precarga(caso,avance){
   for(const f of new Set(fondos))ims.push(img(f));
   for(const m of JSON.stringify(caso).matchAll(/"sfx":"(\w+)"|\[x=(\w+)\]/g)){ const n=m[1]||m[2]; carga(`assets/sonidos/${n}${n==="objecion"||n==="testimonio"?".wav":".mp3"}`); }   // sus sonidos, para que el golpe no llegue tarde
   for(const h of new Set(Object.values(caso.personajes).map(c=>c.hoja))){ for(const v of Object.values(VOZ[h]||{})) carga(`assets/sonidos/${v}.mp3`); if(TEMA[h]){ const a=new Audio(`assets/musica/${TEMA[h]}.mp3`); a.preload="auto"; } }
+  if(JSON.stringify(caso).includes('"musica":"objecion"')){ const a=new Audio(rutaMusica("objecion")); a.preload="auto"; }
   let listas=0; const una=()=>avance(++listas,ims.length+lams.length);
   return Promise.all([...lams.map(k=>archivo(k).then(una)),...ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(una))]);
 }
