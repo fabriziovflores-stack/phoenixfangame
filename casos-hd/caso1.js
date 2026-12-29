@@ -175,7 +175,7 @@ CASOS_HD.caso1={
     {quien:"justo", gesto:"impacto", sfx:"shock", texto:"¡Una torta de cumpleaños!"},
     {quien:"magnum", gesto:"consejo", texto:"Es solo la torta, Cross. No el arma."},
     {quien:"fiscal", gesto:"suficiencia", prueba:"cuchillo", muestra:"assets-hd/pruebas/cuchillo.webp", sfx:"prueba", texto:"El arma del crimen es este cuchillo de cocina."},
-    {quien:"fiscal", gesto:"seriedad", muestra:"assets-hd/pruebas/cuchillo.webp", texto:"Cubierto de sangre. Ya que fue clavado en el pecho."},
+    {quien:"fiscal", gesto:"seriedad", muestra:"assets-hd/pruebas/cuchillo.webp", texto:"Cubierto de sangre. Ya que fue clavado en la espalda."},
     {quien:"juez", gesto:"sorpresa", sfx:"dano1", texto:"¡OCULTE ESA ARMA, FISCAL!"},
     {quien:"fiscal", gesto:"brazos", texto:"Es una prueba, su señoría."},
     {quien:"juez", gesto:"comprension", texto:"Lo siento."},
