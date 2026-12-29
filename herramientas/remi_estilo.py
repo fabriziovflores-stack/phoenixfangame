@@ -1,10 +1,11 @@
-"""Remi Colt con los colores del resto del elenco (misma idea que cross_estilo.py): camisa blanca fría, piel de Cross/Magnum y pelo con luces y sombras más marcadas.
+"""Remi Colt con los colores del resto del elenco (misma idea que cross_estilo.py): camisa blanca fría, piel de Cross/Magnum y la luz suave de sombras_hd.py.
 No toca la línea, las formas ni los tiempos. arte-original-hd/remi/ (entrega del dueño) -> visores/remi/
 Uso: python3 herramientas/remi_estilo.py [filtro...]   (solo lo que usa el visor; con «todo», también las capas sueltas, para cuando entre al motor)"""
 import sys, os, glob, json
 import numpy as np
 from PIL import Image
 import scipy.ndimage as nd
+from sombras_hd import acaba
 A, V = "arte-original-hd/remi/", "visores/remi/"; W, H = 896, 1024
 # claridad -> (color de ella, color del elenco). Se cambia la proporción entre los dos: así quedan las pecas, el rubor y las líneas
 PIEL = [(0, (10, 6, 6), (10, 6, 6)), (60, (92, 50, 40), (92, 50, 36)), (161, (216, 143, 113), (217, 145, 104)), (212, (253, 199, 167), (254, 195, 153)), (232, (253, 226, 210), (255, 222, 196))]
@@ -14,7 +15,7 @@ PAPEL = [(0, (8, 5, 5), (8, 6, 6)), (100, (118, 95, 85), (120, 106, 92)), (214, 
 # dónde está el papel de la libreta (x0, y0, x1, y1) en cada pose que lo muestra: es casi del color de la camisa
 LIBRETA = {'09': (460, 525, 650, 800), '11': (485, 490, 700, 850), '12': (425, 600, 655, 910)}
 def pasa(v, L, t): x = [a for a, _, _ in t]; return np.dstack([v[..., k]*np.interp(L, x, [f[k]/d[k] for _, d, f in t]) for k in range(3)])
-# dónde están los ojos en cada cabeza: (x, y, medio alto del ojo, medio ancho del triángulo) de cada uno; 0 = sin triángulo (tapado por la mano o el pelo)
+# dónde están los ojos en cada cabeza: (x, y, medio alto, medio ancho) de cada uno
 OJOS = {'01': ((402, 272, 24, 24), (502, 272, 24, 24)), '02': ((435, 242, 24, 24), (534, 230, 24, 13)), '03': ((416, 242, 12, 24), (532, 226, 12, 12)), '04': ((442, 318, 14, 24), (546, 285, 20, 13)),
   '05': ((417, 279, 26, 24), (508, 278, 26, 20)), '06': ((443, 351, 22, 24), (549, 351, 22, 20)), '07': ((437, 350, 10, 24), (550, 352, 10, 17)), '08': ((432, 242, 28, 24), (533, 232, 28, 14)),
   '09': ((432, 232, 10, 24), (536, 232, 10, 13)), '10': ((443, 322, 22, 24), (538, 324, 22, 18)), '11': ((384, 279, 26, 24), (500, 322, 10, 17)), '12': ((398, 335, 24, 16), (487, 335, 24, 24)),
@@ -22,19 +23,11 @@ OJOS = {'01': ((402, 272, 24, 24), (502, 272, 24, 24)), '02': ((435, 242, 24, 24
   's0': ((410, 291, 27, 24), (502, 289, 27, 22)), 's1': ((399, 272, 28, 24), (490, 264, 28, 18)), 'd0': ((405, 272, 24, 24), (512, 272, 24, 22)), 'd1': ((426, 458, 10, 0), (507, 451, 10, 0))}
 CABEZA = {'01_Neutral': '01', 'Escucha': '01', 'Boceto': '10', 'Escondida': '16', 'Sobresalto': ('s0', 's1', '05'), 'Disculpa': ('d0', 'd1')}
 YY, XX = np.mgrid[:H, :W].astype(np.float32)
-def triangulos(pose):                                    # luz de corte duro bajo cada ojo, como en Cross, Magnum, Oliver...
-    from PIL import ImageDraw
-    im = Image.new("L", (W*2, H*2)); d = ImageDraw.Draw(im); (ax, ay, _, _), (bx, by, _, _) = OJOS[pose]; k = np.arctan2(by-ay, bx-ax)*.6 if bx > ax else 0
-    for (x, y, h, w), lado in zip(OJOS[pose], (1, -1)):
-        if w: P = [(-w, h+8), (w, h+5), (lado*w*.12, h+8+max(w, 15)*1.25)]; d.polygon([((x+u*np.cos(k)-q*np.sin(k))*2, (y+u*np.sin(k)+q*np.cos(k))*2) for u, q in P], fill=255)
-    return np.asarray(im.resize((W, H), Image.BOX))/255.
-def brillo(pose):                                        # brillos en punta alrededor de la coronilla (siempre los mismos para cada pose: no titilan al hablar)
+def brillo(pose):                                        # banda ancha y suave de luz alrededor de la coronilla (siempre la misma para cada pose: no titila al hablar)
     (ax, ay, _, _), (bx, by, _, _) = OJOS[pose]; cx, cy = (ax+bx)/2-14, (ay+by)/2-8; giro = np.degrees(np.arctan2(by-ay, bx-ax))*.6 if bx > ax else 8
     if pose == 'd1': cy -= 40
-    a = np.degrees(np.arctan2(XX-cx, cy-YY))-giro; r = np.hypot((XX-cx)/.98, (YY-cy)/1.05); R = np.random.RandomState(7); x, y = [-80.], [0.]
-    while x[-1] < 80: x += [x[-1]+R.uniform(4, 9), x[-1]+R.uniform(11, 17)]; y += [R.uniform(26, 50), R.uniform(-9, 2)]
-    f = np.clip((58-np.abs(a))/26, 0, 1); x = np.maximum.accumulate(x); alto = np.interp(a, x, y)*f; bajo = np.interp(a+4, x, y)*f*.8-2     # pocas puntas, largas y disparejas: siguen los mechones
-    return np.clip(np.minimum(r-(126-bajo), 126+alto-r)*.9, 0, 1)*(f > 0)
+    a = np.degrees(np.arctan2(XX-cx, cy-YY))-giro; r = np.hypot((XX-cx)/.98, (YY-cy)/1.05); f = np.clip((72-np.abs(a))/50, 0, 1)
+    return np.exp(-((r-138)/17)**2)*f*(.86+.14*np.sin(a*.9)*np.sin(a*.37+1))
 g = lambda m, r: nd.gaussian_filter(m.astype(np.float32), r)
 def grandes(m, n):
     e, _ = nd.label(m); k = np.bincount(e.ravel()); k[0] = 0; return (k >= n)[e]
@@ -70,12 +63,11 @@ def estilo(im, pose=''):
     if pose in OJOS:
         pelo = pelo_de(osc, pose); q = g(pelo, 1.2)*np.clip((L-28)/14, 0, 1); cl = np.clip((g(L*pelo, 1.6)/np.maximum(g(pelo, 1.6), .05)-64)/7+.5, 0, 1)
         o = mezcla(o, q*np.clip((L-40)/10, 0, 1), (1-cl)[..., None]*np.array((60, 34, 32))+cl[..., None]*np.array((124, 71, 55)))   # pelo: dos tonos limpios, sin manchas
-        o = mezcla(o, brillo(pose)*q*cl*np.clip((L-60)/10, 0, 1), (186, 118, 86))
+        o = mezcla(o, brillo(pose)*q*cl*np.clip((L-60)/10, 0, 1), (206, 138, 104))
         mass = grandes(nd.binary_opening(nd.binary_closing(pelo, iterations=4), iterations=4), 1500); s = np.roll(mass, (13, 5), (0, 1)); (ax, ay, _, _), (bx, by, _, _) = OJOS[pose]
         cara = np.hypot((XX-(ax+bx)/2)/175, (YY-(ay+by)/2-20)/150) < 1; plena = w[0][..., 0]*np.clip((L-188)/8, 0, 1)
         o = mezcla(o, np.clip((g(s, 2.2)-.5)*4+.5, 0, 1)*cara*plena, (217, 145, 104))                                            # sombra del pelo sobre la cara
-        o = o*(1+(triangulos(pose)*plena)[..., None]*(np.array((255, 224, 196))/(254, 195, 153)-1))
-    return Image.fromarray(np.dstack([o, al]).clip(0, 255).round().astype(np.uint8))
+    return acaba(Image.fromarray(np.dstack([o, al]).clip(0, 255).round().astype(np.uint8)), "remi")
 def capa(base, c, pose):                                  # una capa (boca, ojos, mano): se pinta sobre el dibujo entero y se recorta con su propia transparencia
     j = base.copy(); j.alpha_composite(c); r = np.array(estilo(j, pose)); r[..., 3] = np.asarray(c)[..., 3]; r[r[..., 3] == 0] = 0; return Image.fromarray(r)
 def hace(f):

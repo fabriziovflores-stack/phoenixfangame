@@ -92,7 +92,8 @@ def carga(i):
 pega = {}
 if comparte:
     import numpy as np
-    enteros = []; ch = {i: np.asarray(carga(i).resize((512, 384), Image.BOX)).astype(int) for i in sorted(usados)}
+    enteros = []; visto = lambda a: np.concatenate([a[..., :3]*(a[..., 3:]/255), a[..., 3:]], -1).astype(int)      # lo transparente no cuenta
+    ch = {i: visto(np.asarray(carga(i).resize((512, 384), Image.BOX))) for i in sorted(usados)}
     for i in sorted(usados):
         for j in enteros:
             if corre(i) != corre(j): continue
@@ -104,6 +105,8 @@ if comparte:
     print(len(enteros), "enteros y", len(pega), "pedazos")
     madre_, var_ = madre, es_var; madre = lambda i: pega.get(i) if i in pega else madre_(i); es_var = lambda i: i in pega or var_(i)
 usados |= {madre(i) for i in list(usados) if es_var(i)}
+from sombras_hd import varios      # la luz y la sombra comunes a todos (sombras_hd.py)
+carga_.update(varios({i: carga(i) for i in sorted(usados, key=str)}, QUIEN, {i: madre(i) for i in usados if es_var(i)}))
 def parche(i, im):
     from PIL import ImageChops
     b = carga(madre(i)); d = ImageChops.difference(im, b); d = max_canal(d).point(lambda v: 255 if v > 24 else 0).getbbox() or (0, 0, 1, 1)
