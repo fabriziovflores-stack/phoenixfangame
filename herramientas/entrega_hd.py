@@ -71,4 +71,6 @@ for g, d in G.items():
 G["_res"] = 2.8125
 open(A + "gestos.json", "w").write("{\n" + ",\n".join(f" {json.dumps(k)}: {json.dumps(x)}" for k, x in G.items()) + "\n}\n")
 from concurrent.futures import ThreadPoolExecutor
-with ThreadPoolExecutor(4) as e: list(e.map(lambda n: im[n].save(f"{L}frames/{nombre(n)}.png", compress_level=1), im))
+from piel_comun import empareja
+piel = (lambda x: empareja(x, (251, 188, 137))) if Q == "juez-v2" else (lambda x: x)
+with ThreadPoolExecutor(4) as e: list(e.map(lambda n: piel(im[n]).save(f"{L}frames/{nombre(n)}.png", compress_level=1), im))

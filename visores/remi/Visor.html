@@ -1,171 +1,53 @@
 <!DOCTYPE html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Remi Colt · Acta Cero</title>
 <style>
-*{box-sizing:border-box}body{color:#392220;background:#efe6d5;margin:0;font:16px system-ui}main{max-width:1100px;margin:3vh auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #532e26;margin-bottom:22px}h1{font:bold italic 40px Georgia;margin:0 0 12px}strong{letter-spacing:3px;font-size:13px;color:#7e392b}.stage{display:grid;grid-template-columns:minmax(0,723px) 1fr;gap:24px}canvas{display:block;width:100%;border:1px solid #a69078;background:#fbf6e8}aside{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-content:start}button{background:#fffaf0;color:inherit;font:600 14px system-ui;padding:11px 8px;border:1px solid #c4ad93;border-radius:5px;cursor:pointer}button:hover{border-color:#6b3727}button[aria-pressed=true]{color:#fff3da;background:#492d28;border-color:#492d28}aside strong{grid-column:1/-1;margin:7px 0}aside button:nth-last-child(-n+2){background:#ffcb4e;color:#34221b}section{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:14px 0 0}input{accent-color:#692f20}label{cursor:pointer}small{display:block;color:#744c3c;margin:12px 0}@media(max-width:880px){.stage{grid-template-columns:1fr}main{margin:0 auto;padding:12px}h1{font-size:32px}button{padding:8px 2px}main{padding-bottom:76px}}
-@media(max-height:500px) and (min-width:560px){main{margin:0 auto;padding:8px 12px}header{display:none}.stage{grid-template-columns:min(58vw,calc((100vh - 76px)*1.685)) 1fr;gap:14px}aside{gap:4px}aside strong{margin:2px 0;font-size:11px}button{padding:5px 2px;font-size:13px}section{margin-top:6px;gap:14px}small{margin:4px 0}}
+*{box-sizing:border-box}body{color:#392220;background:#efe6d5;margin:0;font:16px system-ui}main{max-width:1100px;margin:3vh auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #532e26;margin-bottom:22px}h1{font:bold italic 40px Georgia;margin:0 0 12px}strong{letter-spacing:3px;font-size:13px;color:#7e392b}.stage{display:grid;grid-template-columns:minmax(0,723px) 1fr;gap:24px}canvas{display:block;width:100%;border:1px solid #a69078;background:#fbf6e8}aside{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-content:start}button{background:#fffaf0;color:inherit;font:600 14px system-ui;padding:11px 8px;border:1px solid #c4ad93;border-radius:5px;cursor:pointer}button:hover{border-color:#6b3727}button[aria-pressed=true]{color:#fff3da;background:#492d28;border-color:#492d28}aside strong{grid-column:1/-1;margin:7px 0}aside button:nth-last-child(-n+5):not([aria-pressed=true]){background:#ffcb4e;color:#34221b}section{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:14px 0 0}input{accent-color:#692f20}label{cursor:pointer}small{display:block;color:#744c3c;margin:12px 0}@media(max-width:880px){.stage{grid-template-columns:1fr}main{margin:0 auto;padding:12px}h1{font-size:32px}button{padding:8px 2px}main{padding-bottom:76px}}
+@media(min-width:881px){aside{grid-template-columns:1fr 1fr 1fr}button{font-size:13px;padding:11px 2px}}
+@media(max-height:500px) and (min-width:560px){main{margin:0 auto;padding:8px 12px}header{display:none}.stage{grid-template-columns:min(58vw,calc((100vh - 76px)*1.685)) 1fr;gap:14px}aside{gap:4px;grid-template-columns:1fr 1fr 1fr}aside strong{margin:2px 0;font-size:11px}button{padding:5px 2px;font-size:12px}section{margin-top:6px;gap:14px}small{margin:4px 0}}
 </style>
 <main><header><h1>Remi Colt</h1><strong>ACTA CERO</strong></header>
 <div class="stage"><div><canvas width="1446" height="858"></canvas>
-<section><label><input id="talk" type="checkbox" checked> Hablar</label><label><input id="box" type="checkbox" checked> Cuadro de diálogo</label><button id="blink">Parpadear</button></section><small id="info"></small></div>
+<section><label><input id="talk" type="checkbox" checked> Hablar</label><label><input id="box" type="checkbox"> Cuadro de diálogo</label><button id="blink">Parpadear</button></section><small id="info"></small></div>
 <aside><strong>EXPRESIONES</strong></aside></div></main>
 <script>
-const cfg={
-  "ancho": 896,
-  "alto": 1024,
-  "anclaje": [
-    466,
-    1006
-  ],
-  "dialogo": [
-    {
-      "pose": "Neutral",
-      "tira": "01_Neutral.webp",
-      "capas": "Capas/01_Neutral/",
-      "parpadeo": true,
-      "reposo": 0
-    },
-    {
-      "pose": "Pensativa",
-      "tira": "02_Pensativa.webp",
-      "capas": "Capas/02_Pensativa/",
-      "parpadeo": true,
-      "reposo": 0
-    },
-    {
-      "pose": "Entusiasmada",
-      "tira": "03_Entusiasmada.webp",
-      "capas": "Capas/03_Entusiasmada/",
-      "parpadeo": false,
-      "reposo": 2
-    },
-    {
-      "pose": "Burlona",
-      "tira": "04_Burlona.webp",
-      "capas": "Capas/04_Burlona/",
-      "parpadeo": true,
-      "reposo": 0
-    },
-    {
-      "pose": "Sorprendida",
-      "tira": "05_Sorprendida.webp",
-      "capas": "Capas/05_Sorprendida/",
-      "parpadeo": true,
-      "reposo": 2
-    },
-    {
-      "pose": "Enfadada",
-      "tira": "06_Enfadada.webp",
-      "capas": "Capas/06_Enfadada/",
-      "parpadeo": true,
-      "reposo": 2
-    },
-    {
-      "pose": "Decepcionada",
-      "tira": "07_Decepcionada.webp",
-      "capas": "Capas/07_Decepcionada/",
-      "parpadeo": false,
-      "reposo": 0
-    },
-    {
-      "pose": "Inspirada",
-      "tira": "08_Inspirada.webp",
-      "capas": "Capas/08_Inspirada/",
-      "parpadeo": true,
-      "reposo": 2
-    },
-    {
-      "pose": "Orgullosa",
-      "tira": "09_Orgullosa.webp",
-      "capas": "Capas/09_Orgullosa/",
-      "parpadeo": false,
-      "reposo": 0
-    },
-    {
-      "pose": "Dibujando",
-      "tira": "10_Dibujando.webp",
-      "capas": "Capas/10_Dibujando/",
-      "parpadeo": true,
-      "reposo": 0
-    },
-    {
-      "pose": "Señalando",
-      "tira": "11_Senalando.webp",
-      "capas": "Capas/11_Senalando/",
-      "parpadeo": true,
-      "reposo": 2
-    },
-    {
-      "pose": "Susurrando",
-      "tira": "12_Susurrando.webp",
-      "capas": "Capas/12_Susurrando/",
-      "parpadeo": true,
-      "reposo": 2
-    }
-  ],
-  "gestos": [
-    {
-      "tira": "Gestos/Sobresalto.webp",
-      "cuadros": [
-        0,
-        1,
-        2
-      ],
-      "ms": [
-        90,
-        145,
-        360
-      ]
-    },
-    {
-      "tira": "Gestos/Disculpa.webp",
-      "cuadros": [
-        0,
-        1,
-        0
-      ],
-      "ms": [
-        240,
-        540,
-        200
-      ]
-    }
-  ]
-}, $=s=>document.querySelector(s)
+const cfg={"ancho":896,"alto":1024,"anclaje":[466,1006],"dialogo":[{"pose":"Neutral","tira":"01_Neutral.webp","capas":"Capas/01_Neutral/","parpadeo":true,"reposo":0},{"pose":"Pensativa","tira":"02_Pensativa.webp","capas":"Capas/02_Pensativa/","parpadeo":true,"reposo":0},{"pose":"Entusiasmada","tira":"03_Entusiasmada.webp","capas":"Capas/03_Entusiasmada/","parpadeo":false,"reposo":2},{"pose":"Burlona","tira":"04_Burlona.webp","capas":"Capas/04_Burlona/","parpadeo":true,"reposo":0},{"pose":"Sorprendida","tira":"05_Sorprendida.webp","capas":"Capas/05_Sorprendida/","parpadeo":true,"reposo":2},{"pose":"Enfadada","tira":"06_Enfadada.webp","capas":"Capas/06_Enfadada/","parpadeo":true,"reposo":2},{"pose":"Decepcionada","tira":"07_Decepcionada.webp","capas":"Capas/07_Decepcionada/","parpadeo":false,"reposo":0},{"pose":"Inspirada","tira":"08_Inspirada.webp","capas":"Capas/08_Inspirada/","parpadeo":true,"reposo":2},{"pose":"Orgullosa","tira":"09_Orgullosa.webp","capas":"Capas/09_Orgullosa/","parpadeo":false,"reposo":0},{"pose":"Dibujando","tira":"10_Dibujando.webp","capas":"Capas/10_Dibujando/","parpadeo":true,"reposo":0},{"pose":"Señalando","tira":"11_Senalando.webp","capas":"Capas/11_Senalando/","parpadeo":true,"reposo":2},{"pose":"Susurrando","tira":"12_Susurrando.webp","capas":"Capas/12_Susurrando/","parpadeo":true,"reposo":2},{"pose":"Cómplice","tira":"13_Complice.webp","capas":"Capas/13_Complice/","parpadeo":true,"reposo":2},{"pose":"En tensión","tira":"14_Tension.webp","capas":"Capas/14_Tension/","parpadeo":true,"reposo":0},{"pose":"Impaciente","tira":"15_Impaciente.webp","capas":"Capas/15_Impaciente/","parpadeo":true,"reposo":0}],"gestos":[{"tira":"Gestos/Sobresalto.webp","cuadros":[0,1,2],"ms":[90,145,360],"nombre":"Sobresalto","bucle":false,"columnas":3},{"tira":"Gestos/Disculpa.webp","cuadros":[0,1,0],"ms":[240,540,200],"nombre":"Disculpa","bucle":false,"columnas":2},{"nombre":"Boceto","tira":"Gestos/Boceto.webp","cuadros":[0,1,0,2,3,4,3,2,0,9,5,6,7,6,5,1,0,2,3,2,0,1,3,4,3,0,5,8,6,5,9,0],"ms":[340,110,100,90,90,170,95,110,230,95,100,450,650,200,100,110,90,105,115,100,220,110,105,175,120,240,135,680,355,125,100,350],"bucle":true,"columnas":10},{"nombre":"Escucha","tira":"Gestos/Escucha.webp","cuadros":[0,4,1,2,4,2,3,1,4,0],"ms":[650,105,940,1080,110,320,920,600,100,380],"bucle":true,"columnas":5},{"nombre":"Escondida","tira":"Gestos/Escondida.webp","cuadros":[0,2,1,2,0,1,2,1],"ms":[680,105,950,90,620,770,100,440],"bucle":true,"columnas":3}]}, $=s=>document.querySelector(s)
 const ctx=$('canvas').getContext('2d')
 ctx.scale(2,2);ctx.imageSmoothingQuality='high'
-const lines=['¿Listo, Cross?','Espera… ¿en qué mano tenía el cuchillo?','¡Esto merece una página doble!','Claro, Cross. Todo estaba bajo control.','¿¡Cómo que quince!?','¡Déjame terminar el dibujo!','Y yo que ya tenía el final…','¡Ya sé cómo lo hizo!','¿Qué te parece la portada, Cross?','Un segundo… no te muevas.','¡Esa es la cara que me faltaba!','Cross… está mirando para acá.']
+const lines=['¿Listo, Cross?','Espera… ¿en qué mano tenía el cuchillo?','¡Esto merece una página doble!','Claro, Cross. Todo estaba bajo control.','¿¡Cómo que quince!?','¡Déjame terminar el dibujo!','Y yo que ya tenía el final…','¡Ya sé cómo lo hizo!','¿Qué te parece la portada, Cross?','Un segundo… no te muevas.','¡Esa es la cara que me faltaba!','Cross… está mirando para acá.','Admite que tengo razón, Cross.','Por favor, que haya visto lo mismo que yo…','¿Y cuánto dura un receso de cinco minutos?']
 let pose=0,gesture=-1,start=0,eye=0,cache={}
 function load(src){if(!cache[src]){let im=new Image;im.src=src;cache[src]=im}return cache[src]}
-let buttons=[]
+let buttons=[],actions=[]
 function choose(i){
-pose=i;gesture=-1;start=performance.now();eye=start+2300
+actions.forEach(b=>b.setAttribute('aria-pressed',false)); $('#talk').disabled=false;pose=i;gesture=-1;start=performance.now();eye=start+2300
 let row=cfg.dialogo[i];load(row.tira);if(row.parpadeo)load(row.capas+'Parpadeo.webp')
 buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
 $('#blink').disabled=!row.parpadeo
-$('#info').textContent=row.pose+'  ·  '+(i+1)+' / 12'
+$('#info').textContent=row.pose+'  ·  '+(i+1)+' / 15'
 }
 cfg.dialogo.forEach((row,i)=>{let b=document.createElement('button');b.textContent=row.pose;b.onclick=()=>choose(i);$('aside').append(b);buttons.push(b)})
 $('aside').insertAdjacentHTML('beforeend','<strong>GESTOS</strong>')
-cfg.gestos.forEach((g,i)=>{let b=document.createElement('button');b.textContent=['Sobresalto','Disculpa'][i];load(g.tira);b.onclick=()=>{gesture=i;start=performance.now();$('#info').textContent=b.textContent};$('aside').append(b)})
+cfg.gestos.forEach((g,i)=>{let b=document.createElement('button');b.textContent=g.nombre;b.onclick=()=>{
+load(g.tira);gesture=i;start=performance.now();$('#info').textContent=g.nombre+(g.bucle?' · En bucle':'');$('#blink').disabled=true;$('#talk').disabled=true
+buttons.forEach(o=>o.setAttribute('aria-pressed',false));actions.forEach(o=>o.setAttribute('aria-pressed',o===b))};$('aside').append(b);actions.push(b)})
 $('#blink').onclick=()=>eye=performance.now()
 function sprite(im,k){if(im.naturalWidth)ctx.drawImage(im,k*896,0,896,1024,162,0,385,440)}
 function draw(t){
 let row=cfg.dialogo[pose],ms=t-start
 ctx.clearRect(0,0,723,429)
-if(gesture>=0){let g=cfg.gestos[gesture],k=0;while(k<g.ms.length&&ms>=g.ms[k])ms-=g.ms[k++];if(k<g.ms.length)sprite(load(g.tira),g.cuadros[k]);else {choose(gesture===0?4:0);row=cfg.dialogo[pose];ms=0}}
+if(gesture>=0){let g=cfg.gestos[gesture],k=0;if(g.bucle)ms=Math.max(0,ms)%g.ms.reduce((a,b)=>a+b,0);while(k<g.ms.length&&ms>=g.ms[k])ms-=g.ms[k++];if(k<g.ms.length)sprite(load(g.tira),g.cuadros[k]);else {choose(gesture===0?4:0);row=cfg.dialogo[pose];ms=0}}
 if(gesture<0){
 let idx=Math.max(0,Math.floor(ms/105))%20
 let k=$('#talk').checked&&idx<12?[0,2,1,2,0,1,2,1,0,2,1,2][idx]:row.reposo
-sprite(load(row.tira),k)
+if(pose===9){let hand=[0,1,0,2,3,4,3,0,0,1,2,3,2,0,0,0,0,1,0,0][idx];sprite(load('Gestos/Boceto.webp'),hand);if(k)sprite(load(row.capas+(k===1?'Boca_A':'Boca_B')+'.webp'),0)}else sprite(load(row.tira),k)
 if(row.parpadeo&&t>=eye){if(t-eye<105)sprite(load(row.capas+'Parpadeo.webp'),0);else eye=t+2450+Math.random()*1800}
 }
 if($('#box').checked){
 ctx.fillStyle='rgba(24,27,48,.97)';ctx.fillRect(0,289,723,118)
 ctx.fillStyle='#335627';ctx.strokeStyle='#dbbb76';let badge=new Path2D('M37 279H155L149 290L155 301H37L43 290Z');ctx.fill(badge);ctx.stroke(badge)
 ctx.fillStyle='#fff';ctx.font='bold 16px Georgia,serif';ctx.fillText('Remi',75,296)
-ctx.font='bold 20px Georgia,serif';ctx.fillText(gesture>=0?['¡¿Eh?!','Perdón, Cross…'][gesture]:lines[pose],90,329)
+ctx.font='bold 20px Georgia,serif';ctx.fillText(gesture>=0?['¡¿Eh?!','Perdón, Cross…','Un momento. Me falta la otra ceja.','…','¿Mi libreta? ¿Qué libreta?'][gesture]:lines[pose],90,329)
 ctx.fillStyle='#ffcb4e';ctx.font='bold 35px serif';ctx.fillText('»',665,381)
 }
 requestAnimationFrame(draw)}
-load(cfg.dialogo[4].tira);choose(0);requestAnimationFrame(draw)
+load(cfg.dialogo[4].tira);choose(0);actions[2].onclick();requestAnimationFrame(draw)
 </script></html>

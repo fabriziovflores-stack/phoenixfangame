@@ -1,16 +1,30 @@
-ACTA CERO   /   REMI COLT
-Ilustradora judicial y aspirante a historietista
+ACTA CERO   /   REMI COLT     ·     VERSIÓN 2
 
-Descomprime todo el paquete y abre Visor.html en tu navegador. Los botones amarillos reproducen las dos reacciones. Puedes ocultar el diálogo para ver el torso y la libreta. Las frases son ejemplos de encuadre.
+Descomprime la carpeta y abre Visor.html. El visor empieza con el ciclo de dibujo y el diálogo oculto. Elige «Dibujando» para probar los trazos mientras Remi habla o «Boceto» para ver las pausas, las miradas y la sonrisa. Los diálogos son ejemplos de encuadre.
 
-DIÁLOGO
-Las 12 tiras PNG transparentes miden 2688 × 1024. Cada una tiene tres cuadros horizontales de 896 × 1024. El primero es la pose base y los siguientes son las bocas A y B. La boca más cerrada cambia según la emoción. El campo reposo de remi.json identifica el cuadro sugerido, contando desde cero.
+PARA EL MOTOR
+Todas las celdas PNG tienen fondo transparente y miden 896 × 1024. Las tiras son horizontales. El rectángulo de origen del cuadro i es [896*i, 0, 896, 1024]. El anclaje común está en [466, 1006]. En una escena de 723 × 429 el visor dibuja a Remi desde [162, 0] a 385 × 440. El cuadro de texto empieza en y = 289.
 
-CAPAS
-Cada PNG tiene el mismo tamaño de celda. Dibuja Base, una sola boca opcional y por último Parpadeo, todo desde el mismo origen. Las poses 03, 07 y 09 ya tienen los ojos cerrados. Para parpadear, muestra la capa unos 100 ms. Las manos se mantienen quietas durante el diálogo, también en la pose de dibujo.
+remi.json contiene las rutas, los índices desde cero y las duraciones en milisegundos. En cada gesto, cuadros[i] se mantiene durante ms[i]. bucle indica si el visor repite el gesto. Puedes sostener cualquier cuadro hasta que avance el diálogo.
 
-GESTOS
-Sobresalto.png contiene impacto, manos arriba y la postura de sorpresa 05. Disculpa.png contiene las palmas juntas y la reverencia. Para que se incorpore, repite el primer cuadro. Los cuatro dibujos nuevos también se incluyen sueltos. Los tiempos de remi.json están expresados en milisegundos y se pueden ajustar.
+15 POSES DE DIÁLOGO
+Cada tira de la carpeta principal mide 2688 × 1024. Los cuadros son Base, Boca_A y Boca_B. En remi.json, reposo señala la boca más cerrada. También puedes componer las capas con el mismo origen. Sobre Base coloca una boca opcional y luego Parpadeo durante unos 100 ms. Las poses 03, 07 y 09 ya tienen los ojos cerrados.
 
-ENCUADRE
-Punto de anclaje común en x = 466, y = 1006. El visor usa una escena de 723 × 429 y coloca el sprite a 385 × 440 desde x = 162, y = 0. Encuadre.png muestra el resultado con el diálogo a partir de y = 289. Oculta el texto para mostrar la página completa.
+DIBUJO
+Gestos/Boceto.png contiene diez dibujos. Se incluyen los cuadros individuales en Gestos/Boceto para motores con un límite de textura inferior a 8960 px.
+0–4    Trazos sobre el papel
+5      Levanta el lápiz
+6      Mira a Cross
+7      Sospecha
+8      Sonríe satisfecha
+9      Parpadea
+
+Para mantenerla ocupada sin interrumpir el diálogo puedes repetir 0, 1, 0, 2, 3, 4, 3, 2, 0 y sostener el 0. Reserva 6, 7 y 8 para líneas concretas. La secuencia de muestra dura 6,165 s. En Capas/10_Dibujando puedes combinar una variante de Mano sobre Base y una expresión. Atenta, Sospecha y Sonrisa ya incluyen boca.
+
+ESCUCHA Y REACCIONES
+Gestos/Escucha.png contiene la pose neutra, la mirada de reojo, la incredulidad, la preocupación y el parpadeo. Las caras en Capas/01_Neutral se superponen a Base de una en una. Elige la reacción según el texto de Cross.
+Gestos/Escondida.png contiene mirada a la derecha, a la izquierda y ojos cerrados. La libreta le tapa la boca.
+Gestos/Sobresalto.png pasa de la rigidez a las manos levantadas y termina en la pose 05.
+Gestos/Disculpa.png alterna palmas juntas y reverencia. Vuelve al primer cuadro para levantar la cabeza.
+
+Remi_Poses_HD.png recoge la primera tanda. Remi_Reacciones_HD.png presenta los añadidos. Encuadre.png muestra el tamaño del cuadro de diálogo.

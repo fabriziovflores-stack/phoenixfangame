@@ -5,6 +5,7 @@ import sys, os, json, subprocess
 import numpy as np
 from PIL import Image
 import scipy.ndimage as nd
+from piel_comun import empareja
 A = "arte-original-hd/warren/"; T = sys.argv[1]
 C = {"normal": "01_Idle", "testimonio": "02_Testimonio", "nervioso": "03_Nervioso", "incomodo": "04_Incomodo", "irritado": "05_Irritado", "impacto": "06_Impacto", "furioso": "07_Furioso", "desesperado": "08_Desesperado",
      "tension": "09_Tension", "botones": "10_Botones", "revelacion": "11_Revelacion", "silencio": "12_Silencio", "panico": "13_Ocultamiento", "derrotado": "14_Derrotado"}
@@ -28,7 +29,7 @@ def limpia(g, k, im, base):
     if (g, k) == ("nervioso", "m"): v[291:305, 511:529, :3] = np.median(v[285:310, 505:535, :3].reshape(-1, 3), 0)      # puntito de la sonrisa que asomaba
     return Image.fromarray(v.round().clip(0, 255).astype(np.uint8))
 os.makedirs(T + "/frames", exist_ok=True); os.makedirs(T + "/clips", exist_ok=True); usa = {}
-def guarda(n, im): im.save(f"{T}/frames/{n}.png", compress_level=1)
+def guarda(n, im): empareja(im, (253, 198, 163)).save(f"{T}/frames/{n}.png", compress_level=1)
 for g in C:
     b = capa(g, "Base"); d = {"c": b, "m": limpia(g, "m", sobre(b, boca(g, "Boca_A")), b), "a": limpia(g, "a", sobre(b, boca(g, "Boca_B")), b)}
     if tiene(g, "Parpadeo"): p = boca(g, "Parpadeo"); d.update({"p" + k.replace("c", ""): sobre(x, p) for k, x in list(d.items())})
