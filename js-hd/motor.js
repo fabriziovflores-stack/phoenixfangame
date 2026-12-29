@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
    Al empezar el caso se bajan todas; de a poco, y sin frenar el juego, se abren las de los gestos que vienen (prepara) y se cierran las más viejas.
    Un paso del guion no empieza hasta que su dibujo está abierto: así la escena, la persona y el texto cambian a tiempo. */
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=70`;
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=71`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
   return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return document.createElement("canvas"); });
@@ -165,7 +165,8 @@ function enFondo(ruta){ fondo=ruta; $("fondo").classList.remove("apagado"); pues
 function enPuesto(p){ $("fondo").classList.remove("apagado"); if(p===puesto) return; puesto=p; $("personaje")[PUESTOS[p].delante?"before":"after"]($("mesa")); imagen("fondo",`${TRIB}${p}.webp`); imagen("mesa",PUESTOS[p].mesa?`${TRIB}mesa-${p}.webp`:null); }
 /* Barrido de cámara (cuando alguien interrumpe): la escena sale con su personaje, la sala pasa borrosa y entra la otra
    escena con el suyo ya en pose. Parte y llega suave; lo borroso depende de la velocidad. El resto de los cambios es corte. */
-function barre(a,llega,fin){
+function barre(a,llega,fin,banco){       // banco = barrido:"banco": la única vez que la cámara barre hasta la mesa de al lado (queda a la izquierda de la defensa)
+  if(banco){ PUESTOS.ayudante.x=-ANCHO; const f=fin; fin=()=>{ delete PUESTOS.ayudante.x; f(); }; }
   const de=puesto, x0=PUESTOS[de]?.x, x1=PUESTOS[a].x;
   if(x0===undefined||x1===undefined||a===de){ enPuesto(a); fin(); return; }
   const ahora=performance.now(), f=actor.quien&&cuadroActual(ahora);
@@ -196,8 +197,8 @@ function pintaBarrido(ahora){                // devuelve true al llegar
   }
   if(borroso>0){ bctx.globalAlpha=borroso; bctx.drawImage(img(TRIB+"barrido.webp"),cam/8,0,ANCHO/8,ALTO,0,0,ANCHO,ALTO); bctx.globalAlpha=1; }
   for(const q of cerca){                      // la gente y las mesas, movidas igual que el fondo
-    if(q.g) movido(estela,(c,m)=>pintaActor(c,q.g.quien,q.g.g,q.g.f,q.n,q.dx+m));
-    if(q.mesa) movido(estela,(c,m)=>c.drawImage(img(`${TRIB}mesa-${q.n}.webp`),q.dx+m,0));
+    const capas=[()=>q.g&&movido(estela,(c,m)=>pintaActor(c,q.g.quien,q.g.g,q.g.f,q.n,q.dx+m)), ()=>q.mesa&&movido(estela,(c,m)=>c.drawImage(img(`${TRIB}mesa-${q.n}.webp`),q.dx+m,0))];
+    (PUESTOS[q.n].delante?capas.reverse():capas).forEach(f=>f());
   }
   return false;
 }
@@ -259,9 +260,9 @@ function velocidadDe(p,gesto){             // lo que diga la línea manda; si no
   if(GESTO_RAPIDO.test(gesto||"")||(t.length<=32&&/^¡[^¡!]+!$/.test(t))) return VEL.rapido;       // grito corto
   return VEL.normal;
 }
-/* Marcas dentro del texto: [r]…[/r] = rojo · [rapido]…[/rapido], [nervioso]…, [pausado]…, [drama]… = velocidad de ese pedazo · [p] o [p=800] = pausa (ms)
+/* Marcas dentro del texto: [r]…[/r] = rojo, [v]…[/v] = verde · [rapido]…[/rapido], [nervioso]…, [pausado]…, [drama]… = velocidad de ese pedazo · [p] o [p=800] = pausa (ms)
    · [m=gesto] = cambia de gesto a mitad de la frase, sin que se vaya el cuadro · [s], [s=0|1|2] = temblor · [f] = destello · [x=sonido] */
-const MARCA=/(\[\/?(?:r|p|rapido|normal|nervioso|pausado|drama|s|f)\]|\[(?:p|m|s|x)=[\w-]+\])/g;
+const MARCA=/(\[\/?(?:r|v|p|rapido|normal|nervioso|pausado|drama|s|f)\]|\[(?:p|m|s|x)=[\w-]+\])/g;
 function leeMarcas(t){
   const rojo=[], ritmo=[], pausas={}, eventos={}; let limpio="", ini=0, vel=null, desde=0;
   for(const parte of t.split(MARCA)){
@@ -269,7 +270,7 @@ function leeMarcas(t){
     if(!m) limpio+=parte;
     else if(m[2]==="p") pausas[n]=+m[3]||PAUSA_P;
     else if("msfx".includes(m[2])) (eventos[n]=eventos[n]||[]).push([m[2],m[3]]);
-    else if(m[2]==="r"){ if(m[1]) rojo.push([ini,n]); else ini=n; }
+    else if(m[2]==="r"||m[2]==="v"){ if(m[1]) rojo.push([ini,n,m[2]==="v"?"verde":"rojo"]); else ini=n; }
     else if(m[1]) ritmo.push([desde,n,VEL[vel]]); else { vel=m[2]; desde=n; }
   }
   return {limpio,rojo,ritmo,pausas,eventos};
@@ -277,7 +278,7 @@ function leeMarcas(t){
 function pinta(el,t,rojo,n=t.length){
   if(!rojo.length){ el.textContent=t.slice(0,n); return; }
   const trozos=[]; let i=0;
-  for(const [a,b] of rojo){ if(a>=n) break; const s=document.createElement("span"); s.className="rojo"; s.textContent=t.slice(a,Math.min(b,n)); trozos.push(t.slice(i,a),s); i=Math.min(b,n); }
+  for(const [a,b,color] of rojo){ if(a>=n) break; const s=document.createElement("span"); s.className=color||"rojo"; s.textContent=t.slice(a,Math.min(b,n)); trozos.push(t.slice(i,a),s); i=Math.min(b,n); }
   el.replaceChildren(...trozos,t.slice(i,n));
 }
 /* El cuadro aparece de golpe y la barra de botones sube deslizándose (18 cuadros); al esconderse, las dos se van de una vez (video del dueño) */
@@ -400,7 +401,8 @@ function marca(i){ if(!opc||opc.sel===i) return; menu("elige"); opc.sel=(i+opc.n
    {escena:{fondo, sonido, espera, corte}}  funde a negro, cambia de lugar y vuelve; con "corte" vuelve de golpe con la línea que sigue.
                            Con quien/puesto/gesto vuelve al tribunal con esa persona a la vista; queda:ms = cuánto se la mira antes de seguir
    {apaga:true, vacio}     se oscurece el fondo y solo queda la persona; con "vacio" no queda nadie
-   {aparece:"quien", gesto}  esa persona aparece de a poco, sin decir nada; con sale:true, quien estaba se desvanece antes */
+   {aparece:"quien", gesto}  esa persona aparece de a poco, sin decir nada; con sale:true, quien estaba se desvanece antes
+   {seva:true}             quien está a la vista se desvanece y no queda nadie */
 const llenaLienzo=()=>lienzo.getAnimations().forEach(a=>{ if(a.id==="vacio") a.cancel(); });
 let cartel=null;
 function negro(si,ms,fin){ const n=$("negro"), de=getComputedStyle(n).opacity; n.style.opacity=si?1:0; if(!ms||+de===(si?1:0)){ fin?.(); return; }
@@ -452,6 +454,7 @@ function paso(p,fin){
   if(p.opciones){ elegirOpcion(p.opciones,fin); return; }
   if(p.apaga){ ocupado=true; cuadroVe(false); $("fondo").classList.add("apagado"); if(p.vacio) lienzo.animate([{opacity:1},{opacity:0}],{duration:1000,fill:"forwards",id:"vacio"});
     luego(1100,()=>{ if(p.vacio){ borraActor(); vistos.clear(); llenaLienzo(); } ocupado=false; fin(); }); return; }
+  if(p.seva){ ocupado=true; cuadroVe(false); lienzo.animate([{opacity:1},{opacity:0}],{duration:900,fill:"forwards",id:"vacio"}); luego(1300,()=>{ borraActor(); vistos.clear(); llenaLienzo(); ocupado=false; fin(); }); return; }
   if(p.aparece&&p.sale&&actor.quien){ ocupado=true; cuadroVe(false); lienzo.animate([{opacity:1},{opacity:0}],{duration:400,fill:"forwards",id:"vacio"}); luego(500,()=>{ borraActor(); llenaLienzo(); paso({...p,sale:false},fin); }); return; }
   if(p.aparece){ const c=CASO.personajes[p.aparece]; ocupado=true; cuadroVe(false); vistos.add(c.hoja); poneQuieto(c.hoja,p.gesto||c.gesto);
     lienzo.animate([{opacity:0},{opacity:1}],{duration:900}); luego(1000,()=>{ ocupado=false; fin(); }); return; }
@@ -461,7 +464,7 @@ function paso(p,fin){
   if(p.fondo!==undefined){ enFondo(p.fondo); sigue(); }
   else if(a&&p.barrido&&ch){
     const g=buscaGesto(ch.hoja,gestoDe(p,ch),a);
-    barre(a,{quien:ch.hoja,g,f:!p.enPose&&g.entrada?.[0]||g.base},sigue);
+    barre(a,{quien:ch.hoja,g,f:!p.enPose&&g.entrada?.[0]||g.base},sigue,p.barrido==="banco");
   }
   else { if(a) corta(a); sigue(); }
 }

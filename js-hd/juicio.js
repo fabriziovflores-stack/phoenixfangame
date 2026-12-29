@@ -34,7 +34,7 @@ function porNegro(cambia,fin,tras=17){
 function parteFrase(t){
   const m=$("mide"), cabe=x=>{ m.textContent=x.replace(MARCA,""); return m.scrollHeight<=m.clientHeight+2; };
   if(cabe(t)) return null;
-  const suelta=i=>{ const a=t.slice(0,i); return !/\[[^\]]*$/.test(a)&&(a.match(/\[(?:r|rapido|normal|nervioso|pausado|drama)\]/g)||[]).length===(a.match(/\[\//g)||[]).length; };
+  const suelta=i=>{ const a=t.slice(0,i); return !/\[[^\]]*$/.test(a)&&(a.match(/\[(?:r|v|rapido|normal|nervioso|pausado|drama)\]/g)||[]).length===(a.match(/\[\//g)||[]).length; };
   const piensa=t.startsWith("(")&&t.endsWith(")");
   for(const re of [/[.!?…]\s/g,/[,;:]\s/g,/\s/g]){
     const c=[...t.matchAll(re)].map(x=>x.index+x[0].length).filter(i=>suelta(i)&&cabe(t.slice(0,i)+")")); if(!c.length) continue;

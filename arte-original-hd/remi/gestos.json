@@ -1,0 +1,124 @@
+{
+ "_lugar": [
+  1.0257,
+  74.2,
+  0
+ ],
+ "_res": 2.6667,
+ "_espera": [
+  147,
+  201
+ ],
+ "_listo": true,
+ "normal": {
+  "base": "normal_c",
+  "habla": "normal_m:6.3 normal_a:6.3 normal_m:6.3 normal_c:6.3 normal_a:6.3 normal_m:6.3 normal_a:6.3 normal_c:6.3 normal_m:6.3 normal_a:6.3 normal_m:6.3 normal_c:6.3",
+  "parpadeo": "normal_p:6.3"
+ },
+ "pensativa": {
+  "base": "pensativa_c",
+  "habla": "pensativa_m:6.3 pensativa_a:6.3 pensativa_m:6.3 pensativa_c:6.3 pensativa_a:6.3 pensativa_m:6.3 pensativa_a:6.3 pensativa_c:6.3 pensativa_m:6.3 pensativa_a:6.3 pensativa_m:6.3 pensativa_c:6.3",
+  "parpadeo": "pensativa_p:6.3"
+ },
+ "entusiasmada": {
+  "base": "entusiasmada_c",
+  "habla": "entusiasmada_m:6.3 entusiasmada_a:6.3 entusiasmada_m:6.3 entusiasmada_c:6.3 entusiasmada_a:6.3 entusiasmada_m:6.3 entusiasmada_a:6.3 entusiasmada_c:6.3 entusiasmada_m:6.3 entusiasmada_a:6.3 entusiasmada_m:6.3 entusiasmada_c:6.3"
+ },
+ "burlona": {
+  "base": "burlona_c",
+  "habla": "burlona_m:6.3 burlona_a:6.3 burlona_m:6.3 burlona_c:6.3 burlona_a:6.3 burlona_m:6.3 burlona_a:6.3 burlona_c:6.3 burlona_m:6.3 burlona_a:6.3 burlona_m:6.3 burlona_c:6.3",
+  "parpadeo": "burlona_p:6.3"
+ },
+ "sorprendida": {
+  "base": "sorprendida_c",
+  "habla": "sorprendida_m:6.3 sorprendida_a:6.3 sorprendida_m:6.3 sorprendida_c:6.3 sorprendida_a:6.3 sorprendida_m:6.3 sorprendida_a:6.3 sorprendida_c:6.3 sorprendida_m:6.3 sorprendida_a:6.3 sorprendida_m:6.3 sorprendida_c:6.3",
+  "parpadeo": "sorprendida_p:6.3"
+ },
+ "enfadada": {
+  "base": "enfadada_c",
+  "habla": "enfadada_m:6.3 enfadada_a:6.3 enfadada_m:6.3 enfadada_c:6.3 enfadada_a:6.3 enfadada_m:6.3 enfadada_a:6.3 enfadada_c:6.3 enfadada_m:6.3 enfadada_a:6.3 enfadada_m:6.3 enfadada_c:6.3",
+  "parpadeo": "enfadada_p:6.3"
+ },
+ "decepcionada": {
+  "base": "decepcionada_c",
+  "habla": "decepcionada_m:6.3 decepcionada_a:6.3 decepcionada_m:6.3 decepcionada_c:6.3 decepcionada_a:6.3 decepcionada_m:6.3 decepcionada_a:6.3 decepcionada_c:6.3 decepcionada_m:6.3 decepcionada_a:6.3 decepcionada_m:6.3 decepcionada_c:6.3"
+ },
+ "inspirada": {
+  "base": "inspirada_c",
+  "habla": "inspirada_m:6.3 inspirada_a:6.3 inspirada_m:6.3 inspirada_c:6.3 inspirada_a:6.3 inspirada_m:6.3 inspirada_a:6.3 inspirada_c:6.3 inspirada_m:6.3 inspirada_a:6.3 inspirada_m:6.3 inspirada_c:6.3",
+  "parpadeo": "inspirada_p:6.3"
+ },
+ "orgullosa": {
+  "base": "orgullosa_c",
+  "habla": "orgullosa_m:6.3 orgullosa_a:6.3 orgullosa_m:6.3 orgullosa_c:6.3 orgullosa_a:6.3 orgullosa_m:6.3 orgullosa_a:6.3 orgullosa_c:6.3 orgullosa_m:6.3 orgullosa_a:6.3 orgullosa_m:6.3 orgullosa_c:6.3"
+ },
+ "dibujando": {
+  "base": "dibujando_c",
+  "quieto": "dibujando_c:20.4 dibujando_1:6.6 dibujando_c:6 dibujando_2:5.4 dibujando_3:5.4 dibujando_4:10.2 dibujando_3:5.7 dibujando_2:6.6 dibujando_c:13.8 dibujando_9:5.7",
+  "habla": "dibujando_1m:6.3 dibujando_a:6.3 dibujando_2m:6.3 dibujando_3:6.3 dibujando_4a:6.3 dibujando_3m:6.3 dibujando_a:6.3 dibujando_c:6.3 dibujando_1m:6.3 dibujando_2a:6.3 dibujando_3m:6.3 dibujando_c:6.3"
+ },
+ "senalando": {
+  "base": "senalando_c",
+  "habla": "senalando_m:6.3 senalando_a:6.3 senalando_m:6.3 senalando_c:6.3 senalando_a:6.3 senalando_m:6.3 senalando_a:6.3 senalando_c:6.3 senalando_m:6.3 senalando_a:6.3 senalando_m:6.3 senalando_c:6.3",
+  "parpadeo": "senalando_p:6.3"
+ },
+ "susurrando": {
+  "base": "susurrando_c",
+  "habla": "susurrando_m:6.3 susurrando_a:6.3 susurrando_m:6.3 susurrando_c:6.3 susurrando_a:6.3 susurrando_m:6.3 susurrando_a:6.3 susurrando_c:6.3 susurrando_m:6.3 susurrando_a:6.3 susurrando_m:6.3 susurrando_c:6.3",
+  "parpadeo": "susurrando_p:6.3"
+ },
+ "complice": {
+  "base": "complice_c",
+  "habla": "complice_m:6.3 complice_a:6.3 complice_m:6.3 complice_c:6.3 complice_a:6.3 complice_m:6.3 complice_a:6.3 complice_c:6.3 complice_m:6.3 complice_a:6.3 complice_m:6.3 complice_c:6.3",
+  "parpadeo": "complice_p:6.3"
+ },
+ "tension": {
+  "base": "tension_c",
+  "habla": "tension_m:6.3 tension_a:6.3 tension_m:6.3 tension_c:6.3 tension_a:6.3 tension_m:6.3 tension_a:6.3 tension_c:6.3 tension_m:6.3 tension_a:6.3 tension_m:6.3 tension_c:6.3",
+  "parpadeo": "tension_p:6.3"
+ },
+ "impaciente": {
+  "base": "impaciente_c",
+  "habla": "impaciente_m:6.3 impaciente_a:6.3 impaciente_m:6.3 impaciente_c:6.3 impaciente_a:6.3 impaciente_m:6.3 impaciente_a:6.3 impaciente_c:6.3 impaciente_m:6.3 impaciente_a:6.3 impaciente_m:6.3 impaciente_c:6.3",
+  "parpadeo": "impaciente_p:6.3"
+ },
+ "atenta": {
+  "clip": "dibujando",
+  "base": "dibujando_6"
+ },
+ "sospecha": {
+  "clip": "dibujando",
+  "base": "dibujando_7"
+ },
+ "satisfecha": {
+  "clip": "dibujando",
+  "base": "dibujando_8"
+ },
+ "reojo": {
+  "clip": "normal",
+  "base": "normal_1"
+ },
+ "incredula": {
+  "clip": "normal",
+  "base": "normal_2"
+ },
+ "preocupada": {
+  "clip": "normal",
+  "base": "normal_3"
+ },
+ "escondida": {
+  "base": "escondida_c",
+  "quieto": "escondida_c:40.8 escondidas_2:6.3 escondidas_1:57 escondidas_2:5.4 escondida_c:37.2 escondidas_1:46.2 escondidas_2:6 escondidas_1:26.4"
+ },
+ "reverencia": {
+  "base": "reverencia_c",
+  "entrada": "reverencia_c:14.4 reverencias_1:32.4 reverencia_c:12"
+ },
+ "sobresalto": {
+  "base": "sorprendida_c",
+  "habla": "sorprendida_m:6.3 sorprendida_a:6.3 sorprendida_m:6.3 sorprendida_c:6.3 sorprendida_a:6.3 sorprendida_m:6.3 sorprendida_a:6.3 sorprendida_c:6.3 sorprendida_m:6.3 sorprendida_a:6.3 sorprendida_m:6.3 sorprendida_c:6.3",
+  "parpadeo": "sorprendida_p:6.3",
+  "clip": "sorprendida",
+  "entrada": "salto_c:5.4 saltos_1:8.7"
+ }
+}

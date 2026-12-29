@@ -15,6 +15,7 @@ gestos.json dice qué parte del clip original es cada cosa (nada se adivina):
 "_rellena" = en esos dibujos el cuerpo sigue hacia abajo hasta esa altura (queda tras la mesa: tapa el hueco del corte)
 "_espera" = [primera, siguientes…] ticks con los ojos abiertos entre parpadeo y parpadeo, tomados de su clip de reposo
 "parpadeo" con "final" = parpadea en el dibujo final (ya calló), no en el base
+"_listo": true = los dibujos ya traen la luz y la sombra comunes (Remi): no se las vuelve a poner
 "#0-3" = cuadros 0 a 3 del clip original con sus tiempos; "2:7 0:5" = dibujo 2 por 7 ticks, luego el 0 por 5."""
 import sys, os, glob, json
 from PIL import Image
@@ -23,7 +24,7 @@ OUT = f"assets-hd/personajes/{QUIEN}"; os.makedirs(OUT, exist_ok=True)
 num = lambda t: int(t) if t.isdigit() else t      # "012" o "Frente_12"
 ident = lambda f: f["id"] if "id" in f else num(os.path.basename(f["archivo"])[:-4])
 gestos = {}; usados = set(); todos = {num(os.path.basename(f)[:-4]) for f in glob.glob(SRC + "/frames/*.png")}
-defs = json.load(open(GES)); lugar = defs.pop("_lugar", [1, 0, 0]); trib = defs.pop("_tribunal", lugar); res = defs.pop("_res", 1); ton = defs.pop("_tono", None); rel = defs.pop("_rellena", {"dibujos": []}); comparte = defs.pop("_comparte", False); espera = defs.pop("_espera", None)
+defs = json.load(open(GES)); lugar = defs.pop("_lugar", [1, 0, 0]); trib = defs.pop("_tribunal", lugar); res = defs.pop("_res", 1); ton = defs.pop("_tono", None); rel = defs.pop("_rellena", {"dibujos": []}); comparte = defs.pop("_comparte", False); espera = defs.pop("_espera", None); listo = defs.pop("_listo", False)
 clips = {os.path.basename(c)[:-5].lower(): json.load(open(c)) for c in glob.glob(SRC + "/clips/*.json")}
 print("clips sin gesto propio:", sorted(set(clips) - {d.get("clip", g) for g, d in defs.items()}) or "ninguno")
 for g, d in defs.items():
@@ -106,7 +107,7 @@ if comparte:
     madre_, var_ = madre, es_var; madre = lambda i: pega.get(i) if i in pega else madre_(i); es_var = lambda i: i in pega or var_(i)
 usados |= {madre(i) for i in list(usados) if es_var(i)}
 from sombras_hd import varios      # la luz y la sombra comunes a todos (sombras_hd.py)
-carga_.update(varios({i: carga(i) for i in sorted(usados, key=str)}, QUIEN, {i: madre(i) for i in usados if es_var(i)}))
+if not listo: carga_.update(varios({i: carga(i) for i in sorted(usados, key=str)}, QUIEN, {i: madre(i) for i in usados if es_var(i)}))
 def parche(i, im):
     from PIL import ImageChops
     b = carga(madre(i)); d = ImageChops.difference(im, b); d = max_canal(d).point(lambda v: 255 if v > 24 else 0).getbbox() or (0, 0, 1, 1)

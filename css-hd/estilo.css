@@ -90,7 +90,7 @@ body{display:grid;place-items:center;font-family:"Noto Serif",Georgia,serif;font
 /* Objeto que alguien muestra (línea con muestra:"ruta") */
 #objeto{position:absolute;left:7%;top:14%;width:21cqw;height:21cqw;padding:1.4cqw;object-fit:contain;background:#faf6ea;border:.3cqw solid #2c6a30;outline:.16cqw solid var(--borde);display:none;pointer-events:none}
 #objeto.ve{display:block}
-.rojo{color:#ff6a5c}
+.rojo{color:#ff6a5c} .verde{color:#5fe36a}
 .atajos button.pulsa{animation:pulsa .55s infinite alternate}
 @keyframes pulsa{to{opacity:.35}}
 /* Historial */
