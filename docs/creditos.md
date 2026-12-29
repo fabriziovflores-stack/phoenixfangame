@@ -42,7 +42,7 @@ Licencia Creative Commons Atribución-NoComercial-CompartirIgual 3.0 (https://cr
 Se puede usar gratis en este juego mientras no se venda, dando este crédito. La carpeta guarda todos los archivos del paquete
 original (incluidos `readme.txt` y `license.txt`), como pide el autor al redistribuirla. Fuente: http://fontstruct.com/fontstructors/caveras
 
-- `assets/musica/raskolnikov.mp3`: Preludio op. 23 n.º 5 de Serguéi Rajmáninov (obra en dominio público); versión aportada por el dueño. Voz de `assets/sonidos/raskolnikov-*.mp3`: ElevenLabs, aportada por el dueño.
+- `assets/musica/raskolnikov-objecion.mp3`: «Raskolnikov - Objection», aportada por el dueño. Voz de `assets/sonidos/raskolnikov-*.mp3`: ElevenLabs, aportada por el dueño.
 - `assets/musica/victoria.mp3`: tema de victoria compuesto por el dueño del proyecto.
 
 
