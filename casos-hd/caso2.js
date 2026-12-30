@@ -1,16 +1,20 @@
-/* Caso 2: guion del dueño (inicio, 30 de diciembre de 2026): vuelo A82, oficina de Magnum y aeropuerto. No cambiar sus frases sin preguntarle: solo se corrige ortografía.
+/* Caso 2: guion del dueño (inicio, 30 de diciembre de 2026): vuelo A82, oficina de Magnum, aeropuerto y centro de detención. No cambiar sus frases sin preguntarle: solo se corrige ortografía.
    Imágenes del vuelo: arte-original-hd/cine-caso2/ (la 04, Reaper y Hertz, y la 09, los audífonos, todavía no salen en su guion).
    Los sonidos del vuelo son provisorios, hechos con herramientas/sonidos_caso2.py.
    En la investigación, a Cross no se le ve (oculto) y la otra persona sigue a la vista.
    El policía de la puerta habla sin verse: el dibujo del policía novato es el de Reaper, el acusado (así sale en las imágenes del vuelo). */
-{ const V="assets-hd/cine/caso2/", OFICINA="assets-hd/fondos/oficina-magnum.webp", AEROPUERTO="assets-hd/fondos/aeropuerto.webp";
+{ const V="assets-hd/cine/caso2/", OFICINA="assets-hd/fondos/oficina-magnum.webp", AEROPUERTO="assets-hd/fondos/aeropuerto.webp", DETENCION="assets-hd/fondos/centro-detencion.webp";
 CASOS_HD.caso2={
-  titulo:"Caso 2", pruebas:{},
+  titulo:"Caso 2",
+  pruebas:{ nota:{nombre:"Nota de Reaper", texto:"Nota de Weasley Reaper para presentar al juzgado.", img:"assets-hd/pruebas/nota-reaper.svg"} },      // dibujo y texto provisorios
+  delante:{ [DETENCION]:{img:"assets-hd/fondos/centro-detencion-marco.webp", tras:["policia"]} },      // Reaper queda detrás del vidrio; Remi, de este lado
   personajes:{
     justo:{nombre:"Cross", hoja:"justo", gesto:"normal", oculto:true},
     remi:{nombre:"Remi", hoja:"remi", fem:true, gesto:"normal"},
     desconocido:{nombre:"¿??", hoja:"bluff", gesto:"normal"},      // Bluff hasta que dice su nombre
-    bluff:{nombre:"Bluff", hoja:"bluff", gesto:"normal"} },
+    bluff:{nombre:"Bluff", hoja:"bluff", gesto:"normal"},
+    recluso:{nombre:"¿??", hoja:"policia", gesto:"nervioso"},      // Reaper hasta que Cross se presenta
+    reaper:{nombre:"Reaper", hoja:"policia", gesto:"firme"} },
   guion:[
     /* ---------- 21 de mayo, vuelo A82 ---------- */
     {toma:{img:"negro", motor:"avion", ms:1200}},
@@ -233,7 +237,7 @@ CASOS_HD.caso2={
           {quien:"bluff", gesto:"seriedad", texto:"Fui solicitado por el fiscal de este caso."},
           {quien:"bluff", gesto:"risa", texto:"Y por eso te digo que vas a perder. Ja, ja..."},
           {quien:"justo", texto:"¿El fiscal de este caso?"}]},
-        {id:"fiscal", req:"bluff", termina:true, tema:"El fiscal de este caso", lineas:[      // se abre al terminar de hablar del inspector
+        {id:"fiscal", req:"bluff", tema:"El fiscal de este caso", lineas:[      // se abre al terminar de hablar del inspector
           {quien:"justo", texto:"Mencionaste que «fui solicitado por el fiscal»."},
           {quien:"justo", texto:"¿Qué fiscal es?"},
           {quien:"bluff", gesto:"nervios", texto:"O-oye, oye. Astuto. ¿Crees que puedo darte toda la información así como así?"},
@@ -283,14 +287,121 @@ CASOS_HD.caso2={
           {quien:"bluff", gesto:"seriedad", texto:"Policía."},
           {nombre:"Policía", texto:"SÍ, SEÑOR."},
           {quien:"bluff", gesto:"seriedad", texto:"Lleva a estos muchachos a la comisaría más cercana."},
-          {quien:"bluff", gesto:"seriedad", texto:"Donde está recluido Wesley Reaper."},
+          {quien:"bluff", gesto:"seriedad", texto:"Donde está recluido Weasley Reaper."},
           {nombre:"Policía", texto:"SÍ, SEÑOR. A LA ORDEN."},
           {quien:"bluff", gesto:"guino", texto:"De nada, chiquita."},
           {quien:"bluff", gesto:"saludo", texto:"Buena suerte, abogado Hayes."},
-          {quien:"bluff", gesto:"normal", texto:"Ven con la solicitud y te dejo investigar."}]} ] }},
+          {quien:"bluff", gesto:"normal", texto:"Ven con la solicitud y te dejo investigar."}]} ],
+      ir:[{lugar:"Centro de detención", req:"fiscal"}] }},
 
     {musica:null, toma:{img:"negro", sale:900, ms:300}},
-    {letrero:["Centro de detención"]},
-    {letrero:["Continuará..."]}      // provisorio: hasta que llegue la parte del centro de detención
+
+    /* ---------- 22 de mayo, centro de detención: en silencio hasta que empieza «Hablar» (así lo marca su guion) ---------- */
+    {punto:"Centro de detención", letrero:["Centro de detención"]},
+    {escena:{fondo:DETENCION}},
+    {quien:"remi", gesto:"tension", texto:"N-nunca había estado aquí. Qué miedo."},
+    {quien:"justo", texto:"Hablas por mí también."},
+    {quien:"justo", texto:"Qué lugar... tan frío."},
+    {quien:"remi", gesto:"decepcionada", texto:"Qué terrible es ser acusado... Puedes sentirte muy solo en ese momento."},
+    {quien:"justo", texto:"... Claro."},
+    {quien:"justo", texto:"Ahora van a traer a Weasley Reaper, el acusado del caso."},
+    {quien:"remi", gesto:"tension", texto:"Y-yo leí... sobre él."},
+    {quien:"justo", texto:"¿Sí?"},
+    {quien:"remi", gesto:"pensativa", texto:"Es un... francotirador muy condecorado."},
+    {quien:"remi", gesto:"pensativa", texto:"Leí en el periódico que... iba a ser el próximo comandante."},
+    {quien:"justo", texto:"Wow, entonces esperamos a alguien de temer."},
+    {quien:"remi", gesto:"dibujando", texto:"Sí, lo dibujaré de inmediato cuando aparezca."},
+    {nombre:"¿??", texto:"Disculpe..."},
+    {quien:"justo", texto:"Qué miedo es tratar con militares, sobre todo quienes estuvieron en la guerra."},
+    {nombre:"¿??", texto:"Estoy aquí..."},
+    {quien:"remi", gesto:"entusiasmada", texto:"¿Y cuándo aparecerá ese señor indomable, temible, titánico?"},
+    {nombre:"¿??", texto:"Aquí estoy..."},
+    {quien:"remi", gesto:"dibujando", texto:"Ya me lo imagino, mira, este boceto."},
+    {quien:"recluso", gesto:"suplica", sfx:"shock", tiembla:1, velocidad:"rapido", texto:"¡AQUÍ ESTOYYYYYY!"},
+    {quien:"justo", texto:"¿S-señor Reaper?"},
+    {quien:"remi", gesto:"sorprendida", texto:"¿Usted es la «muerte blanca»?"},
+    {quien:"recluso", gesto:"nervioso", texto:"Buenos días... ¿Q-quiénes son ustedes?"},
+    {quien:"remi", gesto:"orgullosa", texto:"Soy Remington Colt, un gusto. Dibujo cómics y también..."},
+    {quien:"remi", gesto:"tension", texto:"E-eh... rostros criminales."},
+    {quien:"recluso", gesto:"nervioso", texto:"¿Y-y por qué viene a verme a mí?"},
+    {quien:"justo", texto:"No la escuche, señor."},
+    {quien:"justo", texto:"Soy Cross Hayes, abogado defensor."},
+    {quien:"reaper", gesto:"firme", texto:"¿Abogado?"},
+    {quien:"reaper", gesto:"nervioso", texto:"Yo no pedí un abogado... además, la milicia tiene ya uno..."},
+    {quien:"justo", texto:"S-señor."},
+    {quien:"justo", texto:"Hemos venido a hacerle unas cuantas preguntas."},
+    {quien:"justo", texto:"(Solo por la curiosidad de esta niñata.)"},
+    {quien:"reaper", gesto:"cabizbajo", texto:"Está bien..."},
+
+    {punto:"Hablar con Reaper", investiga:{fondo:DETENCION, quien:"reaper", gesto:"firme", musica:"detencion",
+      hablar:[
+        {id:"reaper", tema:"Weasley Reaper", lineas:[
+          {quien:"justo", texto:"Usted es un francotirador de temer, ¿cierto?"},
+          {quien:"reaper", gesto:"nervioso", texto:"Sí... aunque algunos lo dudan por mi aspecto."},
+          {quien:"reaper", gesto:"firme", texto:"Durante la guerra me gané el apodo de «La muerte blanca»."},
+          {quien:"reaper", gesto:"cabizbajo", texto:"Y ahora cada vez que me ven, tiritan del miedo."},
+          {quien:"remi", gesto:"entusiasmada", texto:"¡Y que lo diga!"},
+          {quien:"remi", gesto:"burlona", texto:"A él solo le dicen «El Aprendiz»."},
+          {quien:"justo", texto:"(G-gracias... Remi.)"},
+          {quien:"justo", texto:"¿Qué pasó en el avión?"},
+          {quien:"reaper", gesto:"nervioso", texto:"Y-yo... la verdad es que no lo recuerdo muy bien."},
+          {quien:"reaper", gesto:"cabizbajo", texto:"Mi comandante... ha muerto."},
+          {quien:"reaper", gesto:"cabizbajo", texto:"Y sé lo que dirán, que los soldados no tenemos sentimientos."},
+          {quien:"reaper", gesto:"cabizbajo", texto:"Pero... era como mi familia."},
+          {quien:"remi", gesto:"tension", texto:"¿Usted... lo asesinó?"},
+          {quien:"reaper", gesto:"firme", texto:"Para nada."},
+          {quien:"reaper", gesto:"firme", texto:"Solo he disparado unas cuantas balas, señorita."},
+          {quien:"reaper", gesto:"firme", texto:"Y solo para salvar a mi patrulla, nada más."},
+          {quien:"reaper", gesto:"firme", texto:"El apodo me lo puso nuestro radioperador."},
+          {quien:"reaper", gesto:"cabizbajo", texto:"No soy más que Weasley."}]},
+        {id:"avion", req:"reaper", termina:true, tema:"El avión", lineas:[
+          {quien:"justo", texto:"¿Quién más venía en ese avión?"},
+          {quien:"reaper", gesto:"firme", texto:"Nuestros comandantes, Abel Stone y Nora Vesper."},
+          {quien:"reaper", gesto:"firme", texto:"Nuestra oficial, Bertha Cannon, «La Gran Bertha»."},
+          {quien:"reaper", gesto:"firme", texto:"Y el radioperador. Hertz."},
+          {quien:"reaper", gesto:"cabizbajo", texto:"Todos... me vieron a mí."},
+          {quien:"remi", gesto:"tension", texto:"¿A usted?"},
+          {quien:"reaper", gesto:"suplica", sfx:"badum", velocidad:"normal", texto:"Me vieron con el cuerpo y con las manos ensangrentadas."},
+          {quien:"justo", texto:"(... Ay... no.)"},
+          {quien:"reaper", gesto:"firme", texto:"Veníamos de una delegación de Ruxia."},
+          {quien:"reaper", gesto:"firme", texto:"Estamos en tiempos de paz, sabe."},
+          {quien:"reaper", gesto:"nervioso", texto:"Este caso... puede tener consecuencias gravísimas."},
+          {quien:"justo", texto:"¡Pero el que ha fallecido es capitalino!"},
+          {quien:"reaper", gesto:"nervioso", texto:"Me pueden acusar de espía, señor abogado."},
+          {quien:"reaper", gesto:"nervioso", texto:"O peor, de mercenario."},
+          {quien:"reaper", gesto:"suplica", texto:"Quise... cuidar a mi familia. Y ahora estoy envuelto en un crimen."},
+          {quien:"reaper", gesto:"cabizbajo", texto:"Váyase. No quiero seguir hablando."},
+          {quien:"remi", gesto:"decepcionada", texto:"Cross... él está..."},
+          {quien:"justo", texto:"..."},
+          {quien:"justo", texto:"Señor Reaper."},
+          {quien:"justo", texto:"Déjeme defenderlo."},
+          {quien:"justo", texto:"Yo... y-yo confío en usted."},
+          {quien:"justo", texto:"Usted no lo hizo. ¿Cierto?"},
+          {quien:"reaper", gesto:"cabizbajo", texto:"..."},
+          {quien:"reaper", gesto:"firme", texto:"No, señor Hayes. No lo hice."},
+          {quien:"reaper", gesto:"nervioso", texto:"¿Por qué quiere defenderme tanto?"},
+          {quien:"justo", texto:"... Yo... confío en usted, en sus palabras."},
+          {quien:"justo", texto:"Y en su acto de cuidar a su familia."},
+          {quien:"justo", texto:"Quiero ayudarle."},
+          {quien:"reaper", gesto:"cabizbajo", texto:"..."},
+          {quien:"reaper", gesto:"suplica", texto:"... Y-yo... dejo mi juicio en manos de usted, Hayes."},
+          {quien:"reaper", gesto:"firme", prueba:"nota", muestra:"assets-hd/pruebas/nota-reaper.svg", sfx:"prueba", texto:"Le daré la siguiente nota, para que la presente al juzgado."},
+          {quien:"reaper", gesto:"suplica", texto:"Por favor. Necesito la verdad."},
+          {quien:"justo", texto:"La conseguiré, señor Reaper."},
+          {quien:"remi", gesto:"entusiasmada", texto:"¡SEÑOR REAPER! Y-yo... ayudaré también."},
+          {quien:"remi", gesto:"inspirada", texto:"Usted es... increíble."},
+          {quien:"reaper", gesto:"presumido", texto:"Ja... ja... Gracias. Me sacó una sonrisa, señorita Colt."},
+          {quien:"reaper", gesto:"firme", texto:"Bien, supongo que ahora tendré que ir a hablar con ese fiscal."},
+          {quien:"justo", texto:"¿F-fiscal Raskolnikov?"},
+          {quien:"reaper", gesto:"firme", texto:"Con ese mismo. Lo conocí en el avión y ahora está a cargo de mi acusación."},
+          {quien:"reaper", gesto:"saludo", texto:"Mucha suerte, abogado. Lo veo mañana."}]} ] }},
+    {seva:true},
+    {quien:"remi", gesto:"enfadada", texto:"¡Ese Raskolniqué se las verá con nosotros!"},
+    {quien:"remi", gesto:"enfadada", texto:"No podemos fallarle al señor Weasley."},
+    {quien:"justo", texto:"No. Jamás."},
+    {quien:"justo", texto:"Volvamos al aeropuerto, ya tenemos lo que Bluff nos pidió."},
+
+    {musica:null, toma:{img:"negro", sale:900, ms:300}},
+    {letrero:["Continuará..."]}      // provisorio: hasta que llegue la vuelta al aeropuerto
   ]
 }; }

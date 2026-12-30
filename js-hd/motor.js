@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
    Al empezar el caso se bajan todas; de a poco, y sin frenar el juego, se abren las de los gestos que vienen (prepara) y se cierran las más viejas.
    Un paso del guion no empieza hasta que su dibujo está abierto: así la escena, la persona y el texto cambian a tiempo. */
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=87`;
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=88`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
   return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return document.createElement("canvas"); });
@@ -132,6 +132,7 @@ function dibuja(ahora){
   avanzaEntrada(ahora); escribeHasta(ahora);
   const f=cuadroActual(ahora);
   if(f&&hayDibujo(actor.quien,f[0])){      // si el dibujo aún no llega, queda el cuadro anterior
+    if(capaDe!==fondo+actor.quien) capa();
     ctx.clearRect(0,0,ANCHO,ALTO); if(cerca) lentePrimerPlano(ahora);
     const t0=performance.now(); pintaActor(ctx,actor.quien,actor.g,f,puesto); ctx.setTransform(1,0,0,1,0,0);
     const demora=performance.now()-t0; if(demora>50) actor.desde+=demora;      // si el dibujo tardó en cargar, el gesto no se come sus primeros cuadros
@@ -162,7 +163,9 @@ function corta(a){
   enPuesto(a);
 }
 function borraActor(){ actor.quien=actor.gesto=actor.g=null; actor.fase="nada"; ctx.clearRect(0,0,ANCHO,ALTO); }
-function enFondo(ruta){ fondo=ruta; $("fondo").classList.remove("apagado"); puesto=null; imagen("fondo",ruta); imagen("mesa",null); }
+/* Un fondo puede tener algo por delante (hoy, el marco del vidrio del centro de detención): CASO.delante={"ruta del fondo":{img:"ruta", tras:[hojas que quedan detrás]}}. Los demás se paran de este lado. */
+function enFondo(ruta){ fondo=ruta; $("fondo").classList.remove("apagado"); puesto=null; imagen("fondo",ruta); imagen("mesa",CASO?.delante?.[ruta]?.img||null); capa(); }
+let capaDe=null; function capa(){ capaDe=fondo+actor.quien; const v=!puesto&&CASO?.delante?.[fondo]; if(v) lienzo[v.tras.includes(actor.quien)?"after":"before"]($("mesa")); }   // se mueve el marco y no a la persona, para no cortarle el fundido
 function enPuesto(p){ $("fondo").classList.remove("apagado"); if(p===puesto) return; puesto=p; $("personaje")[PUESTOS[p].delante?"before":"after"]($("mesa")); imagen("fondo",`${TRIB}${p}.webp`); imagen("mesa",PUESTOS[p].mesa?`${TRIB}mesa-${p}.webp`:null); }
 /* Barrido de cámara (cuando alguien interrumpe): la escena sale con su personaje, la sala pasa borrosa y entra la otra
    escena con el suyo ya en pose. Parte y llega suave; lo borroso depende de la velocidad. El resto de los cambios es corte. */
@@ -543,7 +546,7 @@ function empieza(caso,g,punto){ audio(); CASO=caso; pc=0; fondo=null; puesto=nul
 /* Precarga: todas las hojas de los personajes del caso se bajan antes de empezar, para que nada aparezca tarde */
 function precarga(caso,avance){
   const ims=[], lams=[...new Set(Object.values(caso.personajes).map(ch=>ch.hoja))].filter(q=>PERSONAJES_HD[q]).flatMap(q=>Array.from({length:PERSONAJES_HD[q].partes},(_,n)=>`${q}/${n}`));
-  const fondos=caso.guion.map(p=>p.fondo||p.escena?.fondo||p.toma?.img||p.investiga?.fondo).filter(f=>f&&f!=="negro");
+  const fondos=Object.values(caso.delante||{}).map(v=>v.img).concat(caso.guion.map(p=>p.fondo||p.escena?.fondo||p.toma?.img||p.investiga?.fondo)).filter(f=>f&&f!=="negro");
   if(caso.guion.some(p=>p.lugar==="tribunal")) for(const [n,q] of Object.entries(PUESTOS)) fondos.push(TRIB+n+".webp",...(q.mesa?[`${TRIB}mesa-${n}.webp`]:[]),TRIB+"panorama.webp",TRIB+"barrido.webp");
   fondos.push(...caso.guion.flatMap(p=>[p.senalar?.img,p.muestra]).filter(Boolean),...Object.values(caso.pruebas||{}).map(p=>p.img),...Object.keys(VOZ.justo).map(b=>`assets-hd/burbujas/${b}.webp`));
   for(const f of new Set(fondos))ims.push(img(f));
