@@ -37,6 +37,7 @@ CASOS_HD.nuevos={
     {quien:"oficial", gesto:"carcajada", texto:"Gesto «carcajada». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     {quien:"oficial", gesto:"sorpresa", texto:"Gesto «sorpresa». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     {quien:"oficial", gesto:"acusacion", texto:"Gesto «acusación». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"oficial", gesto:"gorra", texto:"Gesto «gorra». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     {quien:"oficial", gesto:"quiebre", texto:"Gesto «quiebre». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     {quien:"oficial", gesto:"derrota", texto:"Gesto «derrota». Hablo un poco más, para que se vea bien cómo muevo la boca."}
   ]

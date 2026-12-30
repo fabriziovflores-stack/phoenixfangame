@@ -1,0 +1,13 @@
+{
+ "_lugar": [0.675, 0, 0],
+ "_res": 1.75,
+ "_espera": [38, 119],
+ "serenidad": {"base": "serenidad_c", "habla": "serenidad_m:6 serenidad_a:7.8 serenidad_c:6 serenidad_a:6 serenidad_m:6.6 serenidad_c:7.2", "parpadeo": "serenidad_p:6"},
+ "burla": {"base": "burla_c", "habla": "burla_a:7.8 burla_m:6 burla_c:7.2 burla_a:8.4 burla_c:7.2", "parpadeo": "burla_p:5.4"},
+ "saludo": {"base": "saludo_c", "habla": "saludo_a:8.4 saludo_m:7.2 saludo_a:7.2 saludo_c:7.2", "parpadeo": "saludo_p:6.6"},
+ "carcajada": {"base": "carcajada_c", "habla": "carcajada_m:14.4 carcajada_a:6 carcajada_m:12.6 carcajada_a:6.6 carcajada_m:19.2 carcajada_c:7.2", "entrada": "burla_c:22.2 carcajada_c:9.6"},
+ "sorpresa": {"base": "sorpresa_c", "habla": "sorpresa_c:6 sorpresa_a:7.8 sorpresa_m:6 sorpresa_a:6 sorpresa_c:6.6", "parpadeo": "sorpresa_p:6"},
+ "acusacion": {"base": "acusacion_c", "habla": "acusacion_a:6.6 acusacion_c:8.4 acusacion_a:6 acusacion_m:13.2 acusacion_a:6 acusacion_c:7.2", "parpadeo": "acusacion_p:6.6"},
+ "quiebre": {"base": "quiebre_c", "habla": "quiebre_a:6 quiebre_m:10.2 quiebre_a:5.4 quiebre_c:7.2"},
+ "derrota": {"base": "derrota_c", "habla": "derrota_m:8.4 derrota_a:9.6 derrota_m:7.8 derrota_a:9.6 derrota_m:7.8 derrota_c:7.2", "parpadeo": "derrota_p:24.6", "entrada": "gorra1:7.2 gorra2:9 derrota_p:24.6"}
+}

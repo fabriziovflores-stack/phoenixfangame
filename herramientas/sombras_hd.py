@@ -40,7 +40,7 @@ def forma_piel(piel, quien, k):
         yy = np.arange(f.shape[0])[:, None]; f = np.maximum(f, g(s, 4*k)*.9*(piel & (e != i) & (yy > y0)))
     return f
 # dibujos que llegan con colores planos: el pelo, la gorra, la capa y el dorado también reciben volumen, y se cuidan sus costuras finas y sus lágrimas
-PLANO = {"oficial"}
+PLANO = set()      # la Oficial estuvo aquí hasta su tercera entrega, que ya trae sus sombras
 def lagrimas(v, L, dentro):
     """gotas y lágrimas dibujadas con borde casi blanco sobre la piel (los triángulos son más rosados)"""
     e, n = nd.label(dentro & (L > 185) & (v[..., 2] > 170), np.ones((3, 3))); r = np.zeros(L.shape, bool)
