@@ -23,7 +23,7 @@ function toma(m,fin){
    {investiga:{fondo, quien, gesto, musica,
       examinar:[{id, area:[x,y,ancho,alto] en % de la pantalla (o areas:[…] si está en varias partes), lineas}],
       hablar:[{id, tema, lineas}],
-      presentar:{idPrueba:[líneas]}, nada:[líneas para cualquier otra prueba],
+      presentar:{idPrueba:[líneas] | {lineas, termina:true}}, nada:[líneas para cualquier otra prueba],
       ir:[{lugar, req:"id", lineas}] }}
    Todo se puede repetir; lo ya visto lleva ✔. "req" = ese lugar (o ese tema de Hablar) no aparece hasta haber visto ese id. El paso termina al irse,
    o al terminar un tema o un objeto que lleve termina:true (sus líneas pueden faltar: el guion sigue en el paso que viene).
@@ -52,7 +52,7 @@ function investiga(d,fin){
       {texto:"Presentar",apagado:!d.presentar||!tengo.length,elige:muestra}],null,sel); };
   const temas=(sel=0)=>{ persona(true); abre("temas",d.hablar.filter(x=>!x.req||ve(x.req)).map((x,i)=>({texto:x.tema,visto:ve(x.id),elige:()=>conversa(x,()=>temas(i))})),()=>inicio(2),sel); };
   const ir=()=>abre("temas",sitios().map(x=>({texto:x.lugar,elige:()=>{ invHechos=[]; x.lineas?enFila(x.lineas,fin):fin(); }})),()=>inicio(1));
-  const muestra=()=>{ pedido={presenta(id){ pedido=null; enFila(d.presentar[id]||d.nada||[],()=>{ cuadroVe(false); inicio(3); }); }}; cuadroVe(true); abreExpediente(); inv=null; exp.alCerrar=()=>{ pedido=null; cuadroVe(false); inicio(3); }; };
+  const muestra=()=>{ pedido={presenta(id){ pedido=null; const x=d.presentar[id], sigue=x?.termina; enFila(x?.lineas||x||d.nada||[],()=>{ if(sigue){ invHechos=[]; fin(); return; } cuadroVe(false); inicio(3); }); }}; $("texto").textContent=""; cuadroVe(true); abreExpediente(); inv=null; exp.alCerrar=()=>{ pedido=null; cuadroVe(false); inicio(3); }; };
   const mira=()=>{                              // la persona se aparta y se recorre el lugar con la lupa
     borraActor(); cuadroVe(false); $("investiga").className="ve mira"; $("i-lista").replaceChildren(); $("i-atajos").hidden=false; $("lupa").innerHTML=LUPA;
     const en=()=>d.examinar.find(o=>(o.areas||[o.area]).some(([x,y,w,h])=>inv.x>=x&&inv.x<=x+w&&inv.y>=y&&inv.y<=y+h));

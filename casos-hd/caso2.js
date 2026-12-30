@@ -1,12 +1,14 @@
-/* Caso 2: guion del dueño (inicio, 30 de diciembre de 2026): vuelo A82, oficina de Magnum, aeropuerto y centro de detención. No cambiar sus frases sin preguntarle: solo se corrige ortografía.
+/* Caso 2: guion del dueño (inicio, 30 de diciembre de 2026): vuelo A82, oficina de Magnum, aeropuerto, centro de detención, vuelta al aeropuerto y cabina del avión. No cambiar sus frases sin preguntarle: solo se corrige ortografía.
    Imágenes del vuelo: arte-original-hd/cine-caso2/ (la 04, Reaper y Hertz, y la 09, los audífonos, todavía no salen en su guion).
    Los sonidos del vuelo son provisorios, hechos con herramientas/sonidos_caso2.py.
    En la investigación, a Cross no se le ve (oculto) y la otra persona sigue a la vista.
    El policía de la puerta habla sin verse: el dibujo del policía novato es el de Reaper, el acusado (así sale en las imágenes del vuelo). */
-{ const V="assets-hd/cine/caso2/", OFICINA="assets-hd/fondos/oficina-magnum.webp", AEROPUERTO="assets-hd/fondos/aeropuerto.webp", DETENCION="assets-hd/fondos/centro-detencion.webp";
+{ const V="assets-hd/cine/caso2/", OFICINA="assets-hd/fondos/oficina-magnum.webp", AEROPUERTO="assets-hd/fondos/aeropuerto.webp", DETENCION="assets-hd/fondos/centro-detencion.webp", CABINA="assets-hd/fondos/cabina-a82.webp";
 CASOS_HD.caso2={
   titulo:"Caso 2",
-  pruebas:{ nota:{nombre:"Nota de Reaper", texto:"Nota de Weasley Reaper para presentar al juzgado.", img:"assets-hd/pruebas/nota-reaper.svg"} },      // dibujo y texto provisorios
+  pruebas:{ nota:{nombre:"Solicitud de defensa", texto:"Nota de Weasley Reaper para presentar al juzgado.", img:"assets-hd/pruebas/nota-reaper.svg"},      // dibujo y texto provisorios
+    grabadora:{nombre:"Grabadora de Hertz", texto:"Reproductor portátil perteneciente a Gean Hertz. Contiene antiguas comunicaciones militares de la guerra contra Ruxia.", img:"assets-hd/pruebas/a82-grabadora.webp"} },
+    // ya recortadas, esperan su lugar en el guion: a82-autopsia, a82-plano, a82-diario, a82-boina, a82-pasajeros
   delante:{ [DETENCION]:{img:"assets-hd/fondos/centro-detencion-marco.webp", tras:["policia"]} },      // Reaper queda detrás del vidrio; Remi, de este lado
   personajes:{
     justo:{nombre:"Cross", hoja:"justo", gesto:"normal", oculto:true},
@@ -14,7 +16,9 @@ CASOS_HD.caso2={
     desconocido:{nombre:"¿??", hoja:"bluff", gesto:"normal"},      // Bluff hasta que dice su nombre
     bluff:{nombre:"Bluff", hoja:"bluff", gesto:"normal"},
     recluso:{nombre:"¿??", hoja:"policia", gesto:"nervioso"},      // Reaper hasta que Cross se presenta
-    reaper:{nombre:"Reaper", hoja:"policia", gesto:"firme"} },
+    reaper:{nombre:"Reaper", hoja:"policia", gesto:"firme"},
+    audifonos:{nombre:"¿??", hoja:"milo", gesto:"firme"},      // Hertz hasta que dice su nombre
+    hertz:{nombre:"Hertz", hoja:"milo", gesto:"firme"} },
   guion:[
     /* ---------- 21 de mayo, vuelo A82 ---------- */
     {toma:{img:"negro", motor:"avion", ms:1200}},
@@ -373,20 +377,21 @@ CASOS_HD.caso2={
           {quien:"reaper", gesto:"cabizbajo", texto:"Váyase. No quiero seguir hablando."},
           {quien:"remi", gesto:"decepcionada", texto:"Cross... él está..."},
           {quien:"justo", texto:"..."},
+          {aparece:"reaper", gesto:"cabizbajo", ms:1},      // corte a él: Cross le habla mirándolo; en todo este momento va triste, no nervioso (pedido del dueño)
           {quien:"justo", texto:"Señor Reaper."},
           {quien:"justo", texto:"Déjeme defenderlo."},
           {quien:"justo", texto:"Yo... y-yo confío en usted."},
           {quien:"justo", texto:"Usted no lo hizo. ¿Cierto?"},
           {quien:"reaper", gesto:"cabizbajo", texto:"..."},
-          {quien:"reaper", gesto:"firme", texto:"No, señor Hayes. No lo hice."},
-          {quien:"reaper", gesto:"nervioso", texto:"¿Por qué quiere defenderme tanto?"},
+          {quien:"reaper", gesto:"cabizbajo", texto:"No, señor Hayes. No lo hice."},
+          {quien:"reaper", gesto:"cabizbajo", texto:"¿Por qué quiere defenderme tanto?"},
           {quien:"justo", texto:"... Yo... confío en usted, en sus palabras."},
           {quien:"justo", texto:"Y en su acto de cuidar a su familia."},
           {quien:"justo", texto:"Quiero ayudarle."},
           {quien:"reaper", gesto:"cabizbajo", texto:"..."},
-          {quien:"reaper", gesto:"suplica", texto:"... Y-yo... dejo mi juicio en manos de usted, Hayes."},
-          {quien:"reaper", gesto:"firme", prueba:"nota", muestra:"assets-hd/pruebas/nota-reaper.svg", sfx:"prueba", texto:"Le daré la siguiente nota, para que la presente al juzgado."},
-          {quien:"reaper", gesto:"suplica", texto:"Por favor. Necesito la verdad."},
+          {quien:"reaper", gesto:"cabizbajo", texto:"... Y-yo... dejo mi juicio en manos de usted, Hayes."},
+          {quien:"reaper", gesto:"cabizbajo", prueba:"nota", muestra:"assets-hd/pruebas/nota-reaper.svg", sfx:"prueba", texto:"Le daré la siguiente nota, para que la presente al juzgado."},
+          {quien:"reaper", gesto:"cabizbajo", texto:"Por favor. Necesito la verdad."},
           {quien:"justo", texto:"La conseguiré, señor Reaper."},
           {quien:"remi", gesto:"entusiasmada", texto:"¡SEÑOR REAPER! Y-yo... ayudaré también."},
           {quien:"remi", gesto:"inspirada", texto:"Usted es... increíble."},
@@ -402,6 +407,114 @@ CASOS_HD.caso2={
     {quien:"justo", texto:"Volvamos al aeropuerto, ya tenemos lo que Bluff nos pidió."},
 
     {musica:null, toma:{img:"negro", sale:900, ms:300}},
-    {letrero:["Continuará..."]}      // provisorio: hasta que llegue la vuelta al aeropuerto
+
+    /* ---------- 22 de mayo, de vuelta en el aeropuerto ---------- */
+    {punto:"Volver con Bluff", letrero:["Aeropuerto Internacional","La Capital"]},
+    {escena:{fondo:AEROPUERTO}},
+    {quien:"bluff", gesto:"normal", musica:"bluff", texto:"Bueno, bueno."},
+    {quien:"bluff", gesto:"normal", texto:"Volvieron."},
+    {quien:"bluff", gesto:"seriedad", texto:"¿Trajeron lo que les pedí?"},
+    {investiga:{fondo:AEROPUERTO, quien:"bluff", gesto:"normal", musica:"bluff",
+      hablar:[
+        {id:"fiscal", tema:"El fiscal de este caso", lineas:[      // sus mismas frases de la primera vez, solo las que tratan del fiscal
+          {quien:"justo", texto:"¿Fiscal Raskolnikov?"},
+          {quien:"justo", texto:"¿No suena a nombre ruxiano?"},
+          {quien:"remi", gesto:"pensativa", texto:"Sí, es ruxiano el nombre."},
+          {quien:"bluff", gesto:"normal", texto:"Ah, sí. Eso te lo puedo decir."},
+          {quien:"bluff", gesto:"seriedad", texto:"Es un refugiado."},
+          {quien:"bluff", gesto:"seriedad", texto:"Desde pequeño vivió y creció por la capital."},
+          {quien:"bluff", gesto:"seriedad", texto:"De hecho, por eso es tan respetado."},
+          {quien:"bluff", gesto:"seriedad", texto:"Luchó en la guerra."},
+          {quien:"bluff", gesto:"normal", texto:"Y además es fiscal. Ja, las tiene todas."}]} ],
+      presentar:{ nota:{termina:true, lineas:[
+          {quien:"justo", muestra:"assets-hd/pruebas/nota-reaper.svg", texto:"Aquí tienes, Bluff. La solicitud de defensa."},
+          {quien:"bluff", gesto:"nervios", texto:"W-wow, lo consiguieron."},
+          {quien:"bluff", gesto:"normal", texto:"Pensé que... el chico no iba a dejar que lo defendieran."},
+          {quien:"bluff", gesto:"seriedad", texto:"Bueno, nosotros ya investigamos todo."},
+          {quien:"bluff", gesto:"seriedad", texto:"Y tenemos a los testigos."},
+          {quien:"bluff", gesto:"normal", texto:"Puedes hablar con ellos."},
+          {quien:"justo", texto:"¿Están aquí todos?"},
+          {quien:"bluff", gesto:"normal", texto:"El chico de los audífonos y la morena gigantona están."},
+          {quien:"bluff", gesto:"normal", texto:"La comandante está en el centro."},
+          {quien:"justo", texto:"Vale..."},
+          {quien:"justo", texto:"Gracias, Bluff."},
+          {quien:"bluff", gesto:"saludo", texto:"De nada, abogado."},
+          {quien:"bluff", gesto:"seriedad", texto:"Pero no te confundas."},
+          {quien:"justo", texto:"¿...?"},
+          {quien:"bluff", gesto:"seriedad", texto:"Yo estoy del lado de Raskolnikov."},
+          {quien:"bluff", gesto:"guino", texto:"Así que sin rencores."},
+          {quien:"remi", gesto:"tension", texto:"S-señor Bluff..."},
+          {quien:"bluff", gesto:"saludo", texto:"Nos vemos mañana en el juicio."}]} } }},
+    {seva:true, musica:null},
+    {quien:"remi", gesto:"decepcionada", texto:"N-noooo, quería dibujarlo..."},
+    {quien:"justo", texto:"Me causa más misterio el fiscal... que el mismo caso."},
+    {quien:"justo", texto:"Bien, entremos a investigar."},
+    {quien:"remi", gesto:"entusiasmada", texto:"¡A la orden, capitán!"},
+    {quien:"justo", texto:"No es buena idea hacer... ese chiste."},
+    {investiga:{fondo:AEROPUERTO, quien:"remi", gesto:"normal", ir:[{lugar:"Cabina del A82"}] }},
+
+    {musica:null, toma:{img:"negro", sale:900, ms:300}},
+
+    /* ---------- 22 de mayo, cabina del A82 ---------- */
+    {punto:"Cabina del A82", letrero:["Cabina del A82"]},
+    {escena:{fondo:CABINA}},
+    {quien:"justo", musica:"investigacion", texto:"Qué avión más espacioso, mira. Tiene doble compartimiento."},
+    {quien:"remi", gesto:"inspirada", texto:"Asientos de primera clase, nunca he viajado en uno de estos."},
+    {quien:"justo", texto:"¿Nunca?"},
+    {quien:"remi", gesto:"tension", texto:"N-no."},
+    {quien:"remi", gesto:"tension", texto:"Bueno, una vez sí, pero..."},
+    {nombre:"¿??", texto:"Qué frecuencia más rara de voz tienen ustedes dos."},
+    {nombre:"¿??", texto:"¿Acaso no escuchan ese blip, blip cada vez que hablan?"},
+    {quien:"justo", sfx:"shock", texto:"¡¿Q-quién es usted?!"},
+    {quien:"audifonos", gesto:"entusiasmo", texto:"Blip, blip... Qué... divertido suena."},
+    {quien:"remi", gesto:"pensativa", texto:"Por esos audífonos deduzco que es..."},
+    {quien:"remi", gesto:"senalando", texto:"¡El encargado de música del avión!"},
+    {quien:"justo", texto:"N-no suena música en el avión, Remi."},
+    {quien:"audifonos", gesto:"saludo", texto:"Saludos, pasajeros."},
+    {quien:"audifonos", gesto:"firme", texto:"Tampoco soy el capitán del avión."},
+    {quien:"audifonos", gesto:"firme", texto:"Soy un simple militar de oficina."},
+    {quien:"audifonos", gesto:"presumido", texto:"Hertz. Gean Hertz."},
+    {quien:"justo", texto:"Un gusto, señor Hertz."},
+    {quien:"justo", texto:"Soy el abogado Hayes, y ella es Remington Colt, mi asistente."},
+    {quien:"remi", gesto:"enfadada", texto:"¡N-no soy tu asistente!"},
+    {quien:"hertz", gesto:"firme", texto:"Supongo que son inspectores."},
+    {quien:"justo", texto:"No, señor. Soy el abogado del señor Reaper."},
+    {quien:"hertz", gesto:"alza", texto:"¿Abogado?"},
+    {quien:"hertz", gesto:"nervioso", texto:"No sabía que Reaper pediría un abogado externo."},
+    {quien:"justo", texto:"¿Puede contestar unas preguntas?"},
+    {quien:"hertz", gesto:"firme", texto:"Por supuesto."},
+    {punto:"Hablar con Hertz", investiga:{fondo:CABINA, quien:"hertz", gesto:"firme", musica:"investigacion",
+      hablar:[
+        {id:"hertz", tema:"Gean Hertz", lineas:[
+          {quien:"justo", texto:"Usted es un radioperador, ¿cierto?"},
+          {quien:"hertz", gesto:"presumido", texto:"Así es, controlo la comunicación en el campo de batalla."},
+          {quien:"hertz", gesto:"firme", texto:"Voy con mi mochila avanzando hasta alcanzar al capitán."},
+          {quien:"justo", texto:"¿Y luego?"},
+          {quien:"hertz", gesto:"entusiasmo", texto:"Y luego corro para pasar la voz."},
+          {quien:"justo", texto:"¿Ha disparado alguna vez?"},
+          {quien:"hertz", gesto:"nervioso", texto:"En... pocas ocasiones."},
+          {quien:"hertz", gesto:"firme", texto:"Soy más de telecomunicaciones, ¿sabe?"}]},
+        {id:"vuelo", req:"hertz", termina:true, tema:"Qué sucedió en el vuelo", lineas:[      // termina: provisorio, hasta que siga el guion de la cabina
+          {quien:"justo", texto:"¿Podría decirnos qué sucedió en el vuelo?"},
+          {quien:"hertz", gesto:"firme", texto:"Sí, por supuesto."},
+          {quien:"hertz", gesto:"firme", texto:"Yo... escuchaba un audio."},
+          {quien:"hertz", gesto:"alza", texto:"De pronto, ¡un sonido fuerte!"},
+          {quien:"justo", texto:"¿Un disparo?"},
+          {quien:"hertz", gesto:"firme", texto:"Nah, una turbulencia."},
+          {quien:"hertz", gesto:"firme", texto:"Luego llegó la Muerte Blanca a mi asiento."},
+          {quien:"hertz", gesto:"cabizbajo", texto:"Me dijo..."},
+          {quien:"hertz", gesto:"nervioso", texto:"No recuerdo qué me dijo. Estaba pendiente de mi audio."},
+          {quien:"hertz", gesto:"firme", texto:"Luego se levantó de nuevo."},
+          {quien:"justo", texto:"¿Qué estaba haciendo cuando Reaper abandonó su asiento?"},
+          {quien:"hertz", gesto:"firme", texto:"Escuchaba unas antiguas comunicaciones militares."},
+          {quien:"remi", gesto:"tension", texto:"¿Escuchas eso por diversión?"},
+          {quien:"hertz", gesto:"entusiasmo", texto:"¡Por supuesto! Son las comunicaciones originales de nuestro escuadrón durante la guerra contra Ruxia."},
+          {quien:"remi", gesto:"pensativa", texto:"Cada uno tiene sus pasatiempos, supongo..."},
+          {quien:"hertz", gesto:"presumido", texto:"¿Quieren escucharlas? Puedo prestarles mi grabadora."},
+          {quien:"justo", texto:"(Quizás encontremos algo relacionado con el caso...)"},
+          {nombre:"", prueba:"grabadora", muestra:"assets-hd/pruebas/a82-grabadora.webp", sfx:"prueba", texto:"Se ha añadido la grabadora de Hertz al expediente judicial."}]} ] }},
+
+    {musica:null, toma:{img:"negro", sale:900, ms:300}},
+    {letrero:["Continuará..."]}      // provisorio: hasta que siga el guion de la cabina
   ]
 }; }

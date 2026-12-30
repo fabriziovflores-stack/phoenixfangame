@@ -78,7 +78,7 @@ body{display:grid;place-items:center;font-family:"Noto Serif",Georgia,serif;font
 #portada{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9cqw;
   background:radial-gradient(#2b3566,#0d1022);color:var(--tinta)}
 .casos{display:flex;gap:1.2cqw}
-.casos.puntos{max-width:78%}
+.casos.puntos{max-width:84%;flex-wrap:wrap;justify-content:center;row-gap:.6cqw} .casos.puntos button{white-space:nowrap}
 #portada button[data-punto]{font-size:1.4cqw;padding:.45cqw 1.6cqw;background:#2c6a30}
 #portada button[data-sigue]{background:#2c6a30;padding:.7cqw 2cqw}
 #portada h1{margin:0;line-height:1.1;font-size:6cqw;font-weight:800;letter-spacing:.1em}
