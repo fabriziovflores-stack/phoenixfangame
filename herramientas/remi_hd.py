@@ -4,6 +4,7 @@ Nombres: _c dibujo en reposo (el que marca remi.json), _m y _a bocas, _p _pm _pa
 Los tiempos son los de remi.json y los del visor del dueño (la boca cambia cada 105 ms)."""
 import sys, os, json, subprocess
 from PIL import Image
+from remi_ojos import achica      # ojos más chicos, elegidos por el dueño
 A, V, T = "arte-original-hd/remi/", "visores/remi/", sys.argv[1]; W = 896
 R = json.load(open(A + "remi.json")); GE = {g["nombre"]: g for g in R["gestos"]}
 C = {"01_Neutral": "normal", "02_Pensativa": "pensativa", "03_Entusiasmada": "entusiasmada", "04_Burlona": "burlona", "05_Sorprendida": "sorprendida", "06_Enfadada": "enfadada", "07_Decepcionada": "decepcionada", "08_Inspirada": "inspirada",
@@ -15,7 +16,7 @@ def sobre(b, *l):
     for x in l: b.alpha_composite(x)
     return b
 for d in ("frames", "clips"): os.makedirs(f"{T}/{d}", exist_ok=True)
-guarda = lambda n, im: im.save(f"{T}/frames/{n}.png", compress_level=1)
+guarda = lambda n, im: achica(im, n).save(f"{T}/frames/{n}.png", compress_level=1)
 tk = lambda ms: f"{ms * 60 / 1000:g}"
 G = {"_lugar": [1.0257, 74.2, 0], "_res": 2.6667, "_espera": [147, 201], "_listo": True}      # encuadre de su guía: 385x440 desde [162,0] en 723x429
 ORDEN = "m a m c a m a c m a m c"                      # el mismo orden del visor, empezando por la primera boca
