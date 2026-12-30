@@ -39,11 +39,35 @@ def forma_piel(piel, quien, k):
         s = np.zeros_like(f); d = int(34*k); s[d:] = cara[:-d]; y0 = z[0].start+(z[0].stop-z[0].start)*.55
         yy = np.arange(f.shape[0])[:, None]; f = np.maximum(f, g(s, 4*k)*.9*(piel & (e != i) & (yy > y0)))
     return f
-def suaviza(o, dentro, piel, k):
+# dibujos que llegan con colores planos: el pelo, la gorra, la capa y el dorado también reciben volumen, y se cuidan sus costuras finas y sus lágrimas
+PLANO = {"oficial"}
+def lagrimas(v, L, dentro):
+    """gotas y lágrimas dibujadas con borde casi blanco sobre la piel (los triángulos son más rosados)"""
+    e, n = nd.label(dentro & (L > 185) & (v[..., 2] > 170), np.ones((3, 3))); r = np.zeros(L.shape, bool)
+    for i, z in enumerate(nd.find_objects(e), 1):
+        if z[0].stop-z[0].start > 40 or z[1].stop-z[1].start > 24: continue
+        z = tuple(slice(max(a.start-4, 0), a.stop+4) for a in z); m = e[z] == i; c = v[z][..., :3]; al = nd.binary_dilation(m, iterations=4) & ~nd.binary_dilation(m, iterations=2)
+        if (m & (c.min(-1) > 226)).sum() >= 8 and ((c[..., 0]-c[..., 2] > 60) & (L[z] > 150))[al].mean() > .7: r[z] |= nd.binary_dilation(nd.binary_fill_holes(nd.binary_closing(np.pad(m, 4), iterations=2))[4:-4, 4:-4], iterations=1)
+    return r
+def volumen(o, v, dentro, piel, quien, k):
+    """luz de arriba y de frente, sombra suave hacia abajo y hacia el lado contrario, en cada zona grande de un mismo material"""
+    r, gr, b = v[..., 0], v[..., 1], v[..., 2]; lx = MIRA.get(quien, 0); libre = dentro & ~nd.binary_dilation(piel, iterations=2); q = int(4*k); p = int(60*k)
+    for m, sombra, brillo in ((libre & (r > 1.7*gr) & (r > 60) & (gr < 100), .30, .17), (libre & (b > r+8) & (b < 130), .34, .16), (libre & (r > gr+20) & (gr > b+40) & (r > 130), .24, .10)):      # pelo, tela azul, dorado
+        e, n = nd.label(nd.binary_closing(np.pad(m, p), iterations=q)); f = np.zeros(e.shape, np.float32)
+        for i, z in enumerate(nd.find_objects(e), 1):
+            t = e[z] == i; A = int(t.sum())
+            if A < 900*k*k: continue
+            t = np.pad(t, p); sg = float(np.clip(.13*np.sqrt(A), 7*k, 26*k)); gy, gx = np.gradient(g(nd.binary_fill_holes(t), sg)); s = (gx*lx-gy*.55)*sg*2.5; f[z] = np.where(t, s, 0)[p:-p, p:-p]+f[z]
+        s = g(f, 3*k)[p:-p, p:-p]; w = np.where(m, 1., 0.); w = g(w, .7)*nd.binary_dilation(m)      # + abajo (sombra), - arriba (luz)
+        o = o*(1-w*sombra*paso(s, .05, .6))[..., None]; o = o+(255-o)*(w*brillo*paso(-s, .1, .75))[..., None]*np.array((1, .86, .84) if brillo == .17 else (.8, .85, 1) if brillo == .16 else (1, .9, .6))
+    return o.astype(np.float32)
+def suaviza(o, dentro, piel, k, plano=False):
     """pelo y ropa: el paso entre dos tonos del mismo color deja de ser un corte; las líneas y los cambios de color (rayas, corbata, números) quedan igual"""
     if not dentro.any(): return o
     ys, xs = np.where(dentro); z = np.s_[ys.min():ys.max()+1, xs.min():xs.max()+1]; c = o[z].copy(); L = c@np.array((.3, .59, .11), np.float32); n = int(6*k)|1
-    C = cv2.morphologyEx(L.astype(np.float32), cv2.MORPH_CLOSE, np.ones((n, n), np.uint8)); linea = (L < 20) | (L < .46*C) | ((C > 130) & (C-L > 60)) | ~dentro[z]; e, m = nd.label(linea, np.ones((3, 3))); q = np.bincount(e.ravel()) < 90*k*k; q[0] = False; linea &= ~(q[e] & ~nd.binary_dilation(piel[z], iterations=round(7*k)))      # rayitas sueltas del pelo
+    C = cv2.morphologyEx(L.astype(np.float32), cv2.MORPH_CLOSE, np.ones((n, n), np.uint8)); linea = (L < 20) | (L < .46*C) | ((C > 130) & (C-L > 60)) | ~dentro[z]
+    if plano: linea |= (C-L > 9) & (L < .8*C) & (cv2.morphologyEx(L.astype(np.float32), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))-L > 9)      # costuras oscuras sobre tela oscura
+    e, m = nd.label(linea, np.ones((3, 3))); q = np.bincount(e.ravel()) < 90*k*k; q[0] = False; linea &= ~(q[e] & ~nd.binary_dilation(piel[z], iterations=round(7*k)))      # rayitas sueltas del pelo
     linea = nd.binary_dilation(linea, np.ones((3, 3)), iterations=2); linea |= nd.binary_dilation(piel[z], iterations=2); croma = c/(c.sum(-1, keepdims=True)+12); R = round(5*k); sg = 2.7*k
     for eje in (0, 1, 0, 1):
         num = c.copy(); den = np.ones(L.shape, np.float32); T = lambda x, i, j: x[i:j] if eje == 0 else x[:, i:j]; N = L.shape[eje]
@@ -64,7 +88,8 @@ def acaba(im, quien):
     k = K.get(quien, 1.); v = np.array(im).astype(np.float32); T = tez(v, quien) if quien in TEZ else None
     if T is not None: v[..., :3] = np.minimum(v[..., :3]*T, 255)
     al = v[..., 3]; dentro = al > 60; L = .3*v[..., 0]+.59*v[..., 1]+.11*v[..., 2]; o = v[..., :3].copy()
-    piel = zonas_piel(v, L, dentro)
+    piel = zonas_piel(v, L, dentro); plano = quien in PLANO
+    if plano: piel &= ~lagrimas(v, L, dentro)
     if piel.sum() < 300: return im
     med = cv2.medianBlur(v[..., :3].astype(np.uint8), int(7*k)|1).astype(np.float32); Lm = .3*med[..., 0]+.59*med[..., 1]+.11*med[..., 2]
     limpio = piel & (L > 112) & (L > Lm-24); s0 = np.clip((198-Lm)/38, 0, 1.2)*.78                 # la sombra que ya trae el dibujo...
@@ -77,7 +102,8 @@ def acaba(im, quien):
     raz = np.where(limpio[..., None], raz, g(raz, 1.3*k)/w)      # los bordes contra las líneas siguen a la piel de al lado
     borde = nd.binary_dilation(piel, iterations=max(1, round(1.6*k))) & dentro; sat = (o[..., 0]-o[..., 2])/np.maximum(o[..., 0], 1); borde &= piel | ((sat > .2) & (sat < .7))
     m = g(borde, .7)[..., None]*np.clip(w*40, 0, 1); o = o*(1-m)+o*raz*m
-    o = suaviza(o, dentro, piel, k)
+    o = suaviza(o, dentro, piel, k, plano)
+    if plano: o = volumen(o, v, dentro, piel, quien, k)
     if T is not None: o /= T
     return Image.fromarray(np.dstack([o, al]).clip(0, 255).round().astype(np.uint8))
 def _uno(a): cv2.setNumThreads(1); return acaba(*a)

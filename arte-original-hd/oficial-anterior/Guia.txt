@@ -1,0 +1,15 @@
+ACTA CERO    /    LA OFICIAL
+
+Extrae la carpeta y abre Galeria.html para ver los ocho gestos. Los GIF sirven de referencia para el ritmo. Usa los PNG transparentes en el juego.
+
+Tiras
+Cada tira contiene tres celdas de 896 × 1024 px. De izquierda a derecha encontrarás la base y las dos variantes de boca. Coloca el anclaje en [448, 999], justo en el borde inferior del torso visible. Puedes ocultar el borde tras la baranda del estrado.
+
+Capas
+Cada pieza ocupa el mismo lienzo. Superpón Boca_A o Boca_B sobre Base sin desplazarla. Parpadeo también se puede combinar con cualquiera de las bocas. La risa ya tiene los ojos cerrados y en el quiebre los tapa la visera.
+
+Gestos
+Quiebre.png contiene cuatro cuadros de izquierda a derecha. Sostén la primera pose, pasa por los dos cuadros de transición y termina con la gorra al pecho. En el juicio reproduce la secuencia una sola vez y enlaza con Derrota.
+
+sprites.json
+Los índices comienzan en cero. Las poses 0 a 7 admiten diálogo. Las poses 8 y 9 solo tienen Base.png y se usan al quitarse la gorra. Los cuadros 0, 1 y 2 equivalen a las tres celdas de cada tira. El cuadro 3 indica la base con la capa de parpadeo. Los tiempos se expresan en milisegundos.
