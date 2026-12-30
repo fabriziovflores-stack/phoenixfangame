@@ -390,7 +390,7 @@ CASOS_HD.caso2={
           {quien:"justo", texto:"Quiero ayudarle."},
           {quien:"reaper", gesto:"cabizbajo", texto:"..."},
           {quien:"reaper", gesto:"cabizbajo", texto:"... Y-yo... dejo mi juicio en manos de usted, Hayes."},
-          {quien:"reaper", gesto:"cabizbajo", prueba:"nota", muestra:"assets-hd/pruebas/nota-reaper.svg", sfx:"prueba", texto:"Le daré la siguiente nota, para que la presente al juzgado."},
+          {quien:"reaper", gesto:"cabizbajo", prueba:"nota", texto:"Le daré la siguiente nota, para que la presente al juzgado."},
           {quien:"reaper", gesto:"cabizbajo", texto:"Por favor. Necesito la verdad."},
           {quien:"justo", texto:"La conseguiré, señor Reaper."},
           {quien:"remi", gesto:"entusiasmada", texto:"¡SEÑOR REAPER! Y-yo... ayudaré también."},
@@ -512,7 +512,7 @@ CASOS_HD.caso2={
           {quien:"remi", gesto:"pensativa", texto:"Cada uno tiene sus pasatiempos, supongo..."},
           {quien:"hertz", gesto:"presumido", texto:"¿Quieren escucharlas? Puedo prestarles mi grabadora."},
           {quien:"justo", texto:"(Quizás encontremos algo relacionado con el caso...)"},
-          {nombre:"", prueba:"grabadora", muestra:"assets-hd/pruebas/a82-grabadora.webp", sfx:"prueba", texto:"Se ha añadido la grabadora de Hertz al expediente judicial."}]} ] }},
+          {nombre:"", prueba:"grabadora", texto:"Se ha añadido la grabadora de Hertz al expediente judicial."}]} ] }},
 
     {musica:null, toma:{img:"negro", sale:900, ms:300}},
     {letrero:["Continuará..."]}      // provisorio: hasta que siga el guion de la cabina

@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
    Al empezar el caso se bajan todas; de a poco, y sin frenar el juego, se abren las de los gestos que vienen (prepara) y se cierran las más viejas.
    Un paso del guion no empieza hasta que su dibujo está abierto: así la escena, la persona y el texto cambian a tiempo. */
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=89`;
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=90`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
   return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return document.createElement("canvas"); });
@@ -369,6 +369,13 @@ function cierraExpediente(fin){
   $("expediente").animate([{transform:"none"},{transform:"scale(.4)"}],{duration:8*TICK});
   const alCerrar=exp0?.alCerrar; luego(8*TICK,()=>{ ocupado=false; $("velo").classList.remove("ve"); $("cuadro").classList.remove("quieto"); fin?fin():alCerrar?alCerrar():subeBarra(); });
 }
+/* Ficha de la prueba recién recibida (como en el juego DS): sale sola después de la línea que trae prueba:"id" y espera al jugador.
+   Si la línea no es de nadie (nombre:""), la ficha sale con ella y se lee su texto; callada:true = entra al expediente sin ficha */
+function muestraFicha(id){
+  const p=CASO.pruebas[id], v=$("nueva"); $("n-img").src=p.img; $("n-nombre").textContent=p.nombre; $("n-texto").textContent=p.texto; sfx("prueba");
+  v.classList.add("ve"); v.animate([{transform:"scale(.82)",opacity:0},{transform:"none",opacity:1}],{duration:5*TICK});
+}
+function escondeFicha(fin){ ocupado=true; $("nueva").animate([{transform:"none"},{transform:"scale(.4)"}],{duration:8*TICK}); luego(8*TICK,()=>{ ocupado=false; $("nueva").classList.remove("ve"); fin(); }); }
 function presenta(){ if(!exp||!(examen||pedido)) return; const id=tengo[exp.sel], ex=examen||pedido; cierraExpediente(()=>ex.presenta(id)); }
 
 /* ---------- Burbuja (¡Protesto!, ¡Un momento!, ¡Toma ya!): tiempos medidos en el video del dueño, a 60 cuadros por segundo ----------
@@ -430,7 +437,7 @@ function escena(e,fin){
 
 /* ---------- Guion ---------- */
 let CASO=null, pc=0, cargando=false;
-function portada(){ turno++; opc=pedido=null; quitaVida=danada=false; limpiaJuicio(); $("opciones").classList.remove("ve"); cierraHistorial(); llenaLienzo(); ocupado=enContra=false; cartel=null; callaBulla(); $("letrero").textContent=""; $("objeto").classList.remove("ve"); negro(false); exp=null; muestraVida(); $("velo").classList.remove("ve"); $("burbuja").style.display="none"; examen=barrido=tx=alSeguir=null; actor.alEntrar=actor.golpe=null; $("barrido").style.display="none"; cuadroVe(false); musica(null); $("portada").style.display=""; pintaPortada(); }
+function portada(){ turno++; opc=pedido=null; quitaVida=danada=false; limpiaJuicio(); $("opciones").classList.remove("ve"); $("nueva").classList.remove("ve"); cierraHistorial(); llenaLienzo(); ocupado=enContra=false; cartel=null; callaBulla(); $("letrero").textContent=""; $("objeto").classList.remove("ve"); negro(false); exp=null; muestraVida(); $("velo").classList.remove("ve"); $("burbuja").style.display="none"; examen=barrido=tx=alSeguir=null; actor.alEntrar=actor.golpe=null; $("barrido").style.display="none"; cuadroVe(false); musica(null); $("portada").style.display=""; pintaPortada(); }
 function corre(){ enContra=false; muestraVida(); guarda(); const p=CASO.guion[pc++]; prepara(CASO.guion.slice(pc-1,pc+6)); if(!p){ borraGuardado(); portada(); } else if(p.testimonio) testimonio(p); else paso(p,corre); }
 function paso(p,fin){
   if(!gestosDe(p).map(([q,g])=>listoGesto(q,g)).every(Boolean)){      // espera los dibujos de este paso (casi siempre ya están)
@@ -439,13 +446,15 @@ function paso(p,fin){
   if(p.senalar){ const {senalar,lineas,error,...q}=p; q.texto?paso(q,()=>senala(p,fin)):senala(p,fin); return; }
   if(p.tarjeta){ tarjeta(p.tarjeta,fin); return; }
   if(p.reacciones){ reacciones(p,fin); return; }
-  if(p.texto&&!p.clase){ const t=parteFrase(p.texto); if(t){ const {quien,nombre,fem,gesto,puesto:u,muestra,velocidad,primerPlano}=p; enFila([{...p,texto:t[0]},{quien,nombre,fem,gesto,puesto:u,muestra,velocidad,primerPlano,texto:t[1]}],fin); return; } }
+  if(p.texto&&!p.clase){ const t=parteFrase(p.texto); if(t){ const {quien,nombre,fem,gesto,puesto:u,muestra,velocidad,primerPlano,prueba}=p; enFila([{...p,texto:t[0],prueba:undefined},{prueba,quien,nombre,fem,gesto,puesto:u,muestra,velocidad,primerPlano,texto:t[1]}],fin); return; } }
   if(danada){ danada=false; quitaVida=true; }
   const tema=temaDe(p);
   if(tema){ const {burbuja:b,musica:_,...q}=p; musica(null,true); callaBulla(); const lista=new Audio(`assets/musica/${tema}.mp3`); lista.preload="auto";
     burbuja(b,p.quien,()=>paso({barrido:true,enPose:true,...q,tema,espera:TEMA_MS[0]+TEMA_MS[1]},fin)); return; }
   if(p.burbuja){ const {burbuja:b,...q}=p; if(q.musica===null){ musica(null,true); delete q.musica; } burbuja(b,p.quien,()=>paso({barrido:true,...q},fin)); return; }
-  for(const id of [].concat(p.prueba||[])) if(!tengo.includes(id)) tengo.push(id);
+  for(const id of [].concat(p.prueba||[])) if(!tengo.includes(id)){ tengo.push(id); if(p.callada) continue;      // prueba nueva: el juego se detiene y muestra su ficha
+    if(p.quien||p.nombre||!p.texto){ const sigue=fin; fin=()=>paso({nombre:"",ficha:id,texto:`Se ha añadido «${CASO.pruebas[id].nombre}» al expediente judicial.`},sigue); } else p={...p,ficha:id}; }
+  if(p.ficha){ const sigue=fin; muestraFicha(p.ficha); fin=()=>escondeFicha(sigue); }
   if(p.historial) conHistorial=true;
   for(const b of ["historial","expediente"]) $("b-"+b).classList.toggle("pulsa",p.pulsa===b);   // pulsa:"historial"|"expediente" = ese botón parpadea
   if(p.dano){ vida=Math.max(0,vida-1); sfx("dano1"); destello("#e0261c",14); temblor(2,450); enContra=danada=true; quitaVida=false; muestraVida(); if(!vida) fin=()=>enFila(CASO.derrota||DERROTA,()=>{ llenaVida(); portada(); }); }
