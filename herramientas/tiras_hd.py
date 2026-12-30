@@ -9,7 +9,12 @@ QUIEN, T = sys.argv[1:3]; A = f"arte-original-hd/{QUIEN}/"; W = 896; R = json.lo
 N = {"policia": "firme alza saludo entusiasmo cabizbajo nervioso suplica presumido", "vera": "firme cuenta acusacion sorpresa contrarreloj frustracion", "milo": "confianza escucha reconoce acople excusa abatido", "oficial": "serenidad burla saludo carcajada sorpresa acusacion quiebre derrota gorra"}[QUIEN].split()
 # espera = ojos abiertos antes del primer parpadeo y entre los siguientes, según la animación «Firme» (policía) y «Muestra» (testigos)
 ESPERA = {"policia": [48, 148], "vera": [47, 211], "milo": [151, 354], "oficial": [38, 119]}[QUIEN]
-abre = lambda f: Image.open(A + f).convert("RGBA")
+def abre(f):
+    im = Image.open(A + f).convert("RGBA")
+    if QUIEN != "policia": return im
+    # el uniforme del policía viene morado: azul marino, como en su primera entrega (blancos, piel, cuero y dorado quedan igual); fuera los puntitos casi invisibles del recorte
+    v = np.asarray(im).astype(np.float32); r, g, b = v[..., 0], v[..., 1], v[..., 2]; t = lambda x: np.clip(x, 0, 1); w = (t((b - r - 3) / 9) * t((150 - .3 * r - .59 * g - .11 * b) / 40))[..., None]
+    v[..., :3] = v[..., :3] * (1 - w) + v[..., :3] * np.array((.84, 1, 1.08), np.float32) * w; v[v[..., 3] < 8] = 0; return Image.fromarray(v.clip(0, 255).round().astype(np.uint8))
 for d in ("frames", "clips"): os.makedirs(f"{T}/{d}", exist_ok=True)
 tk = lambda ms: f"{round(ms * 60 / 1000, 2):g}"; F = {}
 AN = {a["nombre"]: a["pasos"] for a in R["animaciones"]}
@@ -22,7 +27,7 @@ def boca_de(i):
         t = t[k[0]:k[-1] + 1] if k else []
         if len(t) > len(mejor): mejor = t
     return mejor if len(mejor) > (2 if QUIEN == "oficial" else 3) else None
-G = {"_lugar": [.7 if QUIEN == "oficial" else .675, 0, 0], "_res": 1.75, "_espera": ESPERA}
+G = {"_lugar": [.7 if QUIEN in ("oficial", "policia") else .675, 0, 0], "_res": 1.75, "_espera": ESPERA}
 for i, (g, p) in enumerate(zip(N, R["poses"])):
     im = abre(p["tira"].rsplit(".", 1)[0] + ".webp"); c = [im.crop((W * k, 0, W * (k + 1), im.height)) for k in range(3)]; r = p["reposo"]
     L = dict(enumerate(R["orden"])) if "orden" in R else {0: "c", 1: "a", 2: "m"} if r == 0 else {2: "c", 1: "a", 0: "m"}; F[i] = {k: f"{g}_{x}" for k, x in L.items()}

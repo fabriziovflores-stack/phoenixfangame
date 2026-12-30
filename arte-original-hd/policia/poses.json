@@ -1,472 +1,378 @@
 {
-  "ancho": 896,
-  "alto": 1024,
-  "anclaje": [
-    448,
-    1005
-  ],
-  "poses": [
+ "nota": "Entrega sin tiempos propios: son los de la entrega anterior del dueño (policia-anterior/poses.json), con las bocas en el orden nuevo: 0 cerrada, 1 a medias, 2 abierta, 3 parpadeo.",
+ "ancho": 896,
+ "alto": 1024,
+ "orden": "cma",
+ "poses": [
+  {
+   "nombre": "Firme",
+   "tira": "Tiras/01_Firme.webp",
+   "parpadeo": "Parpadeos/01_Firme.webp",
+   "reposo": 0
+  },
+  {
+   "nombre": "Alza la mano",
+   "tira": "Tiras/02_Alza_la_mano.webp",
+   "parpadeo": "Parpadeos/02_Alza_la_mano.webp",
+   "reposo": 0
+  },
+  {
+   "nombre": "Saludo",
+   "tira": "Tiras/03_Saludo.webp",
+   "parpadeo": "Parpadeos/03_Saludo.webp",
+   "reposo": 0
+  },
+  {
+   "nombre": "Entusiasmo",
+   "tira": "Tiras/04_Entusiasmo.webp",
+   "parpadeo": false,
+   "reposo": 0
+  },
+  {
+   "nombre": "Cabizbajo",
+   "tira": "Tiras/05_Cabizbajo.webp",
+   "parpadeo": false,
+   "reposo": 0
+  },
+  {
+   "nombre": "Nervioso",
+   "tira": "Tiras/06_Nervioso.webp",
+   "parpadeo": "Parpadeos/06_Nervioso.webp",
+   "reposo": 0
+  },
+  {
+   "nombre": "Súplica",
+   "tira": "Tiras/07_Suplica.webp",
+   "parpadeo": "Parpadeos/07_Suplica.webp",
+   "reposo": 0
+  },
+  {
+   "nombre": "Presumido",
+   "tira": "Tiras/08_Presumido.webp",
+   "parpadeo": false,
+   "reposo": 0
+  }
+ ],
+ "animaciones": [
+  {
+   "nombre": "Firme",
+   "pasos": [
     {
-      "nombre": "Firme",
-      "tira": "Tiras/01_Firme.png",
-      "capas": "Capas/01_Firme/",
-      "parpadeo": true,
-      "reposo": 0
+     "pose": 0,
+     "cuadro": 0,
+     "ms": 800
     },
     {
-      "nombre": "Alza la mano",
-      "tira": "Tiras/02_Alza_la_mano.png",
-      "capas": "Capas/02_Alza_la_mano/",
-      "parpadeo": true,
-      "reposo": 0
+     "pose": 0,
+     "cuadro": 3,
+     "ms": 100
     },
     {
-      "nombre": "Saludo",
-      "tira": "Tiras/03_Saludo.png",
-      "capas": "Capas/03_Saludo/",
-      "parpadeo": true,
-      "reposo": 0
+     "pose": 0,
+     "cuadro": 0,
+     "ms": 350
     },
     {
-      "nombre": "Entusiasmo",
-      "tira": "Tiras/04_Entusiasmo.png",
-      "capas": "Capas/04_Entusiasmo/",
-      "parpadeo": false,
-      "reposo": 2
+     "pose": 0,
+     "cuadro": 1,
+     "ms": 100
     },
     {
-      "nombre": "Cabizbajo",
-      "tira": "Tiras/05_Cabizbajo.png",
-      "capas": "Capas/05_Cabizbajo/",
-      "parpadeo": false,
-      "reposo": 0
+     "pose": 0,
+     "cuadro": 2,
+     "ms": 130
     },
     {
-      "nombre": "Nervioso",
-      "tira": "Tiras/06_Nervioso.png",
-      "capas": "Capas/06_Nervioso/",
-      "parpadeo": true,
-      "reposo": 0
+     "pose": 0,
+     "cuadro": 1,
+     "ms": 90
     },
     {
-      "nombre": "Súplica",
-      "tira": "Tiras/07_Suplica.png",
-      "capas": "Capas/07_Suplica/",
-      "parpadeo": true,
-      "reposo": 0
+     "pose": 0,
+     "cuadro": 0,
+     "ms": 100
     },
     {
-      "nombre": "Presumido",
-      "tira": "Tiras/08_Presumido.png",
-      "capas": "Capas/08_Presumido/",
-      "parpadeo": false,
-      "reposo": 2
+     "pose": 0,
+     "cuadro": 1,
+     "ms": 100
+    },
+    {
+     "pose": 0,
+     "cuadro": 2,
+     "ms": 90
+    },
+    {
+     "pose": 0,
+     "cuadro": 0,
+     "ms": 800
     }
-  ],
-  "gestos": [
+   ]
+  },
+  {
+   "nombre": "Saludo",
+   "pasos": [
     {
-      "tira": "Gestos/Saludo.png",
-      "poses": [
-        "01_Firme",
-        "02_Alza_la_mano",
-        "03_Saludo",
-        "04_Entusiasmo"
-      ],
-      "cuadros": [
-        0,
-        1,
-        2,
-        3,
-        2,
-        1,
-        0
-      ],
-      "ms": [
-        450,
-        90,
-        500,
-        540,
-        200,
-        90,
-        400
-      ]
+     "pose": 0,
+     "cuadro": 0,
+     "ms": 430
     },
     {
-      "tira": "Gestos/Nervios.png",
-      "poses": [
-        "01_Firme",
-        "05_Cabizbajo",
-        "06_Nervioso"
-      ],
-      "cuadros": [
-        0,
-        1,
-        2,
-        1
-      ],
-      "ms": [
-        370,
-        320,
-        1000,
-        530
-      ]
+     "pose": 1,
+     "cuadro": 0,
+     "ms": 90
     },
     {
-      "tira": "Gestos/Suplica.png",
-      "poses": [
-        "06_Nervioso",
-        "07_Suplica",
-        "05_Cabizbajo"
-      ],
-      "cuadros": [
-        0,
-        1,
-        2
-      ],
-      "ms": [
-        380,
-        1200,
-        500
-      ]
+     "pose": 2,
+     "cuadro": 0,
+     "ms": 320
     },
     {
-      "tira": "Gestos/Confianza.png",
-      "poses": [
-        "01_Firme",
-        "08_Presumido"
-      ],
-      "cuadros": [
-        0,
-        1,
-        0
-      ],
-      "ms": [
-        400,
-        1250,
-        450
-      ]
+     "pose": 2,
+     "cuadro": 1,
+     "ms": 100
+    },
+    {
+     "pose": 2,
+     "cuadro": 2,
+     "ms": 130
+    },
+    {
+     "pose": 2,
+     "cuadro": 0,
+     "ms": 100
+    },
+    {
+     "pose": 3,
+     "cuadro": 1,
+     "ms": 360
+    },
+    {
+     "pose": 3,
+     "cuadro": 2,
+     "ms": 120
+    },
+    {
+     "pose": 3,
+     "cuadro": 0,
+     "ms": 370
+    },
+    {
+     "pose": 2,
+     "cuadro": 0,
+     "ms": 350
+    },
+    {
+     "pose": 1,
+     "cuadro": 0,
+     "ms": 100
+    },
+    {
+     "pose": 0,
+     "cuadro": 0,
+     "ms": 240
     }
-  ],
-  "animaciones": [
+   ]
+  },
+  {
+   "nombre": "Nervios",
+   "pasos": [
     {
-      "nombre": "Firme",
-      "pasos": [
-        {
-          "pose": 0,
-          "cuadro": 0,
-          "ms": 800
-        },
-        {
-          "pose": 0,
-          "cuadro": 3,
-          "ms": 100
-        },
-        {
-          "pose": 0,
-          "cuadro": 0,
-          "ms": 350
-        },
-        {
-          "pose": 0,
-          "cuadro": 2,
-          "ms": 100
-        },
-        {
-          "pose": 0,
-          "cuadro": 1,
-          "ms": 130
-        },
-        {
-          "pose": 0,
-          "cuadro": 2,
-          "ms": 90
-        },
-        {
-          "pose": 0,
-          "cuadro": 0,
-          "ms": 100
-        },
-        {
-          "pose": 0,
-          "cuadro": 2,
-          "ms": 100
-        },
-        {
-          "pose": 0,
-          "cuadro": 1,
-          "ms": 90
-        },
-        {
-          "pose": 0,
-          "cuadro": 0,
-          "ms": 800
-        }
-      ]
+     "pose": 0,
+     "cuadro": 0,
+     "ms": 310
     },
     {
-      "nombre": "Saludo",
-      "pasos": [
-        {
-          "pose": 0,
-          "cuadro": 0,
-          "ms": 430
-        },
-        {
-          "pose": 1,
-          "cuadro": 0,
-          "ms": 90
-        },
-        {
-          "pose": 2,
-          "cuadro": 0,
-          "ms": 320
-        },
-        {
-          "pose": 2,
-          "cuadro": 2,
-          "ms": 100
-        },
-        {
-          "pose": 2,
-          "cuadro": 1,
-          "ms": 130
-        },
-        {
-          "pose": 2,
-          "cuadro": 0,
-          "ms": 100
-        },
-        {
-          "pose": 3,
-          "cuadro": 0,
-          "ms": 360
-        },
-        {
-          "pose": 3,
-          "cuadro": 1,
-          "ms": 120
-        },
-        {
-          "pose": 3,
-          "cuadro": 2,
-          "ms": 370
-        },
-        {
-          "pose": 2,
-          "cuadro": 0,
-          "ms": 350
-        },
-        {
-          "pose": 1,
-          "cuadro": 0,
-          "ms": 100
-        },
-        {
-          "pose": 0,
-          "cuadro": 0,
-          "ms": 240
-        }
-      ]
+     "pose": 4,
+     "cuadro": 0,
+     "ms": 500
     },
     {
-      "nombre": "Nervios",
-      "pasos": [
-        {
-          "pose": 0,
-          "cuadro": 0,
-          "ms": 310
-        },
-        {
-          "pose": 4,
-          "cuadro": 0,
-          "ms": 500
-        },
-        {
-          "pose": 4,
-          "cuadro": 2,
-          "ms": 150
-        },
-        {
-          "pose": 4,
-          "cuadro": 0,
-          "ms": 180
-        },
-        {
-          "pose": 5,
-          "cuadro": 0,
-          "ms": 680
-        },
-        {
-          "pose": 5,
-          "cuadro": 3,
-          "ms": 120
-        },
-        {
-          "pose": 5,
-          "cuadro": 0,
-          "ms": 280
-        },
-        {
-          "pose": 5,
-          "cuadro": 2,
-          "ms": 110
-        },
-        {
-          "pose": 5,
-          "cuadro": 1,
-          "ms": 120
-        },
-        {
-          "pose": 5,
-          "cuadro": 2,
-          "ms": 90
-        },
-        {
-          "pose": 5,
-          "cuadro": 0,
-          "ms": 140
-        },
-        {
-          "pose": 5,
-          "cuadro": 2,
-          "ms": 120
-        },
-        {
-          "pose": 5,
-          "cuadro": 1,
-          "ms": 110
-        },
-        {
-          "pose": 5,
-          "cuadro": 0,
-          "ms": 420
-        },
-        {
-          "pose": 4,
-          "cuadro": 0,
-          "ms": 600
-        }
-      ]
+     "pose": 4,
+     "cuadro": 1,
+     "ms": 150
     },
     {
-      "nombre": "Suplica",
-      "pasos": [
-        {
-          "pose": 5,
-          "cuadro": 0,
-          "ms": 410
-        },
-        {
-          "pose": 6,
-          "cuadro": 0,
-          "ms": 340
-        },
-        {
-          "pose": 6,
-          "cuadro": 2,
-          "ms": 110
-        },
-        {
-          "pose": 6,
-          "cuadro": 1,
-          "ms": 140
-        },
-        {
-          "pose": 6,
-          "cuadro": 2,
-          "ms": 90
-        },
-        {
-          "pose": 6,
-          "cuadro": 0,
-          "ms": 150
-        },
-        {
-          "pose": 6,
-          "cuadro": 3,
-          "ms": 120
-        },
-        {
-          "pose": 6,
-          "cuadro": 0,
-          "ms": 150
-        },
-        {
-          "pose": 6,
-          "cuadro": 1,
-          "ms": 190
-        },
-        {
-          "pose": 6,
-          "cuadro": 2,
-          "ms": 120
-        },
-        {
-          "pose": 6,
-          "cuadro": 0,
-          "ms": 700
-        },
-        {
-          "pose": 4,
-          "cuadro": 0,
-          "ms": 480
-        }
-      ]
+     "pose": 4,
+     "cuadro": 0,
+     "ms": 180
     },
     {
-      "nombre": "Confianza",
-      "pasos": [
-        {
-          "pose": 0,
-          "cuadro": 0,
-          "ms": 350
-        },
-        {
-          "pose": 7,
-          "cuadro": 2,
-          "ms": 360
-        },
-        {
-          "pose": 7,
-          "cuadro": 0,
-          "ms": 430
-        },
-        {
-          "pose": 7,
-          "cuadro": 1,
-          "ms": 150
-        },
-        {
-          "pose": 7,
-          "cuadro": 0,
-          "ms": 100
-        },
-        {
-          "pose": 7,
-          "cuadro": 1,
-          "ms": 140
-        },
-        {
-          "pose": 7,
-          "cuadro": 0,
-          "ms": 110
-        },
-        {
-          "pose": 7,
-          "cuadro": 1,
-          "ms": 150
-        },
-        {
-          "pose": 7,
-          "cuadro": 2,
-          "ms": 550
-        },
-        {
-          "pose": 7,
-          "cuadro": 0,
-          "ms": 650
-        }
-      ]
+     "pose": 5,
+     "cuadro": 0,
+     "ms": 680
+    },
+    {
+     "pose": 5,
+     "cuadro": 3,
+     "ms": 120
+    },
+    {
+     "pose": 5,
+     "cuadro": 0,
+     "ms": 280
+    },
+    {
+     "pose": 5,
+     "cuadro": 1,
+     "ms": 110
+    },
+    {
+     "pose": 5,
+     "cuadro": 2,
+     "ms": 120
+    },
+    {
+     "pose": 5,
+     "cuadro": 1,
+     "ms": 90
+    },
+    {
+     "pose": 5,
+     "cuadro": 0,
+     "ms": 140
+    },
+    {
+     "pose": 5,
+     "cuadro": 1,
+     "ms": 120
+    },
+    {
+     "pose": 5,
+     "cuadro": 2,
+     "ms": 110
+    },
+    {
+     "pose": 5,
+     "cuadro": 0,
+     "ms": 420
+    },
+    {
+     "pose": 4,
+     "cuadro": 0,
+     "ms": 600
     }
-  ]
+   ]
+  },
+  {
+   "nombre": "Suplica",
+   "pasos": [
+    {
+     "pose": 5,
+     "cuadro": 0,
+     "ms": 410
+    },
+    {
+     "pose": 6,
+     "cuadro": 0,
+     "ms": 340
+    },
+    {
+     "pose": 6,
+     "cuadro": 1,
+     "ms": 110
+    },
+    {
+     "pose": 6,
+     "cuadro": 2,
+     "ms": 140
+    },
+    {
+     "pose": 6,
+     "cuadro": 1,
+     "ms": 90
+    },
+    {
+     "pose": 6,
+     "cuadro": 0,
+     "ms": 150
+    },
+    {
+     "pose": 6,
+     "cuadro": 3,
+     "ms": 120
+    },
+    {
+     "pose": 6,
+     "cuadro": 0,
+     "ms": 150
+    },
+    {
+     "pose": 6,
+     "cuadro": 2,
+     "ms": 190
+    },
+    {
+     "pose": 6,
+     "cuadro": 1,
+     "ms": 120
+    },
+    {
+     "pose": 6,
+     "cuadro": 0,
+     "ms": 700
+    },
+    {
+     "pose": 4,
+     "cuadro": 0,
+     "ms": 480
+    }
+   ]
+  },
+  {
+   "nombre": "Confianza",
+   "pasos": [
+    {
+     "pose": 0,
+     "cuadro": 0,
+     "ms": 350
+    },
+    {
+     "pose": 7,
+     "cuadro": 0,
+     "ms": 360
+    },
+    {
+     "pose": 7,
+     "cuadro": 1,
+     "ms": 430
+    },
+    {
+     "pose": 7,
+     "cuadro": 2,
+     "ms": 150
+    },
+    {
+     "pose": 7,
+     "cuadro": 1,
+     "ms": 100
+    },
+    {
+     "pose": 7,
+     "cuadro": 2,
+     "ms": 140
+    },
+    {
+     "pose": 7,
+     "cuadro": 1,
+     "ms": 110
+    },
+    {
+     "pose": 7,
+     "cuadro": 2,
+     "ms": 150
+    },
+    {
+     "pose": 7,
+     "cuadro": 0,
+     "ms": 550
+    },
+    {
+     "pose": 7,
+     "cuadro": 1,
+     "ms": 650
+    }
+   ]
+  }
+ ]
 }
