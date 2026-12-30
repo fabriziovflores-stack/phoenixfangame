@@ -1,4 +1,4 @@
-/* Caso 1: guion del dueño (versión completa, 29 de diciembre de 2026). No cambiar sus frases sin preguntarle.
+/* Caso 1: guion del dueño (versión completa, 30 de diciembre de 2026). No cambiar sus frases sin preguntarle.
    Música (pedido del dueño): Trial ("juicio") hasta el primer contrainterrogatorio; desde ahí, las conversaciones van en silencio, o con Suspense cuando Blunder contraargumenta; Moderato en el primer testimonio de Warren y Allegro en los otros dos; Objection! y Cornered donde él los marcó.
    Cross no se ve fuera de la sala de audiencias (pedido del dueño): "oculto".
    En el tribunal, lo que Cross le dice a Magnum va como texto (nombre:"Cross"), sin que la cámara vuelva a él (pedido del dueño).
@@ -11,7 +11,7 @@ CASOS_HD.caso1={
   pruebas:{
     expediente:{nombre:"Expediente de Oliver Luck", img:"assets-hd/pruebas/expediente-luck.svg", texto:"Oliver Luck, 21 años. Acusado de matar a su tío."},
     corbata:{nombre:"Corbata", img:"assets-hd/pruebas/corbata.webp", texto:"Regalo de Clint Magnum. A él también le regaló una su mentor."},
-    autopsia:{nombre:"Informe de autopsia", img:"assets-hd/pruebas/autopsia.webp", texto:"Herida en la espalda. Muerte instantánea, a las 13:05."},
+    autopsia:{nombre:"Informe de autopsia", img:"assets-hd/pruebas/autopsia.webp", texto:"Herida en la espalda, mortal. Muerte instantánea, a las 13:05."},
     torta:{nombre:"Torta de cumpleaños", img:"assets-hd/pruebas/torta.webp", texto:"La torta del acusado, con la vela de números. Estaba en la escena del crimen."},
     cuchillo:{nombre:"Cuchillo de cocina", img:"assets-hd/pruebas/cuchillo.webp", texto:"El arma del crimen, cubierta de sangre. Tiene huellas del acusado."} },
   personajes:{ juez:{nombre:"Juez", hoja:"juez", puesto:"juez", gesto:"reposo"},
@@ -57,7 +57,7 @@ CASOS_HD.caso1={
     {quien:"oliver", gesto:"grito", sfx:"dano1", texto:"¡POR QUÉ ME SUCEDIÓ ESTO A MÍ!"},
     {quien:"oliver", gesto:"suplica", texto:"MI TÍO, MI ÚNICO TÍO."},
     {quien:"oliver", gesto:"grito", texto:"¡Y FUE A LA GUERRA Y TODO!..."},
-    {quien:"oliver", gesto:"suplica", velocidad:"pausado", texto:"POR QUÉ... LO HICE."},
+    {quien:"oliver", gesto:"suplica", velocidad:"pausado", texto:"¿POR QUÉ ALGUIEN HARÍA ESO?"},
     {quien:"justo", texto:"Detenga su... flamante melancolía, señor Luck."},
     {quien:"oliver", gesto:"duda", texto:"¿USTED ES EL FAMOSO MAGNUM? ¿VERDAD?"},
     {quien:"magnum", gesto:"sorpresa", texto:"S-sí. Soy yo."},
@@ -154,7 +154,7 @@ CASOS_HD.caso1={
     {quien:"fiscal", gesto:"protesto", sfx:"badum", texto:"¡Con el mismo cuchillo que cortaría su torta!"},
     {quien:"juez", gesto:"preocupacion", texto:"Oh... ¡Qué terrible, y en su cumpleaños!"},
     {quien:"fiscal", gesto:"suficiencia", prueba:"autopsia", muestra:"assets-hd/pruebas/autopsia.webp", sfx:"prueba", texto:"Aquí tengo el informe de autopsia."},
-    {quien:"fiscal", gesto:"seriedad", muestra:"assets-hd/pruebas/autopsia.webp", texto:"Herida en la espalda. [drama]Muerte instantánea[/drama] a las 13:05."},
+    {quien:"fiscal", gesto:"seriedad", muestra:"assets-hd/pruebas/autopsia.webp", texto:"Herida en la espalda, mortal. [drama]Muerte instantánea[/drama] a las 13:05."},
     {quien:"juez", gesto:"preocupacion", velocidad:"pausado", texto:"Qué terrible noticia..."},
     {quien:"juez", gesto:"deliberacion", espera:200, texto:"Está claro. [x=badum][drama]Voy a emitir mi veredicto.[/drama]"},
 
@@ -205,6 +205,7 @@ CASOS_HD.caso1={
         {quien:"justo", gesto:"mesa", sfx:"deskslam", lento:true, texto:"(M-I-E-N-T-E.)"},
         {quien:"oliver", gesto:"duda", velocidad:"nervioso", texto:"Era... mi amigo."},
         {quien:"juez", gesto:"advertencia", texto:"¡¿Por qué dice esa mentira, joven?! Era su tío, por algo está en un caso de parricidio."},
+        {quien:"oliver", gesto:"llanto", texto:"PERDÓOOOON."},
         {quien:"juez", gesto:"advertencia", texto:"¡Señor Hayes!"},
         {quien:"justo", gesto:"nervios", texto:"Lo siento, su señoría. Errores de novato."},
         {quien:"fiscal", gesto:"carcajada", texto:"Ja... ja."} ]},
@@ -266,10 +267,10 @@ CASOS_HD.caso1={
         {nombre:"Cross", sfx:"revelacion", texto:"¿...? S-sí. Creo que ya vi una contradicción."},
         {quien:"magnum", gesto:"determinacion", texto:"Detecta bien su error: algo dijo que está fuera de lugar."}],
       declaraciones:[
-      {gesto:"normal", texto:"Eran aproximadamente las 13:10 h. Lo había visto en un reloj de la calle.", presionar:[
+      {gesto:"normal", texto:"Eran aproximadamente las 13:05 h. Lo había visto en un reloj de la calle.", presionar:[
         {quien:"justo", gesto:"firme", texto:"¿Está seguro?"},
         {quien:"warren", gesto:"testimonio", texto:"¡Siempre seguro!"},
-        {quien:"warren", gesto:"incomodo", texto:"S-s-sssí. Eran las 13:10 h. Lo vi clarito en el reloj."},
+        {quien:"warren", gesto:"incomodo", texto:"S-s-sssí. Eran las 13:05 h. Lo vi clarito en el reloj."},
         {quien:"juez", gesto:"asentimiento", texto:"Se ve bastante seguro. Prosiga."}]},
       {gesto:"testimonio", texto:"Cuando de pronto vi salir al chiquitito, rápidamente.", presionar:[
         {quien:"justo", gesto:"firme", texto:"¿Chiquitito?"},
@@ -277,9 +278,9 @@ CASOS_HD.caso1={
         {quien:"warren", gesto:"testimonio", texto:"¿Quién estaría así de furioso en su cumpleaños?"},
         {quien:"justo", gesto:"pensativo", sfx:"revelacion", texto:"(Me llama la atención que le llame «chiquitito».)"},
         {quien:"magnum", gesto:"normal", texto:"Continúe, testigo."}]},
-      {gesto:"desesperado", texto:"Iba cubierto de... ¡Sangre! E iba preocupado.", presionar:[
-        {quien:"justo", gesto:"firme", texto:"¿Sangre?"},
-        {quien:"warren", gesto:"desesperado", texto:"Goteaba como un río. Yo me sorprendí y me caí hacia atrás."},
+      {gesto:"desesperado", texto:"Iba poseído por... otra cosa.", presionar:[
+        {quien:"justo", gesto:"firme", texto:"¿Otra cosa?"},
+        {quien:"warren", gesto:"desesperado", texto:"Como un demonio. Yo me sorprendí y me caí hacia atrás."},
         {quien:"justo", gesto:"firme", texto:"¿Y luego qué?"},
         {quien:"warren", gesto:"nervioso", texto:"E-e-ehh... Sí, luego..."}]},
       {gesto:"nervioso", texto:"Entonces me asomé y lo vi a él, a la víctima, con el cuchillo clavado en el pecho.", contra:"autopsia", presionar:[
@@ -412,7 +413,7 @@ CASOS_HD.caso1={
     {quien:"justo", gesto:"firme", texto:"(Ahora nos contará «su verdadera entrada».)"},
     {punto:"Testimonio 3", quien:"juez", gesto:"asentimiento", texto:"Prosiga, señor."},
 
-    {testimonio:"Mi entrada (cómo entré por atrás)", quien:"warren", musica:"allegro",
+    {testimonio:"Mi verdadera entrada", quien:"warren", musica:"allegro",
       pista:[
         {quien:"magnum", gesto:"relajado", texto:"Ya he resuelto el caso, polluelo."},
         {nombre:"Cross", texto:"¡...! ¿Y c-cómo?"},
