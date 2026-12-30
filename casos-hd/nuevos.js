@@ -1,10 +1,10 @@
-/* Personajes nuevos del dueño: Inspector Bluff, policía, Vera March, Milo Hertz y la Oficial. Muestra todos sus gestos; la primera frase de Vera y la de Milo son de su guía. */
+/* Personajes nuevos del dueño: Inspector Bluff, policía, Vera March, Gean Hertz y la Oficial. Muestra todos sus gestos; la primera frase de Vera y la de Milo son de su guía. */
 CASOS_HD.nuevos={
   titulo:"Personajes nuevos",
   personajes:{ bluff:{nombre:"Bluff", hoja:"bluff", puesto:"estrado", gesto:"normal"},
     policia:{nombre:"Policía", hoja:"policia", puesto:"estrado", gesto:"firme"},
     vera:{nombre:"Vera March", hoja:"vera", puesto:"estrado", gesto:"firme", fem:true},
-    milo:{nombre:"Milo Hertz", hoja:"milo", puesto:"estrado", gesto:"firme"},
+    milo:{nombre:"Gean Hertz", hoja:"milo", puesto:"estrado", gesto:"firme"},
     oficial:{nombre:"La Oficial", hoja:"oficial", puesto:"estrado", gesto:"serenidad", fem:true} },
   guion:[
     /* Inspector Bluff */
