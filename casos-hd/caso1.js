@@ -285,7 +285,7 @@ CASOS_HD.caso1={
         {quien:"warren", gesto:"nervioso", texto:"E-e-ehh... Sí, luego..."}]},
       {gesto:"nervioso", texto:"Entonces me asomé y lo vi a él, a la víctima, con el cuchillo clavado en el pecho.", contra:"autopsia", presionar:[
         {quien:"justo", gesto:"firme", texto:"¿Está seguro de que era la víctima?"},
-        {quien:"warren", gesto:"desesperado", texto:"¡SÍ! Era él. El hombrecito había salido, cubierto de sangre."},
+        {quien:"warren", gesto:"desesperado", texto:"¡SÍ! Era él. El hombrecito había salido."},
         {quien:"justo", gesto:"firme", texto:"¿Hacia dónde salió?"},
         {quien:"warren", gesto:"nervioso", texto:"E-eh... Hacia la calle. Por la puerta principal."}],
        contraLineas:[
