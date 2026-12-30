@@ -178,7 +178,8 @@ CASOS_HD.caso2={
     {quien:"justo", texto:"V-vamos, Colt."},
     {quien:"remi", gesto:"entusiasmada", texto:"¡Nooo, ya estamos aquí, además hablaremos con el inspector!"},
     {quien:"justo", texto:"D-diablos."},
-    {quien:"desconocido", gesto:"seriedad", musica:"bluff", texto:"Buenos días."},
+    {aparece:"desconocido", sale:true, gesto:"seriedad", ms:2000, musica:"bluff"},      // entra despacio, con su tema (pedido del dueño)
+    {quien:"desconocido", gesto:"seriedad", texto:"Buenos días."},
     {quien:"desconocido", gesto:"nervios", texto:"¡D-digo!"},
     {quien:"desconocido", gesto:"saludo", texto:"¿Qué necesita, estrellita?"},
     {quien:"remi", gesto:"escondida", texto:"¿E-estrellita? Qué... lindo."},
