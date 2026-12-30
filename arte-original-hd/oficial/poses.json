@@ -1,0 +1,508 @@
+{
+  "ancho": 896,
+  "alto": 1024,
+  "anclaje": [
+    448,
+    999
+  ],
+  "poses": [
+    {
+      "nombre": "Serenidad",
+      "tira": "Tiras/01_Serenidad.png",
+      "capas": "Capas/01_Serenidad/",
+      "parpadeo": true,
+      "reposo": 0
+    },
+    {
+      "nombre": "Burla",
+      "tira": "Tiras/02_Burla.png",
+      "capas": "Capas/02_Burla/",
+      "parpadeo": true,
+      "reposo": 0
+    },
+    {
+      "nombre": "Saludo",
+      "tira": "Tiras/03_Saludo.png",
+      "capas": "Capas/03_Saludo/",
+      "parpadeo": true,
+      "reposo": 0
+    },
+    {
+      "nombre": "Carcajada",
+      "tira": "Tiras/04_Carcajada.png",
+      "capas": "Capas/04_Carcajada/",
+      "parpadeo": false,
+      "reposo": 2
+    },
+    {
+      "nombre": "Sorpresa",
+      "tira": "Tiras/05_Sorpresa.png",
+      "capas": "Capas/05_Sorpresa/",
+      "parpadeo": true,
+      "reposo": 2
+    },
+    {
+      "nombre": "Acusación",
+      "tira": "Tiras/06_Acusacion.png",
+      "capas": "Capas/06_Acusacion/",
+      "parpadeo": true,
+      "reposo": 2
+    },
+    {
+      "nombre": "Quiebre",
+      "tira": "Tiras/07_Quiebre.png",
+      "capas": "Capas/07_Quiebre/",
+      "parpadeo": false,
+      "reposo": 2
+    },
+    {
+      "nombre": "Derrota",
+      "tira": "Tiras/08_Derrota.png",
+      "capas": "Capas/08_Derrota/",
+      "parpadeo": true,
+      "reposo": 0
+    },
+    {
+      "nombre": "Transición 1",
+      "capas": "Capas/09_Transicion/",
+      "parpadeo": false,
+      "reposo": 0
+    },
+    {
+      "nombre": "Transición 2",
+      "capas": "Capas/010_Transicion/",
+      "parpadeo": false,
+      "reposo": 0
+    }
+  ],
+  "gestos": [
+    {
+      "tira": "Gestos/Quiebre.png",
+      "poses": [
+        "07_Quiebre",
+        null,
+        null,
+        "08_Derrota"
+      ],
+      "cuadros": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ms": [
+        850,
+        120,
+        150,
+        1200
+      ]
+    }
+  ],
+  "animaciones": [
+    {
+      "nombre": "Testimonio",
+      "pasos": [
+        {
+          "pose": 0,
+          "cuadro": 0,
+          "ms": 640
+        },
+        {
+          "pose": 0,
+          "cuadro": 3,
+          "ms": 100
+        },
+        {
+          "pose": 0,
+          "cuadro": 0,
+          "ms": 250
+        },
+        {
+          "pose": 0,
+          "cuadro": 2,
+          "ms": 100
+        },
+        {
+          "pose": 0,
+          "cuadro": 1,
+          "ms": 130
+        },
+        {
+          "pose": 0,
+          "cuadro": 0,
+          "ms": 100
+        },
+        {
+          "pose": 0,
+          "cuadro": 1,
+          "ms": 100
+        },
+        {
+          "pose": 0,
+          "cuadro": 2,
+          "ms": 110
+        },
+        {
+          "pose": 0,
+          "cuadro": 0,
+          "ms": 560
+        }
+      ]
+    },
+    {
+      "nombre": "Burla",
+      "pasos": [
+        {
+          "pose": 1,
+          "cuadro": 0,
+          "ms": 440
+        },
+        {
+          "pose": 1,
+          "cuadro": 3,
+          "ms": 90
+        },
+        {
+          "pose": 1,
+          "cuadro": 0,
+          "ms": 230
+        },
+        {
+          "pose": 1,
+          "cuadro": 1,
+          "ms": 130
+        },
+        {
+          "pose": 1,
+          "cuadro": 2,
+          "ms": 100
+        },
+        {
+          "pose": 1,
+          "cuadro": 0,
+          "ms": 120
+        },
+        {
+          "pose": 1,
+          "cuadro": 1,
+          "ms": 140
+        },
+        {
+          "pose": 1,
+          "cuadro": 2,
+          "ms": 250
+        },
+        {
+          "pose": 1,
+          "cuadro": 0,
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "nombre": "Saludo",
+      "pasos": [
+        {
+          "pose": 2,
+          "cuadro": 0,
+          "ms": 650
+        },
+        {
+          "pose": 2,
+          "cuadro": 3,
+          "ms": 110
+        },
+        {
+          "pose": 2,
+          "cuadro": 0,
+          "ms": 220
+        },
+        {
+          "pose": 2,
+          "cuadro": 1,
+          "ms": 140
+        },
+        {
+          "pose": 2,
+          "cuadro": 2,
+          "ms": 120
+        },
+        {
+          "pose": 2,
+          "cuadro": 1,
+          "ms": 120
+        },
+        {
+          "pose": 2,
+          "cuadro": 0,
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "nombre": "Carcajada",
+      "pasos": [
+        {
+          "pose": 1,
+          "cuadro": 0,
+          "ms": 370
+        },
+        {
+          "pose": 3,
+          "cuadro": 2,
+          "ms": 160
+        },
+        {
+          "pose": 3,
+          "cuadro": 0,
+          "ms": 240
+        },
+        {
+          "pose": 3,
+          "cuadro": 1,
+          "ms": 100
+        },
+        {
+          "pose": 3,
+          "cuadro": 0,
+          "ms": 210
+        },
+        {
+          "pose": 3,
+          "cuadro": 1,
+          "ms": 110
+        },
+        {
+          "pose": 3,
+          "cuadro": 0,
+          "ms": 320
+        },
+        {
+          "pose": 3,
+          "cuadro": 2,
+          "ms": 350
+        },
+        {
+          "pose": 1,
+          "cuadro": 0,
+          "ms": 390
+        }
+      ]
+    },
+    {
+      "nombre": "Sorpresa",
+      "pasos": [
+        {
+          "pose": 0,
+          "cuadro": 0,
+          "ms": 470
+        },
+        {
+          "pose": 4,
+          "cuadro": 0,
+          "ms": 610
+        },
+        {
+          "pose": 4,
+          "cuadro": 3,
+          "ms": 100
+        },
+        {
+          "pose": 4,
+          "cuadro": 0,
+          "ms": 270
+        },
+        {
+          "pose": 4,
+          "cuadro": 1,
+          "ms": 150
+        },
+        {
+          "pose": 4,
+          "cuadro": 0,
+          "ms": 160
+        },
+        {
+          "pose": 4,
+          "cuadro": 2,
+          "ms": 480
+        }
+      ]
+    },
+    {
+      "nombre": "Acusacion",
+      "pasos": [
+        {
+          "pose": 4,
+          "cuadro": 0,
+          "ms": 280
+        },
+        {
+          "pose": 5,
+          "cuadro": 0,
+          "ms": 370
+        },
+        {
+          "pose": 5,
+          "cuadro": 1,
+          "ms": 110
+        },
+        {
+          "pose": 5,
+          "cuadro": 2,
+          "ms": 140
+        },
+        {
+          "pose": 5,
+          "cuadro": 1,
+          "ms": 100
+        },
+        {
+          "pose": 5,
+          "cuadro": 0,
+          "ms": 220
+        },
+        {
+          "pose": 5,
+          "cuadro": 1,
+          "ms": 100
+        },
+        {
+          "pose": 5,
+          "cuadro": 2,
+          "ms": 440
+        },
+        {
+          "pose": 5,
+          "cuadro": 3,
+          "ms": 110
+        },
+        {
+          "pose": 5,
+          "cuadro": 2,
+          "ms": 260
+        }
+      ]
+    },
+    {
+      "nombre": "Quiebre",
+      "pasos": [
+        {
+          "pose": 5,
+          "cuadro": 2,
+          "ms": 460
+        },
+        {
+          "pose": 6,
+          "cuadro": 0,
+          "ms": 480
+        },
+        {
+          "pose": 6,
+          "cuadro": 1,
+          "ms": 100
+        },
+        {
+          "pose": 6,
+          "cuadro": 0,
+          "ms": 170
+        },
+        {
+          "pose": 6,
+          "cuadro": 1,
+          "ms": 90
+        },
+        {
+          "pose": 6,
+          "cuadro": 0,
+          "ms": 480
+        },
+        {
+          "pose": 8,
+          "cuadro": 0,
+          "ms": 120
+        },
+        {
+          "pose": 9,
+          "cuadro": 0,
+          "ms": 150
+        },
+        {
+          "pose": 7,
+          "cuadro": 3,
+          "ms": 410
+        },
+        {
+          "pose": 7,
+          "cuadro": 0,
+          "ms": 680
+        },
+        {
+          "pose": 7,
+          "cuadro": 3,
+          "ms": 280
+        },
+        {
+          "pose": 7,
+          "cuadro": 0,
+          "ms": 1090
+        }
+      ]
+    },
+    {
+      "nombre": "Derrota",
+      "pasos": [
+        {
+          "pose": 7,
+          "cuadro": 0,
+          "ms": 570
+        },
+        {
+          "pose": 7,
+          "cuadro": 3,
+          "ms": 230
+        },
+        {
+          "pose": 7,
+          "cuadro": 0,
+          "ms": 380
+        },
+        {
+          "pose": 7,
+          "cuadro": 2,
+          "ms": 140
+        },
+        {
+          "pose": 7,
+          "cuadro": 1,
+          "ms": 160
+        },
+        {
+          "pose": 7,
+          "cuadro": 2,
+          "ms": 130
+        },
+        {
+          "pose": 7,
+          "cuadro": 0,
+          "ms": 400
+        },
+        {
+          "pose": 7,
+          "cuadro": 1,
+          "ms": 160
+        },
+        {
+          "pose": 7,
+          "cuadro": 2,
+          "ms": 130
+        },
+        {
+          "pose": 7,
+          "cuadro": 0,
+          "ms": 800
+        }
+      ]
+    }
+  ]
+}

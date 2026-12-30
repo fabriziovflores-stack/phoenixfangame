@@ -1,9 +1,10 @@
-/* Personajes nuevos del dueño: policía, Vera March y Milo Hertz. Muestra todos sus gestos; la primera frase de Vera y la de Milo son de su guía. */
+/* Personajes nuevos del dueño: policía, Vera March, Milo Hertz y la Oficial. Muestra todos sus gestos; la primera frase de Vera y la de Milo son de su guía. */
 CASOS_HD.nuevos={
   titulo:"Personajes nuevos",
   personajes:{ policia:{nombre:"Policía", hoja:"policia", puesto:"estrado", gesto:"firme"},
     vera:{nombre:"Vera March", hoja:"vera", puesto:"estrado", gesto:"firme", fem:true},
-    milo:{nombre:"Milo Hertz", hoja:"milo", puesto:"estrado", gesto:"confianza"} },
+    milo:{nombre:"Milo Hertz", hoja:"milo", puesto:"estrado", gesto:"confianza"},
+    oficial:{nombre:"La Oficial", hoja:"oficial", puesto:"estrado", gesto:"serenidad", fem:true} },
   guion:[
     /* Policía */
     {quien:"policia", gesto:"firme", musica:"moderato", lugar:"tribunal", texto:"Gesto «firme». Hablo un poco más, para que se vea bien cómo muevo la boca."},
@@ -28,6 +29,15 @@ CASOS_HD.nuevos={
     {quien:"milo", gesto:"reconoce", texto:"Gesto «reconoce la voz». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     {quien:"milo", gesto:"acople", texto:"Gesto «acople». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     {quien:"milo", gesto:"excusa", texto:"Gesto «excusa nerviosa». Hablo un poco más, para que se vea bien cómo muevo la boca."},
-    {quien:"milo", gesto:"abatido", texto:"Gesto «abatido». Hablo un poco más, para que se vea bien cómo muevo la boca."}
+    {quien:"milo", gesto:"abatido", texto:"Gesto «abatido». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    /* La Oficial (el quiebre pasa solo a la derrota: se saca la gorra) */
+    {quien:"oficial", gesto:"serenidad", texto:"Gesto «serenidad». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"oficial", gesto:"burla", texto:"Gesto «burla». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"oficial", gesto:"saludo", texto:"Gesto «saludo». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"oficial", gesto:"carcajada", texto:"Gesto «carcajada». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"oficial", gesto:"sorpresa", texto:"Gesto «sorpresa». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"oficial", gesto:"acusacion", texto:"Gesto «acusación». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"oficial", gesto:"quiebre", texto:"Gesto «quiebre». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"oficial", gesto:"derrota", texto:"Gesto «derrota». Hablo un poco más, para que se vea bien cómo muevo la boca."}
   ]
 };
