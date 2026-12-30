@@ -1,11 +1,13 @@
 {
- "_lugar": [0.675, 0, 0],
+ "_lugar": [0.7, 0, 0],
  "_res": 1.75,
  "_espera": [151, 354],
- "confianza": {"base": "confianza_c", "habla": "confianza_a:7.8 confianza_m:6 confianza_c:7.2 confianza_a:7.2 confianza_m:6.6 confianza_c:7.2", "parpadeo": "confianza_p:6"},
- "escucha": {"base": "escucha_c", "habla": "escucha_a:7.8 escucha_m:6 escucha_c:7.2 escucha_a:7.2 escucha_m:6.6 escucha_c:7.2"},
- "reconoce": {"base": "reconoce_c", "habla": "reconoce_a:7.8 reconoce_c:6 reconoce_m:7.2 reconoce_a:7.2 reconoce_c:7.2", "parpadeo": "reconoce_p:6"},
- "acople": {"base": "acople_c", "habla": "acople_a:7.8 acople_c:6 acople_m:7.2 acople_a:7.2 acople_c:7.2"},
- "excusa": {"base": "excusa_c", "habla": "excusa_a:7.8 excusa_m:6 excusa_c:7.2 excusa_a:7.2 excusa_m:6.6 excusa_c:7.2", "parpadeo": "excusa_p:6.6"},
- "abatido": {"base": "abatido_c", "habla": "abatido_a:7.8 abatido_m:6 abatido_c:7.2 abatido_a:7.2 abatido_m:6.6 abatido_c:7.2", "parpadeo": "abatido_p:7.8"}
+ "firme": {"base": "firme_c", "habla": "firme_a:7.8 firme_m:6 firme_c:7.2 firme_a:7.2 firme_m:6.6 firme_c:7.2", "parpadeo": "firme_p:6"},
+ "alza": {"base": "alza_c", "habla": "alza_a:7.8 alza_m:6 alza_c:7.2 alza_a:7.2 alza_m:6.6 alza_c:7.2", "parpadeo": "alza_p:6"},
+ "saludo": {"base": "saludo_c", "habla": "saludo_a:7.8 saludo_m:6 saludo_c:7.2 saludo_a:7.2 saludo_m:6.6 saludo_c:7.2", "parpadeo": "saludo_p:6"},
+ "entusiasmo": {"base": "entusiasmo_c", "habla": "entusiasmo_a:7.8 entusiasmo_m:6 entusiasmo_c:7.2 entusiasmo_a:7.2 entusiasmo_m:6.6 entusiasmo_c:7.2"},
+ "cabizbajo": {"base": "cabizbajo_c", "habla": "cabizbajo_a:7.8 cabizbajo_m:6 cabizbajo_c:7.2 cabizbajo_a:7.2 cabizbajo_m:6.6 cabizbajo_c:7.2"},
+ "nervioso": {"base": "nervioso_c", "habla": "nervioso_a:7.8 nervioso_m:6 nervioso_c:7.2 nervioso_a:7.2 nervioso_m:6.6 nervioso_c:7.2", "parpadeo": "nervioso_p:6.6"},
+ "suplica": {"base": "suplica_c", "habla": "suplica_a:7.8 suplica_m:6 suplica_c:7.2 suplica_a:7.2 suplica_m:6.6 suplica_c:7.2", "parpadeo": "suplica_p:6"},
+ "presumido": {"base": "presumido_c", "habla": "presumido_a:7.8 presumido_m:6 presumido_c:7.2 presumido_a:7.2 presumido_m:6.6 presumido_c:7.2"}
 }

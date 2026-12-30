@@ -1,0 +1,521 @@
+{
+  "nombre": "Milo Hertz",
+  "rol": "Técnico de radio",
+  "ancho": 896,
+  "alto": 1024,
+  "anclaje": [
+    448,
+    1004
+  ],
+  "poses": [
+    {
+      "nombre": "En confianza",
+      "tira": "Tiras/01_En_confianza.png",
+      "capas": "Capas/01_En_confianza/",
+      "parpadeo": true,
+      "reposo": 0
+    },
+    {
+      "nombre": "Escucha",
+      "tira": "Tiras/02_Escucha.png",
+      "capas": "Capas/02_Escucha/",
+      "parpadeo": false,
+      "reposo": 0
+    },
+    {
+      "nombre": "Reconoce la voz",
+      "tira": "Tiras/03_Reconoce_la_voz.png",
+      "capas": "Capas/03_Reconoce_la_voz/",
+      "parpadeo": true,
+      "reposo": 2
+    },
+    {
+      "nombre": "Acople",
+      "tira": "Tiras/04_Acople.png",
+      "capas": "Capas/04_Acople/",
+      "parpadeo": false,
+      "reposo": 2
+    },
+    {
+      "nombre": "Excusa nerviosa",
+      "tira": "Tiras/05_Excusa_nerviosa.png",
+      "capas": "Capas/05_Excusa_nerviosa/",
+      "parpadeo": true,
+      "reposo": 0
+    },
+    {
+      "nombre": "Abatido",
+      "tira": "Tiras/06_Abatido.png",
+      "capas": "Capas/06_Abatido/",
+      "parpadeo": true,
+      "reposo": 0
+    }
+  ],
+  "animaciones": [
+    {
+      "nombre": "Muestra",
+      "pasos": [
+        {
+          "pose": 0,
+          "cuadro": 0,
+          "ms": 2520
+        },
+        {
+          "pose": 0,
+          "cuadro": 3,
+          "ms": 100
+        },
+        {
+          "pose": 0,
+          "cuadro": 0,
+          "ms": 1240
+        },
+        {
+          "pose": 1,
+          "cuadro": 0,
+          "ms": 990
+        },
+        {
+          "pose": 1,
+          "cuadro": 2,
+          "ms": 130
+        },
+        {
+          "pose": 1,
+          "cuadro": 1,
+          "ms": 160
+        },
+        {
+          "pose": 1,
+          "cuadro": 0,
+          "ms": 480
+        },
+        {
+          "pose": 2,
+          "cuadro": 0,
+          "ms": 430
+        },
+        {
+          "pose": 2,
+          "cuadro": 1,
+          "ms": 130
+        },
+        {
+          "pose": 2,
+          "cuadro": 2,
+          "ms": 110
+        },
+        {
+          "pose": 2,
+          "cuadro": 0,
+          "ms": 120
+        },
+        {
+          "pose": 2,
+          "cuadro": 2,
+          "ms": 100
+        },
+        {
+          "pose": 2,
+          "cuadro": 0,
+          "ms": 160
+        },
+        {
+          "pose": 2,
+          "cuadro": 2,
+          "ms": 270
+        },
+        {
+          "pose": 3,
+          "cuadro": 0,
+          "ms": 360
+        },
+        {
+          "pose": 3,
+          "cuadro": 2,
+          "ms": 190
+        },
+        {
+          "pose": 3,
+          "cuadro": 1,
+          "ms": 190
+        },
+        {
+          "pose": 3,
+          "cuadro": 2,
+          "ms": 280
+        },
+        {
+          "pose": 4,
+          "cuadro": 0,
+          "ms": 560
+        },
+        {
+          "pose": 4,
+          "cuadro": 3,
+          "ms": 110
+        },
+        {
+          "pose": 4,
+          "cuadro": 0,
+          "ms": 170
+        },
+        {
+          "pose": 4,
+          "cuadro": 2,
+          "ms": 100
+        },
+        {
+          "pose": 4,
+          "cuadro": 1,
+          "ms": 140
+        },
+        {
+          "pose": 4,
+          "cuadro": 0,
+          "ms": 100
+        },
+        {
+          "pose": 4,
+          "cuadro": 2,
+          "ms": 110
+        },
+        {
+          "pose": 4,
+          "cuadro": 0,
+          "ms": 1580
+        },
+        {
+          "pose": 4,
+          "cuadro": 2,
+          "ms": 150
+        },
+        {
+          "pose": 4,
+          "cuadro": 1,
+          "ms": 130
+        },
+        {
+          "pose": 4,
+          "cuadro": 0,
+          "ms": 1860
+        },
+        {
+          "pose": 5,
+          "cuadro": 0,
+          "ms": 1160
+        },
+        {
+          "pose": 5,
+          "cuadro": 3,
+          "ms": 130
+        },
+        {
+          "pose": 5,
+          "cuadro": 0,
+          "ms": 1480
+        },
+        {
+          "pose": 5,
+          "cuadro": 2,
+          "ms": 100
+        },
+        {
+          "pose": 5,
+          "cuadro": 1,
+          "ms": 140
+        },
+        {
+          "pose": 5,
+          "cuadro": 2,
+          "ms": 120
+        },
+        {
+          "pose": 5,
+          "cuadro": 0,
+          "ms": 190
+        },
+        {
+          "pose": 5,
+          "cuadro": 1,
+          "ms": 120
+        },
+        {
+          "pose": 5,
+          "cuadro": 0,
+          "ms": 780
+        }
+      ]
+    },
+    {
+      "nombre": "En confianza",
+      "pasos": [
+        {
+          "pose": 0,
+          "cuadro": 0,
+          "ms": 580
+        },
+        {
+          "pose": 0,
+          "cuadro": 3,
+          "ms": 100
+        },
+        {
+          "pose": 0,
+          "cuadro": 0,
+          "ms": 260
+        },
+        {
+          "pose": 0,
+          "cuadro": 1,
+          "ms": 130
+        },
+        {
+          "pose": 0,
+          "cuadro": 2,
+          "ms": 100
+        },
+        {
+          "pose": 0,
+          "cuadro": 0,
+          "ms": 120
+        },
+        {
+          "pose": 0,
+          "cuadro": 1,
+          "ms": 120
+        },
+        {
+          "pose": 0,
+          "cuadro": 2,
+          "ms": 110
+        },
+        {
+          "pose": 0,
+          "cuadro": 0,
+          "ms": 420
+        }
+      ]
+    },
+    {
+      "nombre": "Escucha",
+      "pasos": [
+        {
+          "pose": 1,
+          "cuadro": 0,
+          "ms": 580
+        },
+        {
+          "pose": 1,
+          "cuadro": 1,
+          "ms": 130
+        },
+        {
+          "pose": 1,
+          "cuadro": 2,
+          "ms": 100
+        },
+        {
+          "pose": 1,
+          "cuadro": 0,
+          "ms": 120
+        },
+        {
+          "pose": 1,
+          "cuadro": 1,
+          "ms": 120
+        },
+        {
+          "pose": 1,
+          "cuadro": 2,
+          "ms": 110
+        },
+        {
+          "pose": 1,
+          "cuadro": 0,
+          "ms": 420
+        }
+      ]
+    },
+    {
+      "nombre": "Reconoce la voz",
+      "pasos": [
+        {
+          "pose": 2,
+          "cuadro": 2,
+          "ms": 580
+        },
+        {
+          "pose": 2,
+          "cuadro": 1,
+          "ms": 130
+        },
+        {
+          "pose": 2,
+          "cuadro": 2,
+          "ms": 100
+        },
+        {
+          "pose": 2,
+          "cuadro": 0,
+          "ms": 120
+        },
+        {
+          "pose": 2,
+          "cuadro": 1,
+          "ms": 120
+        },
+        {
+          "pose": 2,
+          "cuadro": 2,
+          "ms": 110
+        },
+        {
+          "pose": 2,
+          "cuadro": 2,
+          "ms": 420
+        }
+      ]
+    },
+    {
+      "nombre": "Acople",
+      "pasos": [
+        {
+          "pose": 3,
+          "cuadro": 2,
+          "ms": 580
+        },
+        {
+          "pose": 3,
+          "cuadro": 1,
+          "ms": 130
+        },
+        {
+          "pose": 3,
+          "cuadro": 2,
+          "ms": 100
+        },
+        {
+          "pose": 3,
+          "cuadro": 0,
+          "ms": 120
+        },
+        {
+          "pose": 3,
+          "cuadro": 1,
+          "ms": 120
+        },
+        {
+          "pose": 3,
+          "cuadro": 2,
+          "ms": 110
+        },
+        {
+          "pose": 3,
+          "cuadro": 2,
+          "ms": 420
+        }
+      ]
+    },
+    {
+      "nombre": "Excusa nerviosa",
+      "pasos": [
+        {
+          "pose": 4,
+          "cuadro": 0,
+          "ms": 580
+        },
+        {
+          "pose": 4,
+          "cuadro": 3,
+          "ms": 100
+        },
+        {
+          "pose": 4,
+          "cuadro": 0,
+          "ms": 260
+        },
+        {
+          "pose": 4,
+          "cuadro": 1,
+          "ms": 130
+        },
+        {
+          "pose": 4,
+          "cuadro": 2,
+          "ms": 100
+        },
+        {
+          "pose": 4,
+          "cuadro": 0,
+          "ms": 120
+        },
+        {
+          "pose": 4,
+          "cuadro": 1,
+          "ms": 120
+        },
+        {
+          "pose": 4,
+          "cuadro": 2,
+          "ms": 110
+        },
+        {
+          "pose": 4,
+          "cuadro": 0,
+          "ms": 420
+        }
+      ]
+    },
+    {
+      "nombre": "Abatido",
+      "pasos": [
+        {
+          "pose": 5,
+          "cuadro": 0,
+          "ms": 580
+        },
+        {
+          "pose": 5,
+          "cuadro": 3,
+          "ms": 100
+        },
+        {
+          "pose": 5,
+          "cuadro": 0,
+          "ms": 260
+        },
+        {
+          "pose": 5,
+          "cuadro": 1,
+          "ms": 130
+        },
+        {
+          "pose": 5,
+          "cuadro": 2,
+          "ms": 100
+        },
+        {
+          "pose": 5,
+          "cuadro": 0,
+          "ms": 120
+        },
+        {
+          "pose": 5,
+          "cuadro": 1,
+          "ms": 120
+        },
+        {
+          "pose": 5,
+          "cuadro": 2,
+          "ms": 110
+        },
+        {
+          "pose": 5,
+          "cuadro": 0,
+          "ms": 420
+        }
+      ]
+    }
+  ]
+}

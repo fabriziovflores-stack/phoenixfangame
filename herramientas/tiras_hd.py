@@ -6,7 +6,7 @@ import sys, os, json, subprocess
 import numpy as np, scipy.ndimage as nd
 from PIL import Image
 QUIEN, T = sys.argv[1:3]; A = f"arte-original-hd/{QUIEN}/"; W = 896; R = json.load(open(A + "poses.json"))
-N = {"policia": "firme alza saludo entusiasmo cabizbajo nervioso suplica presumido", "vera": "firme cuenta acusacion sorpresa contrarreloj frustracion", "milo": "confianza escucha reconoce acople excusa abatido", "oficial": "serenidad burla saludo carcajada sorpresa acusacion quiebre derrota gorra"}[QUIEN].split()
+N = {"policia": "firme alza saludo entusiasmo cabizbajo nervioso suplica presumido", "vera": "firme cuenta acusacion sorpresa contrarreloj frustracion", "milo": "firme alza saludo entusiasmo cabizbajo nervioso suplica presumido", "oficial": "serenidad burla saludo carcajada sorpresa acusacion quiebre derrota gorra"}[QUIEN].split()
 # espera = ojos abiertos antes del primer parpadeo y entre los siguientes, según la animación «Firme» (policía) y «Muestra» (testigos)
 ESPERA = {"policia": [48, 148], "vera": [47, 211], "milo": [151, 354], "oficial": [38, 119]}[QUIEN]
 def abre(f):
@@ -27,7 +27,7 @@ def boca_de(i):
         t = t[k[0]:k[-1] + 1] if k else []
         if len(t) > len(mejor): mejor = t
     return mejor if len(mejor) > (2 if QUIEN == "oficial" else 3) else None
-G = {"_lugar": [.7 if QUIEN in ("oficial", "policia") else .675, 0, 0], "_res": 1.75, "_espera": ESPERA}
+G = {"_lugar": [.7 if QUIEN in ("oficial", "policia", "milo") else .675, 0, 0], "_res": 1.75, "_espera": ESPERA}
 for i, (g, p) in enumerate(zip(N, R["poses"])):
     im = abre(p["tira"].rsplit(".", 1)[0] + ".webp"); c = [im.crop((W * k, 0, W * (k + 1), im.height)) for k in range(3)]; r = p["reposo"]
     L = dict(enumerate(R["orden"])) if "orden" in R else {0: "c", 1: "a", 2: "m"} if r == 0 else {2: "c", 1: "a", 0: "m"}; F[i] = {k: f"{g}_{x}" for k, x in L.items()}

@@ -9,7 +9,7 @@ from PIL import Image
 import scipy.ndimage as nd
 LUZ, MEDIO, SOMBRA, HONDA = (np.array(c, np.float32) for c in ((254, 214, 181), (252, 199, 158), (234, 160, 115), (212, 138, 98)))
 # hacia dónde mira cada uno (de ahí le llega la luz): -1 izquierda, 1 derecha, 0 de frente
-MIRA = {"justo": 1, "mentor": -.8, "fiscal-tutorial": -1, "raskolnikov": -1, "juez": -.15, "oliver": -.25, "warren": -.3, "remi": .4, "policia": -.2, "vera": -.15, "milo": .3, "oficial": .2}
+MIRA = {"justo": 1, "mentor": -.8, "fiscal-tutorial": -1, "raskolnikov": -1, "juez": -.15, "oliver": -.25, "warren": -.3, "remi": .4, "policia": -.2, "vera": -.15, "milo": -.5, "oficial": .2}
 g = lambda m, s: cv2.GaussianBlur(m.astype(np.float32), (0, 0), float(s), borderType=cv2.BORDER_REPLICATE)
 def paso(x, a, b): t = np.clip((x-a)/(b-a), 0, 1); return t*t*(3-2*t)
 def rampa(s): return np.stack([np.interp(s, (0, .33, .72, 1), [c[k] for c in (LUZ, MEDIO, SOMBRA, HONDA)]) for k in range(3)], -1)

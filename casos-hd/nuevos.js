@@ -3,7 +3,7 @@ CASOS_HD.nuevos={
   titulo:"Personajes nuevos",
   personajes:{ policia:{nombre:"Policía", hoja:"policia", puesto:"estrado", gesto:"firme"},
     vera:{nombre:"Vera March", hoja:"vera", puesto:"estrado", gesto:"firme", fem:true},
-    milo:{nombre:"Milo Hertz", hoja:"milo", puesto:"estrado", gesto:"confianza"},
+    milo:{nombre:"Milo Hertz", hoja:"milo", puesto:"estrado", gesto:"firme"},
     oficial:{nombre:"La Oficial", hoja:"oficial", puesto:"estrado", gesto:"serenidad", fem:true} },
   guion:[
     /* Policía */
@@ -23,13 +23,15 @@ CASOS_HD.nuevos={
     {quien:"vera", gesto:"contrarreloj", texto:"Gesto «a contrarreloj». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     {quien:"vera", gesto:"frustracion", texto:"Gesto «frustración». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     /* Milo */
-    {quien:"milo", gesto:"confianza", texto:"¿La voz? Sí, era la suya. ¿Quién apretó el botón? Eso no se oye."},
-    {quien:"milo", gesto:"confianza", texto:"Gesto «en confianza». Hablo un poco más, para que se vea bien cómo muevo la boca."},
-    {quien:"milo", gesto:"escucha", texto:"Gesto «escucha». Hablo un poco más, para que se vea bien cómo muevo la boca."},
-    {quien:"milo", gesto:"reconoce", texto:"Gesto «reconoce la voz». Hablo un poco más, para que se vea bien cómo muevo la boca."},
-    {quien:"milo", gesto:"acople", texto:"Gesto «acople». Hablo un poco más, para que se vea bien cómo muevo la boca."},
-    {quien:"milo", gesto:"excusa", texto:"Gesto «excusa nerviosa». Hablo un poco más, para que se vea bien cómo muevo la boca."},
-    {quien:"milo", gesto:"abatido", texto:"Gesto «abatido». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"milo", gesto:"presumido", texto:"¿La voz? Sí, era la suya. ¿Quién apretó el botón? Eso no se oye."},
+    {quien:"milo", gesto:"firme", texto:"Gesto «firme». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"milo", gesto:"alza", texto:"Gesto «levanta la mano». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"milo", gesto:"saludo", texto:"Gesto «saludo». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"milo", gesto:"entusiasmo", texto:"Gesto «entusiasmo». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"milo", gesto:"cabizbajo", texto:"Gesto «cabizbajo». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"milo", gesto:"nervioso", texto:"Gesto «nervioso». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"milo", gesto:"suplica", texto:"Gesto «súplica». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"milo", gesto:"presumido", texto:"Gesto «presumido». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     /* La Oficial (el quiebre pasa solo a la derrota: se saca la gorra) */
     {quien:"oficial", gesto:"serenidad", texto:"Gesto «serenidad». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     {quien:"oficial", gesto:"burla", texto:"Gesto «burla». Hablo un poco más, para que se vea bien cómo muevo la boca."},

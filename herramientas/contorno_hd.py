@@ -16,8 +16,16 @@ def fino(im, px, grueso=1.4, tinte=1., tope=3.5):
     dentro = a > 127; dist, ind = nd.distance_transform_edt(dentro, return_indices=True)
     relleno = nd.binary_opening(dentro & (l > 52), iterations=1); dr, ir = nd.distance_transform_edt(~relleno, return_indices=True)      # hasta dónde llega la línea
     e, n = nd.label(dentro, np.ones((3, 3))); suelto = np.bincount(e.ravel(), relleno.ravel(), n+1) < .35*np.bincount(e.ravel(), minlength=n+1); suelto = suelto[e]      # rayitas de movimiento: son solo línea, no se tocan
+    r = int(6*px+.5); cu = cv2.morphologyEx(dentro.astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*r+1, 2*r+1))).astype(bool); fl = dentro & ~cu      # un puente delgado y oscuro entre dos partes del cuerpo (el cable de Milo) tampoco: se cortaría
+    e, n = nd.label(fl, np.ones((3, 3))); luz = np.bincount(e.ravel(), (l > 60).ravel(), n+1); A = np.bincount(e.ravel(), minlength=n+1); hilo = np.zeros_like(dentro)
+    for i, q in enumerate(nd.find_objects(e), 1):
+        if max(q[0].stop-q[0].start, q[1].stop-q[1].start) > 20*px and A[i] > 120*px and luz[i] < .35*A[i]:
+            w = tuple(slice(max(k.start-4, 0), k.stop+4) for k in q); u = e[w] == i
+            if nd.label(nd.binary_dilation(u, iterations=3) & cu[w], np.ones((3, 3)))[1] > 1: hilo[w] |= u
+    hilo = nd.binary_dilation(hilo, iterations=int(9*px)) if hilo.any() else hilo; suelto = suelto | hilo
     borde = dentro & ~suelto & (dist <= 1.5); t = np.where(borde, dr, 0); E = np.clip(t-grueso*px, 0, tope*px)*borde
     g = lambda q, s: cv2.GaussianBlur(q.astype(np.float32), (0, 0), s); s = 3*px; E = g(E, s)/np.maximum(g(borde, s), 1e-4)      # parejo a lo largo del borde
+    if hilo.any(): E = E*np.clip(1-1.6*g(hilo, 3), 0, 1)
     sub = np.where(dentro, dist-.5+(a-255)/255*(dist <= 1.5), -1)                             # distancia al borde con fracción de píxel
     na = np.minimum(a, np.clip((g(sub, .6)-E)/1.2+.5, 0, 1)*255); na = np.where(E < .15, a, na)
     if tinte:
