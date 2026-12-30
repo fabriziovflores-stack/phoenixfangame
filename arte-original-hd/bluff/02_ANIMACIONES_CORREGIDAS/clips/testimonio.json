@@ -1,0 +1,88 @@
+{
+  "title": "Testimonio",
+  "offset": [
+    0,
+    0
+  ],
+  "loop": true,
+  "frames": [
+    {
+      "id": 38,
+      "dx": 0,
+      "ticks": 28,
+      "archivo": "frames/038.png"
+    },
+    {
+      "id": 39,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/039.png"
+    },
+    {
+      "id": 40,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/040.png"
+    },
+    {
+      "id": 39,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/039.png"
+    },
+    {
+      "id": 38,
+      "dx": 0,
+      "ticks": 12,
+      "archivo": "frames/038.png"
+    },
+    {
+      "id": 40,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/040.png"
+    },
+    {
+      "id": 38,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/038.png"
+    },
+    {
+      "id": 39,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/039.png"
+    },
+    {
+      "id": 40,
+      "dx": 0,
+      "ticks": 8,
+      "archivo": "frames/040.png"
+    },
+    {
+      "id": 39,
+      "dx": 0,
+      "ticks": 4,
+      "archivo": "frames/039.png"
+    },
+    {
+      "id": 38,
+      "dx": 0,
+      "ticks": 28,
+      "archivo": "frames/038.png"
+    },
+    {
+      "id": 41,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/041.png"
+    },
+    {
+      "id": 38,
+      "dx": 0,
+      "ticks": 30,
+      "archivo": "frames/038.png"
+    }
+  ]
+}

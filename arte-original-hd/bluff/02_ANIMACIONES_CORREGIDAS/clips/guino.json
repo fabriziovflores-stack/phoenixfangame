@@ -1,0 +1,28 @@
+{
+  "title": "Guiño",
+  "offset": [
+    0,
+    0
+  ],
+  "loop": false,
+  "frames": [
+    {
+      "id": 2,
+      "dx": 0,
+      "ticks": 25,
+      "archivo": "frames/002.png"
+    },
+    {
+      "id": 8,
+      "dx": 0,
+      "ticks": 14,
+      "archivo": "frames/008.png"
+    },
+    {
+      "id": 2,
+      "dx": 0,
+      "ticks": 27,
+      "archivo": "frames/002.png"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Derrota",
+  "offset": [
+    0,
+    0
+  ],
+  "loop": false,
+  "frames": [
+    {
+      "id": 35,
+      "dx": 0,
+      "ticks": 15,
+      "archivo": "frames/035.png"
+    },
+    {
+      "id": 36,
+      "dx": 0,
+      "ticks": 17,
+      "archivo": "frames/036.png"
+    },
+    {
+      "id": 37,
+      "dx": 0,
+      "ticks": 77,
+      "archivo": "frames/037.png"
+    }
+  ]
+}

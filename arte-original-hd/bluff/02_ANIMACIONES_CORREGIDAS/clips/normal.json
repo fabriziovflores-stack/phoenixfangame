@@ -1,0 +1,40 @@
+{
+  "title": "Reposo",
+  "offset": [
+    0,
+    0
+  ],
+  "loop": true,
+  "frames": [
+    {
+      "id": 0,
+      "dx": 0,
+      "ticks": 62,
+      "archivo": "frames/000.png"
+    },
+    {
+      "id": 1,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/001.png"
+    },
+    {
+      "id": 0,
+      "dx": 0,
+      "ticks": 87,
+      "archivo": "frames/000.png"
+    },
+    {
+      "id": 1,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/001.png"
+    },
+    {
+      "id": 0,
+      "dx": 0,
+      "ticks": 47,
+      "archivo": "frames/000.png"
+    }
+  ]
+}

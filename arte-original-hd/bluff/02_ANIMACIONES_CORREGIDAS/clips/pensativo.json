@@ -1,0 +1,40 @@
+{
+  "title": "Deducción",
+  "offset": [
+    0,
+    0
+  ],
+  "loop": true,
+  "frames": [
+    {
+      "id": 19,
+      "dx": 0,
+      "ticks": 31,
+      "archivo": "frames/019.png"
+    },
+    {
+      "id": 20,
+      "dx": 0,
+      "ticks": 7,
+      "archivo": "frames/020.png"
+    },
+    {
+      "id": 19,
+      "dx": 0,
+      "ticks": 63,
+      "archivo": "frames/019.png"
+    },
+    {
+      "id": 20,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/020.png"
+    },
+    {
+      "id": 19,
+      "dx": 0,
+      "ticks": 35,
+      "archivo": "frames/019.png"
+    }
+  ]
+}

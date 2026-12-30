@@ -1,0 +1,28 @@
+{
+  "title": "Saludo",
+  "offset": [
+    0,
+    0
+  ],
+  "loop": false,
+  "frames": [
+    {
+      "id": 9,
+      "dx": 0,
+      "ticks": 19,
+      "archivo": "frames/009.png"
+    },
+    {
+      "id": 10,
+      "dx": 0,
+      "ticks": 34,
+      "archivo": "frames/010.png"
+    },
+    {
+      "id": 9,
+      "dx": 0,
+      "ticks": 24,
+      "archivo": "frames/009.png"
+    }
+  ]
+}

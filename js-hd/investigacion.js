@@ -25,7 +25,8 @@ function toma(m,fin){
       hablar:[{id, tema, lineas}],
       presentar:{idPrueba:[líneas]}, nada:[líneas para cualquier otra prueba],
       ir:[{lugar, req:"id", lineas}] }}
-   Todo se puede repetir; lo ya visto lleva ✔. "req" = ese lugar no aparece hasta haber visto ese id. El paso termina al irse.
+   Todo se puede repetir; lo ya visto lleva ✔. "req" = ese lugar (o ese tema de Hablar) no aparece hasta haber visto ese id. El paso termina al irse,
+   o al terminar un tema o un objeto que lleve termina:true (sus líneas pueden faltar: el guion sigue en el paso que viene).
    Un botón sin nada adentro se ve apagado. */
 let inv=null, invHechos=[];                 // inv = {sel, botones, atras} mientras hay un menú a la vista; invHechos = lo ya visto (se guarda)
 const LUPA=`<svg viewBox="0 0 64 64"><path class="b" d="M41 41 57 57"/><circle class="b" cx="26" cy="26" r="17"/><path d="M41 41 57 57"/><circle cx="26" cy="26" r="17"/><path class="v" d="m17 26 7 7 12-14"/></svg>`;
@@ -36,7 +37,7 @@ function investiga(d,fin){
   $("negro").style.opacity=0; $("objeto").classList.remove("ve");
   const persona=si=>{ if(!ch) return; if(si){ if(actor.quien!==ch.hoja) lienzo.animate([{opacity:0},{opacity:1}],{duration:200}); vistos.add(ch.hoja); poneQuieto(ch.hoja,d.gesto||ch.gesto||"normal"); } else borraActor(); };
   const guardaYa=()=>{ pc--; guarda(); pc++; };
-  const conversa=(x,vuelve)=>{ cierraInv(); menu("ok"); if(ch&&!actor.quien) persona(true); enFila(x.lineas,()=>{ hecho(x.id); guardaYa(); cuadroVe(false); vuelve(); }); };
+  const conversa=(x,vuelve)=>{ cierraInv(); menu("ok"); if(ch&&!actor.quien) persona(true); enFila(x.lineas||[],()=>{ if(x.termina){ invHechos=[]; fin(); return; } hecho(x.id); guardaYa(); cuadroVe(false); vuelve(); }); };
   const abre=(clase,lista,atras,sel=0)=>{          // lista = [{texto, apagado, visto, elige}]
     cuadroVe(false); const caja=$("investiga"); caja.className="ve "+clase;
     const f=$("i-lista"); f.replaceChildren(...lista.map((o,i)=>{ const b=document.createElement("button"); b.tabIndex=-1; b.textContent=o.texto; b.disabled=!!o.apagado; b.classList.toggle("visto",!!o.visto);
@@ -49,7 +50,7 @@ function investiga(d,fin){
   const inicio=(sel=0)=>{ persona(true);
     abre("menu",[{texto:"Examinar",apagado:!d.examinar?.length,elige:mira},{texto:"Ir a",apagado:!sitios().length,elige:ir},{texto:"Hablar",apagado:!d.hablar?.length,elige:()=>temas()},
       {texto:"Presentar",apagado:!d.presentar||!tengo.length,elige:muestra}],null,sel); };
-  const temas=(sel=0)=>{ persona(true); abre("temas",d.hablar.map((x,i)=>({texto:x.tema,visto:ve(x.id),elige:()=>conversa(x,()=>temas(i))})),()=>inicio(2),sel); };
+  const temas=(sel=0)=>{ persona(true); abre("temas",d.hablar.filter(x=>!x.req||ve(x.req)).map((x,i)=>({texto:x.tema,visto:ve(x.id),elige:()=>conversa(x,()=>temas(i))})),()=>inicio(2),sel); };
   const ir=()=>abre("temas",sitios().map(x=>({texto:x.lugar,elige:()=>{ invHechos=[]; x.lineas?enFila(x.lineas,fin):fin(); }})),()=>inicio(1));
   const muestra=()=>{ pedido={presenta(id){ pedido=null; enFila(d.presentar[id]||d.nada||[],()=>{ cuadroVe(false); inicio(3); }); }}; cuadroVe(true); abreExpediente(); inv=null; exp.alCerrar=()=>{ pedido=null; cuadroVe(false); inicio(3); }; };
   const mira=()=>{                              // la persona se aparta y se recorre el lugar con la lupa

@@ -1,0 +1,258 @@
+{
+  "personaje": "Bluff",
+  "nota": "El original completo está incluido. Los recortes son píxeles idénticos a los originales; no se han reescalado ni modificado. Algunas hojas son material previo a las correcciones finales.",
+  "hojas": [
+    {
+      "archivo": "hojas/01_saludo_sobre_pensativo.png",
+      "nombre_fuente": "exec-31b1d3e6-9142-4baa-85f8-0287723edd18.png",
+      "ancho": 1277,
+      "alto": 1232,
+      "sha256": "93077fece890d8066728455b3a213b42876b4098157657f5fba3c48e2d08f315",
+      "recortes": [
+        {
+          "archivo": "recortes/01_saludo_sobre_pensativo/pose_01.png",
+          "rectangulo": [
+            63,
+            6,
+            302,
+            403
+          ],
+          "dibujo_ancho": 294,
+          "dibujo_alto": 395,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_saludo_sobre_pensativo/pose_02.png",
+          "rectangulo": [
+            444,
+            6,
+            358,
+            402
+          ],
+          "dibujo_ancho": 350,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_saludo_sobre_pensativo/pose_03.png",
+          "rectangulo": [
+            888,
+            6,
+            339,
+            402
+          ],
+          "dibujo_ancho": 331,
+          "dibujo_alto": 394,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_saludo_sobre_pensativo/pose_04.png",
+          "rectangulo": [
+            36,
+            413,
+            332,
+            403
+          ],
+          "dibujo_ancho": 324,
+          "dibujo_alto": 395,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_saludo_sobre_pensativo/pose_05.png",
+          "rectangulo": [
+            471,
+            418,
+            319,
+            398
+          ],
+          "dibujo_ancho": 311,
+          "dibujo_alto": 390,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_saludo_sobre_pensativo/pose_06.png",
+          "rectangulo": [
+            918,
+            415,
+            301,
+            401
+          ],
+          "dibujo_ancho": 293,
+          "dibujo_alto": 393,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_saludo_sobre_pensativo/pose_07.png",
+          "rectangulo": [
+            39,
+            822,
+            333,
+            406
+          ],
+          "dibujo_ancho": 325,
+          "dibujo_alto": 398,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_saludo_sobre_pensativo/pose_08.png",
+          "rectangulo": [
+            485,
+            822,
+            328,
+            406
+          ],
+          "dibujo_ancho": 320,
+          "dibujo_alto": 398,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/01_saludo_sobre_pensativo/pose_09.png",
+          "rectangulo": [
+            922,
+            823,
+            316,
+            405
+          ],
+          "dibujo_ancho": 308,
+          "dibujo_alto": 397,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        }
+      ]
+    },
+    {
+      "archivo": "hojas/02_reposo_reacciones.png",
+      "nombre_fuente": "exec-feb7701f-08b6-46b7-903d-6176318be7c4.png",
+      "ancho": 1277,
+      "alto": 1232,
+      "sha256": "2f28f5e6584a8da883a7d853cd5e79d8489d1c96aeb5a7275be808f799db4694",
+      "recortes": [
+        {
+          "archivo": "recortes/02_reposo_reacciones/pose_01.png",
+          "rectangulo": [
+            47,
+            5,
+            316,
+            407
+          ],
+          "dibujo_ancho": 308,
+          "dibujo_alto": 399,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_reposo_reacciones/pose_02.png",
+          "rectangulo": [
+            475,
+            5,
+            316,
+            407
+          ],
+          "dibujo_ancho": 308,
+          "dibujo_alto": 399,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_reposo_reacciones/pose_03.png",
+          "rectangulo": [
+            907,
+            5,
+            324,
+            407
+          ],
+          "dibujo_ancho": 316,
+          "dibujo_alto": 399,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_reposo_reacciones/pose_04.png",
+          "rectangulo": [
+            52,
+            418,
+            320,
+            397
+          ],
+          "dibujo_ancho": 312,
+          "dibujo_alto": 389,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_reposo_reacciones/pose_05.png",
+          "rectangulo": [
+            479,
+            418,
+            317,
+            397
+          ],
+          "dibujo_ancho": 309,
+          "dibujo_alto": 389,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_reposo_reacciones/pose_06.png",
+          "rectangulo": [
+            897,
+            424,
+            335,
+            391
+          ],
+          "dibujo_ancho": 327,
+          "dibujo_alto": 383,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_reposo_reacciones/pose_07.png",
+          "rectangulo": [
+            39,
+            820,
+            324,
+            409
+          ],
+          "dibujo_ancho": 316,
+          "dibujo_alto": 401,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_reposo_reacciones/pose_08.png",
+          "rectangulo": [
+            477,
+            831,
+            312,
+            398
+          ],
+          "dibujo_ancho": 304,
+          "dibujo_alto": 390,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        },
+        {
+          "archivo": "recortes/02_reposo_reacciones/pose_09.png",
+          "rectangulo": [
+            919,
+            866,
+            305,
+            363
+          ],
+          "dibujo_ancho": 297,
+          "dibujo_alto": 355,
+          "fondo": "transparente",
+          "pixeles_verificados": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Recuperación",
+  "offset": [
+    0,
+    0
+  ],
+  "loop": false,
+  "frames": [
+    {
+      "id": 37,
+      "dx": 0,
+      "ticks": 35,
+      "archivo": "frames/037.png"
+    },
+    {
+      "id": 36,
+      "dx": 0,
+      "ticks": 15,
+      "archivo": "frames/036.png"
+    },
+    {
+      "id": 35,
+      "dx": 0,
+      "ticks": 14,
+      "archivo": "frames/035.png"
+    },
+    {
+      "id": 5,
+      "dx": 0,
+      "ticks": 9,
+      "archivo": "frames/005.png"
+    },
+    {
+      "id": 4,
+      "dx": 0,
+      "ticks": 21,
+      "archivo": "frames/004.png"
+    },
+    {
+      "id": 0,
+      "dx": 0,
+      "ticks": 29,
+      "archivo": "frames/000.png"
+    }
+  ]
+}

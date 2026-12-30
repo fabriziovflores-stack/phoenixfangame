@@ -1,13 +1,31 @@
-/* Personajes nuevos del dueño: policía, Vera March, Milo Hertz y la Oficial. Muestra todos sus gestos; la primera frase de Vera y la de Milo son de su guía. */
+/* Personajes nuevos del dueño: Inspector Bluff, policía, Vera March, Milo Hertz y la Oficial. Muestra todos sus gestos; la primera frase de Vera y la de Milo son de su guía. */
 CASOS_HD.nuevos={
   titulo:"Personajes nuevos",
-  personajes:{ policia:{nombre:"Policía", hoja:"policia", puesto:"estrado", gesto:"firme"},
+  personajes:{ bluff:{nombre:"Bluff", hoja:"bluff", puesto:"estrado", gesto:"normal"},
+    policia:{nombre:"Policía", hoja:"policia", puesto:"estrado", gesto:"firme"},
     vera:{nombre:"Vera March", hoja:"vera", puesto:"estrado", gesto:"firme", fem:true},
     milo:{nombre:"Milo Hertz", hoja:"milo", puesto:"estrado", gesto:"firme"},
     oficial:{nombre:"La Oficial", hoja:"oficial", puesto:"estrado", gesto:"serenidad", fem:true} },
   guion:[
+    /* Inspector Bluff */
+    {quien:"bluff", gesto:"normal", musica:"moderato", lugar:"tribunal", texto:"Gesto «normal». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"bluff", gesto:"saludo", texto:"Gesto «saludo». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"bluff", gesto:"guino", texto:"Gesto «guiño». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"bluff", gesto:"dos_dedos", texto:"Gesto «dos dedos». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"bluff", gesto:"sobre", texto:"Gesto «sobre sellado». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"bluff", gesto:"testimonio", texto:"Gesto «testimonio». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"bluff", gesto:"seriedad", texto:"Gesto «seriedad». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"bluff", gesto:"sospecha", texto:"Gesto «sospecha». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"bluff", gesto:"pensativo", texto:"Gesto «pensativo». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"bluff", gesto:"risa", texto:"Gesto «carcajada». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"bluff", gesto:"nervios", texto:"Gesto «nervios». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"bluff", gesto:"sorpresa", texto:"Gesto «sorpresa». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"bluff", gesto:"retroceso", texto:"Gesto «retroceso». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"bluff", gesto:"grito", texto:"Gesto «estallido». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"bluff", gesto:"derrota", texto:"Gesto «derrota». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"bluff", gesto:"recuperacion", texto:"Gesto «recuperación». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     /* Policía */
-    {quien:"policia", gesto:"firme", musica:"moderato", lugar:"tribunal", texto:"Gesto «firme». Hablo un poco más, para que se vea bien cómo muevo la boca."},
+    {quien:"policia", gesto:"firme", texto:"Gesto «firme». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     {quien:"policia", gesto:"saludo", texto:"Gesto «saludo». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     {quien:"policia", gesto:"entusiasmo", texto:"Gesto «entusiasmo». Hablo un poco más, para que se vea bien cómo muevo la boca."},
     {quien:"policia", gesto:"cabizbajo", texto:"Gesto «cabizbajo». Hablo un poco más, para que se vea bien cómo muevo la boca."},

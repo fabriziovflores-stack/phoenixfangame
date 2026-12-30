@@ -1,0 +1,867 @@
+{
+  "fps": 60,
+  "version": "V6",
+  "width": 512,
+  "height": 384,
+  "anchor": null,
+  "clips": {
+    "normal": {
+      "title": "Reposo",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "id": 0,
+          "dx": 0,
+          "ticks": 62,
+          "archivo": "frames/000.png"
+        },
+        {
+          "id": 1,
+          "dx": 0,
+          "ticks": 5,
+          "archivo": "frames/001.png"
+        },
+        {
+          "id": 0,
+          "dx": 0,
+          "ticks": 87,
+          "archivo": "frames/000.png"
+        },
+        {
+          "id": 1,
+          "dx": 0,
+          "ticks": 5,
+          "archivo": "frames/001.png"
+        },
+        {
+          "id": 0,
+          "dx": 0,
+          "ticks": 47,
+          "archivo": "frames/000.png"
+        }
+      ]
+    },
+    "habla": {
+      "title": "Conversación",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "id": 0,
+          "dx": 0,
+          "ticks": 22,
+          "archivo": "frames/000.png"
+        },
+        {
+          "id": 2,
+          "dx": 0,
+          "ticks": 5,
+          "archivo": "frames/002.png"
+        },
+        {
+          "id": 3,
+          "dx": 0,
+          "ticks": 7,
+          "archivo": "frames/003.png"
+        },
+        {
+          "id": 2,
+          "dx": 0,
+          "ticks": 5,
+          "archivo": "frames/002.png"
+        },
+        {
+          "id": 0,
+          "dx": 0,
+          "ticks": 6,
+          "archivo": "frames/000.png"
+        },
+        {
+          "id": 2,
+          "dx": 0,
+          "ticks": 6,
+          "archivo": "frames/002.png"
+        },
+        {
+          "id": 0,
+          "dx": 0,
+          "ticks": 15,
+          "archivo": "frames/000.png"
+        },
+        {
+          "id": 2,
+          "dx": 0,
+          "ticks": 4,
+          "archivo": "frames/002.png"
+        },
+        {
+          "id": 3,
+          "dx": 0,
+          "ticks": 8,
+          "archivo": "frames/003.png"
+        },
+        {
+          "id": 2,
+          "dx": 0,
+          "ticks": 4,
+          "archivo": "frames/002.png"
+        },
+        {
+          "id": 0,
+          "dx": 0,
+          "ticks": 7,
+          "archivo": "frames/000.png"
+        },
+        {
+          "id": 2,
+          "dx": 0,
+          "ticks": 5,
+          "archivo": "frames/002.png"
+        },
+        {
+          "id": 0,
+          "dx": 0,
+          "ticks": 38,
+          "archivo": "frames/000.png"
+        },
+        {
+          "id": 1,
+          "dx": 0,
+          "ticks": 5,
+          "archivo": "frames/001.png"
+        },
+        {
+          "id": 0,
+          "dx": 0,
+          "ticks": 45,
+          "archivo": "frames/000.png"
+        }
+      ]
+    },
+    "seriedad": {
+      "title": "Seriedad",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "id": 4,
+          "dx": 0,
+          "ticks": 88,
+          "archivo": "frames/004.png"
+        },
+        {
+          "id": 5,
+          "dx": 0,
+          "ticks": 5,
+          "archivo": "frames/005.png"
+        },
+        {
+          "id": 4,
+          "dx": 0,
+          "ticks": 65,
+          "archivo": "frames/004.png"
+        }
+      ]
+    },
+    "declaracion": {
+      "title": "Declaración",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "id": 4,
+          "dx": 0,
+          "ticks": 14,
+          "archivo": "frames/004.png"
+        },
+        {
+          "id": 6,
+          "dx": 0,
+          "ticks": 5,
+          "archivo": "frames/006.png"
+        },
+        {
+          "id": 7,
+          "dx": 0,
+          "ticks": 7,
+          "archivo": "frames/007.png"
+        },
+        {
+          "id": 6,
+          "dx": 0,
+          "ticks": 4,
+          "archivo": "frames/006.png"
+        },
+        {
+          "id": 4,
+          "dx": 0,
+          "ticks": 10,
+          "archivo": "frames/004.png"
+        },
+        {
+          "id": 7,
+          "dx": 0,
+          "ticks": 7,
+          "archivo": "frames/007.png"
+        },
+        {
+          "id": 4,
+          "dx": 0,
+          "ticks": 13,
+          "archivo": "frames/004.png"
+        },
+        {
+          "id": 6,
+          "dx": 0,
+          "ticks": 5,
+          "archivo": "frames/006.png"
+        },
+        {
+          "id": 7,
+          "dx": 0,
+          "ticks": 7,
+          "archivo": "frames/007.png"
+        },
+        {
+          "id": 6,
+          "dx": 0,
+          "ticks": 4,
+          "archivo": "frames/006.png"
+        },
+        {
+          "id": 4,
+          "dx": 0,
+          "ticks": 30,
+          "archivo": "frames/004.png"
+        },
+        {
+          "id": 5,
+          "dx": 0,
+          "ticks": 5,
+          "archivo": "frames/005.png"
+        },
+        {
+          "id": 4,
+          "dx": 0,
+          "ticks": 38,
+          "archivo": "frames/004.png"
+        }
+      ]
+    },
+    "guino": {
+      "title": "Guiño",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "id": 2,
+          "dx": 0,
+          "ticks": 25,
+          "archivo": "frames/002.png"
+        },
+        {
+          "id": 8,
+          "dx": 0,
+          "ticks": 14,
+          "archivo": "frames/008.png"
+        },
+        {
+          "id": 2,
+          "dx": 0,
+          "ticks": 27,
+          "archivo": "frames/002.png"
+        }
+      ]
+    },
+    "saludo": {
+      "title": "Saludo",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "id": 9,
+          "dx": 0,
+          "ticks": 19,
+          "archivo": "frames/009.png"
+        },
+        {
+          "id": 10,
+          "dx": 0,
+          "ticks": 34,
+          "archivo": "frames/010.png"
+        },
+        {
+          "id": 9,
+          "dx": 0,
+          "ticks": 24,
+          "archivo": "frames/009.png"
+        }
+      ]
+    },
+    "dos_dedos": {
+      "title": "Dos dedos",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "id": 11,
+          "dx": 0,
+          "ticks": 24,
+          "archivo": "frames/011.png"
+        },
+        {
+          "id": 12,
+          "dx": 0,
+          "ticks": 10,
+          "archivo": "frames/012.png"
+        },
+        {
+          "id": 13,
+          "dx": 0,
+          "ticks": 7,
+          "archivo": "frames/013.png"
+        },
+        {
+          "id": 12,
+          "dx": 0,
+          "ticks": 5,
+          "archivo": "frames/012.png"
+        },
+        {
+          "id": 13,
+          "dx": 0,
+          "ticks": 9,
+          "archivo": "frames/013.png"
+        },
+        {
+          "id": 12,
+          "dx": 0,
+          "ticks": 14,
+          "archivo": "frames/012.png"
+        },
+        {
+          "id": 11,
+          "dx": 0,
+          "ticks": 32,
+          "archivo": "frames/011.png"
+        }
+      ]
+    },
+    "sobre": {
+      "title": "Sobre sellado",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "id": 14,
+          "dx": 0,
+          "ticks": 52,
+          "archivo": "frames/014.png"
+        },
+        {
+          "id": 15,
+          "dx": 0,
+          "ticks": 10,
+          "archivo": "frames/015.png"
+        },
+        {
+          "id": 14,
+          "dx": 0,
+          "ticks": 43,
+          "archivo": "frames/014.png"
+        }
+      ]
+    },
+    "sospecha": {
+      "title": "Sospecha",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "id": 4,
+          "dx": 0,
+          "ticks": 21,
+          "archivo": "frames/004.png"
+        },
+        {
+          "id": 16,
+          "dx": 0,
+          "ticks": 6,
+          "archivo": "frames/016.png"
+        },
+        {
+          "id": 17,
+          "dx": 0,
+          "ticks": 47,
+          "archivo": "frames/017.png"
+        },
+        {
+          "id": 18,
+          "dx": 0,
+          "ticks": 6,
+          "archivo": "frames/018.png"
+        },
+        {
+          "id": 17,
+          "dx": 0,
+          "ticks": 58,
+          "archivo": "frames/017.png"
+        }
+      ]
+    },
+    "pensativo": {
+      "title": "Deducción",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "id": 19,
+          "dx": 0,
+          "ticks": 31,
+          "archivo": "frames/019.png"
+        },
+        {
+          "id": 20,
+          "dx": 0,
+          "ticks": 7,
+          "archivo": "frames/020.png"
+        },
+        {
+          "id": 19,
+          "dx": 0,
+          "ticks": 63,
+          "archivo": "frames/019.png"
+        },
+        {
+          "id": 20,
+          "dx": 0,
+          "ticks": 6,
+          "archivo": "frames/020.png"
+        },
+        {
+          "id": 19,
+          "dx": 0,
+          "ticks": 35,
+          "archivo": "frames/019.png"
+        }
+      ]
+    },
+    "risa": {
+      "title": "Carcajada",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "id": 21,
+          "dx": 0,
+          "ticks": 18,
+          "archivo": "frames/021.png"
+        },
+        {
+          "id": 22,
+          "dx": 0,
+          "ticks": 9,
+          "archivo": "frames/022.png"
+        },
+        {
+          "id": 21,
+          "dx": 0,
+          "ticks": 6,
+          "archivo": "frames/021.png"
+        },
+        {
+          "id": 22,
+          "dx": 0,
+          "ticks": 12,
+          "archivo": "frames/022.png"
+        },
+        {
+          "id": 21,
+          "dx": 0,
+          "ticks": 15,
+          "archivo": "frames/021.png"
+        },
+        {
+          "id": 22,
+          "dx": 0,
+          "ticks": 9,
+          "archivo": "frames/022.png"
+        },
+        {
+          "id": 21,
+          "dx": 0,
+          "ticks": 30,
+          "archivo": "frames/021.png"
+        }
+      ]
+    },
+    "nervios": {
+      "title": "Nervios",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "id": 23,
+          "dx": 0,
+          "ticks": 21,
+          "archivo": "frames/023.png"
+        },
+        {
+          "id": 24,
+          "dx": 0,
+          "ticks": 15,
+          "archivo": "frames/024.png"
+        },
+        {
+          "id": 25,
+          "dx": 0,
+          "ticks": 7,
+          "archivo": "frames/025.png"
+        },
+        {
+          "id": 24,
+          "dx": 0,
+          "ticks": 6,
+          "archivo": "frames/024.png"
+        },
+        {
+          "id": 25,
+          "dx": 0,
+          "ticks": 9,
+          "archivo": "frames/025.png"
+        },
+        {
+          "id": 24,
+          "dx": 0,
+          "ticks": 21,
+          "archivo": "frames/024.png"
+        },
+        {
+          "id": 23,
+          "dx": 0,
+          "ticks": 39,
+          "archivo": "frames/023.png"
+        }
+      ]
+    },
+    "sorpresa": {
+      "title": "Sorpresa",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "id": 26,
+          "dx": 0,
+          "ticks": 17,
+          "archivo": "frames/026.png"
+        },
+        {
+          "id": 27,
+          "dx": 0,
+          "ticks": 5,
+          "archivo": "frames/027.png"
+        },
+        {
+          "id": 28,
+          "dx": 0,
+          "ticks": 49,
+          "archivo": "frames/028.png"
+        }
+      ]
+    },
+    "retroceso": {
+      "title": "Retroceso",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "id": 4,
+          "dx": 0,
+          "ticks": 22,
+          "archivo": "frames/004.png"
+        },
+        {
+          "id": 28,
+          "dx": 0,
+          "ticks": 6,
+          "archivo": "frames/028.png"
+        },
+        {
+          "id": 29,
+          "dx": 0,
+          "ticks": 12,
+          "archivo": "frames/029.png"
+        },
+        {
+          "id": 30,
+          "dx": 0,
+          "ticks": 23,
+          "archivo": "frames/030.png"
+        },
+        {
+          "id": 28,
+          "dx": 0,
+          "ticks": 16,
+          "archivo": "frames/028.png"
+        }
+      ]
+    },
+    "grito": {
+      "title": "Estallido",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "id": 31,
+          "dx": 0,
+          "ticks": 14,
+          "archivo": "frames/031.png"
+        },
+        {
+          "id": 32,
+          "dx": 0,
+          "ticks": 6,
+          "archivo": "frames/032.png"
+        },
+        {
+          "id": 33,
+          "dx": 0,
+          "ticks": 12,
+          "archivo": "frames/033.png"
+        },
+        {
+          "id": 34,
+          "dx": 0,
+          "ticks": 6,
+          "archivo": "frames/034.png"
+        },
+        {
+          "id": 33,
+          "dx": 0,
+          "ticks": 9,
+          "archivo": "frames/033.png"
+        },
+        {
+          "id": 34,
+          "dx": 0,
+          "ticks": 5,
+          "archivo": "frames/034.png"
+        },
+        {
+          "id": 33,
+          "dx": 0,
+          "ticks": 25,
+          "archivo": "frames/033.png"
+        }
+      ]
+    },
+    "derrota": {
+      "title": "Derrota",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "id": 35,
+          "dx": 0,
+          "ticks": 15,
+          "archivo": "frames/035.png"
+        },
+        {
+          "id": 36,
+          "dx": 0,
+          "ticks": 17,
+          "archivo": "frames/036.png"
+        },
+        {
+          "id": 37,
+          "dx": 0,
+          "ticks": 77,
+          "archivo": "frames/037.png"
+        }
+      ]
+    },
+    "recuperacion": {
+      "title": "Recuperación",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "id": 37,
+          "dx": 0,
+          "ticks": 35,
+          "archivo": "frames/037.png"
+        },
+        {
+          "id": 36,
+          "dx": 0,
+          "ticks": 15,
+          "archivo": "frames/036.png"
+        },
+        {
+          "id": 35,
+          "dx": 0,
+          "ticks": 14,
+          "archivo": "frames/035.png"
+        },
+        {
+          "id": 5,
+          "dx": 0,
+          "ticks": 9,
+          "archivo": "frames/005.png"
+        },
+        {
+          "id": 4,
+          "dx": 0,
+          "ticks": 21,
+          "archivo": "frames/004.png"
+        },
+        {
+          "id": 0,
+          "dx": 0,
+          "ticks": 29,
+          "archivo": "frames/000.png"
+        }
+      ]
+    },
+    "testimonio": {
+      "title": "Testimonio",
+      "offset": [
+        0,
+        0
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "id": 38,
+          "dx": 0,
+          "ticks": 28,
+          "archivo": "frames/038.png"
+        },
+        {
+          "id": 39,
+          "dx": 0,
+          "ticks": 5,
+          "archivo": "frames/039.png"
+        },
+        {
+          "id": 40,
+          "dx": 0,
+          "ticks": 8,
+          "archivo": "frames/040.png"
+        },
+        {
+          "id": 39,
+          "dx": 0,
+          "ticks": 4,
+          "archivo": "frames/039.png"
+        },
+        {
+          "id": 38,
+          "dx": 0,
+          "ticks": 12,
+          "archivo": "frames/038.png"
+        },
+        {
+          "id": 40,
+          "dx": 0,
+          "ticks": 7,
+          "archivo": "frames/040.png"
+        },
+        {
+          "id": 38,
+          "dx": 0,
+          "ticks": 6,
+          "archivo": "frames/038.png"
+        },
+        {
+          "id": 39,
+          "dx": 0,
+          "ticks": 4,
+          "archivo": "frames/039.png"
+        },
+        {
+          "id": 40,
+          "dx": 0,
+          "ticks": 8,
+          "archivo": "frames/040.png"
+        },
+        {
+          "id": 39,
+          "dx": 0,
+          "ticks": 4,
+          "archivo": "frames/039.png"
+        },
+        {
+          "id": 38,
+          "dx": 0,
+          "ticks": 28,
+          "archivo": "frames/038.png"
+        },
+        {
+          "id": 41,
+          "dx": 0,
+          "ticks": 5,
+          "archivo": "frames/041.png"
+        },
+        {
+          "id": 38,
+          "dx": 0,
+          "ticks": 30,
+          "archivo": "frames/038.png"
+        }
+      ]
+    }
+  }
+}

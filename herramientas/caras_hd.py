@@ -13,7 +13,7 @@ for d in sorted(glob.glob("assets-hd/personajes/*/indice.js")):
         r = C[str(G["base"][0])]; r = C[str(r[6])] if len(r) > 6 else r; k = tuple(r)
         if k not in hecho:
             x, y, w, a = r[:4]; z = h[y:y + int(a * .62), x:x + w]; R, V, B, A = (z[..., i] for i in range(4))
-            m = (A > 200) & (R > 205) & (R - B > 55) & (R - V > 25) & (V > 130) & (V - B > 15); et, n = label(m); best = None
+            m = (A > 200) & (R > 205) & (R - B > 55) & (R - B < 138) & (R - V > 25) & (V > 130) & (V - B > 15); et, n = label(m); best = None
             for i, s in enumerate(find_objects(et), 1):
                 n_ = (et[s] == i).sum(); arriba = A[max(s[0].start - 30, 0):s[0].start, s[1]]
                 n_ *= .2 + (arriba > 200).mean() if arriba.size else .2      # sobre la cara hay pelo; sobre una mano, aire

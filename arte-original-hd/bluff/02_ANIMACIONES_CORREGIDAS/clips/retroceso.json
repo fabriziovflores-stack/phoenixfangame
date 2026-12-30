@@ -1,0 +1,40 @@
+{
+  "title": "Retroceso",
+  "offset": [
+    0,
+    0
+  ],
+  "loop": false,
+  "frames": [
+    {
+      "id": 4,
+      "dx": 0,
+      "ticks": 22,
+      "archivo": "frames/004.png"
+    },
+    {
+      "id": 28,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/028.png"
+    },
+    {
+      "id": 29,
+      "dx": 0,
+      "ticks": 12,
+      "archivo": "frames/029.png"
+    },
+    {
+      "id": 30,
+      "dx": 0,
+      "ticks": 23,
+      "archivo": "frames/030.png"
+    },
+    {
+      "id": 28,
+      "dx": 0,
+      "ticks": 16,
+      "archivo": "frames/028.png"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Sorpresa",
+  "offset": [
+    0,
+    0
+  ],
+  "loop": false,
+  "frames": [
+    {
+      "id": 26,
+      "dx": 0,
+      "ticks": 17,
+      "archivo": "frames/026.png"
+    },
+    {
+      "id": 27,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/027.png"
+    },
+    {
+      "id": 28,
+      "dx": 0,
+      "ticks": 49,
+      "archivo": "frames/028.png"
+    }
+  ]
+}

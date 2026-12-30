@@ -1,0 +1,22 @@
+{
+ "_res": 2.8125,
+ "_comparte": true,
+ "_lugar": [0.98, 0, 9],
+ "_espera": [62, 87, 109],
+ "normal": {"base": 0, "parpadeo": "1:5", "habla": "2:5 3:7 2:5 0:6 2:6 0:15 2:4 3:8 2:4 0:7 2:5 0:22"},
+ "seriedad": {"base": 4, "parpadeo": "5:5", "habla": "6:5 7:7 6:4 4:10 7:7 4:13 6:5 7:7 6:4 4:14"},
+ "guino": {"entrada": "#0-1", "base": 2, "habla": "3:7 2:5 3:8 2:4", "final": 0, "parpadeo": "1:5"},
+ "saludo": {"entrada": "#0-0", "base": 9, "habla": "10:5 9:6 10:6 9:15"},
+ "dos_dedos": {"entrada": "#0-1", "base": 11, "parpadeo": "12:10", "habla": "13:7 11:5 13:9 11:14"},
+ "sobre": {"base": 14, "parpadeo": "15:10"},
+ "testimonio": {"base": 38, "parpadeo": "41:5", "habla": "39:5 40:8 39:4 38:12 40:7 38:6 39:4 40:8 39:4 38:28"},
+ "sospecha": {"entrada": "#0-1", "base": 17, "parpadeo": "18:6"},
+ "pensativo": {"base": 19, "parpadeo": "20:7"},
+ "risa": {"base": 21, "habla": "22:9 21:6 22:12 21:15"},
+ "nervios": {"base": 23, "habla": "24:15 25:7 24:6 25:9 24:21"},
+ "sorpresa": {"entrada": "#0-1", "base": 28},
+ "retroceso": {"entrada": "#0-3", "base": 28, "impacto": 28},
+ "grito": {"entrada": "#0-1", "base": 34, "habla": "33:12 34:6 33:9 34:5", "impacto": 20},
+ "derrota": {"entrada": "#0-1", "base": 37},
+ "recuperacion": {"entrada": "#0-4", "base": 0, "parpadeo": "1:5", "habla": "2:5 3:7 2:5 0:6 2:6 0:15 2:4 3:8 2:4 0:7 2:5 0:22"}
+}

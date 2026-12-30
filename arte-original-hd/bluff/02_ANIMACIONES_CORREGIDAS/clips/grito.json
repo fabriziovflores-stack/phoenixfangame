@@ -1,0 +1,52 @@
+{
+  "title": "Estallido",
+  "offset": [
+    0,
+    0
+  ],
+  "loop": false,
+  "frames": [
+    {
+      "id": 31,
+      "dx": 0,
+      "ticks": 14,
+      "archivo": "frames/031.png"
+    },
+    {
+      "id": 32,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/032.png"
+    },
+    {
+      "id": 33,
+      "dx": 0,
+      "ticks": 12,
+      "archivo": "frames/033.png"
+    },
+    {
+      "id": 34,
+      "dx": 0,
+      "ticks": 6,
+      "archivo": "frames/034.png"
+    },
+    {
+      "id": 33,
+      "dx": 0,
+      "ticks": 9,
+      "archivo": "frames/033.png"
+    },
+    {
+      "id": 34,
+      "dx": 0,
+      "ticks": 5,
+      "archivo": "frames/034.png"
+    },
+    {
+      "id": 33,
+      "dx": 0,
+      "ticks": 25,
+      "archivo": "frames/033.png"
+    }
+  ]
+}

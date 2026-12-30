@@ -1,0 +1,28 @@
+{
+  "title": "Sobre sellado",
+  "offset": [
+    0,
+    0
+  ],
+  "loop": true,
+  "frames": [
+    {
+      "id": 14,
+      "dx": 0,
+      "ticks": 52,
+      "archivo": "frames/014.png"
+    },
+    {
+      "id": 15,
+      "dx": 0,
+      "ticks": 10,
+      "archivo": "frames/015.png"
+    },
+    {
+      "id": 14,
+      "dx": 0,
+      "ticks": 43,
+      "archivo": "frames/014.png"
+    }
+  ]
+}
