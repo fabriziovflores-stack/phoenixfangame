@@ -9,7 +9,7 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
    Al empezar el caso se bajan todas; de a poco, y sin frenar el juego, se abren las de los gestos que vienen (prepara) y se cierran las más viejas.
    Un paso del guion no empieza hasta que su dibujo está abierto: así la escena, la persona y el texto cambian a tiempo. */
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=91`;
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=92`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
   return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return document.createElement("canvas"); });
@@ -373,7 +373,8 @@ function cierraExpediente(fin){
    Si la línea no es de nadie (nombre:""), la ficha sale con ella y se lee su texto; callada:true = entra al expediente sin ficha */
 function muestraFicha(id){
   const p=CASO.pruebas[id], v=$("nueva"); $("n-img").src=p.img; $("n-nombre").textContent=p.nombre; $("n-texto").textContent=p.texto; sfx("prueba");
-  v.classList.add("ve"); v.animate([{opacity:0},{opacity:1}],{duration:5*TICK}); $("n-hoja").animate([{transform:"scale(.82)"},{transform:"none"}],{duration:5*TICK});
+  v.classList.add("ve"); const t=$("n-texto"); t.classList.remove("larga"); t.classList.toggle("larga",t.scrollHeight>t.clientHeight+3);      // cuatro renglones: letra un poco más chica
+  v.animate([{opacity:0},{opacity:1}],{duration:5*TICK}); $("n-hoja").animate([{transform:"scale(.82)"},{transform:"none"}],{duration:5*TICK});
 }
 function escondeFicha(fin){ ocupado=true; $("nueva").animate([{opacity:1},{opacity:0}],{duration:8*TICK,fill:"forwards",id:"cierra"}); luego(8*TICK,()=>{ ocupado=false; $("nueva").classList.remove("ve"); $("nueva").getAnimations().forEach(a=>a.cancel()); fin(); }); }
 function presenta(){ if(!exp||!(examen||pedido)) return; const id=tengo[exp.sel], ex=examen||pedido; cierraExpediente(()=>ex.presenta(id)); }

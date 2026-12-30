@@ -24,7 +24,8 @@ function toma(m,fin){
       examinar:[{id, area:[x,y,ancho,alto] en % de la pantalla (o areas:[…] si está en varias partes), lineas}],
       hablar:[{id, tema, lineas}],
       presentar:{idPrueba:[líneas] | {lineas, termina:true}}, nada:[líneas para cualquier otra prueba],
-      ir:[{lugar, req:"id", lineas}] }}
+      ir:[{lugar, req:"id", lineas}],
+      todo:["id","id"] }}      = el paso termina solo al haber visto todos esos, en cualquier orden
    Todo se puede repetir; lo ya visto lleva ✔. "req" = ese lugar (o ese tema de Hablar) no aparece hasta haber visto ese id. El paso termina al irse,
    o al terminar un tema o un objeto que lleve termina:true (sus líneas pueden faltar: el guion sigue en el paso que viene).
    Un botón sin nada adentro se ve apagado. */
@@ -37,7 +38,7 @@ function investiga(d,fin){
   $("negro").style.opacity=0; $("objeto").classList.remove("ve");
   const persona=si=>{ if(!ch) return; if(si){ if(actor.quien!==ch.hoja) lienzo.animate([{opacity:0},{opacity:1}],{duration:200}); vistos.add(ch.hoja); poneQuieto(ch.hoja,d.gesto||ch.gesto||"normal"); } else borraActor(); };
   const guardaYa=()=>{ pc--; guarda(); pc++; };
-  const conversa=(x,vuelve)=>{ cierraInv(); menu("ok"); if(ch&&!actor.quien) persona(true); enFila(x.lineas||[],()=>{ if(x.termina){ invHechos=[]; fin(); return; } hecho(x.id); guardaYa(); cuadroVe(false); vuelve(); }); };
+  const conversa=(x,vuelve)=>{ cierraInv(); menu("ok"); if(ch&&!actor.quien) persona(true); enFila(x.lineas||[],()=>{ hecho(x.id); if(x.termina||d.todo?.every(ve)){ invHechos=[]; fin(); return; } guardaYa(); cuadroVe(false); vuelve(); }); };
   const abre=(clase,lista,atras,sel=0)=>{          // lista = [{texto, apagado, visto, elige}]
     cuadroVe(false); const caja=$("investiga"); caja.className="ve "+clase;
     const f=$("i-lista"); f.replaceChildren(...lista.map((o,i)=>{ const b=document.createElement("button"); b.tabIndex=-1; b.textContent=o.texto; b.disabled=!!o.apagado; b.classList.toggle("visto",!!o.visto);

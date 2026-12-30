@@ -1,14 +1,16 @@
-/* Caso 2: guion del dueño (inicio, 30 de diciembre de 2026): vuelo A82, oficina de Magnum, aeropuerto, centro de detención, vuelta al aeropuerto y cabina del avión. No cambiar sus frases sin preguntarle: solo se corrige ortografía.
+/* Caso 2: guion del dueño (inicio, 30 de diciembre de 2026): vuelo A82, oficina de Magnum, aeropuerto, centro de detención, vuelta al aeropuerto, cabina y bodega del avión. No cambiar sus frases sin preguntarle: solo se corrige ortografía.
    Imágenes del vuelo: arte-original-hd/cine-caso2/ (la 04, Reaper y Hertz, y la 09, los audífonos, todavía no salen en su guion).
    Los sonidos del vuelo son provisorios, hechos con herramientas/sonidos_caso2.py.
    En la investigación, a Cross no se le ve (oculto) y la otra persona sigue a la vista.
    El policía de la puerta habla sin verse: el dibujo del policía novato es el de Reaper, el acusado (así sale en las imágenes del vuelo). */
-{ const V="assets-hd/cine/caso2/", OFICINA="assets-hd/fondos/oficina-magnum.webp", AEROPUERTO="assets-hd/fondos/aeropuerto.webp", DETENCION="assets-hd/fondos/centro-detencion.webp", CABINA="assets-hd/fondos/cabina-a82.webp";
+{ const V="assets-hd/cine/caso2/", OFICINA="assets-hd/fondos/oficina-magnum.webp", AEROPUERTO="assets-hd/fondos/aeropuerto.webp", DETENCION="assets-hd/fondos/centro-detencion.webp", CABINA="assets-hd/fondos/cabina-a82.webp", BODEGA="assets-hd/fondos/bodega-a82.webp";
 CASOS_HD.caso2={
   titulo:"Caso 2",
   pruebas:{ nota:{nombre:"Solicitud de defensa", texto:"Nota de Weasley Reaper para presentar al juzgado.", img:"assets-hd/pruebas/nota-reaper.svg"},      // dibujo y texto provisorios
-    grabadora:{nombre:"Grabadora de Hertz", texto:"Reproductor portátil perteneciente a Gean Hertz. Contiene antiguas comunicaciones militares de la guerra contra Ruxia.", img:"assets-hd/pruebas/a82-grabadora.webp"} },
-    // ya recortadas, esperan su lugar en el guion: a82-autopsia, a82-plano, a82-diario, a82-boina, a82-pasajeros
+    grabadora:{nombre:"Grabadora de Hertz", texto:"Reproductor portátil perteneciente a Gean Hertz. Contiene antiguas comunicaciones militares de la guerra contra Ruxia.", img:"assets-hd/pruebas/a82-grabadora.webp"},
+    diario:{nombre:"Diario de campaña", texto:"Diario del escuadrón de élite que contiene registros de la guerra contra Ruxia. Hay unas páginas arrancadas; se alcanza a leer «La despedida del comandante en jefe».", img:"assets-hd/pruebas/a82-diario.webp"},
+    equipaje:{nombre:"Equipaje de la milicia", texto:"Caja encontrada en la bodega del A82. Las demás están ordenadas; esta está ligeramente doblada y fuera de lugar.", img:"assets-hd/pruebas/a82-equipaje.webp"} },      // texto mío, con lo que dice Cross (el dueño lo dejó a mi gusto)
+    // ya recortadas, esperan su lugar en el guion: a82-autopsia, a82-plano, a82-boina, a82-pasajeros
   delante:{ [DETENCION]:{img:"assets-hd/fondos/centro-detencion-marco.webp", tras:["policia"]} },      // Reaper queda detrás del vidrio; Remi, de este lado
   personajes:{
     justo:{nombre:"Cross", hoja:"justo", gesto:"normal", oculto:true},
@@ -18,7 +20,9 @@ CASOS_HD.caso2={
     recluso:{nombre:"¿??", hoja:"policia", gesto:"nervioso"},      // Reaper hasta que Cross se presenta
     reaper:{nombre:"Reaper", hoja:"policia", gesto:"firme"},
     audifonos:{nombre:"¿??", hoja:"milo", gesto:"firme"},      // Hertz hasta que dice su nombre
-    hertz:{nombre:"Hertz", hoja:"milo", gesto:"firme"} },
+    hertz:{nombre:"Hertz", hoja:"milo", gesto:"firme"},
+    instructora:{nombre:"¿??", hoja:"vera", fem:true, gesto:"firme"},      // Bertha hasta que dice su nombre
+    bertha:{nombre:"Bertha", hoja:"vera", fem:true, gesto:"firme"} },
   guion:[
     /* ---------- 21 de mayo, vuelo A82 ---------- */
     {toma:{img:"negro", motor:"avion", ms:1200}},
@@ -494,7 +498,7 @@ CASOS_HD.caso2={
           {quien:"justo", texto:"¿Ha disparado alguna vez?"},
           {quien:"hertz", gesto:"nervioso", texto:"En... pocas ocasiones."},
           {quien:"hertz", gesto:"firme", texto:"Soy más de telecomunicaciones, ¿sabe?"}]},
-        {id:"vuelo", req:"hertz", termina:true, tema:"Qué sucedió en el vuelo", lineas:[      // termina: provisorio, hasta que siga el guion de la cabina
+        {id:"vuelo", req:"hertz", termina:true, tema:"Qué sucedió en el vuelo", lineas:[
           {quien:"justo", texto:"¿Podría decirnos qué sucedió en el vuelo?"},
           {quien:"hertz", gesto:"firme", texto:"Sí, por supuesto."},
           {quien:"hertz", gesto:"firme", texto:"Yo... escuchaba un audio."},
@@ -513,8 +517,149 @@ CASOS_HD.caso2={
           {quien:"hertz", gesto:"presumido", texto:"¿Quieren escucharlas? Puedo prestarles mi grabadora."},
           {quien:"justo", texto:"(Quizás encontremos algo relacionado con el caso...)"},
           {nombre:"", prueba:"grabadora", texto:"Se ha añadido la grabadora de Hertz al expediente judicial."}]} ] }},
+    {quien:"hertz", gesto:"firme", texto:"¿Todo correcto entonces, abogado?"},
+    {quien:"justo", texto:"Supongo que así es."},
+    {quien:"hertz", gesto:"alza", texto:"Yo tengo que ir pitando hacia el centro de detención."},
+    {quien:"hertz", gesto:"firme", texto:"Mañana me harán declarar."},
+    {quien:"justo", texto:"Entonces ahí nos vemos, señor Hertz."},
+    {seva:true, musica:null},
+    {punto:"Investigar la cabina", quien:"remi", gesto:"entusiasmada", texto:"Bien, Cross, ahora investiguemos este avión."},
+    {quien:"justo", texto:"¡Está bien!"},
+    {investiga:{fondo:CABINA, quien:"remi", gesto:"normal", musica:"investigacion",
+      examinar:[      // el dueño también nombró asientos, baño, teléfono y revista, pero todavía sin texto
+        {id:"compartimiento", area:[25,0,15,20], lineas:[
+          {quien:"remi", gesto:"senalando", texto:"¡Mira, aquí en el baúl!"},
+          {quien:"justo", texto:"¿Baúl?"},
+          {quien:"justo", texto:"Es compartimiento."},
+          {quien:"justo", texto:"A ver, aquí hay pelusas... Aquí no hay nada..."},
+          {quien:"remi", gesto:"pensativa", texto:"Una rueda de maleta."},
+          {quien:"justo", sfx:"revelacion", texto:"A-aquí... hay algo."},
+          {quien:"remi", gesto:"sorprendida", texto:"¿Q-qué hay?"},
+          {quien:"justo", texto:"Un diario."},
+          {quien:"remi", gesto:"pensativa", texto:"¿Un diario personal?"},
+          {quien:"justo", texto:"Parece ser un diario de campañas militares."},
+          {quien:"justo", texto:"Esto debe estar ligado al caso."},
+          {quien:"justo", prueba:"diario", texto:"Lo guardaré en el expediente."},
+          {quien:"remi", gesto:"complice", texto:"Esto no lo vio el señor Bluff, al parecer."},
+          {quien:"justo", texto:"Para nada. Creo que será nuestra herramienta secreta."},
+          {quien:"remi", gesto:"inspirada", texto:"A ver, leamos..."},
+          {quien:"justo", texto:"H-hay unas páginas arrancadas."},
+          {quien:"remi", gesto:"sorprendida", texto:"¿Q-qué?"},
+          {quien:"justo", texto:"Sí, aquí, mira. «La despedida del comandante en jefe»."},
+          {quien:"justo", texto:"N-no alcanzo a leer más."},
+          {quien:"remi", gesto:"pensativa", texto:"¿El comandante en jefe?"},
+          {quien:"justo", texto:"La víctima, Abel Stone."},
+          {quien:"remi", gesto:"tension", texto:"¿Habían preparado su asesinato?"},
+          {quien:"justo", texto:"No lo creo..."},
+          {quien:"justo", texto:"Sigamos investigando."}]} ],
+      ir:[{lugar:"Bodega", req:"compartimiento"}] }},
 
     {musica:null, toma:{img:"negro", sale:900, ms:300}},
-    {letrero:["Continuará..."]}      // provisorio: hasta que siga el guion de la cabina
+
+    /* ---------- 22 de mayo, bodega del A82 ---------- */
+    {punto:"Bodega", letrero:["Avión A82","Bodega de la milicia"]},
+    {escena:{fondo:BODEGA}},
+    {quien:"remi", gesto:"sobresalto", sfx:"shock", texto:"AAAAAAAAAAAAAAAAAAAAH"},
+    {quien:"remi", gesto:"sorprendida", texto:"¡S-SANGRE!"},
+    {quien:"justo", texto:"¿No era esto lo que querías investigar?"},
+    {quien:"remi", gesto:"tension", texto:"S-sí, pero no pensé que veríamos... todo esto."},
+    {quien:"justo", texto:"Dibújalo, yo creo que te servirá para tu próximo cómic."},
+    {quien:"justo", texto:"Concentrémonos e investiguemos."},
+    {investiga:{fondo:BODEGA, quien:"remi", gesto:"normal", musica:"investigacion", todo:["sangre","cajas"],      // al ver las dos cosas, llega Bertha
+      examinar:[
+        {id:"cajas", areas:[[2,62,38,38],[0,38,37,28]], lineas:[
+          {quien:"remi", gesto:"tension", texto:"E-esas son... ¿armas?"},
+          {quien:"justo", texto:"No lo creo, debe ser ropa, artilugios..."},
+          {quien:"justo", texto:"Está prohibido llevar armas en un avión."},
+          {quien:"remi", gesto:"sorprendida", texto:"¡CROSS! ¿Entonces cómo mataron a este pobre hombre?"},
+          {quien:"justo", texto:"¿E-estás diciendo que en estas cajas...?"},
+          {quien:"remi", gesto:"entusiasmada", texto:"¡Sí! Hay armas, abrámoslas."},
+          {quien:"justo", texto:"¡Detente, vas a ensuciar la escena con tus huellas!"},
+          {quien:"remi", gesto:"decepcionada", texto:"Es cierto..."},
+          {quien:"justo", sfx:"revelacion", texto:"Espera un momento... Estas dos cajas parecen ordenadas..."},
+          {quien:"justo", texto:"Pero esta está ligeramente doblada, y fuera de lugar."},
+          {quien:"remi", gesto:"pensativa", texto:"¿Será por las turbulencias?"},
+          {quien:"justo", prueba:"equipaje", texto:"Sí, podría ser."},
+          {quien:"justo", texto:"No veo nada que nos sirva más allá..."}]},
+        {id:"sangre", area:[39,53,43,30], lineas:[
+          {quien:"justo", texto:"Pobre tipo."},
+          {quien:"justo", texto:"Al parecer le dispararon y llegó a un vaso sanguíneo."},
+          {quien:"remi", gesto:"tension", texto:"Soltó... bastante sangre."},
+          {quien:"justo", texto:"Así es."},
+          {quien:"justo", texto:"Murió mirando hacia la puerta, eso tenemos que anotarlo."},
+          {quien:"justo", texto:"No veo nada fuera de lugar más allá de eso."}]} ] }},
+    {nombre:"¿??", fem:true, musica:null, sfx:"badum", velocidad:"normal", texto:"ALTO AHÍ, SOLDADO."},
+    {quien:"remi", gesto:"escondida", texto:"¡...!"},
+    {quien:"instructora", gesto:"cuenta", texto:"Se demoraron exactamente 1 segundo en esconderse."},
+    {quien:"instructora", gesto:"firme", texto:"En la rival Ruxia estarían completamente fusilados."},
+    {quien:"justo", texto:"¿Usted es?"},
+    {quien:"instructora", gesto:"firme", texto:"JA.JA. Soldadito de madera."},
+    {quien:"instructora", gesto:"firme", texto:"Soy la oficial e instructora del ejército de la Capital."},
+    {quien:"bertha", gesto:"acusacion", musica:"investigacion", sfx:"golpe", texto:"«LA GRAN BERTHA»."},
+    {quien:"bertha", gesto:"firme", texto:"Podría aplastarlos a los dos en un cerrar y abrir de ojos."},
+    {quien:"remi", gesto:"tension", texto:"N-no, no es necesario, señorita."},
+    {quien:"bertha", gesto:"firme", texto:"Señorita, JA.JA.JA."},
+    {quien:"bertha", gesto:"acusacion", texto:"¿Qué hacen aquí ustedes?"},
+    {quien:"justo", texto:"Defendemos a su francotirador."},
+    {quien:"bertha", gesto:"sorpresa", texto:"¿Francotirador? ¿Ese cobarde?"},
+    {quien:"bertha", gesto:"firme", texto:"JA.JA.JA."},
+    {quien:"bertha", gesto:"firme", texto:"No es más que eso, no es ni leyenda."},
+    {quien:"bertha", gesto:"firme", texto:"Es un mito popular que esparció Hertz."},
+    {quien:"justo", texto:"¿...?"},
+    {quien:"justo", texto:"¿Tenía algún resentimiento hacia mi cliente?"},
+    {quien:"bertha", gesto:"frustracion", texto:"Conozco a los abogados bonachones como usted."},
+    {quien:"bertha", gesto:"cuenta", texto:"No me sacará información, así que le doy 1 segundo para que escape."},
+    {quien:"bertha", gesto:"acusacion", texto:"YA."},
+    {quien:"justo", texto:"(No pienso moverme.)"},
+    {punto:"Hablar con Bertha", investiga:{fondo:BODEGA, quien:"bertha", gesto:"firme", musica:"investigacion",
+      hablar:[
+        {id:"bertha", tema:"«La Gran Bertha»", lineas:[
+          {quien:"justo", texto:"¿Le puedo preguntar por qué le llaman «La Gran Bertha»?"},
+          {quien:"bertha", gesto:"acusacion", texto:"¿NO ES OBVIO? JA.JA.JA. Soy la grandiosa oficial e instructora."},
+          {quien:"bertha", gesto:"firme", texto:"Llevo criando generaciones y generaciones de soldados."},
+          {quien:"bertha", gesto:"firme", texto:"De mi sudor y lágrimas han crecido grandes comandantes."},
+          {quien:"bertha", gesto:"frustracion", texto:"... Como el señor Abel Stone."},
+          {quien:"remi", gesto:"inspirada", texto:"Wow, usted es muy fundamental entonces, señorita."},
+          {quien:"bertha", gesto:"firme", texto:"SEÑORITA. JA.JA.JA. Me caes bien, Pequeña Soldada."},
+          {quien:"justo", texto:"(Prefiero caerle mal...)"}]},
+        {id:"reaper", req:"bertha", tema:"Reaper", lineas:[
+          {quien:"bertha", gesto:"frustracion", texto:"Aún no lo puedo creer, cómo alguien de nuestra familia..."},
+          {quien:"bertha", gesto:"acusacion", texto:"ALGUIEN como REAPER asesinó a sangre fría al comandante."},
+          {quien:"bertha", gesto:"frustracion", texto:"... Ese Weasley Reaper, siempre lo mismo con él."},
+          {quien:"justo", texto:"Aún no se ha demostrado su culpabilidad, dama."},
+          {quien:"bertha", gesto:"firme", texto:"DAMA. JA.JA.JA. Tranquilo, soldadito."},
+          {quien:"bertha", gesto:"acusacion", texto:"Él ES culpable. Todos lo vimos."},
+          {quien:"bertha", gesto:"acusacion", sfx:"badum", velocidad:"normal", texto:"Fue el único que bajó a la bodega."},
+          {quien:"justo", texto:"¡...!"},
+          {quien:"bertha", gesto:"firme", texto:"Hertz lo vio, yo lo vi, e incluso la comandante también."},
+          {quien:"justo", texto:"N-no nos mencionó eso."},
+          {quien:"bertha", gesto:"acusacion", texto:"Por supuesto, porque es un TRAIDOR, soldadito de cristal."},
+          {quien:"bertha", gesto:"frustracion", texto:"Alguien lo compró en Ruxia. Para eliminar a mi querido Abel."}]},
+        {id:"coartada", req:"reaper", termina:true, tema:"Su coartada", lineas:[
+          {quien:"justo", texto:"¿Dónde estaba usted?"},
+          {quien:"bertha", gesto:"firme", texto:"DURMIENDO. JA.JA."},
+          {quien:"bertha", gesto:"firme", texto:"Quedé muy cansada con el viaje."},
+          {quien:"bertha", gesto:"firme", texto:"Solo las turbulencias me movieron un poco."},
+          {quien:"justo", texto:"¿Alguien puede confirmar eso?"},
+          {quien:"bertha", gesto:"acusacion", texto:"TODOS. Tengo entrenado a mi escuadrón para identificar cuándo estamos en peligro."},
+          {quien:"justo", texto:"(Y lo logró bastante... mal.)"}]} ] }},
+    {quien:"bertha", gesto:"cuenta", texto:"Ya, suficiente, señor soldadito de las leyes."},
+    {quien:"justo", texto:"¡...!"},
+    {quien:"bertha", gesto:"firme", texto:"No puede estar más aquí."},
+    {quien:"bertha", gesto:"firme", texto:"Mañana es el juicio."},
+    {quien:"bertha", gesto:"acusacion", texto:"Y ESPERO QUE ENCARCELEN A ESE ASESINO."},
+    {quien:"bertha", gesto:"firme", texto:"JA.JA.JA."},
+    {quien:"justo", texto:"Nos vemos, señorita."},
+    {quien:"remi", gesto:"decepcionada", texto:"Obtuvimos pocas pruebas, Cross."},
+    {quien:"justo", texto:"Tendremos que ver qué consiguió Raskolnikov."},
+    {quien:"justo", texto:"Y por fin enfrentarnos a él."},
+    {quien:"remi", gesto:"preocupada", texto:"..."},
+    {apaga:true, musica:null},      // todo en negro: solo queda Remi
+    {quien:"justo", texto:"(Un avión... 5 pasajeros. Uno de ellos muerto. Todos con coartadas.)"},
+    {quien:"justo", texto:"(Tendré que esperar a mañana... para ver qué dicen y protestar.)"},
+    {quien:"justo", texto:"(Señor Magnum. ¿Dónde estará usted?)"},
+
+    {musica:null, toma:{img:"negro", sale:900, ms:300}},
+    {letrero:["Continuará..."]}      // provisorio: hasta que llegue el juicio
   ]
 }; }
