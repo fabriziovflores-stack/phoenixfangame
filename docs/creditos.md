@@ -43,6 +43,7 @@ Se puede usar gratis en este juego mientras no se venda, dando este crédito. La
 original (incluidos `readme.txt` y `license.txt`), como pide el autor al redistribuirla. Fuente: http://fontstruct.com/fontstructors/caveras
 
 - `assets/musica/cross-objecion.mp3`: «Cross - la que te gustó», aportada por el dueño.
+- `assets/musica/bluff.mp3`: «Gumshoe - Soundfont 2», tema de Bluff, aportado por el dueño (composición original © Capcom; misma declaración de autorización que las demás).
 - `assets/musica/raskolnikov-contraataque.mp3`: «Raskolnikov - Contraataque», aportada por el dueño. Voz de `assets/sonidos/raskolnikov-*.mp3`: ElevenLabs, aportada por el dueño.
 - `assets/musica/victoria.mp3`: tema de victoria compuesto por el dueño del proyecto.
 

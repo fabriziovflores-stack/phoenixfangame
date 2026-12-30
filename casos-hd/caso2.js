@@ -149,10 +149,10 @@ CASOS_HD.caso2={
 
     {musica:null, toma:{img:"negro", sale:900, ms:300}},
 
-    /* ---------- 22 de mayo, aeropuerto ---------- */
+    /* ---------- 22 de mayo, aeropuerto: sin música (pedido del dueño) hasta que llega Bluff con su tema ---------- */
     {punto:"Aeropuerto", letrero:["22 de mayo","Aeropuerto Internacional","La Capital"]},
     {escena:{fondo:AEROPUERTO}},
-    {quien:"justo", musica:"investigacion", texto:"E-está lleno de policías, periodistas."},
+    {quien:"justo", texto:"E-está lleno de policías, periodistas."},
     {quien:"justo", texto:"Creo que no vamos a poder pasar, Remi."},
     {quien:"justo", texto:"Volvamos al bus."},
     {quien:"remi", gesto:"tension", texto:"Espera, Cross, no tengo más dinero."},
@@ -178,7 +178,7 @@ CASOS_HD.caso2={
     {quien:"justo", texto:"V-vamos, Colt."},
     {quien:"remi", gesto:"entusiasmada", texto:"¡Nooo, ya estamos aquí, además hablaremos con el inspector!"},
     {quien:"justo", texto:"D-diablos."},
-    {quien:"desconocido", gesto:"seriedad", texto:"Buenos días."},
+    {quien:"desconocido", gesto:"seriedad", musica:"bluff", texto:"Buenos días."},
     {quien:"desconocido", gesto:"nervios", texto:"¡D-digo!"},
     {quien:"desconocido", gesto:"saludo", texto:"¿Qué necesita, estrellita?"},
     {quien:"remi", gesto:"escondida", texto:"¿E-estrellita? Qué... lindo."},
@@ -209,11 +209,11 @@ CASOS_HD.caso2={
     {quien:"bluff", gesto:"saludo", texto:"Recibido."},
     {quien:"bluff", gesto:"seriedad", texto:"¿Es... tu primer caso?"},
     {quien:"justo", texto:"N-no. Sería mi segundo caso."},
-    {quien:"bluff", gesto:"sospecha", musica:null, texto:"¡...! Entonces, domador de estrellas..."},
+    {quien:"bluff", gesto:"sospecha", texto:"¡...! Entonces, domador de estrellas..."},
     {quien:"bluff", gesto:"seriedad", sfx:"badum", velocidad:"normal", texto:"Este caso lo perdiste."},
     {quien:"justo", sfx:"shock", texto:"¡¿Q-qué?!"},
 
-    {punto:"Hablar con Bluff", investiga:{fondo:AEROPUERTO, quien:"bluff", gesto:"normal", musica:"investigacion",
+    {punto:"Hablar con Bluff", investiga:{fondo:AEROPUERTO, quien:"bluff", gesto:"normal", musica:"bluff",
       hablar:[
         {id:"bluff", tema:"Inspector Bluff", lineas:[
           {quien:"justo", texto:"Usted entonces es el inspector del caso."},
