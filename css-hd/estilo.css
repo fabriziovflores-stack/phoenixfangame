@@ -75,13 +75,13 @@ body{display:grid;place-items:center;font-family:"Noto Serif",Georgia,serif;font
 @keyframes pierde{0%,28%,56%{opacity:1}14%,42%,70%{opacity:0}}
 #burbuja{position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;width:77%;display:none;pointer-events:none}
 #destello{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-#portada{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;
+#portada{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9cqw;
   background:radial-gradient(#2b3566,#0d1022);color:var(--tinta)}
 .casos{display:flex;gap:1.2cqw}
-#portada button[data-punto]{font-size:1.5cqw;padding:.6cqw 1.6cqw;background:#2c6a30}
-#portada button[data-sigue]{background:#2c6a30;font-size:2cqw;padding:1cqw 2cqw}
-#portada h1{margin:0;font-size:8cqw;font-weight:800;letter-spacing:.1em}
-#portada button{font:inherit;font-size:2.6cqw;font-weight:800;padding:1cqw 4cqw;border-radius:1cqw;border:.2cqw solid var(--borde);
+#portada button[data-punto]{font-size:1.4cqw;padding:.45cqw 1.6cqw;background:#2c6a30}
+#portada button[data-sigue]{background:#2c6a30;padding:.7cqw 2cqw}
+#portada h1{margin:0;line-height:1.1;font-size:6cqw;font-weight:800;letter-spacing:.1em}
+#portada button{font:inherit;font-size:2.1cqw;font-weight:800;padding:.7cqw 3cqw;border-radius:1cqw;border:.2cqw solid var(--borde);
   background:var(--nombre);color:var(--tinta);cursor:pointer}
 /* Fundido a negro, letrero de fecha y lugar, y fondo apagado (solo queda la persona) */
 #negro{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;display:flex;align-items:center;justify-content:center}
@@ -135,3 +135,26 @@ body{display:grid;place-items:center;font-family:"Noto Serif",Georgia,serif;font
 #visor.ve{display:block}
 #visor iframe{width:100%;height:100%;border:0;display:block}
 #b-visor{position:absolute;right:14px;bottom:14px;padding:12px 20px;font:700 16px system-ui;color:#fff3da;background:#492d28;border:1px solid #dbbb76;border-radius:6px;cursor:pointer}
+/* Investigación: cuatro botones abajo, lista de temas y lupa (distribución de las capturas del dueño; colores del juego) */
+#investiga{position:absolute;inset:0;display:none;cursor:default}
+#investiga.ve{display:block}
+#investiga.temas{background:rgba(6,9,20,.5)}
+#investiga.menu::before{content:"";position:absolute;left:0;right:0;bottom:0;height:9.4cqw;background:rgba(8,12,24,.72);border-top:.16cqw solid var(--borde)}
+#i-lista{position:absolute;display:flex}
+.menu #i-lista{left:4cqw;right:4cqw;bottom:2.3cqw;gap:1.8cqw} .menu #i-lista button{flex:1;height:4.8cqw}
+.temas #i-lista{left:24cqw;right:24cqw;top:0;bottom:2.4cqw;flex-direction:column;justify-content:center;gap:1.7cqw} .temas #i-lista button{height:5cqw;padding:0 3cqw 0 6cqw}
+#i-lista button{position:relative;border:.16cqw solid #f3eddc;font:inherit;font-size:2.45cqw;line-height:1;color:var(--tinta);cursor:pointer;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 .14cqw,transparent .14cqw .42cqw),linear-gradient(#35743a,#1f5128)}
+.temas #i-lista button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3.6cqw;background:#f3eddc;clip-path:polygon(0 0,100% 0,55% 100%,0 100%)}      /* cuña clara a la izquierda */
+#i-lista button.visto::before{content:"✔";color:#2c6a30;font-size:1.7cqw;line-height:4.7cqw;text-indent:.6cqw;text-align:left}
+#i-lista button:disabled{filter:grayscale(1) brightness(.6);color:rgba(244,241,234,.6);cursor:default}
+#i-lista button.sel{background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 .14cqw,transparent .14cqw .42cqw),linear-gradient(#4f9a50,#2c6a30)}
+#i-lista button.sel::after{content:"";position:absolute;inset:-.7cqw;--o:linear-gradient(#f3c552,#f3c552);pointer-events:none;
+  background:var(--o) 0 0/2cqw .35cqw,var(--o) 0 0/.35cqw 2cqw,var(--o) 100% 0/2cqw .35cqw,var(--o) 100% 0/.35cqw 2cqw,var(--o) 0 100%/2cqw .35cqw,var(--o) 0 100%/.35cqw 2cqw,var(--o) 100% 100%/2cqw .35cqw,var(--o) 100% 100%/.35cqw 2cqw;background-repeat:no-repeat;animation:marco .45s infinite alternate}
+@keyframes marco{to{inset:-.9cqw}}
+#i-atajos[hidden]{display:none}
+#investiga.mira{cursor:none;touch-action:none} #investiga.mira .atajos{cursor:default}
+#lupa{position:absolute;display:none;width:7cqw;height:7cqw;margin:-2.85cqw 0 0 -2.85cqw;pointer-events:none} .mira #lupa{display:block}
+#lupa svg{display:block;width:100%;height:100%;fill:none;stroke:#f3eddc;stroke-width:5;stroke-linecap:round} #lupa .b{stroke:#16203c;stroke-width:9} #lupa circle.b{fill:rgba(255,255,255,.12)}
+#lupa.hay svg{stroke:#f3c552} #lupa.hay{animation:lupa .4s infinite alternate} #lupa .v{visibility:hidden;stroke:#5fe36a} #lupa.visto .v{visibility:visible}
+@keyframes lupa{to{transform:scale(1.12)}}
