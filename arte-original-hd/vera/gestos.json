@@ -1,0 +1,11 @@
+{
+ "_lugar": [0.675, 0, 0],
+ "_res": 1.75,
+ "_espera": [47, 211],
+ "firme": {"base": "firme_c", "habla": "firme_a:7.8 firme_m:6 firme_c:7.2 firme_a:7.2 firme_m:6.6 firme_c:7.2", "parpadeo": "firme_p:6"},
+ "cuenta": {"base": "cuenta_c", "habla": "cuenta_a:7.8 cuenta_m:6 cuenta_c:7.2 cuenta_a:7.2 cuenta_m:6.6 cuenta_c:7.2", "parpadeo": "cuenta_p:6"},
+ "acusacion": {"base": "acusacion_c", "habla": "acusacion_a:7.8 acusacion_c:6 acusacion_m:7.2 acusacion_a:7.2 acusacion_c:7.2", "parpadeo": "acusacion_p:6"},
+ "sorpresa": {"base": "sorpresa_c", "habla": "sorpresa_a:7.8 sorpresa_c:6 sorpresa_m:7.2 sorpresa_a:7.2 sorpresa_c:7.2", "parpadeo": "sorpresa_p:6"},
+ "contrarreloj": {"base": "contrarreloj_c", "habla": "contrarreloj_a:7.8 contrarreloj_m:6 contrarreloj_c:7.2 contrarreloj_a:7.2 contrarreloj_m:6.6 contrarreloj_c:7.2"},
+ "frustracion": {"base": "frustracion_c", "habla": "frustracion_a:7.8 frustracion_m:6 frustracion_c:7.2 frustracion_a:7.2 frustracion_m:6.6 frustracion_c:7.2", "parpadeo": "frustracion_p:7.8"}
+}

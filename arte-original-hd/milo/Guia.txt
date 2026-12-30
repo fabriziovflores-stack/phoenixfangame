@@ -1,0 +1,22 @@
+ACTA CERO   /   TESTIGOS
+
+Descomprime la carpeta completa y abre Visor.html. Los controles de cada personaje son independientes. Elige Muestra para reproducir las seis poses en secuencia. Avanzar pausa y pasa al siguiente cuadro.
+
+ARCHIVOS PARA EL MOTOR
+Cada carpeta contiene un sprites.json con las poses y tiempos propuestos en milisegundos. Los índices parten de cero. El anclaje [448, 1004] coincide con el centro inferior del corte del torso.
+
+Tiras contiene PNG transparentes de 2688 × 1024. Cada fila tiene tres cuadros de 896 × 1024, de izquierda a derecha.
+0   Base
+1   Boca A
+2   Boca B
+
+Para el cuadro 3, dibuja Base y luego Parpadeo.png en la misma posición. Las poses que ya tienen ambos ojos cerrados prescinden de esa capa. También puedes combinar el parpadeo con cualquier boca.
+
+Si prefieres trabajar por capas, usa Capas. Cada pieza comparte las coordenadas de Base.png. Superpón una boca a la vez y conserva el anclaje al cambiar de gesto. Los cambios de postura son cortes directos de novela visual.
+
+PROPUESTA DE INTERROGATORIO
+Vera March, sargento. Toma el tiempo de cada pregunta y se impacienta cuando le piden que estime una duración de memoria.
+«Le doy diez segundos para reformular la pregunta. Ya gastó cuatro».
+
+Milo Hertz, técnico de radio. Se jacta de reconocer a cualquiera por la voz. Al precisar qué oyó, tiene que admitir el límite de su testimonio.
+«¿La voz? Sí, era la suya. ¿Quién apretó el botón? Eso no se oye».

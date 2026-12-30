@@ -9,7 +9,7 @@ from PIL import Image
 import scipy.ndimage as nd
 LUZ, MEDIO, SOMBRA, HONDA = (np.array(c, np.float32) for c in ((254, 214, 181), (252, 199, 158), (234, 160, 115), (212, 138, 98)))
 # hacia dónde mira cada uno (de ahí le llega la luz): -1 izquierda, 1 derecha, 0 de frente
-MIRA = {"justo": 1, "mentor": -.8, "fiscal-tutorial": -1, "raskolnikov": -1, "juez": -.15, "oliver": -.25, "warren": -.3, "remi": .4}
+MIRA = {"justo": 1, "mentor": -.8, "fiscal-tutorial": -1, "raskolnikov": -1, "juez": -.15, "oliver": -.25, "warren": -.3, "remi": .4, "policia": -.2, "vera": -.15, "milo": .3}
 g = lambda m, s: cv2.GaussianBlur(m.astype(np.float32), (0, 0), float(s), borderType=cv2.BORDER_REPLICATE)
 def paso(x, a, b): t = np.clip((x-a)/(b-a), 0, 1); return t*t*(3-2*t)
 def rampa(s): return np.stack([np.interp(s, (0, .33, .72, 1), [c[k] for c in (LUZ, MEDIO, SOMBRA, HONDA)]) for k in range(3)], -1)
@@ -25,7 +25,7 @@ def zonas_piel(v, L, dentro):
         z = tuple(slice(max(a.start-5, 0), a.stop+5) for a in z); m = e[z] == i; a = nd.binary_dilation(m, iterations=4) & ~m
         if (piel[z] & (L[z] > 165))[a].mean() > .72: piel[z] |= nd.binary_dilation(m, iterations=2) & (L[z] > 165)
     return piel
-K = {"justo": .91, "mentor": .87, "fiscal-tutorial": .93, "raskolnikov": .83, "juez": 1.29, "oliver": 1.4, "warren": .93, "remi": .88}      # píxeles del dibujo por píxel de pantalla
+K = {"justo": .91, "mentor": .87, "fiscal-tutorial": .93, "raskolnikov": .83, "juez": 1.29, "oliver": 1.4, "warren": .93, "remi": .88, "policia": 1, "vera": 1, "milo": 1}      # píxeles del dibujo por píxel de pantalla
 def forma_piel(piel, quien, k):
     """cada trozo de piel (cara, cuello, mano) como un volumen: la luz le llega de adelante y un poco de arriba. Devuelve 0 luz .. 1 sombra"""
     lx = MIRA.get(quien, 0); e, n = nd.label(piel); f = np.zeros(piel.shape, np.float32); T = []; p = int(70*k); q = int(5*k)
@@ -53,8 +53,17 @@ def suaviza(o, dentro, piel, k):
             T(num, *A)[...] += T(c, *B)*wa[..., None]; T(den, *A)[...] += wa; T(num, *B)[...] += T(c, *A)*wb[..., None]; T(den, *B)[...] += wb
         c = np.where(linea[..., None], c, num/den[..., None])
     o[z] = c; return o
+# quien no tiene la piel del resto: su tono iluminado. Se lleva a la piel común, se le pone la luz y se devuelve a su color
+TEZ = {"vera": (212, 133, 86)}
+def tez(v, quien):
+    r, gr, b = v[..., 0], v[..., 1], v[..., 2]; sat = (r-b)/np.maximum(r, 1); t = (r-gr)/np.maximum(r-b, 1)
+    m = nd.binary_opening((v[..., 3] > 0) & (r > 75) & (sat > .3) & (sat < .74) & (t > .46) & (t < .78), iterations=2); c = np.array(TEZ[quien], np.float32)
+    q = g(m & (.3*r+.59*gr+.11*b > c@np.array((.3, .59, .11), np.float32)+5), .8)[..., None]; v[..., :3] = v[..., :3]*(1-q)+c*q      # triángulos: más claros que su piel iluminada
+    return 1+g(m, 1.2)[..., None]*(np.array((254, 195, 153), np.float32)/c-1)
 def acaba(im, quien):
-    k = K.get(quien, 1.); v = np.asarray(im).astype(np.float32); al = v[..., 3]; dentro = al > 60; L = .3*v[..., 0]+.59*v[..., 1]+.11*v[..., 2]; o = v[..., :3].copy()
+    k = K.get(quien, 1.); v = np.array(im).astype(np.float32); T = tez(v, quien) if quien in TEZ else None
+    if T is not None: v[..., :3] = np.minimum(v[..., :3]*T, 255)
+    al = v[..., 3]; dentro = al > 60; L = .3*v[..., 0]+.59*v[..., 1]+.11*v[..., 2]; o = v[..., :3].copy()
     piel = zonas_piel(v, L, dentro)
     if piel.sum() < 300: return im
     med = cv2.medianBlur(v[..., :3].astype(np.uint8), int(7*k)|1).astype(np.float32); Lm = .3*med[..., 0]+.59*med[..., 1]+.11*med[..., 2]
@@ -69,6 +78,7 @@ def acaba(im, quien):
     borde = nd.binary_dilation(piel, iterations=max(1, round(1.6*k))) & dentro; sat = (o[..., 0]-o[..., 2])/np.maximum(o[..., 0], 1); borde &= piel | ((sat > .2) & (sat < .7))
     m = g(borde, .7)[..., None]*np.clip(w*40, 0, 1); o = o*(1-m)+o*raz*m
     o = suaviza(o, dentro, piel, k)
+    if T is not None: o /= T
     return Image.fromarray(np.dstack([o, al]).clip(0, 255).round().astype(np.uint8))
 def _uno(a): cv2.setNumThreads(1); return acaba(*a)
 def varios(ims, quien, madre):

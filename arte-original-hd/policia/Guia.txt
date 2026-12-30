@@ -1,0 +1,15 @@
+ACTA CERO   /   AGENTE DE POLICÍA
+
+Abre Galeria.html después de descomprimir la carpeta. Los cinco GIF tienen fondo claro para la vista previa. El material para el juego está en PNG transparente.
+
+TIRAS
+Cada una de las ocho posturas tiene tres cuadros de diálogo. Lee las celdas de izquierda a derecha. Cada celda mide 896 × 1024 y el anclaje común está en (448, 1005). La primera es la pose original, la segunda usa Boca_A y la tercera Boca_B. El campo reposo de policia.json indica cuál conviene sostener después de hablar.
+
+CAPAS
+Las imágenes de cada subcarpeta usan el mismo origen y se superponen en (0, 0). Coloca Base.png y, si lo necesitas, una boca y Parpadeo.png encima. Las poses 04, 05 y 08 ya tienen los ojos cerrados. Para las otras cinco, un parpadeo de 100 ms suele bastar.
+
+GESTOS
+Saludo pasa de firme a levantar la mano, tocar la visera y sonreír con los ojos cerrados. Nervios baja la cabeza y mira de reojo. Súplica recoge los puños bajo la barbilla. Confianza termina con la sonrisa y las manos en la cintura. Cada tira contiene una sola copia de cada pose. El orden de reproducción y la duración se indican en gestos dentro de policia.json.
+
+REPRODUCCIÓN
+En animaciones se incluyen los cinco ejemplos completos con sus tiempos. Cada paso utiliza los índices pose y cuadro, ambos desde cero, y la duración ms en milisegundos. Para los cuadros 0, 1 y 2 dibuja la región (896 × cuadro, 0, 896, 1024) de la tira de la pose. El cuadro 3 representa Base más Parpadeo. Cada ejemplo puede repetirse o detenerse al terminar.

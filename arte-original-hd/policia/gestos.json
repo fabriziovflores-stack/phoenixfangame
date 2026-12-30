@@ -1,0 +1,13 @@
+{
+ "_lugar": [0.675, 0, 0],
+ "_res": 1.75,
+ "_espera": [48, 148],
+ "firme": {"base": "firme_c", "habla": "firme_m:6 firme_a:7.8 firme_m:5.4 firme_c:6 firme_m:6 firme_a:5.4 firme_c:7.2", "parpadeo": "firme_p:6"},
+ "alza": {"base": "alza_c", "habla": "alza_m:6 alza_a:7.8 alza_m:5.4 alza_c:6 alza_m:6 alza_a:5.4 alza_c:7.2", "parpadeo": "alza_p:6"},
+ "saludo": {"base": "saludo_c", "habla": "saludo_m:6 saludo_a:7.8 saludo_m:5.4 saludo_c:6 saludo_m:6 saludo_a:5.4 saludo_c:7.2", "parpadeo": "saludo_p:6", "entrada": "alza_c:5.4"},
+ "entusiasmo": {"base": "entusiasmo_c", "habla": "entusiasmo_c:6 entusiasmo_a:7.8 entusiasmo_c:5.4 entusiasmo_m:6 entusiasmo_c:6 entusiasmo_a:5.4 entusiasmo_c:7.2"},
+ "cabizbajo": {"base": "cabizbajo_c", "habla": "cabizbajo_m:6 cabizbajo_a:7.8 cabizbajo_m:5.4 cabizbajo_c:6 cabizbajo_m:6 cabizbajo_a:5.4 cabizbajo_c:7.2"},
+ "nervioso": {"base": "nervioso_c", "habla": "nervioso_m:6.6 nervioso_a:7.2 nervioso_m:5.4 nervioso_c:8.4 nervioso_m:7.2 nervioso_a:6.6 nervioso_c:7.2", "parpadeo": "nervioso_p:7.2", "entrada": "cabizbajo_c:19.2"},
+ "suplica": {"base": "suplica_c", "habla": "suplica_m:6.6 suplica_a:8.4 suplica_m:5.4 suplica_c:9 suplica_c:9 suplica_a:11.4 suplica_m:7.2 suplica_c:7.2", "parpadeo": "suplica_p:7.2", "entrada": "nervioso_c:22.8"},
+ "presumido": {"base": "presumido_c", "habla": "presumido_a:9 presumido_m:6 presumido_a:8.4 presumido_m:6.6 presumido_a:9 presumido_c:7.2"}
+}
