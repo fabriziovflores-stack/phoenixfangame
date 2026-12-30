@@ -108,6 +108,8 @@ if comparte:
 usados |= {madre(i) for i in list(usados) if es_var(i)}
 from sombras_hd import varios      # la luz y la sombra comunes a todos (sombras_hd.py)
 if not listo: carga_.update(varios({i: carga(i) for i in sorted(usados, key=str)}, QUIEN, {i: madre(i) for i in usados if es_var(i)}))
+from contorno_hd import fino      # el contorno de afuera, fino y del color de cada uno (contorno_hd.py)
+carga_.update({i: fino(carga(i), 1 / (2.8125 * lugar[0] / res)) for i in sorted(usados, key=str)})
 def parche(i, im):
     from PIL import ImageChops
     b = carga(madre(i)); d = ImageChops.difference(im, b); d = max_canal(d).point(lambda v: 255 if v > 24 else 0).getbbox() or (0, 0, 1, 1)
