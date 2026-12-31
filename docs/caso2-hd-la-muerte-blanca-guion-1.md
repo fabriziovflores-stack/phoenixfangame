@@ -1,1130 +1,1570 @@
-# Caso 2 · «La Muerte Blanca» · Guion, primera parte
-Desde el prólogo hasta el final del primer juicio.
+# Caso 2 · «La Muerte Blanca» · Guion, primera parte (versión 2)
+Desde el vuelo hasta el final del primer juicio, sobre el guion original del dueño: mismo orden, mismos bloqueos y mismos tutoriales escondidos.
 
-Los textos entre paréntesis son pensamientos de Cross. *(Cursiva)* = lo que se ve o se oye. ✔ = respuesta correcta.
+**🔹 = frase nueva o cambiada.** Todo lo que no lleva 🔹 es el texto del dueño, tal como está en el juego. (Entre paréntesis = pensamiento. ✔ = respuesta correcta.)
 
----
+**Lo que cada obstáculo enseña sin decirlo**
 
-# PRÓLOGO
-
-## 21 de mayo · Vuelo A82
-
-*(Negro. Motores. Lluvia contra el metal.)*
-
-**Capitán:** Señores pasajeros, les habla su capitán.
-**Capitán:** Estamos atravesando una tormenta.
-**Capitán:** Por favor, permanezcan sentados y con el cinturón abrochado.
-**Capitán:** No hay ningún motivo de preoc—
-
-*(Un chasquido. Se corta la luz. Los motores siguen.)*
-
-**Capitán:** ...
-**Capitán:** Ahora hay uno pequeñito.
-
-*(La bodega, completamente a oscuras. Pasos lentos. Alguien se sienta con un quejido.)*
-
-**¿??:** Ay, ay, ay... Estas rodillas también merecen su retiro.
-**¿??:** A ver. «Mañana, ante todos ustedes...»
-**¿??:** No. Parezco un cura.
-**¿??:** «Mañana, por fin...»
-**¿??:** Eso. «Por fin». Me gusta.
-
-*(Se enciende un fósforo. Es lo único que se ve: unos dedos viejos y una pipa.)*
-
-**¿??:** ¿Hm? ¿Quién anda ahí?
-**¿??:** ¡Ah, es usted! Qué bien.
-**¿??:** Justamente tenía algo que decir—
-
-*(Disparo. No se ve ningún destello. El fósforo cae y se apaga. Tres segundos de silencio.)*
-
-*(La cabina. Vuelve la luz. Un soldado muy joven, solo, muy tieso en su asiento.)*
-
-**Reaper:** E... F, P...
-**Reaper:** T, O, Z...
-**Reaper:** Ya está. Ya volvió la luz. Tranquilo, Weasley.
-
-*(Lo que él ve: el pasillo, borroso. Al fondo, una silueta con gorra levanta la mano y lo llama.)*
-
-**Reaper:** ¡C-comandante!
-**Reaper:** ¿Yo, señor? ¿Ahora?
-**Reaper:** ¡Sí, señor! ¡Voy, señor!
-
-*(Pasos. Una puerta metálica. Algo rueda por el suelo.)*
-
-**Reaper:** ¡Perdón! ¡Ya lo recojo!
-**Reaper:** ...
-**Reaper:** Señor, si está enojado conmigo, lo entiendo.
-
-*(Negro.)*
-
-**¿??:** ¡AAAAAAAAAH!
+| Escena | Lo que aprende el jugador |
+|---|---|
+| Hablar del aeropuerto abre «Ir a» | Conversar abre caminos |
+| «Examina la puerta» | Examinar tocando el lugar |
+| Bluff pide treinta duros y cede ante Remi | Cada persona tiene su manera de soltar información |
+| «No eres el abogado del acusado» → la carta firmada | Si algo está cerrado, hay que ir a buscar la llave |
+| Entregarle la solicitud a Bluff | Presentar una prueba |
+| El diario en el compartimiento | Revisar lo que otros no vieron |
+| La trampa de Raskolnikov con ese diario | Una prueba no vale nada si no sabes qué demuestra |
+| Presionar la 1 cambia la 2 | Presionar modifica el testimonio |
+| La solicitud otra vez, en el juicio | Una prueba vieja puede servir para algo nuevo |
 
 ---
+## 21 de mayo · Vuelo A82 — Ruxia-Capital · Hora desconocida
 
-# 22 DE MAYO · INVESTIGACIÓN
+**Capitán de vuelo:** Estimados pasajeros y miembros del escuadrón de élite...
+**Capitán de vuelo:** Debido a las condiciones meteorológicas, les solicitamos que permanezcan en sus asientos con los cinturones abrochados.
+**Capitán de vuelo:** Pueden estar tranquilos.
+**Capitán de vuelo:** Solo son unas pequeñas turbulencias.
+**???:** Con eso nos condenarás a todos.
+**???:** Debo hacerlo.
+🔹 **???:** Está en el código de nuestra milicia, comandante.
+**???:** ¡El diario...!
+**???:** ¡No debes mostrárselo a nadie!
 
-## Oficina de Abogacía «Magnum y Co.»
+🔹 *(Un chasquido. Se corta la luz de todo el avión.)*
 
-**Cross:** (Un mes desde mi primer caso.)
-**Cross:** (Desde entonces he defendido esta oficina contra el polvo.)
-**Cross:** (Voy perdiendo.)
+🔹 **Capitán de vuelo:** ...
+🔹 **Capitán de vuelo:** Estimados pasajeros. Eso también es una turbulencia.
 
-*(Portazo.)*
+🔹 *(La bodega, a oscuras. Alguien se sienta con un quejido. Se enciende un fósforo: solo se ven unos dedos viejos y una pipa.)*
 
-**Remi:** ¡CROOOSSS!
-**Cross:** Remi, la puerta estaba abierta.
-**Remi:** Lo sé, pero así entra mejor.
-**Remi:** ¡Mira! ¡Mira, mira, mira!
+🔹 **???:** Ay, ay, ay... Estas rodillas también merecen su retiro.
+🔹 **???:** ¿Hm? ¿Quién anda ahí?
+🔹 **???:** ¡Ah, es usted! Qué bien.
+🔹 **???:** Justamente tenía algo que decir—
 
-*(Una tarjeta: un soldado con cara de niño, cubierto de nieve, junto a un rifle enorme.)*
+🔹 *(Disparo. El fósforo cae y se apaga. Tres segundos de silencio.)*
 
-**Cross:** ¿Una tarjeta coleccionable?
-**Remi:** ¡LA tarjeta! ¡La Muerte Blanca, edición Paso Invierno!
-**Remi:** ¡El francotirador que terminó la guerra de un solo tiro!
-**Cross:** Tiene cara de haber perdido a su mamá en el mercado.
-**Remi:** Es la mirada del cazador.
-**Cross:** (Yo tengo esa mirada en el dentista.)
-**Remi:** Lee, lee atrás.
-**Cross:** «A novecientos metros, a la luz de la luna, la Muerte Blanca abatió al general enemigo».
-**Cross:** «Nadie vio jamás el fogonazo de su rifle».
-**Remi:** ¡Nadie! ¡Jamás! ¡Se me pone la piel de gallina!
-**Cross:** ¿Y esta mancha blanca, aquí en el borde de la foto?
-**Remi:** Nieve. O la imprenta. ¡No arruines el momento!
-**Remi:** Anoche aterrizó en La Capital, Cross. ¡Está aquí!
-**Cross:** Qué bien. ¿Vas a pedirle un autógrafo?
-**Remi:** Sí. Solo hay un pequeño problema.
-**Remi:** Está preso.
+## Unos minutos después...
+
+🔹 *(Vuelve la luz. Un soldado muy joven, solo en su asiento, abraza un diario.)*
+
+🔹 **Reaper:** E... F, P... T, O, Z...
+🔹 **Reaper:** Ya está. Ya volvió la luz.
+
+🔹 *(Abre el diario. Pasa los dedos por el borde de las hojas.)*
+
+**Reaper:** ¿Eh?
+**Reaper:** ¡¿Han arrancado las páginas?!
+
+🔹 *(Turbulencia. Guarda el diario arriba. Lo que él ve: el pasillo, borroso. Al fondo, una silueta con gorra levanta la mano y lo llama.)*
+
+**Reaper:** ¡C-comandante Stone!
+**Reaper:** Entendido, comandante.
+
+🔹 *(Pasos. Una puerta metálica. Las botas de Nora Vesper por el pasillo. Negro.)*
+
+*(¡AAAAAAAAAAAAAH!)*
+
+## 22 de mayo · La Capital · Oficina de Abogacía «Magnum y Co.»
+
+**Cross:** (Ha pasado un mes desde el increíble caso que tuvimos...)
+**Cross:** (Y sigo limpiando esta oficina.)
+**Cross:** (Por lo menos puedo leer algunas novelas de detectives del señor Magnum.)
+**Cross:** (Y por supuesto, hacer esperar a Remi en la puerta.)
+**Remi:** ¡CROOSSSSSSSSSSSSS!
+**Cross:** ¡A-ah, no! Ya llegó, y tan temprano.
+**Remi:** ¡¿V-viste las noticias?!
+**Remi:** ¡Hubo un asesinato en el aeropuerto!
+**Remi:** ¡Necesito ir, rápido!
+**Cross:** No está el señor Magnum. Y... debo dejar limpio.
+**Remi:** No pasa nada. Cierra con llave y luego regresamos a limpiar.
+**Remi:** ¡Necesito tu credencial de abogacía para poder ingresar!
+**Cross:** Pero solo debo mostrarla cuando SOY el abogado del caso.
+**Remi:** ... Qué pesado eres... Y yo que te publiqué y todo en el diario.
+**Cross:** ¡P-pero ni siquiera me dibujas bien!
+**Cross:** ¡No tengo el pelo pincho!
+**Cross:** (E-espera, dijo asesinato.)
+**Cross:** (Quizá ahí pueda conseguir un cliente.)
+**Cross:** De acuerdo, vamos. Con la condición de que mejores mi rostro en tus historietas.
+**Remi:** E-está bien.
+**Remi:** ... Dijiste que dibujo mal.
+**Cross:** (Agh... No se le puede decir absolutamente nada.)
+**Cross:** Bien, vamos. Aunque nos tomará tiempo llegar al aeropuerto.
+**Remi:** ¡Vamos, que no se te quede nada! Y mucho menos la credencial.
+
+### Hablar: Remi Colt
+**Cross:** Podrías... ¿contarme más de ti?
+**Remi:** Em. Cross... No estoy interesada en ti, por cierto.
+**Cross:** ¡N-no lo decía por eso!
+**Remi:** Ja, ja, ja. Deberías ver tu rostro. Eres muy expresivo.
+**Remi:** Bueno, mi nombre es Remington Colt. Aunque me dicen Remi.
+**Remi:** Como las notas, Do... Re... Miii.
+**Remi:** Reee Mii.
+**Cross:** Ya veo por qué te dedicas al dibujo.
+**Remi:** ¡O-oye!
+**Remi:** Soy fanática de las historias detectivescas.
+**Remi:** Y aún más de las leyendas del tribunal.
+**Remi:** Clint Magnum, el fiscal Blunder... el Juez.
+**Cross:** ¿Plumber? ¿En serio te gusta ese fiscal?
+**Remi:** ¡N-no! Pero antes sí era buen fiscal.
+**Remi:** Antes había uno jovencito... No recuerdo bien su nombre.
+**Cross:** ... ¿Uno jovencito?
+**Remi:** ¡Sí! Y se enfrentaba a muchos abogados. Era un fiscal indomable.
+**Remi:** No recuerdo su nombre.
 **Cross:** ...
-**Cross:** ¿Preso por qué?
-**Remi:** Por matar a su comandante.
-**Cross:** ¡¿Ese es el pequeño problema?!
-**Remi:** *Dicen* que lo mató. Y no tiene quien lo defienda.
-**Remi:** Once abogados le dijeron que no esta mañana.
-**Cross:** ¿Once? ¿Tan mal está la cosa?
-**Remi:** Es que el disparo era imposible.
-**Cross:** Eso debería ayudarlo.
-**Remi:** Imposible para todo el mundo... menos para él.
-**Cross:** (Ah.)
-**Cross:** Remi, sé lo que estás pensando. Y no.
-**Remi:** No estoy pensando nada.
-**Remi:** Solo estoy sosteniendo tu chaqueta.
-**Cross:** Tengo que terminar de limpiar. El señor Magnum dejó una nota muy clara.
-**Remi:** «No muevas el cuadro del boxeador». Eso no es limpiar.
-**Cross:** Es la parte difícil de limpiar.
-**Remi:** Cross. Once personas miraron a ese chico y se fueron.
-**Cross:** ...
-**Remi:** ¿Qué haría el señor Magnum?
-**Cross:** (Eso es jugar sucio.)
-**Cross:** Vamos a escucharlo. Solo escucharlo.
-**Remi:** ¡Sí! Escucharlo. Y que me firme la tarjeta.
 
-### Examinar
-**Los expedientes**
-**Remi:** ¿Ya los ordenaste todos?
-**Cross:** Por orden alfabético.
-**Remi:** Este dice «Caso Zeta» y está primero.
-**Cross:** Hubo... un debate interno sobre el alfabeto.
+### Hablar: Aeropuerto
+**Cross:** ¿Tantas son tus ansias de historietas?
+**Remi:** ¿Por qué lo dices?
+**Cross:** El aeropuerto queda demasiado lejos.
+**Cross:** Y además podrías haber ido sola...
+**Remi:** Ya te mencioné que no puedo ir sin tu credencial.
+**Remi:** Tienes que decir: «¡Un momento! Yo, el aprendiz de Magnum,
+**Remi:** soy el abogado del acusado.
+**Remi:** Déjenme pasar», muajajaja.
+**Cross:** Eso me traerá problemas.
+**Cross:** Bien, vamos.
 
-**El cuadro del boxeador**
-**Remi:** ¿Qué crees que hay detrás?
-**Cross:** Nada. Seguro que nada.
-**Remi:** Entonces lo muevo.
-**Cross:** ¡NO!
-**Remi:** Tú también quieres saberlo.
-**Cross:** Llevo un mes queriendo saberlo.
+### Examinar: expedientes
+**Cross:** C-cuántos casos que ha tenido el señor Magnum.
+**Remi:** ¿No has leído lo que se decía de él?
+**Remi:** Cuatro casos al día, todos absueltos.
+**Cross:** W-wow. A eso aspiro algún día.
+**Remi:** Deberías presentarme uno algún día.
+**Remi:** «Los casos de Magnum antes de conocer al aprendiz». Sí, sí. Como una precuela.
+**Cross:** «El aprendiz»...
 
-**La ventana**
-**Remi:** Desde aquí se ve toda La Capital.
-**Cross:** Y desde La Capital no se nos ve a nosotros. Ese es el problema.
+### Examinar: boxeo
+**Remi:** ¡Miraa! ¡Auammed Malí! Era increíble verlo en boxeo.
+**Cross:** Aún ni tú ni yo nacíamos.
+**Remi:** P-pero he visto sus grabaciones.
+**Cross:** No sabía que el señor Magnum era fanático del boxeo.
+**Cross:** Oh... Espera, algo que diría él: «Solo lo compré para adornar».
+**Cross:** O «No limpiar atrás».
+**Remi:** Veo que pasas harto tiempo aquí con él, lo imitas muy bien.
+**Cross:** Ja... ja... (Ay, no, su risa.)
 
----
+### Examinar: ventana
+**Remi:** ¡Qué bonito barrio es este!
+**Cross:** Sí, aunque algo alejado del centro.
+**Cross:** (Creo que por eso no llegan tantos casos.)
+**Remi:** Deberíamos abrir otra sucursal.
+**Remi:** «COLT COMICS y su aprendiz».
+**Cross:** Y-yo no sé dibujar, Remi.
+**Remi:** Ja... Pero aprenderás rápido.
+**Remi:** Al igual que yo a decir ¡Protesto!
+
+### Ir a: Aeropuerto
+
+## 22 de mayo · Aeropuerto Internacional · La Capital
+
+**Cross:** E-está lleno de policías, periodistas.
+**Cross:** Creo que no vamos a poder pasar, Remi.
+**Cross:** Volvamos al bus.
+**Remi:** Espera, Cross, no tengo más dinero.
+**Remi:** Hagamos el esfuerzo de entrar, vamos, examina la puerta.
+**Cross:** Está bien.
+
+### Examinar: puerta
+
+**Remi:** Disculpe... señor.
+**Policía:** ¡NO PUEDE PASAR!
+**Remi:** ¡O-oye, ten más respeto!
+**Policía:** ¿No sabe lo que ocurrió, señorita?
+**Policía:** Han cancelado todos los vuelos internacionales.
+**Policía:** Vaya por su reembolso al edificio principal.
+**Cross:** Disculpe, señor policía.
+**Policía:** Diga.
+**Cross:** Soy... el abogado del acusado.
+**Cross:** Necesito entrar para investigar y hablar con el investigador.
+**Policía:** ¡Oh! Mil disculpas, señor.
+**Policía:** Pensé que eran unos adolescentes intentando huir de sus padres.
+**Policía:** Ya sabe.
+**Policía:** Pero espere, justo aquí viene el inspector del caso.
+**Cross:** Q-qué, no, espere, mejor nos vamos.
+**Cross:** (En qué me metió Remi, utilicé mi credencial de forma fraudulenta...)
+**Cross:** V-vamos, Colt.
+**Remi:** ¡Nooo, ya estamos aquí, además hablaremos con el inspector!
+**Cross:** D-diablos.
+**¿??:** Buenos días.
+**¿??:** ¡D-digo!
+**¿??:** ¿Qué necesita, estrellita?
+**Remi:** ¿E-estrellita? Qué... lindo.
+**Cross:** (Y-ya se la ganó, tan fácil.)
+**¿??:** ¿Usted es su novio?
+**Cross:** N-no, soy su abogado.
+**¿??:** ¿Abogado del amor?
+**¿??:** Jo, qué suerte tienes, capturador de estrellas.
+**Cross:** (Q-qué galán...)
+**Cross:** ¿Quién es usted?
+**¿??:** Soy el inspector Frank Bluff.
+**¿??:** Aunque las gatitas como tú me llaman solo Bluff.
+**Bluff:** ¿Y ustedes son?
+**Cross:** Soy el abogado Hayes, y ella... ella es...
+**Remi:** ¿S-soy?
+**Cross:** Mi asistente judicial.
+**Remi:** ¡O-oye!
+**Cross:** Remington Colt.
+**Bluff:** E-espera, ¿dijo Colt?
+**Bluff:** Soy fanático de sus historietas, estrellita.
+**Remi:** ¡W-wow! Me conoce.
+**Cross:** ¿Y-y a mí?
+**Bluff:** No lo he visto nunca en mi vida a usted.
+**Cross:** ... Soy el aprendiz de Magnum.
+**Bluff:** ¿Aprendiz? Mira tú, pensé que se había retirado ese vejestorio.
+**Bluff:** ¿Está a cargo del juicio?
+**Cross:** N-no. Yo estoy a cargo.
+**Bluff:** Recibido.
+**Bluff:** ¿Es... tu primer caso?
+**Cross:** N-no. Sería mi segundo caso.
+**Bluff:** ¡...! Entonces, domador de estrellas...
+**Bluff:** Este caso lo perdiste.
+**Cross:** ¡¿Q-qué?!
+
+### Hablar: Inspector Bluff
+**Cross:** Usted entonces es el inspector del caso.
+**Cross:** Frank Bluff. Creo que me suena de alguna parte.
+**Bluff:** Antes era mejor detective que ahora, astronauta.
+**Bluff:** Pero los tiempos cambian, supongo.
+**Bluff:** En tiempos de guerra los inspectores tuvimos que hacer muchas cosas que nos disgustaban.
+**Bluff:** Entre ellas, ser inspector. Ja.
+**Cross:** ¿No le gusta ser inspector?
+**Bluff:** Chico, este caso...
+**Bluff:** Me disgusta hasta la médula este caso.
+**Remi:** ¿Por qué, señor Bluff?
+**Bluff:** No me digas señor, estrellita. Solo Bluff.
+**Remi:** ... Está bien.
+**Bluff:** Primero, porque me sacó de mis largas vacaciones.
+**Bluff:** Fui solicitado por el fiscal de este caso.
+**Bluff:** Y por eso te digo que vas a perder. Ja, ja...
+**Cross:** ¿El fiscal de este caso?
+
+### Hablar: El fiscal de este caso
+**Cross:** Mencionaste que «fui solicitado por el fiscal».
+**Cross:** ¿Qué fiscal es?
+**Bluff:** O-oye, oye. Astuto. ¿Crees que puedo darte toda la información así como así?
+**Bluff:** Mira, ¿ves este sobre?
+**Bluff:** Serán treinta duros, y tendrás la información.
+**Remi:** N-no vale, no tenemos ni para el regreso.
+**Bluff:** Oh, chiquita, pero si me lo pides tú...
+**Cross:** (Increíble.)
+**Cross:** Remi, pídele amablemente que si puede decirte el nombre del fiscal.
+**Remi:** O-om... señor, digo... Mi querido Bluff.
+**Bluff:** Oh, ¿sí, cariño?
+**Remi:** ¿Podría decirme el nombre del fiscal? ¿Por favor, solo por mí?
+**Bluff:** Claro, claro, estrellita.
+**Bluff:** El fiscal a cargo de este caso no es más que Raskolnikov.
+**Cross:** ¿Rasko-ni qué?
+**Bluff:** El fiscal Avtomat Raskolnikov.
+**Bluff:** Un prodigio, chico.
+**Bluff:** Pensé que lo conocías.
+**Bluff:** En el juicio sabrás por qué.
+**Bluff:** N-no puedo darte más información.
+**Bluff:** Tiene ojos por todas partes.
+**Bluff:** Bueno, un solo ojo.
+**Cross:** ¿Fiscal Raskolnikov?
+**Cross:** ¿No suena a nombre ruxiano?
+**Remi:** Sí, es ruxiano el nombre.
+**Bluff:** Ah, sí. Eso te lo puedo decir.
+**Bluff:** Es un refugiado.
+**Bluff:** Desde pequeño vivió y creció por la capital.
+**Bluff:** De hecho, por eso es tan respetado.
+**Bluff:** Luchó en la guerra.
+**Bluff:** Y además es fiscal. Ja, las tiene todas.
+**Bluff:** Por eso investigo solo; si no, me roba a las gatitas como tú.
+**Remi:** ¡Y-ya! Tuve suficiente.
+**Bluff:** Por cierto. No puedo dejarte pasar.
+**Cross:** ¿P-por qué?
+**Bluff:** No eres el abogado del acusado, ya lo deduje.
+**Bluff:** Solo eres un abogado que ayuda a su amiga.
+**Cross:** ¡...!
+**Cross:** (Lo dedujo tan rápido, su aspecto se ve... diferente a su intelecto.)
+**Bluff:** Te podría dejar entrar solo si traes una carta firmada por el acusado. Ahí podría dejarte entrar.
+**Bluff:** Pero las consecuencias de este caso, chico...
+**Bluff:** Enfrentarte a Raskolnikov en un caso tan grande como este...
+**Bluff:** Tú decides.
+**Remi:** Buuu. Cross, nos quedamos sin dinero.
+**Remi:** ¿Cómo podré volver a ver a tan semejante belleza de inspector?
+**Bluff:** ... Gracias, gatita.
+**Bluff:** Policía.
+**Policía:** SÍ, SEÑOR.
+**Bluff:** Lleva a estos muchachos a la comisaría más cercana.
+**Bluff:** Donde está recluido Weasley Reaper.
+**Policía:** SÍ, SEÑOR. A LA ORDEN.
+**Bluff:** De nada, chiquita.
+**Bluff:** Buena suerte, abogado Hayes.
+**Bluff:** Ven con la solicitud y te dejo investigar.
+
+### Ir a: Centro de detención
 
 ## Centro de detención
 
-*(El vidrio. La silla del otro lado, vacía.)*
+**Remi:** N-nunca había estado aquí. Qué miedo.
+**Cross:** Hablas por mí también.
+**Cross:** Qué lugar... tan frío.
+**Remi:** Qué terrible es ser acusado... Puedes sentirte muy solo en ese momento.
+**Cross:** ... Claro.
+**Cross:** Ahora van a traer a Weasley Reaper, el acusado del caso.
+**Remi:** Y-yo leí... sobre él.
+**Cross:** ¿Sí?
+**Remi:** Es un... francotirador muy condecorado.
+**Remi:** Leí en el periódico que... iba a ser el próximo comandante.
+**Cross:** Wow, entonces esperamos a alguien de temer.
+**Remi:** Sí, lo dibujaré de inmediato cuando aparezca.
+**¿??:** Disculpe...
+**Cross:** Qué miedo es tratar con militares, sobre todo quienes estuvieron en la guerra.
+**¿??:** Estoy aquí...
+**Remi:** ¿Y cuándo aparecerá ese señor indomable, temible, titánico?
+**¿??:** Aquí estoy...
+**Remi:** Ya me lo imagino, mira, este boceto.
+**¿??:** ¡AQUÍ ESTOYYYYYY!
+🔹 *(Se cuadra con todas sus fuerzas... delante del perchero.)*
+🔹 **Cross:** (¿A quién está saludando?)
+**Cross:** ¿S-señor Reaper?
+**Remi:** ¿Usted es la «muerte blanca»?
+**¿??:** Buenos días... ¿Q-quiénes son ustedes?
+**Remi:** Soy Remington Colt, un gusto. Dibujo cómics y también...
+**Remi:** E-eh... rostros criminales.
+**¿??:** ¿Y-y por qué viene a verme a mí?
+**Cross:** No la escuche, señor.
+**Cross:** Soy Cross Hayes, abogado defensor.
+**Reaper:** ¿Abogado?
+**Reaper:** Yo no pedí un abogado... además, la milicia tiene ya uno...
+**Cross:** S-señor.
+**Cross:** Hemos venido a hacerle unas cuantas preguntas.
+**Cross:** (Solo por la curiosidad de esta niñata.)
+**Reaper:** Está bien...
+🔹 **Remi:** *(En voz baja.)* Saludó al perchero. ¡Qué modales!
 
-**Remi:** Dicen que aprendió a disparar antes que a hablar.
-**Remi:** Dicen que ve una moneda desde un campanario.
-**Remi:** Dicen que una vez miró a un oso, y el oso se disculpó.
-**Cross:** Remi, me estás asustando.
+### Hablar: Weasley Reaper
+**Cross:** Usted es un francotirador de temer, ¿cierto?
+**Reaper:** Sí... aunque algunos lo dudan por mi aspecto.
+**Reaper:** Durante la guerra me gané el apodo de «La muerte blanca».
+**Reaper:** Y ahora cada vez que me ven, tiritan del miedo.
+**Remi:** ¡Y que lo diga!
+**Remi:** A él solo le dicen «El Aprendiz».
+**Cross:** (G-gracias... Remi.)
+**Cross:** ¿Qué pasó en el avión?
+**Reaper:** Y-yo... la verdad es que no lo recuerdo muy bien.
+**Reaper:** Mi comandante... ha muerto.
+**Reaper:** Y sé lo que dirán, que los soldados no tenemos sentimientos.
+**Reaper:** Pero... era como mi familia.
+**Remi:** ¿Usted... lo asesinó?
+**Reaper:** Para nada.
+**Reaper:** Solo he disparado unas cuantas balas, señorita.
+**Reaper:** Y solo para salvar a mi patrulla, nada más.
+**Reaper:** El apodo me lo puso nuestro radiooperador.
+**Reaper:** No soy más que Weasley.
+🔹 **Remi:** ¡No diga eso! ¡Si hasta tiene su tarjeta coleccionable! ¡Mire!
 
-*(Entra Reaper. Se cuadra con todas sus fuerzas y saluda... al perchero.)*
+🔹 *(Una tarjeta: un soldado con cara de niño, cubierto de nieve, junto a un rifle enorme.)*
 
-**Reaper:** ¡Soldado Weasley Reaper! ¡Se presenta, señor!
+🔹 **Cross:** «A novecientos metros, a la luz de la luna, la Muerte Blanca abatió al general enemigo».
+🔹 **Cross:** «Nadie vio jamás el fogonazo de su rifle».
+🔹 **Remi:** ¡Terminó la guerra de un solo tiro! ¡En Paso Invierno!
+🔹 **Cross:** ¿Y esta mancha blanca, en el borde de la foto?
+🔹 **Remi:** Nieve. O la imprenta. ¡No arruines el momento!
+🔹 **Reaper:** Me escriben muchos niños, por esa tarjeta. Tengo cuatro cajas de cartas.
+🔹 **Reaper:** Las contesto todas. Me toma tiempo. Escribo muy... muy cerca del papel.
+
+### Hablar: El avión
+**Cross:** ¿Quién más venía en ese avión?
+**Reaper:** Nuestros comandantes, Abel Stone y Nora Vesper.
+**Reaper:** Nuestra oficial, Bertha Cannon, «La Gran Bertha».
+**Reaper:** Y el radiooperador. Hertz.
+**Reaper:** Todos... me vieron a mí.
+**Remi:** ¿A usted?
+**Reaper:** Me vieron con el cuerpo y con las manos ensangrentadas.
+**Cross:** (... Ay... no.)
+🔹 **Cross:** Señor Reaper, ¿por qué fue a la bodega?
+🔹 **Reaper:** El comandante me llamó, señor. Volvió la luz, y estaba en el pasillo. Me hizo una seña.
+🔹 **Reaper:** Entré. Él ya estaba al fondo.
+🔹 **Reaper:** Me tropecé con algo, lo recogí, y le hablé. Unos dos minutos.
+🔹 **Reaper:** No quiso contestarme.
+🔹 **Cross:** ¿Y después?
+🔹 **Reaper:** Después gritaron. Y me dijeron que estaba muerto.
+🔹 **Cross:** (¿Cómo que se lo dijeron? ¡Estaba delante de él!)
+**Reaper:** Veníamos de una delegación de Ruxia.
+**Reaper:** Estamos en tiempos de paz, sabe.
+**Reaper:** Este caso... puede tener consecuencias gravísimas.
+**Cross:** ¡Pero el que ha fallecido es capitalino!
+**Reaper:** Me pueden acusar de espía, señor abogado.
+**Reaper:** O peor, de mercenario.
+**Reaper:** Quise... cuidar a mi familia. Y ahora estoy envuelto en un crimen.
+**Reaper:** Váyase. No quiero seguir hablando.
+**Remi:** Cross... él está...
 **Cross:** ...
-**Remi:** ...
-**Cross:** Aquí, señor Reaper.
-**Reaper:** ¡Ah!
-**Reaper:** Saludaba... a la sala en general.
-**Remi:** *(En voz baja.)* ¡Qué porte!
-**Cross:** (El perchero también quedó impresionado.)
-**Cross:** Me llamo Cross Hayes. Soy abogado. Ella es Remi Colt.
-**Reaper:** Mucho gusto, señor. Mucho gusto, señor.
-**Remi:** ¿«Señor»?
-**Reaper:** ¡S-señorita! Es la costumbre. Perdón. Perdón, señorita.
-
-### Tema: Weasley Reaper
-**Cross:** Usted es la Muerte Blanca.
+**Cross:** Señor Reaper.
+**Cross:** Déjeme defenderlo.
+**Cross:** Yo... y-yo confío en usted.
+**Cross:** Usted no lo hizo. ¿Cierto?
 **Reaper:** ...
-**Reaper:** Así me dicen, señor.
-**Remi:** ¿Y cómo fue? ¿Qué se siente? ¿Soplaba el viento? ¿Pensó en alguien?
-**Reaper:** Hacía frío, señorita.
-**Remi:** «Hacía frío». ¡Es un poeta!
-**Cross:** Le escribirá mucha gente.
-**Reaper:** Niños, sobre todo. Tengo cuatro cajas de cartas.
-**Reaper:** Las contesto todas. Me toma tiempo. Escribo muy... muy cerca del papel.
-**Cross:** ¿Y qué les dice?
-**Reaper:** Que coman bien. Que no tengan prisa por crecer.
-**Reaper:** Nunca me preguntan nada que sepa contestar, señor.
-
-### Tema: El comandante Stone
-**Cross:** ¿Cómo se llevaba con él?
-**Reaper:** Yo llegué al ejército a los diecisiete. No servía para nada.
-**Reaper:** El comandante me dijo: «Usted se queda a mi lado, y no se separe».
-**Reaper:** Nunca me separé, señor.
-**Cross:** Iba a retirarse, ¿verdad?
-**Reaper:** Hoy, señor. Hoy era la ceremonia.
-**Reaper:** Planché mi uniforme. Es este.
+**Reaper:** No, señor Hayes. No lo hice.
+🔹 **Reaper:** Hay una razón por la que no pude ser yo.
+🔹 **Cross:** ¡Eso es justo lo que necesito! ¡Dígamela!
+🔹 **Reaper:** No puedo, señor. Se lo juré al comandante.
+🔹 **Cross:** Señor Reaper... el comandante está muerto.
+🔹 **Reaper:** Sí, señor.
+🔹 **Reaper:** Por eso ya no puedo pedirle permiso.
 **Remi:** ...
-**Cross:** (Ni siquiera Remi está dibujando.)
-
-### Tema: Lo que pasó en el avión
-**Cross:** Cuénteme lo que recuerde.
-**Reaper:** Se fue la luz, señor. Unos cuatro minutos. Yo no me moví de mi asiento.
-**Reaper:** Cuando volvió, vi al comandante en el pasillo. Me hizo una seña para que fuera a la bodega.
-**Reaper:** Entré. Él ya estaba al fondo.
-**Reaper:** Me tropecé con algo, lo recogí, y le hablé. No quiso contestarme.
-**Cross:** ¿Cuánto rato le habló?
-**Reaper:** Unos dos minutos, señor.
-**Reaper:** Después gritaron. Y me dijeron que estaba muerto.
-**Cross:** ¿Quiere decir que murió mientras ustedes hablaban?
+**Reaper:** ¿Por qué quiere defenderme tanto?
+**Cross:** ... Yo... confío en usted, en sus palabras.
+**Cross:** Y en su acto de cuidar a su familia.
+**Cross:** Quiero ayudarle.
 **Reaper:** ...
-**Reaper:** No lo sé, señor.
-**Cross:** (¿Cómo que no lo sabe? ¡Estaba delante de él!)
-**Cross:** (Si le cuento esto al juez, me condenan a mí también.)
+**Reaper:** ... Y-yo... dejo mi juicio en manos de usted, Hayes.
+**Reaper:** Le daré la siguiente nota, para que la presente al juzgado.
+🔹 *(Firma. Fuera de la hoja.)*
+🔹 **Cross:** Eso... es la mesa.
+🔹 **Reaper:** ¡P-perdón! Es una firma muy grande.
+**[Entra al expediente: Solicitud de defensa]**
+**Reaper:** Por favor. Necesito la verdad.
+**Cross:** La conseguiré, señor Reaper.
+**Remi:** ¡SEÑOR REAPER! Y-yo... ayudaré también.
+**Remi:** Usted es... increíble.
+**Reaper:** Ja... ja... Gracias. Me sacó una sonrisa, señorita Colt.
+🔹 **Remi:** ¿Y me firmaría la tarjeta? ¿Por favor?
 
-### Tema: ¿Lo mató usted?
-*(Aparece después de los otros tres.)*
-**Cross:** Señor Reaper, voy a preguntárselo una sola vez.
-**Cross:** ¿Mató usted al comandante Stone?
-**Reaper:** No, señor.
-**Cross:** Dicen que nadie más en el mundo pudo hacer ese disparo.
-**Reaper:** Sí, señor. Eso dicen.
-**Cross:** ¿Y es verdad?
-**Reaper:** E... F, P... T, O, Z...
-**Cross:** ¿Perdón?
-**Reaper:** Nada, señor. Me pasa cuando me pongo nervioso.
-**Reaper:** Señor Hayes. Hay una razón por la que no pude ser yo.
-**Cross:** ¡Eso es! ¡Eso es justo lo que necesito! ¡Dígamela!
-**Reaper:** No puedo, señor.
-**Cross:** ¿Cómo que no puede?
-**Reaper:** Se lo juré al comandante.
-**Cross:** Señor Reaper... el comandante está muerto.
-**Reaper:** Sí, señor.
-**Reaper:** Por eso ya no puedo pedirle permiso.
+🔹 *(Reaper la acerca hasta tocarla con la nariz. Firma y la devuelve.)*
 
-*(Silencio.)*
+🔹 **Remi:** Oh. Se firmó encima de la cara.
+🔹 **Reaper:** ¡...! Me da vergüenza esa foto, señorita.
+🔹 **Remi:** ¡Y encima es humilde!
+🔹 **[Entra al expediente: Tarjeta de la Muerte Blanca]** *Firmada sobre la cara.*
+**Reaper:** Bien, supongo que ahora tendré que ir a hablar con ese fiscal.
+**Cross:** ¿F-fiscal Raskolnikov?
+🔹 **Reaper:** Con ese mismo. Subió al avión en cuanto aterrizamos, y ahora está a cargo de mi acusación.
+**Reaper:** Mucha suerte, abogado. Lo veo mañana.
 
-**Cross:** (Once abogados se levantaron de esta silla.)
-**Cross:** (Me pregunto si alguno se quedó hasta esta parte.)
-**Cross:** Remi. ¿Tienes un lápiz?
-**Remi:** ¿Yo? ¿Un lápiz? *(Saca once.)*
-**Cross:** Firme aquí, señor Reaper. A partir de ahora soy su abogado.
-**Reaper:** ¿Aunque no se lo diga?
-**Cross:** Aunque no me lo diga.
-**Reaper:** ...
-**Reaper:** Gracias, señor.
+**Remi:** ¡Ese Raskolniqué se las verá con nosotros!
+**Remi:** No podemos fallarle al señor Weasley.
+**Cross:** No. Jamás.
+**Cross:** Volvamos al aeropuerto, ya tenemos lo que Bluff nos pidió.
 
-*(Firma. Fuera de la hoja.)*
+## Aeropuerto Internacional · La Capital
 
-**Cross:** Eso... es la mesa.
-**Reaper:** ¡P-perdón! Es una firma muy grande.
-**Cross:** (Esta mesa acaba de contratarme.)
+**Bluff:** Bueno, bueno.
+**Bluff:** Volvieron.
+**Bluff:** ¿Trajeron lo que les pedí?
 
-**[Solicitud de defensa]** — *Firmada por Weasley Reaper. Al segundo intento.*
+### Hablar: El fiscal de este caso
+**Cross:** ¿Fiscal Raskolnikov?
+**Cross:** ¿No suena a nombre ruxiano?
+**Remi:** Sí, es ruxiano el nombre.
+**Bluff:** Ah, sí. Eso te lo puedo decir.
+**Bluff:** Es un refugiado.
+**Bluff:** Desde pequeño vivió y creció por la capital.
+**Bluff:** De hecho, por eso es tan respetado.
+**Bluff:** Luchó en la guerra.
+**Bluff:** Y además es fiscal. Ja, las tiene todas.
 
-**Remi:** Y ahora... ¿me firmaría esto a mí?
+### Presentar: Solicitud de defensa
+**Cross:** Aquí tienes, Bluff. La solicitud de defensa.
+**Bluff:** W-wow, lo consiguieron.
+**Bluff:** Pensé que... el chico no iba a dejar que lo defendieran.
+**Bluff:** Bueno, nosotros ya investigamos todo.
+**Bluff:** Y tenemos a los testigos.
+**Bluff:** Puedes hablar con ellos.
+**Cross:** ¿Están aquí todos?
+**Bluff:** El chico de los audífonos y la morena gigantona están.
+**Bluff:** La comandante está en el centro.
+**Cross:** Vale...
+**Cross:** Gracias, Bluff.
+**Bluff:** De nada, abogado.
+**Bluff:** Pero no te confundas.
+**Cross:** ¿...?
+**Bluff:** Yo estoy del lado de Raskolnikov.
+**Bluff:** Así que sin rencores.
+**Remi:** S-señor Bluff...
+**Bluff:** Nos vemos mañana en el juicio.
 
-*(Reaper acerca la tarjeta hasta tocarla con la nariz. Firma y la devuelve.)*
+**Remi:** N-noooo, quería dibujarlo...
+**Cross:** Me causa más misterio el fiscal... que el mismo caso.
+**Cross:** Bien, entremos a investigar.
+**Remi:** ¡A la orden, capitán!
+**Cross:** No es buena idea hacer... ese chiste.
 
-**Remi:** Oh.
-**Remi:** Se firmó encima de la cara.
-**Reaper:** ¡...!
-**Reaper:** Me da vergüenza esa foto, señorita.
-**Remi:** ¡Y encima es humilde!
-
-**[Tarjeta de la Muerte Blanca]** — *«A la luz de la luna... nadie vio jamás el fogonazo». Firmada sobre la cara.*
-
----
-
-## Aeropuerto
-
-**Policía:** ¡ALTO! ¡NO SE PUEDE PASAR!
-**Remi:** Somos la defensa.
-**Policía:** ¡LA DEFENSA TAMPOCO!
-**Cross:** Tengo una solicitud firmada por el acusado.
-**Policía:** ...
-**Policía:** ¿Por qué está pegada a un pedazo de mesa?
-**Cross:** Es una historia larga.
-
-*(Entra Bluff.)*
-
-**Bluff:** Déjalos, Pérez. Todo el que trae un mueble merece ser escuchado.
-**Bluff:** Inspector Frank Bluff. Para ti, estrellita, solo Bluff.
-**Remi:** ¡Oh!
-**Bluff:** ¿Y tú quién eres, chico? ¿El que le lleva los lápices?
-**Cross:** Cross Hayes. Abogado del señor Reaper.
-**Bluff:** ...
-**Bluff:** ¿El número doce?
-**Cross:** (Ya tengo apodo.)
-
-### Tema: El caso
-**Bluff:** Te lo pongo fácil, chico. Cinco pasajeros. Uno muerto.
-**Bluff:** Se corta la luz y suena un tiro en la bodega. Uno solo.
-**Bluff:** Doce metros, a oscuras, con el avión saltando como una cabra.
-**Bluff:** Y la bala va directo al corazón.
-**Cross:** ¿No pudo ser suerte?
-**Bluff:** Yo vivo de la suerte. La conozco bien. Eso no era ella.
-**Bluff:** Esta mañana subimos a siete tiradores de la policía. Todo a oscuras, y el avión sacudiéndose.
-**Cross:** ¿Y?
-**Bluff:** Uno le dio al techo. Otro, al avión de al lado.
-**Bluff:** Ninguno le dio al muñeco.
-**Cross:** (Los once abogados empiezan a parecerme muy listos.)
-
-### Tema: El fiscal
-**Cross:** ¿Quién llevará la acusación? ¿Blunder?
-**Bluff:** Ojalá, chico. Ojalá.
-**Bluff:** Avtomat Raskolnikov.
-**Remi:** ¿Quién?
-**Bluff:** Estuvo en la guerra. En las trincheras de Paso Invierno.
-**Remi:** ¡¿Donde la Muerte Blanca...?!
-**Bluff:** Ahí mismo. Esa bala le salvó la vida.
-**Cross:** Entonces... le tendrá cariño a mi cliente.
-**Bluff:** Eso pensé yo. Se lo pregunté.
-**Bluff:** Me dijo: «Precisamente».
-**Cross:** ¿«Precisamente» qué?
-**Bluff:** No me quedé a averiguarlo.
-
-### Tema: Los papeles
-**Cross:** ¿Podría ver la autopsia?
-**Bluff:** Claro. Y mi sueldo, y mi diario íntimo.
-**Bluff:** En esta mesa nadie ve cartas gratis, chico. ¿Qué apuestas?
-
-**Presentar la tarjeta** ✔
-**Bluff:** ...
-**Bluff:** Eso es la edición Paso Invierno.
-**Remi:** Sí.
-**Bluff:** Con la firma. Encima de la cara.
-**Remi:** Sí.
-**Bluff:** Hay que tener una seguridad en uno mismo...
-**Bluff:** Tengo toda la baraja, estrellita. Las cincuenta y una.
-**Remi:** ¿Cincuenta y una? Son cincuenta y dos.
-**Bluff:** *(Se quita el sombrero.)* Ya lo sé, estrellita. Ya lo sé.
-**Remi:** ...
-**Remi:** No se la regalo. Pero se la dejo sostener un minuto.
-**Bluff:** Un minuto.
-
-*(Un minuto después.)*
-
-**Cross:** Inspector, ¿está llorando?
-**Bluff:** Es el aire del aeropuerto. Toma tus papeles.
-
-**[Autopsia]** — *Abel Stone, 61 años. Una bala en el corazón. Murió en el acto. Llevaba boina y chaqueta de campaña.*
-**[Plano de la bodega]** — *Disparo desde la puerta. Cuerpo al fondo. Doce metros.*
-
-**Presentar otra cosa**
-**Bluff:** Eso no me calienta ni las manos, chico.
-
----
+### Ir a: Cabina del A82
 
 ## Cabina del A82
 
-*(Un hombre con audífonos anda a gatas entre los asientos.)*
+**Cross:** Qué avión más espacioso, mira. Tiene doble compartimiento.
+**Remi:** Asientos de primera clase, nunca he viajado en uno de estos.
+**Cross:** ¿Nunca?
+**Remi:** N-no.
+**Remi:** Bueno, una vez sí, pero...
+**¿??:** Qué frecuencia más rara de voz tienen ustedes dos.
+**¿??:** ¿Acaso no escuchan ese blip, blip cada vez que hablan?
+**Cross:** ¡¿Q-quién es usted?!
+**¿??:** Blip, blip... Qué... divertido suena.
+**Remi:** Por esos audífonos deduzco que es...
+**Remi:** ¡El encargado de música del avión!
+**Cross:** N-no suena música en el avión, Remi.
+**¿??:** Saludos, pasajeros.
+**¿??:** Tampoco soy el capitán del avión.
+**¿??:** Soy un simple militar de oficina.
+**¿??:** Hertz. Gean Hertz.
+**Cross:** Un gusto, señor Hertz.
+**Cross:** Soy el abogado Hayes, y ella es Remington Colt, mi asistente.
+**Remi:** ¡N-no soy tu asistente!
+**Hertz:** Supongo que son inspectores.
+**Cross:** No, señor. Soy el abogado del señor Reaper.
+**Hertz:** ¿Abogado?
+**Hertz:** No sabía que Reaper pediría un abogado externo.
+**Cross:** ¿Puede contestar unas preguntas?
+**Hertz:** Por supuesto.
 
-**Hertz:** Shhh.
-**Cross:** Pero si no he dicho n—
-**Hertz:** ¡Shhhhh!
-**Hertz:** ...
-**Hertz:** ¿Lo oyen? Fiuuu... tic. Fiuuu... tic.
-**Remi:** ¿Una bomba?
-**Hertz:** ¡El asiento catorce! ¡Necesita aceite, el pobre!
-**Hertz:** ¡Hola! Soy Gean Hertz, radiooperador. ¡Qué zapatos tan silenciosos tiene usted!
-**Cross:** G-gracias. (Nadie me había felicitado por eso.)
+### Hablar: Gean Hertz
+**Cross:** Usted es un radiooperador, ¿cierto?
+**Hertz:** Así es, controlo la comunicación en el campo de batalla.
+**Hertz:** Voy con mi mochila avanzando hasta alcanzar al capitán.
+**Cross:** ¿Y luego?
+**Hertz:** Y luego corro para pasar la voz.
+**Cross:** ¿Ha disparado alguna vez?
+**Hertz:** En... pocas ocasiones.
+**Hertz:** Soy más de telecomunicaciones, ¿sabe?
+🔹 **Hertz:** En el escuadrón, el que dispara es Weasley. Yo lo oigo todo. Cada uno lo suyo.
+🔹 **Hertz:** Y es buenísimo. Siempre me deja la ventana. Dice que le da igual el paisaje.
+🔹 **Hertz:** ¿Se imagina? ¡Los mejores ojos del mundo, y me deja la ventana a mí!
 
-### Tema: El apagón
-**Cross:** ¿Qué pasó con la luz anoche?
-**Hertz:** ¿La luz? ¡Ah! La luz. Un rayo.
-**Cross:** ¿Un rayo cayó en el avión?
-**Hertz:** ¡Cataplum! Un rayo grandísimo. Yo no estaba tocando nada.
-**Cross:** No le he preguntado si...
-**Hertz:** ¡Nada de nada!
-**Hertz:** La arreglé yo mismo. Cuatro minutos. ¡Récord!
-**Cross:** (Está orgulloso y asustado al mismo tiempo. Qué cara tan complicada.)
+### Hablar: Qué sucedió en el vuelo
+**Cross:** ¿Podría decirnos qué sucedió en el vuelo?
+**Hertz:** Sí, por supuesto.
+**Hertz:** Yo... escuchaba un audio.
+**Hertz:** De pronto, ¡un sonido fuerte!
+**Cross:** ¿Un disparo?
+🔹 **Hertz:** Nah, una turbulencia. O un trueno. Es que se había ido la luz.
+🔹 **Cross:** ¿Se fue la luz?
+🔹 **Hertz:** ¡Un rayo! ¡Cataplum! ¡Yo no toqué nada!
+🔹 **Cross:** No le he preguntado si...
+🔹 **Hertz:** ¡Nada de nada!
+🔹 **Hertz:** La arreglé yo mismo. Cuatro minutos. ¡Récord!
+🔹 **Cross:** (Está orgulloso y asustado al mismo tiempo. Qué cara tan complicada.)
+🔹 **Cross:** ¿Y Reaper?
+🔹 **Hertz:** Volvió la luz, y se levantó. Luego... ya sabe.
+🔹 **Cross:** ¿Discutió alguna vez con el comandante?
+🔹 **Hertz:** ...
+🔹 **Hertz:** No me gusta oír lo que no es para mí. Y yo lo oigo todo.
+🔹 **Hertz:** Antes de despegar, el comandante le dijo una cosa.
+🔹 **Hertz:** «Mañana se acaba todo para usted, muchacho».
+🔹 **Remi:** ¿Se acaba todo?
+🔹 **Hertz:** Weasley se quedó sin respirar once segundos. Los conté.
+🔹 **Cross:** (Lo iban a echar. Mi cliente tenía un motivo... y no me lo ha contado.)
 
-### Tema: Weasley Reaper
-**Hertz:** Weasley es buenísimo. Siempre me deja la ventana. Dice que a él le da igual el paisaje.
-**Hertz:** ¿Se imagina? ¡Los mejores ojos del mundo, y me deja la ventana a mí!
-**Cross:** ¿Discutió alguna vez con el comandante?
-**Hertz:** ...
-**Hertz:** Este botón suena muy bien. Clic. Clic.
-**Cross:** Señor Hertz.
-**Hertz:** Es que no me gusta oír lo que no es para mí. Y yo lo oigo todo.
-**Hertz:** Ayer, antes de despegar, el comandante le dijo una cosa a Weasley.
-**Hertz:** «Mañana se acaba todo para usted, muchacho».
-**Remi:** ¿Se acaba todo?
-**Hertz:** Weasley se quedó sin respirar once segundos. Los conté.
-**Cross:** (Lo echaban. Un día antes de que el comandante se retirara.)
-**Cross:** (Mi cliente tenía un motivo... y no me lo ha contado.)
+### Hablar: El código secreto
+🔹 **Hertz:** Pero yo sé algo que ustedes no saben.
+🔹 **Hertz:** *(Mira a los lados.)* La Muerte Blanca habla en clave.
+🔹 **Remi:** ¡LO SABÍA! ... ¿Qué clave?
+🔹 **Hertz:** Cuando algo lo pone nervioso, murmura. Siempre lo mismo. Seis años, y no cambia ni una letra.
+🔹 **Hertz:** «E. F, P. T, O, Z».
+🔹 **Hertz:** He probado doscientas catorce claves. Militares, navales, una de una sopa de letras...
+🔹 **Hertz:** Anoche casi lo tenía. Me salía «Elefante feliz, prohibido tocar».
+🔹 **Cross:** ¿Y?
+🔹 **Hertz:** Me sobraban la O y la Z.
+**Remi:** Cada uno tiene sus pasatiempos, supongo...
+🔹 **Hertz:** ¿Quieren verla? Puedo prestarles mi libreta. Si descubre la respuesta, ¿me la dice?
+**Cross:** (Quizás encontremos algo relacionado con el caso...)
+🔹 **[Entra al expediente: Libreta de Hertz]** *Seis años de intentos. En cada página: E / F P / T O Z.*
 
-### Tema: El código secreto
-*(Aparece después de «Weasley Reaper».)*
-**Hertz:** Pero yo sé algo que ustedes no saben.
-**Hertz:** *(Mira a los lados.)* La Muerte Blanca habla en clave.
-**Remi:** ¡LO SABÍA! ... ¿Qué clave?
-**Hertz:** Cuando va a pasar algo, murmura. Siempre lo mismo. Seis años, y no cambia ni una letra.
-**Hertz:** «E. F, P. T, O, Z».
-**Cross:** (Se lo oí en el centro de detención.)
-**Hertz:** He probado doscientas catorce claves. Militares, navales, una de una sopa de letras...
-**Hertz:** Anoche casi lo tenía. Me salía «Elefante feliz, prohibido tocar».
-**Cross:** ¿Y?
-**Hertz:** Me sobraban la O y la Z.
-**Hertz:** Tome, llévese la libreta. Si le saca la respuesta, ¿me la dice? No puedo dormir.
+**Hertz:** ¿Todo correcto entonces, abogado?
+**Cross:** Supongo que así es.
+**Hertz:** Yo tengo que ir pitando hacia el centro de detención.
+**Hertz:** Mañana me harán declarar.
+**Cross:** Entonces ahí nos vemos, señor Hertz.
+**Remi:** Bien, Cross, ahora investiguemos este avión.
+**Cross:** ¡Está bien!
 
-**[Libreta de Hertz]** — *Seis años de intentos. En cada página: E / F P / T O Z.*
+### Examinar: compartimiento
+**Remi:** ¡Mira, aquí en el baúl!
+**Cross:** ¿Baúl?
+**Cross:** Es compartimiento.
+**Cross:** A ver, aquí hay pelusas... Aquí no hay nada...
+**Remi:** Una rueda de maleta.
+**Cross:** A-aquí... hay algo.
+**Remi:** ¿Q-qué hay?
+**Cross:** Un diario.
+**Remi:** ¿Un diario personal?
+**Cross:** Parece ser un diario de campañas militares.
+**Cross:** Esto debe estar ligado al caso.
+**Cross:** Lo guardaré en el expediente.
+**[Entra al expediente: Diario de campaña]**
+**Remi:** Esto no lo vio el señor Bluff, al parecer.
+**Cross:** Para nada. Creo que será nuestra herramienta secreta.
+**Remi:** A ver, leamos...
+🔹 **Remi:** ¡Qué letra tan enorme! Cabe una palabra por renglón.
+🔹 **Cross:** Quizás escribía de noche.
+**Cross:** H-hay unas páginas arrancadas.
+**Remi:** ¿Q-qué?
+**Cross:** Sí, aquí, mira. «La despedida del comandante en jefe».
+**Cross:** N-no alcanzo a leer más.
+**Remi:** ¿El comandante en jefe?
+**Cross:** La víctima, Abel Stone.
+**Remi:** ¿Habían preparado su asesinato?
+**Cross:** No lo creo...
+**Cross:** Sigamos investigando.
 
-### Examinar la cabina
-**El hervidor**
-**Remi:** ¡Un hervidor! ¡Y cinco tazas! Qué hogareño.
-**Cross:** Hay una servida. Té, hasta arriba. Nadie la tocó.
-**Hertz:** ¡Se enfrió! ¡Con el apagón! ¡No lo enchufe!
-**Cross:** No iba a enchufarlo.
-**Hertz:** Bien. Perfecto. Nadie lo enchufe. Nunca.
+### Examinar: el hervidor
+🔹 **Remi:** ¡Un hervidor! ¡Y cinco tazas! Qué hogareño.
+🔹 **Cross:** Hay una servida. Té, hasta arriba. Nadie la tocó.
+🔹 **Remi:** Tiene una nota pegada: «NO ENCHUFAR. NUNCA. Hertz».
+🔹 **Cross:** (Lo mejor será no enchufarlo.)
 
-**El teléfono verde**
-**Remi:** En las historietas, el teléfono de color raro comunica con el presidente.
-**Cross:** Este comunica con el piloto. Lo dice ahí.
-**Remi:** Con el piloto DEL presidente.
-**Cross:** *(Lo levanta.)* ¿Hola?
-**Capitán:** Buenas tardes, señores pasajeros. Les habla su capitán.
-**Cross:** Hola, soy el abogado Hayes, quería...
-**Capitán:** ¿Hay alguien en la línea?
-**Cross:** ¡Sí! ¡Yo!
-**Capitán:** Les rogamos no jugar con el teléfono. El capitán está pasando por una semana difícil.
+### Examinar: el teléfono verde
+🔹 **Remi:** En las historietas, el teléfono de color raro comunica con el presidente.
+🔹 **Cross:** Este comunica con el piloto. Lo dice ahí.
+🔹 **Remi:** Con el piloto DEL presidente.
+🔹 **Cross:** *(Lo levanta.)* ¿Hola?
+🔹 **Capitán de vuelo:** Estimados pasajeros. ¿Hay alguien en la línea?
+🔹 **Cross:** ¡Sí! ¡Yo!
+🔹 **Capitán de vuelo:** Les rogamos no jugar con el teléfono. El capitán está pasando por una semana difícil.
 
-*(Clic.)*
-
-**Los asientos**
-**Cross:** Reaper iba en el D3. Hertz, a su lado, en la ventana.
-**Remi:** Mira, hay una carta en el bolsillo. «Querido Muerte Blanca: ya no me da miedo la oscuridad».
+### Examinar: los asientos
+🔹 **Cross:** Reaper iba en el D3. Hertz a su lado, en la ventana.
+🔹 **Remi:** Hay una carta en el bolsillo. «Querido Muerte Blanca: ya no me da miedo la oscuridad».
 **Cross:** ...
-**Cross:** Déjala ahí, Remi.
+🔹 **Cross:** Déjala ahí, Remi.
 
-**La puerta metálica**
-*(Lleva a la bodega. Al tocarla, llega Bertha.)*
+### Ir a: Bodega
 
----
+## Avión A82 · Bodega de la milicia
 
-## Frente a la bodega
+**Remi:** AAAAAAAAAAAAAAAAAAAAH
+**Remi:** ¡S-SANGRE!
+**Cross:** ¿No era esto lo que querías investigar?
+**Remi:** S-sí, pero no pensé que veríamos... todo esto.
+**Cross:** Dibújalo, yo creo que te servirá para tu próximo cómic.
+**Cross:** Concentrémonos e investiguemos.
 
-**Bertha:** ¡ALTO AHÍ!
-**Cross:** ¡AH!
-**Bertha:** CERO COMA OCHO SEGUNDOS EN GRITAR. LENTO.
-**Bertha:** ¡Oficial Bertha Cannon! ¡La Gran Bertha! ¡Por esta puerta no pasa nadie sin INSPECCIÓN!
-**Cross:** Somos la defensa, señora, solo queríamos...
-**Bertha:** ¡CORBATA TORCIDA! ¡Menos diez! ¡ZAPATOS! ¡Menos veinte!
-**Bertha:** ¿ESO ES UNA MANCHA DE LIMPIAMUEBLES?
-**Cross:** (¿Cómo lo sabe?)
-**Bertha:** Treinta y un puntos, soldadito de escoba. SUSPENDIDO.
-**Remi:** ¿Y yo?
-**Bertha:** ...
-**Bertha:** Lápiz en la oreja. Lápiz en el pelo. Lápiz en la bota.
-**Bertha:** SIEMPRE ARMADA. ¡Noventa y dos!
-**Remi:** ¡SÍ!
+### Examinar: cajas
+**Remi:** E-esas son... ¿armas?
+**Cross:** No lo creo, debe ser ropa, artilugios...
+**Cross:** Está prohibido llevar armas en un avión.
+**Remi:** ¡CROSS! ¿Entonces cómo mataron a este pobre hombre?
+**Cross:** ¿E-estás diciendo que en estas cajas...?
+**Remi:** ¡Sí! Hay armas, abrámoslas.
+**Cross:** ¡Detente, vas a ensuciar la escena con tus huellas!
+**Remi:** Es cierto...
+**Cross:** Espera un momento... Estas dos cajas parecen ordenadas...
+**Cross:** Pero esta está ligeramente doblada, y fuera de lugar.
+**Remi:** ¿Será por las turbulencias?
+**Cross:** Sí, podría ser.
+**[Entra al expediente: Equipaje de la milicia]**
+**Cross:** No veo nada que nos sirva más allá...
 
-### Tema: La Muerte Blanca
-**Bertha:** ¡Reaper! ¡Mi soldadito de nieve!
-**Bertha:** Yo misma le tomé los exámenes cuando llegó. ¿Sabes cuánto sacó en resistencia?
-**Cross:** ¿Cien?
-**Bertha:** CATORCE. ¿En fuerza? NUEVE. Lo tumbó una mochila. VACÍA.
-**Bertha:** Pero en vista... En vista, soldadito...
-**Bertha:** ¡CIEN! ¡El único cien que he puesto en mi vida!
-**Bertha:** Leyó el cartel del oculista de arriba abajo. ¡Sin pestañear! ¡SIN MIRARLO CASI!
-**Remi:** Qué bárbaro.
-**Bertha:** Llevo su ficha conmigo. Se la enseño a los novatos para que lloren.
-**Cross:** ¿Podríamos... llevárnosla?
-**Bertha:** ¿Para defenderlo?
-**Cross:** Sí, señora.
-**Bertha:** ...
-**Bertha:** Devuélvela sin arrugas.
+### Examinar: sangre
+**Cross:** Pobre tipo.
+**Cross:** Al parecer le dispararon y llegó a un vaso sanguíneo.
+**Remi:** Soltó... bastante sangre.
+**Cross:** Así es.
+**Cross:** Murió mirando hacia la puerta, eso tenemos que anotarlo.
+🔹 **Remi:** Hay un fósforo quemado al lado.
+🔹 **Cross:** Uno solo. A medio consumir.
+**Cross:** No veo nada fuera de lugar más allá de eso.
 
-**[Ficha de reclutamiento]** — *Weasley Reaper. Vista: 100. Dibujo del cartel que leyó: E / F P / T O Z / L P E D.*
+**¿??:** ALTO AHÍ, SOLDADO.
+**Remi:** ¡...!
+**¿??:** Se demoraron exactamente 1 segundo en esconderse.
+**¿??:** En la rival Ruxia estarían completamente fusilados.
+**Cross:** ¿Usted es?
+**¿??:** JA.JA. Soldadito de madera.
+**¿??:** Soy la oficial e instructora del ejército de la Capital.
+**Bertha:** «LA GRAN BERTHA».
+**Bertha:** Podría aplastarlos a los dos en un cerrar y abrir de ojos.
+**Remi:** N-no, no es necesario, señorita.
+**Bertha:** Señorita, JA.JA.JA.
+**Bertha:** ¿Qué hacen aquí ustedes?
+**Cross:** Defendemos a su francotirador.
+**Bertha:** ¿Francotirador? ¿Ese cobarde?
+**Bertha:** JA.JA.JA.
+**Bertha:** No es más que eso, no es ni leyenda.
+**Bertha:** Es un mito popular que esparció Hertz.
+🔹 **Bertha:** Yo misma le tomé los exámenes. ¿Resistencia? CATORCE. ¿Fuerza? NUEVE.
+🔹 **Bertha:** Lo tumbó una mochila. VACÍA.
+**Cross:** ¿...?
+**Cross:** ¿Tenía algún resentimiento hacia mi cliente?
+**Bertha:** Conozco a los abogados bonachones como usted.
+**Bertha:** No me sacará información, así que le doy 1 segundo para que escape.
+**Bertha:** YA.
+**Cross:** (No pienso moverme.)
 
-### Tema: La tormenta
-**Cross:** ¿Notó algo raro anoche?
-**Bertha:** ¡SÍ! ¡Un trueno INDISCIPLINADO!
-**Cross:** ¿Perdón?
-**Bertha:** ¡El orden es relámpago y DESPUÉS trueno! ¡Lo sabe hasta un cadete!
-**Bertha:** Anoche, a oscuras, hubo un trueno enorme. ¿Y el relámpago? ¡NO SE PRESENTÓ!
-**Remi:** Quizás se le olvidó.
-**Bertha:** ¡A UN RELÁMPAGO NO SE LE OLVIDA!
-**Cross:** (Está regañando al clima.)
-**Cross:** ¿Y usted dónde estaba durante el apagón?
-**Bertha:** ...
-**Bertha:** En mi puesto.
-**Cross:** (Lo dijo sin gritar. Es lo más raro que he oído en todo el día.)
+### Hablar: «La Gran Bertha»
+**Cross:** ¿Le puedo preguntar por qué le llaman «La Gran Bertha»?
+**Bertha:** ¿NO ES OBVIO? JA.JA.JA. Soy la grandiosa oficial e instructora.
+**Bertha:** Llevo criando generaciones y generaciones de soldados.
+**Bertha:** De mi sudor y lágrimas han crecido grandes comandantes.
+**Bertha:** ... Como el señor Abel Stone.
+**Remi:** Wow, usted es muy fundamental entonces, señorita.
+**Bertha:** SEÑORITA. JA.JA.JA. Me caes bien, Pequeña Soldada.
+**Cross:** (Prefiero caerle mal...)
 
-### Tema: La mano
-*(Aparece si se examina su guante.)*
-**Remi:** Tiene una marca en el guante. Parece un tacón.
-**Bertha:** ¡UNA MALETA!
-**Remi:** ¿Una maleta con tacones?
-**Bertha:** ¡UNA MALETA MUY ELEGANTE! ¡SIGUIENTE PREGUNTA!
+### Hablar: Reaper
+**Bertha:** Aún no lo puedo creer, cómo alguien de nuestra familia...
+**Bertha:** ALGUIEN como REAPER asesinó a sangre fría al comandante.
+**Bertha:** ... Ese Weasley Reaper, siempre lo mismo con él.
+**Cross:** Aún no se ha demostrado su culpabilidad, dama.
+**Bertha:** DAMA. JA.JA.JA. Tranquilo, soldadito.
+**Bertha:** Él ES culpable. Todos lo vimos.
+**Bertha:** Fue el único que bajó a la bodega.
+**Cross:** ¡...!
+**Bertha:** Hertz lo vio, yo lo vi, e incluso la comandante también.
+**Cross:** N-no nos mencionó eso.
+**Bertha:** Por supuesto, porque es un TRAIDOR, soldadito de cristal.
+**Bertha:** Alguien lo compró en Ruxia. Para eliminar a mi querido Abel.
+🔹 **Remi:** Pero si era tan malo... ¿cómo hizo ese disparo?
+🔹 **Bertha:** ...
+🔹 **Bertha:** Porque en vista, Pequeña Soldada... en vista sacó CIEN.
+🔹 **Bertha:** ¡El único cien que he puesto en mi vida!
+🔹 **Bertha:** Leyó el cartel del oculista de arriba abajo. ¡Sin pestañear! ¡SIN MIRARLO CASI!
+🔹 **Remi:** ¿Me presta la ficha? Quiero dibujar ese momento.
+🔹 **Bertha:** ... Devuélvela sin arrugas.
+🔹 **[Entra al expediente: Ficha de reclutamiento]** *Vista: 100. Trae dibujado el cartel que leyó.*
 
-*(Al terminar «La tormenta».)*
+### Hablar: Su coartada
+**Cross:** ¿Dónde estaba usted?
+**Bertha:** DURMIENDO. JA.JA.
+**Bertha:** Quedé muy cansada con el viaje.
+**Bertha:** Solo las turbulencias me movieron un poco.
+🔹 **Bertha:** Eso, y un trueno INDISCIPLINADO.
+🔹 **Cross:** ¿Perdón?
+🔹 **Bertha:** ¡Primero va el relámpago y DESPUÉS el trueno! ¡Lo sabe hasta un cadete!
+🔹 **Bertha:** ¡Pues hubo un trueno enorme, y el relámpago NO SE PRESENTÓ!
+🔹 **Remi:** Quizás se le olvidó.
+🔹 **Bertha:** ¡A UN RELÁMPAGO NO SE LE OLVIDA!
+🔹 **Cross:** (Está regañando al clima.)
+🔹 **Remi:** Tiene una marca en el guante. Parece un tacón.
+🔹 **Bertha:** ¡UNA MALETA!
+🔹 **Remi:** ¿Una maleta con tacones?
+🔹 **Bertha:** ¡UNA MALETA MUY ELEGANTE! ¡SIGUIENTE PREGUNTA!
+**Cross:** ¿Alguien puede confirmar eso?
+**Bertha:** TODOS. Tengo entrenado a mi escuadrón para identificar cuándo estamos en peligro.
+**Cross:** (Y lo logró bastante... mal.)
 
-**¿??:** Bertha. Por favor, déjelos pasar.
-**Bertha:** ¡COMANDANTE!
+**Bertha:** Ya, suficiente, señor soldadito de las leyes.
+**Cross:** ¡...!
+**Bertha:** No puede estar más aquí.
+**Bertha:** Mañana es el juicio.
+**Bertha:** Y ESPERO QUE ENCARCELEN A ESE ASESINO.
+**Bertha:** JA.JA.JA.
+**Cross:** Nos vemos, señorita.
+🔹 *(Bertha se cuadra de golpe. Entra Nora Vesper.)*
 
-*(Entra Nora.)*
+🔹 **Bertha:** ¡COMANDANTE!
+🔹 **Nora:** Descanse, Bertha. Lleva desde anoche cuidando esa puerta.
+🔹 **Bertha:** ¡DESCANSAR ES PARA LOS CIVILES!
+🔹 **Bertha:** ¡Comandante! LAS MEDALLAS. Cuatro centímetros fuera de reglamento.
+🔹 **Nora:** Gracias, Bertha. Hoy no he tenido la cabeza en eso.
+🔹 **Bertha:** ...
+🔹 **Bertha:** No. Claro. Ninguno la ha tenido.
 
-**Nora:** Disculpen. Bertha protege esa puerta desde anoche. No ha dormido.
-**Bertha:** ¡DORMIR ES PARA LOS CIVILES!
-**Nora:** Lo sé. Descanse diez minutos. Es una orden.
-**Bertha:** ... Sí, comandante.
-**Bertha:** ¡Comandante! LAS MEDALLAS. Cuatro centímetros fuera de reglamento.
-**Nora:** Gracias, Bertha. Hoy no he tenido la cabeza en eso.
-**Bertha:** ...
-**Bertha:** No. Claro. Ninguno la ha tenido.
+🔹 *(Bertha se va.)*
 
-*(Bertha se va.)*
+🔹 **Nora:** Soy Nora Vesper. Usted debe de ser el abogado de Weasley.
+🔹 **Cross:** Cross Hayes, comandante.
+🔹 **Nora:** Entonces Weasley ha tenido suerte. Quédense un poco más, si lo necesitan.
+🔹 **Remi:** *(En voz baja.)* Cross. Quiero ser ella cuando sea mayor.
 
-**Nora:** Soy Nora Vesper. Usted debe de ser el señor Hayes.
-**Nora:** Me han dicho que otros once se negaron.
-**Cross:** Sí. Yo soy el que no supo decir que no.
-**Nora:** Entonces Weasley ha tenido suerte. Vengan conmigo.
-**Remi:** *(En voz baja.)* Cross. Quiero ser ella cuando sea mayor.
+### Hablar: Weasley Reaper
+🔹 **Cross:** ¿Usted cree que lo hizo?
+🔹 **Nora:** No.
+🔹 **Nora:** Ese niño no le haría daño a nadie, señor Hayes. Se lo aseguro.
+🔹 **Cross:** ¿Lo diría en el juicio?
+🔹 **Nora:** Diría lo que creo. Pero nadie me va a preguntar lo que creo.
+🔹 **Nora:** Me van a preguntar quién más pudo hacer ese disparo. A oscuras, desde la puerta.
+🔹 **Cross:** ¿Y qué respondería?
+🔹 **Nora:** ...
+🔹 **Nora:** La verdad. Que solo la Muerte Blanca.
+🔹 **Cross:** (Es la persona más amable del avión, y acaba de hundirme con una frase.)
 
----
+### Hablar: Abel Stone
+🔹 **Nora:** Serví a su lado once años. Todavía espero que se queje de las rodillas.
+🔹 **Nora:** Abel sabía escuchar. Uno salía de su oficina creyendo que todo se iba a arreglar.
+🔹 **Remi:** ¿Y se arreglaba?
+🔹 **Nora:** A veces solo decía «pronto». Lo decía muy bien.
+🔹 **Cross:** ¿Quién iba a reemplazarlo?
+🔹 **Nora:** Iba a anunciarlo hoy. Todos imaginábamos a quién.
+🔹 **Nora:** ¿Quién va a elegir a otra persona, señor Hayes, teniendo un héroe?
 
-## Bodega del A82
+🔹 *(Después de los dos temas, la luz de la bodega parpadea.)*
 
-*(La silueta en el suelo. Las cajas. Una luz amarilla.)*
+🔹 **Remi:** No se ve nada. Esperen, tengo fósforos.
 
-**Nora:** Perdonen si me quedo junto a la puerta.
-**Nora:** Serví a su lado once años. Todavía espero que se queje de las rodillas.
+🔹 *(Remi enciende uno. Nora lo apaga con dos dedos, sin prisa.)*
 
-### Tema: Weasley Reaper
-**Cross:** ¿Usted cree que lo hizo?
-**Nora:** No.
-**Nora:** Ese niño no le haría daño a nadie, señor Hayes. Se lo aseguro.
-**Cross:** ¿Lo diría en el juicio?
-**Nora:** Diría lo que creo. Pero nadie me va a preguntar lo que creo.
-**Nora:** Me van a preguntar quién más pudo hacer ese disparo.
-**Cross:** ¿Y qué respondería?
-**Nora:** ...
-**Nora:** La verdad. Que solo la Muerte Blanca.
-**Cross:** (Es la persona más amable del avión, y acaba de hundirme con cuatro palabras.)
+🔹 **Remi:** ¡Oh!
+🔹 **Nora:** Perdone. Es la costumbre.
+🔹 **Nora:** Un general encendió un puro una noche, señorita Colt.
+🔹 **Nora:** Y perdió una guerra.
+🔹 **Remi:** *(Escribiendo.)* «...y perdió... una guerra». ¡Todo lo que dice es una viñeta!
+🔹 **Nora:** Haga bien su trabajo, señor Hayes. Alguien tiene que decir la verdad sobre ese muchacho.
 
-### Tema: El comandante Stone
-**Nora:** Abel sabía escuchar. Uno salía de su oficina creyendo que todo se iba a arreglar.
-**Remi:** ¿Y se arreglaba?
-**Nora:** A veces solo decía «pronto». Lo decía muy bien.
-**Cross:** ¿Quién iba a reemplazarlo?
-**Nora:** Iba a anunciarlo hoy, en la ceremonia.
-**Nora:** Todos imaginábamos a quién. El país entero lo habría aplaudido.
-**Cross:** ¿Reaper?
-**Nora:** Un héroe, señor Hayes. ¿Quién va a elegir a otra persona, teniendo un héroe?
+🔹 *(Nora se va.)*
+**Remi:** Obtuvimos pocas pruebas, Cross.
+**Cross:** Tendremos que ver qué consiguió Raskolnikov.
+**Cross:** Y por fin enfrentarnos a él.
+**Remi:** ...
+**Cross:** (Un avión... 5 pasajeros. Uno de ellos muerto. Todos con coartadas.)
+**Cross:** (Tendré que esperar a mañana... para ver qué dicen y protestar.)
+**Cross:** (Señor Magnum. ¿Dónde estará usted?)
 
-### Examinar la bodega
-**La silueta**
-**Cross:** Cayó aquí, al fondo.
-**Remi:** Hay un fósforo quemado al lado.
-**Cross:** Uno solo. A medio consumir.
+## 23 de mayo · Tribunales de Justicia · Sala de acusados n.º 2
 
-**El estuche abierto**
-**Remi:** ¡El rifle de la leyenda! Bueno... el hueco del rifle de la leyenda.
-**Nora:** Iba camino al museo. Con su última bala, como recuerdo.
-**Cross:** ¿Quién sabía que estaba aquí?
-**Nora:** Todos. Lo cargamos entre todos.
-
-**La luz del techo**
-**Cross:** Una sola bombilla. Sin ella, aquí no se ve ni la propia mano.
-**Remi:** *(La apaga.)*
-**Cross:** ¡Remi!
-**Remi:** Comprobado.
-
-**Las cajas**
-**Remi:** «Fanfarrias. Confeti. Banderines». Era para la ceremonia.
-**Cross:** (Nadie se ha atrevido a moverlas.)
-
-### Bluff y el fósforo
-*(Después de examinar la silueta y el estuche. Entra Bluff con un cigarrillo en los labios.)*
-
-**Bluff:** Ah, el fósforo. El viejo se escondía aquí para fumar en pipa. Lo sabía todo el avión.
-**Bluff:** Hablando de eso...
-
-*(Enciende un fósforo. Nora lo apaga con dos dedos, sin prisa.)*
-
-**Bluff:** ¡Oiga!
-**Nora:** De noche, no. Y en una bodega, tampoco.
-**Bluff:** Es una lucecita, comandante.
-**Nora:** Un general encendió un puro una noche, inspector.
-**Nora:** Y perdió una guerra.
-**Bluff:** ...
-**Bluff:** *(Guarda el cigarrillo.)* Llevo meses queriendo dejarlo.
-**Remi:** *(En voz baja, escribiendo.)* «...y perdió... una guerra». ¡Todo lo que dice es una viñeta!
-
-### Tema: El hallazgo
-*(Aparece después de la escena del fósforo.)*
-**Cross:** ¿Quién lo encontró?
-**Nora:** Los tres. Pregunté por Abel, y nadie sabía dónde estaba.
-**Nora:** Bertha salía del baño. Hertz venía de la cocina. Abrimos esa puerta y...
-**Nora:** Weasley estaba de pie junto a él, con el rifle en las manos.
-**Nora:** Le estaba hablando.
-**Cross:** ¿Qué le decía?
-**Nora:** Le decía: «Gracias por todo, señor».
-**Cross:** ...
-**Bluff:** Por si te sirve, chico: el capitán hizo una foto. Lo manda el reglamento. Quédate una copia.
-
-**[Foto del hallazgo]** — *La tomó el capitán. Reaper, de pie junto al cuerpo, sostiene el rifle por el cañón, con la culata hacia arriba.*
-
-**Cross:** Gracias, comandante. Por dejarnos entrar.
-**Nora:** Haga bien su trabajo, señor Hayes.
-**Nora:** Alguien tiene que decir la verdad sobre ese muchacho.
-
-*(Nora se va. Queda Remi.)*
-
-**Remi:** Son todos tan buenos con él...
-**Cross:** Sí.
-**Cross:** (Hertz lo quiere. Bertha está orgullosa de él. La comandante lo cree inocente.)
-**Cross:** (Y entre los tres acaban de condenarlo.)
-**Cross:** (Solo la Muerte Blanca pudo hacer ese disparo.)
-**Cross:** (Y mi cliente es la Muerte Blanca.)
-**Cross:** (Señor Reaper... ¿qué es lo que no me puede decir?)
-
----
-
-# 23 DE MAYO · PRIMER JUICIO
-
-## Sala de acusados n.º 2
-
-**Cross:** ¿El señor Magnum no ha llegado?
-**Remi:** Le dejé un dibujo en la puerta. Sales tú, llorando, y una flecha que dice «TRIBUNAL».
-**Cross:** Yo no lloro.
-**Remi:** Es para que se note la urgencia.
-**Reaper:** Buenos días, señor. *(Se inclina ante Remi.)*
-**Remi:** Yo soy Remi.
-**Reaper:** ¡B-buenos días, señor! *(Se inclina ante Cross.)*
-**Cross:** Señor Reaper, última oportunidad. ¿Cuál es esa razón?
-**Reaper:** ...
-**Cross:** Hertz oyó lo que le dijo el comandante. «Mañana se acaba todo para usted».
-**Reaper:** ¡...!
-**Cross:** Si lo iban a echar, tengo que saberlo antes que el fiscal.
-**Reaper:** No sé qué quiso decir, señor. De verdad.
-**Reaper:** Estuve toda la noche queriendo preguntárselo.
-**Cross:** (Por eso le habló dos minutos.)
-**Reaper:** Señor Hayes, si me condenan... ¿alguien puede contestar las cartas?
-**Cross:** No lo van a condenar.
-**Cross:** (Dilo otra vez, Cross. A ver si te lo crees.)
-
----
-
-## Tribunal
-
-*(Mazo.)*
-
-**Juez:** Se abre la sesión contra Weasley Reaper, acusado de asesinato.
-**Juez:** ¡Señor Hayes! ¡Qué alegría! ¿Viene a presenciar el juicio?
-**Cross:** Vengo a hacerlo, su señoría.
-**Juez:** ¡Ah! Mejor todavía. ¿La acusación está lista?
-
+**Cross:** Hoy toca la número 2.
+**Cross:** (Wow, los nervios desaparecieron por completo.)
+**Cross:** Ojalá el señor Magnum haya leído la nota que le dejé en el escritorio.
+**Cross:** Supongo que hoy entraré solo.
+**Remi:** Ya llegué, Hayes.
+**Cross:** ¡¿T-tú otra vez?!
+**Remi:** Es que... el periódico me pidió más viñetas para la segunda edición.
+**Remi:** Y ya te he acompañado en este caso.
+**Remi:** ¡Hoy tienes que ganar!
+**Cross:** Tengo que desestimar a la acusación.
+**Remi:** Agh, te tocará contra ese inspector.
+**Cross:** (Bluff...)
+**Cross:** Aunque yo creo que ese no será el problema de este caso.
+**Cross:** Hoy conoceremos a Raskolnikov.
+**Cross:** Estoy... ansioso. La verdad.
+**Remi:** ¿El señor Magnum vendrá?
+**Cross:** No lo sé, no lo he visto desde ayer.
+**Remi:** ¡Revisa el expediente!
+**Cross:** Gracias. Mantén la postura durante el juicio. Por favor.
+**Juez:** Se abre la sesión en contra del acusado Weasley Reaper por asesinato.
+**Juez:** ¡Señor Hayes! Un gusto verlo de nuevo.
+**Juez:** ¿La defensa está lista?
+**Cross:** Sí, su señoría.
+**Juez:** Bien, bien. ¿La acusación está lista?
 *(La fiscalía, vacía.)*
+**Juez:** EJEM. ¿La acusación está lista?
+**Remi:** Parece que no ha llegado nadie.
+**Juez:** ¡No puede haber un caso sin fiscal!
+**Juez:** Policía, llamen de inmediato al señor Blunder.
+**Juez:** ¿Estará disponible?
+**¿??:** ¡PROTESTO!
+**¿??:** Usía. La acusación está lista para dar en el blanco.
+**Juez:** ¡¿Quién es usted?!
+**¿??:** Le devuelvo la pregunta, usía.
+**¿??:** ¿Usted quién es?
+**¿??:** ¿Quiénes somos nosotros para juzgar?
+**¿??:** Solo somos piezas de un ajedrez.
+**¿??:** Y hoy me toca enfrentarme a un peón.
+**Cross:** ¿Un peón?
+**Cross:** No soy un peón.
+**¿??:** Vine a enfrentarme al rey arruinado.
+**¿??:** Y me encuentro con su subordinado. Ja.
+**Juez:** ¡S-señor! ¡Estamos en un tribunal!
+**Juez:** Actúe como corresponde.
+**¿??:** Recibido. Usía.
+**Raskolnikov:** Soy el fiscal Avtomat Raskolnikov.
+**Raskolnikov:** El gusto es suyo.
+**Juez:** Oh. Ya veo. Usted es el prodigio.
+**Juez:** ¿Hace cuánto tiempo que no ejerce?
+**Raskolnikov:** Mmpf... No lo recuerdo. Usía.
+**Raskolnikov:** Pero mis dotes de fiscal siguen intactas.
+**Raskolnikov:** Pregunte en Ruxia.
+**Raskolnikov:** Ejercí ahí desde que me retiré de La Capital.
+**Cross:** Así que tú eres Raskolnikov.
+**Raskolnikov:** Presente.
+**Raskolnikov:** Espero que seas un rival digno.
+**Raskolnikov:** Esto será fácil, su señoría.
+**Raskolnikov:** Tomaré la palabra y diré mi alegato inicial.
+**Raskolnikov:** Silencio.
+**Raskolnikov:** Cinco soldados de élite volvían a su país.
+**Raskolnikov:** El escuadrón diplomático.
+**Raskolnikov:** Ustedes ya conocerán al acusado. Weasley Reaper.
+**Raskolnikov:** A quien ya he sentado en el estrado.
+**Reaper:** Aquí estoy, su señoría.
+🔹 *(Está saludando a la bandera.)*
 
-**Juez:** ... ¿La acusación?
-**Remi:** Cross. Hay alguien sentado en la silla del señor Magnum.
-**Cross:** ¿Qué?
-
-*(A su espalda, una voz tranquila.)*
-
-**¿??:** Esta silla está fría.
-**¿??:** Las sillas de los que prometen venir siempre están frías.
-**Cross:** ¡¿Q-quién...?!
-
-*(Raskolnikov se levanta y cruza la sala, sin prisa, hasta la fiscalía.)*
-
-**Raskolnikov:** Avtomat Raskolnikov. La acusación llegó primero. Nadie miró.
-**Juez:** ¡Señor Raskolnikov! ¿Y por qué estaba en el lado de la defensa?
-**Raskolnikov:** Quería saber qué se ve desde ahí.
-**Raskolnikov:** Se ve muy poco.
-**Cross:** (No sé si me está insultando a mí o a la silla.)
-**Raskolnikov:** Su discípulo, supongo.
-**Cross:** Soy Cross Hayes. El señor Magnum está...
-**Raskolnikov:** No.
-**Raskolnikov:** No me digas dónde está. Nunca es verdad.
-**Cross:** ...
-**Juez:** ¡Bien! Ahora que todos somos amigos, su alegato inicial.
-**Raskolnikov:** Usía, seré breve. Los culpables ya son bastante largos.
-**Raskolnikov:** Hace seis años, en Paso Invierno, cuarenta hombres esperábamos la muerte en una zanja.
-**Raskolnikov:** Entonces alguien disparó una vez. Una sola. Y volvimos a casa.
-**Raskolnikov:** Nunca le vi la cara. Solo supe su nombre por los diarios.
-**Juez:** ¡La Muerte Blanca!
-**Raskolnikov:** Le debo la vida al hombre que voy a acusar.
-**Remi:** *(En voz baja.)* Ay, no. Es buenísimo.
-**Juez:** ¡P-pero eso es terrible! ¿No prefiere que lo lleve otro fiscal?
-**Raskolnikov:** Si solo castigáramos a quienes no nos dieron nada, usía, no sería justicia. Sería comodidad.
-**Raskolnikov:** Una bala. Doce metros. Oscuridad y tormenta. El corazón.
-**Raskolnikov:** Existe una sola persona capaz de eso, y la encontraron con el rifle en las manos.
-**Raskolnikov:** Esa misma tarde supo que lo expulsaban. «Mañana se acaba todo para usted, muchacho».
-**Cross:** (¡Ya lo sabe!)
-**Raskolnikov:** Llamo al inspector Bluff.
-
----
-
-## Testimonio 1 · Bluff · «La escena del crimen»
-
-**Juez:** ¿Nombre y profesión?
-**Bluff:** Frank Bluff. Inspector, romántico y víctima de las circunstancias.
-**Raskolnikov:** Inspector, con eso basta.
-
-1. El viejo murió de un solo tiro, al fondo de la bodega. Fue durante el apagón.
-2. El disparo salió desde la puerta. Doce metros, y ni una luz encendida.
-3. Cuando los demás entraron, el acusado estaba junto al cuerpo con el rifle.
-4. ¡Lo sostenía como un maestro! Listo para volver a disparar, chico.
-
-**Presionar 1**
-**Cross:** ¿Cómo sabe que fue durante el apagón?
-**Bluff:** Con la luz encendida, nadie oyó nada. A oscuras, todos oyeron un trueno de los gordos.
-**Bluff:** Pues ese trueno, chico, tenía muy buena puntería.
-**Juez:** ¡Un trueno asesino!
-**Bluff:** Era el rifle, su señoría.
-**Juez:** ... Ah. Mucho mejor.
-
-**Presionar 2**
-**Cross:** ¿Por qué desde la puerta?
-**Bluff:** El casquillo estaba ahí. Y la bala cruzó la bodega entera antes de llegar.
-**Cross:** ¿No pudo disparar de cerca?
-**Raskolnikov:** De cerca, la pólvora deja su firma en la ropa. Aquí no firmó nadie.
-**Cross:** (Desde la puerta, entonces. Doce metros. Eso no se mueve.)
-
-**Presionar 3**
-**Cross:** ¿Intentó huir?
-**Bluff:** No. Ni se movió.
-**Cross:** ¿No le parece extraño? Dispara desde la puerta, cruza la bodega y espera a que lo encuentren.
-**Raskolnikov:** Algunos hombres disparan y después van a mirar lo que han hecho.
-**Raskolnikov:** Es lo único decente que les queda.
-**Cross:** (¿Cómo se protesta contra eso?)
-
-**Presionar 4**
-**Cross:** ¿«Como un maestro»?
-**Bluff:** ¡El mejor tirador del mundo con su rifle! ¡Imagínate la estampa!
-**Cross:** ¿Se la imagina usted, o la vio?
-**Bluff:** ... Hay una foto, chico. Seguro que se ve de maravilla.
-**Cross:** (No la ha mirado.)
-
-**Pista de Remi**
-**Remi:** Yo he dibujado a mil francotiradores. Ninguno se parecía a ese.
-
-**✔ Presentar la foto del hallazgo en la 4**
-
+🔹 **Remi:** ¿El juez no es el de al lado?
+**Cross:** Q-qué rápido.
+**Cross:** Ni siquiera el juez le dio la autorización.
+**Raskolnikov:** La víctima es el comandante Abel Stone.
+🔹 **Raskolnikov:** Murió de un disparo en el cuello entre las 02:30 y 03:30 de la madrugada. En el acto.
+🔹 **[Entra al expediente: Autopsia]** *Una bala en el cuello. Murió en el acto.*
+**Juez:** M-murió en el aire.
+**Raskolnikov:** Afirmativo.
+🔹 **Raskolnikov:** El avión quedó cuatro minutos a oscuras. En esos cuatro minutos lo mataron.
+🔹 **[Entra al expediente: Plano de la bodega]** *Disparo desde la puerta. Cuerpo al fondo. Doce metros.*
+**Raskolnikov:** Durante el vuelo, sus compañeros observaron cómo el acusado Reaper bajó hacia la bodega.
+**Raskolnikov:** Después.
+**Raskolnikov:** Lo encontraron con las manos en el blanco.
+**Raskolnikov:** ¡Asesinándolo!
+🔹 **[Entra al expediente: Foto del hallazgo]** *La tomó el capitán: Reaper, junto al cuerpo, con un rifle en las manos.*
 **Cross:** ¡PROTESTO!
-**Cross:** Inspector, ¿ha visto usted esta foto?
-**Bluff:** Por supuesto. Por encima.
-**Cross:** Mírela por debajo. ¿Dónde tiene las manos mi cliente?
-**Bluff:** En el rifle. En el... ¿cañón?
-**Cross:** ¡En el cañón! ¡Con la culata hacia arriba!
-**Juez:** ¿Y eso cómo se llama? ¿Es una técnica?
-**Cross:** Se llama tenerlo al revés, su señoría.
-**Bluff:** ¡¿Al revéeees?!
-**Remi:** ¡Yo agarro así la escoba!
-**Raskolnikov:** Curioso. Continúa, peón. ¿Por qué lo sostenía así?
+**Cross:** Su señoría. El fiscal está acosando a mi cliente.
+**Juez:** Ha lugar.
+**Juez:** Señor... ¿Avtomat? E-eh... Quiero decir, Raskolnikov.
+**Raskolnikov:** Ja... esa pose.
+**Raskolnikov:** ¿También te enseñó eso?
+**Cross:** ¿...?
+**Raskolnikov:** Te doy un consejo.
+**Raskolnikov:** No le sigas tanto.
+**Raskolnikov:** No necesito testimonios de tu cliente.
+**Raskolnikov:** Y mucho menos que le defiendas.
+**Raskolnikov:** Así que vamos a los hechos.
+🔹 **Raskolnikov:** Pero hay uno que me duele, usía. Y no voy a esconderlo.
+🔹 **Raskolnikov:** Hace seis años, en Paso Invierno, cuarenta hombres esperábamos la muerte en una zanja.
+🔹 **Raskolnikov:** Alguien disparó una vez. Una sola. Y volvimos a casa.
+🔹 **Juez:** ¡La Muerte Blanca!
+🔹 **Raskolnikov:** Le debo la vida al hombre que voy a acusar.
+🔹 **Juez:** ¿N-no prefiere que lo lleve otro fiscal?
+🔹 **Raskolnikov:** Si solo castigáramos a quienes no nos dieron nada, usía, no sería justicia. Sería comodidad.
+**Cross:** (... E-está dominando el juicio como quiere.)
+**Remi:** E-es... ¡INCREÍBLE!
+**Remi:** Lo estaré dibujando.
+**Cross:** E-eres MI asistente, debes apoyarme a mí.
+**Raskolnikov:** Llamo al estrado al inspector Bluff.
+**Raskolnikov:** ...
+**Raskolnikov:** Dinos qué resultado tiene su investigación.
+**Bluff:** Mi nombre es...
+**Raskolnikov:** ¡UN MOMENTO!
+**Raskolnikov:** ¿Nombres?
+**Raskolnikov:** Aquí no existen nombres. Solo profesiones, testimonios y veredictos.
+**Raskolnikov:** ¿Qué hay en un nombre?
+**Bluff:** ...
+**Bluff:** Su señoría, ¿desea usted conocer quién soy?
+**Juez:** E-eh... Sí, señor.
+**Bluff:** Ja. Soy el inspector Bluff.
+**Bluff:** Fui asignado a este caso por el mismo señor que está aquí.
+**Bluff:** Ahora diré lo que descubrimos de nuestra investigación.
 
-*¿Por qué Reaper sostenía el rifle al revés?*
-- Iba a usarlo como garrote
-  - **Raskolnikov:** Con un muerto delante. Y te preguntas por qué se le acabaron los abogados.
-- Lo estaba limpiando
-  - **Juez:** ¿En ese momento? Yo no limpio ni en días tranquilos.
-- **Acababa de recogerlo del suelo** ✔
+## Testimonio · Bluff · «La investigación»
 
-**Cross:** Porque no lo trajo él. ¡Ya estaba tirado en el suelo cuando entró!
-**Cross:** Tropezó con algo y lo recogió. Como quien recoge un paraguas.
-**Juez:** ¡Oh! ¡Entonces quizás disparó otra persona!
-**Bluff:** ¡O-oiga, espere, señoría!
+1. Apenas aterrizó el avión A82, mi equipo de investigación procedió.
+2. Encontramos el cuerpo de Abel Stone en la bodega.
+🔹 3. También inspeccionamos el mismo lugar, donde encontramos el arma del crimen: un rifle.
+4. Pese a registrar el resto del avión, no encontramos ningún otro objeto que pudiera estar relacionado con el asesinato.
 
-*(Público. Mazo.)*
-
-**Cross:** (¡Funciona! ¡Está funcionando!)
-**Raskolnikov:** Está bien.
-**Cross:** ¿«Está bien»?
-**Raskolnikov:** Te regalo la foto. Te regalo el rifle, el suelo y el paraguas.
-**Raskolnikov:** Pon ese rifle en las manos de quien quieras. Del piloto. Del inspector. Tuyas.
-**Raskolnikov:** Y ahora apaga la luz, sacude el avión y dale al corazón a doce metros.
-**Cross:** ...
-**Raskolnikov:** Siete tiradores lo intentaron. ¿Quién queda, peón?
-**Cross:** (La Muerte Blanca. Siempre volvemos a la Muerte Blanca.)
-**Raskolnikov:** No discutas las manos. Discute los ojos.
-**Raskolnikov:** Y esos ojos solo los tiene él.
-**Juez:** Hmm. Es cierto. Por más vueltas que le demos, el disparo sigue siendo el disparo.
-**Cross:** (Me ha dejado ganar... para que se note que no sirve de nada.)
-
----
-
-## Testimonio 2 · Hertz · «El código secreto»
-
-**Raskolnikov:** El acusado además lo tenía planeado. Llamo a Gean Hertz.
-**Hertz:** ¡Hola! ¿Puedo aplaudir una vez?
-**Juez:** ¿Aplaudir?
-**Hertz:** *(¡Clap!)* ... Oooh. Dos segundos de eco. ¿Es roble?
-**Juez:** ¡Sí! ¡Lo elegí yo! ¡Nadie me había dicho nada!
-**Raskolnikov:** Testigo. El código.
-**Hertz:** ¿Tengo que contarlo? Es que Weasley es mi amigo.
-**Raskolnikov:** Por eso te creerán.
-
-1. Cuando algo grave va a pasar, Weasley murmura en clave. Siempre lo mismo.
-2. «E. F, P. T, O, Z». ¡Seis años, y nunca se ha equivocado en una letra!
-3. Esa noche lo dijo en cuanto se cortó la luz. ¡Y otra vez cuando volvió la luz!
-4. No existe en ningún libro. Es un código que solo conoce él.
+**Juez:** Vaya, el arma del crimen.
+**Raskolnikov:** Pido, por favor, que se integre al expediente, su señoría.
+**Raskolnikov:** Lo dejé para el final.
+**Raskolnikov:** El arma del crimen... tiene huellas del acusado.
+🔹 **Raskolnikov:** Es su propio rifle. El de Paso Invierno.
+🔹 **[Entra al expediente: Rifle de la Muerte Blanca]**
+**Raskolnikov:** Ja.
+**Cross:** (S-señor Reaper... no mencionó eso tampoco.)
+**Juez:** Su interrogatorio, señor Hayes.
 
 **Presionar 1**
-**Cross:** ¿«Algo grave»? ¿Por ejemplo?
-**Hertz:** Una batalla. Un desfile. Una vez, un pastel de cumpleaños.
-**Cross:** ¿Un pastel es algo grave?
-**Hertz:** Tenía que cortarlo él, delante de todos.
-**Hertz:** Cortó el mantel.
-**Cross:** (Murmura cuando está nervioso. No cuando planea algo.)
+**Cross:** ¿De inmediato?
+**Bluff:** El equipo de la policía está mejorando, chico.
+**Bluff:** Además, fue llamado por el mismo Raskolnikov.
+**Cross:** Qué eficiencia. ¿Pero y al culpable?
+**Raskolnikov:** ¡UN MOMENTO!
+**Raskolnikov:** El culpable es tu cliente.
+**Raskolnikov:** Sigo contando cuántas veces has decepcionado a tu mentor.
+**Cross:** (D-diablos. Siento que me va a contradecir todo lo que le digo.)
 
 **Presionar 2**
-**Cross:** ¿Siempre en el mismo orden?
-**Hertz:** ¡Siempre! Una letra. Pausa. Dos letras. Pausa. Tres letras. ¡Es precioso! ¡Va creciendo!
-**Juez:** Una, dos, tres... ¡Como una escalera!
-**Hertz:** ¡ESO! ¡Como una escalera! Escribí «escalera» y tampoco era.
-**Cross:** (Una arriba. Dos debajo. Tres más abajo. ¿Dónde he visto yo esa forma?)
+**Cross:** ¿Cómo estaba el cuerpo?
+**Bluff:** Serían trescientas rupias por la información.
+**Juez:** S-señor Bluff, está usted en un tribunal.
+**Bluff:** Fue una jugarreta, su señoría.
+**Bluff:** Estaba mirando hacia la puerta. En el suelo.
+**Bluff:** Ahí fue donde le dispararon.
+**Bluff:** Tenía su boina, su chaqueta. Toda su indumentaria.
 
 **Presionar 3**
-**Cross:** ¿Lo oyó a su lado?
-**Hertz:** No, yo estaba en la cocina. Pero con mis oídos... Oí su voz en su asiento.
-**Cross:** ¡Entonces no estaba en la puerta de la bodega!
-**Raskolnikov:** Lo oyó al comienzo del apagón. Cuatro minutos a oscuras dan para levantarse.
-**Hertz:** S-sí. Después del trueno ya solo me oía el corazón.
-**Cross:** (Casi.)
+**Cross:** ¿Revisaron cuántas balas disparó?
+**Bluff:** Así es. Solo una, y coincide con la herida del crimen.
+**Bluff:** Además de las huellas de Reaper.
+🔹 **Cross:** ¿Y qué hacía un rifle en un avión?
+🔹 **Bluff:** Viajaba en una de las cajas, rumbo al museo. Con su última bala, de recuerdo.
+🔹 **Cross:** (La caja doblada y fuera de lugar...)
+**Bluff:** Chico, no alargues más esto. Te lo comenté en el aeropuerto.
+**Raskolnikov:** ...
 
 **Presionar 4**
-**Cross:** ¿Está seguro de que nadie más lo conoce?
-**Hertz:** Doscientas catorce claves, señor Hayes. Y mi abuela, que hacía crucigramas.
-**Raskolnikov:** Una clave es una puerta cerrada. Nadie cierra una puerta si detrás no hay nada.
-**Cross:** (Ahí detrás está lo que Reaper no quiere contarme.)
+**Cross:** ¿Revisaron absolutamente todo?
+**Bluff:** Así es, hasta el compartimiento de combustible del avión.
+**Bluff:** Casi se quedan sin combustible en el aire. Ja.
+**Bluff:** Y a todos los pasajeros también los revisamos.
+**Raskolnikov:** Ja... ja... Te estás quedando sin tiempo, peón.
+
+**✔ Presentar: Diario de campaña**
+**Cross:** Señor Bluff. Creo que no revisaron todo el avión.
+**Bluff:** C-cómo que no.
+**Bluff:** Recuerdo todos los asientos. Reaper iba en el D3... Hertz, en el D4.
+**Cross:** Durante mi investigación, encontramos en el compartimiento...
+**Cross:** Este diario.
+**Cross:** El diario pertenece al señor Abel Stone.
+**Cross:** Este es un diario cuyas páginas fueron arrancadas.
+**Cross:** Se alcanza a leer «La despedida del comandante».
+**Cross:** ¿Por qué no lo encontraron?
+**Raskolnikov:** ¡UN MOMENTO!
+**Raskolnikov:** ¿Pertenece al señor Abel Stone?
+**Raskolnikov:** ¿Dónde dice eso, subordinado?
+**Cross:** E-eh...
+**Raskolnikov:** Permíteme completar tu deducción.
+**Raskolnikov:** Encontraste un diario que dice «La despedida del comandante».
+**Raskolnikov:** ¿Sabes de quién es ese diario?
+**Raskolnikov:** El autor se encuentra en esta misma sala.
+**Cross:** ¿Q-qué?
+**Raskolnikov:** Ese diario es de tu propio cliente. Weasley Reaper.
+**Cross:** ¡Q-qué!
+**Cross:** (Otra cosa que no me dijo Reaper... Esto me está costando credibilidad.)
+**Raskolnikov:** De hecho, yo lo dejé ahí.
+**Cross:** ¿Manipulaste una escena del crimen?
+**Cross:** ¿Para qué?
+**Raskolnikov:** Para ver si han perdido el tiempo contigo.
+**Raskolnikov:** Yo lo estoy perdiendo, la verdad.
+**Raskolnikov:** Imagínate, muchas horas de viaje. ¿Para qué?
+**Bluff:** Salió tal como lo planeabas, Raskolnikov.
+**Juez:** Increíble, señor Avtomat.
+**Juez:** Pero... manipuló una escena del crimen.
+**Raskolnikov:** Usía, soy el fiscal del caso. Y tengo todo anotado.
+**Raskolnikov:** ¿No mencionó mi inspector que revisaron todo?
+**Raskolnikov:** Nada fue adulterado.
+**Raskolnikov:** Entonces, Usía. ¿Por qué el acusado escribiría «La despedida del comandante»?
+**Juez:** ¡Tiene razón! ¡Estaba preparando el crimen, y escribiéndolo!
+**Bluff:** Te lo dije, chico. Revisamos absolutamente todo.
+**Cross:** (D-diablos.)
+**Remi:** Cross...
+**Cross:** ¿Qué?
+**Remi:** ¿Estamos seguros de que nosotros somos la defensa?
+**Cross:** E-estoy en aprietos.
+**Remi:** Tranquilo, Hayes. Vamos recién en la investigación.
+**Remi:** Estos dos están confabulados. Eres tú contra el mundo.
+**Remi:** No te muevas, que estoy dibujando justo este panel.
+**Cross:** ... (Así que este es Raskolnikov.)
+**Cross:** (¿Por qué menciona tanto a la figura de un rey?)
+**Cross:** (¿Conocerá... al señor Magnum?)
+**Juez:** Señor Raskolnikov.
+**Raskolnikov:** Diga, Usía.
+**Juez:** Me gustaría saber más acerca de su truco con el diario.
+**Juez:** Por favor, pídale al señor Bluff que amplíe su testimonio.
+**Cross:** (¿No es usted el juez, su señoría?...)
+**Raskolnikov:** Continúa.
+
+## Testimonio · Bluff · «El diario de campaña»
+
+1. Una vez que detuvimos al acusado, procedimos a registrar sus pertenencias personales.
+2. Entre ellas encontramos un antiguo diario que contenía información sobre la guerra contra Ruxia.
+3. Encontramos el diario en el compartimiento superior correspondiente al asiento D3, ocupado por el acusado. *(reemplaza a la anterior)*
+4. Comparamos la letra y confirmamos que el diario pertenecía al señor Reaper.
+5. Aunque, curiosamente, al diario le faltaban unas cuantas páginas. Alguien las había arrancado.
+6. ¡Por supuesto, el acusado era el único que había tenido acceso al diario durante el vuelo!
+
+**Presionar 1**
+**Cross:** ¿Qué entiende exactamente por pertenencias personales?
+**Bluff:** Bueno, revisamos sus bolsillos, su equipaje y hasta el compartimiento correspondiente a su asiento.
+**Cross:** ¿Y dónde encontraron exactamente el diario?
+**Bluff:** ¡En el compartimiento que estaba justo encima de su asiento, chico!
+**Cross:** ¿El D3?
+**Bluff:** ¡Vaya! ¡Veo que estás prestando atención!
+**Cross:** (Lo mencionó hace menos de cinco minutos...)
+
+**Presionar 3**
+**Cross:** ¿Cada pasajero disponía de un compartimiento individual?
+**Bluff:** ¿Individual? ¡Ja!
+**Bluff:** ¿Cuándo fue la última vez que viajaste en avión, chico?
+**Cross:** ...
+**Bluff:** Había un compartimiento por cada par de asientos.
+**Remi:** ¿Nunca has viajado en avión, Hayes?
+**Cross:** (¡Eso no viene al caso!)
+
+**Presionar 4**
+**Cross:** ¿Toda la letra del diario correspondía a la de mi cliente?
+**Bluff:** La gran mayoría.
+**Cross:** ¿La gran mayoría?
+**Cross:** ¿Eso no pone en duda su autoría?
+**Raskolnikov:** ¡UN MOMENTO!
+**Raskolnikov:** Por supuesto que no.
+**Raskolnikov:** Aunque reconozco que me habría gustado analizar también la letra de las páginas que faltan.
+**Raskolnikov:** Lamentablemente, alguien se tomó la molestia de arrancarlas.
+**Raskolnikov:** Quien algo esconde, algo teme.
+**Raskolnikov:** Apréndete el sermón, peón.
+**Cross:** (Qué falta de respeto...)
+
+**Presionar 5**
+**Cross:** Inspector, me llama la atención algo que acaba de decir.
+**Bluff:** ¿Ah, sí?
+**Cross:** «Alguien las había arrancado».
+**Cross:** ¿Por qué «alguien»?
+**Cross:** ¿Acaso tiene dudas de que haya sido el señor Reaper?
+**Bluff:** E-eh... Esto...
+**Cross:** ¿Inspector?
+**Raskolnikov:** ¡UN MOMENTO!
+**Raskolnikov:** No es necesario que responda, inspector.
+**Raskolnikov:** Ya hemos dejado suficientemente clara la autoría del diario.
+**Cross:** ¡Pero yo estaba preguntando por...!
+**Raskolnikov:** Continúa.
+**Cross:** (Agh... Me apagó la llama justo cuando empezaba a arder.)
+
+**Presionar 6**
+**Cross:** ¿Cómo puede estar tan seguro de que nadie más tuvo acceso al diario?
+**Bluff:** Vamos, chico. ¡Lo encontramos entre sus pertenencias y hasta comprobamos que era su letra!
+**Bluff:** ¿Qué más necesitas?
+**Cross:** ...
+**Bluff:** ¿Qué ocurre, muchacho?
+**Cross:** (Un momento...)
+**Cross:** (Hay algo que no me cuadra en todo esto.)
+**Cross:** (¿Qué está confundiendo el inspector?)
+
+*Elegir:*
+- La fecha de la muerte con la fecha del vuelo
+- El contenido del diario con el móvil del asesinato
+- La autoría del diario con su posesión ✔
+**Cross:** (¡Eso es!)
+
+**Cross:** (De hecho, tengo algo aquí mismo que podría servir de ejemplo.)
+
+**✔ Presentar: Solicitud de defensa**
+**Cross:** Inspector, ¿podría decirme quién escribió este documento?
+**Bluff:** ¡El acusado, naturalmente!
+**Cross:** ¿Y quién lo tiene en su poder?
+**Bluff:** Pues...
+**Bluff:** Tú.
+**Cross:** ¡Exactamente!
+**Cross:** Siguiendo su lógica, inspector, ¡este documento debería estar en el bolsillo del señor Reaper!
+**Bluff:** ¡P-pero eso es porque él te lo entregó!
+**Cross:** ¿Y qué le hace pensar que no pudo hacer lo mismo con el diario?
+**Bluff:** ¡...!
+**Raskolnikov:** Ja.
+**Raskolnikov:** Una bonita demostración de algo que cualquier niño podría comprender.
+**Cross:** (Agh...)
+**Raskolnikov:** Ahora dime, subordinado...
+**Raskolnikov:** ¿Tienes algún motivo para creer que otra persona pudo tener acceso a ese diario durante el vuelo?
+**Cross:** (El diario estaba en el compartimiento superior del asiento D3...)
+**Cross:** (Espera... El inspector mencionó algo durante su primer testimonio.)
+**Cross:** (¡Claro!)
+**Cross:** (¿Quién más tenía acceso al compartimiento del acusado desde su propio asiento?)
+
+*Elegir:*
+- Gean Hertz ✔
+**Cross:** ¡TOMA YA!
+**Cross:** Su señoría, si recuerda el primer testimonio del inspector Bluff, mencionó algo de suma importancia.
+- Avtomat Raskolnikov
+- La Gran Bertha
+
+**Bluff:** ¿Cuál de todas las cosas? ¡Ja!
+**Cross:** El señor Reaper ocupaba el asiento D3.
+**Cross:** Y, si mal no recuerdo, el asiento D4 estaba ocupado por...
+**Bluff:** El señor Hertz.
+**Bluff:** ...
+**Bluff:** ¡A-ah!
+**Cross:** ¡Exactamente!
+**Cross:** ¡Ambos compartían el mismo compartimiento de equipaje!
+**Cross:** ¡Hubo otra persona que pudo tener acceso al diario durante el vuelo!
+**Cross:** ¡El radiooperador, Gean Hertz!
+**Raskolnikov:** Mmpf...
+**Raskolnikov:** T-tiene sentido.
+**Cross:** (¡Lo hice retroceder!)
+**Remi:** ¡Vamos, Cross! ¡No te rindas!
+**Cross:** Soy consciente de que esto no demuestra la inocencia de mi cliente.
+**Cross:** Pero esas páginas fueron arrancadas por alguna razón.
+**Cross:** Y usted mismo lo dijo hace unos minutos, señor Raskolnikov.
+**Raskolnikov:** ¿Hm?
+**Cross:** «Quien algo esconde, algo teme».
+**Cross:** Pues bien...
+**Cross:** ¡¿Qué le hace pensar que era mi cliente quien tenía algo que esconder?!
+**Juez:** ¡Orden! ¡Orden en la sala!
+
+## Raskolnikov cambia la pregunta
+
+🔹 **Raskolnikov:** Está bien.
+🔹 **Cross:** ¿«Está bien»?
+🔹 **Raskolnikov:** Te regalo el diario. Te regalo las páginas. Pon a Hertz donde quieras.
+🔹 **Raskolnikov:** Pero un diario no mata a nadie. Mira la foto, peón.
+🔹 **Raskolnikov:** El mejor tirador del mundo, con su rifle, listo para volver a disparar.
+🔹 **Cross:** (¿Listo para disparar? Espera... Esa foto la tengo yo.)
+
+**✔ Presentar: Foto del hallazgo**
+
+🔹 **Cross:** Inspector, ¿dónde tiene las manos mi cliente?
+🔹 **Bluff:** En el rifle, chico. En el... ¿cañón?
+🔹 **Cross:** ¡En el cañón! ¡Con la culata hacia arriba!
+🔹 **Juez:** ¿Y eso cómo se llama? ¿Es una técnica?
+🔹 **Cross:** Se llama tenerlo al revés, su señoría.
+🔹 **Remi:** ¡Yo agarro así la escoba!
+
+*¿Por qué lo sostenía así?*
+🔹 - Iba a usarlo como garrote
+  - **Raskolnikov:** Con un muerto delante. Tu maestro al menos sabía mentir.
+🔹 - Lo estaba limpiando
+  - **Juez:** ¿En ese momento? Yo no limpio ni en días tranquilos.
+🔹 - **Acababa de recogerlo del suelo** ✔
+
+🔹 **Cross:** ¡Ya estaba tirado en el suelo cuando él entró!
+🔹 **Cross:** Tropezó con algo y lo recogió. Como quien recoge un paraguas.
+🔹 **Juez:** ¡Oh! ¡Entonces quizás disparó otra persona!
+🔹 **Cross:** (¡Funciona! ¡Está funcionando!)
+🔹 **Raskolnikov:** Bien. Pon ese rifle en las manos de quien quieras. De Hertz. Del inspector. Tuyas.
+🔹 **Raskolnikov:** Y ahora apaga la luz, sacude el avión y acierta en un cuello a doce metros.
+**Cross:** ...
+🔹 **Raskolnikov:** Inspector. ¿Cuántos tiradores de la policía lo intentaron ayer?
+🔹 **Bluff:** Siete. Uno le dio al techo. Otro, al avión de al lado.
+🔹 **Bluff:** Ninguno le dio al muñeco.
+🔹 **Raskolnikov:** ¿Quién queda, peón?
+🔹 **Cross:** (La Muerte Blanca. Todo vuelve a la Muerte Blanca.)
+🔹 **Raskolnikov:** No discutas las manos. Discute los ojos.
+🔹 **Raskolnikov:** Y esos ojos solo los tiene él.
+🔹 **Juez:** Hmm. Por más vueltas que le demos, el disparo sigue siendo el disparo.
+🔹 **Cross:** (Me ha dejado ganar... para que se note que no sirve de nada.)
+🔹 **Raskolnikov:** Querías a Hertz. Te lo doy. Él sabe que tu cliente lo tenía planeado.
+
+## Testimonio · Hertz · «El código secreto»
+
+🔹 **Hertz:** ¡Hola! ¿Puedo aplaudir una vez?
+🔹 **Juez:** ¿Aplaudir?
+🔹 **Hertz:** *(¡Clap!)* ... Oooh. Dos segundos de eco. ¿Es roble?
+🔹 **Juez:** ¡Sí! ¡Lo elegí yo! ¡Nadie me había dicho nada!
+🔹 **Raskolnikov:** Testigo. El código.
+🔹 **Hertz:** ¿Tengo que contarlo? Es que Weasley es mi amigo.
+🔹 **Raskolnikov:** Por eso te creerán.
+
+🔹 1. Cuando algo grave va a pasar, Weasley murmura en clave. Siempre lo mismo.
+🔹 2. «E. F, P. T, O, Z». ¡Seis años, y nunca se ha equivocado en una letra!
+🔹 3. Esa noche lo dijo en cuanto se cortó la luz. ¡Y otra vez cuando volvió la luz!
+🔹 4. No existe en ningún libro. Es un código que solo conoce él.
+
+**Presionar 1**
+🔹 **Cross:** ¿«Algo grave»? ¿Por ejemplo?
+🔹 **Hertz:** Una batalla. Un desfile. Una vez, un pastel de cumpleaños.
+🔹 **Cross:** ¿Un pastel es algo grave?
+🔹 **Hertz:** Tenía que cortarlo él, delante de todos.
+🔹 **Hertz:** Cortó el mantel.
+🔹 **Cross:** (Murmura cuando está nervioso. No cuando planea algo.)
+
+**Presionar 2**
+🔹 **Cross:** ¿Siempre en el mismo orden?
+🔹 **Hertz:** ¡Siempre! Una letra. Pausa. Dos letras. Pausa. Tres letras. ¡Es precioso! ¡Va creciendo!
+🔹 **Juez:** Una, dos, tres... ¡Como una escalera!
+🔹 **Hertz:** ¡ESO! ¡Como una escalera! Escribí «escalera» y tampoco era.
+🔹 **Cross:** (Una arriba. Dos debajo. Tres más abajo. ¿Dónde he visto yo esa forma?)
+
+**Presionar 3**
+🔹 **Cross:** ¿Estaba usted a su lado?
+🔹 **Hertz:** No, en la cocina. Pero con mis oídos... Oí su voz en su asiento.
+🔹 **Cross:** ¿En la cocina? Eso no me lo dijo ayer.
+🔹 **Hertz:** ¡F-fui un momentito! ¡Por un té! ¡Nada más!
+🔹 **Cross:** ¡Entonces no estaba en la puerta de la bodega!
+🔹 **Raskolnikov:** Lo oyó al comienzo del apagón. Cuatro minutos a oscuras dan para levantarse.
+🔹 **Hertz:** S-sí. Después del trueno ya solo me oía el corazón.
+🔹 **Cross:** (Casi.)
+
+**Presionar 4**
+🔹 **Cross:** ¿Está seguro de que nadie más lo conoce?
+🔹 **Hertz:** Doscientas catorce claves, señor Hayes. Y mi abuela, que hacía crucigramas.
+🔹 **Raskolnikov:** Una clave es una puerta cerrada. Nadie cierra una puerta si detrás no hay nada.
+🔹 **Cross:** (Ahí detrás está lo que Reaper no quiere contarme.)
 
 **Pista de Remi**
-**Remi:** Una letra, dos letras, tres letras... Cross, en una historieta eso lo dibujaría hacia abajo.
+🔹 **Remi:** Una letra, dos letras, tres letras... Cross, en una historieta eso lo dibujaría hacia abajo.
 
 **✔ Presentar la ficha de reclutamiento en la 4 (o en la 2)**
 
 **Cross:** ¡PROTESTO!
-**Cross:** Señor Hertz, me temo que va a dormir muy bien esta noche. O muy mal.
-**Hertz:** ¿Lo resolvió? ¡¿LO RESOLVIÓ?!
-**Cross:** No es un código. Está impreso. Cuelga en miles de paredes por todo el país.
-**Cross:** Esta es la ficha de reclutamiento de mi cliente. Lea lo que leyó él ese día.
-**Hertz:** «E»...
-**Hertz:** «F, P»...
-**Hertz:** ...
-**Hertz:** ¡¡ES EL CARTEL DEL OCULISTAAAA!!
-**Juez:** ¡El de la letra gorda arriba! ¡Yo llego hasta la tercera fila!
-**Hertz:** Seis años... Mi abuela... El elefante feliz...
-**Raskolnikov:** *(Ríe, sin alegría.)* El gran secreto era un cartel.
-**Raskolnikov:** Me has quitado el plan, lo reconozco. Pero no el disparo. Leyó el cartel entero.
-**Raskolnikov:** Vista: cien. Gracias por traer la prueba tú mismo.
-**Juez:** ¡Es verdad! ¡Un cien!
-**Cross:** (No. Espera.)
-**Cross:** (Lo repite cuando tiene miedo. Seis años después. Sin fallar una letra.)
-**Cross:** (Uno no recuerda así algo que *vio* una vez...)
-**Raskolnikov:** Te has quedado callado.
-**Cross:** Su señoría. Mi cliente no leyó ese cartel. Se lo aprendió de memoria.
-**Juez:** ¿De memoria? ¿Y para qué haría alguien eso?
+🔹 **Cross:** Señor Hertz, me temo que va a dormir muy bien esta noche. O muy mal.
+🔹 **Hertz:** ¿Lo resolvió? ¡¿LO RESOLVIÓ?!
+🔹 **Cross:** No es un código. Está impreso. Cuelga en miles de paredes por todo el país.
+🔹 **Cross:** Esta es la ficha de reclutamiento de mi cliente. Lea lo que leyó él ese día.
+🔹 **Hertz:** «E»...
+🔹 **Hertz:** «F, P»...
+🔹 **Hertz:** ...
+🔹 **Hertz:** ¡¡ES EL CARTEL DEL OCULISTAAAA!!
+🔹 **Juez:** ¡El de la letra gorda arriba! ¡Yo llego hasta la tercera fila!
+🔹 **Hertz:** Seis años... Mi abuela... El elefante feliz...
+🔹 **Raskolnikov:** *(Ríe, sin alegría.)* El gran secreto era un cartel.
+🔹 **Raskolnikov:** Me has quitado el plan, lo reconozco. Pero no el disparo. Leyó el cartel entero.
+🔹 **Raskolnikov:** Vista: cien. Gracias por traer la prueba tú mismo.
+🔹 **Juez:** ¡Es verdad! ¡Un cien!
+🔹 **Cross:** (No. Espera.)
+🔹 **Cross:** (Lo repite cuando tiene miedo. Seis años después. Sin fallar una letra.)
+🔹 **Cross:** (Uno no recuerda así algo que *vio* una vez...)
+🔹 **Raskolnikov:** Te has quedado callado.
+🔹 **Cross:** Su señoría. Mi cliente no leyó ese cartel. Se lo aprendió de memoria.
+🔹 **Juez:** ¿De memoria? ¿Y para qué haría alguien eso?
 
 *¿Por qué alguien se aprendería de memoria el cartel del oculista?*
-- Porque le gustan las letras
+🔹 - Porque le gustan las letras
   - **Juez:** Yo colecciono botones, pero no se los recito a nadie.
-- Porque era una orden
+🔹 - Porque era una orden
   - **Raskolnikov:** ¿Y quién ordena a un soldado recitar un cartel? Piensa antes de hablar, peón.
-- **Porque no podía leerlo** ✔
+🔹 - **Porque no podía leerlo** ✔
 
-**Cross:** (La ventana que le da igual. La firma en la mesa. El perchero.)
-**Cross:** (Dios mío. El perchero.)
-**Cross:** Porque... no podía leerlo.
-**Juez:** ¿Cómo dice?
-**Cross:** Weasley Reaper no ve, su señoría.
+🔹 **Cross:** (La ventana que le da igual. La letra enorme. La firma en la mesa. El perchero.)
+🔹 **Cross:** (Dios mío. El perchero.)
+🔹 **Cross:** Porque... no podía leerlo.
+🔹 **Juez:** ¿Cómo dice?
+🔹 **Cross:** Weasley Reaper no ve, su señoría.
 
-*(Silencio total.)*
+🔹 *(Silencio total.)*
 
-**Cross:** ¡La Muerte Blanca es miope!
+🔹 **Cross:** ¡La Muerte Blanca es miope!
 
-*(Estallido del público. Mazo, mazo, mazo.)*
+🔹 *(Estallido del público. Mazo, mazo, mazo.)*
 
-**Remi:** ¡¿QUÉEEEE?!
-**Cross:** (Hasta mi ayudante está en mi contra.)
+🔹 **Remi:** ¡¿QUÉEEEE?!
+🔹 **Cross:** (Hasta mi ayudante está en mi contra.)
 **Raskolnikov:** ...
-**Raskolnikov:** Retíralo.
+🔹 **Raskolnikov:** Retíralo.
 **Cross:** ¿Q-qué?
-**Raskolnikov:** Cuarenta hombres volvieron a casa por esos ojos. No los ensucies para ganar una mañana.
-**Raskolnikov:** Retíralo.
-**Cross:** (Por primera vez no parece un fiscal.)
-**Reaper:** ¡NO ES VERDAD!
+🔹 **Raskolnikov:** Cuarenta hombres volvieron a casa por esos ojos. No los ensucies para ganar una mañana.
+🔹 **Raskolnikov:** Retíralo.
+🔹 **Cross:** (Por primera vez no parece un fiscal.)
+🔹 **Reaper:** ¡NO ES VERDAD!
 **Cross:** ¡...!
-**Reaper:** ¡Eso no es verdad, señor! ¡Yo veo! ¡Veo perfectamente!
-**Reaper:** ¡Señor Hayes, dígales que se equivocó! ¡Por favor!
-**Cross:** Señor Reaper...
-**Reaper:** ¡Quiero declarar!
-**Raskolnikov:** Ahí lo tienes. Ni él te acompaña.
-**Raskolnikov:** Que hable, usía. Un hombre tiene derecho a defenderse... incluso de su abogado.
-
----
+🔹 **Reaper:** ¡Eso no es verdad, señor! ¡Yo veo! ¡Veo perfectamente!
+🔹 **Reaper:** ¡Señor Hayes, dígales que se equivocó! ¡Por favor!
+🔹 **Cross:** Señor Reaper...
+🔹 **Reaper:** ¡Quiero declarar!
+🔹 **Raskolnikov:** Ahí lo tienes. Ni él te acompaña.
+🔹 **Raskolnikov:** Que hable, usía. Un hombre tiene derecho a defenderse... incluso de su abogado.
 
 ## Entre testimonios
 
-*(Reaper camina al estrado. Tropieza con el escalón. El público murmura.)*
+🔹 *(Reaper camina al estrado. Tropieza con el escalón. El público murmura.)*
 
-**Remi:** Cross... si dice que ve, y tú dices que no...
-**Cross:** Voy a tener que contrainterrogar a mi propio cliente.
-**Remi:** ¿Eso se puede?
-**Cross:** No lo sé. En el libro no salía.
-**Cross:** (Lo juró. Va a defender esa mentira hasta el final.)
-**Cross:** (Y si la defiende bien... lo condenan.)
+🔹 **Remi:** Cross... si dice que ve, y tú dices que no...
+🔹 **Cross:** Voy a tener que contrainterrogar a mi propio cliente.
+🔹 **Remi:** ¿Eso se puede?
+🔹 **Cross:** No lo sé. En el libro no salía.
+🔹 **Cross:** (Lo juró. Va a defender esa mentira hasta el final.)
+🔹 **Cross:** (Y si la defiende bien... lo condenan.)
 
----
+## Testimonio · Reaper · «Yo soy la Muerte Blanca»
 
-## Testimonio 3 · Reaper · «Yo soy la Muerte Blanca»
-
-1. Soy Weasley Reaper, la Muerte Blanca. ¡Veo una moneda a cien metros, señor!
-2. Cuando volvió la luz, vi al comandante en el pasillo. Me hizo una seña para que entrara.
-3. En la bodega lo vi enseguida. Estaba recostado al fondo.
-4. Le hablé dos minutos. Lo miraba a la cara, pero él no quiso contestarme.
-5. Entonces gritaron, y supe que estaba muerto. Eso es todo, señor.
+🔹 1. Soy Weasley Reaper, la Muerte Blanca. ¡Veo una moneda a cien metros, señor!
+🔹 2. Cuando volvió la luz, vi al comandante en el pasillo. Me hizo una seña para que entrara.
+🔹 3. En la bodega lo vi enseguida. Estaba recostado al fondo.
+🔹 4. Le hablé dos minutos. Lo miraba a la cara, pero él no quiso contestarme.
+🔹 5. Entonces gritaron, y supe que estaba muerto. Eso es todo, señor.
 
 **Presionar 1**
-**Cross:** Hoy se inclinó ante Remi y la llamó «señor».
-**Reaper:** Es... muy marcial, señor.
-**Remi:** ¿Gracias?
-**Cross:** Y saludó a un perchero.
-**Reaper:** Era un perchero de aspecto muy digno.
-**Juez:** ¡Es cierto! ¡Yo también lo saludo cuando paso!
-**Cross:** (El juez no está ayudando a nadie.)
+🔹 **Cross:** Hoy se inclinó ante Remi y la llamó «señor».
+🔹 **Reaper:** Es... muy marcial, señor.
+🔹 **Remi:** ¿Gracias?
+🔹 **Cross:** Y saludó a un perchero.
+🔹 **Reaper:** Era un perchero de aspecto muy digno.
+🔹 **Juez:** ¡Es cierto! ¡Yo también lo saludo cuando paso!
+🔹 **Cross:** (El juez no está ayudando a nadie.)
 
 **Presionar 2**
-**Cross:** ¿Le vio la cara?
-**Reaper:** ¡C-claro, señor! Llevaba la gorra puesta. Levantó la mano, así.
-**Cross:** Le pregunté por la cara.
-**Reaper:** ... Era una cara de comandante, señor.
-**Raskolnikov:** Era un hombre muerto. A esa hora Stone ya no llamaba a nadie.
-**Raskolnikov:** Cada vez que abre la boca, se condena un poco más. Déjalo sentarse, peón.
-**Cross:** (Algo hay ahí. Pero ahora no puedo soltar lo otro.)
+🔹 **Cross:** ¿Le vio la cara?
+🔹 **Reaper:** ¡C-claro, señor! Llevaba la gorra puesta. Levantó la mano, así.
+🔹 **Cross:** Le pregunté por la cara.
+🔹 **Reaper:** ... Era una cara de comandante, señor.
+🔹 **Raskolnikov:** Era un hombre muerto. A esa hora Stone ya no llamaba a nadie.
+🔹 **Raskolnikov:** Cada vez que abre la boca, se condena un poco más. Déjalo sentarse, peón.
+🔹 **Cross:** (Algo hay ahí. Pero ahora no puedo soltar lo otro.)
 
 **Presionar 3**
-**Cross:** ¿Había luz en la bodega?
-**Reaper:** Sí, señor. Ya había vuelto. Se veía... se veía todo muy bien.
-**Cross:** ¿Seguro? ¿No estaba oscuro?
-**Reaper:** No, señor. Clarísimo.
-**Cross:** (Acaba de quitarme la única excusa que le quedaba.)
+🔹 **Cross:** ¿Había luz en la bodega?
+🔹 **Reaper:** Sí, señor. Ya había vuelto. Se veía... se veía todo muy bien.
+🔹 **Cross:** ¿Seguro? ¿No estaba oscuro?
+🔹 **Reaper:** No, señor. Clarísimo.
+🔹 **Cross:** (Acaba de quitarme la única excusa que le quedaba.)
 
 **Presionar 4**
-**Cross:** ¿Qué le decía?
-**Reaper:** Que sentía haberlo decepcionado. Que me explicara qué había hecho mal.
-**Reaper:** Y le di las gracias. Por si era la última vez.
-**Cross:** ¿Y él?
-**Reaper:** Nada, señor. Él nunca me había dejado sin respuesta.
-**Juez:** *(Se suena la nariz.)* Perdón. Es... el polvo del roble.
+🔹 **Cross:** ¿Qué le decía?
+🔹 **Reaper:** Que sentía haberlo decepcionado. Que me explicara qué había hecho mal.
+🔹 **Reaper:** Y le di las gracias. Por si era la última vez.
+🔹 **Cross:** ¿Y él?
+🔹 **Reaper:** Nada, señor. Él nunca me había dejado sin respuesta.
+🔹 **Juez:** *(Se suena la nariz.)* Perdón. Es... el polvo del roble.
 
 **Presionar 5**
-**Cross:** ¿Lo supo cuando gritaron? ¿No antes?
-**Reaper:** Me lo dijo la comandante, señor. «Weasley, suelte eso. Está muerto».
-**Cross:** ¿Se lo tuvieron que decir?
+🔹 **Cross:** ¿Lo supo cuando gritaron? ¿No antes?
+🔹 **Reaper:** Me lo dijo la comandante, señor. «Weasley, suelte eso. Está muerto».
+🔹 **Cross:** ¿Se lo tuvieron que decir?
 **Reaper:** ...
-**Reaper:** E... F, P...
+🔹 **Reaper:** E... F, P...
 
 **Pista de Remi**
-**Remi:** Cross, no quiero mirar. Pero... él estaba mirando al comandante, ¿no? Dos minutos enteros.
+🔹 **Remi:** Cross, no quiero mirar. Pero... él estaba mirando al comandante, ¿no? Dos minutos enteros.
 
 **✔ Presentar la autopsia en la 4**
 
 **Cross:** ...
-**Cross:** Protesto.
-**Remi:** *(En voz baja.)* Nunca lo había dicho tan bajito.
-**Cross:** Señor Reaper. El comandante murió en el acto. A oscuras, antes de que volviera la luz.
-**Reaper:** ¡...!
-**Cross:** Usted le habló con la luz encendida. Dos minutos. Mirándolo a la cara.
-**Cross:** Llevaba muerto todo ese rato.
-**Reaper:** N-no... Él estaba enojado. Estaba enojado conmigo, por eso no...
-**Raskolnikov:** ¡BASTA!
-**Raskolnikov:** ¡Es la mentira más torpe que he oído! ¿Un soldado no reconoce a un muerto?
-**Raskolnikov:** ¿Un hombre que ve monedas a cien metros habla dos minutos con un cadáver?
-**Cross:** Eso mismo me pregunté yo.
-**Juez:** ¿Y qué se respondió, señor Hayes?
+🔹 **Cross:** Protesto.
+🔹 **Remi:** *(En voz baja.)* Nunca lo había dicho tan bajito.
+🔹 **Cross:** Señor Reaper. El comandante murió en el acto. A oscuras, antes de que volviera la luz.
+🔹 **Reaper:** ¡...!
+🔹 **Cross:** Usted le habló con la luz encendida. Dos minutos. Mirándolo a la cara.
+🔹 **Cross:** Llevaba muerto todo ese rato.
+🔹 **Reaper:** N-no... Él estaba enojado. Estaba enojado conmigo, por eso no...
+🔹 **Raskolnikov:** ¡BASTA!
+🔹 **Raskolnikov:** ¡Es la mentira más torpe que he oído! ¿Un soldado no reconoce a un muerto?
+🔹 **Raskolnikov:** ¿Un hombre que ve monedas a cien metros habla dos minutos con un cadáver?
+🔹 **Cross:** Eso mismo me pregunté yo.
+🔹 **Juez:** ¿Y qué se respondió, señor Hayes?
 
 *¿Por qué le habló dos minutos a un hombre muerto?*
-- Porque estaba mintiendo
+🔹 - Porque estaba mintiendo
   - **Raskolnikov:** Por fin coincidimos. ¿Nos vamos a casa?
-- Porque estaba en estado de conmoción
+🔹 - Porque estaba en estado de conmoción
   - **Raskolnikov:** ¿Conmocionado por qué, si dice que no sabía nada?
-- **Porque no vio que estaba muerto** ✔
+🔹 - **Porque no vio que estaba muerto** ✔
 
-**Cross:** ¡Porque no lo vio! ¡No vio la herida! ¡No vio la sangre!
-**Cross:** ¡Vio un bulto en el suelo, y le dio las gracias!
+🔹 **Cross:** ¡Porque no lo vio! ¡No vio la herida! ¡No vio la sangre!
+🔹 **Cross:** ¡Vio un bulto en el suelo, y le dio las gracias!
 
-*(Golpe en la mesa.)*
+🔹 *(Golpe en la mesa.)*
 
-**Raskolnikov:** ¡Finge! ¡Es un truco, y se lo has enseñado tú!
-**Cross:** ¿Finge? El que finge ser ciego quiere que le crean.
-**Cross:** ¡Mírelo! ¡Lleva seis años rogando que nadie lo descubra! ¡Me lo está rogando ahora!
-**Raskolnikov:** ... Entonces demuéstralo. Aquí. Ante todos.
-**Raskolnikov:** O pídele perdón a él, y a cuarenta más.
-**Juez:** Señor Hayes, ¿tiene alguna prueba de que el acusado no ve?
-**Reaper:** Señor... por favor...
-**Cross:** (Perdóneme, señor Reaper.)
+🔹 **Raskolnikov:** ¡Finge! ¡Es un truco, y se lo has enseñado tú!
+🔹 **Cross:** ¿Finge? El que finge ser ciego quiere que le crean.
+🔹 **Cross:** ¡Mírelo! ¡Lleva seis años rogando que nadie lo descubra! ¡Me lo está rogando ahora!
+🔹 **Raskolnikov:** ... Entonces demuéstralo. Aquí. Ante todos.
+🔹 **Raskolnikov:** O pídele perdón a él, y a cuarenta más.
+🔹 **Juez:** Señor Hayes, ¿tiene alguna prueba de que el acusado no ve?
+🔹 **Reaper:** Señor... por favor...
+🔹 **Cross:** (Perdóneme, señor Reaper.)
 
 *Muéstrele algo que cualquiera reconocería, y él más que nadie.*
 
 **Presentar otra cosa**
-**Reaper:** ¡U-un documento oficial, señor!
-**Juez:** ¡Correcto! Bueno... eso también lo habría dicho yo.
-**Cross:** (No sirve. Tiene que ser algo que él no pueda confundir jamás.)
+🔹 **Reaper:** ¡U-un documento oficial, señor!
+🔹 **Juez:** ¡Correcto! Bueno... eso también lo habría dicho yo.
+🔹 **Cross:** (No sirve. Tiene que ser algo que él no pueda confundir jamás.)
 
 **✔ Presentar la tarjeta de la Muerte Blanca**
 
-*(Cross la levanta. Está a cinco metros del estrado. Nadie habla.)*
+🔹 *(Cross la levanta. Está a cinco metros del estrado. Nadie habla.)*
 
-**Cross:** Señor Reaper. ¿Qué tengo en la mano?
-**Reaper:** ¡...!
-**Cross:** Tómese su tiempo.
-**Reaper:** Es... es un papel, señor.
-**Cross:** ¿Qué se ve en él?
-**Reaper:** Se ve...
-**Reaper:** E... F, P...
-**Reaper:** ¡El plano! ¡Es el plano de la bodega, señor! ¡Lo veo perfectamente!
+🔹 **Cross:** Señor Reaper. ¿Qué tengo en la mano?
+🔹 **Reaper:** ¡...!
+🔹 **Cross:** Tómese su tiempo.
+🔹 **Reaper:** Es... es un papel, señor.
+🔹 **Cross:** ¿Qué se ve en él?
+🔹 **Reaper:** Se ve...
+🔹 **Reaper:** E... F, P...
+🔹 **Reaper:** ¡El plano! ¡Es el plano de la bodega, señor! ¡Lo veo perfectamente!
 
-*(Silencio.)*
+🔹 *(Silencio.)*
 
-**Juez:** Señor Reaper...
-**Juez:** Es usted.
+🔹 **Juez:** Señor Reaper...
+🔹 **Juez:** Es usted.
 **Reaper:** ...
-**Juez:** Es su cara, hijo.
+🔹 **Juez:** Es su cara, hijo.
 
-*(Reaper baja la cabeza. Se le cae la gorra. No la encuentra.)*
+🔹 *(Reaper baja la cabeza. Se le cae la gorra. No la encuentra.)*
 
-**Cross:** Está ahí. A su izquierda.
-**Reaper:** Gracias, señor.
+🔹 **Cross:** Está ahí. A su izquierda.
+🔹 **Reaper:** Gracias, señor.
 **Reaper:** ...
-**Reaper:** Lo intenté, comandante. De verdad que lo intenté.
-
----
+🔹 **Reaper:** Lo intenté, comandante. De verdad que lo intenté.
 
 ## La verdad de Reaper
 
-**Cross:** ¿Desde cuándo?
-**Reaper:** Desde siempre, señor. A tres metros, todo es niebla.
-**Reaper:** Quería entrar al ejército como mi padre. Me aprendí el cartel en la sala de espera.
-**Juez:** ¿Y la foto? ¿Y Paso Invierno?
-**Reaper:** Yo estaba perdido, señoría. Llevaba dos horas buscando mi tienda.
-**Reaper:** Vi algo oscuro en la nieve. Era un rifle. Me quedé al lado, porque hacía menos viento.
-**Reaper:** Entonces hubo una luz muy fuerte. Pensé que me habían disparado.
-**Remi:** Era la cámara.
-**Reaper:** Al día siguiente yo era la Muerte Blanca.
-**Cross:** ¿Por qué no lo dijo?
-**Reaper:** El comandante me pidió que esperara. «La gente necesita a alguien, muchacho».
-**Reaper:** Después llegaron las cartas. ¿Cómo les contesta uno que no a tantos niños?
-**Reaper:** Nunca le he dado a nadie, señor. Ni en los entrenamientos.
-**Reaper:** Esa noche, en la bodega... pensé que el comandante tenía una manta roja.
+🔹 **Cross:** ¿Desde cuándo?
+🔹 **Reaper:** Desde siempre, señor. A tres metros, todo es niebla.
+🔹 **Reaper:** Quería entrar al ejército como mi padre. Me aprendí el cartel en la sala de espera.
+🔹 **Juez:** ¿Y la foto? ¿Y Paso Invierno?
+🔹 **Reaper:** Yo estaba perdido, señoría. Llevaba dos horas buscando mi tienda.
+🔹 **Reaper:** Vi algo oscuro en la nieve. Era un rifle. Me quedé al lado, porque hacía menos viento.
+🔹 **Reaper:** Entonces hubo una luz muy fuerte. Pensé que me habían disparado.
+🔹 **Remi:** Era la cámara.
+🔹 **Reaper:** Al día siguiente yo era la Muerte Blanca.
+🔹 **Cross:** ¿Por qué no lo dijo?
+🔹 **Reaper:** El comandante me pidió que esperara. «La gente necesita a alguien, muchacho».
+🔹 **Reaper:** Después llegaron las cartas. ¿Cómo les contesta uno que no a tantos niños?
+🔹 **Reaper:** Nunca le he dado a nadie, señor. Ni en los entrenamientos.
+🔹 **Reaper:** Esa noche, en la bodega... pensé que el comandante tenía una manta encima.
+🔹 **Reaper:** Estaba mojada. Creí que se le había volcado el té.
+🔹 **Reaper:** Se la acomodé, señor.
+🔹 **Cross:** (Las manos ensangrentadas.)
 
-*(Nadie habla.)*
+🔹 *(Nadie habla.)*
 
 **Raskolnikov:** ...
-**Juez:** ¿Señor Raskolnikov? ¿La acusación tiene algo que decir?
-**Raskolnikov:** Cada invierno pongo una vela en la ventana.
-**Raskolnikov:** Por un hombre que no conocía. Le hablo. Uno habla con quien puede.
-**Raskolnikov:** Seis años dándole las gracias a quien no era.
-**Cross:** (Igual que él.)
-**Raskolnikov:** ¿Qué hay en un nombre? Nada, me decía yo.
-**Raskolnikov:** Ahora mira. Una vida entera.
+🔹 **Juez:** ¿Señor Raskolnikov? ¿La acusación tiene algo que decir?
+🔹 **Raskolnikov:** Cada invierno pongo una vela en la ventana.
+🔹 **Raskolnikov:** Por un hombre que no conocía. Le hablo. Uno habla con quien puede.
+🔹 **Raskolnikov:** Seis años dándole las gracias a quien no era.
+🔹 **Cross:** (Igual que él.)
+🔹 **Raskolnikov:** ¿Qué hay en un nombre? Nada, me decía yo.
+🔹 **Raskolnikov:** Ahora mira. Una vida entera.
 
-*(Se endereza.)*
+🔹 *(Se endereza.)*
 
-**Raskolnikov:** Pero te diré lo que veo, Hayes. No es una victoria.
-**Cross:** (Me ha llamado por mi nombre.)
-**Raskolnikov:** Dije que solo la Muerte Blanca pudo hacer ese disparo. Lo mantengo.
-**Raskolnikov:** Tú dices que él no es la Muerte Blanca. Te creo.
-**Raskolnikov:** Entonces júntalo.
+🔹 **Raskolnikov:** Pero te diré lo que veo, Hayes. No es una victoria.
+🔹 **Cross:** (Me ha llamado por mi nombre.)
+🔹 **Raskolnikov:** Dije que solo la Muerte Blanca pudo hacer ese disparo. Lo mantengo.
+🔹 **Raskolnikov:** Tú dices que él no es la Muerte Blanca. Te creo.
+🔹 **Raskolnikov:** Entonces júntalo.
 
 *¿Qué significa?*
-- El disparo fue pura suerte
+🔹 - El disparo fue pura suerte
   - **Raskolnikov:** ¿Dos milagros con el mismo rifle? No. No te escondas ahora.
-- Nadie pudo hacer el disparo
+🔹 - Nadie pudo hacer el disparo
   - **Juez:** Pero el comandante está muerto, señor Hayes. Alguien pudo.
-- **La verdadera Muerte Blanca mató al comandante** ✔
+🔹 - **La verdadera Muerte Blanca mató al comandante** ✔
 
-**Cross:** La Muerte Blanca existe. Alguien hizo ese disparo hace seis años...
-**Cross:** ... y anteanoche volvió a hacerlo.
-**Cross:** ¡La verdadera Muerte Blanca iba en ese avión!
+🔹 **Cross:** La Muerte Blanca existe. Alguien hizo ese disparo hace seis años...
+🔹 **Cross:** ... y anteanoche volvió a hacerlo.
+🔹 **Cross:** ¡La verdadera Muerte Blanca iba en ese avión!
 
-*(Público. Mazo.)*
+🔹 *(Público. Mazo.)*
 
-**Juez:** ¡Orden! ¡ORDEN! ¡Que nadie salga! ¡Que nadie... dispare!
-**Raskolnikov:** Y dejó que un muchacho ciego cargara con todo. Primero con la gloria. Ahora con el muerto.
-**Cross:** Hay otra cosa, su señoría.
-**Cross:** Mi cliente dijo que alguien lo llamó desde el pasillo. Una persona con gorra.
-**Cross:** Él creyó que era el comandante. Pero el comandante ya estaba muerto.
-**Juez:** Entonces... ¿a quién vio?
-**Cross:** (No lo sé.)
-**Cross:** (Pero sé una cosa. Esa persona sabía que él no iba a reconocerla.)
-**Juez:** Este tribunal no puede dictar sentencia. Se suspende la sesión.
-**Juez:** Señor Hayes, señor Raskolnikov: encuentren a la Muerte Blanca. Y tengan cuidado.
-**Juez:** Tiene muy buena puntería.
+🔹 **Juez:** ¡Orden! ¡ORDEN! ¡Que nadie salga! ¡Que nadie... dispare!
+🔹 **Raskolnikov:** Y dejó que un muchacho ciego cargara con todo. Primero con la gloria. Ahora con el muerto.
+🔹 **Cross:** Hay otra cosa, su señoría.
+🔹 **Cross:** Mi cliente dijo que alguien lo llamó desde el pasillo. Una persona con gorra.
+🔹 **Cross:** Él creyó que era el comandante. Pero el comandante ya estaba muerto.
+🔹 **Juez:** Entonces... ¿a quién vio?
+🔹 **Cross:** (No lo sé.)
+🔹 **Cross:** (Pero sé una cosa. Esa persona sabía que él no iba a reconocerla.)
+🔹 **Juez:** Este tribunal no puede dictar sentencia. Se suspende la sesión.
+🔹 **Juez:** Señor Hayes, señor Raskolnikov: encuentren a la Muerte Blanca. Y tengan cuidado.
+🔹 **Juez:** Tiene muy buena puntería.
 
-*(Mazo.)*
-
----
+🔹 *(Mazo.)*
 
 ## Sala de acusados n.º 2
 
-**Remi:** ¡Ganamos! ¿Ganamos?
-**Cross:** No sé cómo llamar a esto.
+🔹 **Remi:** ¡Ganamos! ¿Ganamos?
+🔹 **Cross:** No sé cómo llamar a esto.
 
-*(Entra Reaper.)*
+🔹 *(Entra Reaper.)*
 
-**Cross:** Señor Reaper... Lo siento. Sé que era lo único que tenía.
+🔹 **Cross:** Señor Reaper... Lo siento. Sé que era lo único que tenía.
 **Reaper:** ...
-**Reaper:** Mañana saldrá en los diarios, ¿verdad?
-**Cross:** Sí.
-**Reaper:** Los niños lo van a leer.
-**Cross:** Sí.
+🔹 **Reaper:** Mañana saldrá en los diarios, ¿verdad?
+🔹 **Cross:** Sí.
+🔹 **Reaper:** Los niños lo van a leer.
+🔹 **Cross:** Sí.
 **Reaper:** ...
-**Reaper:** Es raro, señor. Tengo mucha vergüenza.
-**Reaper:** Y es la primera noche en seis años que creo que voy a dormir.
+🔹 **Reaper:** Es raro, señor. Tengo mucha vergüenza.
+🔹 **Reaper:** Y es la primera noche en seis años que creo que voy a dormir.
 
-*(Reaper se retira. Saluda al perchero. Se detiene.)*
+🔹 *(Reaper se retira. Saluda al perchero. Se detiene.)*
 
-**Reaper:** Ese era el perchero, ¿no?
-**Cross:** Sí.
-**Reaper:** Igual. Ha sido muy amable.
+🔹 **Reaper:** Ese era el perchero, ¿no?
+🔹 **Cross:** Sí.
+🔹 **Reaper:** Igual. Ha sido muy amable.
 
-*(Sale. Entra Nora.)*
+🔹 *(Sale. Vuelve a asomarse.)*
 
-**Nora:** Lo he visto desde el público, señor Hayes. Ha sido muy duro.
-**Cross:** Comandante. ¿Usted sabía que él no veía?
-**Nora:** Yo sabía que era un buen chico.
-**Nora:** ¿Y ya sospechan quién es? La verdadera.
-**Cross:** Todavía no.
-**Nora:** Claro.
-**Nora:** Seis años en todas las tarjetas, en todos los diarios... Y hasta hoy nadie se lo había preguntado.
-**Remi:** Debe de sentirse muy sola.
-**Nora:** ...
-**Nora:** Buenas noches, señorita Colt.
+🔹 **Reaper:** Señor Hayes. Las páginas que faltan del diario...
+🔹 **Reaper:** No las escribí yo. El comandante me lo pidió prestado para escribir su despedida.
+🔹 **Cross:** ¿Y por qué no lo dijo antes?
+🔹 **Reaper:** Tendría que haber explicado que no pude leerlas, señor.
 
-*(Sale.)*
+🔹 *(Sale. Entra Nora.)*
 
-**Remi:** Pobre. Qué triste estaba.
-**Cross:** Sí...
-**Cross:** (¿Triste?)
-**Cross:** (No sé. Por un momento me pareció otra cosa.)
+🔹 **Nora:** Lo he visto desde el público, señor Hayes. Ha sido muy duro.
+🔹 **Cross:** Comandante. ¿Usted sabía que él no veía?
+🔹 **Nora:** Yo sabía que era un buen chico.
+🔹 **Nora:** ¿Y ya sospechan quién es? La verdadera.
+🔹 **Cross:** Todavía no.
+🔹 **Nora:** Claro.
+🔹 **Nora:** Seis años en todas las tarjetas, en todos los diarios... Y hasta hoy nadie se lo había preguntado.
+🔹 **Remi:** Debe de sentirse muy sola.
+🔹 **Nora:** ...
+🔹 **Nora:** Buenas noches, señorita Colt.
 
-*(La tarjeta sobre la mesa. La cara de Reaper bajo la firma. En el borde de la foto, la mancha blanca.)*
+🔹 *(Sale.)*
 
-**Remi:** Cross. ¿Y si no es nieve?
+🔹 **Remi:** Pobre. Qué triste estaba.
+🔹 **Cross:** Sí...
+🔹 **Cross:** (¿Triste?)
+🔹 **Cross:** (No sé. Por un momento me pareció otra cosa.)
 
-**Continuará.**
+🔹 *(La tarjeta sobre la mesa. La cara de Reaper bajo la firma. En el borde de la foto, la mancha blanca.)*
+
+🔹 **Cross:** (¿Quién es la verdadera Muerte Blanca?)
+🔹 **Cross:** (¿Quién llamó a Reaper desde el pasillo?)
+🔹 **Cross:** (¿Y qué decían esas páginas, para que alguien las arrancara?)
+🔹 **Remi:** Cross. ¿Y si no es nieve?
+
+🔹 **Continuará.**
