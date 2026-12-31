@@ -43,7 +43,7 @@ Abel se retira. Al aterrizar va a contarlo todo, y ya se lo dictó a Reaper en e
 | 9 | Nora ve de pie al hombre que acaba de matar. Le sale una pregunta: **«¿Cómo subiste?»** |
 | 10 | Hertz se cae en el pasillo. Nora aprovecha: «¡Reaper, el botiquín!». Reaper prende la luz y encuentra a Abel |
 
-**Por qué callan.** Bertha, porque andaba vestida como un muerto y Nora le prometió no contarlo. Reaper, porque le prometió a Abel que nadie sabría del diario antes que la milicia. Hertz, porque nadie le hizo la pregunta exacta.
+**Por qué callan.** Bertha, porque andaba vestida como un muerto y Nora le prometió no contarlo. Reaper, porque le prometió a Abel que nadie sabría del diario antes que la milicia. Hertz, porque nunca lo dejan terminar de contarlo.
 
 ## Las deducciones
 
