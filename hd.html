@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ACTA CERO HD</title>
-<link rel="stylesheet" href="css-hd/estilo.css?v=93">
+<link rel="preload" as="image" href="assets-hd/portada/fondo.webp?v=94">
+<link rel="stylesheet" href="css-hd/estilo.css?v=94">
 </head>
 <body>
 <div id="pantalla">
@@ -54,42 +55,52 @@
   <div id="destello"></div>
   <div id="visor"><iframe title="Visor de personaje"></iframe><button id="b-visor">✕ Volver</button></div>
   <div id="portada">
-    <h1>ACTA CERO</h1>
-    <div class="casos"><button data-caso="caso1">▶ Caso 1</button></div>
-    <div class="casos"><button data-caso="caso2">▶ Caso 2</button></div>
-    <div class="casos"><button data-caso="tutorial">▶ Tutorial</button></div>
-    <div class="casos"><button data-caso="relevo">▶ Magnum protesta</button><button data-caso="raskolnikov">▶ Protesta de Raskolnikov</button></div>
-    <div class="casos"><button data-caso="cross">▶ Protesta de Cross</button><button data-caso="testimonio">▶ Probar el motor</button></div>
-    <div class="casos"><button data-caso="demo">▶ Todos los gestos</button><button data-visor="visores/remi/Visor.html">👁 Remi Colt</button><button data-caso="nuevos">▶ Personajes nuevos</button></div>
+    <i class="ojos" style="left:4.479%;top:16.852%;width:15.625%;height:11.574%;background-image:url(assets-hd/portada/ojos-justo.webp?v=94)"></i>
+    <i class="ojos" style="left:79.271%;top:18.519%;width:15.625%;height:11.574%;background-image:url(assets-hd/portada/ojos-raskolnikov.webp?v=94)"></i>
+    <h1 aria-label="ACTA CERO"><svg viewBox="0 0 1200 270" aria-hidden="true">
+      <defs><linearGradient id="p-verde" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="#7fd884"/><stop offset=".5" stop-color="#2f8a3c"/><stop offset=".52" stop-color="#1f6e2e"/><stop offset=".9" stop-color="#0f4420"/></linearGradient>
+        <linearGradient id="p-oro" x1="0" y1="0" x2="0" y2="1"><stop offset=".12" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#e2a93a"/><stop offset=".9" stop-color="#9a6416"/></linearGradient>
+        <text id="p-letras" x="600" y="196" text-anchor="middle" textLength="1060">ACTA CERO</text></defs>
+      <g stroke-linejoin="round" fill="none"><use href="#p-letras" stroke="#0c2413" stroke-width="46"/><use href="#p-letras" stroke="url(#p-oro)" stroke-width="31"/><use href="#p-letras" stroke="#0c2413" stroke-width="20"/><use href="#p-letras" stroke="#fffaf0" stroke-width="15"/></g>
+      <use href="#p-letras" fill="url(#p-verde)"/></svg></h1>
+    <div id="p-casos">
+      <section class="caso uno"><div class="casos"><button data-caso="caso1">Caso 1</button></div></section>
+      <section class="caso dos"><div class="casos"><button data-caso="caso2">Caso 2</button></div></section>
+    </div>
+    <section id="p-pruebas"><h2>Pruebas</h2>
+      <div class="casos"><button data-caso="tutorial">Tutorial</button><button data-caso="relevo">Magnum protesta</button><button data-caso="raskolnikov">Protesta de Raskolnikov</button><button data-caso="cross">Protesta de Cross</button><button data-caso="testimonio">Probar el motor</button><button data-caso="demo">Todos los gestos</button><button data-visor="visores/remi/Visor.html">Remi Colt</button><button data-caso="nuevos">Personajes nuevos</button></div>
+    </section>
+    <button id="b-completa" aria-label="Pantalla completa (F)" title="Pantalla completa (F)" hidden><svg viewBox="0 0 24 24"><path class="no" d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/><path class="si" d="M9 3v6H3M21 9h-6V3M15 21v-6h6M3 15h6v6"/></svg></button>
   </div>
 </div>
 <script>const PERSONAJES_HD={}, CASOS_HD={};</script>
-<script src="assets-hd/personajes/justo/indice.js?v=93"></script>
-<script src="assets-hd/personajes/raskolnikov/indice.js?v=93"></script>
-<script src="assets-hd/personajes/mentor/indice.js?v=93"></script>
-<script src="assets-hd/personajes/fiscal-tutorial/indice.js?v=93"></script>
-<script src="assets-hd/personajes/juez/indice.js?v=93"></script>
-<script src="assets-hd/personajes/oliver/indice.js?v=93"></script>
-<script src="assets-hd/personajes/warren/indice.js?v=93"></script>
-<script src="assets-hd/personajes/remi/indice.js?v=93"></script>
-<script src="assets-hd/personajes/policia/indice.js?v=93"></script>
-<script src="assets-hd/personajes/oficial/indice.js?v=93"></script>
-<script src="assets-hd/personajes/bluff/indice.js?v=93"></script>
-<script src="assets-hd/personajes/vera/indice.js?v=93"></script>
-<script src="assets-hd/personajes/milo/indice.js?v=93"></script>
-<script src="casos-hd/tutorial.js?v=93"></script>
-<script src="casos-hd/caso1.js?v=93"></script>
-<script src="casos-hd/caso2.js?v=93"></script>
-<script src="casos-hd/relevo.js?v=93"></script>
-<script src="casos-hd/testimonio.js?v=93"></script>
-<script src="casos-hd/raskolnikov.js?v=93"></script>
-<script src="casos-hd/cross-tema.js?v=93"></script>
-<script src="casos-hd/nuevos.js?v=93"></script>
-<script src="casos-hd/demo.js?v=93"></script>
-<script src="assets-hd/personajes/caras.js?v=93"></script>
+<script src="assets-hd/personajes/justo/indice.js?v=94"></script>
+<script src="assets-hd/personajes/raskolnikov/indice.js?v=94"></script>
+<script src="assets-hd/personajes/mentor/indice.js?v=94"></script>
+<script src="assets-hd/personajes/fiscal-tutorial/indice.js?v=94"></script>
+<script src="assets-hd/personajes/juez/indice.js?v=94"></script>
+<script src="assets-hd/personajes/oliver/indice.js?v=94"></script>
+<script src="assets-hd/personajes/warren/indice.js?v=94"></script>
+<script src="assets-hd/personajes/remi/indice.js?v=94"></script>
+<script src="assets-hd/personajes/policia/indice.js?v=94"></script>
+<script src="assets-hd/personajes/oficial/indice.js?v=94"></script>
+<script src="assets-hd/personajes/bluff/indice.js?v=94"></script>
+<script src="assets-hd/personajes/vera/indice.js?v=94"></script>
+<script src="assets-hd/personajes/milo/indice.js?v=94"></script>
+<script src="casos-hd/tutorial.js?v=94"></script>
+<script src="casos-hd/caso1.js?v=94"></script>
+<script src="casos-hd/caso2.js?v=94"></script>
+<script src="casos-hd/relevo.js?v=94"></script>
+<script src="casos-hd/testimonio.js?v=94"></script>
+<script src="casos-hd/raskolnikov.js?v=94"></script>
+<script src="casos-hd/cross-tema.js?v=94"></script>
+<script src="casos-hd/nuevos.js?v=94"></script>
+<script src="casos-hd/demo.js?v=94"></script>
+<script src="assets-hd/personajes/caras.js?v=94"></script>
 <script>const $=id=>document.getElementById(id);</script>
-<script src="js-hd/juicio.js?v=93"></script>
-<script src="js-hd/investigacion.js?v=93"></script>
-<script src="js-hd/motor.js?v=93"></script>
+<script src="js-hd/juicio.js?v=94"></script>
+<script src="js-hd/investigacion.js?v=94"></script>
+<script src="js-hd/motor.js?v=94"></script>
+<script src="js-hd/portada.js?v=94"></script>
 </body>
 </html>

@@ -6,17 +6,24 @@ const ANCHO=1920, ALTO=1080, TICK=1000/60;
 const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_PUNTO=20*CUADRO_DS, BLIP_MS=2*LETRA, PAUSA_P=27*CUADRO_DS;
 
 /* ---------- Personajes: láminas por gesto (herramientas/partes_hd.py) ----------
-   Al empezar el caso se bajan todas; de a poco, y sin frenar el juego, se abren las de los gestos que vienen (prepara) y se cierran las más viejas.
+   El caso empieza con lo de sus primeros pasos y el resto se baja mientras se juega (ver «Descarga», al final); de a poco se abren las de los gestos que vienen (prepara) y se cierran las más viejas.
    Un paso del guion no empieza hasta que su dibujo está abierto: así la escena, la persona y el texto cambian a tiempo. */
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=fetch(rutaLamina(k)).then(r=>r.ok?r.blob():null).catch(()=>null)), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=93`;
+/* Baja un archivo entero. Si la conexión se corta, lo intenta de nuevo; si el archivo no está, avisa en la consola y el juego sigue sin él */
+const DEL_DISCO=location.protocol==="file:", pausa=ms=>new Promise(r=>setTimeout(r,ms));
+const V="?v=94", conV=r=>/[?]v=|^data:/.test(r)?r:r+V;      // con otra versión, el navegador no muestra las imágenes ni los sonidos viejos
+async function trae(ruta){
+  for(let i=1;;i++) try{ const r=await fetch(conV(ruta),{signal:AbortSignal.timeout?.(120000)}); if(r.ok) return await r.blob(); console.warn("ERR_ no está",ruta); return null; }
+  catch(_){ if(DEL_DISCO) return null; if(i>3){ console.warn("ERR_ no bajó",ruta); return null; } await pausa(1000*i); }
+}
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=trae(rutaLamina(k)).then(b=>{ if(!b&&!DEL_DISCO) delete ARCHIVO[k]; return b; })), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=94`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
-  return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return document.createElement("canvas"); });
+  return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return Object.assign(document.createElement("canvas"),{falla:true}); });
 }
 function lamina(k){                         // la lámina abierta, o null si todavía viene en camino
   const l=LAMINAS[k]=LAMINAS[k]||{}; l.usa=performance.now(); if(l.im) return l.im;
-  if(!l.viene){ l.viene=true; abreLamina(k).then(im=>{ l.im=im; l.viene=false;
+  if(!l.viene){ l.viene=true; abreLamina(k).then(im=>{ l.im=im; l.viene=false; pintado=null; if(im.falla) setTimeout(()=>{ if(LAMINAS[k]===l) delete LAMINAS[k]; },8000);      // si no llegó, más tarde se vuelve a pedir
     const abiertas=Object.entries(LAMINAS).filter(([,x])=>x.im).sort((a,b)=>a[1].usa-b[1].usa);
     for(const [n,x] of abiertas.slice(0,Math.max(0,abiertas.length-MAX_LAMINAS))) if(performance.now()-x.usa>1000){ x.im.close?.(); delete LAMINAS[n]; } }); }
   return null;
@@ -29,6 +36,7 @@ function laminasDe(quien,g){                // todas las que usa un gesto
   return g.laminas;
 }
 const listoGesto=(quien,g)=>laminasDe(quien,g).map(lamina).every(Boolean);
+const lugaresDe=p=>p.investiga?[p.investiga,...Object.values(p.investiga.lugares||{})]:[];      // una investigación puede tener varios lugares
 function gestosDe(p){                       // los gestos que se ven en un paso del guion
   const r=[], ve=(quien,gesto,donde)=>{ const ch=CASO.personajes[quien]; if(!ch?.hoja||(ch.oculto&&!puesto&&!donde)) return; const g=buscaGesto(ch.hoja,gesto||ch.gesto||"normal",donde||(puesto?ch.puesto:null)); if(g) r.push([ch.hoja,g]); };
   const enTrib=p.lugar==="tribunal"?CASO.personajes[p.quien]?.puesto:null;
@@ -36,12 +44,12 @@ function gestosDe(p){                       // los gestos que se ven en un paso 
   for(const [q,g] of p.reacciones||[]) ve(q,g);
   if(p.escena?.quien) ve(p.escena.quien,p.escena.gesto,p.escena.puesto||CASO.personajes[p.escena.quien].puesto);
   if(p.aparece) ve(p.aparece,p.gesto);
-  if(p.investiga?.quien) ve(p.investiga.quien,p.investiga.gesto);
-  if(p.testimonio) for(const d of p.declaraciones.slice(0,3)) ve(p.quien,d.gesto,p.puesto);
+  for(const l of lugaresDe(p)) if(l.quien) ve(l.quien,l.gesto);
+  if(p.testimonio){ for(const d of p.declaraciones.slice(0,3)) ve(p.quien,d.gesto,p.puesto); if(p.entre) r.push(...gestosDe(p.entre[0])); }
   for(const o of p.opciones||[]) (o.lineas||[]).slice(0,2).forEach(l=>r.push(...gestosDe(l)));
   return r;
 }
-function prepara(pasos){ const L=new Set(); for(const p of pasos) if(p) for(const [q,g] of gestosDe(p)) laminasDe(q,g).forEach(k=>L.size<8&&L.add(k)); L.forEach(lamina); }
+function prepara(pasos){ const L=new Set(); for(const p of pasos) if(p) for(const [q,g] of gestosDe(p)) laminasDe(q,g).forEach(k=>L.size<8&&L.add(k)); for(const k of L) if(ARCHIVO[k]) lamina(k); adelanta(pasos.flatMap(p=>p?clavesDe(p):[])); }      // lo que aún no se ha pedido pasa al comienzo de la fila de descarga
 
 /* Un gesto (ver gestos.json): entrada (una vez, el texto la espera) -> quieto con parpadeo / habla -> salida.
    Cada cuadro es [dibujo, ticks de 1/60 s, corrimiento en x]: los tiempos son los de los clips originales. */
@@ -126,6 +134,8 @@ function pintaActor(c,quien,g,f,p,dx=0){     // f = [dibujo, ticks, corrimiento]
   if(r.length>6) pon(P.cuadros[r[6]],r[6]);             // r es solo el pedazo que cambia (boca, ojos): debajo va el dibujo entero
   pon(r,f[0]);
 }
+let pintado=null;                           // lo que hay hoy en el lienzo del personaje; null = hay que pintarlo de nuevo
+lienzo.addEventListener("contextrestored",()=>pintado=null); for(const id of ["fondo","mesa"]) $(id).addEventListener("contextrestored",()=>imagen(id,PUESTA[id]));      // el teléfono puede botar los lienzos si le falta memoria
 function dibuja(ahora){
   requestAnimationFrame(dibuja);
   if(barrido&&!pintaBarrido(ahora)) return;
@@ -133,6 +143,8 @@ function dibuja(ahora){
   const f=cuadroActual(ahora);
   if(f&&hayDibujo(actor.quien,f[0])){      // si el dibujo aún no llega, queda el cuadro anterior
     if(capaDe!==fondo+actor.quien) capa();
+    const v=pintado; if(!cerca&&v&&v.id===f[0]&&v.dx===f[2]&&v.g===actor.g&&v.quien===actor.quien&&v.puesto===puesto) return;      // nada cambió: no se vuelve a pintar (el primer plano se mueve solo: ese sí, siempre)
+    pintado=cerca?null:{id:f[0],dx:f[2],g:actor.g,quien:actor.quien,puesto};
     ctx.clearRect(0,0,ANCHO,ALTO); if(cerca) lentePrimerPlano(ahora);
     const t0=performance.now(); pintaActor(ctx,actor.quien,actor.g,f,puesto); ctx.setTransform(1,0,0,1,0,0);
     const demora=performance.now()-t0; if(demora>50) actor.desde+=demora;      // si el dibujo tardó en cargar, el gesto no se come sus primeros cuadros
@@ -145,7 +157,12 @@ const PUESTOS={ defensa:{mesa:true,x:0}, estrado:{x:3360}, fiscalia:{mesa:true,x
 const BARRIDO=26*TICK;                    // 26 cuadros, medido en el video del dueño (fragmento_nuevo.mp4)
 let puesto=null, barrido=null;          // puesto=null: fuera del tribunal
 const IMG={};
-function img(ruta){ if(!IMG[ruta]){ IMG[ruta]=new Image(); IMG[ruta].src=ruta; } return IMG[ruta]; }
+function img(ruta){                         // .lista = ya se puede pintar (o no hubo caso: se avisa y el juego sigue)
+  let im=IMG[ruta]; if(im) return im; im=IMG[ruta]=new Image(); let n=0;
+  const va=()=>{ im.src=conV(ruta); return im.decode().catch(()=>{ if(im.naturalWidth) return; if(DEL_DISCO||++n>2){ console.warn("ERR_ imagen",ruta); return; } return pausa(800*n).then(va); }); };
+  im.llega=va().then(()=>{ im.lista=true; }); return im;
+}
+const estampa=(c,ruta,...a)=>{ const im=img(ruta); if(im.naturalWidth) c.drawImage(im,...a); };      // una imagen que falló no detiene la escena
 /* El fondo y la mesa se pintan en un lienzo, en el mismo cuadro que el personaje (como fondo de página llegaban tarde, después del diálogo) */
 const PUESTA={};
 function imagen(id,ruta){
@@ -162,7 +179,7 @@ function corta(a){
   requestAnimationFrame(()=>requestAnimationFrame(()=>corteHasta=performance.now()+TRAS_CORTE));
   enPuesto(a);
 }
-function borraActor(){ actor.quien=actor.gesto=actor.g=null; actor.fase="nada"; ctx.clearRect(0,0,ANCHO,ALTO); }
+function borraActor(){ actor.quien=actor.gesto=actor.g=null; actor.fase="nada"; pintado=null; ctx.clearRect(0,0,ANCHO,ALTO); }
 /* Un fondo puede tener algo por delante (hoy, el marco del vidrio del centro de detención): CASO.delante={"ruta del fondo":{img:"ruta", tras:[hojas que quedan detrás]}}. Los demás se paran de este lado. */
 function enFondo(ruta){ fondo=ruta; $("fondo").classList.remove("apagado"); puesto=null; imagen("fondo",ruta); imagen("mesa",CASO?.delante?.[ruta]?.img||null); capa(); }
 let capaDe=null; function capa(){ capaDe=fondo+actor.quien; const v=!puesto&&CASO?.delante?.[fondo]; if(v) lienzo[v.tras.includes(actor.quien)?"after":"before"]($("mesa")); }   // se mueve el marco y no a la persona, para no cortarle el fundido
@@ -195,52 +212,71 @@ function pintaBarrido(ahora){                // devuelve true al llegar
   const cam=Math.round(b.x0+(b.x1-b.x0)*(1-Math.cos(Math.PI*t))/2), borroso=Math.min(1,Math.max(0,(Math.sin(Math.PI*t)-.2)/.45));
   const estela=Math.min(260,Math.abs(b.x1-b.x0)*Math.PI/2*Math.sin(Math.PI*t)*TICK/b.ms);   // cuánto avanza la cámara en un cuadro
   const cerca=Object.keys(PUESTOS).filter(n=>PUESTOS[n].x!==undefined&&Math.abs(PUESTOS[n].x-cam)<ANCHO+estela).map(n=>({n,mesa:PUESTOS[n].mesa,dx:PUESTOS[n].x-cam,g:b.gente[n]}));
-  if(borroso<1){
-    bctx.drawImage(img(TRIB+"panorama.webp"),ANCHO-cam,0);
-    for(const q of cerca) if(q.mesa) bctx.drawImage(img(`${TRIB}${q.n}.webp`),q.dx,0);
-  }
-  if(borroso>0){ bctx.globalAlpha=borroso; bctx.drawImage(img(TRIB+"barrido.webp"),cam/8,0,ANCHO/8,ALTO,0,0,ANCHO,ALTO); bctx.globalAlpha=1; }
+  const sala=(c,m)=>{ estampa(c,TRIB+"panorama.webp",ANCHO-cam+m,0); for(const q of cerca) if(q.mesa) estampa(c,`${TRIB}${q.n}.webp`,q.dx+m,0); };
+  if(cam<0) movido(estela,sala);            // barrido:"banco": la mesa de Magnum queda a la izquierda de la defensa y no está en barrido.webp
+  else if(borroso<1) sala(bctx,0);
+  if(borroso>0&&cam>=0){ bctx.globalAlpha=borroso; estampa(bctx,TRIB+"barrido.webp",cam/8,0,ANCHO/8,ALTO,0,0,ANCHO,ALTO); bctx.globalAlpha=1; }
   for(const q of cerca){                      // la gente y las mesas, movidas igual que el fondo
-    const capas=[()=>q.g&&movido(estela,(c,m)=>pintaActor(c,q.g.quien,q.g.g,q.g.f,q.n,q.dx+m)), ()=>q.mesa&&movido(estela,(c,m)=>c.drawImage(img(`${TRIB}mesa-${q.n}.webp`),q.dx+m,0))];
+    const capas=[()=>q.g&&movido(estela,(c,m)=>pintaActor(c,q.g.quien,q.g.g,q.g.f,q.n,q.dx+m)), ()=>q.mesa&&movido(estela,(c,m)=>estampa(c,`${TRIB}mesa-${q.n}.webp`,q.dx+m,0))];
     (PUESTOS[q.n].delante?capas.reverse():capas).forEach(f=>f());
   }
   return false;
 }
 
 /* ---------- Sonido: los mismos archivos del juego (assets/sonidos, assets/musica) ---------- */
-let AC=null; const BUF={};
-function audio(){ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended")AC.resume(); return AC; }
+let AC=null, callado=false; const BUF={};       // callado = pestaña escondida o teléfono bloqueado (ver calla)
+function audio(){ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=="running"&&!callado) AC.resume()?.catch?.(()=>{}); return AC; }
 function carga(ruta){
-  if(!BUF[ruta]) BUF[ruta]=fetch(ruta).then(r=>r.arrayBuffer()).then(d=>audio().decodeAudioData(d)).catch(()=>null);
+  if(!BUF[ruta]){ const q=BUF[ruta]=trae(ruta).then(b=>b&&b.arrayBuffer()).then(d=>d&&audio().decodeAudioData(d)).catch(()=>null); q.then(()=>q.lista=true); }
   return BUF[ruta];
 }
+/* Sin permiso para leer archivos (juego abierto desde el disco) los efectos suenan con <audio>; cada sonido reusa los reproductores que ya terminaron */
+const SUELTOS={};
+function suelto(ruta,vol=1,vel=1){
+  const l=SUELTOS[ruta]=SUELTOS[ruta]||[]; let a=l.find(x=>x.paused||x.ended)||(l.length>5?l.shift():new Audio(conV(ruta))); if(!l.includes(a)) l.push(a);
+  a.stop=()=>a.pause(); a.loop=false; a.volume=Math.min(1,vol); a.preservesPitch=false; a.playbackRate=vel; a.currentTime=0; a.play().catch(()=>{}); return a;
+}
 function suena(ruta,vol=1,vel=1){
-  carga(ruta).then(b=>{ if(!b)return; const s=AC.createBufferSource(),g=AC.createGain(); s.buffer=b; s.playbackRate.value=vel; g.gain.value=vol; s.connect(g).connect(AC.destination); s.start(); });
+  if(callado) return; const pedido=performance.now();                       // con la pestaña escondida no se juntan sonidos para la vuelta; uno que llegó muy tarde ya no suena
+  carga(ruta).then(b=>{ if(callado||performance.now()-pedido>1200) return; if(!b){ suelto(ruta,vol,vel); return; } const s=AC.createBufferSource(),g=AC.createGain(); s.buffer=b; s.playbackRate.value=vel; g.gain.value=vol; s.connect(g).connect(AC.destination); s.start(); });
 }
 /* Todos los hombres usan el mismo blip y todas las mujeres el suyo */
 function blip(fem=false){ fem?suena("assets/sonidos/blip_f.wav",.55):suena("assets/sonidos/blip.mp3",.55,1.08); }
 let bulla=null;                             // el bullicio de la sala: lo calla el mazo
-function bullicio(nombre){ callaBulla(); const mia=bulla={nombre}; carga(`assets/sonidos/${nombre}.mp3`).then(b=>{ if(!b||bulla!==mia) return;
+function bullicio(nombre){ callaBulla(); const mia=bulla={nombre}; carga(`assets/sonidos/${nombre}.mp3`).then(b=>{ if(bulla!==mia) return; if(!b){ mia.el=suelto(`assets/sonidos/${nombre}.mp3`,.9); mia.el.loop=true; if(callado) mia.el.pause(); return; }
   const s=AC.createBufferSource(), g=AC.createGain(); s.buffer=b; s.loop=true; if(nombre==="avion"){ s.loopStart=.2; s.loopEnd=6.2; } g.gain.value=.9; s.connect(g).connect(AC.destination); s.start(); mia.s=s; mia.g=g; }); }
-function callaBulla(){ if(bulla?.s){ bulla.g.gain.setTargetAtTime(0,AC.currentTime,.08); bulla.s.stop(AC.currentTime+.6); } bulla=null; }
-function tecla(){ const a=audio(), n=Math.round(a.sampleRate*.018), b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0);   // tecleo del letrero, hecho con código
+function callaBulla(){ if(bulla?.s){ bulla.g.gain.setTargetAtTime(0,AC.currentTime,.08); bulla.s.stop(AC.currentTime+.6); } if(bulla?.el){ const a=bulla.el; fundido(a,0,250,()=>a.pause()); } bulla=null; }
+function tecla(){ if(callado) return; const a=audio(), n=Math.round(a.sampleRate*.018), b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0);   // tecleo del letrero, hecho con código
   for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n)**3;
   const s=a.createBufferSource(), f=a.createBiquadFilter(), g=a.createGain(); s.buffer=b; f.type="bandpass"; f.frequency.value=2300; g.gain.value=.5; s.connect(f).connect(g).connect(a.destination); s.start(); }
-function sfx(nombre){ if(nombre==="mazo") callaBulla(); suena(`assets/sonidos/${nombre}${nombre==="objecion"||nombre==="testimonio"?".wav":".mp3"}`); }
+const rutaSon=n=>`assets/sonidos/${n}${n==="objecion"||n==="testimonio"?".wav":".mp3"}`;
+function sfx(nombre){ if(nombre==="mazo") callaBulla(); suena(rutaSon(nombre)); }
 /* Música: dos reproductores para pasar de una canción a otra con fundido */
 const MUS=[new Audio(),new Audio()]; let musAct=0, musNombre=null;
 MUS.forEach(m=>{ m.loop=true; m.volume=0; });
-function fundido(el,hasta,ms,fin){ const de=el.volume,t0=performance.now();
-  const f=()=>{ const k=Math.min(1,(performance.now()-t0)/ms); el.volume=de+(hasta-de)*k; k<1?requestAnimationFrame(f):fin&&fin(); }; f(); }
+function fundido(el,hasta,ms,fin){ const de=el.volume,t0=performance.now(), yo=el.va={};      // un fundido nuevo reemplaza al que venía: si no, el viejo apagaba la canción siguiente
+  const f=()=>{ if(el.va!==yo) return; const k=Math.min(1,(performance.now()-t0)/ms); el.volume=de+(hasta-de)*k; k<1?requestAnimationFrame(f):fin&&fin(); }; f(); }
 /* Tema de Cross (a prueba, pedido del dueño): en HD, musica:"objecion" suena con su tema. Para volver al Objection! de antes, vaciar CANCION. Parte con un golpe: entra sin fundido (DE_GOLPE). */
 const CANCION={objecion:"cross-objecion"}, DE_GOLPE=["objecion"], rutaMusica=n=>`assets/musica/${CANCION[n]||n}.mp3`;
 function musica(nombre,seco=false,degolpe=DE_GOLPE.includes(nombre)){      // degolpe = entra al volumen completo, sin fundido
   if(nombre===musNombre) return; musNombre=nombre;
-  const vieja=MUS[musAct]; if(seco){ vieja.pause(); vieja.volume=0; } else fundido(vieja,0,600,()=>vieja.pause());
+  const vieja=MUS[musAct]; if(seco) MUS.forEach(m=>{ m.va=null; m.pause(); m.volume=0; }); else fundido(vieja,0,600,()=>vieja.pause());
   if(!nombre) return;
-  musAct=1-musAct; const nueva=MUS[musAct]; nueva.src=rutaMusica(nombre); nueva.currentTime=0; nueva.volume=degolpe?.7:0;
+  musAct=1-musAct; const nueva=MUS[musAct]; nueva.va=null; nueva.src=rutaMusica(nombre); nueva.currentTime=0; nueva.volume=degolpe?.7:0;
+  if(callado) return;                       // empezará a sonar al volver
   nueva.play().catch(()=>{}); if(!degolpe) fundido(nueva,.7,400);
 }
+/* Pestaña escondida o teléfono bloqueado: todo se calla. Al volver, la canción sigue donde iba y entra de a poco, igual que el ruido de fondo */
+function calla(si){
+  if(si===callado) return; callado=si;
+  if(si){ MUS.forEach(m=>{ m.va=null; m.pause(); }); bulla?.el?.pause(); AC?.suspend()?.catch?.(()=>{}); return; }
+  pintado=null; if(AC) audio(); if(bulla?.g){ const g=bulla.g.gain, t=AC.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(0,t); g.linearRampToValueAtTime(.9,t+.8); }
+  bulla?.el?.play().catch(()=>{}); retomaMusica();
+}
+function retomaMusica(){ const m=MUS[musAct]; if(!musNombre||callado||!m.paused) return; m.volume=0; m.play().then(()=>fundido(m,.7,800)).catch(()=>{}); }
+document.addEventListener("visibilitychange",()=>calla(document.hidden)); addEventListener("pagehide",()=>calla(true)); addEventListener("pageshow",()=>calla(document.hidden));
+/* Si el navegador suspendió el audio (llamada, ahorro de batería, o no dejaba sonar sin un toque), vuelve con el primer toque o tecla */
+for(const e of ["pointerdown","touchend","keydown"]) addEventListener(e,()=>{ calla(document.hidden); if(AC) audio(); retomaMusica(); },true);
 
 /* ---------- Diálogo ---------- */
 let tx=null, alSeguir=null;
@@ -346,21 +382,34 @@ function abreHistorial(){
   $("historial").classList.add("ve"); $("h-lista").scrollTop=$("h-lista").scrollHeight;
 }
 function cierraHistorial(){ hist=false; $("historial").classList.remove("ve"); }
+{ const l=$("h-lista"), va=n=>()=>l.scrollBy({top:n*l.clientHeight,behavior:event?.repeat?"auto":"smooth"}); Object.assign(TECLAS_HIST,{ArrowUp:va(-.18),ArrowDown:va(.18),PageUp:va(-.85),PageDown:va(.85),Home:()=>l.scrollTop=0,End:()=>l.scrollTop=l.scrollHeight,Enter:()=>cierraHistorial(),h:()=>{ if(!event?.repeat) cierraHistorial(); }}); }
 
 /* ---------- Expediente: CASO.pruebas = {id:{nombre, texto, img}}; CASO.expediente = ids del comienzo; una línea con prueba:"id" agrega otra ---------- */
-let exp=null, tengo=[];                    // exp = {sel} mientras está abierto
-const inventario=()=>tengo;
+let exp=null, tengo=[], mirada=null;       // exp = {sel} mientras está abierto; mirada = la última prueba que se miró: ahí se abre la próxima vez
+const inventario=()=>tengo, POR_PAGINA=10, pagina=()=>Math.floor(exp.sel/POR_PAGINA);
 function elige(n,mudo){
-  if(n<0||n>=tengo.length||exp.sel===n) return; if(!mudo) menu("elige"); exp.sel=n; const p=CASO.pruebas[tengo[n]];
-  $("f-img").src=p.img; $("f-nombre").textContent=p.nombre; $("f-texto").textContent=p.texto;
-  [...$("fila").children].forEach((b,i)=>b.classList.toggle("sel",i===n));
+  if(n<0||n>=tengo.length||exp.sel===n) return; if(!mudo) menu("elige"); const antes=exp.sel===undefined?-1:pagina(); exp.sel=n; mirada=tengo[n]; const p=CASO.pruebas[mirada];
+  $("f-img").src=conV(p.img); $("f-nombre").textContent=p.nombre; achica($("f-nombre"),2.35); $("f-texto").textContent=p.texto; ajusta($("f-texto"));
+  if(pagina()!==antes) llenaFila();
+  [...$("fila").children].forEach((b,i)=>b.classList.toggle("sel",i===n%POR_PAGINA));
 }
+/* Las pruebas van de a diez: con más de diez hay páginas (flechas a los lados de la fila; con el teclado, arriba y abajo, o seguir de largo) */
+function llenaFila(){
+  const de=pagina()*POR_PAGINA, hojas=Math.ceil(tengo.length/POR_PAGINA);
+  $("fila").replaceChildren(...Array.from({length:POR_PAGINA},(_,i)=>{ const b=document.createElement("button"), id=tengo[de+i]; b.tabIndex=-1;
+    if(id){ const m=new Image(); m.src=conV(CASO.pruebas[id].img); m.alt=CASO.pruebas[id].nombre; b.append(m); b.addEventListener("click",e=>{ e.stopPropagation(); elige(de+i); }); } else b.disabled=true; return b; }));
+  $("e-antes").classList.toggle("ve",de>0); $("e-despues").classList.toggle("ve",pagina()<hojas-1); $("e-hoja").textContent=hojas>1?`${pagina()+1} / ${hojas}`:"";
+}
+function pasaPagina(p){ const n=pagina()+p; if(n>=0&&n*POR_PAGINA<tengo.length) elige(Math.min(exp.sel+p*POR_PAGINA,tengo.length-1)); }
+for(const [id,p,d] of [["e-antes",-1,"M15 3 4 16l11 13"],["e-despues",1,"M5 3 16 16 5 29"]]){ const b=document.createElement("button"); b.id=id; b.tabIndex=-1; b.className="e-pagina"; b.setAttribute("aria-label",p<0?"Pruebas anteriores":"Más pruebas"); b.innerHTML=`<svg viewBox="0 0 20 32"><path d="${d}"/></svg>`; b.addEventListener("click",e=>{ e.stopPropagation(); if(exp) pasaPagina(p); }); $("expediente").append(b); }
+{ const s=document.createElement("span"); s.id="e-hoja"; document.querySelector("#expediente>h2").append(s); }
+Object.assign(TECLAS_EXP,{ArrowUp:()=>pasaPagina(-1), ArrowDown:()=>pasaPagina(1), PageUp:()=>pasaPagina(-1), PageDown:()=>pasaPagina(1), Home:()=>elige(0), End:()=>elige(tengo.length-1)});
+/* Texto largo de una prueba: la letra baja en dos pasos hasta que cabe; si ni así, se desliza */
+function ajusta(t){ const pasa=()=>t.scrollHeight>t.clientHeight+3; t.classList.remove("larga","muylarga"); t.scrollTop=0; if(pasa()) t.classList.add("larga"); if(pasa()) t.classList.add("muylarga"); }
 function abreExpediente(){
   if(exp||hist||barrido||ocupado||!tengo.length||!$("cuadro").classList.contains("ve")) return;
   if(tx) terminaTexto();
-  $("fila").replaceChildren(...Array.from({length:Math.max(10,tengo.length)},(_,i)=>{ const b=document.createElement("button"); b.tabIndex=-1;
-    if(i<tengo.length){ const m=new Image(); m.src=CASO.pruebas[tengo[i]].img; m.alt=CASO.pruebas[tengo[i]].nombre; b.append(m); b.addEventListener("click",e=>{ e.stopPropagation(); elige(i); }); } else b.disabled=true; return b; }));
-  exp={}; elige(0,true); $("b-presentar").hidden=!(examen||pedido); $("velo").classList.add("ve"); $("cuadro").classList.add("quieto"); menu("abre");
+  exp={}; $("velo").classList.add("ve"); elige(Math.max(0,tengo.indexOf(mirada)),true); $("b-presentar").hidden=!(examen||pedido); $("cuadro").classList.add("quieto"); menu("abre");
   $("velo").animate([{opacity:0},{opacity:1}],{duration:4*TICK});
   $("expediente").animate([{transform:"scale(.82)"},{transform:"none"}],{duration:5*TICK});
 }
@@ -372,8 +421,8 @@ function cierraExpediente(fin){
 /* Ficha de la prueba recién recibida (como en el juego DS): sale sola después de la línea que trae prueba:"id" y espera al jugador.
    Si la línea no es de nadie (nombre:""), la ficha sale con ella y se lee su texto; callada:true = entra al expediente sin ficha */
 function muestraFicha(id){
-  const p=CASO.pruebas[id], v=$("nueva"); $("n-img").src=p.img; $("n-nombre").textContent=p.nombre; $("n-texto").textContent=p.texto; sfx("prueba");
-  v.classList.add("ve"); const t=$("n-texto"); t.classList.remove("larga"); t.classList.toggle("larga",t.scrollHeight>t.clientHeight+3);      // cuatro renglones: letra un poco más chica
+  const p=CASO.pruebas[id], v=$("nueva"); $("n-img").src=conV(p.img); $("n-nombre").textContent=p.nombre; $("n-texto").textContent=p.texto; sfx("prueba"); mirada=id;
+  v.classList.add("ve"); achica($("n-nombre"),2.6); ajusta($("n-texto"));      // cuatro renglones o más: letra un poco más chica
   v.animate([{opacity:0},{opacity:1}],{duration:5*TICK}); $("n-hoja").animate([{transform:"scale(.82)"},{transform:"none"}],{duration:5*TICK});
 }
 function escondeFicha(fin){ ocupado=true; $("nueva").animate([{opacity:1},{opacity:0}],{duration:8*TICK,fill:"forwards",id:"cierra"}); luego(8*TICK,()=>{ ocupado=false; $("nueva").classList.remove("ve"); $("nueva").getAnimations().forEach(a=>a.cancel()); fin(); }); }
@@ -389,7 +438,7 @@ const VOZ={justo:{protesto:"justo-protesto-mix","un-momento":"justo-momento-mix"
 const TEMA={raskolnikov:"raskolnikov-contraataque"}, TEMA_MS=[450,1300];
 const temaDe=p=>p.burbuja==="protesto"&&typeof p.musica!=="string"?TEMA[CASO.personajes[p.quien]?.hoja]:null;
 function burbuja(cual,quien,fin){
-  ocupado=true; cuadroVe(false); $("burbuja").src=`assets-hd/burbujas/${cual}.webp`; $("burbuja").style.display="block";
+  ocupado=true; cuadroVe(false); $("burbuja").src=conV(`assets-hd/burbujas/${cual}.webp`); $("burbuja").style.display="block";
   sfx(VOZ[CASO.personajes[quien]?.hoja]?.[cual]||"objecion");
   const c=n=>n/60, azar=()=>`translate(${(Math.random()*3-1.5).toFixed(2)}%,${(Math.random()*5-2.5).toFixed(2)}%)`;
   $("destello").animate([[0,1],[4,0],[10.99,0],[11,1],[15,0],[60,0]].map(([n,o])=>({offset:c(n),opacity:o})),{duration:60*TICK});
@@ -438,11 +487,10 @@ function escena(e,fin){
 
 /* ---------- Guion ---------- */
 let CASO=null, pc=0, cargando=false;
-function portada(){ turno++; opc=pedido=null; quitaVida=danada=false; limpiaJuicio(); $("opciones").classList.remove("ve"); $("nueva").classList.remove("ve"); cierraHistorial(); llenaLienzo(); ocupado=enContra=false; cartel=null; callaBulla(); $("letrero").textContent=""; $("objeto").classList.remove("ve"); negro(false); exp=null; muestraVida(); $("velo").classList.remove("ve"); $("burbuja").style.display="none"; examen=barrido=tx=alSeguir=null; actor.alEntrar=actor.golpe=null; $("barrido").style.display="none"; cuadroVe(false); musica(null); $("portada").style.display=""; pintaPortada(); }
-function corre(){ enContra=false; muestraVida(); guarda(); const p=CASO.guion[pc++]; prepara(CASO.guion.slice(pc-1,pc+6)); if(!p){ borraGuardado(); portada(); } else if(p.testimonio) testimonio(p); else paso(p,corre); }
-function paso(p,fin){
-  if(!gestosDe(p).map(([q,g])=>listoGesto(q,g)).every(Boolean)){      // espera los dibujos de este paso (casi siempre ya están)
-    ocupado=true; const t=turno, mira=()=>{ if(t!==turno) return; if(gestosDe(p).map(([q,g])=>listoGesto(q,g)).every(Boolean)){ ocupado=false; paso(p,fin); } else requestAnimationFrame(mira); }; requestAnimationFrame(mira); return; }
+function portada(){ turno++; opc=pedido=null; quitaVida=danada=false; limpiaJuicio(); $("opciones").classList.remove("ve"); $("nueva").classList.remove("ve"); cierraHistorial(); llenaLienzo(); ocupado=enContra=false; cartel=null; callaBulla(); $("letrero").textContent=""; $("objeto").classList.remove("ve"); negro(false); for(const e of [$("negro"),$("nueva"),lienzo]) e.getAnimations().forEach(a=>a.cancel()); delete PUESTOS.ayudante.x; faltaAlgo=false; avisa(false); sigueCola(); exp=null; muestraVida(); $("velo").classList.remove("ve"); $("burbuja").style.display="none"; examen=barrido=tx=alSeguir=null; actor.alEntrar=actor.golpe=null; $("barrido").style.display="none"; cuadroVe(false); musica(null); borraActor(); $("portada").style.display=""; pintaPortada(); }
+function corre(){ enContra=false; muestraVida(); guarda(); const p=CASO.guion[pc++]; prepara(CASO.guion.slice(pc-1,pc+6)); if(!p){ borraGuardado(); portada(); } else if(p.testimonio) cuandoEste(p,()=>testimonio(p)); else paso(p,corre); }
+function paso(p,fin,ya){
+  if(!ya&&!listoPaso(p)){ cuandoEste(p,()=>paso(p,fin,true)); return; }      // espera los dibujos, el fondo y los objetos de este paso (casi siempre ya están)
   if(p.presentar){ const {presentar,lineas,error,...q}=p; paso(q,()=>pide(p,fin)); return; }
   if(p.senalar){ const {senalar,lineas,error,...q}=p; q.texto?paso(q,()=>senala(p,fin)):senala(p,fin); return; }
   if(p.tarjeta){ tarjeta(p.tarjeta,fin); return; }
@@ -459,10 +507,10 @@ function paso(p,fin){
   if(p.historial) conHistorial=true;
   for(const b of ["historial","expediente"]) $("b-"+b).classList.toggle("pulsa",p.pulsa===b);   // pulsa:"historial"|"expediente" = ese botón parpadea
   if(p.dano){ vida=Math.max(0,vida-1); sfx("dano1"); destello("#e0261c",14); temblor(2,450); enContra=danada=true; quitaVida=false; muestraVida(); if(!vida) fin=()=>enFila(CASO.derrota||DERROTA,()=>{ llenaVida(); portada(); }); }
-  const trasGolpe=p.sfx==="deskslam"&&typeof p.musica==="string"&&p.musica!==musNombre;      // la canción espera el golpe en la mesa
+  const sonaba=musNombre, trasGolpe=p.sfx==="deskslam"&&typeof p.musica==="string"&&p.musica!==musNombre;      // la canción espera el golpe en la mesa
   if(p.musica!==undefined&&!trasGolpe&&!(p.aparece&&p.sale)) musica(p.musica,p.seco);
   if(p.veredicto){ veredicto(p,fin); return; }
-  $("objeto").classList.toggle("ve",!!p.muestra); if(p.muestra) $("objeto").src=p.muestra;   // un objeto a la vista mientras se habla de él
+  $("objeto").classList.toggle("ve",!!p.muestra); if(p.muestra) $("objeto").src=conV(p.muestra);   // un objeto a la vista mientras se habla de él
   if(p.letrero){ letrero(p.letrero,fin); return; }
   if(p.escena){ escena(p.escena,fin); return; }
   if(p.toma){ toma(p.toma,fin); return; }
@@ -475,7 +523,7 @@ function paso(p,fin){
   if(p.aparece){ const c=CASO.personajes[p.aparece]; ocupado=true; cuadroVe(false); vistos.add(c.hoja); poneQuieto(c.hoja,p.gesto||c.gesto);
     lienzo.animate([{opacity:0},{opacity:1}],{duration:p.ms||900}); luego((p.ms||900)+100,()=>{ ocupado=false; fin(); }); return; }
   let sono=false;
-  const golpe=p.sfx||p.tiembla!==undefined||p.destello?()=>{ if(p.sfx) sfx(p.sfx); efectoDe(p.sfx,p); if(trasGolpe&&!sono) luego(380,()=>musica(p.musica)); sono=true; }:null, ch=CASO.personajes[p.quien];
+  const golpe=p.sfx||p.tiembla!==undefined||p.destello?()=>{ if(p.sfx) sfx(p.sfx); efectoDe(p.sfx,p); if(trasGolpe&&!sono) luego(380,()=>{ if(musNombre===sonaba) musica(p.musica); }); sono=true; }:null, ch=CASO.personajes[p.quien];
   const antes=puesto; const sigue=()=>{ cortado=puesto!==antes; primerPlano(p,ch); dice(p,ch,golpe,fin); }, a=p.puesto||(puesto||p.lugar==="tribunal"?ch?.puesto:null);
   if(p.fondo!==undefined){ enFondo(p.fondo); sigue(); }
   else if(a&&p.barrido&&ch){
@@ -506,10 +554,11 @@ function testimonio(t){
   const dec=d=>({quien:t.quien,puesto:t.puesto,gesto:d.gesto,texto:d.texto,clase:"declaracion"});
   const pone=d=>{ primerPlano({}); enPuesto(lugar); vistos.add(ch.hoja); poneQuieto(ch.hoja,d.gesto||ch.gesto||"normal"); };
   let vueltas=0;
-  const deja=()=>{ examen=tx=alSeguir=null; quitaVida=true; };
+  const deja=()=>{ examen=tx=alSeguir=actor.alEntrar=actor.golpe=null; quitaVida=true; };      // si el testigo iba entrando en su gesto, su frase ya no sale
   const ir=(i,vuelve)=>{
     const D=visibles(), d=D[i]; prepara([dec(d),...(d.presionar||[]).slice(0,2),dec(D[i+1]||D[0]),{quien:"justo",gesto:"protesto"},...(d.contraLineas||[]).slice(0,2)]);
     const va=()=>{
+      guardaExamen(t,{i,abiertas:[...abiertas],vueltas});
       examen={i,ir,
         presiona:!d.presionar?null:()=>{ deja(); const nueva=d.presionar.map(l=>l.revela).find(r=>r&&!abiertas.has(r)); if(nueva) abiertas.add(nueva);
           enFila(grita("un-momento",d.presionar),d.termina?corre:()=>{ const V=visibles(); ir(nueva?V.findIndex(x=>x.oculta===nueva):(V.indexOf(d)+1)%V.length,true); }); },
@@ -522,6 +571,7 @@ function testimonio(t){
     };
     vuelve?porNegro(()=>pone(d),va):va();
   };
+  if(retomado){ const r=retomado; retomado=null; r.abiertas.forEach(a=>abiertas.add(a)); vueltas=r.vueltas; const i=Math.min(r.i,visibles().length-1); pone(visibles()[i]); ir(i); return; }      // «Continuar» dentro del contrainterrogatorio (juicio.js)
   musica(null);
   tarjeta({tipo:"testimonio",debajo:()=>pone(t.declaraciones[0])},()=>{
     musica(t.musica||antes); $("etiqueta").classList.add("ve");
@@ -553,24 +603,68 @@ function dice(p,ch,golpe,fin){
   } else { golpe?.(); escribe(p.nombre||"",p.texto,!!p.fem,fin,p.clase,{vel:velocidadDe(p),oculto:true}); }   // voz de alguien que no está a la vista: quien está en pantalla solo escucha
 }
 function empieza(caso,g,punto){ audio(); CASO=caso; pc=0; fondo=null; puesto=null; invHechos=[]; vistos.clear(); borraActor(); vida=5; dichos=[]; conHistorial=!caso.sinHistorial; tengo=[...(caso.expediente||[])]; $("portada").style.display="none"; if(g) retoma(g); else if(punto) salta(punto); corre(); }
-/* Precarga: todas las hojas de los personajes del caso se bajan antes de empezar, para que nada aparezca tarde */
-function precarga(caso,avance){
-  const ims=[], lams=[...new Set(Object.values(caso.personajes).map(ch=>ch.hoja))].filter(q=>PERSONAJES_HD[q]).flatMap(q=>Array.from({length:PERSONAJES_HD[q].partes},(_,n)=>`${q}/${n}`));
-  const fondos=Object.values(caso.delante||{}).map(v=>v.img).concat(caso.guion.map(p=>p.fondo||p.escena?.fondo||p.toma?.img||p.investiga?.fondo)).filter(f=>f&&f!=="negro");
-  if(caso.guion.some(p=>p.lugar==="tribunal")) for(const [n,q] of Object.entries(PUESTOS)) fondos.push(TRIB+n+".webp",...(q.mesa?[`${TRIB}mesa-${n}.webp`]:[]),TRIB+"panorama.webp",TRIB+"barrido.webp");
-  fondos.push(...caso.guion.flatMap(p=>[p.senalar?.img,p.muestra]).filter(Boolean),...Object.values(caso.pruebas||{}).map(p=>p.img),...Object.keys(VOZ.justo).map(b=>`assets-hd/burbujas/${b}.webp`));
-  for(const f of new Set(fondos))ims.push(img(f));
-  for(const m of JSON.stringify(caso).matchAll(/"(?:sfx|motor|sonido)":"(\w+)"|\[x=(\w+)\]|\["(\w+)",\d+\]/g)){ const n=m[1]||m[2]||m[3]; carga(`assets/sonidos/${n}${n==="objecion"||n==="testimonio"?".wav":".mp3"}`); }   // sus sonidos, para que el golpe no llegue tarde
-  for(const h of new Set(Object.values(caso.personajes).map(c=>c.hoja))){ for(const v of Object.values(VOZ[h]||{})) carga(`assets/sonidos/${v}.mp3`); if(TEMA[h]){ const a=new Audio(`assets/musica/${TEMA[h]}.mp3`); a.preload="auto"; } }
-  if(JSON.stringify(caso).includes('"musica":"objecion"')){ const a=new Audio(rutaMusica("objecion")); a.preload="auto"; }
-  let listas=0; const una=()=>avance(++listas,ims.length+lams.length);
-  return Promise.all([...lams.map(k=>archivo(k).then(una)),...ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(una))]);
+/* ---------- Descarga ----------
+   Un caso empieza apenas llegan los archivos de sus primeros PRIMEROS pasos (o los que siguen al punto o a la partida guardada). El resto se baja mientras se juega,
+   en el orden del guion y de a pocos (A_LA_VEZ). Un paso no se muestra hasta tener lo suyo (paso → listoPaso); mientras espera, la fila se detiene para dejarle la conexión. */
+const PRIMEROS=12, A_LA_VEZ=3; let fila=[], bajando=0, faltaAlgo=false;
+/* Imágenes sueltas que se ven en un paso: fondo (y lo que lleva por delante), puesto y su mesa, toma, objeto a la vista, prueba nueva, burbuja, recorrido de la cámara */
+function fotosDe(p){
+  const r=[], P=CASO.personajes, lugar=n=>{ if(PUESTOS[n]) r.push(`${TRIB}${n}.webp`,...(PUESTOS[n].mesa?[`${TRIB}mesa-${n}.webp`]:[])); };
+  for(const f of [p.fondo,p.escena?.fondo,p.toma?.img,...lugaresDe(p).map(l=>l.fondo)]) if(f&&f!=="negro") r.push(f,CASO.delante?.[f]?.img);
+  if(p.puesto||puesto||p.testimonio||p.lugar==="tribunal") lugar(p.puesto||P[p.quien]?.puesto);
+  if(p.escena?.quien) lugar(p.escena.puesto||P[p.escena.quien].puesto);
+  if(puesto) for(const [q] of p.reacciones||[]) lugar(P[q]?.puesto);
+  if(p.burbuja) r.push(`assets-hd/burbujas/${p.burbuja}.webp`);
+  if(puesto&&(p.burbuja||p.barrido)){ r.push(TRIB+"panorama.webp",TRIB+"barrido.webp"); ["defensa","estrado","fiscalia"].forEach(lugar); }
+  r.push(p.muestra,p.senalar?.img,...[].concat(p.prueba||[]).map(id=>CASO.pruebas[id]?.img)); return [...new Set(r.filter(Boolean))];
+}
+function sonidosDe(p){
+  const r=[p.sfx,p.escena?.sonido,p.toma?.motor,...[].concat(p.toma?.sfx||[]).map(s=>[].concat(s)[0]),...[...(p.texto||"").matchAll(/\[x=([\w-]+)\]/g)].map(m=>m[1])];
+  if(p.burbuja) r.push(VOZ[CASO.personajes[p.quien]?.hoja]?.[p.burbuja]||"objecion"); if(p.prueba&&!p.callada) r.push("prueba"); if(p.dano) r.push("dano1"); if(p.testimonio||p.tarjeta) r.push("testimonio"); if(p.veredicto) r.push("golpe");
+  return r.filter(Boolean).map(rutaSon);
+}
+const listoPaso=(p,ms=0)=>[...["fondo","mesa"].map(id=>!PUESTA[id]||PUESTA[id]==="negro"||!!img(PUESTA[id]).lista),...gestosDe(p).map(([q,g])=>listoGesto(q,g)),...fotosDe(p).map(r=>!!img(r).lista),...sonidosDe(p).map(r=>(carga(r),!!BUF[r].lista||ms>2500))].every(Boolean);      // a un sonido no se le espera tanto
+function avisa(si){ let e=$("cargando"); if(si&&!e){ e=document.createElement("div"); e.id="cargando"; e.textContent="Cargando…"; e.style.cssText="position:absolute;right:2.6%;top:4%;font-size:1.9cqw;color:#f4f1ea;text-shadow:0 0 .5cqw #000;pointer-events:none"; $("portada").before(e); } if(e) e.hidden=!si; }      // solo si la conexión hace esperar casi un segundo a mitad del juego
+function cuandoEste(p,f){
+  if(listoPaso(p)){ f(); return; }
+  ocupado=faltaAlgo=true; const t=turno, t0=performance.now();
+  const mira=()=>{ if(t!==turno) return; const ms=performance.now()-t0, ya=listoPaso(p,ms); if(!ya&&ms<60000){ if(ms>900) avisa(true); requestAnimationFrame(mira); return; } avisa(false); if(!ya) console.warn("ERR_ no llegó todo lo de este paso",p); ocupado=faltaAlgo=false; sigueCola(); f(); }; requestAnimationFrame(mira);
+}
+/* Recorre el guion en el orden en que se juega, también lo que va adentro (declaraciones, presionar, elegir, investigar), sabiendo si se está o no en el tribunal */
+function repasaGuion(pasos,ve,dentro=false){
+  pasos.forEach((p,i)=>{ if(!p) return;
+    if(p.fondo||p.escena?.fondo||p.toma?.img||p.investiga) puesto=null; else if(p.lugar==="tribunal"||p.escena?.quien||p.testimonio) puesto=puesto||"estrado";
+    ve(p,i,dentro); const L=[], D=p.declaraciones||[], aqui=puesto;
+    if(p.testimonio) L.push(D.map(d=>({quien:p.quien,puesto:p.puesto,gesto:d.gesto,texto:d.texto})),p.entre,[{quien:"justo",gesto:"firme"},{quien:"fiscal",gesto:"seriedad"}],...D.map(d=>d.presionar&&grita("un-momento",d.presionar)),...D.map(d=>d.contraLineas&&grita("protesto",d.contraLineas)),p.pista,grita("protesto",p.error||ERROR),...D.map(d=>d.error));
+    else L.push(p.lineas&&(p.presentar||p.senalar)?grita("toma-ya",p.lineas):p.lineas,p.error,...(p.senalar?.zonas||[]).map(z=>z.error));
+    L.push(...(p.opciones||[]).map(o=>o.lineas)); for(const v of lugaresDe(p)) L.push(v.llega,...[...(v.examinar||[]),...(v.hablar||[]),...Object.values(v.presentar||{}),...(v.ir||[])].map(x=>x.lineas||x),v.nada);
+    for(const l of L) if(Array.isArray(l)&&l.length){ repasaGuion(l,ve,true); puesto=aqui; }
+  });
+}
+/* Cada archivo lleva su tipo por delante: L lámina, I imagen, S sonido, M canción que debe entrar de golpe */
+const LISTAS={}, baja=k=>(({L:archivo,I:r=>img(r).llega,S:carga,M:cancion})[k[0]](k.slice(1))||Promise.resolve()).catch(()=>{});
+const cancion=r=>LISTAS[r]||(LISTAS[r]=new Promise(f=>{ const a=new Audio(); a.preload="auto"; a.oncanplaythrough=a.onerror=f; setTimeout(f,4000,a); a.src=r; }));
+const clavesDe=p=>[...sonidosDe(p).map(r=>"S"+r),...fotosDe(p).map(r=>"I"+r),...gestosDe(p).flatMap(([q,g])=>laminasDe(q,g)).map(k=>"L"+k),...(temaDe(p)?[`Massets/musica/${temaDe(p)}.mp3`]:DE_GOLPE.includes(p.musica)?["M"+rutaMusica(p.musica)]:[])];
+function sigueCola(){ while(bajando<A_LA_VEZ&&fila.length&&!faltaAlgo){ bajando++; baja(fila.shift()).then(()=>{ bajando--; sigueCola(); }); } }
+const pedida=k=>!!{L:ARCHIVO,I:IMG,S:BUF,M:LISTAS}[k[0]][k.slice(1)];
+function adelanta(claves){ const s=new Set(claves.filter(k=>!pedida(k))); if(s.size){ fila=[...s,...fila.filter(k=>!s.has(k))]; sigueCola(); } }
+function precarga(caso,avance,g,punto){
+  CASO=caso; const G=caso.guion, n=g?g.pc:punto?G.findIndex(p=>p.punto===punto):0, urge=new Set(["Sassets/sonidos/blip.mp3","Sassets/sonidos/blip_f.wav"]), resto=new Set(), tenia=new Set(caso.expediente||[]);
+  puesto=g?g.puesto:punto&&caso.personajes[G[n].quien]?.puesto||null;      // desde dónde se retoma
+  if(g){ clavesDe({fondo:g.puesto?null:g.fondo,puesto:g.puesto,escena:{sonido:g.motor}}).forEach(k=>urge.add(k)); if(g.actor){ const x=buscaGesto(...g.actor,puesto); if(x) laminasDe(g.actor[0],x).forEach(k=>urge.add("L"+k)); } g.tengo.forEach(id=>tenia.add(id)); }
+  else if(puesto) clavesDe({puesto}).forEach(k=>urge.add(k));
+  if(punto){ let f=null; puesto=null; repasaGuion(G.slice(0,n),p=>{ [].concat(p.prueba||[]).forEach(id=>tenia.add(id)); f=p.fondo||p.escena?.fondo||p.toma?.img||p.investiga?.fondo||(puesto?null:f); });
+    puesto=caso.personajes[G[n].quien]?.puesto||null; if(G[n].texto&&f&&!puesto) clavesDe({fondo:f}).forEach(k=>urge.add(k)); }      // las pruebas que ya se tenían y el lugar donde se estaba
+  for(const id of tenia) if(caso.pruebas?.[id]) resto.add("I"+caso.pruebas[id].img);
+  repasaGuion(G.slice(n),(p,i,dentro)=>{ for(const k of clavesDe(p)) (i<PRIMEROS&&!dentro?urge:resto).add(k); });
+  puesto=null; fila=[]; let listas=0; const L=[...urge];
+  return Promise.all(L.map(k=>baja(k).then(()=>avance(++listas,L.length)))).then(()=>{ fila=[...resto].filter(k=>!urge.has(k)); sigueCola(); });
 }
 /* Visor de un personaje que todavía no está en el juego (data-visor en la portada): su propia página, encima de todo */
 function visor(ruta){ menu("ok"); $("visor").classList.toggle("ve",!!ruta); $("visor").querySelector("iframe").src=ruta||"about:blank"; }
 $("b-visor").addEventListener("click",e=>{ e.stopPropagation(); visor(null); });
 $("portada").addEventListener("click",e=>{ e.stopPropagation(); const b=e.target.closest("button"); if(!b||cargando) return; if(b.dataset.visor){ visor(b.dataset.visor); return; } cargando=true; audio(); menu("ok");
   const caso=CASOS_HD[b.dataset.caso], dice=b.textContent, g=b.dataset.sigue?leeGuardado(caso):null, punto=b.dataset.punto;
-  precarga(caso,(n,t)=>b.textContent=`Cargando ${Math.round(n*100/t)} %`).then(()=>{ cargando=false; b.textContent=dice; empieza(caso,g,punto); }); });
+  Promise.resolve().then(()=>precarga(caso,(n,t)=>b.textContent=`Cargando ${Math.round(n*100/t)} %`,g,punto)).catch(e=>console.warn("ERR_ precarga",e)).then(()=>{ cargando=false; b.textContent=dice; empieza(caso,g,punto); }); });
 requestAnimationFrame(dibuja);
 pintaPortada();

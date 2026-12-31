@@ -22,5 +22,7 @@ for d in sorted(glob.glob("assets-hd/personajes/*/indice.js")):
                 if best is None or p > best[0]: best = (p, (s[1].start + s[1].stop) // 2, int(cy))
             hecho[k] = [best[1], best[2]] if best and best[0] > 900 else [w // 2, int(a * .16)]
         sal[q][g] = hecho[k]
+for q, g, p in [("justo", "inclinacion", [400, 215]), ("vera", "risa", [284, 221])]:      # a mano: en la reverencia y en la risa con los ojos cerrados no se detecta la cara
+    if g in sal.get(q, {}): sal[q][g] = p
 open("assets-hd/personajes/caras.js", "w").write("/* Generado por herramientas/caras_hd.py */\nconst CARAS_HD=" + json.dumps(sal, separators=(",", ":")) + ";\n")
 for q in sal: print(q, sal[q])
