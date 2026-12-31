@@ -42,7 +42,28 @@ Después de leer las 16 investigaciones del original (`docs/estudio-investigacio
 | Hertz | Quiere algo antes de hablar (sus audífonos, su grabadora, que lo dejen tranquilo). Y se queja de su compartimiento: la tapa se cayó y tuvieron que sujetarla entre tres | Es la coartada de Reaper, contada como queja |
 | Bertha | Para ella todo es competencia: no contesta gratis, hay que ganarle algo o dejarse cronometrar. Alardea de que a Stone le ganó al pulso porque ya no podía con el brazo derecho | Rompe Hertz 2, contado como fanfarronada |
 | Bluff | Presume de haber revisado hasta el último rincón | Deja fuera, sin querer, el teléfono |
-| **Nora** | **Aparece al final, en la bodega.** Amable, ordenada, la única que ayuda de verdad. Les entrega el plano del avión o la lista de pasajeros | El jugador le toma confianza y esos dos dibujos encuentran su lugar |
+| **Nora** | **Aparece al final, en la bodega.** Amable, ordenada, la única que ayuda de verdad. Les entrega la lista de pasajeros | El jugador le toma confianza y ese dibujo encuentra su lugar |
+
+#### La escena de Nora (decidido por el dueño: aparece antes; el contenido sigue siendo propuesta)
+
+**Dónde entra:** en la bodega, cuando Bertha ya se fue y Remi dice «Obtuvimos pocas pruebas, Cross.», antes de que todo quede en negro.
+
+| Momento | Qué pasa | Qué cree el jugador | Qué es en realidad |
+|---|---|---|---|
+| Entra | Pide disculpas por Bertha. Es la primera que trata bien a Cross | Por fin alguien normal | Vino a ver qué encontraron |
+| Entrega | La lista de pasajeros, con los asientos | Un regalo | Sirve de verdad: ahí están el D3 y el D4 que Cross usa contra Bluff |
+| Conversa | Abel se retiraba. No dice quién lo reemplazaba | Pena por un compañero | El motivo, callado |
+| Coartada | «Hablaba por teléfono con el capitán. Pregúntele a él.» | La mejor coartada de todas | **Es cierta, y es el crimen** |
+| Pide algo | Pregunta con amabilidad si encontraron algo más | Cortesía | Quiere saber si tienen el diario |
+| Se va | Cross no le cuenta del diario. Remi queda encantada con ella | Cross es desconfiado sin razón | Fue su primer acierto |
+
+**Cuidados:**
+- Nora **no nombra el diario** ni las hojas. Si lo hace, se delata aquí.
+- Tampoco dice desde qué teléfono llamó. Eso lo dirá en el juicio.
+- No miente en nada: calla. Así, al volver a leer la escena, todo calza.
+- El chiste del teléfono de la bodega va antes, y conviene que haya otra broma entremedio para que no queden pegados.
+- Gestos: `serenidad` y `saludo`. Nada de `burla` ni `carcajada` todavía.
+- «Todos con coartadas», que Cross piensa al final, ahora incluye de verdad a Nora.
 
 **La pista por falta:** Nora cuenta que Abel se retiraba, y no dice quién iba a reemplazarlo. Cross tampoco lo pregunta. La respuesta la da Reaper más adelante.
 
