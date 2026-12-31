@@ -3,7 +3,7 @@
    Los sonidos del vuelo son provisorios, hechos con herramientas/sonidos_caso2.py.
    En la investigación, a Cross no se le ve (oculto) y la otra persona sigue a la vista.
    El policía de la puerta habla sin verse: el dibujo del policía novato es el de Reaper, el acusado (así sale en las imágenes del vuelo). */
-{ const V="assets-hd/cine/caso2/", OFICINA="assets-hd/fondos/oficina-magnum.webp", AEROPUERTO="assets-hd/fondos/aeropuerto.webp", DETENCION="assets-hd/fondos/centro-detencion.webp", CABINA="assets-hd/fondos/cabina-a82.webp", BODEGA="assets-hd/fondos/bodega-a82.webp";
+{ const V="assets-hd/cine/caso2/", OFICINA="assets-hd/fondos/oficina-magnum.webp", AEROPUERTO="assets-hd/fondos/aeropuerto.webp", DETENCION="assets-hd/fondos/centro-detencion.webp", CABINA="assets-hd/fondos/cabina-a82.webp", BODEGA="assets-hd/fondos/bodega-a82.webp", ACUSADOS="assets-hd/fondos/sala-espera.webp";
 CASOS_HD.caso2={
   titulo:"Caso 2",
   pruebas:{ nota:{nombre:"Solicitud de defensa", texto:"Nota de Weasley Reaper para presentar al juzgado.", img:"assets-hd/pruebas/nota-reaper.svg"},      // dibujo y texto provisorios
@@ -13,8 +13,11 @@ CASOS_HD.caso2={
     // ya recortadas, esperan su lugar en el guion: a82-autopsia, a82-plano, a82-boina, a82-pasajeros
   delante:{ [DETENCION]:{img:"assets-hd/fondos/centro-detencion-marco.webp", tras:["policia"]} },      // Reaper queda detrás del vidrio; Remi, de este lado
   personajes:{
-    justo:{nombre:"Cross", hoja:"justo", gesto:"normal", oculto:true},
-    remi:{nombre:"Remi", hoja:"remi", fem:true, gesto:"normal"},
+    justo:{nombre:"Cross", hoja:"justo", puesto:"defensa", gesto:"normal", oculto:true},
+    remi:{nombre:"Remi", hoja:"remi", fem:true, puesto:"ayudante", gesto:"normal"},
+    juez:{nombre:"Juez", hoja:"juez", puesto:"juez", gesto:"reposo"},
+    rival:{nombre:"¿??", hoja:"raskolnikov", puesto:"fiscalia", gesto:"reposo"},      // Raskolnikov hasta que dice su nombre
+    fiscal:{nombre:"Raskolnikov", hoja:"raskolnikov", puesto:"fiscalia", gesto:"reposo"},
     desconocido:{nombre:"¿??", hoja:"bluff", gesto:"normal"},      // Bluff hasta que dice su nombre
     bluff:{nombre:"Bluff", hoja:"bluff", gesto:"normal"},
     recluso:{nombre:"¿??", hoja:"policia", gesto:"nervioso"},      // Reaper hasta que Cross se presenta
@@ -660,6 +663,61 @@ CASOS_HD.caso2={
     {quien:"justo", texto:"(Señor Magnum. ¿Dónde estará usted?)"},
 
     {musica:null, toma:{img:"negro", sale:900, ms:300}},
-    {letrero:["Continuará..."]}      // provisorio: hasta que llegue el juicio
+
+    /* ---------- 23 de mayo, sala de acusados ---------- */
+    {punto:"Sala de acusados", letrero:["23 de mayo","Tribunales de Justicia","Sala de acusados n.º 2"]},
+    {escena:{fondo:ACUSADOS}},
+    {quien:"justo", musica:"lobby", texto:"Hoy toca la número 2."},
+    {quien:"justo", texto:"(Wow, los nervios desaparecieron por completo.)"},
+    {quien:"justo", texto:"Ojalá el señor Magnum haya leído la nota que le dejé en el escritorio."},
+    {quien:"justo", texto:"Supongo que hoy entraré solo."},
+    {quien:"remi", gesto:"satisfecha", texto:"Ya llegué, Hayes."},
+    {quien:"justo", sfx:"dano1", texto:"¡¿T-tú otra vez?!"},
+    {quien:"remi", gesto:"reojo", texto:"Es que... el periódico me pidió más viñetas para la segunda edición."},
+    {quien:"remi", gesto:"normal", texto:"Y ya te he acompañado en este caso."},
+    {quien:"remi", gesto:"senalando", texto:"¡Hoy tienes que ganar!"},
+    {quien:"justo", texto:"Tengo que desestimar a la acusación."},
+    {quien:"remi", gesto:"impaciente", texto:"Agh, te tocará contra ese inspector."},
+    {quien:"justo", texto:"(Bluff...)"},
+    {quien:"justo", texto:"Aunque yo creo que ese no será el problema de este caso."},
+    {quien:"justo", texto:"Hoy conoceremos a Raskolnikov."},
+    {quien:"justo", texto:"Estoy... ansioso. La verdad."},
+    {quien:"remi", gesto:"preocupada", texto:"¿El señor Magnum vendrá?"},
+    {quien:"justo", texto:"No lo sé, no lo he visto desde ayer."},
+    {quien:"remi", gesto:"senalando", texto:"¡Revisa el expediente!"},
+    {quien:"justo", texto:"Gracias. Mantén la postura durante el juicio. Por favor."},
+
+    /* ---------- Juicio, primer día ---------- */
+    {escena:{sonido:"murmullo", espera:2600, corte:true}, musica:null},
+    {punto:"El juicio", quien:"juez", lugar:"tribunal", gesto:"mazo", sfx:"mazo", musica:"juicio", texto:"Se abre la sesión en contra del acusado Weasley Reaper por asesinato."},
+    {quien:"juez", gesto:"izquierda", texto:"¡Señor Hayes! Un gusto verlo de nuevo."},
+    {quien:"juez", gesto:"izquierda", texto:"¿La defensa está lista?"},
+    {quien:"justo", gesto:"confianza", texto:"Sí, su señoría."},
+    {quien:"juez", gesto:"asentimiento", texto:"Bien, bien. ¿La acusación está lista?"},
+    {vacia:"fiscalia", ms:1800},      // no hay nadie en la acusación
+    {quien:"juez", gesto:"incredulidad", texto:"EJEM. ¿La acusación está lista?"},
+    {quien:"remi", gesto:"susurrando", texto:"Parece que no ha llegado nadie."},
+    {quien:"juez", gesto:"advertencia", texto:"¡No puede haber un caso sin fiscal!"},
+    {quien:"juez", gesto:"derecha", texto:"Policía, llamen de inmediato al señor Blunder."},
+    {quien:"juez", gesto:"pregunta", texto:"¿Estará disponible?"},
+    {quien:"rival", gesto:"acusacion", burbuja:"protesto", texto:"Usía. La acusación está lista para dar en el blanco."},      // su tema entra solo (TEMA en motor.js)
+    {quien:"juez", gesto:"sorpresa", texto:"¡¿Quién es usted?!"},
+    {quien:"rival", gesto:"ironia", texto:"Le devuelvo la pregunta, usía."},
+    {quien:"rival", gesto:"ironia", texto:"¿Usted quién es?"},
+    {quien:"rival", gesto:"argumento", texto:"¿Quiénes somos nosotros para juzgar?"},
+    {quien:"rival", gesto:"pensativo", texto:"Solo somos piezas de un ajedrez."},
+    {quien:"rival", gesto:"presion", texto:"Y hoy me toca enfrentarme a un peón."},
+    {quien:"justo", gesto:"pensativo", texto:"¿Un peón?"},
+    {quien:"justo", gesto:"firme", texto:"No soy un peón."},
+    {quien:"rival", gesto:"soberbia", texto:"Vine a enfrentarme al rey arruinado."},
+    {quien:"rival", gesto:"risa", texto:"Y me encuentro con su subordinado. Ja."},
+    {quien:"juez", gesto:"advertencia", texto:"¡S-señor! ¡Estamos en un tribunal!"},
+    {quien:"juez", gesto:"advertencia", texto:"Actúe como corresponde."},
+    {quien:"rival", gesto:"reposo", texto:"Recibido. Usía."},
+    {quien:"fiscal", gesto:"alegato", texto:"Soy el fiscal Avtomat Raskolnikov."},
+    {quien:"fiscal", gesto:"soberbia", texto:"El gusto es suyo."},
+
+    {musica:null, toma:{img:"negro", sale:900, ms:300}},
+    {letrero:["Continuará..."]}      // provisorio: hasta que llegue lo que sigue del juicio
   ]
 }; }

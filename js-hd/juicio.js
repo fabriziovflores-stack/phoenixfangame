@@ -203,6 +203,7 @@ function enSeco(n){
     else if(p.opciones) (p.opciones.find(o=>!o.mal)||p.opciones[0]).lineas.forEach(linea);
     else if(p.apaga){ e.apagado=true; if(p.vacio) nadie(); }
     else if(p.seva) nadie();
+    else if(p.vacia){ nadie(); va(null,p.vacia); }
     else if(p.aparece) sale(P[p.aparece],p.gesto);
     else if(p.texto&&!p.veredicto){
       const a=p.puesto||(e.puesto||p.lugar==="tribunal"?ch?.puesto:null); if(p.fondo!==undefined) va(p.fondo); else if(a) va(null,a);

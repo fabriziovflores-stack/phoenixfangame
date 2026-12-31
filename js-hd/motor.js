@@ -11,12 +11,12 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
 /* Baja un archivo entero. Si la conexión se corta, lo intenta de nuevo; si el archivo no está, avisa en la consola y el juego sigue sin él */
 const DEL_DISCO=location.protocol==="file:", pausa=ms=>new Promise(r=>setTimeout(r,ms));
-const V="?v=94", conV=r=>/[?]v=|^data:/.test(r)?r:r+V;      // con otra versión, el navegador no muestra las imágenes ni los sonidos viejos
+const V="?v=95", conV=r=>/[?]v=|^data:/.test(r)?r:r+V;      // con otra versión, el navegador no muestra las imágenes ni los sonidos viejos
 async function trae(ruta){
   for(let i=1;;i++) try{ const r=await fetch(conV(ruta),{signal:AbortSignal.timeout?.(120000)}); if(r.ok) return await r.blob(); console.warn("ERR_ no está",ruta); return null; }
   catch(_){ if(DEL_DISCO) return null; if(i>3){ console.warn("ERR_ no bajó",ruta); return null; } await pausa(1000*i); }
 }
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=trae(rutaLamina(k)).then(b=>{ if(!b&&!DEL_DISCO) delete ARCHIVO[k]; return b; })), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=94`;
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=trae(rutaLamina(k)).then(b=>{ if(!b&&!DEL_DISCO) delete ARCHIVO[k]; return b; })), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=95`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
   return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return Object.assign(document.createElement("canvas"),{falla:true}); });
@@ -463,6 +463,7 @@ function marca(i){ if(!opc||opc.sel===i) return; menu("elige"); opc.sel=(i+opc.n
                            Con quien/puesto/gesto vuelve al tribunal con esa persona a la vista; queda:ms = cuánto se la mira antes de seguir
    {apaga:true, vacio}     se oscurece el fondo y solo queda la persona; con "vacio" no queda nadie
    {aparece:"quien", gesto}  esa persona aparece de a poco, sin decir nada; con sale:true, quien estaba se desvanece antes; ms = cuánto demora (900)
+   {vacia:"fiscalia", ms}  corte a un puesto del tribunal donde no hay nadie
    {seva:true}             quien está a la vista se desvanece y no queda nadie */
 const llenaLienzo=()=>lienzo.getAnimations().forEach(a=>{ if(a.id==="vacio") a.cancel(); });
 let cartel=null;
@@ -518,6 +519,7 @@ function paso(p,fin,ya){
   if(p.opciones){ elegirOpcion(p.opciones,fin); return; }
   if(p.apaga){ ocupado=true; cuadroVe(false); $("fondo").classList.add("apagado"); if(p.vacio) lienzo.animate([{opacity:1},{opacity:0}],{duration:1000,fill:"forwards",id:"vacio"});
     luego(1100,()=>{ if(p.vacio){ borraActor(); vistos.clear(); llenaLienzo(); } ocupado=false; fin(); }); return; }
+  if(p.vacia){ ocupado=true; cuadroVe(false); borraActor(); enPuesto(p.vacia); luego(p.ms||1500,()=>{ ocupado=false; fin(); }); return; }
   if(p.seva){ ocupado=true; cuadroVe(false); lienzo.animate([{opacity:1},{opacity:0}],{duration:900,fill:"forwards",id:"vacio"}); luego(1300,()=>{ borraActor(); vistos.clear(); llenaLienzo(); ocupado=false; fin(); }); return; }
   if(p.aparece&&p.sale&&actor.quien){ ocupado=true; cuadroVe(false); lienzo.animate([{opacity:1},{opacity:0}],{duration:400,fill:"forwards",id:"vacio"}); luego(500,()=>{ borraActor(); llenaLienzo(); paso({...p,sale:false},fin); }); return; }
   if(p.aparece){ const c=CASO.personajes[p.aparece]; ocupado=true; cuadroVe(false); vistos.add(c.hoja); poneQuieto(c.hoja,p.gesto||c.gesto);
@@ -612,6 +614,7 @@ function fotosDe(p){
   const r=[], P=CASO.personajes, lugar=n=>{ if(PUESTOS[n]) r.push(`${TRIB}${n}.webp`,...(PUESTOS[n].mesa?[`${TRIB}mesa-${n}.webp`]:[])); };
   for(const f of [p.fondo,p.escena?.fondo,p.toma?.img,...lugaresDe(p).map(l=>l.fondo)]) if(f&&f!=="negro") r.push(f,CASO.delante?.[f]?.img);
   if(p.puesto||puesto||p.testimonio||p.lugar==="tribunal") lugar(p.puesto||P[p.quien]?.puesto);
+  if(p.vacia) lugar(p.vacia);
   if(p.escena?.quien) lugar(p.escena.puesto||P[p.escena.quien].puesto);
   if(puesto) for(const [q] of p.reacciones||[]) lugar(P[q]?.puesto);
   if(p.burbuja) r.push(`assets-hd/burbujas/${p.burbuja}.webp`);
