@@ -10,7 +10,7 @@ CASOS_HD.caso2={
     grabadora:{nombre:"Grabadora de Hertz", texto:"Reproductor portátil perteneciente a Gean Hertz. Contiene antiguas comunicaciones militares de la guerra contra Ruxia.", img:"assets-hd/pruebas/a82-grabadora.webp"},
     diario:{nombre:"Diario de campaña", texto:"Diario del escuadrón de élite que contiene registros de la guerra contra Ruxia. Hay unas páginas arrancadas; se alcanza a leer «La despedida del comandante en jefe».", img:"assets-hd/pruebas/a82-diario.webp"},
     equipaje:{nombre:"Equipaje de la milicia", texto:"Caja encontrada en la bodega del A82. Las demás están ordenadas; esta está ligeramente doblada y fuera de lugar.", img:"assets-hd/pruebas/a82-equipaje.webp"},
-    revolver:{nombre:"Revólver", texto:"El arma del crimen, encontrada en la bodega del A82. Tiene huellas del acusado.", img:"assets-hd/pruebas/revolver.svg"} },      // revólver: dibujo y texto provisorios. Equipaje: texto mío, con lo que dice Cross (el dueño lo dejó a mi gusto)
+    pistola:{nombre:"Pistola", texto:"El arma del crimen, encontrada en la bodega del A82. Tiene huellas del acusado.", img:"assets-hd/pruebas/pistola.svg"} },      // pistola: dibujo y texto provisorios. Equipaje: texto mío, con lo que dice Cross (el dueño lo dejó a mi gusto)
     // ya recortadas, esperan su lugar en el guion: a82-autopsia, a82-plano, a82-boina, a82-pasajeros
   delante:{ [DETENCION]:{img:"assets-hd/fondos/centro-detencion-marco.webp", tras:["policia"]} },      // Reaper queda detrás del vidrio; Remi, de este lado
   personajes:{
@@ -782,7 +782,7 @@ CASOS_HD.caso2={
         {quien:"juez", gesto:"comprension", musica:null, texto:"Vaya, el arma del crimen."},
         {quien:"fiscal", gesto:"habla", texto:"Pido, por favor, que se integre al expediente, su señoría."},
         {quien:"fiscal", gesto:"ironia", texto:"Lo dejé para el final."},
-        {quien:"fiscal", gesto:"habla", sfx:"badum", velocidad:"normal", prueba:"revolver", texto:"El arma del crimen... tiene huellas del acusado."},
+        {quien:"fiscal", gesto:"habla", sfx:"badum", velocidad:"normal", prueba:"pistola", texto:"El arma del crimen... tiene huellas del acusado."},
         {quien:"fiscal", gesto:"risa", texto:"Ja."},
         {quien:"justo", gesto:"nervios", texto:"(S-señor Reaper... no mencionó eso tampoco.)"},
         {quien:"juez", gesto:"asentimiento", texto:"Su interrogatorio, señor Hayes."}],
@@ -804,7 +804,7 @@ CASOS_HD.caso2={
         {quien:"bluff", gesto:"seriedad", texto:"Estaba mirando hacia la puerta. En el suelo."},
         {quien:"bluff", gesto:"seriedad", texto:"Ahí fue donde le dispararon."},
         {quien:"bluff", gesto:"normal", texto:"Tenía su boina, su chaqueta. Toda su indumentaria."}]},
-      {gesto:"seriedad", texto:"También inspeccionamos el mismo lugar, donde encontramos el arma del crimen: un revólver.", presionar:[
+      {gesto:"seriedad", texto:"También inspeccionamos el mismo lugar, donde encontramos el arma del crimen: una pistola.", presionar:[
         {quien:"justo", gesto:"firme", texto:"¿Revisaron cuántas balas disparó?"},
         {quien:"bluff", gesto:"normal", texto:"Así es. Solo una, y coincide con la herida del crimen."},
         {quien:"bluff", gesto:"seriedad", texto:"Además de las huellas de Reaper."},
