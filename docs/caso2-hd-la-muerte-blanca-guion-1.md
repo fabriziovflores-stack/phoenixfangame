@@ -1,4 +1,4 @@
-# Caso 2 · «La Muerte Blanca» · Guion, primera parte (versión 2)
+# Caso 2 · «La Muerte Blanca» · Guion, primera parte (versión 3)
 Desde el vuelo hasta el final del primer juicio, sobre el guion original del dueño: mismo orden, mismos bloqueos y mismos tutoriales escondidos.
 
 **🔹 = frase nueva o cambiada.** Todo lo que no lleva 🔹 es el texto del dueño, tal como está en el juego. (Entre paréntesis = pensamiento. ✔ = respuesta correcta.)
@@ -382,8 +382,8 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Reaper:** Me tropecé con algo, lo recogí, y le hablé. Unos dos minutos.
 🔹 **Reaper:** No quiso contestarme.
 🔹 **Cross:** ¿Y después?
-🔹 **Reaper:** Después gritaron. Y me dijeron que estaba muerto.
-🔹 **Cross:** (¿Cómo que se lo dijeron? ¡Estaba delante de él!)
+🔹 **Reaper:** Después gritaron. Y me dijeron que estaba muerto. De un disparo.
+🔹 **Cross:** (¿C-cómo que se lo dijeron? ¡Estaba delante de él!)
 **Reaper:** Veníamos de una delegación de Ruxia.
 **Reaper:** Estamos en tiempos de paz, sabe.
 **Reaper:** Este caso... puede tener consecuencias gravísimas.
@@ -401,7 +401,7 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 **Reaper:** ...
 **Reaper:** No, señor Hayes. No lo hice.
 🔹 **Reaper:** Hay una razón por la que no pude ser yo.
-🔹 **Cross:** ¡Eso es justo lo que necesito! ¡Dígamela!
+🔹 **Cross:** ¡E-eso es justo lo que necesito! ¡Dígamela!
 🔹 **Reaper:** No puedo, señor. Se lo juré al comandante.
 🔹 **Cross:** Señor Reaper... el comandante está muerto.
 🔹 **Reaper:** Sí, señor.
@@ -536,10 +536,10 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Hertz:** Nah, una turbulencia. O un trueno. Es que se había ido la luz.
 🔹 **Cross:** ¿Se fue la luz?
 🔹 **Hertz:** ¡Un rayo! ¡Cataplum! ¡Yo no toqué nada!
-🔹 **Cross:** No le he preguntado si...
+🔹 **Cross:** Yo no dije que...
 🔹 **Hertz:** ¡Nada de nada!
 🔹 **Hertz:** La arreglé yo mismo. Cuatro minutos. ¡Récord!
-🔹 **Cross:** (Está orgulloso y asustado al mismo tiempo. Qué cara tan complicada.)
+🔹 **Cross:** (N-ni siquiera se lo pregunté.)
 🔹 **Cross:** ¿Y Reaper?
 🔹 **Hertz:** Volvió la luz, y se levantó. Luego... ya sabe.
 🔹 **Cross:** ¿Discutió alguna vez con el comandante?
@@ -548,8 +548,8 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Hertz:** Antes de despegar, el comandante le dijo una cosa.
 🔹 **Hertz:** «Mañana se acaba todo para usted, muchacho».
 🔹 **Remi:** ¿Se acaba todo?
-🔹 **Hertz:** Weasley se quedó sin respirar once segundos. Los conté.
-🔹 **Cross:** (Lo iban a echar. Mi cliente tenía un motivo... y no me lo ha contado.)
+🔹 **Hertz:** Y Weasley dejó de hacer fuuu, fuuu. No respiró en once segundos. Los conté.
+🔹 **Cross:** (¿Lo iban a echar? E-eso no me lo contó...)
 
 ### Hablar: El código secreto
 🔹 **Hertz:** Pero yo sé algo que ustedes no saben.
@@ -559,7 +559,7 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Hertz:** «E. F, P. T, O, Z».
 🔹 **Hertz:** He probado doscientas catorce claves. Militares, navales, una de una sopa de letras...
 🔹 **Hertz:** Anoche casi lo tenía. Me salía «Elefante feliz, prohibido tocar».
-🔹 **Cross:** ¿Y?
+🔹 **Cross:** ¿Prohibido tocar... al elefante?
 🔹 **Hertz:** Me sobraban la O y la Z.
 **Remi:** Cada uno tiene sus pasatiempos, supongo...
 🔹 **Hertz:** ¿Quieren verla? Puedo prestarles mi libreta. Si descubre la respuesta, ¿me la dice?
@@ -760,7 +760,11 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 
 🔹 **Nora:** Soy Nora Vesper. Usted debe de ser el abogado de Weasley.
 🔹 **Cross:** Cross Hayes, comandante.
-🔹 **Nora:** Entonces Weasley ha tenido suerte. Quédense un poco más, si lo necesitan.
+🔹 **Nora:** ¿Ha comido, señor Hayes?
+🔹 **Cross:** ¿E-eh? No, todavía no.
+🔹 **Nora:** Entonces no le quitaré mucho tiempo. Quédense un poco más, si lo necesitan.
+🔹 **Remi:** ¡Me encanta su capa! ¿Pesa mucho?
+🔹 **Nora:** Muchísimo. Pero una se acostumbra.
 🔹 **Remi:** *(En voz baja.)* Cross. Quiero ser ella cuando sea mayor.
 
 ### Hablar: Weasley Reaper
@@ -769,11 +773,13 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Nora:** Ese niño no le haría daño a nadie, señor Hayes. Se lo aseguro.
 🔹 **Cross:** ¿Lo diría en el juicio?
 🔹 **Nora:** Diría lo que creo. Pero nadie me va a preguntar lo que creo.
-🔹 **Nora:** Me van a preguntar quién más pudo hacer ese disparo. A oscuras, desde la puerta.
+🔹 **Nora:** Doce metros, a oscuras, con el avión sacudiéndose. El inspector lo probó hoy con sus tiradores.
+🔹 **Cross:** ¿Y?
+🔹 **Nora:** Ninguno acertó. Por eso me van a preguntar quién más pudo hacerlo.
 🔹 **Cross:** ¿Y qué respondería?
 🔹 **Nora:** ...
 🔹 **Nora:** La verdad. Que solo la Muerte Blanca.
-🔹 **Cross:** (Es la persona más amable del avión, y acaba de hundirme con una frase.)
+🔹 **Cross:** (Y-y lo dice con tanta amabilidad...)
 
 ### Hablar: Abel Stone
 🔹 **Nora:** Serví a su lado once años. Todavía espero que se queje de las rodillas.
@@ -825,6 +831,21 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 **Cross:** Estoy... ansioso. La verdad.
 **Remi:** ¿El señor Magnum vendrá?
 **Cross:** No lo sé, no lo he visto desde ayer.
+*(Entra Reaper, escoltado. Se inclina ante Remi.)*
+
+🔹 **Reaper:** Buenos días, señor Hayes.
+🔹 **Remi:** Yo soy Remi.
+🔹 **Reaper:** ¡B-buenos días, señorita! *(Se inclina ante Cross.)*
+🔹 **Cross:** Señor Reaper... «Mañana se acaba todo para usted, muchacho».
+🔹 **Reaper:** ¡...!
+🔹 **Cross:** ¿Por qué no me lo contó?
+🔹 **Reaper:** Porque no sé qué quiso decir. Estuve todo el vuelo queriendo preguntárselo.
+🔹 **Reaper:** Señor Hayes, si me condenan... ¿alguien puede contestar las cartas?
+🔹 **Cross:** No lo van a condenar.
+🔹 **Cross:** (O-ojalá me hubiera salido más convincente.)
+
+*(Se lo llevan.)*
+
 **Remi:** ¡Revisa el expediente!
 **Cross:** Gracias. Mantén la postura durante el juicio. Por favor.
 **Juez:** Se abre la sesión en contra del acusado Weasley Reaper por asesinato.
@@ -1039,10 +1060,12 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 
 1. Una vez que detuvimos al acusado, procedimos a registrar sus pertenencias personales.
 2. Entre ellas encontramos un antiguo diario que contenía información sobre la guerra contra Ruxia.
-3. Encontramos el diario en el compartimiento superior correspondiente al asiento D3, ocupado por el acusado. *(reemplaza a la anterior)*
-4. Comparamos la letra y confirmamos que el diario pertenecía al señor Reaper.
-5. Aunque, curiosamente, al diario le faltaban unas cuantas páginas. Alguien las había arrancado.
-6. ¡Por supuesto, el acusado era el único que había tenido acceso al diario durante el vuelo!
+
+2 (nueva). Encontramos el diario en el compartimiento superior correspondiente al asiento D3, ocupado por el acusado. *(aparece al presionar la 1)*
+
+3. Comparamos la letra y confirmamos que el diario pertenecía al señor Reaper.
+4. Aunque, curiosamente, al diario le faltaban unas cuantas páginas. Alguien las había arrancado.
+5. ¡Por supuesto, el acusado era el único que había tenido acceso al diario durante el vuelo!
 
 **Presionar 1**
 **Cross:** ¿Qué entiende exactamente por pertenencias personales?
@@ -1053,7 +1076,7 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 **Bluff:** ¡Vaya! ¡Veo que estás prestando atención!
 **Cross:** (Lo mencionó hace menos de cinco minutos...)
 
-**Presionar 3**
+**Presionar 2**
 **Cross:** ¿Cada pasajero disponía de un compartimiento individual?
 **Bluff:** ¿Individual? ¡Ja!
 **Bluff:** ¿Cuándo fue la última vez que viajaste en avión, chico?
@@ -1062,7 +1085,7 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 **Remi:** ¿Nunca has viajado en avión, Hayes?
 **Cross:** (¡Eso no viene al caso!)
 
-**Presionar 4**
+**Presionar 3**
 **Cross:** ¿Toda la letra del diario correspondía a la de mi cliente?
 **Bluff:** La gran mayoría.
 **Cross:** ¿La gran mayoría?
@@ -1075,7 +1098,7 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 **Raskolnikov:** Apréndete el sermón, peón.
 **Cross:** (Qué falta de respeto...)
 
-**Presionar 5**
+**Presionar 4**
 **Cross:** Inspector, me llama la atención algo que acaba de decir.
 **Bluff:** ¿Ah, sí?
 **Cross:** «Alguien las había arrancado».
@@ -1090,7 +1113,7 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 **Raskolnikov:** Continúa.
 **Cross:** (Agh... Me apagó la llama justo cuando empezaba a arder.)
 
-**Presionar 6**
+**Presionar 5**
 **Cross:** ¿Cómo puede estar tan seguro de que nadie más tuvo acceso al diario?
 **Bluff:** Vamos, chico. ¡Lo encontramos entre sus pertenencias y hasta comprobamos que era su letra!
 **Bluff:** ¿Qué más necesitas?
@@ -1195,11 +1218,14 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Bluff:** Siete. Uno le dio al techo. Otro, al avión de al lado.
 🔹 **Bluff:** Ninguno le dio al muñeco.
 🔹 **Raskolnikov:** ¿Quién queda, peón?
-🔹 **Cross:** (La Muerte Blanca. Todo vuelve a la Muerte Blanca.)
+🔹 **Cross:** (La Muerte Blanca... O sea, mi cliente.)
 🔹 **Raskolnikov:** No discutas las manos. Discute los ojos.
 🔹 **Raskolnikov:** Y esos ojos solo los tiene él.
 🔹 **Juez:** Hmm. Por más vueltas que le demos, el disparo sigue siendo el disparo.
-🔹 **Cross:** (Me ha dejado ganar... para que se note que no sirve de nada.)
+🔹 **Cross:** (Agh... Gané, y estoy peor que antes.)
+🔹 **Raskolnikov:** Y le sobraba un motivo. «Mañana se acaba todo para usted, muchacho».
+🔹 **Raskolnikov:** Se lo dijo Stone ese mismo día. Yo sé lo que hace una frase así con un hombre.
+🔹 **Cross:** (¿Por qué está mirando la mesa del señor Magnum?)
 🔹 **Raskolnikov:** Querías a Hertz. Te lo doy. Él sabe que tu cliente lo tenía planeado.
 
 ## Testimonio · Hertz · «El código secreto»
@@ -1208,6 +1234,8 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Juez:** ¿Aplaudir?
 🔹 **Hertz:** *(¡Clap!)* ... Oooh. Dos segundos de eco. ¿Es roble?
 🔹 **Juez:** ¡Sí! ¡Lo elegí yo! ¡Nadie me había dicho nada!
+🔹 **Hertz:** Usted también suena muy bien, señor fiscal. Grave. Como un contrabajo enfadado.
+🔹 **Raskolnikov:** ...
 🔹 **Raskolnikov:** Testigo. El código.
 🔹 **Hertz:** ¿Tengo que contarlo? Es que Weasley es mi amigo.
 🔹 **Raskolnikov:** Por eso te creerán.
@@ -1244,7 +1272,8 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 
 **Presionar 4**
 🔹 **Cross:** ¿Está seguro de que nadie más lo conoce?
-🔹 **Hertz:** Doscientas catorce claves, señor Hayes. Y mi abuela, que hacía crucigramas.
+🔹 **Hertz:** Le pregunté a todo el mundo. A tres generales. A mi abuela, que hace crucigramas.
+🔹 **Hertz:** Mi abuela fue la que llegó más lejos.
 🔹 **Raskolnikov:** Una clave es una puerta cerrada. Nadie cierra una puerta si detrás no hay nada.
 🔹 **Cross:** (Ahí detrás está lo que Reaper no quiere contarme.)
 
@@ -1254,7 +1283,7 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 **✔ Presentar la ficha de reclutamiento en la 4 (o en la 2)**
 
 **Cross:** ¡PROTESTO!
-🔹 **Cross:** Señor Hertz, me temo que va a dormir muy bien esta noche. O muy mal.
+🔹 **Cross:** Señor Hertz... creo que ya sé lo que dice su código.
 🔹 **Hertz:** ¿Lo resolvió? ¡¿LO RESOLVIÓ?!
 🔹 **Cross:** No es un código. Está impreso. Cuelga en miles de paredes por todo el país.
 🔹 **Cross:** Esta es la ficha de reclutamiento de mi cliente. Lea lo que leyó él ese día.
@@ -1269,8 +1298,8 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Raskolnikov:** Vista: cien. Gracias por traer la prueba tú mismo.
 🔹 **Juez:** ¡Es verdad! ¡Un cien!
 🔹 **Cross:** (No. Espera.)
-🔹 **Cross:** (Lo repite cuando tiene miedo. Seis años después. Sin fallar una letra.)
-🔹 **Cross:** (Uno no recuerda así algo que *vio* una vez...)
+🔹 **Cross:** (Seis años después, y todavía lo repite. Sin fallar una letra.)
+🔹 **Cross:** (Yo también leí ese cartel alguna vez. Y no me acuerdo de nada.)
 🔹 **Raskolnikov:** Te has quedado callado.
 🔹 **Cross:** Su señoría. Mi cliente no leyó ese cartel. Se lo aprendió de memoria.
 🔹 **Juez:** ¿De memoria? ¿Y para qué haría alguien eso?
@@ -1283,7 +1312,7 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 - **Porque no podía leerlo** ✔
 
 🔹 **Cross:** (La ventana que le da igual. La letra enorme. La firma en la mesa. El perchero.)
-🔹 **Cross:** (Dios mío. El perchero.)
+🔹 **Cross:** (E-el perchero...)
 🔹 **Cross:** Porque... no podía leerlo.
 🔹 **Juez:** ¿Cómo dice?
 🔹 **Cross:** Weasley Reaper no ve, su señoría.
@@ -1295,13 +1324,13 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 *(Estallido del público. Mazo, mazo, mazo.)*
 
 🔹 **Remi:** ¡¿QUÉEEEE?!
-🔹 **Cross:** (Hasta mi ayudante está en mi contra.)
+🔹 **Cross:** (¡T-tú estás de mi lado, Remi!)
 **Raskolnikov:** ...
 🔹 **Raskolnikov:** Retíralo.
 **Cross:** ¿Q-qué?
 🔹 **Raskolnikov:** Cuarenta hombres volvieron a casa por esos ojos. No los ensucies para ganar una mañana.
 🔹 **Raskolnikov:** Retíralo.
-🔹 **Cross:** (Por primera vez no parece un fiscal.)
+🔹 **Cross:** (Le tiembla la voz...)
 🔹 **Reaper:** ¡NO ES VERDAD!
 **Cross:** ¡...!
 🔹 **Reaper:** ¡Eso no es verdad, señor! ¡Yo veo! ¡Veo perfectamente!
@@ -1319,8 +1348,7 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Cross:** Voy a tener que contrainterrogar a mi propio cliente.
 🔹 **Remi:** ¿Eso se puede?
 🔹 **Cross:** No lo sé. En el libro no salía.
-🔹 **Cross:** (Lo juró. Va a defender esa mentira hasta el final.)
-🔹 **Cross:** (Y si la defiende bien... lo condenan.)
+🔹 **Cross:** (Lo juró. Y si cumple ese juramento... lo condenan.)
 
 ## Testimonio · Reaper · «Yo soy la Muerte Blanca»
 
@@ -1331,13 +1359,13 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 5. Entonces gritaron, y supe que estaba muerto. Eso es todo, señor.
 
 **Presionar 1**
-🔹 **Cross:** Hoy se inclinó ante Remi y la llamó «señor».
-🔹 **Reaper:** Es... muy marcial, señor.
-🔹 **Remi:** ¿Gracias?
+🔹 **Cross:** Esta mañana confundió a Remi conmigo.
+🔹 **Reaper:** Es que... los dos tienen mucha presencia, señor.
+🔹 **Remi:** ¡Gracias!
 🔹 **Cross:** Y saludó a un perchero.
 🔹 **Reaper:** Era un perchero de aspecto muy digno.
 🔹 **Juez:** ¡Es cierto! ¡Yo también lo saludo cuando paso!
-🔹 **Cross:** (El juez no está ayudando a nadie.)
+🔹 **Cross:** (N-no me está ayudando, su señoría.)
 
 **Presionar 2**
 🔹 **Cross:** ¿Le vio la cara?
@@ -1346,14 +1374,19 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Reaper:** ... Era una cara de comandante, señor.
 🔹 **Raskolnikov:** Era un hombre muerto. A esa hora Stone ya no llamaba a nadie.
 🔹 **Raskolnikov:** Cada vez que abre la boca, se condena un poco más. Déjalo sentarse, peón.
-🔹 **Cross:** (Algo hay ahí. Pero ahora no puedo soltar lo otro.)
+🔹 **Cross:** (Tiene razón. El comandante ya estaba muerto... ¿Entonces a quién vio?)
+
+**Presentar la autopsia en la 2** *(no castiga)*
+🔹 **Cross:** ¡Pero si el comandante ya había muerto! ¡No pudo llamarlo!
+🔹 **Raskolnikov:** Eso ya lo dije yo. O tu cliente miente, o se equivocó de persona. ¿Cuál de las dos?
+🔹 **Cross:** (T-todavía no puedo demostrarlo. Antes tengo que probar que no ve.)
 
 **Presionar 3**
 🔹 **Cross:** ¿Había luz en la bodega?
 🔹 **Reaper:** Sí, señor. Ya había vuelto. Se veía... se veía todo muy bien.
 🔹 **Cross:** ¿Seguro? ¿No estaba oscuro?
 🔹 **Reaper:** No, señor. Clarísimo.
-🔹 **Cross:** (Acaba de quitarme la única excusa que le quedaba.)
+🔹 **Cross:** (¡P-pero si le estaba dando una salida!)
 
 **Presionar 4**
 🔹 **Cross:** ¿Qué le decía?
@@ -1361,6 +1394,8 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Reaper:** Y le di las gracias. Por si era la última vez.
 🔹 **Cross:** ¿Y él?
 🔹 **Reaper:** Nada, señor. Él nunca me había dejado sin respuesta.
+🔹 **Raskolnikov:** ... Todos lo hacen, tarde o temprano.
+🔹 **Raskolnikov:** Continúa.
 🔹 **Juez:** *(Se suena la nariz.)* Perdón. Es... el polvo del roble.
 
 **Presionar 5**
@@ -1397,11 +1432,11 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 - **Porque no vio que estaba muerto** ✔
 
 🔹 **Cross:** ¡Porque no lo vio! ¡No vio la herida! ¡No vio la sangre!
-🔹 **Cross:** ¡Vio un bulto en el suelo, y le dio las gracias!
+🔹 **Cross:** ¡Vio un bulto en el suelo... y creyó que era un hombre enojado con él!
 
 🔹 *(Golpe en la mesa.)*
 
-🔹 **Raskolnikov:** ¡Finge! ¡Es un truco, y se lo has enseñado tú!
+🔹 **Raskolnikov:** ¡Finge! ¡Es un truco! ¡Un truco de los de ese hombre!
 🔹 **Cross:** ¿Finge? El que finge ser ciego quiere que le crean.
 🔹 **Cross:** ¡Mírelo! ¡Lleva seis años rogando que nadie lo descubra! ¡Me lo está rogando ahora!
 🔹 **Raskolnikov:** ... Entonces demuéstralo. Aquí. Ante todos.
@@ -1473,12 +1508,12 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Raskolnikov:** Seis años dándole las gracias a quien no era.
 🔹 **Cross:** (Igual que él.)
 🔹 **Raskolnikov:** ¿Qué hay en un nombre? Nada, me decía yo.
-🔹 **Raskolnikov:** Ahora mira. Una vida entera.
+🔹 **Raskolnikov:** Y mira lo que había. Seis años de la vida de un muchacho.
 
 🔹 *(Se endereza.)*
 
 🔹 **Raskolnikov:** Pero te diré lo que veo, Hayes. No es una victoria.
-🔹 **Cross:** (Me ha llamado por mi nombre.)
+🔹 **Cross:** (Me llamó por mi nombre...)
 🔹 **Raskolnikov:** Dije que solo la Muerte Blanca pudo hacer ese disparo. Lo mantengo.
 🔹 **Raskolnikov:** Tú dices que él no es la Muerte Blanca. Te creo.
 🔹 **Raskolnikov:** Entonces júntalo.
@@ -1548,7 +1583,7 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Nora:** ¿Y ya sospechan quién es? La verdadera.
 🔹 **Cross:** Todavía no.
 🔹 **Nora:** Claro.
-🔹 **Nora:** Seis años en todas las tarjetas, en todos los diarios... Y hasta hoy nadie se lo había preguntado.
+🔹 **Nora:** Seis años en todas las tarjetas, en todos los diarios... Y hasta hoy nadie se había preguntado quién era.
 🔹 **Remi:** Debe de sentirse muy sola.
 🔹 **Nora:** ...
 🔹 **Nora:** Buenas noches, señorita Colt.
