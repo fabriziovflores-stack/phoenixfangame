@@ -36,7 +36,7 @@ Abel se retira. Al aterrizar va a contarlo todo, y ya se lo dictó a Reaper en e
 | 2 | El capitán pide abrocharse los cinturones. Arriba se abre la tapa de Hertz. La sujetan **Hertz, Reaper y Bertha** |
 | 3 | Nora llama al capitán desde la bodega. Abel le pide el teléfono y solicita que los espere la policía militar |
 | 4 | Discuten. Abel tiene un solo brazo bueno, así que **aprieta el teléfono contra el cuello** para que el capitán no oiga. Nora dispara. La bala cruza el cuello y **se queda dentro del teléfono** |
-| 5 | El capitán repite «¿aló, aló?». Nora cuelga. Arranca las hojas, las esconde en el forro de una caja, apaga la luz y sube |
+| 5 | El capitán repite «¿hola?, ¿hola?». Nora cuelga. Arranca las hojas, las esconde en el forro de una caja, apaga la luz y sube |
 | 6 | Bertha se pone en el baño el uniforme de repuesto de Abel. Quiere que Nora le responda qué pasó en Ruxia |
 | 7 | Reaper baja a buscar su diario. **Le tiene terror a la oscuridad**: entra a tientas y sube con los ojos cerrados. No ve el cuerpo |
 | 8 | Arriba choca con «Stone». Lo manda a su asiento y le ataja la boina |
@@ -138,10 +138,10 @@ Se queda casi todo lo tuyo: la oficina, el aeropuerto, Reaper, Bluff, Hertz, la 
 **CROSS:** (No supe qué contestar, así que miré el teléfono.)  
 
 **Teléfono verde** *(está al lado del botiquín)*
-**CROSS:** ¿Aló?  
-**CAPITÁN:** ¿Aló?  
+**CROSS:** ¿Hola?  
+**CAPITÁN:** ¿Hola?  
 **CROSS:** Buenas tardes, capitán. Soy el de antes.  
-**CAPITÁN:** ¿Aló? ¿Hay alguien?  
+**CAPITÁN:** ¿Hola? ¿Hay alguien?  
 **CROSS:** ¡Soy yo!  
 **CAPITÁN:** Estimado pasajero, respirar en el teléfono no es un servicio de esta aerolínea.  
 **CROSS:** ¡NO ESTOY RESPIRANDO!  
@@ -925,7 +925,7 @@ Sigue desde «¡Orden en la sala!».
 **CAPITÁN:** Perfecto. Él pidió que lo esperara la policía militar.  
 **CAPITÁN:** Después se oyó un roce, como cuando uno tapa el teléfono. Y ya no los oí más.  
 **CROSS:** ¿Cortaron?  
-**CAPITÁN:** No. Repetí «¿aló, aló?». Recién ahí colgaron.  
+**CAPITÁN:** No. Repetí «¿hola?, ¿hola?». Recién ahí colgaron.  
 **CROSS:** ¿Desde qué teléfono llamaban?  
 **CAPITÁN:** Suena igual con todos. Yo solo sé que alguien lo levantó.  
 **CROSS:** ¿Y llamaron otra vez?  
@@ -988,7 +988,7 @@ Sigue desde «¡Orden en la sala!».
 **REMI:** ¡Espera! No nos despedimos del capitán.  
 **CROSS:** Remi, ese teléfono está malo.  
 **REMI:** Pobre. Le pusieron cinco estrellas y nadie le habla. *(Lo levanta.)* ¡Buenas noches, capitán!  
-**CAPITÁN:** ¿Aló? ¿Aló?  
+**CAPITÁN:** ¿Hola? ¿Hola?  
 **REMI:** No me oye.  
 **CROSS:** Es la tormenta. Ya nos dijo Bertha que...  
 **CROSS:** ...  
@@ -1026,7 +1026,7 @@ Sigue desde «¡Orden en la sala!».
 1. El capitán pidió los cinturones. Lo llamé desde la cabina para avisarle que la carga estaba segura.
 2. Abel estaba conmigo. Me pidió el teléfono y habló con él.
 3. Nadie nos vio. Los otros tres peleaban con la tapa del señor Hertz.
-4. De pronto el capitán dejó de oírnos. Repetía «¿aló, aló?». Esperé un momento y colgué.
+4. De pronto el capitán dejó de oírnos. Repetía «¿hola?, ¿hola?». Esperé un momento y colgué.
 5. Abel me dijo que bajaba. Por eso me extrañó verlo arriba tan pronto.
 
 **Presionar 1**
@@ -1122,14 +1122,14 @@ Sigue desde «¡Orden en la sala!».
 
 *(Cross lo levanta.)*  
 *¿Qué le digo?*
-- «Aló» → *CAPITÁN: Buenos días, abogado.* / *RASKOLNIKOV: Felicitaciones. Sabes usar un teléfono.* (vuelve a la pregunta)
+- «Hola» → *CAPITÁN: Buenos días, abogado.* / *RASKOLNIKOV: Felicitaciones. Sabes usar un teléfono.* (vuelve a la pregunta)
 - «Soy Cross Hayes» → *CAPITÁN: Lo sospechaba.* (vuelve a la pregunta)
 - **(No decir nada)** ✔
 
 **CROSS:** ...  
 **CAPITÁN:** Estimado pasajero, le habla su capitán.  
 **CROSS:** ...  
-**CAPITÁN:** ¿Aló? ¿Hay alguien?  
+**CAPITÁN:** ¿Hola? ¿Hay alguien?  
 **RASKOLNIKOV:** ...  
 **CROSS:** Señor Raskolnikov. ¿Cuántas palabras dije?  
 **RASKOLNIKOV:** ... Ninguna.  
@@ -1199,9 +1199,9 @@ Sigue desde «¡Orden en la sala!».
 
 **CROSS:** Un muerto no cuelga el teléfono, comandante.  
 **CROSS:** Y nosotros sabemos quién lo hizo. Está en el acta.  
-**CROSS:** «Repetía "¿aló, aló?". Esperé un momento **y colgué**».  
+**CROSS:** «Repetía "¿hola?, ¿hola?". Esperé un momento **y colgué**».  
 **NORA:** ¡...!  
-**CROSS:** ¡El capitán decía «¿aló?» porque la bala ya estaba adentro!  
+**CROSS:** ¡El capitán decía «¿hola?» porque la bala ya estaba adentro!  
 **CROSS:** ¡Cuando usted colgó ese teléfono, Abel Stone ya estaba en el suelo!  
 
 *(Nora retrocede.)*  
