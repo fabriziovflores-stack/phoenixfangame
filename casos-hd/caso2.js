@@ -9,7 +9,8 @@ CASOS_HD.caso2={
   pruebas:{ nota:{nombre:"Solicitud de defensa", texto:"Nota de Weasley Reaper para presentar al juzgado.", img:"assets-hd/pruebas/nota-reaper.svg"},      // dibujo y texto provisorios
     grabadora:{nombre:"Grabadora de Hertz", texto:"Reproductor portátil perteneciente a Gean Hertz. Contiene antiguas comunicaciones militares de la guerra contra Ruxia.", img:"assets-hd/pruebas/a82-grabadora.webp"},
     diario:{nombre:"Diario de campaña", texto:"Diario del escuadrón de élite que contiene registros de la guerra contra Ruxia. Hay unas páginas arrancadas; se alcanza a leer «La despedida del comandante en jefe».", img:"assets-hd/pruebas/a82-diario.webp"},
-    equipaje:{nombre:"Equipaje de la milicia", texto:"Caja encontrada en la bodega del A82. Las demás están ordenadas; esta está ligeramente doblada y fuera de lugar.", img:"assets-hd/pruebas/a82-equipaje.webp"} },      // texto mío, con lo que dice Cross (el dueño lo dejó a mi gusto)
+    equipaje:{nombre:"Equipaje de la milicia", texto:"Caja encontrada en la bodega del A82. Las demás están ordenadas; esta está ligeramente doblada y fuera de lugar.", img:"assets-hd/pruebas/a82-equipaje.webp"},
+    revolver:{nombre:"Revólver", texto:"El arma del crimen, encontrada en la bodega del A82. Tiene huellas del acusado.", img:"assets-hd/pruebas/revolver.svg"} },      // revólver: dibujo y texto provisorios. Equipaje: texto mío, con lo que dice Cross (el dueño lo dejó a mi gusto)
     // ya recortadas, esperan su lugar en el guion: a82-autopsia, a82-plano, a82-boina, a82-pasajeros
   delante:{ [DETENCION]:{img:"assets-hd/fondos/centro-detencion-marco.webp", tras:["policia"]} },      // Reaper queda detrás del vidrio; Remi, de este lado
   personajes:{
@@ -747,11 +748,15 @@ CASOS_HD.caso2={
     {quien:"justo", gesto:"protesto", burbuja:"protesto", enPose:true, espera:400, texto:"Su señoría. El fiscal está acosando a mi cliente."},
     {quien:"juez", gesto:"asentimiento", texto:"Ha lugar."},
     {quien:"juez", gesto:"preocupacion", texto:"Señor... ¿Avtomat? E-eh... Quiero decir, Raskolnikov."},
-    {quien:"fiscal", gesto:"soberbia", texto:"Afirmativo, su señoría."},
-    {quien:"fiscal", gesto:"ironia", texto:"No necesito escuchar a gente culpable."},
-    {quien:"fiscal", gesto:"soberbia", texto:"Y mucho menos que el perro faldero lo defienda."},
+    {quien:"fiscal", gesto:"risa", texto:"Ja... esa pose."},
+    {quien:"fiscal", gesto:"ironia", texto:"¿También te enseñó eso?"},
+    {quien:"justo", gesto:"nervios", texto:"¿...?"},
+    {quien:"fiscal", gesto:"habla", texto:"Te doy un consejo."},
+    {quien:"fiscal", gesto:"habla", texto:"No le sigas tanto."},
+    {quien:"fiscal", gesto:"soberbia", texto:"No necesito testimonios de tu cliente."},
+    {quien:"fiscal", gesto:"soberbia", texto:"Y mucho menos que le defiendas."},
     {quien:"fiscal", gesto:"habla", texto:"Así que vamos a los hechos."},
-    {quien:"justo", gesto:"nervios", texto:"(... E-es muy diferente a Plumber.)"},
+    {quien:"justo", gesto:"nervios", texto:"(... E-está dominando el juicio como quiere.)"},
     {quien:"remi", gesto:"inspirada", texto:"E-es... ¡INCREÍBLE!"},
     {quien:"remi", gesto:"dibujando", texto:"Lo estaré dibujando."},
     {quien:"justo", gesto:"nervios", texto:"E-eres MI asistente, debes apoyarme a mí."},
@@ -770,6 +775,88 @@ CASOS_HD.caso2={
     {quien:"bluff", gesto:"guino", texto:"Ja. Soy el inspector Bluff."},
     {quien:"bluff", gesto:"normal", texto:"Fui asignado a este caso por el mismo señor que está aquí."},
     {quien:"bluff", gesto:"seriedad", texto:"Ahora diré lo que descubrimos de nuestra investigación."},
+
+    /* ---------- Bluff: «La investigación» ---------- */
+    {punto:"Testimonio de Bluff", testimonio:"La investigación", quien:"bluff", musica:"moderato",
+      entre:[
+        {quien:"juez", gesto:"comprension", musica:null, texto:"Vaya, el arma del crimen."},
+        {quien:"fiscal", gesto:"habla", texto:"Pido, por favor, que se integre al expediente, su señoría."},
+        {quien:"fiscal", gesto:"ironia", texto:"Lo dejé para el final."},
+        {quien:"fiscal", gesto:"habla", sfx:"badum", velocidad:"normal", prueba:"revolver", texto:"El arma del crimen... tiene huellas del acusado."},
+        {quien:"fiscal", gesto:"risa", texto:"Ja."},
+        {quien:"justo", gesto:"nervios", texto:"(S-señor Reaper... no mencionó eso tampoco.)"},
+        {quien:"juez", gesto:"asentimiento", texto:"Su interrogatorio, señor Hayes."}],
+      declaraciones:[
+      {gesto:"normal", texto:"Apenas aterrizó el avión A82, mi equipo de investigación procedió.", presionar:[
+        {quien:"justo", gesto:"firme", texto:"¿De inmediato?"},
+        {quien:"bluff", gesto:"guino", texto:"El equipo de la policía está mejorando, chico."},
+        {quien:"bluff", gesto:"normal", texto:"Además, fue llamado por el mismo Raskolnikov."},
+        {quien:"justo", gesto:"pensativo", texto:"Qué eficiencia. ¿Pero y al culpable?"},
+        {quien:"fiscal", gesto:"interrupcion", burbuja:"un-momento", enPose:true, espera:400, texto:"El culpable es tu cliente."},
+        {quien:"fiscal", gesto:"soberbia", texto:"Sigo contando cuántas veces has decepcionado a tu mentor."},
+        {quien:"justo", gesto:"nervios", texto:"(D-diablos. Siento que me va a contradecir todo lo que le digo.)"}]},
+      {gesto:"seriedad", texto:"Encontramos el cuerpo de Abel Stone en la bodega.", presionar:[
+        {quien:"justo", gesto:"firme", texto:"¿Cómo estaba el cuerpo?"},
+        {reacciones:[["bluff","sospecha"]], ms:1100},      // «Dudando. Luego el sobre» (guion del dueño)
+        {quien:"bluff", gesto:"testimonio", texto:"Serían trescientas rupias por la información."},
+        {quien:"juez", gesto:"sorpresa", texto:"S-señor Bluff, está usted en un tribunal."},
+        {quien:"bluff", gesto:"guino", texto:"Fue una jugarreta, su señoría."},
+        {quien:"bluff", gesto:"seriedad", texto:"Estaba mirando hacia la puerta. En el suelo."},
+        {quien:"bluff", gesto:"seriedad", texto:"Ahí fue donde le dispararon."},
+        {quien:"bluff", gesto:"normal", texto:"Tenía su boina, su chaqueta. Toda su indumentaria."}]},
+      {gesto:"seriedad", texto:"También inspeccionamos el mismo lugar, donde encontramos el arma del crimen: un revólver.", presionar:[
+        {quien:"justo", gesto:"firme", texto:"¿Revisaron cuántas balas disparó?"},
+        {quien:"bluff", gesto:"normal", texto:"Así es. Solo una, y coincide con la herida del crimen."},
+        {quien:"bluff", gesto:"seriedad", texto:"Además de las huellas de Reaper."},
+        {quien:"bluff", gesto:"normal", texto:"Chico, no alargues más esto. Te lo comenté en el aeropuerto."},
+        {quien:"fiscal", gesto:"soberbia", texto:"..."}]},      // sonriendo (guion del dueño)
+      {gesto:"normal", texto:"Pese a registrar el resto del avión, no encontramos ningún otro objeto que pudiera estar relacionado con el asesinato.", presionar:[
+        {quien:"justo", gesto:"firme", texto:"¿Revisaron absolutamente todo?"},
+        {quien:"bluff", gesto:"normal", texto:"Así es, hasta el compartimiento de combustible del avión."},
+        {quien:"bluff", gesto:"risa", texto:"Casi se quedan sin combustible en el aire. Ja."},
+        {quien:"bluff", gesto:"normal", texto:"Y a todos los pasajeros también los revisamos."},
+        {quien:"fiscal", gesto:"risa", texto:"Ja... ja... Te estás quedando sin tiempo, peón."}],
+       contra:"diario", contraLineas:[
+        {quien:"justo", gesto:"protesto", texto:"Señor Bluff. Creo que no revisaron todo el avión."},
+        {quien:"bluff", gesto:"nervios", musica:null, texto:"C-cómo que no."},
+        {quien:"bluff", gesto:"nervios", texto:"Recuerdo todos los asientos. Reaper iba en el D3... Hertz, en el D4."},
+        {quien:"justo", gesto:"confianza", texto:"Durante mi investigación, encontramos en el compartimiento..."},
+        {quien:"justo", gesto:"mesa", sfx:"deskslam", muestra:"assets-hd/pruebas/a82-diario.webp", texto:"Este diario."},
+        {quien:"justo", gesto:"firme", muestra:"assets-hd/pruebas/a82-diario.webp", texto:"El diario pertenece al señor Abel Stone."},
+        {quien:"justo", gesto:"firme", muestra:"assets-hd/pruebas/a82-diario.webp", texto:"Este es un diario cuyas páginas fueron arrancadas."},
+        {quien:"justo", gesto:"firme", muestra:"assets-hd/pruebas/a82-diario.webp", texto:"Se alcanza a leer «La despedida del comandante»."},
+        {quien:"justo", gesto:"protesto", texto:"¿Por qué no lo encontraron?"},
+        {quien:"fiscal", gesto:"interrupcion", burbuja:"un-momento", enPose:true, espera:400, texto:"¿Pertenece al señor Abel Stone?"},
+        {quien:"fiscal", gesto:"habla", texto:"¿Dónde dice eso, subordinado?"},
+        {quien:"justo", gesto:"nervios", texto:"E-eh..."},
+        {quien:"fiscal", gesto:"argumento", musica:"suspenso", texto:"Permíteme completar tu deducción."},
+        {quien:"fiscal", gesto:"habla", texto:"Encontraste un diario que dice «La despedida del comandante»."},
+        {quien:"fiscal", gesto:"ironia", texto:"¿Sabes de quién es ese diario?"},
+        {quien:"fiscal", gesto:"soberbia", texto:"El autor se encuentra en esta misma sala."},
+        {quien:"justo", gesto:"nervios", texto:"¿Q-qué?"},
+        {quien:"fiscal", gesto:"acusacion", sfx:"badum", velocidad:"normal", texto:"Ese diario es de tu propio cliente. Weasley Reaper."},
+        {quien:"justo", gesto:"impacto", sfx:"shock", texto:"¡Q-qué!"},
+        {quien:"justo", gesto:"nervios", texto:"(Otra cosa que no me dijo Reaper... Esto me está costando credibilidad.)"},
+        {quien:"fiscal", gesto:"ironia", texto:"De hecho, yo lo dejé ahí."},      // sonriendo (guion del dueño)
+        {quien:"justo", gesto:"nervios", texto:"¿Manipulaste una escena del crimen?"},
+        {quien:"justo", gesto:"firme", texto:"¿Para qué?"},
+        {quien:"fiscal", gesto:"habla", texto:"Para ver si han perdido el tiempo contigo."},
+        {quien:"fiscal", gesto:"soberbia", texto:"Yo lo estoy perdiendo, la verdad."},
+        {quien:"fiscal", gesto:"argumento", texto:"Imagínate, muchas horas de viaje. ¿Para qué?"},
+        {quien:"bluff", gesto:"normal", texto:"Salió tal como lo planeabas, Raskolnikov."},
+        {quien:"juez", gesto:"sorpresa", texto:"Increíble, señor Avtomat."},
+        {quien:"juez", gesto:"preocupacion", texto:"Pero... manipuló una escena del crimen."},
+        {quien:"fiscal", gesto:"habla", texto:"Usía, soy el fiscal del caso. Y tengo todo anotado."},
+        {quien:"fiscal", gesto:"argumento", texto:"¿No mencionó mi inspector que revisaron todo?"},
+        {quien:"fiscal", gesto:"soberbia", texto:"Nada fue adulterado."},
+        {quien:"fiscal", gesto:"habla", texto:"Entonces, Usía. ¿Por qué el acusado escribiría «La despedida del comandante»?"},
+        {quien:"juez", gesto:"sorpresa", sfx:"badum", velocidad:"normal", texto:"¡Tiene razón! ¡Estaba preparando el crimen, y escribiéndolo!"},
+        {quien:"bluff", gesto:"normal", texto:"Te lo dije, chico. Revisamos absolutamente todo."},
+        {quien:"justo", gesto:"nervios", texto:"(D-diablos.)"},
+        {quien:"remi", gesto:"susurrando", texto:"Cross..."},
+        {quien:"justo", gesto:"nervios", texto:"¿Qué?"},
+        {quien:"remi", gesto:"normal", texto:"¿Estamos seguros de que nosotros somos la defensa?"}]}
+    ]},
 
     {musica:null, toma:{img:"negro", sale:900, ms:300}},
     {letrero:["Continuará..."]}      // provisorio: hasta que llegue lo que sigue del juicio
