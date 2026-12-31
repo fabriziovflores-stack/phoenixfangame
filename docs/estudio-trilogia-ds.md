@@ -191,3 +191,19 @@ Reaper dice «casi seguro» de todo lo que **vio**, y nunca de lo que **tuvo en 
 **Cross:** (Aunque, dicho así, se me ocurren dos o tres días en que me habría servido.)  
 
 Más adelante, la pregunta para el jugador no es «¿a qué hora?», sino: **¿qué tienen en común todas las cosas de las que Reaper está seguro?**
+
+
+## Cuarta pasada: el restaurante (3-3), leído entero
+
+Plan de estudio: siete preguntas por caso (qué cree el jugador y quién se lo hizo creer; qué quiere cada persona; si se reconoce a quien habla con el nombre tapado; dónde estaba la pista; por qué miente cada testigo; qué hace reír o doler y qué hubo antes; qué sobra). Después de cada caso, una escena propia corta, y el dueño dice sí o no. En el texto que tengo, el truco final está cortado.
+
+1. **El testigo ridículo tenía razón.** Todo lo que el anciano cuenta es imposible, y Phoenix gana haciéndolo quedar como un viejo sin memoria. Ese triunfo tapa la mejor pista: vio bien, pero vio una representación. La pregunta buena no es «¿miente?», sino «¿qué vio de verdad?».
+2. **La idea del caso se dice en broma al comienzo.** Todos confundieron a un matón con Phoenix por un traje azul y un peinado. Después la confusión de ropa y persona es la solución.
+3. **La pista sale de una queja.** «En todas partes estorbo»: por eso cuenta que lo mandaron a llamar por teléfono, y que alguien se quedó solo con el cuerpo.
+4. **El rival explica todas las rarezas juntas.** Un espejo resuelve cada contradicción y hunde a la acusada. Lo bota el papel más tonto del expediente: la disculpa por un jarrón roto.
+5. **Quien pregunta «¿usted le cree?» gana más que quien acusa.** La secretaria ya sabía la verdad; le dolía decirla.
+6. **La prueba traída con más cariño no servía.** Y justamente por eso atrapa al culpable. El cariño y la lógica llegan en el mismo objeto.
+7. **Un chiste en tres tiempos puede contar una historia.** La comida que ella rechaza, que otros se comen, y que al final acepta.
+8. **Lo que no copiaría:** los personajes hechos solo de un tópico, el relleno repetido, y que nadie note al falso abogado.
+
+**Ejercicio:** `caso2-hd-muestra-reaper.md` («La mano»). Reaper cuenta bien lo que vio; el error es de quien supone que era Abel. Falta la opinión del dueño.
