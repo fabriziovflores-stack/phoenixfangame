@@ -1,4 +1,4 @@
-# Caso 2 · «La Muerte Blanca» · Guion, primera parte (versión 4)
+# Caso 2 · «La Muerte Blanca» · Guion, primera parte (versión 4, con el testimonio de Bertha)
 Desde el vuelo hasta el final del primer juicio, sobre el guion original del dueño: mismo orden, mismos bloqueos y mismos tutoriales escondidos.
 
 **🔹 = frase nueva o cambiada.** Todo lo que no lleva 🔹 es el texto del dueño, tal como está en el juego. (Entre paréntesis = pensamiento. ✔ = respuesta correcta.)  
@@ -15,6 +15,7 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 | El diario en el compartimiento | Revisar lo que otros no vieron |
 | La trampa de Raskolnikov con ese diario | Una prueba no vale nada si no sabes qué demuestra |
 | Presionar la 1 cambia la 2 | Presionar modifica el testimonio |
+| La sanción al trueno | Hasta un chiste puede ser una prueba |
 | La solicitud otra vez, en el juicio | Una prueba vieja puede servir para algo nuevo |
 
 ---
@@ -632,6 +633,9 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Remi:** Hay una carta en este bolsillo. «Querido Muerte Blanca: ya no me da miedo la oscuridad».  
 🔹 **Cross:** Entonces aquí iba Reaper.  
 🔹 **Cross:** Déjala donde estaba, Remi.  
+🔹 *(Remi se levanta del suelo.)*  
+🔹 **Remi:** ¡Ay! El pasillo es de goma con puntitos. Mira mis rodillas. ¡Parezco un dominó!  
+🔹 **Cross:** ¿Y qué número te salió?  
 
 ### Examinar: el baño
 🔹 **Remi:** ¡Está pegado a la bodega! Yo no podría.  
@@ -712,6 +716,8 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 **Remi:** Wow, usted es muy fundamental entonces, señorita.  
 **Bertha:** SEÑORITA. JA.JA.JA. Me caes bien, Pequeña Soldada.  
 **Cross:** (Prefiero caerle mal...)  
+🔹 **Remi:** ¿Y esas dos linternas? Aquí hay luz.  
+🔹 **Bertha:** ¡EL REGLAMENTO PIDE UNA! ¡YO LLEVO DOS! ¡POR ESO SOY OFICIAL!  
 
 ### Hablar: Reaper
 **Bertha:** Aún no lo puedo creer, cómo alguien de nuestra familia...  
@@ -754,8 +760,11 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Remi:** Quizás se le olvidó.  
 🔹 **Bertha:** ¡A UN RELÁMPAGO NO SE LE OLVIDA!  
 🔹 **Cross:** ... ¿Y qué castigo le puso?  
-🔹 **Bertha:** ¡CIEN FLEXIONES!  
-🔹 **Cross:** (Espera. ¿Oyó el trueno... dormida?)  
+🔹 **Bertha:** ¡CIEN FLEXIONES! ¡Y POR ESCRITO!  
+🔹 **Remi:** ¿Me lo regala? ¡Es lo mejor que he leído este año!  
+🔹 **Bertha:** ¡TENGO COPIA!  
+🔹 **[Entra al expediente: Sanción al trueno]** *«Falta: presentarse sin su relámpago. Castigo: 100 flexiones. Firmado: B. Cannon».*  
+🔹 **Cross:** (Mi primer documento militar. Contra el clima.)  
 **Cross:** ¿Alguien puede confirmar eso?  
 **Bertha:** TODOS. Tengo entrenado a mi escuadrón para identificar cuándo estamos en peligro.  
 **Cross:** (Y lo logró bastante... mal.)  
@@ -922,7 +931,7 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 **Raskolnikov:** Después.  
 **Raskolnikov:** Lo encontraron con las manos en el blanco.  
 **Raskolnikov:** ¡Asesinándolo!  
-🔹 **[Entra al expediente: Foto del hallazgo]** *La tomó el capitán. Reaper, junto al cuerpo, con el arma. Detrás, en la puerta, la comandante.*  
+🔹 **[Entra al expediente: Foto del hallazgo]** *La tomó el capitán. Reaper, junto al cuerpo, con el arma. En la puerta, la comandante. En el borde, Bertha, de perfil.*  
 **Cross:** ¡PROTESTO!  
 **Cross:** Su señoría. El fiscal está acosando a mi cliente.  
 **Juez:** Ha lugar.  
@@ -1279,12 +1288,12 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Cross:** ¿Q-qué?  
 🔹 **Raskolnikov:** Stone escribió en ese diario y se lo devolvió a su dueño. Acusado. De pie.  
 🔹 **Reaper:** ¡Sí, señor!  
-🔹 **Raskolnikov:** ¿Qué decían esas páginas?  
-🔹 **Reaper:** ... No lo sé, señor.  
-🔹 **Raskolnikov:** ¿Las arrancaste?  
-🔹 **Reaper:** ¡No, señor! Estuvo guardado arriba. Cuando por fin lo abrí, ya no estaban.  
-🔹 **Raskolnikov:** ¿Y antes?  
-🔹 **Reaper:** Antes... no las leí, señor.  
+🔹 **Juez:** Señor Reaper, ¿qué decían esas páginas?  
+🔹 **Reaper:** ... No lo sé, señoría.  
+🔹 **Juez:** ¿Las arrancó usted?  
+🔹 **Reaper:** ¡No, señoría! Estuvo guardado arriba. Cuando por fin lo abrí, ya no estaban.  
+🔹 **Juez:** ¿Y antes?  
+🔹 **Reaper:** Antes... no las leí, señoría.  
 🔹 **Raskolnikov:** Dices a todos que era tu familia. Te dejó sus últimas palabras en tu propio diario.  
 🔹 **Raskolnikov:** Las tuviste toda la noche encima de la cabeza. ¿Y no las leíste?  
 🔹 **Reaper:** ...  
@@ -1297,9 +1306,283 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Juez:** ¡Lo iban a echar! ¡Pobre...! Digo, ¡qué motivo!  
 🔹 **Cross:** (¿Y si es verdad? ¿Por qué no las leyó?)  
 
+## La testigo que dormía
+
+🔹 **Raskolnikov:** Ya tienes el motivo, usía. Ahora te traigo unos ojos.  
+🔹 **Raskolnikov:** Una oficial. Treinta años de servicio. Vio al acusado entrar en esa bodega.  
+🔹 **Cross:** (La Gran Bertha... Ayer me dijo que estaba durmiendo.)  
+
+🔹 *(Pasos. Tiembla el agua en el vaso del juez.)*  
+
+🔹 **Bertha:** ¡OFICIAL BERTHA CANNON! ¡PRESENTE, FORMADA Y DESAYUNADA!  
+🔹 **Juez:** ¡A-a la orden! Digo... tome asiento, por favor.  
+🔹 **Bertha:** ¡LOS ASIENTOS SON PARA LOS HERIDOS! ¡Y usted, espalda recta, soldadito de peluca!  
+🔹 **Juez:** ¡No es peluca! *(Se endereza.)*  
+🔹 **Remi:** Cross, mira. Lleva dos linternas en el cinturón.  
+🔹 **Cross:** Son las once de la mañana.  
+🔹 **Juez:** Señora Cannon, cuéntenos lo que vio. Yo ya estoy derecho.  
+
+## Testimonio · Bertha · «Lo que vi al despertar»
+
+🔹 1. ¡Dormía en mi asiento! ¡Profundamente! ¡Con las botas alineadas!
+🔹 2. ¡Entonces me despertó un trueno! ¡Hasta ese momento no vi NADA!
+🔹 3. Volvió la luz. ¡Y vi a Reaper ir a la bodega, a escondidas, como un ladrón!
+🔹 4. ¡Nadie más entró ahí! ¡Lo digo yo, y yo NO ME EQUIVOCO!
+
+🔹 **Juez:** ¡Qué testimonio tan claro! Me zumban los oídos.  
+
+**Presionar 1**  
+🔹 **Cross:** ¿Cómo sabe que tenía las botas alineadas, si dormía?  
+🔹 **Bertha:** ¡PORQUE LAS ALINEÉ ANTES! ¡Eso se llama PLANIFICAR, soldadito de merengue!  
+🔹 **Juez:** ¿Y ronca usted?  
+🔹 **Bertha:** ¡SOLO CON PERMISO!  
+
+**Presionar 2**  
+🔹 **Cross:** ¿Nada de nada? ¿Ni un reflejo en la ventana?  
+🔹 **Bertha:** ¡Tenía los ojos CERRADOS! ¡Así se duerme! ¿En su casa cómo lo hacen?  
+🔹 **Cross:** (Con más silencio.)  
+🔹 **Bertha:** ¡Tronó, y abrí los dos a la vez! ¡El derecho y el izquierdo!  
+🔹 **Cross:** (Primero el trueno. Después los ojos. Ese orden no me gusta.)  
+
+**Presionar 3**  
+🔹 **Cross:** ¿A escondidas? ¿Iba agachado?  
+🔹 **Bertha:** ... ¡CAMINABA! ¡Pero caminaba como quien se esconde!  
+🔹 **Juez:** ¿Y eso cómo se camina?  
+🔹 **Bertha:** ¡HACIA ADELANTE!  
+🔹 **Cross:** (Hay algo que no me está contando. Grita más bajo que antes.)  
+
+**Presionar 4**  
+🔹 **Cross:** ¿Y durante el apagón? Pudo pasar cualquiera por su lado.  
+🔹 **Bertha:** ¡LOS FANTASMAS NO EXISTEN!  
+🔹 **Cross:** ... Nadie ha hablado de fantasmas.  
+🔹 **Bertha:** ¡PUES MEJOR!  
+🔹 **Juez:** ¿H-había fantasmas?  
+
+**Pista de Remi**  
+🔹 **Remi:** Un trueno viene al final, ¿no? En las historietas dibujo primero el rayo... y luego el «¡BRUUUM!».  
+
+**Presentar otra cosa**  
+🔹 **Bertha:** ¡PRESENTACIÓN DESCUIDADA! ¡DOS PUNTOS SOBRE CIEN!  
+🔹 **Cross:** (Uno será por asistir.)  
+🔹 **Cross:** (¿Qué puede saber alguien que duerme hasta que truena? ¿Y qué no puede saber?)  
+
+**✔ Presentar la sanción al trueno en la 2**  
+
+🔹 **Cross:** ¡PROTESTO!  
+🔹 **Cross:** Oficial Cannon, ¿reconoce este documento?  
+🔹 **Bertha:** ¡Es una sanción! ¡La escribí yo! ¡Y EL TRUENO SE LA GANÓ!  
+🔹 **Juez:** ¿Sancionó usted a un... trueno?  
+🔹 **Bertha:** ¡Lea la falta!  
+🔹 **Juez:** «Presentarse sin su relámpago»...  
+🔹 **Raskolnikov:** ¿Vas a defender al trueno, peón?  
+🔹 **Cross:** No. Voy a preguntar cómo sabe ella que faltaba el relámpago.  
+
+*¿Qué demuestra esa sanción?*
+🔹 - Que esa noche no hubo tormenta
+  - 🔹 **Bertha:** ¡HUBO UN TRUENO! ¡LO TENGO POR ESCRITO!  
+🔹 - Que el trueno es inocente
+  - 🔹 **Juez:** Me inclino a creerlo. Pero no lo estamos juzgando a él.  
+🔹 - **Que ella ya estaba despierta** ✔
+
+🔹 **Cross:** El relámpago va antes que el trueno. Me lo enseñó usted misma.  
+🔹 **Cross:** Si el trueno la despertó, el relámpago ya habría pasado. Usted se lo habría perdido.  
+🔹 **Cross:** Solo sabe que no hubo ninguno quien estaba mirando... ¡antes de que tronara!  
+🔹 **Bertha:** ¡¡...!!  
+🔹 **Juez:** ¡Oh! ¡No se puede echar de menos a alguien que llegó mientras uno dormía!  
+🔹 **Cross:** ¡Usted no dormía, oficial! ¡Tenía los ojos abiertos en plena oscuridad!  
+🔹 **Bertha:** ¡I-INSUBORDINACIÓN!  
+🔹 **Raskolnikov:** El trueno era el disparo, usía. Por eso no trajo relámpago.  
+🔹 **Juez:** ¡Ah! ¡Misterio resuelto! ¡Que le quiten las flexiones!  
+🔹 **Raskolnikov:** Y si estaba despierta, tanto mejor. Vio más, no menos.  
+🔹 **Cross:** (Agh. Le acabo de mejorar la testigo.)  
+🔹 **Juez:** Oficial, ¿por qué nos dijo que dormía?  
+🔹 **Bertha:** ... ¡Era una PRUEBA! ¡La han pasado! ¡AHORA VIENE LA VERDAD!  
+
+## Testimonio · Bertha · «Montando guardia»
+
+🔹 1. ¡Estaba DESPIERTA! ¡Un oficial no duerme! ¡Un oficial MONTA GUARDIA!
+🔹 2. ¡Pasé los cuatro minutos DE PIE! ¡Firme! ¡Como una columna!
+🔹 3. Con la luz, vi a Reaper levantarse e ir a la bodega. Iba solo.
+🔹 4. ¡Cuando gritaron, llegué la SEGUNDA! ¡Y eso que me abroché el cuello!
+
+**Presionar 1**  
+🔹 **Cross:** ¿Y por qué tuvo que inventarse una prueba?  
+🔹 **Bertha:** ¡Porque TODO es una prueba, soldadito de papel! ¡La vida! ¡La sopa!  
+🔹 **Juez:** ¿La sopa también tiene puntaje?  
+🔹 **Bertha:** ¡LA DE AYER, CUATRO!  
+
+**Presionar 2**  
+🔹 **Cross:** ¿De pie, con esas turbulencias?  
+🔹 **Bertha:** ¡Ni me moví!  
+🔹 **Cross:** El capitán pidió que todos se abrocharan el cinturón.  
+🔹 **Bertha:** ¡EL CINTURÓN ES PARA LOS PANTALONES!  
+🔹 **Raskolnikov:** Una centinela en su puesto. Ojalá todos los testigos tuvieran esa espalda.  
+🔹 **Cross:** (No me ha mirado ni una vez mientras lo decía.)  
+
+**Presionar 3**  
+🔹 **Cross:** ¿Lo vio de frente o de espaldas?  
+🔹 **Bertha:** ¡DE FRENTE! ¡Venía hacia mí!  
+🔹 **Cross:** ¿Y al fondo, junto a la bodega? ¿Había alguien llamándolo?  
+🔹 **Bertha:** ¡El fondo lo tenía DETRÁS! ¡No tengo ojos en la nuca! ¡TODAVÍA!  
+🔹 **Raskolnikov:** No vio a nadie llamarlo. Anótalo, usía.  
+🔹 **Cross:** ¡T-tampoco pudo ver que no lo hubiera!  
+
+**Presionar 4**  
+🔹 **Cross:** ¿Quién llegó primero?  
+🔹 **Bertha:** ¡La comandante! ¡Siempre va delante! ¡Después YO! ¡Y el capitán, el último, con su camarita!  
+🔹 **Juez:** Entonces usted también saldrá en la foto.  
+🔹 **Bertha:** ¡DE PERFIL! ¡MI LADO DE COMBATE!  
+
+**Pista de Remi**  
+🔹 **Remi:** Dice que salió en la foto. ¿La has mirado a ella? Yo solo miré la capa.  
+
+**Presentar otra cosa**  
+🔹 **Bertha:** ¡ESO NO ME BAJA NI UN PUNTO!  
+🔹 **Cross:** (Como una columna... Alguien la vio justo después. ¿Qué cara tenía?)  
+
+**✔ Presentar la foto del hallazgo en la 2**  
+
+🔹 **Cross:** ¡PROTESTO!  
+🔹 **Cross:** El capitán tomó esta foto minutos después. En el borde sale usted, oficial.  
+🔹 **Bertha:** ¡MI LADO DE COMBATE!  
+🔹 **Cross:** Justamente. ¿Qué le pasa en la mejilla?  
+🔹 **Juez:** A ver... ¡Tiene puntitos! ¡Tres filas! ¿Es sarampión?  
+🔹 **Bertha:** ...  
+🔹 **Raskolnikov:** ¿Traes a una oficial al estrado para hablar de su cutis?  
+
+*¿De dónde salieron esos puntos?*
+🔹 - De una enfermedad
+  - 🔹 **Juez:** ¡¿Es contagioso?! ¡Que alguien abra una ventana!  
+🔹 - Del respaldo de su asiento
+  - 🔹 **Raskolnikov:** Son de tela lisa. Yo también subí a ese avión.  
+🔹 - **Del suelo del avión** ✔
+
+🔹 **Remi:** ¡Mis rodillas! ¡Ayer me quedaron iguales cuando me agaché!  
+🔹 **Cross:** El pasillo es de goma, con puntitos. Se marcan en la piel... si uno se queda un buen rato.  
+🔹 **Cross:** Usted no estaba de pie, oficial.  
+🔹 **Cross:** Estaba en el suelo. Con la cara pegada al suelo.  
+🔹 **Bertha:** ¡...!  
+🔹 **Juez:** ¿Se cayó? ¿Se hizo daño?  
+🔹 **Bertha:** ... No me caí.  
+🔹 **Cross:** (Ha dejado de gritar.)  
+🔹 **Cross:** (Dos linternas en el cinturón, a pleno día. Los cuatro minutos del apagón...)  
+🔹 **Cross:** (Ah.)  
+
+*¿Qué hace Cross?*
+🔹 - Decirlo delante de todos
+  - 🔹 **Cross:** (No. Lo que hacía ahí no es asunto de toda esta gente.)  
+🔹 - **Dejar que lo diga ella** ✔
+
+🔹 **Cross:** Oficial... no hace falta que explique el porqué. Solo lo que vio desde ahí.  
+🔹 **Bertha:** ...  
+🔹 **Bertha:** Una oficial contesta la pregunta completa.  
+🔹 **Bertha:** Me da miedo la oscuridad.  
+
+🔹 *(Silencio. Alguien del público se ríe.)*  
+
+🔹 **Raskolnikov:** El que se ha reído, que salga.  
+
+🔹 *(Una puerta. Pasos.)*  
+
+🔹 **Raskolnikov:** En una zanja no hay lámparas. Allí aprendí quién miente cuando dice que no la teme.  
+🔹 **Juez:** Yo duermo con una velita, oficial.  
+🔹 **Bertha:** ... ¿De las grandes?  
+🔹 **Juez:** De las grandes.  
+🔹 **Bertha:** Buena elección, soldado.  
+
+## Testimonio · Bertha · «Desde el suelo»
+
+🔹 1. Se fue la luz y me eché al suelo del pasillo. Me quedé ahí hasta que volvió.
+🔹 2. Volvió la luz. Reaper se levantó y vino hacia mí. Llegó a un paso.
+🔹 3. Yo seguía tirada ahí, abrazada a mis linternas. Me vio.
+🔹 4. No dijo nada. Pasó, y entró en la bodega.
+
+**Presionar 1**  
+🔹 **Cross:** ¿Y las linternas?  
+🔹 **Bertha:** Las dos sin pilas. Yo, que reviso las de todos.  
+🔹 **Bertha:** Por eso ahora llevo dos.  
+🔹 **Remi:** Antes también llevaba dos.  
+🔹 **Bertha:** ¡POR ESO AHORA LES PONGO PILAS, PEQUEÑA SOLDADA!  
+🔹 **Cross:** (Menos mal. Ya la echaba de menos.)  
+
+**Presionar 2**  
+🔹 **Cross:** ¿Llevaba algo en las manos?  
+🔹 **Bertha:** Nada. Vacías.  
+🔹 **Juez:** Entonces iba a buscar algo... ¡o no iba a buscar nada!  
+🔹 **Cross:** (Gracias, su señoría. Eso cubre las dos posibilidades.)  
+
+**Presionar 3**  
+🔹 **Cross:** ¿Está segura de que la vio?  
+🔹 **Bertha:** Me tenía a los pies, soldadito de cera. Miró hacia abajo.  
+🔹 **Bertha:** Sé cuándo miran a una. Se me cayó la cara de vergüenza.  
+
+**Presionar 4** → *cambia la declaración*  
+🔹 **Cross:** ¿Nada? ¿La encontró en el suelo y no dijo ni una palabra?  
+🔹 **Bertha:** ...  
+🔹 **Bertha:** Dijo una. No la iba a contar.  
+🔹 **Juez:** Oficial, por favor. Cuéntela.  
+
+🔹 4. Me dijo «Disculpe». Me esquivó, como si yo fuera una maleta. Y siguió hacia la bodega.
+
+**Pista de Remi**  
+🔹 **Remi:** La 4 le salió muy bajito, Cross. Apriétala un poco. Con cuidado.  
+
+**Presentar otra cosa**  
+🔹 **Bertha:** Eso no estaba ahí. Lo único que había en ese suelo era yo.  
+
+**Presionar la nueva 4**  
+🔹 **Cross:** ¿Como una maleta?  
+🔹 **Bertha:** Encontró a su instructora llorando en el suelo. Y fingió que no era yo.  
+🔹 **Bertha:** Para que no pasara vergüenza.  
+🔹 **Bertha:** Le puse un catorce a ese chico. Le puse un nueve.  
+🔹 **Bertha:** Y anteanoche me guardó el secreto. No se lo contó a nadie. Ni a usted, ¿verdad?  
+🔹 **Cross:** N-no. No me dijo nada.  
+🔹 **Bertha:** Y yo vine aquí a llamarlo ladrón.  
+
+🔹 *(Bertha se vuelve hacia el acusado.)*  
+
+🔹 **Bertha:** ¡REAPER! ... Gracias.  
+🔹 **Reaper:** ¡...!  
+🔹 **Reaper:** ¡N-no hay de qué, señora Cannon! ¡D-de nada! ¡Cuando quiera!  
+🔹 **Cross:** (Qué cara ha puesto. Parece más sorprendido que nadie.)  
+🔹 **Raskolnikov:** Conmovedor. ¿Y qué prueba?  
+🔹 **Cross:** (Espera. Pasó por delante de ella. Le habló. Y siguió andando...)  
+
+*Reaper vio que Bertha estaba despierta y siguió hacia la bodega. ¿Qué significa?*
+🔹 - Que no la vio
+  - 🔹 **Raskolnikov:** ¿No ver a la Gran Bertha, a un paso y con luz? Habría que ser ciego.  
+  - 🔹 **Juez:** ¡Ja! ¡Muy buena! ... Siga, señor Hayes. No se lo descuento.  
+🔹 - Que quería que ella lo siguiera
+  - 🔹 **Bertha:** ¡Nadie me hace seguir a nadie! ¡YO VOY DELANTE!  
+🔹 - **Que no iba a esconder nada** ✔
+
+🔹 **Cross:** ¡TOMA YA!  
+🔹 **Cross:** Usted dijo que mi cliente volvió a escondidas por el rifle de su crimen.  
+🔹 **Cross:** ¡Pues se topó con una testigo antes de llegar! ¡Despierta! ¡Mirándolo!  
+🔹 **Cross:** Un asesino habría dado media vuelta. ¡Él pidió disculpas y siguió!  
+🔹 **Juez:** ¡Es verdad! ¡Yo me habría ido a mi asiento! ¡Me habría tapado con el diario!  
+🔹 **Juez:** Oficial Cannon, ¿sigue diciendo que iba como un ladrón?  
+🔹 **Bertha:** No, señoría.  
+🔹 **Bertha:** Los ladrones no piden permiso.  
+🔹 **Raskolnikov:** ...  
+🔹 **Raskolnikov:** Retiro el «a escondidas». Entró a la vista de todos.  
+🔹 **Raskolnikov:** Pero entró. Y lo que falta no te lo puede dar ella: estaba en el suelo, a oscuras, cuando dispararon.  
+🔹 **Bertha:** ¡Ese chico tiene modales! ¡SUMO DIEZ PUNTOS! ¡LLEGA A VEINTICUATRO!  
+🔹 **Remi:** ¡Muy bien, señor Weasley!  
+
+🔹 *(Bertha saluda, da media vuelta y se detiene junto a Cross.)*  
+
+🔹 **Bertha:** *(En voz baja.)* Soldadito. En la oscuridad... no estuve sola.  
+🔹 **Cross:** ¿Qué quiere decir?  
+🔹 **Bertha:** ¡QUE LOS FANTASMAS NO EXISTEN! ¡BUENOS DÍAS!  
+
+🔹 *(Se va. Vuelve a temblar el vaso.)*  
+
+🔹 **Cross:** (... ¿Quién más estaba en ese pasillo?)  
+
 ## El rifle
 
-🔹 **Raskolnikov:** Tienes tu motivo. Tienes las huellas. Y ahora mira la foto, peón.  
+🔹 **Raskolnikov:** Entró, usía. Y esto es lo que encontraron. Mira otra vez la foto, peón.  
 🔹 **Raskolnikov:** El mejor tirador del país, con su rifle, junto al hombre que lo echaba.  
 🔹 **Cross:** (Con su rifle... Espera. ¿Qué le pasa a ese rifle?)  
 
@@ -1445,7 +1728,7 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 
 🔹 **Cross:** (La ventana del avión. Las dos palabras en una hoja entera.)  
 🔹 **Cross:** (La despedida de su comandante, que llevó en brazos y no abrió.)  
-🔹 **Cross:** (Y el perchero... ¡E-el perchero!)  
+🔹 **Cross:** (Una maleta que no era una maleta. Y el perchero... ¡E-el perchero!)  
 🔹 **Cross:** Porque... no podía leerlo.  
 🔹 **Juez:** ¿Cómo dice?  
 🔹 **Cross:** El cartel estaba demasiado lejos. Weasley Reaper no ve, su señoría.  
@@ -1736,6 +2019,21 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Reaper:** Es raro, señor. Tengo mucha vergüenza.  
 🔹 **Reaper:** Y es la primera noche en seis años que creo que voy a dormir.  
 
+🔹 *(Entra Bertha. No grita.)*  
+
+🔹 **Bertha:** Reaper.  
+🔹 **Reaper:** ¡Señora Cannon! ... Es usted, ¿verdad?  
+🔹 **Bertha:** Entonces no fingiste nada. En el pasillo. No me viste.  
+🔹 **Reaper:** No, señora. Creí que era una maleta. Perdón.  
+🔹 **Bertha:** ...  
+🔹 **Reaper:** Pero si la hubiera visto... tampoco lo habría contado.  
+🔹 **Bertha:** ...  
+🔹 **Bertha:** ¡VISTA: CERO! ¡Te rebajo cien puntos!  
+🔹 **Bertha:** ... Y ponte derecho. Que estás muy bien.  
+
+🔹 *(Se va deprisa, sonándose la nariz.)*  
+
+
 🔹 *(Reaper se retira. Saluda al perchero. Se detiene.)*  
 
 🔹 **Reaper:** Ese era el perchero, ¿no?  
@@ -1757,7 +2055,7 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 🔹 **Cross:** Arregló la luz. Eso dice Hertz.  
 🔹 **Remi:** La comandante sacó un cero. ¡Un CERO, Cross! Hizo una margarita.  
 🔹 **Cross:** ¿Y Bertha?  
-🔹 **Remi:** Lleva treinta años enseñando a disparar.  
+🔹 **Remi:** Estaba en el suelo. Pero lleva treinta años enseñando a disparar.  
 🔹 **Cross:** ...  
 🔹 **Remi:** ...  
 🔹 **Cross:** (Que no sea Bertha. Por favor. Yo no se lo pregunto.)  
@@ -1785,8 +2083,8 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 
 1. **Con luz.** Abel le devuelve el diario a Reaper con su despedida escrita dentro. Reaper dice que la leyó; no es verdad. El diario queda arriba, en el compartimiento.
 2. **Con luz.** Nora saca el diario, arranca las páginas y lee solo la primera línea: «Entrego el mando a la Muerte Blanca». Cree que es Reaper. Una esquina queda pegada: «...a». Después Reaper baja el diario y lo abraza, esperando quedarse solo.
-3. **Se va la luz.** Nora le había pedido un té a Hertz: su hervidor siempre corta la luz. Hertz está en la cocina, Reaper en su asiento, Bertha en el suelo (le teme a la oscuridad y no lo dirá). Abel fuma a escondidas en la bodega.
-4. **A oscuras.** Abel enciende un fósforo. Nora, desde la puerta, dispara a la llama con el rifle envuelto en la parte de abajo de su capa, como en la guerra. Se oye un trueno; nadie ve un destello. Deja el rifle junto al cuerpo y sale.
+3. **Se va la luz.** Nora le había pedido un té a Hertz: su hervidor siempre corta la luz. Hertz está en la cocina, Reaper en su asiento, Bertha en el suelo del pasillo, de espaldas a la bodega (le teme a la oscuridad). Abel fuma a escondidas en la bodega.
+4. **A oscuras.** Nora va hacia la bodega y pasa por encima de Bertha, que siente una tela rozarle la cara y cree que es un fantasma. Abel enciende un fósforo. Nora, desde la puerta, dispara a la llama con el rifle envuelto en la parte de abajo de su capa, como en la guerra. Se oye un trueno; nadie ve un destello. Deja el rifle junto al cuerpo y sale.
 5. **Vuelve la luz.** Desde la puerta de la bodega llama a Reaper con la mano y se mete en el baño, que está al lado. Reaper entra, tropieza con el rifle, lo recoge por el cañón, «abriga» al comandante y le habla dos minutos. Nora sale del baño, da la vuelta y lo encuentra. El capitán toma la foto.
 
 Esa misma noche, Nora corta el borde quemado de la capa, le cose otra vez las dos franjas doradas y guarda las páginas dentro del doblez. Las páginas eran la última letra de Abel: no pudo leerlas ni quemarlas.
@@ -1809,6 +2107,9 @@ Esa misma noche, Nora corta el borde quemado de la capa, le cose otra vez las do
 4. **El doblez → las páginas.** Bluff revisó bolsillos, zapatos y maletas. Nunca un doblez recién cosido. Ahí están las páginas, y la rotura calza con la esquina del diario. Cross lee en voz alta la última línea, la que ella nunca leyó: «Perdóneme, Nora».
    *Fiscal: «Robó unas páginas. Eso no es matar».* Las páginas solas, no. Pero están cosidas donde falta la tela que tapó el disparo.
 
+**Cómo puede abrir Bertha el segundo juicio.** Por fin cuenta lo del «fantasma»: en la oscuridad alguien le pasó por encima, hacia la bodega, y tronó después. **Pasó una sola vez.** Si hubiera sido Reaper, habría tenido que pasar dos, porque la luz lo encontró en su asiento. Quien disparó seguía al fondo cuando volvió la luz: es la silueta que lo llamó.
+*Fiscal: «Con ese miedo, ¿quién cuenta bien?».* Por eso no basta para absolver, pero manda a buscar a quien estaba al fondo. Lo de la tela en la cara lo dice de pasada, y vuelve en el paso 3.
+
 La fuerza está en 3 y 4 juntos. El té (Hertz dirá quién se lo pidió), el gatillo sin huellas y el baño junto a la bodega ayudan a contar la noche, pero el caso no depende de ellos.
 
 **La capa ya está dibujada así.** En la imagen del vuelo (`nora_vesper`) le llega a las pantorrillas; en todas las poses de `oficial` las franjas quedan a la altura del cinturón. La foto del hallazgo tiene que mostrar la capa larga. En la segunda investigación conviene que se la vuelva a ver de cuerpo entero.
@@ -1818,6 +2119,9 @@ La fuerza está en 3 y 4 juntos. El té (Hertz dirá quién se lo pidió), el ga
 | Pista | Dónde | Cómo se disfraza |
 |---|---|---|
 | Trueno sin relámpago | Bertha en la bodega; Reaper en la detención | Bertha regaña al clima; Reaper se avergüenza |
+| Trueno sin relámpago, otra vez | Primer testimonio de Bertha | Solo parece servir para probar que estaba despierta. Raskolnikov lo «explica»: era el disparo. Pero un disparo también da luz |
+| «Los fantasmas no existen» | Bertha, al presionar la 4 y al irse | Parece parte de su miedo |
+| «Disculpe», a una maleta | Tercer testimonio de Bertha | Ella cree que fue un gesto amable. «Habría que ser ciego», se ríe el fiscal |
 | Capa larga | Imagen del vuelo y foto del hallazgo | El juez: «Yo me la pisaría» |
 | Capa corta | «Antes pesaba más» y sus dibujos | Parece cansancio |
 | Margarita | Carpeta de Bertha | Es justo lo que la descarta |
@@ -1830,8 +2134,10 @@ Nora no dice ninguna mentira en esta parte. Le preguntan dónde estaba y contest
 ### Lo que sigue débil
 
 - Que la capa se vea corta depende de que el jugador compare imágenes. La foto tiene que estar muy bien dibujada.
+- La foto del hallazgo tiene que mostrar también a Bertha en el borde, de perfil, con tres filas de puntitos en la mejilla. El suelo del pasillo debe verse de goma con puntos.
+- «Disculpe», a una maleta, es otra pista de que Reaper no ve: son seis.
 - Con el fósforo, cualquiera pudo acertar. «Solo la Muerte Blanca» es una convicción de Raskolnikov, no una prueba, y él mismo lo dice.
-- Un jugador atento puede adivinar que Reaper no ve antes que Cross. Quedan cinco pistas, y cada una tiene su excusa.
+- Un jugador atento puede adivinar que Reaper no ve antes que Cross. Cada pista tiene su excusa.
 
 ## Dudas sobre el texto del dueño
 
