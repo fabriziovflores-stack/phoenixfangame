@@ -69,3 +69,78 @@ Quién la entrega y de qué está hablando · el chiste · el dato dicho al pasa
 **Juez:** ¿Silbar también?  
 **Bertha:** ¡Sobre todo silbar!  
 **Cross:** (El fósforo no es de ella. Para saber qué hizo esa noche, me sirve más algo que sí sea suyo.)  
+
+---
+
+# Segunda pasada: más a fondo, pruebas y diálogos
+
+**Qué se hizo:** medir los ~82.000 cuadros con texto hablado y las 857 presiones; seguir cuatro pruebas de principio a fin; leer de corrido el final del circo (Acro), el testimonio del payaso, a Dahlia, el puzle del oso y las primeras conversaciones con Ron, Edgeworth, Engarde, Violetta y la vigilante; y muestras al azar de 38 presiones y 22 «¿qué opina de esto?». **No** se leyó cada línea de los 14 casos. Los conteos son automáticos: sirven para comparar, no al decimal.
+
+## Pruebas
+
+- **El chiste ES la pista.** No es «chiste y después pista». Los tres símbolos de Max son un coro que cansa a todos, y por ese coro el jugador nota que al sospechoso le falta uno. El resfriado de Phoenix hace reír desde la primera página y termina siendo la medicina del crimen. El león que «sonrió» parece una tontera: estornudaba.
+- **Una prueba vive mucho antes de servir.** El busto del circo aparece en 38 fragmentos del guion: premio del que Max presume, cosa que falta en la cafetería, arma, y por fin la «cabeza» que vio el payaso. La lámpara del caso 2, en 21. En el guion 11, la capa de Nora (la prueba final) sale en 2 bloques de 139; la foto del hallazgo, en 5.
+- **La trampa la arma el rival sin querer.** Acro cae porque la fiscal registró su pieza por sorpresa y tuvo que esconder el busto. Lo que hace un personaje empuja a otro.
+- **El rival ayuda a entender.** La fiscal, no Phoenix, recuerda que el león sonrió. El juez pregunta: «¿y cuál fue el crimen?». Hay silencio. Nadie explica de inmediato.
+- **Cada error es distinto.** Para «¿dónde está el busto?» hay ocho lugares equivocados y cada uno tiene su chiste; varios traen una pista. En la trilogía, una respuesta castigada dura ~8–10 cuadros. En el guion 11, casi siempre 2.
+- **La prueba mostrada a otra persona no da información: muestra a la persona.** Una cree que es una cita; otra quiere firmarla; el inspector huele el pergamino y habla de puré.
+
+## Diálogos
+
+| | Trilogía | Guion 11 |
+|---|---|---|
+| Frase que queda abierta «...» y sigue en el cuadro siguiente | 17 % | 3 % |
+| Respuesta que empieza enganchada («pero», «bueno», «es que», «entonces») | 22 % | 15 % |
+| Pregunta contestada con otra pregunta | 20 % | 12 % |
+| Cuadros de tres palabras o menos | 21 % | 29 % |
+| Pensamientos | 9 % | 7 % |
+
+**Presionar:** 8 cuadros y 3 voces; ocho de cada diez parten con una pregunta corta sobre la palabra que el testigo acaba de usar. El fiscal se mete en la mitad (en el guion 11, en un tercio).
+
+1. **Todos quieren algo.** La vigilante quiere que se vayan; Engarde cree que le venden seguros; Edgeworth quiere que lo dejen solo. La conversación es una pelea por eso, no un cuestionario. En el guion 11, Cross pregunta y le contestan.
+2. **La voz es una manera de pensar, no una muletilla.** Ron afirma y se desdice en la misma frase. Edgeworth convierte todo en desafío. Violetta amenaza siendo amable.
+3. **Dos rasgos que chocan.** El matón grita y se derrite con Violetta. El payaso hace chistes porque teme ser un fracasado.
+4. **Se entiende mal y se insiste.** El malentendido dura cuatro o cinco cuadros y deja a la persona retratada.
+5. **La palabra rara vuelve.** «Guarida» pasa por tres bocas y cambia de sentido en cada una.
+6. **No todo es una buena frase.** Hay torpeza, relleno, gente que pierde el hilo. En el guion 11 casi todos rematan con una frase redonda: por eso parecen la misma persona.
+7. **El silencio es una respuesta** y el otro la llena mal.
+8. **Cross piensa sobre la persona, no sobre el caso,** y sus comparaciones son caseras.
+9. **La acompañante contradice, provoca y se asusta de lo que provocó.** No solo comenta.
+10. **La pena llega sin aviso,** en mitad de una conversación tonta, y nadie la subraya.
+
+## Ejemplos (texto nuevo, por aprobar)
+
+**Una prueba: la capa de Nora.** Hoy solo la nota quien compare imágenes. Propuesta: que la note Remi y no la entienda. En el juicio, con la foto del hallazgo sobre la mesa:
+
+**Remi:** Cross, estoy desaprendiendo a dibujar.  
+**Cross:** ¿Ahora mismo?  
+**Remi:** Ayer dibujé a la comandante y me cupo entera en la hoja, con botas y todo.  
+**Remi:** Hoy la copio de esa foto, con el mismo papel, y la capa se me sale por abajo.  
+**Cross:** La estarás haciendo más grande.  
+**Remi:** ¡Pero si la medí con el pulgar, como siempre!  
+**Cross:** Entonces te creció el pulgar.  
+**Remi:** ...  
+**Remi:** ¿Eso pasa?  
+**Cross:** (Debería estar pensando en el testigo, y me estoy mirando el pulgar.)  
+
+En el segundo juicio, los dos dibujos se ponen juntos: no cambió Remi, cambió la capa.
+
+**Un diálogo: Reaper en la detención.**
+
+**Cross:** ¿Y qué hacía usted en la bodega, señor Reaper?  
+**Reaper:** Es que el comandante me llamó. Estaba al fondo del pasillo y me hizo así con la mano...  
+**Reaper:** ... y cuando el comandante hace así, uno va.  
+**Remi:** ¿Así cómo? Desde aquí parece que estuviera espantando una mosca.  
+**Reaper:** Pues ahora que lo dice, señorita, también pudo ser una mosca.  
+**Cross:** ¡Por favor, señor Reaper, que no haya sido una mosca!  
+**Reaper:** No, no. Me llamaba a mí. Estoy casi seguro.  
+**Cross:** (Ese «casi» lo va a oír el fiscal desde su casa.)  
+**Cross:** Bien. Entonces usted entró, y en el suelo había algo...  
+**Reaper:** Sí, y lo recogí, porque alguien se podía tropezar...  
+**Reaper:** ... aunque el que se tropezó fui yo.  
+**Cross:** ¿Con qué?  
+**Reaper:** ¿Usted sabe si a Hertz le dieron de comer?  
+**Remi:** Cross, acaba de cambiar de tema.  
+**Reaper:** Perdón. Pensé que se notaría menos.  
+
+El chiste de la mosca es la pista: no vio bien quién lo llamaba.
