@@ -97,3 +97,11 @@ def listo(i):
     return _l[i]
 def despues(im, id):
     return Image.fromarray(listo(id).round().clip(0, 255).astype(np.uint8), "RGBA")
+
+# --- «presión» no traía boca para hablar (pedido del dueño: tras el daño, habla en presión). La boca cerrada es la de dientes apretados del 25, calzada en el 22;
+#     los tiempos de la boca son los de su golpe en la mesa (26:12 25:6 26:9 25:6)
+def nuevos(trae):
+    c, b = (np.asarray(trae(i)).astype(np.float32) for i in ("22", "25"))
+    pon(c, b, [[.97586, -.03402, -70.3], [.03402, .97586, 100.1]], [(717, 561), (724, 551), (752, 546), (778, 549), (793, 566), (793, 585), (778, 602), (756, 611), (745, 606), (732, 590), (724, 573)], 1)
+    return {"40": ("22", Image.fromarray(c.round().clip(0, 255).astype(np.uint8), "RGBA"))}
+GESTOS = {"presion": {"entrada": [[15, 14, 0], [17, 7, 0], [21, 22, 0], [22, 10, 0], [21, 13, 0]], "habla": [[22, 12, 0], [40, 6, 0], [22, 9, 0], [40, 6, 0]], "base": [40, 1, 0], "impacto": 21, "off": [0, 0]}}
