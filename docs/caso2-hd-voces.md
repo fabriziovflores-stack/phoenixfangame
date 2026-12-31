@@ -1,4 +1,4 @@
-# Caso 2 · Las voces, y seis escenas reescritas
+# Caso 2 · Las voces, y siete escenas reescritas
 
 Español neutral, sin chilenismos. La historia de «Seis manos» no cambia. Cambia **cómo habla la gente**.
 
@@ -19,11 +19,22 @@ Parto de cómo los escribiste **tú**.
 | **Bluff** | «Capturador de estrellas», «trescientas rupias» | Coquetea, regatea y se admira. Habla como si jugara a las cartas | Admitir que se equivocó sin disfrazarlo |
 | **Nora** | (nueva) | Frases completas y serenas. Se preocupa por ti. Usa tu nombre. Siempre te agradece | Levantar la voz, bromear |
 | **Reaper** | «No soy más que Weasley» | Tímido y muy formal. Se disculpa de más. Informa como soldado hasta sus vergüenzas | Defenderse |
-| **Raskolnikov** | «¿Qué hay en un nombre?», «peón» | Pregunta en vez de afirmar. Habla de reyes, de deudas y de miedo. Nunca tiene apuro | Explicar un chiste |
+| **Raskolnikov** | «¿Qué hay en un nombre?», «No le sigas tanto» | Héroe trágico. Piensa en voz alta sobre la culpa, la espera y la fe en otros. Desprecia a Cross y a la vez lo está advirtiendo. **Ver «El secreto de Raskolnikov»** | Hacer un chiste para gustar. Decir qué le pasó con Magnum |
 | **Juez** | «¿Señor... Avtomat?» | Se lo cree todo. Se interesa por lo que no importa | Entender a la primera |
 | **Remi** | «Lo estaré dibujando» | Piensa en viñetas: títulos, planos, efectos de sonido. Salta de un tema a otro | Callarse una idea |
 | **Cross** | «(Y-ya se la ganó, tan fácil.)» | Por fuera, cortés y nervioso. Por dentro, se queja de todo | Decir en voz alta lo que piensa |
 | **Capitán** | (nuevo) | Solo sabe hablar por altavoz, hasta cuando está triste | Tutear |
+
+## El secreto de Raskolnikov
+
+Odia a Magnum porque siente que lo abandonó. **El juego no lo dice nunca en este caso.** Se nota así:
+
+- **No nombra a Magnum.** Dice «él», «ese hombre» o «tu rey». Si otro dice el nombre, tarda un instante en seguir.
+- **Vuelve siempre a lo mismo:** esperar, una puerta, una silla vacía, el que promete volver. Parece filosofía. Es memoria.
+- **Mira la mesa vacía de Magnum** antes de mirar a Cross.
+- **Ve en Cross al que él fue.** Por eso es cruel con él, y por eso le da consejos que nadie le pidió.
+- **Nunca se queja.** Si una frase se le acerca demasiado, la corta y vuelve al caso.
+- **Este caso lo hiere.** Trata de unos soldados que esperaron a alguien que no volvió. Nadie en la sala lo entiende mejor.
 
 ---
 
@@ -86,7 +97,8 @@ Parto de cómo los escribiste **tú**.
 **HERTZ:** *(¡Clap!)* ... Oooh. Dos segundos de eco. Precioso. ¿Es madera de roble?  
 **JUEZ:** ¡Sí! ¡Mandé cambiarla en primavera! Nadie me había dicho nada.  
 **RASKOLNIKOV:** ...  
-**RASKOLNIKOV:** ¿Has terminado de escuchar los muebles?  
+**RASKOLNIKOV:** Escuchas la madera. Curioso. La madera también fue algo vivo que nadie defendió.  
+**JUEZ:** ¡P-pero si pagué la factura!  
 **HERTZ:** Usted también suena muy bien, señor fiscal. Grave. Como un contrabajo que está enfadado.  
 **CROSS:** (Que alguien se lo lleve antes de que me toque a mí.)  
 
@@ -107,8 +119,9 @@ Parto de cómo los escribiste **tú**.
 **CROSS:** ¿Un «toc»?  
 **HERTZ:** Las turbulencias hacen BRRRUM. Esta hizo TOC.  
 **HERTZ:** Pensé: «Mira, una turbulencia con personalidad».  
-**RASKOLNIKOV:** ¿Vas a presentar el toc como prueba, peón?  
-**CROSS:** N-no... (¿Cómo se escribiría siquiera?)  
+**RASKOLNIKOV:** Un hombre que presume de oírlo todo, y no oyó morir a su comandante. Hay ironías que ni el diablo firmaría.  
+**HERTZ:** ... Era un toc muy bajito, señor.  
+**CROSS:** (Ni siquiera ha levantado la voz. Y ahora me siento culpable yo.)  
 
 **Presionar 2**
 **CROSS:** ¿Quiénes la sujetaron?  
@@ -165,7 +178,7 @@ Parto de cómo los escribiste **tú**.
 
 *¿Cómo llegó arriba un diario sin una sola mancha?*
 - El comandante se lo devolvió a Hertz → *HERTZ: ¿A mí? ¡Qué va! El comandante no volvió a...* / *HERTZ: ... Bueno, eso es la parte buena.*
-- Alguien lo limpió → *RASKOLNIKOV: ¿Has intentado lavar papel, peón? Inténtalo. Te espero.*
+- Alguien lo limpió → *RASKOLNIKOV: La sangre no se lava del papel. Ni de otros sitios. Créeme.*
 - **Reaper lo subió antes de tocar la sangre** ✔
 
 **CROSS:** ¡Lo subió él mismo! ¡Con las manos limpias!  
@@ -178,20 +191,26 @@ Parto de cómo los escribiste **tú**.
 **REMI:** ¡Plano general! ¡El público de pie! ¡Cross Hayes, con la capa al viento!  
 **CROSS:** No llevo capa.  
 **REMI:** La necesitabas.  
-**RASKOLNIKOV:** Ja...  
-**RASKOLNIKOV:** Ja, ja, ja, ja.  
-**CROSS:** (No me gusta. No me gusta nada esa risa.)  
-**RASKOLNIKOV:** Dime, peón. ¿Sabes qué hace un rey cuando su enemigo le abre la puerta?  
-**CROSS:** ¿D-da las gracias?  
-**RASKOLNIKOV:** Entra.  
-**RASKOLNIKOV:** Había algo que no me dejaba dormir. Tres soldados corren detrás del acusado. Llegan enseguida. Y ninguno oye un disparo.  
+**RASKOLNIKOV:** ...  
+**RASKOLNIKOV:** Qué contento estás.  
+**CROSS:** ¿Q-qué?  
+**RASKOLNIKOV:** Yo conocí a alguien que ponía esa misma cara. Creía que la verdad era una amiga.  
+**RASKOLNIKOV:** Que si uno la buscaba con el corazón limpio, ella abriría la puerta y se pondría de su lado.  
+**CROSS:** ¿Y no es así?  
+**RASKOLNIKOV:** La verdad no tiene lado, peón. Tú la has llamado. Mira ahora a quién viene a buscar.  
+**CROSS:** (No me gusta. No me gusta nada cómo lo dice.)  
+**RASKOLNIKOV:** Había algo que no me dejaba dormir. Tres soldados corren tras el acusado. Llegan enseguida. Y ninguno oye un disparo.  
 **RASKOLNIKOV:** ¿Por qué?  
 **CROSS:** ... Ah.  
-**RASKOLNIKOV:** Dilo.  
+**RASKOLNIKOV:** Lo has comprendido. Ten el valor de decirlo.  
 **CROSS:** Porque... ya había disparado antes. En la primera bajada.  
-**RASKOLNIKOV:** Una bajada de la que nadie me había hablado.  
-**RASKOLNIKOV:** Hasta que llegaste tú.  
+**RASKOLNIKOV:** Yo no sabía que hubiera una primera. Nadie en esta sala lo sabía.  
+**RASKOLNIKOV:** Lo has demostrado tú. Con el corazón limpio.  
 **CROSS:** (¡Se la he regalado! ¡Con lazo y todo!)  
+**RASKOLNIKOV:** *(Mira la mesa vacía de Magnum.)* ¿Y él? ¿Te avisó de que esto podía pasar?  
+**CROSS:** El señor Magnum está... ocupado.  
+**RASKOLNIKOV:** ...  
+**RASKOLNIKOV:** Sí. Suele estarlo.  
 **REMI:** ... Te estoy borrando la capa.  
 
 ---
@@ -337,3 +356,94 @@ Parto de cómo los escribiste **tú**.
 **REAPER:** Pero póngale una luz.  
 
 **[Viñeta de Remi: un soldado sube una escalera con los ojos cerrados. Al final, una lámpara encendida.]**
+
+---
+
+# Escena 7 · Raskolnikov, en cuatro momentos
+
+## Primer día · Cross descubre que su propio testigo se equivoca
+
+*(Hertz ha salvado a Reaper. Pero la mano que atajó la boina no pudo ser de Stone. Solo Cross se ha dado cuenta. Y Raskolnikov.)*
+
+**RASKOLNIKOV:** Te has quedado callado.  
+**CROSS:** ...  
+**RASKOLNIKOV:** Es un momento interesante. Nadie más lo ha visto. Podrías sentarte, y tu cliente dormiría hoy en su casa.  
+**CROSS:** No sé de qué me habla.  
+**RASKOLNIKOV:** Claro que lo sabes. Te tiembla la mano.  
+**RASKOLNIKOV:** Una mentira pequeña, para salvar a un inocente. ¿Acaso no es eso el bien?  
+**RASKOLNIKOV:** Hace años le hice esa pregunta a un hombre que lo sabía todo.  
+**CROSS:** ¿Y... qué le contestó?  
+**RASKOLNIKOV:** ...  
+**RASKOLNIKOV:** Contesta tú, Hayes. Me interesa más.  
+
+*(Si Cross calla, pierde vida:)*
+**RASKOLNIKOV:** Ya veo. Hay silencios que se heredan.  
+
+*(Si Cross habla y rompe su propia defensa:)*
+**RASKOLNIKOV:** ...  
+**RASKOLNIKOV:** Acabas de perder el juicio por decir la verdad.  
+**CROSS:** Lo sé.  
+**RASKOLNIKOV:** No. Todavía no lo sabes. Se sabe de noche.  
+**RASKOLNIKOV:** Usía. Pido un día.  
+
+## Segundo día · Bertha cuenta por qué se disfrazó
+
+**BERTHA:** Quería hacer una pregunta. Nada más.  
+**RASKOLNIKOV:** ¿Cuánto tiempo llevaba esperando la respuesta?  
+**BERTHA:** Cuatro años.  
+**RASKOLNIKOV:** Es mucho tiempo para una sola pregunta.  
+**BERTHA:** ¿Usted qué sabe, fiscalito?  
+**RASKOLNIKOV:** Sé que el primer año uno la repite en voz alta. El segundo, la ensaya. El tercero, inventa la respuesta por el otro, para perdonarlo.  
+**BERTHA:** ... ¿Y el cuarto?  
+**RASKOLNIKOV:** El cuarto uno se viste de lo que sea con tal de oírla.  
+**BERTHA:** ...  
+**RASKOLNIKOV:** La fiscalía no tiene más preguntas.  
+**CROSS:** (Ni siquiera ha mirado sus papeles.)  
+
+## Tercer día · «Dos llamadas»
+
+**RASKOLNIKOV:** Dos.  
+**CROSS:** ¿Dos qué?  
+**RASKOLNIKOV:** Dos llamadas. La primera se cortó. La comandante colgó y siguió con su vida, como hacemos todos.  
+**RASKOLNIKOV:** Stone bajó y tomó el otro teléfono. Quería pedir ayuda.  
+**RASKOLNIKOV:** Pero hay quien levanta la mano para pedir ayuda y descubre que al otro lado no hay nadie.  
+**RASKOLNIKOV:** Tu cliente disparó antes de la primera palabra.  
+**CROSS:** ¡E-eso no es...!  
+**RASKOLNIKOV:** ¿No es justo? No. ¿Es falso? Demuéstralo.  
+**CROSS:** ...  
+**RASKOLNIKOV:** Ahora vas a mirar hacia esa mesa. La de tu rey. Lo sé porque llevas tres días haciéndolo.  
+**RASKOLNIKOV:** Está vacía, Hayes.  
+**RASKOLNIKOV:** Cuanto antes aprendas a no mirarla, mejor.  
+*(Cross la mira igual. En esa mesa está Remi, con el lápiz en la mano.)*
+**REMI:** ... ¿Qué? ¿Tengo algo en la cara?  
+
+## Tercer día · La capa
+
+**NORA:** No tienen ningún derecho a pedírmela.  
+**RASKOLNIKOV:** Ninguno. Por eso no se la pido como fiscal.  
+**RASKOLNIKOV:** Usted hizo una cuenta, comandante. Veintidós vidas contra cuatro. Es una cuenta correcta. Yo la habría hecho igual.  
+**NORA:** Entonces usted me entiende.  
+**RASKOLNIKOV:** Entiendo que se fuera. A veces hay que irse.  
+**RASKOLNIKOV:** Lo que no entiendo...  
+**RASKOLNIKOV:** ...  
+**RASKOLNIKOV:** Había que avisarles. Bastaba una palabra. «No voy a volver».  
+**RASKOLNIKOV:** El que espera puede soportar cualquier cosa, menos no saberlo.  
+**CROSS:** (No está mirando a Nora.)  
+**CROSS:** (¿Con quién está hablando?)  
+**RASKOLNIKOV:** Quítesela usted misma. Es lo único que todavía puede hacer por ellos.  
+
+## Después del veredicto
+
+**RASKOLNIKOV:** Hayes.  
+**CROSS:** ¿S-sí?  
+**RASKOLNIKOV:** Has ganado sin él.  
+**CROSS:** Bueno, el señor Magnum me enseñó a...  
+**RASKOLNIKOV:** Has ganado sin él. No lo estropees.  
+*(Se va. En la puerta se detiene.)*
+**RASKOLNIKOV:** Cuando vuelva... si vuelve...  
+**RASKOLNIKOV:** No. Nada. No tiene importancia.  
+**REMI:** ¿Qué le quería decir?  
+**CROSS:** No lo sé.  
+**REMI:** He dibujado su cara justo en ese momento.  
+**CROSS:** ¿Y qué cara tenía?  
+**REMI:** *(Mira el dibujo.)* ... La de alguien que se ha quedado en la estación.  
