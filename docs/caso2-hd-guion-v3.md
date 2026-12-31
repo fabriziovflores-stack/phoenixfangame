@@ -1,6 +1,6 @@
 # ACTA CERO · Caso 2 · «Seis manos»
 
-Guion reconstruido con la forma del caso del samurái: tres investigaciones, tres juicios, testigos con manías propias y contradicciones que se **deducen**. La historia, las pruebas y las soluciones son de tu juego. No está pasado al juego: es para que lo leas primero.
+Guion reconstruido con la forma del caso del samurái: tres investigaciones, tres juicios, testigos con manías propias y contradicciones que se **deducen**. La historia, las pruebas y las soluciones son de tu juego. No está pasado al juego: es para que lo leas primero. **Diálogos reescritos enteros**, en español neutral y con una voz para cada personaje.
 
 **Con spoilers completos.**
 
@@ -39,7 +39,7 @@ Abel se retira. Al aterrizar va a contarlo todo, y ya se lo dictó a Reaper en e
 | 5 | El capitán repite «¿hola?, ¿hola?». Nora cuelga. Arranca las hojas, las esconde en el forro de una caja, apaga la luz y sube |
 | 6 | Bertha se pone en el baño el uniforme de repuesto de Abel. Quiere que Nora le responda qué pasó en Ruxia |
 | 7 | Reaper baja a buscar su diario. **Le tiene terror a la oscuridad**: entra a tientas y sube con los ojos cerrados. No ve el cuerpo |
-| 8 | Arriba choca con «Stone». Lo manda a su asiento y le ataja la boina |
+| 8 | Arriba choca con «Stone». Lo manda a su asiento y le atrapa la boina |
 | 9 | Nora ve de pie al hombre que acaba de matar. Le sale una pregunta: **«¿Cómo subiste?»** |
 | 10 | Hertz se cae en el pasillo. Nora aprovecha: «¡Reaper, el botiquín!». Reaper prende la luz y encuentra a Abel |
 
@@ -52,7 +52,7 @@ Ninguna se resuelve comparando una hora. En todas hay que juntar dos cosas y dec
 | | Lo que se junta | Lo que se deduce |
 |---|---|---|
 | 1 | El diario estaba abajo, con Stone + la policía lo halló arriba y sin una mancha | Reaper subió a dejarlo: **bajó dos veces** |
-| 2 | Una mano en alto + la otra atajando una boina, al mismo tiempo | Dos brazos sanos: **no era Stone** |
+| 2 | Una mano en alto + la otra atrapando una boina, al mismo tiempo | Dos brazos sanos: **no era Stone** |
 | 3 | Un cronómetro se aprieta dos veces | Bertha estaba despierta cuando bajó **y** cuando subió |
 | 4 | Vio que Reaper traía los ojos cerrados + solo había una persona frente a él | **Bertha era Stone** |
 | 5 | «¿Cómo subiste?» | Nora sabía que Abel estaba abajo y que no podía subir |
@@ -72,147 +72,205 @@ Se queda casi todo lo tuyo: la oficina, el aeropuerto, Reaper, Bluff, Hertz, la 
 
 *(Aparece después de «El avión». Está triste.)*  
 
-**CROSS:** ¿Bajó usted a la bodega, señor Reaper?  
+**CROSS:** Señor Reaper... ¿bajó usted a la bodega?  
+**REAPER:** Sí, señor abogado. No voy a negarlo.  
+**CROSS:** ¿A qué bajó?  
+**REAPER:** A buscar algo mío.  
+**REMI:** ¿Un amuleto? ¿Una foto? ¡Ya sé! ¡Una carta de amor manchada de barro!  
+**REAPER:** N-no, señorita. Perdone. Era más pequeño que eso.  
+**CROSS:** ¿Qué era?  
+**REAPER:** Le ruego que no me lo pregunte. Di mi palabra.  
+**CROSS:** ¿A quién se la dio?  
 **REAPER:** ...  
-**REAPER:** Fui a buscar algo mío.  
-**CROSS:** ¿Qué cosa?  
-**REAPER:** No se lo puedo decir. Lo prometí.  
-**REMI:** ¿A quién?  
-**REAPER:** A alguien que ya no me puede liberar de la promesa.  
-**CROSS:** (Eso tenemos que anotarlo. Aunque no sé en qué columna.)  
+**REAPER:** Si se lo digo, señor, ya habré roto la mitad.  
+**CROSS:** (Mi cliente es tan honrado que va a conseguir que lo condenen.)  
 
 ## Cabina · hablar con Hertz: «La tapa»
 
-**HERTZ:** ¿Ve ese compartimiento? No se siente debajo.  
-**CROSS:** ¿Por qué?  
-**HERTZ:** Se abrió solo cuando el capitán pidió los cinturones.  
-**HERTZ:** Me cayó encima la maleta. Y encima de la maleta, la tapa.  
-**REMI:** ¿Le dolió?  
-**HERTZ:** No sé. Tenía los audífonos puestos.  
-**CROSS:** ¿Qué tiene que ver...?  
-**HERTZ:** Yo solo veía manos, abogado. Seis manos empujando.  
-**HERTZ:** Dos eran mías.  
-**CROSS:** (Me quedo más tranquilo.)  
+**HERTZ:** ¡No se ponga ahí! ¡Debajo de ese, no!  
+**CROSS:** ¡¿Q-qué?! ¡¿Qué pasa?!  
+**HERTZ:** Es el compartimiento. Tiene mal carácter.  
+**HERTZ:** La otra noche el capitán pidió los cinturones, el avión hizo BRRRUM... ¡y CRAC! ¡Se me abrió en la cabeza!  
+**REMI:** ¡CRAC! ¿Con cuántas letras lo escribo? ¿Dos erres o tres?  
+**HERTZ:** Hmm... Fue un sonido más bien seco. Con una basta.  
+**REMI:** Con una. Anotado.  
+**CROSS:** ¿Y qué hizo usted?  
+**HERTZ:** Me tragué una maleta. Bueno, la cara se la tragó.  
+**HERTZ:** Yo empujaba la tapa y no veía nada. Solo manos. Muchas manos. Era precioso, en cierto modo.  
+**CROSS:** ¿Precioso?  
+**HERTZ:** Es que nadie dijo nada. Vinieron y empujaron. Así somos nosotros.  
+**CROSS:** (Ha dicho «somos». Y uno de ellos está muerto, y otro está preso.)  
 
 ## Cabina · examinar
 
 **Asientos**
-**REMI:** ¡Se reclina! ¡Se reclina entero!  
+
+**REMI:** ¡Se reclina! ¡Cross, se reclina ENTERO!  
 **CROSS:** Remi, es la escena de un crimen.  
-**REMI:** El crimen fue abajo. Esto es primera clase.  
+**REMI:** El crimen fue abajo. Aquí arriba fue el viaje.  
+**CROSS:** ...  
+**REMI:** ¿Tú crees que si pido un jugo me lo traen?  
 
 **Baño**
-**CROSS:** Es enano. No sé cómo alguien se cambia de ropa aquí.  
-**REMI:** ¿Y por qué se cambiaría alguien de ropa en un avión?  
-**CROSS:** Era una forma de decirlo.  
-**REMI:** Yo una vez me cambié de asiento.  
+
+**CROSS:** No quepo. En serio, no quepo de frente.  
+**REMI:** Prueba de lado.  
+**CROSS:** De lado tampoco. ¿Cómo hace la gente para lavarse las manos?  
+**REMI:** Por turnos. Primero una y después la otra.  
+**CROSS:** Aquí adentro no podría ni cambiarme de corbata.  
+**REMI:** Tú solo tienes una corbata.  
+**CROSS:** Es una forma de hablar, Remi.  
 
 **Teléfono de la cabina**
-**CROSS:** Es para hablar con el capitán. (Lo levanta.)  
-**CAPITÁN:** Estimado pasajero, le habla su capitán.  
-**CROSS:** ¡Ah! P-perdón, solo estaba mirando.  
-**CAPITÁN:** Le recordamos que mirar no requiere levantar el teléfono.  
-**CROSS:** ¿No se ha ido a su casa?  
-**CAPITÁN:** No me dejan bajar hasta que termine la investigación.  
-**CAPITÁN:** Les agradecemos su preferencia.  
-**CROSS:** (Suena tranquilo. Y tristísimo.)  
+
+**CROSS:** Es para hablar con el piloto. Seguro que ya no hay nadie. *(Lo levanta.)*  
+**CAPITÁN:** Muy buenas tardes, señor pasajero. Le habla su capitán.  
+**CROSS:** ¡Ah! ¡P-perdón! ¡Solo estaba mirando!  
+**CAPITÁN:** Le recordamos que para mirar no es necesario descolgar.  
+**CROSS:** ¿Sigue usted en la cabina de mando?  
+**CAPITÁN:** No se me permite desembarcar hasta que concluya la investigación.  
+**CAPITÁN:** La temperatura exterior es agradable. Me lo han contado.  
+**CROSS:** Eh... Ánimo, capitán.  
+**CAPITÁN:** Gracias por volar con nosotros.  
+**CROSS:** (Nunca una voz tan amable me había puesto tan triste.)  
 
 **Revista**
-**REMI:** «Diez destinos para olvidar». El número siete es Ruxia.  
-**CROSS:** ¿Para olvidar las penas?  
-**REMI:** No. Dice «para olvidar».  
+
+**REMI:** «Diez destinos que no olvidará». ¡Mira! ¡El número siete es Ruxia!  
+**CROSS:** ¿Y qué dice?  
+**REMI:** «Hermosos lagos helados. Se recomienda ir acompañado».  
+**REMI:** ... Alguien ha arrancado la foto.  
+**CROSS:** (En este avión, hasta la revista guarda un secreto.)  
 
 ## Bodega · examinar
 
 **Caja doblada** *(se agrega al final de tu texto)*
-**REMI:** Mira, le sale un papelito por el forro.  
-**CROSS:** Será la etiqueta. «Lavar en frío».  
-**REMI:** ¿Una caja?  
-**CROSS:** Es una caja militar. Son estrictos.  
+
+**REMI:** Cross, a la caja se le sale la camisa.  
+**CROSS:** ¿La camisa?  
+**REMI:** Ese papelito. Ahí, entre la tapa y el forro.  
+**CROSS:** Será la etiqueta. «Lavar con agua fría».  
+**REMI:** ¿Quién lava una caja?  
+**CROSS:** Los militares lavan todo, Remi. Mi tío fue cocinero en un cuartel y lavaba las papas dos veces.  
+**REMI:** ¿Y estaban ricas?  
+**CROSS:** Estaban limpias.  
 
 **Botiquín**
-**REMI:** Está cerrado. Ni lo abrieron.  
-**CROSS:** No creo que un parche le hubiera servido, Remi.  
-**REMI:** ...  
-**REMI:** Era para otra persona, entonces.  
-**CROSS:** (No supe qué contestar, así que miré el teléfono.)  
+
+**REMI:** Mira. El precinto está entero. Nadie lo abrió.  
+**CROSS:** No creo que hubiera servido de mucho.  
+**REMI:** Ya. Pero uno lo intenta igual, ¿no?  
+**REMI:** Yo una vez le puse una curita a una plancha.  
+**CROSS:** ...  
+**CROSS:** (Quería responder algo gracioso, pero me quedé pensando en lo primero.)  
 
 **Teléfono verde** *(está al lado del botiquín)*
-**CROSS:** ¿Hola?  
+
+**REMI:** ¡Oh! ¡Un teléfono verde!  
+**REMI:** En los cómics, el teléfono de color raro siempre comunica con el presidente.  
+**CROSS:** Este comunica con el piloto, Remi. Lo dice ahí.  
+**REMI:** ... Con el piloto DEL presidente.  
+**CROSS:** (No voy a ganar esta discusión.)  
+**CROSS:** *(Lo levanta.)* ¿Hola?  
+**CAPITÁN:** Muy buenas tardes, señores pasajeros. Les habla su capitán.  
+**CROSS:** Ah, buenas tardes. Soy Cross Hayes, el abogado que...  
 **CAPITÁN:** ¿Hola?  
-**CROSS:** Buenas tardes, capitán. Soy el de antes.  
-**CAPITÁN:** ¿Hola? ¿Hay alguien?  
-**CROSS:** ¡Soy yo!  
-**CAPITÁN:** Estimado pasajero, respirar en el teléfono no es un servicio de esta aerolínea.  
-**CROSS:** ¡NO ESTOY RESPIRANDO!  
-**CAPITÁN:** ... (Cuelga.)  
-**REMI:** Yo te escuché perfecto.  
-**CROSS:** Gracias, Remi.  
-**REMI:** Creo que en Ruxia también.  
+**CROSS:** Sí, hola. Decía que soy...  
+**CAPITÁN:** ¿Hola? ¿Hay alguien en la línea?  
+**CROSS:** ¡Yo! ¡Estoy yo en la línea!  
+**CAPITÁN:** ...  
+**CAPITÁN:** Señores pasajeros, les rogamos no jugar con el teléfono. El capitán está pasando por una semana difícil.  
+**CROSS:** ¡No estoy jugando! ¡¿ME OYE?! ¡HAYES! ¡CON HACHE!  
+*(Clic.)*  
+**CROSS:** ...  
+**REMI:** Me quedó buenísimo este dibujo.  
+**CROSS:** ¿Me dibujaste gritando?  
+**REMI:** Con las venas y todo. Mira, esta de aquí late.
 
 ## Bodega · hablar con Bertha: «El teléfono»
 
-**CROSS:** Ese teléfono está malo.  
-**BERTHA:** LA TORMENTA, soldadito. Después de una tormenta todo queda malo.  
-**CROSS:** ¿Los teléfonos también?  
-**BERTHA:** Los teléfonos, las rodillas y los matrimonios.  
-**REMI:** (Anotando.) «...y los matrimonios».  
+**CROSS:** Señora Cannon, creo que ese teléfono no funciona.  
+**BERTHA:** ¡LA TORMENTA! ¡Cuarenta minutos de tormenta, soldadito de papel mojado! ¡Todo lo flojo se rompió!  
+**CROSS:** ¿El teléfono era flojo?  
+**BERTHA:** ¡EL TELÉFONO, LA CAFETERA Y EL ESTÓMAGO DE HERTZ!  
+**BERTHA:** Yo, en cambio, impecable. Diez puntos sobre diez.  
+**REMI:** ¿Quién la calificó?  
+**BERTHA:** ¡YO! ¿QUIÉN MÁS ESTÁ CAPACITADA?  
 
 ## Bodega · hablar con Bertha: «Abel Stone»
 
-**BERTHA:** Ese hombre saludaba con la izquierda. ¿Sabe por qué?  
+**BERTHA:** ¿Sabes cómo saludaba Abel, soldadito? ¡Así! ¡Con la izquierda!  
 **CROSS:** ¿Era zurdo?  
-**BERTHA:** ¡Porque la derecha la dejó en Ruxia, soldadito!  
-**REMI:** ¿L-la dejó allá?  
-**BERTHA:** Pegada al cuerpo la trajo. Pero de adorno.  
-**BERTHA:** Le gané al pulso cuarenta veces seguidas.  
-**CROSS:** ¿Con la derecha?  
-**BERTHA:** YO NO DIJE QUE FUERA JUSTO.  
+**BERTHA:** ¡Era CABEZOTA! La derecha se la destrozaron en Ruxia. No le subía más allá del hombro.  
+**BERTHA:** El médico le dijo: «Señor Stone, puede dejar de saludar». ¿Y qué hizo él?  
+**REMI:** ¡Aprendió con la otra!  
+**BERTHA:** ¡UNA NOCHE ENTERA FRENTE AL ESPEJO! ¡JA.JA.JA! ¡Le salía horrible! ¡Parecía que espantaba moscas!  
+**BERTHA:** Le puse un tres.  
+**BERTHA:** ...  
+**BERTHA:** Al mes siguiente, todo el escuadrón saludaba con la izquierda.  
+**CROSS:** ¿Se lo ordenó usted?  
+**BERTHA:** Nadie se lo ordenó, soldadito.  
 
 ## Bodega · llega Nora
 
 *(Después de que Bertha se va y Remi dice «Obtuvimos pocas pruebas, Cross».)*  
 
-**NORA:** Le pido disculpas por la oficial Cannon.  
-**NORA:** Grita desde que la conozco. Ya casi no la oigo.  
-**CROSS:** ¿Usted es...?  
-**NORA:** Comandante Nora Vesper. No se levante.  
-**CROSS:** Estoy de pie.  
-**NORA:** Lo decía por ella.  
-**REMI:** (En el suelo, dibujando.) ¡H-hola!  
-**NORA:** ¿Le sirve la lista de pasajeros? Están los asientos. Se la pedí al capitán para ustedes.  
-**CROSS:** ¿Para nosotros? Pero si defendemos a Reaper.  
-**NORA:** Weasley también es mi soldado, señor Hayes.  
+**NORA:** Disculpen. No quería asustarlos.  
+**REMI:** ¡AH!  
+**NORA:** Y los he asustado. Lo lamento de verdad.  
+**CROSS:** N-no pasa nada. Estábamos... mirando la caja.  
+**NORA:** Lo sé. La oficial Cannon me ha dicho que había dos soldaditos en la bodega. Uno de leyes y otro de papel.  
+**REMI:** ¿Yo soy el de papel?  
+**NORA:** Creo que en ella es un elogio.  
+**NORA:** Soy Nora Vesper. Usted debe de ser el señor Hayes, y usted...  
+**REMI:** ¡Remington Colt! ¡Remi! ¡Me encanta su capa! ¿La puedo dibujar? ¿Pesa mucho?  
+**NORA:** Muchísimo. Pero una se acostumbra.  
+**CROSS:** Comandante, defendemos a Weasley Reaper. Quizás usted no quiera hablar con nosotros.  
+**NORA:** ¿Ha comido, señor Hayes?  
+**CROSS:** ¿E-eh? No, todavía no.  
+**NORA:** Entonces no le quitaré tiempo. Tome.  
+**NORA:** Es la lista de pasajeros, con sus asientos. Pensé que nadie se habría acordado de dársela a la defensa.  
+**CROSS:** Pues... no. Nadie.  
+**NORA:** Weasley lleva seis años a mi cargo. Sigue pidiendo permiso para sentarse.  
+**NORA:** Haga bien su trabajo, por favor. Yo no puedo hacerlo por usted.  
+**REMI:** *(En voz baja.)* Cross... quiero ser ella cuando sea mayor.  
 
-**[Lista de pasajeros, al expediente]**
+**[Lista de pasajeros]**
 
 *Tema: «Abel Stone»*
-**NORA:** Se retiraba hoy. Este era su último vuelo.  
-**REMI:** Oh...  
-**NORA:** Había preparado un discurso. No sabe lo que le costaba hablar en público.  
-**CROSS:** Lo siento mucho.  
-**NORA:** Gracias. Es el primero que lo dice.  
+
+**NORA:** Este era su último vuelo. Al aterrizar me entregaba el mando y se iba a su casa.  
+**REMI:** Oh, no...  
+**NORA:** Tenía un huerto. Tomates, sobre todo. Nos enseñaba fotografías de los tomates como si fueran nietos.  
+**CROSS:** Lo lamento mucho, comandante.  
+**NORA:** Gracias, señor Hayes. Es usted la primera persona que me lo dice.  
+**NORA:** Los demás me preguntan dónde estaba.  
+**CROSS:** ... (Y yo que iba a preguntarle dónde estaba.)  
 
 *Tema: «Esa noche»*
-**CROSS:** ¿Dónde estaba usted?  
-**NORA:** Hablando por teléfono con el capitán. Pregúntele, por favor.  
-**NORA:** Prefiero que lo compruebe. Es su trabajo.  
-**CROSS:** (Por fin alguien que facilita las cosas.)  
+
+**CROSS:** P-perdone, pero... ¿dónde estaba usted?  
+**NORA:** No se disculpe. Tiene que preguntármelo.  
+**NORA:** Estaba con Abel, hablando por teléfono con el capitán. Después él se despidió de mí.  
+**NORA:** El capitán se lo confirmará. Le ruego que lo compruebe, no me crea solo porque he sido amable.  
+**CROSS:** (Es la primera testigo que me pide que desconfíe de ella.)  
+**CROSS:** (... Y por eso mismo no me sale.)  
 
 *Tema: «La investigación»*
-**NORA:** ¿Encontraron algo más, aparte de lo que tiene el inspector?  
-**CROSS:** ...  
-**CROSS:** Nada que valga la pena mostrar.  
-**NORA:** Es una lástima.  
-**REMI:** ¡Pero Cross, si tenemos...!  
-**CROSS:** ¡Hambre! Tenemos hambre.  
-**NORA:** (Sonríe.) Que descansen.  
 
+**NORA:** ¿Le ha faltado algo? Puedo hablar con el inspector, si lo necesita.  
+**CROSS:** No, no. Hemos visto casi todo.  
+**NORA:** ¿Y han encontrado algo que él no tuviera?  
+**CROSS:** ...  
+**CROSS:** Nada importante.  
+**NORA:** Es una lástima. Me habría gustado darle una buena noticia a Weasley.  
+**REMI:** ¡Pero Cross, si tenemos el...!  
+**CROSS:** ¡HAMBRE! ¡Tenemos muchísima hambre!  
+**NORA:** Vayan, entonces. Hay un sitio de sopas junto a la puerta tres. Díganles que van de mi parte.  
 *(Se va.)*  
-**REMI:** ¿Por qué le mentiste? Es la única amable.  
-**CROSS:** No sé. Me dio la impresión de que ya había terminado de preguntar.  
-**REMI:** Eso no tiene sentido.  
-**CROSS:** Lo sé.  
+**REMI:** ¿Por qué le has mentido? ¡Nos ha recomendado SOPA!  
+**CROSS:** No lo sé. Me ha salido solo.  
+**REMI:** Pues discúlpate con el estómago, porque ahora sí que tengo hambre.  
 
 *Sigue tu cierre: «Un avión... 5 pasajeros. Uno de ellos muerto. Todos con coartadas».*
 
@@ -222,207 +280,307 @@ Se queda casi todo lo tuyo: la oficina, el aeropuerto, Reaper, Bluff, Hertz, la 
 
 Se quedan tu apertura y los dos testimonios de Bluff. **Tres frases cambian:**
 
-- «Solo una, y coincide con la herida del crimen» pasa a: «Disparó una sola vez, chico.» / CROSS: «¿Y la bala?» / BLUFF: «Atravesó el cuello. Por ahí debe andar.»
-- Al preguntar por las huellas: «Se había sacado los guantes, chico. Dice que para tomarle el pulso.»
-- Sobre el arma: «Era del comandante. Viajaba con llave en una de las cajas.» / CROSS: «¿Quién tenía la llave?» / BLUFF: «Los dos comandantes, chico. Y uno está muerto.» Así se responde la pregunta de Remi, y acusa a Nora sin que nadie lo note.
+- «Solo una, y coincide con la herida del crimen» pasa a: «Disparó una sola vez, chico.» / CROSS: «¿Y la bala?» / BLUFF: «Le atravesó el cuello y se fue sin despedirse. Ya aparecerá.»
+- Al preguntar por las huellas: «Se había quitado los guantes, chico. Dice que para tomarle el pulso.»
+- Sobre el arma: «Era del comandante. Viajaba bajo llave en una de las cajas.» / CROSS: «¿Quién tenía la llave?» / BLUFF: «Los dos comandantes, chico. Y uno está muerto.» Así se responde la pregunta de Remi, y acusa a Nora sin que nadie lo note.
 
 Sigue desde «¡Orden en la sala!».
 
 ---
 
-**JUEZ:** Que pase el señor Hertz.  
-**JUEZ:** Pero antes... ¿de qué murió exactamente la víctima? Nadie me lo ha mostrado.  
-**RASKOLNIKOV:** De un disparo, Usía. Lo dije hace una hora.  
-**JUEZ:** Estaba tomando apuntes.  
-**RASKOLNIKOV:** Aquí está la autopsia.  
+**JUEZ:** Que pase el señor Hertz. Y que alguien me explique una cosa que llevo toda la mañana pensando.  
+**RASKOLNIKOV:** Usía.  
+**JUEZ:** ¿De qué ha muerto la víctima?  
+**RASKOLNIKOV:** ...  
+**RASKOLNIKOV:** De un disparo.  
+**JUEZ:** ¡Oh! ¡Claro! Por eso hablaban tanto de la pistola.  
+**CROSS:** (Si gano este juicio, no será gracias a él. Si lo pierdo, tampoco.)  
+**RASKOLNIKOV:** Aquí tiene la autopsia. Un hombre entero, en una sola hoja. Siempre me asombra lo poco que ocupamos.  
 
 **[Informe de autopsia.** Abel Stone. Un disparo, a más de dos metros. Entró por un lado del cuello y salió por el otro. Lesión de guerra: no levanta el brazo derecho por encima del hombro.**]**
 
-**RASKOLNIKOV:** Testigo. Profesión.  
-**HERTZ:** Radiooperador. Cambio.  
-**JUEZ:** ¿Cambio de qué?  
-**HERTZ:** Es para que sepa que terminé de hablar. Cambio.  
-**JUEZ:** Ah. Muy ordenado. Cambio.  
-**CROSS:** (No, su señoría. Usted no.)  
+**RASKOLNIKOV:** Testigo.  
+**HERTZ:** ¡Hola! ¡Buenos días! Qué sala más bonita. ¿Puedo aplaudir una vez?  
+**JUEZ:** ¿Aplaudir?  
+**HERTZ:** *(¡Clap!)* ... Oooh. Dos segundos de eco. Precioso. ¿Es madera de roble?  
+**JUEZ:** ¡Sí! ¡Mandé cambiarla en primavera! Nadie me había dicho nada.  
+**RASKOLNIKOV:** ...  
+**RASKOLNIKOV:** Escuchas la madera. Curioso. La madera también fue algo vivo que nadie defendió.  
+**JUEZ:** ¡P-pero si pagué la factura!  
+**HERTZ:** Usted también suena muy bien, señor fiscal. Grave. Como un contrabajo que está enfadado.  
+**CROSS:** (Que alguien se lo lleve antes de que me toque a mí.)  
 
-## Testimonio de Hertz 1 · «Una sola vez»
+## Testimonio · «Lo que escuché esa noche»
 
-1. Yo escuchaba mis grabaciones. A mí no se me escapa ningún sonido. Cambio.
-2. El avión saltó y se me vino la tapa encima. La sujetamos entre tres. Cambio.
-3. Después Reaper se fue. Ya me acordé qué me dijo: «Voy abajo, el comandante tiene mi diario». Cambio.
-4. Fue la única vez que bajó. Cambio.
-5. Lo seguimos y estaba con las manos llenas de sangre. No volvió a su asiento nunca más. Cambio y fuera.
-
-**JUEZ:** ¿Y qué hay en esas grabaciones? Tal vez haya algo del crimen.  
-**RASKOLNIKOV:** Las escuché, Usía. Seis horas.  
-**JUEZ:** ¿Y?  
-**RASKOLNIKOV:** Dicen «recibido».  
-**JUEZ:** ¿Qué más?  
-**RASKOLNIKOV:** ... «Recibido, cambio».  
-**CROSS:** (Es la peor prueba de la existencia.)  
+1. Yo iba en el D4 con mis audífonos. ¡No se me escapa un sonido! Es mi único talento, así que lo cuido mucho.
+2. Entonces el avión hizo BRRRUM y se me cayó el compartimiento encima. ¡Tuvimos que sujetar la tapa entre tres!
+3. Cuando por fin cerró, Reaper me dijo: «Voy abajo. El comandante tiene mi diario».
+4. Y bajó. Lo vi bajar con estos ojos, que no son tan buenos como mis oídos.
+5. Después lo encontramos ahí... y ya no volvió a sentarse a mi lado.
 
 **Presionar 1**
-**CROSS:** ¿Ningún sonido? ¿Ni con los audífonos puestos?  
-**HERTZ:** Con los audífonos escucho mejor. Cambio.  
-**CROSS:** ¿Y escuchó un disparo?  
-**HERTZ:** Escuché un golpe. Seco. Turbulencia.  
-**CROSS:** ¿Cómo sabe que fue una turbulencia?  
-**HERTZ:** Porque el avión se movía. Cambio.  
-**CROSS:** (No tengo cómo discutirle eso.)  
+**CROSS:** Si no se le escapa ningún sonido... ¿oyó el disparo?  
+**HERTZ:** No. Y me tiene muy preocupado.  
+**CROSS:** ¿Preocupado?  
+**HERTZ:** Oí el motor, el hielo en las ventanas y a la Gran Bertha roncando en re menor. ¿Cómo se me escapa un disparo?  
+**HERTZ:** Lo único raro fue un TOC.  
+**CROSS:** ¿Un «toc»?  
+**HERTZ:** Las turbulencias hacen BRRRUM. Esta hizo TOC.  
+**HERTZ:** Pensé: «Mira, una turbulencia con personalidad».  
+**RASKOLNIKOV:** Un hombre que presume de oírlo todo, y no oyó morir a su comandante. Hay ironías que ni el diablo firmaría.  
+**HERTZ:** ... Era un toc muy bajito, señor.  
+**CROSS:** (Ni siquiera ha levantado la voz. Y ahora me siento culpable yo.)  
 
 **Presionar 2**
-**CROSS:** ¿Entre tres? ¿Quiénes?  
-**HERTZ:** Reaper, yo y un par de manos. Tenía una maleta en la cara. Cambio.  
-**CROSS:** ¿Cuánto rato?  
-**HERTZ:** Hasta el segundo aviso del capitán. Pidió mantener cerrados los compartimientos.  
-**HERTZ:** Lo tomé como algo personal. Cambio.  
+**CROSS:** ¿Quiénes la sujetaron?  
+**HERTZ:** ¡Uf! Yo tenía una maleta en la cara. Olía a calcetín.  
+**HERTZ:** Solo veía manos. Dos, cuatro... seis. ¡Seis manos! Parecíamos un pulpo.  
+**JUEZ:** Los pulpos tienen ocho, señor Hertz.  
+**HERTZ:** ¿En serio? Entonces un pulpo que ha tenido una mala vida.  
+**JUEZ:** Oh... Pobre animal.  
+**CROSS:** (Estamos perdiendo el hilo, y el juez está triste por un pulpo.)  
 
 **Presionar 3**
-**CROSS:** ¿Por qué lo tenía el comandante?  
-**HERTZ:** Se lo pidió prestado antes de bajar. Reaper no lo suelta nunca.  
-**RASKOLNIKOV:** Y bajó a recuperarlo. Con una pistola.  
-**CROSS:** ¡No ha demostrado eso!  
-**RASKOLNIKOV:** Ya llegaré, peón. Disfruta el camino.  
+**CROSS:** ¿Por qué tenía el comandante el diario de Reaper?  
+**HERTZ:** Se lo pidió antes de bajar. Reaper se lo pasó con las dos manos, así, como si fuera un bebé.  
+**HERTZ:** Es que ahí está todo lo nuestro. Lo bueno y... bueno, lo otro.  
+**CROSS:** ¿Qué es «lo otro»?  
+**HERTZ:** ...  
+**HERTZ:** ¿Sabía que esta barandilla suena a hueco? Toc, toc.  
+**CROSS:** (Acaba de cambiar de emisora.)  
 
 **Presionar 4**
-**CROSS:** ¿Está seguro de que fue la única?  
-**HERTZ:** Cuando lo encontramos había bajado una vez. Cambio.  
-**CROSS:** ¿«Cuando lo encontramos»?  
-**HERTZ:** Es lo que me preguntaron. Cambio.  
-**CROSS:** (Contesta exactamente lo que le preguntan. Ni una palabra más.)  
+**CROSS:** Entonces bajó, y ustedes lo encontraron.  
+**HERTZ:** Sí. O sea, no. Primero...  
+**RASKOLNIKOV:** Testigo. Sí o no.  
+**HERTZ:** Es que la primera vez...  
+**RASKOLNIKOV:** ¿Lo viste bajar? Sí o no.  
+**HERTZ:** ... Sí.  
+**RASKOLNIKOV:** Eso es todo.  
+**HERTZ:** Siempre me cortan cuando llega la parte buena.  
+**CROSS:** (¿La parte buena?)  
 
 **Presionar 5**
-**CROSS:** ¿Nunca más volvió arriba?  
-**HERTZ:** La Gran Bertha se sentó encima de él hasta aterrizar.  
-**JUEZ:** ¿Encima?  
-**HERTZ:** Es el procedimiento. Cambio.  
+**CROSS:** ¿Qué hicieron con él hasta aterrizar?  
+**HERTZ:** La Gran Bertha se sentó encima.  
+**JUEZ:** ¡¿Encima del acusado?!  
+**HERTZ:** Dos horas. Cada tanto se oía un «perdón».  
+**CROSS:** ¿Ella le pedía perdón?  
+**HERTZ:** No, no. Él a ella.  
 
-**Prueba equivocada**
-**RASKOLNIKOV:** ¿Eso es todo? El radiooperador dice poco, y aun así dice más que tú.  
-
-**CORRECTO: el diario contra la 4**
+**CORRECTO: el diario contra la 5**
 
 **CROSS:** ¡PROTESTO!  
-**CROSS:** Señor Hertz. ¿Dónde estaba el diario cuando mi cliente bajó?  
-**HERTZ:** Abajo. Con el comandante. Cambio.  
-**CROSS:** ¿Y dónde lo encontró la policía?  
-**BLUFF:** (Desde el público.) ¡Arriba, chico! ¡En el D3!  
-**CROSS:** Lo escribió a mano, su señoría. Tiene tapas claras. Y no tiene ni una mancha.  
+**CROSS:** Señor Hertz, después del hallazgo, ¿mi cliente volvió a su asiento? ¿Un momento, al menos?  
+**HERTZ:** Imposible. Ya conoce usted a la Gran Bertha.  
+**CROSS:** Pues aquí tengo un problema. Este problema.  
+**JUEZ:** Es el diario del acusado.  
+**CROSS:** Que estaba abajo, con el comandante. Mi cliente fue a buscarlo.  
+**CROSS:** Pero el inspector Bluff lo encontró arriba. ¡En su compartimiento!  
+**JUEZ:** ¡Oh! ... ¿Y eso es malo?  
+**CROSS:** Mírelo bien, su señoría. A mi cliente lo encontraron con las manos llenas de sangre.  
+**CROSS:** ¿Ve alguna mancha en esta tapa?  
+**JUEZ:** No. Está limpísimo. Ojalá mis libros...  
+**JUEZ:** ...  
+**JUEZ:** ¡Un momento! ¡¿Y quién lo subió?!  
 
-*¿Qué demuestra un diario limpio en el compartimiento?*
-- Que el comandante nunca lo tuvo → *HERTZ: Yo mismo vi cuando se lo pasó. Cambio.* (pierde vida)
-- Que alguien lo limpió → *RASKOLNIKOV: ¿Papel? ¿Lavaste el papel, Hayes?* (pierde vida)
-- **Que Reaper volvió arriba antes de tocar la sangre** ✔
+*¿Cómo llegó arriba un diario sin una sola mancha?*
+- El comandante se lo devolvió a Hertz → *HERTZ: ¿A mí? ¡Qué va! El comandante no volvió a...* / *HERTZ: ... Bueno, eso es la parte buena.*
+- Alguien lo limpió → *RASKOLNIKOV: La sangre no se lava del papel. Ni de otros sitios. Créeme.*
+- **Reaper lo subió antes de tocar la sangre** ✔
 
-**CROSS:** Los diarios no suben escaleras.  
-**CROSS:** Después del hallazgo mi cliente no volvió a su asiento. Tenía a una oficial sentada encima.  
-**CROSS:** Entonces lo dejó ahí antes. Bajó, recuperó su diario, subió... ¡y volvió a bajar!  
-**HERTZ:** ...  
-**HERTZ:** Ah. ¿Me preguntaba por las dos? Cambio.  
-**CROSS:** ¡¿Había dos y no dijo nada?!  
-**HERTZ:** Nadie preguntó en plural.  
-**REMI:** ¡Lo lograste, Hayes!  
-**RASKOLNIKOV:** Ja... ja, ja, ja.  
-**RASKOLNIKOV:** Gracias, peón.  
+**CROSS:** ¡Lo subió él mismo! ¡Con las manos limpias!  
+**CROSS:** Bajó, recogió su diario, volvió a su asiento... ¡y después bajó otra vez!  
+**HERTZ:** ¡ESO!  
+**CROSS:** ¡¿...?!  
+**HERTZ:** ¡Eso es lo que quería contar! ¡Llevo dos días! ¡Se lo dije a un policía y me pidió que apagara el aparato!  
+**HERTZ:** ¡Fueron dos veces! ¡Muchísimas gracias, señor Hayes!  
+**CROSS:** D-de nada. (Nunca un testigo me había felicitado por contradecirlo.)  
+**REMI:** ¡Plano general! ¡El público de pie! ¡Cross Hayes, con la capa al viento!  
+**CROSS:** No llevo capa.  
+**REMI:** La necesitabas.  
+**RASKOLNIKOV:** ...  
+**RASKOLNIKOV:** Qué contento estás.  
 **CROSS:** ¿Q-qué?  
-**RASKOLNIKOV:** Me faltaba explicar una cosa. Por qué tres testigos llegan corriendo y nadie oye el disparo.  
-**RASKOLNIKOV:** Porque ya había pasado.  
-**RASKOLNIKOV:** Bajó. Lo mató desde lejos, sin mancharse. Arrancó lo que lo comprometía. Guardó el diario.  
-**RASKOLNIKOV:** Y bajó de nuevo a hacerse el sorprendido.  
-**JUEZ:** ¡T-tiene mucho sentido!  
-**CROSS:** (¡Se lo regalé! ¡Se lo envolví y le puse un moño!)  
-**HERTZ:** No puede ser. Cambio.  
-**RASKOLNIKOV:** ¿Perdón?  
-**HERTZ:** Cuando Reaper subió con el diario, el comandante estaba vivo.  
-*(Silencio.)*  
-**HERTZ:** Yo lo vi.  
+**RASKOLNIKOV:** Yo conocí a alguien que ponía esa misma cara. Creía que la verdad era una amiga.  
+**RASKOLNIKOV:** Que si uno la buscaba con el corazón limpio, ella abriría la puerta y se pondría de su lado.  
+**CROSS:** ¿Y no es así?  
+**RASKOLNIKOV:** La verdad no tiene lado, peón. Tú la has llamado. Mira ahora a quién viene a buscar.  
+**CROSS:** (No me gusta. No me gusta nada cómo lo dice.)  
+**RASKOLNIKOV:** Había algo que no me dejaba dormir. Tres soldados corren tras el acusado. Llegan enseguida. Y ninguno oye un disparo.  
+**RASKOLNIKOV:** ¿Por qué?  
+**CROSS:** ... Ah.  
+**RASKOLNIKOV:** Lo has comprendido. Ten el valor de decirlo.  
+**CROSS:** Porque... ya había disparado antes. En la primera bajada.  
+**RASKOLNIKOV:** Yo no sabía que hubiera una primera. Nadie en esta sala lo sabía.  
+**RASKOLNIKOV:** Lo has demostrado tú. Con el corazón limpio.  
+**CROSS:** (¡Se la he regalado! ¡Con lazo y todo!)  
+**RASKOLNIKOV:** *(Mira hacia la silla de Magnum.)* ¿Y él? ¿Te avisó de que esto podía pasar?  
+**CROSS:** El señor Magnum está... ocupado.  
+**RASKOLNIKOV:** ...  
+**RASKOLNIKOV:** Sí. Suele estarlo.  
+**REMI:** ... Te estoy borrando la capa.
 
-## Testimonio de Hertz 2 · «El comandante en el pasillo»
+**Prueba equivocada en el testimonio**
 
-1. Reaper subió con el diario apretado contra el pecho. Cambio.
-2. Frente a él había una sola persona. El comandante Stone. Cambio.
-3. Le hizo «alto» con la mano y lo mandó a su asiento. Cambio.
-4. A Reaper se le voló la boina, y el comandante se la atajó y se la puso, sin bajar la otra mano. Cambio.
-5. El comandante estaba vivo. Reaper no lo mató en esa bajada. Cambio.
+**HERTZ:** ¿Eso? Suena a papel. Buen papel, pero papel.  
+**RASKOLNIKOV:** Buscas a ciegas, peón. El que busca a ciegas acaba encontrándose a sí mismo.  
+
+**Al terminar la primera lectura del testimonio** *(la grabadora)*
+
+**JUEZ:** ¿Y esa grabadora que lleva siempre encima? ¡Quizás grabó el crimen!  
+**RASKOLNIKOV:** Yo también tuve esa esperanza, Usía. Escuché las seis horas.  
+**JUEZ:** ¿Y qué se oye?  
+**RASKOLNIKOV:** «Recibido».  
+**JUEZ:** ¿Durante seis horas?  
+**RASKOLNIKOV:** En una ocasión, tose.  
+**HERTZ:** ¡La tos es mía! ¡Hora cuatro! ¡Se me metió un mosquito!  
+**CROSS:** (Es la peor prueba de la historia. Menos mal que no la presenté yo.)  
+
+---
+
+*(Sigue después de que Remi le borra la capa.)*  
+
+**HERTZ:** Pero, señor fiscal... no pudo ser así.  
+**RASKOLNIKOV:** ¿Y por qué no, testigo?  
+**HERTZ:** Porque esa era la parte buena. ¡La que nunca me dejan contar!  
+**HERTZ:** Cuando Reaper subió con su diario, el comandante estaba arriba.  
+**HERTZ:** De pie. Vivo. Le puso la boina.  
+*(Silencio. Al público se le cae algo.)*  
+**JUEZ:** ¡¿V-VIVO?!  
+**CROSS:** ¡¿Vivo?!  
+**HERTZ:** ¡Muy vivo! ¿Puedo contarlo ya? ¿Nadie me va a cortar?  
+
+## Testimonio de Hertz 2 · «La parte buena»
+
+1. Oí los pasos de Reaper en la escalera. Tap, tap, tap, tap. Muy rápidos. Subía abrazado a su diario.
+2. Y arriba, frente a él, había una sola persona. ¡El comandante Stone!
+3. Le hizo «alto» con la mano, como siempre, y le señaló su asiento con la barbilla.
+4. A Reaper se le caía la boina. Y el comandante, sin bajar esa mano, se la atrapó y se la puso. Fue muy tierno.
+5. Así que Reaper no lo mató en esa bajada. ¡El comandante estaba vivo, y yo lo vi!
 
 **Presionar 1**
-**CROSS:** ¿Se lo entregó a usted?  
-**HERTZ:** Y yo lo guardé. Con miedo. Era la misma tapa. Cambio.  
+
+**CROSS:** ¿Reconoce a la gente por los pasos?  
+**HERTZ:** ¡Claro! Usted, por ejemplo, arrastra un poco el izquierdo. Como si no quisiera llegar.  
+**CROSS:** Eso... es solo cuando vengo aquí.  
+**HERTZ:** Reaper hace tap, tap. La Gran Bertha hace BUM. Y la comandante no hace nada.  
+**CROSS:** ¿Nada?  
+**HERTZ:** Nada. A veces me doy la vuelta y ya está ahí. Siempre me trae un té.  
 
 **Presionar 2**
-**CROSS:** ¿Le vio la cara?  
-**HERTZ:** Estaban las luces de noche. Vi la chaqueta, la boina y el tamaño. Cambio.  
-**CROSS:** ¿El tamaño?  
-**HERTZ:** El comandante tapaba la luz del baño. Entera.  
-**CROSS:** ¿Y no había nadie más en ese lado del pasillo?  
-**HERTZ:** Nadie. Cambio.  
+
+**CROSS:** ¿Le vio la cara al comandante?  
+**HERTZ:** No, estaban puestas las luces de dormir. Esas azulitas.  
+**CROSS:** Entonces, ¿cómo sabe que era él?  
+**HERTZ:** Pues... la chaqueta. La boina. Y que tapaba toda la luz del baño. ¡Toda! Fue como un eclipse.  
+**CROSS:** ¿Y no había nadie más en ese extremo del pasillo?  
+**HERTZ:** Nadie. Solo Reaper y el eclipse.  
 
 **Presionar 3**
-**CROSS:** ¿Con qué mano?  
-**HERTZ:** Con la izquierda. Siempre con la izquierda. Es su marca. Cambio.  
-**JUEZ:** Qué bonito. Yo golpeo con la derecha.  
-**CROSS:** (La izquierda. Eso calza con lo que nos contó Bertha.)  
+
+**CROSS:** ¿Con qué mano le hizo «alto»?  
+**HERTZ:** Con la izquierda. Siempre con la izquierda. Ahora ya lo hacemos todos.  
+**JUEZ:** ¡Yo también quiero! ¿Así?  
+**RASKOLNIKOV:** Esa es la derecha, Usía.  
+**JUEZ:** Ah. Entonces, ¿así?  
+**RASKOLNIKOV:** Ha vuelto usted a levantar la misma.  
 
 **Presionar 4**
-**CROSS:** ¿La atajó en el aire?  
-**HERTZ:** A la altura de la cabeza. Reaper ni se movió. Tenía los brazos ocupados.  
-**REMI:** Qué tierno.  
-**HERTZ:** Fue lo último que le vi hacer. Cambio.  
-**CROSS:** (Es una escena bonita. ¿Por qué me incomoda?)  
+
+**CROSS:** ¿La atrapó en el aire?  
+**HERTZ:** Ya casi se le caía por detrás. El comandante estiró el brazo por encima, ¡zas!, y se la encajó hasta las orejas.  
+**HERTZ:** Reaper no podía, llevaba el diario abrazado.  
+**REMI:** Oooh... *(Dibuja.)* El viejo comandante y su soldado. Página entera. Sin texto.  
+**HERTZ:** Después lo oí respirar. Reaper, digo. Se le pasó el susto.  
+**HERTZ:** Es lo último que le vi hacer al comandante. Por eso digo que es la parte buena.  
+**CROSS:** (Es una historia preciosa.)  
+**CROSS:** (¿Por qué tengo ganas de que no la repita?)  
 
 **Presionar 5**
-**CROSS:** ¿Lo juraría?  
-**HERTZ:** Por mi mochila. Cambio.  
-**JUEZ:** ¿Eso es mucho?  
-**HERTZ:** Pesa treinta kilos, su señoría.  
+
+**CROSS:** ¿Está dispuesto a jurarlo?  
+**HERTZ:** Lo juro por mi mochila.  
+**JUEZ:** ¿La quiere mucho?  
+**HERTZ:** Pesa treinta kilos y la he llevado seis años. Eso ya es amor, su señoría.  
 
 **Al terminar la primera vuelta**
-**JUEZ:** Bueno. Si estaba vivo, el acusado no lo mató en la primera bajada.  
-**JUEZ:** Y en la segunda llegaron todos detrás de él. No veo cómo...  
-**REMI:** ¡Hayes! ¡Ganamos! ¡Te voy a dibujar más alto!  
-**CROSS:** (Ganamos...)  
-**CROSS:** (Raskolnikov no dice nada. Me está mirando a mí. No al testigo. A mí.)  
+
+**JUEZ:** Pues... si el señor Stone seguía vivo, el acusado no lo mató en la primera bajada.  
+**JUEZ:** Y en la segunda bajaron todos detrás de él. ¡No tuvo tiempo!  
+**REMI:** ¡Hayes! ¡Hayes, eso es bueno! ¡¿Verdad que eso es bueno?!  
+**CROSS:** Sí. Es... es muy bueno.  
+**REMI:** ¡Te devuelvo la capa! ¡Más larga!  
+**CROSS:** (Hemos ganado. Solo tengo que quedarme quieto y sonreír.)  
+**CROSS:** (Entonces, ¿por qué no dejo de mirarme las manos?)  
+*(Todo queda oscuro. Solo Raskolnikov y Cross.)*  
+
+**RASKOLNIKOV:** Te has quedado callado.  
+**CROSS:** ...  
+**RASKOLNIKOV:** Es un momento interesante. Nadie más lo ha visto. Podrías sentarte, y tu cliente dormiría hoy en su casa.  
+**CROSS:** No sé de qué me habla.  
+**RASKOLNIKOV:** Claro que lo sabes. Te tiembla la mano.  
+**RASKOLNIKOV:** Una mentira pequeña, para salvar a un inocente. ¿Acaso no es eso el bien?  
+**RASKOLNIKOV:** Hace años le hice esa pregunta a un hombre que lo sabía todo.  
+**CROSS:** ¿Y... qué le contestó?  
+**RASKOLNIKOV:** ...  
+**RASKOLNIKOV:** Contesta tú, Hayes. Me interesa más.
 
 *¿Qué hago?*
-- **Dejarlo así** → RASKOLNIKOV: Lo viste. / CROSS: ¿Q-qué cosa? / RASKOLNIKOV: Lo viste y te callaste. Magnum estaría orgulloso. / *(pierde vida)* / RASKOLNIKOV: Dilo tú, o lo digo yo.
-- **Preguntar una vez más** → REMI: ¿Qué haces? ¡Siéntate! / CROSS: No puedo. Hay algo que no calza. / RASKOLNIKOV: ...
 
-*(Los dos caminos vuelven al testimonio.)*  
+- **Callar** → *RASKOLNIKOV: Ya veo. Hay silencios que se heredan.* / *CROSS: (No sé qué ha querido decir. Pero me ha dolido.)* (pierde vida; vuelve al testimonio)
+- **Hablar** → *REMI: ¿Qué haces? ¡Siéntate! ¡Si ya está!* / *CROSS: Perdóname, Remi. Es que lo he visto.* (vuelve al testimonio)
 
 **Prueba equivocada**
-**REMI:** Hayes, si vas a arruinar tu propio caso, por lo menos hazlo bien.  
+
+**REMI:** Hayes... si vas a romper tu propio caso, ¡por lo menos rómpelo por donde es!  
 
 **CORRECTO: la autopsia contra la 4**
 
 **CROSS:** ¡PROTESTO!  
-**CROSS:** Remi, agáchate un poco.  
-**REMI:** ¿Por qué?  
-**CROSS:** Levanto la izquierda: «alto». No la bajo. Y ahora se te cae la gorra.  
-**REMI:** No tengo gorra.  
-**CROSS:** Imagínatela.  
-*(Cross se la acomoda con la derecha.)*  
-**CROSS:** Una mano arriba. Y la otra, también arriba.  
-**CROSS:** Señor Hertz. El comandante saludaba con la izquierda porque la derecha no le subía del hombro.  
+**JUEZ:** ¿Contra quién? ¡Si el testigo es de los suyos!  
+**CROSS:** ... Contra mí, supongo.  
+**CROSS:** Remi, ¿puedes venir un momento? Haz de Reaper. Abraza el cuaderno.  
+**REMI:** ¿Tengo que estar triste?  
+**CROSS:** Un poco.  
+**REMI:** *(Pone cara de Reaper.)* Perdone que exista, señor.  
+**REAPER:** ... Yo no hablo así. ¿Verdad?  
+**CROSS:** Yo soy el comandante. Levanto la izquierda. ¡Alto! Y no la bajo.  
+**CROSS:** Ahora se te cae la boina. Por detrás.  
+**REMI:** ¡Ay! ¡Mi boina! ¡La de mi madre!  
+**CROSS:** Y yo te la atrapo... así.  
+*(Cross le pone la mano derecha sobre la cabeza. Se queda en esa postura, con los dos brazos en alto.)*  
+**CROSS:** ...  
+**JUEZ:** Qué bonito. ¿Y dónde está el problema?  
+**CROSS:** Aquí, su señoría. En esta mano.  
+**CROSS:** La izquierda sigue diciendo «alto». Así que la boina la recogió la derecha. Por encima de la cabeza.  
+**CROSS:** Señor Hertz, ¿por qué saludaba el comandante con la izquierda?  
+**HERTZ:** Porque la derecha no le...  
 **HERTZ:** ...  
-**CROSS:** Usted vio dos brazos sanos.  
-**HERTZ:** Pero... yo lo vi.  
-**CROSS:** Vio una chaqueta, una boina y un tamaño.  
-**CROSS:** ¡El hombre que estaba en ese pasillo no era Abel Stone!  
-
+**HERTZ:** Oh.  
+**HERTZ:** Oh, no.  
+**CROSS:** Lo siento.  
+**HERTZ:** Pero... si le puso la boina. Si Reaper se tranquilizó. Yo lo oí.  
+**CROSS:** Usted vio una chaqueta, una boina y un eclipse.  
+**CROSS:** ¡El que estaba en ese pasillo no era Abel Stone!  
 *(Golpe. Murmullo. Mazo.)*  
+**JUEZ:** ¡Orden! ¡Entonces el señor Stone podía estar ya muerto cuando el acusado subió!  
+**JUEZ:** Señor Hayes, no quiero meterme en su trabajo... pero ¿no era esa su coartada?  
+**CROSS:** Sí, su señoría. Era la única que teníamos.  
+**HERTZ:** Entonces... ¿cuál fue la última vez que lo vi?  
+**CROSS:** ...  
+**HERTZ:** Necesito pensarlo. Perdonen. Hace mucho ruido aquí.  
+*(Hertz baja del estrado. En la mesa de la fiscalía, Raskolnikov no se ha movido.)*  
 
-**JUEZ:** ¡Pero entonces la víctima pudo estar muerta desde antes!  
-**JUEZ:** Señor Hayes... ¿Usted se da cuenta de que esa era la coartada de su cliente?  
-**CROSS:** Sí, su señoría. (Me estoy dando cuenta ahora.)  
-**REMI:** Yo te iba a dibujar más alto...  
 **RASKOLNIKOV:** ...  
-**RASKOLNIKOV:** Usía. La fiscalía necesita un día.  
-**JUEZ:** ¿Usted? ¿Para qué? Si va ganando.  
-**RASKOLNIKOV:** Un muerto estuvo caminando por ese avión.  
-**RASKOLNIKOV:** No me gusta ganar sin saber contra quién.  
-**RASKOLNIKOV:** Hasta mañana. Hayes.  
-**CROSS:** (Dijo mi nombre.)  
+**RASKOLNIKOV:** Acabas de perder el juicio por decir la verdad.  
+**CROSS:** Lo sé.  
+**RASKOLNIKOV:** No. Todavía no lo sabes. Se sabe de noche.  
+**RASKOLNIKOV:** Usía. Pido un día.
 
+**JUEZ:** ¿Un día? ¡Pero si va usted ganando!  
+**RASKOLNIKOV:** Un muerto se paseó por ese avión y consoló a un soldado.  
+**RASKOLNIKOV:** No voy a condenar a nadie hasta saber qué quería.  
 *(Se suspende el juicio.)*  
 
 ---
@@ -431,449 +589,652 @@ Sigue desde «¡Orden en la sala!».
 
 **La pregunta del día: ¿quién caminaba con la ropa de un muerto?**
 
-**La cadena:** Bertha solo habla con quien le gane → Hertz sabe cómo ganarle, pero no oye sin sus audífonos → los tiene Bluff → Bluff quiere un retrato.
+**La cadena:** Bertha solo habla con quien le gane → Hertz sabe cómo ganarle, pero no oye bien sin sus audífonos → los tiene Bluff → Bluff quiere un retrato.
 
 ## Oficina de Magnum
 
-**REMI:** Hagamos un resumen. Ayer defendimos a Reaper.  
-**CROSS:** Sí.  
-**REMI:** Y hoy lo hundimos.  
-**CROSS:** ...Sí.  
-**REMI:** ¿Y mañana?  
-**CROSS:** Mañana hay que saber quién se disfrazó.  
-**REMI:** Tenía que ser alguien grande.  
-**CROSS:** Hertz dijo que tapaba la luz del baño.  
-**REMI:** O el baño es muy chico. *(Se miran.)*  
+*(Remi ha pegado papeles por toda la pared.)*  
+
+**REMI:** Capítulo dos. «El comandante fantasma». Título provisional.  
+**CROSS:** Remi, eso es el diploma del señor Magnum.  
+**REMI:** Está debajo. No le ha pasado nada.  
+**REMI:** A ver. Sospechosa número uno: Bertha. Es enorme.  
+**CROSS:** Dice que dormía.  
+**REMI:** Sospechosa número dos: Nora. Imposible, es buena. Tachada.  
+**CROSS:** No puedes tachar a alguien porque te haya recomendado una sopa.  
+**REMI:** Era una sopa buenísima, Cross.  
+**REMI:** Sospechoso número tres: Hertz. Pero no se va a ver a sí mismo en un pasillo.  
+**CROSS:** ...  
+**CROSS:** (No sé por qué, esa frase se me ha quedado dando vueltas.)  
+**CROSS:** Nos falta gente. Vamos a ver a la señora Cannon.  
+**REMI:** ¿Llevo casco?  
 
 ## Cabina del A82
 
 *(Algo cambió: los cinturones de todos los asientos están abrochados.)*  
 
-**BERTHA:** ¡CUATRO SEGUNDOS, HERTZ! ¡En cuatro segundos ya estás muerto!  
-**HERTZ:** ¿Qué?  
-**BERTHA:** ¡QUE ESTÁS MUERTO!  
-**HERTZ:** Gracias. Cambio.  
-**CROSS:** Señora Cannon, necesitamos hacerle unas preguntas.  
-**BERTHA:** Yo contesto preguntas de soldados. ¿Usted es soldado?  
-**CROSS:** Soy abogado.  
-**BERTHA:** Entonces gáneme en algo. LO QUE SEA.  
-**CROSS:** ¿A abrocharme el cinturón?  
-**BERTHA:** YA.  
-**CROSS:** ¡E-espere! ¿Dónde va esto? ¡Tiene dos lados iguales!  
-**BERTHA:** UN MINUTO DOCE. JA.JA.JA.  
-**REMI:** Te amarraste al asiento de al lado, Hayes.  
+**BERTHA:** ¡DEMASIADO LENTO! ¡En Ruxia ya te habrían enviado a casa por correo, Hertz! ¡EN DOS PAQUETES!  
+**HERTZ:** ¡Perdón! ¡Es que la hebilla suena igual abierta que cerrada!  
+**BERTHA:** ¡SE MIRA, NO SE ESCUCHA!  
+**CROSS:** S-señora Cannon... ¿tiene un minuto?  
+**BERTHA:** ¿UN MINUTO? ¿Sabes lo que se puede hacer en un minuto, soldadito de mantequilla?  
+**CROSS:** ¿Contestar una pregunta?  
+**BERTHA:** ¡Cruzar un río! ¡Tomar una colina! ¡Desayunar!  
+**CROSS:** (En ese orden, supongo.)
+
+**BERTHA:** Yo solo contesto a soldados. ¿QUIERES RESPUESTAS? ¡ABRÓCHATE ESE CINTURÓN!  
+**CROSS:** ¿Este? Bueno, es un cinturón, no puede ser muy...  
+**CROSS:** ¿Dónde está la otra mitad?  
+**BERTHA:** ¡DIEZ SEGUNDOS!  
+**CROSS:** ¡Esta es igual que la otra! ¡Las dos son la que entra!  
+**BERTHA:** ¡CUARENTA! ¡EL AVIÓN YA SE HA CAÍDO, SOLDADITO!  
+**CROSS:** ¡Ya está! ¡Ya... ya está! ¿Lo ve?  
+**REMI:** Cross. Te has abrochado al asiento de al lado.  
+**BERTHA:** Un minuto y doce segundos. *(Mira el cronómetro.)* Mi abuela lo hacía en seis.  
+**CROSS:** ¿Volaba mucho?  
+**BERTHA:** ¡NUNCA SUBIÓ A UN AVIÓN! ¡VUELVE CUANDO SEPAS HACER ALGO!  
 
 **Hablar con Hertz**
-**CROSS:** Señor Hertz, ¿cómo se le gana a Bertha?  
-**HERTZ:** A la derecha, al fondo.  
-**CROSS:** ¡No pregunté por el baño!  
-**HERTZ:** El inspector me quitó los audífonos. Dice que son prueba.  
-**CROSS:** ¿Los necesita para oír?  
-**HERTZ:** Los necesito para escuchar. Es distinto. Cambio.  
+
+**HERTZ:** *(En voz baja.)* Señor Hayes... yo sé cómo se le gana.  
+**CROSS:** ¿De verdad? ¿Cómo?  
+**HERTZ:** ¿Dónde? Ahí al fondo, a la derecha.  
+**CROSS:** No, no. ¡Que cómo se le gana!  
+**HERTZ:** ¡Ah, sí! La cama es muy incómoda, gracias por preguntar.  
+**CROSS:** ...  
+**HERTZ:** Perdone. Es que el inspector se llevó mis audífonos, y sin ellos todo me suena a sopa.  
+**REMI:** ¿A sopa?  
+**HERTZ:** Sin ellos se oye TODO a la vez. Con ellos puedo elegir.  
+**HERTZ:** Y desde ayer... bueno. Me gustaría elegir.  
+**CROSS:** (No lo dice, pero está pensando en el pasillo.)  
+**CROSS:** Se los traeremos, señor Hertz.  
+**HERTZ:** ¿El martes? Estupendo.  
 
 ## Aeropuerto
 
-**BLUFF:** ¡Estrellita! ¡Capturador de estrellas! Qué mañanita, ¿eh?  
-**CROSS:** Necesitamos los audífonos de Hertz.  
-**BLUFF:** Imposible, chico. Son evidencia.  
-**REMI:** ¿De qué?  
-**BLUFF:** Todavía no lo sé. Por eso son evidencia.  
-**REMI:** Señor Bluff... Ayer no alcancé a dibujarlo.  
+**BLUFF:** ¡Pero si es mi estrellita! Y el que viene con ella.  
+**CROSS:** (He bajado de categoría.)  
+**CROSS:** Inspector, necesitamos los audífonos del señor Hertz.  
+**BLUFF:** Uy. Uy, uy, uy. Me pides una carta muy alta, chico.  
+**CROSS:** Son unos audífonos.  
+**BLUFF:** Son prueba oficial. Precintados, etiquetados... Me quedan de maravilla, por cierto.  
+**CROSS:** ¿Se los ha puesto?  
+**BLUFF:** ¡Para investigarlos!  
+**REMI:** Señor Bluff... Ayer se fue y no alcancé a dibujarlo.  
 **BLUFF:** ...  
-**BLUFF:** ¿De frente o de perfil?  
+**BLUFF:** ¿A mí?  
+**REMI:** Para la portada.  
+**BLUFF:** Po... ¿Portada? *(Tose. Se arregla el sombrero.)* No, no. Estoy de servicio.  
+**BLUFF:** ¿Este es mi lado bueno?  
+**CROSS:** (Eso ha durado menos que una partida contra mi abuela.)  
+**REMI:** ¡Quieto! ¡La barbilla más arriba! ¡Piense en algo peligroso!  
+**BLUFF:** Una vez aposté el coche patrulla.  
+**REMI:** ¡Perfecto! ¡Esa cara!  
+**CROSS:** ¿Lo recuperó?  
+**BLUFF:** Chsss, chico. Estoy posando.  
+*(...)*  
+**REMI:** ¡Terminado!  
+**BLUFF:** ...  
+**BLUFF:** Vaya.  
+**BLUFF:** Me has sacado el mentón de mi padre.  
+**REMI:** ¿E-está mal?  
+**BLUFF:** No, no. *(Lo dobla con cuidado y se lo guarda dentro del sombrero.)*  
+**BLUFF:** Toma, estrellita. Los audífonos. Y tú, chico, llévate esta bolsa. Estaba en la papelera del baño del avión.  
+**CROSS:** «Comandante Stone. Uniforme de repuesto»... ¡Inspector! ¡¿Y no se le ocurrió mencionarlo ayer?!  
+**BLUFF:** Lo mencioné. Dije que lo habíamos registrado todo.  
+**BLUFF:** No me preguntaste si había encontrado algo. Primera regla, chico: el que no pide cartas, no las ve.  
 
-**[Remi dibuja a Bluff.]**
-
-**BLUFF:** Que se vea el as del sombrero. Y la placa. Y que parezca que acabo de resolver algo.  
-**REMI:** ¿Qué cara pone cuando resuelve algo?  
-**BLUFF:** ... Esta.  
-**CROSS:** (Es la misma de siempre.)  
-**REMI:** ¡Listo!  
-**BLUFF:** ... ¿Tan grande tengo la nariz?  
-**REMI:** Es una nariz de detective.  
-**BLUFF:** Je. Llévense los audífonos.  
-**BLUFF:** Y para que vean que no se me escapa nada, llévense esto. Estaba en el basurero del baño.  
-
-**[Audífonos de Hertz] [Bolsa de tintorería.** Vacía. La etiqueta dice: «Cmdte. Stone. Uniforme de repuesto».**]**
-
-**CROSS:** ¡¿Y por qué no lo dijo en el juicio?!  
-**BLUFF:** Porque es basura, chico. Estaba en el basurero.  
+**[Audífonos] [Bolsa de tintorería]**
 
 *Tema: «La bodega»*
-**BLUFF:** Nadie ha tocado nada. Bueno, la comandante.  
-**CROSS:** ¿Vesper?  
-**BLUFF:** Me pidió un minuto a solas para despedirse. ¿Qué le iba a decir?  
-**BLUFF:** Una dama. Hasta me ordenó las cajas.  
+
+**CROSS:** ¿Ha vuelto a bajar alguien a la bodega?  
+**BLUFF:** Nadie, chico. Está más cerrada que mi cartera.  
+**BLUFF:** Bueno, la comandante.  
+**CROSS:** ¿La comandante Vesper?  
+**BLUFF:** Quería despedirse de su amigo. Un minuto, a solas. Se me puso un nudo aquí.  
+**BLUFF:** Hay jugadas que un caballero no discute.  
+**REMI:** ¿Y qué hizo ahí abajo?  
+**BLUFF:** Rezar, supongo. Y ordenarme las cajas. ¡Con lo que me costó desordenarlas!  
 
 ## Bodega
 
 *(Algo cambió: la caja doblada ahora está alineada con las demás.)*  
 
 **Caja**
-**REMI:** Quedó más bonita.  
-**CROSS:** Ya no se ve la etiqueta.  
-**REMI:** Seguro la lavaron en frío.  
-**CROSS:** (Me estoy arrepintiendo de ese chiste.)  
+
+**REMI:** ¡Le han metido la camisa por dentro!  
+**CROSS:** ¿Qué?  
+**REMI:** A la caja. Ayer se le salía la etiqueta. Ahora está muy formal.  
+**CROSS:** Bluff ha dicho que la comandante las ordenó.  
+**REMI:** Es de las mías. Yo también ordeno cuando estoy triste.  
+**CROSS:** ¿Tú? ¿Cuándo has ordenado tú algo?  
+**REMI:** Es que casi nunca estoy triste.  
 
 **Teléfono verde**
-**CROSS:** (No.)  
-**REMI:** Una vez más.  
-**CROSS:** Que no.  
+
+**REMI:** Llámalo.  
+**CROSS:** No.  
+**REMI:** Una vez. Que seguro que se aburre.  
+**CROSS:** Remi, ese hombre cree que soy un gracioso.  
+**REMI:** ¡Pues por eso! ¡Con la falta que le hace reírse!  
 
 ## Cabina · otra vez con Hertz
 
 *(Presentar los audífonos.)*  
-**HERTZ:** *(Se los pone. Cierra los ojos.)* ...  
-**HERTZ:** Ahora sí. Todo suena como corresponde. Cambio.  
-**CROSS:** No están conectados a nada.  
-**HERTZ:** Por eso.  
-**HERTZ:** ¿Quieren ganarle a Bertha? Escóndanse. Nunca ha encontrado a nadie.  
-**CROSS:** ¿Es mala buscando?  
-**HERTZ:** Es que avisa. Cambio.  
+
+**HERTZ:** ¡Mis...! *(Se los pone. Cierra los ojos. Se le bajan los hombros.)*  
+**HERTZ:** ...  
+**HERTZ:** Hola, abejorro.  
+**CROSS:** ¿Hay un abejorro?  
+**HERTZ:** En la ventana del D7. Llevaba dos días sin encontrarlo.  
+**HERTZ:** Muchas gracias, señor Hayes. No sabe usted lo que es esto.  
+**CROSS:** Señor Hertz, ¿cómo se le gana a la señora Cannon?  
+**HERTZ:** ¡Al escondite! Nunca ha encontrado a nadie. ¡A nadie! Una vez se dejó a un recluta un fin de semana.  
+**CROSS:** ¿Tan mal busca?  
+**HERTZ:** Es que va gritando dónde va a mirar.  
 
 ## El desafío
 
-**BERTHA:** ¿ESCONDIDAS? JA.JA.JA. ¡Cuento hasta uno! ¡UNO!  
-**CROSS:** ¡¿Hasta uno?! *(Queda parado en medio del pasillo.)*  
-**BERTHA:** Encontrado. ¿Y LA PEQUEÑA SOLDADA?  
-**CROSS:** ... No sé.  
-**BERTHA:** ¡ESTÁ BAJO EL ASIENTO! ... ¡ESTÁ EN EL BAÑO! ... ¡ESTÁ...!  
-*(Pasa un rato.)*  
-**BERTHA:** ... ¿Está viva?  
-**REMI:** *(Desde arriba.)* ¡Aquí!  
-**CROSS:** ¡¿Te metiste al compartimiento?!  
-**REMI:** ¡Es comodísimo! ¡Tiene como primera clase!  
-*(¡CRAC! La tapa se cae.)*  
-**CROSS:** ¡La tapa!  
-**HERTZ:** ¡La misma tapa! Cambio.  
-**BERTHA:** ¡EMPUJEN, SOLDADITOS!  
-**CROSS:** ¡No... puedo... soltarla!  
-**HERTZ:** ¡Si uno suelta, se cae! ¡Hay que ser tres!  
-**REMI:** ¡Yo no puedo ayudar, estoy adentro!  
+**BERTHA:** Yo solo contesto a soldados. Si quieres respuestas, gánatelas. Una prueba. LA QUE TÚ ELIJAS.  
+**CROSS:** Esconderse.  
+**BERTHA:** ...  
+**BERTHA:** ¿QUIÉN TE HA CONTADO...?  
+**HERTZ:** *(Mira al techo y silba.)*  
+**BERTHA:** ¡ME GUSTA! ¡Hace años que nadie se atreve!  
+**BERTHA:** ¡Ayer les di un segundo! ¡Hoy soy generosa! ¡UNO Y MEDIO! ¡YA!  
+**REMI:** ¡IIIH! *(Sale corriendo.)*  
+**CROSS:** ¡Espere! ¿Dónde...? ¿Detrás del...? ¡Me he enganchado el...!  
+**BERTHA:** Soldadito de mantequilla: muerto.  
+**CROSS:** Es el cinturón, que no me...  
+**BERTHA:** LOS MUERTOS NO HABLAN.  
+**CROSS:** ...  
+**BERTHA:** Y ahora, la pequeña soldada. ¡Debajo del asiento! ... No. ¡Detrás de la puerta!  
+**BERTHA:** ... No.  
+**BERTHA:** Hertz. ¿La oyes?  
+**HERTZ:** Oigo un lápiz.  
+**BERTHA:** ¡¿DÓNDE?!  
+**HERTZ:** Es que está muy contenta. Me da pena decirlo.  
+**REMI:** *(Desde arriba.)* ¡Cross! ¡Desde aquí el avión se ve en picado! ¡Es una viñeta increíble!  
+**CROSS:** ¡¿Te has metido en el compartimiento del equipaje?!  
+**REMI:** ¡Hay una luz pequeñita y todo! ¡Creo que podría vivir a...!  
+*(¡CRAC!)*  
+**CROSS:** ¡La tapa! ¡Se cae la tapa!  
+**HERTZ:** ¡Oh, no! ¡Ese CRAC! ¡Es el mismo CRAC!  
+**BERTHA:** ¡LOS MUERTOS, A EMPUJAR!  
+**CROSS:** ¡Ya estoy... empujando!  
+**BERTHA:** ¡ESO NO ES EMPUJAR, ES APOYARSE!  
+**HERTZ:** ¡No la suelte, señor Hayes! ¡La otra noche me rasqué la nariz y casi nos mata a todos!  
+**CROSS:** ¡¿Cuánto rato la tuvieron así?!  
+**HERTZ:** ¡Hasta que el capitán volvió a hablar! ¡Se me durmieron los dedos! ¡Todos!  
+**BERTHA:** ¡A LA DE TRES! ¡TRES!  
 *(¡CLAC!)*  
-**CROSS:** Agh... Seis manos. Era verdad.  
-**REMI:** ¿Me abren?  
+**CROSS:** Hah... Hah... Seis manos. No exageraba.  
+**HERTZ:** ¿Verdad que suena bonito cuando cierra?  
+**BERTHA:** ...  
+**BERTHA:** ¿Y la pequeña soldada?  
+**CROSS:** ...  
+**REMI:** *(Dentro.)* ¿Cross? Se ha apagado la lucecita.  
 
-## Bertha, vencida
+*(Entre todos la sacan. Remi sale despeinada y feliz.)*  
 
-**BERTHA:** Pequeña Soldada. En treinta años nadie se me había escondido tanto rato.  
-**BERTHA:** Pregunta lo que quieras.  
+**BERTHA:** Treinta años, Pequeña Soldada. Treinta años y nadie me había aguantado tanto.  
+**BERTHA:** Ni ellos.  
+**REMI:** ¿Quiénes?  
+**BERTHA:** ... ¡NADIE! ¡UN SOLDADO SABE CUÁNDO DEJAR DE PREGUNTAR!  
+**BERTHA:** Y tú, soldadito resucitado. Pregunta. Te has ganado tres respuestas. Y ESA HA SIDO LA PRIMERA.  
+**CROSS:** ¡Pero si no he preguntado nada!  
+**BERTHA:** SEGUNDA.
 
 *Tema: «Esa noche»*
-**CROSS:** ¿Vio bajar a Reaper?  
-**BERTHA:** Yo DORMÍA. ¿Cuántas veces lo tengo que gritar?  
-**REMI:** Con esa, cuatro.  
+
+**CROSS:** E-espere, déjeme pensar bien la tercera. ¿Vio usted algo esa noche?  
+**BERTHA:** DORMÍA. ¡TERCERA! ¡SE ACABÓ!  
+**CROSS:** ¡Eso ya nos lo dijo ayer!  
+**BERTHA:** ¡PUES HABER PREGUNTADO OTRA COSA!  
+**REMI:** Señora Bertha... ¿y a mí? La que ganó fui yo.  
+**BERTHA:** ...  
+**BERTHA:** Tú tienes las que quieras, Pequeña Soldada.  
 
 *Tema: «Reaper»*
-**CROSS:** Le dice cobarde. Pero es el mejor tirador del escuadrón.  
-**BERTHA:** ¡Se demora! Todo el que se demora tiene miedo.  
-**BERTHA:** Yo cronometro todo, soldadito. El miedo se mide en segundos.  
-**CROSS:** ¿Y usted nunca ha tenido miedo?  
-**BERTHA:** Una vez. Cuatro años.  
+
+**REMI:** ¿Por qué le dice cobarde? Todo el mundo dice que es una leyenda.  
+**BERTHA:** ¡PORQUE TARDA! ¡El que tarda es que tiene miedo!  
+**BERTHA:** Yo lo mido TODO. Lo que tardas en vestirte, en correr, en contestarme. *(Levanta el cronómetro.)*  
+**BERTHA:** Tú has tardado dos segundos en hacerme esa pregunta. ¿Ves? Miedo.  
+**REMI:** ¿Y usted cuánto tarda?  
+**BERTHA:** ¡YO NO...!  
+**BERTHA:** ...  
+**BERTHA:** Una vez tardé cuatro años. ¿Contento, soldadito? ¡DEJA DE MIRARME!  
+**CROSS:** ¡Si no he dicho nada!  
 
 *Tema: «El uniforme de repuesto»* *(presentar la bolsa)*
+
 **BERTHA:** ...  
-**BERTHA:** Bonita bolsa.  
-**CROSS:** ¿Sabe quién la usó?  
-**BERTHA:** Tienes UN SEGUNDO para bajarte de mi avión.  
-**CROSS:** (No gritó tan fuerte como siempre.)  
+**CROSS:** Estaba en la papelera del baño. ¿Sabe quién la dejó ahí?  
+**BERTHA:** Es una bolsa.  
+**CROSS:** Sí, pero...  
+**BERTHA:** Es una bolsa, señor Hayes.  
+**CROSS:** (No ha gritado.)  
+**CROSS:** (Y no me ha llamado soldadito.)  
 
 ## Nora
 
-*(En el aeropuerto, al volver. Le trae un café a Remi.)*  
+*(En el aeropuerto, al volver. Trae un té para Remi.)*  
 
-**NORA:** Fue valiente lo de hoy, señor Hayes. Destruir su propia defensa.  
-**CROSS:** No fue a propósito.  
-**NORA:** Casi nada valiente lo es.  
-**REMI:** ¿La puedo dibujar?  
-**NORA:** Rápido, por favor. No he dormido.  
-**REMI:** ... Qué raro.  
-**NORA:** ¿Qué cosa?  
-**REMI:** La capa. Ayer me quedó perfecta y hoy no me sale. Le cae distinto.  
-**NORA:** *(Se la acomoda.)* Es el sueño. A mí también me pesa todo.  
+**NORA:** Con dos de azúcar. Me ha parecido que era usted de dos.  
+**REMI:** ¡De tres! Pero por usted, dos.  
+**NORA:** Señor Hayes, he estado en la sala. Lo que hizo hoy no lo hace cualquiera.  
+**CROSS:** Hundí a mi propio cliente, comandante.  
+**NORA:** Dijo la verdad cuando le convenía callarse. Yo he conocido a muy pocos.  
+**NORA:** Weasley lo entenderá. Dele tiempo.  
+**CROSS:** Gracias... (Me hacía falta que alguien me lo dijera.)  
+**REMI:** ¿Me deja dibujarla otra vez? Un ratito. ¡Ni se va a enterar!  
+**NORA:** Un ratito, sí. Perdóneme si me ve cansada.  
+**REMI:** ...  
+**REMI:** Qué raro.  
+**NORA:** ¿Qué ocurre, Remi?  
+**REMI:** La capa. Ayer me salió a la primera, y hoy no hay manera. Le cae distinto. Como si le tirara de este lado.  
+**NORA:** *(Se la acomoda.)* Será el sueño. Hoy todo me pesa un poco más.  
+**REMI:** No, no, si soy yo. Las telas se me dan fatal.  
 
 **[El cuaderno de Remi: dos dibujos de Nora, el 22 y el 23 de mayo]**
 
 ## Centro de detención
 
-**CROSS:** Señor Reaper. Cuando subió con el diario, ¿a quién vio?  
-**REAPER:** A mi comandante. Me hizo alto.  
+**REAPER:** Señor Hayes. Señorita Colt. Gracias por venir. Perdonen que no me levante, me han pedido que no lo haga.  
+**CROSS:** Quería preguntarle por el momento en que subió con el diario.  
+**REAPER:** Sí, señor. Llevaba el diario en brazos.  
+**REAPER:** Me encontré con mi comandante al final de la escalera. Me ordenó volver a mi asiento. Obedecí.  
 **CROSS:** ¿Le vio la cara?  
+**REAPER:** ... No, señor.  
+**CROSS:** ¿Por qué no?  
 **REAPER:** ...  
-**REAPER:** No me pregunte eso.  
-**CROSS:** Es importante.  
-**REAPER:** Es humillante.  
-**REMI:** Yo le tengo miedo a los aviones.  
-**CROSS:** ¿Qué?  
-**REMI:** Dije que viajé una vez. Me bajaron antes de despegar. Grité mucho.  
+**REAPER:** ¿Es necesario que conste, señor?  
+**CROSS:** Podría salvarle la vida.  
+**REAPER:** Entonces... prefiero pensarlo un poco.  
+**CROSS:** (¡¿Pensarlo?!)  
+**REMI:** Señor Reaper. ¿Le cuento yo una primero?  
+**REMI:** Yo una vez subí a un avión. ¡Uno solo! Me tocó la ventana y todo.  
+**REMI:** Y cuando cerraron la puerta, grité tan fuerte que la azafata también gritó. Y luego gritó un señor.  
+**REMI:** Gritamos todos. Nos bajaron a todos.  
+**CROSS:** ... ¿A todo el avión?  
+**REMI:** Era un vuelo muy pequeñito.  
 **REAPER:** ...  
-**REAPER:** Yo le tengo miedo a la oscuridad, señorita Colt.  
-**CROSS:** ¿Usted? ¿La Muerte Blanca?  
-**REAPER:** ¿Por qué cree que solo trabajo de día?  
-**REAPER:** Abajo estaba apagado. Encontré el diario a tientas, encima de una caja, al lado de la puerta.  
-**REAPER:** Lo abrí ahí mismo, con la luz de la escalera. Le faltaban hojas.  
-**REAPER:** Más adentro no se veía nada. No quise mirar. Salí corriendo.  
-**REAPER:** Subí con los ojos cerrados. Los abrí cuando choqué con él.  
-**REAPER:** Vi una mano. Miré al suelo. Uno no mira a la cara a un comandante después de eso.  
-**REAPER:** Por favor. Nadie lo sabe. No se lo cuenten a nadie.  
-**CROSS:** Se lo prometo.  
-**REMI:** *(Dibujando.)* Solo la escalera. Sin nombre.  
+**REAPER:** Ja... *(Se tapa la boca.)* Perdón, señorita. No debí reírme.  
+**REMI:** ¡Ríase! ¡Para eso la guardo!  
+**REAPER:** ...  
+**REAPER:** Tenía los ojos cerrados.  
+**CROSS:** ¿Cuándo?  
+**REAPER:** Al subir la escalera. Los traía cerrados, señor.  
+**REAPER:** Abajo la luz estaba apagada. Y yo... a oscuras... no soy muy útil.  
+**REMI:** ¿Le da miedo la oscuridad?  
+**REAPER:** Sí, señorita. Desde siempre.  
+**CROSS:** Pero usted es... Lo llaman...  
+**REAPER:** La Muerte Blanca. Sí, señor. Es por la nieve.  
+**REAPER:** De noche, en Ruxia, la nieve se ve. Por eso la pedía siempre a ella. La guardia de la nieve.  
+**REAPER:** Los demás creían que era valor.  
+**REMI:** ...  
+**REAPER:** Esa noche encontré el diario a tientas. Estaba al lado de la puerta, encima de una caja.  
+**REAPER:** Lo abrí en el primer escalón, donde llegaba un poco de luz. Le faltaban hojas.  
+**CROSS:** ¿Y más adentro? ¿No vio nada?  
+**REAPER:** No se veía nada, señor. Me pareció que había alguien. Siempre me lo parece.  
+**REAPER:** Así que hice lo de siempre. Cerré los ojos y corrí.  
+**REAPER:** Choqué con él y abrí los ojos. Vi su mano, y miré al suelo.  
+**REAPER:** No quería que mi comandante me viera la cara. Había estado llorando un poco.  
+**REAPER:** ¿Puedo pedirles que no lo cuenten? Hertz se inventó un nombre muy bonito. Me daría pena estropeárselo.  
+**CROSS:** ... No se lo diremos a nadie.  
+**REMI:** Prometido. *(Deja el lápiz.)* Esta no la dibujo.  
+**REAPER:** No, señorita. Dibújela, si quiere.  
+**REAPER:** Pero póngale una luz.  
 
-**[Viñeta de Remi: un soldado sube una escalera con los ojos cerrados]**
+**[Viñeta de Remi: un soldado sube una escalera con los ojos cerrados. Al final, una lámpara encendida.]**
 
 *Tema: «El botiquín»*
-**CROSS:** ¿Y la segunda vez? ¿Por qué bajó de nuevo?  
-**REAPER:** Hertz se cayó. Me mandaron por el botiquín.  
-**CROSS:** ¿Quién?  
-**REAPER:** La comandante Vesper. Estaba muy preocupada por él.  
-**REAPER:** Ahí prendí la luz.  
+
+**CROSS:** ¿Y la segunda vez? ¿Por qué volvió a bajar?  
+**REAPER:** Hertz se cayó en el pasillo, señor. Se dio en la cabeza. Dijo que había visto tres techos.  
+**REAPER:** Me ordenaron que trajera el botiquín.  
+**CROSS:** ¿Quién se lo ordenó?  
+**REAPER:** La comandante Vesper. Estaba muy pálida. Ella siempre se preocupa mucho por nosotros.  
+**CROSS:** ¿Y bajó usted otra vez a oscuras?  
+**REAPER:** No, señor. Con el botiquín hay que leer las etiquetas.  
+**REAPER:** Esa vez encendí la luz.  
+*(Nadie dice nada.)*  
 
 ## Fin del día · Oficina
 
-**REMI:** Una bolsa vacía, un cinturón mal abrochado y un tirador que le teme a la oscuridad.  
-**CROSS:** No tenemos nada.  
-**REMI:** Tenemos una nariz de detective.  
-**CROSS:** Remi. ¿Quién se cambia de ropa en el baño de un avión?  
-**REMI:** Alguien que después se la tuvo que sacar.  
-**CROSS:** ¿Y por qué alguien así no ha dicho nada?  
-*(Remi apaga la lámpara. Vuelve a prenderla.)*  
-**REMI:** ... Yo tampoco duermo a oscuras.  
+**REMI:** «Capítulo dos. Fin». Tenemos una bolsa vacía, una caja bien peinada y un tirador que le teme a la oscuridad.  
+**CROSS:** Y un cinturón. No te olvides del cinturón.  
+**REMI:** Eso lo he puesto en la contraportada.  
+**CROSS:** Alguien se metió en ese baño, se puso la ropa del comandante y salió.  
+**CROSS:** Lo ha oído todo en el juicio. Sabe que hoy hemos hundido a Reaper por su culpa. ¿Por qué no dice nada?  
+**REMI:** A lo mejor le da vergüenza.  
+**CROSS:** ¿Vergüenza? ¡Remi, a él lo pueden encerrar para siempre!  
+**REMI:** Ya. Pero mira al señor Reaper. Prefería eso antes que decirnos lo de la luz.  
+**CROSS:** ...  
+*(Cross se levanta para irse. Remi mira la lámpara.)*  
+**REMI:** Cross. ¿La dejamos encendida?  
+**CROSS:** ... Sí. Dejémosla.  
 
 ---
 
 # 5. Segundo juicio · 24 de mayo
 
-**JUEZ:** Señor Raskolnikov, ¿encontró a su fantasma?  
-**RASKOLNIKOV:** Encontré algo mejor, Usía. Un cómplice.  
-**RASKOLNIKOV:** El acusado mató a Stone en la primera bajada. Alguien se vistió de él para que lo creyéramos vivo.  
-**CROSS:** ¡Eso no tiene...! (Sí tiene sentido. Tiene muchísimo sentido.)  
-**RASKOLNIKOV:** Aquí está el plano del avión. Un pasillo, una escalera, cinco pasajeros.  
+**JUEZ:** Señor Raskolnikov, ¿ha encontrado a su fantasma?  
+**RASKOLNIKOV:** No creo en fantasmas, Usía. Creo en los vivos que no se atreven a decir su nombre.  
+**RASKOLNIKOV:** El acusado mató a Stone en la primera bajada. Y alguien se vistió de muerto para que lo creyéramos vivo.  
+**RASKOLNIKOV:** Un hombre puede matar solo. Para ocultarlo, casi siempre necesita que lo quieran.  
+**CROSS:** ¿U-un cómplice? ¡Eso no tiene...!  
+**CROSS:** (Tiene sentido. Tiene muchísimo sentido.)  
+**RASKOLNIKOV:** Este es el plano. Un pasillo, una escalera y cinco personas que se llaman familia.  
 
 **[Plano del A82]**
 
-**RASKOLNIKOV:** Llamo a la oficial Cannon. Ella no pierde de vista a nadie.  
-**BERTHA:** ¡PRESENTE!  
-**JUEZ:** ¡Ay! *(Se le cae el mazo.)*  
+**RASKOLNIKOV:** Llamo a la que los crio. Oficial Cannon.  
+**BERTHA:** ¡¡PRESENTE!!  
+**JUEZ:** ¡AAH! *(Se le cae el mazo.)*  
+**BERTHA:** ¡RECÓJALO! ¡TRES SEGUNDOS! ... ¡CUATRO! ¡Le pongo un cinco!  
+**JUEZ:** ¿S-sobre cinco?  
+**BERTHA:** ¡SOBRE CIEN!  
 
 ## Testimonio de Bertha 1 · «Una noche tranquila»
 
-1. Me dormí ANTES del despegue. Eso es disciplina.
-2. Las turbulencias apenas me movieron.
-3. No me levanté hasta que gritó Hertz. ¡Gritaba como un ganso!
-4. Dicen que el soldadito bajó solo. Yo no vi nada.
+1. ¡Me dormí ANTES de despegar! ¡Un buen soldado se apaga cuando quiere!
+2. Hubo unas turbulencias. ¡Cosquillas!
+3. No abrí un ojo hasta que Hertz se cayó. ¡Chilló como un ganso pisado!
+4. Los demás dicen que el soldadito bajó solo. ¡Pues será verdad! Yo no vi nada.
 
 **Presionar 1**
-**CROSS:** ¿Antes del despegue?  
-**BERTHA:** Tres segundos. Es mi marca.  
-**JUEZ:** Yo una vez me dormí en un veredicto.  
-**CROSS:** (¿En cuál, su señoría?)  
+
+**CROSS:** ¿Se durmió antes de despegar?  
+**BERTHA:** ¡Me siento, digo «dormir» y duermo! ¡Tres segundos! ¿Lo demuestro?  
+**JUEZ:** ¡Oh! ¿Podría?  
+**BERTHA:** ¡DORMIR! *(Se queda dormida de pie. Ronca.)*  
+**CROSS:** ...  
+**JUEZ:** ¡Extraordinario! ¿Y cómo se la despierta?  
+**CROSS:** No lo sé. ¿Señora Can...?  
+**BERTHA:** ¡¡PRESENTE!!  
+**JUEZ:** ¡AAAH!  
 
 **Presionar 2**
-**CROSS:** Hertz dice que sujetó la tapa entre tres.  
-**BERTHA:** ¿Y vio quién era?  
-**CROSS:** Tenía una maleta en la cara.  
-**BERTHA:** ENTONCES NO MOLESTE.  
+
+**CROSS:** Se abrió un compartimiento y tres personas tuvieron que sujetarlo. ¿No se despertó con eso?  
+**BERTHA:** ¿TRES? ¡En mis tiempos lo sujetaba uno y con la otra mano desayunaba!  
+**CROSS:** Entonces, ¿quién era la tercera persona?  
+**BERTHA:** ¿Y YO QUÉ SÉ? ¡DORMÍA! ¡Pregúntale a Hertz!  
+**HERTZ:** ¡Yo tenía una maleta en la cara!  
+**BERTHA:** ¡PUES PREGÚNTALE A LA MALETA!  
 
 **Presionar 3**
-**CROSS:** ¿Qué hizo al llegar abajo?  
-**BERTHA:** Me senté encima del acusado.  
-**REAPER:** ...  
-**BERTHA:** No te quejes, soldadito. Te mantuve caliente.  
+
+**CROSS:** ¿Y qué hizo usted cuando lo oyó caer?  
+**BERTHA:** Levantarme. Correr. Llegar abajo. Ver a mi Abel en el suelo y a ESE a su lado, con las manos rojas.  
+**BERTHA:** Y sentarme encima, para que no se fuera.  
+**REAPER:** ... No pensaba irme, mi oficial.  
+**BERTHA:** ¡SILENCIO, SOLDADITO! ¡Bastante tuve con oírte llorar dos horas!  
 
 **Presionar 4** *(agrega la declaración 5)*
-**CROSS:** ¿Cómo sabe entonces que es un cobarde?  
-**BERTHA:** ¡Porque se demoró! ¡Noventa segundos para ir a buscar un cuaderno!  
-**CROSS:** ¿Noventa?  
-**BERTHA:** Yo lo hago en DOCE. *(Muestra el cronómetro.)*  
-**JUEZ:** ¿Me lo presta? Siempre quise uno.  
-**RASKOLNIKOV:** Usía. Es una testigo, no una tienda.  
 
-**[Cronómetro de Bertha.** Se aprieta para partir y se aprieta para parar.**]**
+**CROSS:** Usted dice que no vio nada. Pero siempre lo llama cobarde. ¿Por qué?  
+**BERTHA:** ¡PORQUE TARDÓ! ¡NOVENTA SEGUNDOS para ir a buscar un cuaderno!  
+**BERTHA:** ¡YO HAGO ESA ESCALERA EN DOCE! ¡CON UN RECLUTA AL HOMBRO!  
+**JUEZ:** ¿Lo ha cronometrado? ¿Con ese aparatito? ¡Qué maravilla! ¿Me lo deja ver?  
+**BERTHA:** ¡SE MIRA Y NO SE TOCA!  
+**JUEZ:** Solo un clic...  
+**BERTHA:** ... UNO.  
+**JUEZ:** *(¡Clic!)* ¡Ji, ji!  
+**CROSS:** (Noventa segundos. Eso no lo sabíamos.)  
 
-5. El soldadito se demoró noventa segundos allá abajo. ¡Una vergüenza!
+**[Cronómetro de Bertha.** Un clic para empezar y otro clic para parar.**]**
+
+5. ¡El soldadito tardó noventa segundos ahí abajo! ¡Noventa! ¡Un CERO!
 
 **Presionar 5**
-**CROSS:** ¿Noventa exactos?  
-**BERTHA:** ¿Usted cree que yo redondeo?  
+
+**CROSS:** ¿Noventa? ¿No serán «unos noventa»?  
+**BERTHA:** ¿UNOS? ¿«UNOS» NOVENTA?  
+**BERTHA:** ¡El que dice «unos», llega tarde a su propio funeral!  
 
 **Prueba equivocada**
-**BERTHA:** ¿Qué es eso? ¿Un arma? ¿NO? Entonces guárdelo.  
+
+**BERTHA:** ¿Y eso qué es? ¿Se dispara? ¿Se come? ¡ENTONCES GUÁRDALO!  
 
 **CORRECTO: el cronómetro contra la 5**
 
 **CROSS:** ¡PROTESTO!  
-**CROSS:** Señora Cannon, présteme su cronómetro. ¿Cómo se usa?  
-**BERTHA:** Se aprieta. ¡HASTA UN ABOGADO PODRÍA!  
-**CROSS:** Y sigue corriendo.  
-**BERTHA:** Hasta que lo aprieta de nuevo.  
+**CROSS:** Señora Cannon, ¿me enseña a usarlo?  
+**BERTHA:** ¡Por fin una pregunta sensata! ¡Un clic y empieza! ¡Clic! ¡Y corre, corre, corre!  
+**CROSS:** ¿Y se para solo?  
+**BERTHA:** ¿SOLO? ¡Nada se para solo! ¡Le das otro clic!  
+**CROSS:** ...  
+**BERTHA:** ¿Qué? ¿POR QUÉ ME MIRAS ASÍ?  
 
-*¿Qué demuestra que ella sepa cuánto se demoró?*
-- Que alguien se lo contó → *BERTHA: ¿CON DECIMALES?* (pierde vida)
-- Que el cronómetro anda mal → *BERTHA: Repita eso.* / *CROSS: N-no, gracias.* (pierde vida)
-- **Que lo apretó dos veces** ✔
+*¿Qué demuestra que ella sepa cuánto tardó Reaper?*
 
-**CROSS:** Una vez cuando Reaper bajó. Y otra cuando subió.  
-**CROSS:** Yo también he dormido en aviones, su señoría.  
-**REMI:** Mentira. Nunca has...  
-**CROSS:** ¡Y dormido no se cronometra a nadie!  
-**BERTHA:** ... ¡JA!  
-**BERTHA:** Está bien, soldadito. Tenía UN ojo abierto.  
+- Que alguien se lo contó → *BERTHA: ¿QUIÉN? ¿HERTZ? ¡Hertz mide el tiempo en canciones!* (pierde vida)
+- Que el cronómetro va mal → *BERTHA: Repítelo. Acércate y REPÍTELO.* / *CROSS: N-no hace falta.* (pierde vida)
+- **Que le dio dos veces** ✔
+
+**CROSS:** Un clic cuando Reaper bajó. Y otro clic cuando volvió a subir.  
+**CROSS:** ¡Nadie cronometra dormido, señora Cannon! ¡Usted estaba despierta las dos veces!  
+**BERTHA:** ...  
+**HERTZ:** Pero si yo la oí roncar. En re menor.  
+**BERTHA:** ¡RONCABA A PROPÓSITO!  
+**JUEZ:** ¡¿Se puede hacer eso?!  
+**BERTHA:** ¡JA! Está bien, soldadito de las leyes. Un punto. Te llevas UN punto.  
 
 ## Testimonio de Bertha 2 · «Un ojo abierto»
 
-1. Sujeté esa tapa ridícula y volví a mi asiento. Primera fila, como corresponde.
-2. De ahí no me moví. Tengo buen oído y buen ojo.
-3. Sentí bajar al soldadito. ¡Clic! Sentí que volvía. ¡Clic!
-4. No vi a ningún comandante. Eso lo soñó Hertz.
+1. ¡La tercera era YO! Sujeté esa tapa ridícula y me volví a mi sitio. ¡Primera fila!
+2. ¡Y de ahí no me moví! Me hice la dormida, que es como mejor se vigila.
+3. Oí bajar al soldadito. ¡Clic! Lo oí subir. ¡Clic!
+4. ¿Un comandante en el pasillo? ¡Tonterías! ¡Hertz ve menos que un topo con gorro!
 
 **Presionar 1**
-**CROSS:** ¡Entonces la tercera era usted!  
-**BERTHA:** ¿Quién más tiene estos brazos?  
-**CROSS:** ¿Y por qué no lo dijo?  
-**BERTHA:** Porque una oficial no sujeta maletas.  
+
+**CROSS:** ¿Y por qué no lo dijo antes?  
+**BERTHA:** ¡Porque una oficial da órdenes, no sujeta maletas!  
+**HERTZ:** ¿Entonces era usted? Me apartó la maleta de la nariz. Con un dedo. Para que respirara.  
+**BERTHA:** ¡ESO NO CONSTA! ¡QUE NO CONSTE!  
+**JUEZ:** *(Escribiendo.)* «...con un dedo... para que respirara».  
 
 **Presionar 2**
-**CROSS:** ¿No fue al baño, por ejemplo?  
-**BERTHA:** ... Una oficial tampoco va al baño.  
-**JUEZ:** ¿Nunca?  
-**BERTHA:** NUNCA.  
-**CROSS:** (Le contestó al juez, pero me está mirando a mí.)  
+
+**CROSS:** ¿Ni un momento? ¿No fue al baño, por ejemplo?  
+**BERTHA:** ... ¿Al baño?  
+**CROSS:** Sí, al... es que es un viaje largo.  
+**BERTHA:** ¡LOS SOLDADOS NO VAN AL BAÑO!  
+**JUEZ:** ¿Nunca? ¡Pero eso tiene que ser malísimo!  
+**BERTHA:** ¡SE AGUANTAN! ¡TREINTA AÑOS!  
+**CROSS:** (Ha gritado más fuerte que nunca. Y le ha contestado al juez, no a mí.)  
 
 **Presionar 3** *(modifica la declaración 3)*
-**CROSS:** ¿Lo sintió o lo vio?  
-**BERTHA:** ¡Lo vi perfecto! ¡Subió con los ojos cerrados, el muy cobarde!  
-**REAPER:** ¡...!  
-**JUEZ:** ¿Con los ojos cerrados? ¿Un francotirador?  
-**BERTHA:** ¡Así! ¡Apretados! ¡Como un niño en el dentista!  
-**CROSS:** (...)  
-**CROSS:** (Nosotros no hemos contado eso.)  
 
-3. Sentí bajar al soldadito. ¡Clic! Y lo vi subir con los ojos cerrados. ¡Clic!
+**CROSS:** ¿Lo oyó, o lo vio?  
+**BERTHA:** ¡Las dos cosas! ¡Lo vi subir como una liebre, con los ojos cerrados!  
+**REAPER:** ¡...!  
+**JUEZ:** ¿Con los ojos cerrados? ¿Por qué?  
+**BERTHA:** ¡POR MIEDO! ¡Así, apretados! ¡Con la nariz arrugada, como cuando te dan jarabe!  
+**CROSS:** ...  
+**REMI:** *(En voz baja.)* Cross. Eso... eso nos lo contó solo a nosotros.  
+**CROSS:** (Sí. Y yo le prometí que no se lo diría a nadie.)  
+
+3. Lo oí bajar. ¡Clic! ¡Y lo vi subir con los ojos cerrados y la nariz arrugada! ¡Clic!
 
 **Presionar 4**
-**CROSS:** Hertz lo juró por su mochila.  
-**BERTHA:** ¡Esa mochila la cargo YO la mitad del tiempo!  
+
+**CROSS:** El señor Hertz lo juró por su mochila.  
+**BERTHA:** ¿Por la MOCHILA? ...  
+**BERTHA:** Hertz. ¿Por la mochila?  
+**HERTZ:** Sí, mi oficial.  
+**BERTHA:** ... Pues se equivocó de buena fe. ¡PERO SE EQUIVOCÓ!  
 
 **Prueba equivocada**
-**RASKOLNIKOV:** Estás dando vueltas, Hayes. Y ella corre más rápido.  
+
+**RASKOLNIKOV:** Llevas un rato apuntando a la verdad y mirando hacia otro lado, Hayes. ¿A quién proteges?  
+**CROSS:** (A alguien que me pidió un favor.)  
 
 **CORRECTO: la viñeta de Remi contra la 3**
 
 **CROSS:** ¡PROTESTO!  
-**CROSS:** Señor Reaper... Perdóneme.  
-**REAPER:** ... *(Asiente.)*  
-**CROSS:** Es verdad, su señoría. Subió así. Se lo contó solo a dos personas.  
-**RASKOLNIKOV:** Entonces la testigo dice la verdad. ¿A qué protestas?  
-**CROSS:** A cómo lo sabe.  
-**CROSS:** Los abrió arriba, al chocar con alguien. Solo los tuvo cerrados **en la escalera.**  
+**CROSS:** Señor Reaper... Le hice una promesa.  
+**REAPER:** ...  
+**REAPER:** Puede romperla, señor Hayes. Si es usted, no me importa tanto.  
+**CROSS:** Lo siento. De verdad.  
+**CROSS:** Es cierto, su señoría. Subió con los ojos cerrados. Le tiene miedo a la oscuridad.  
+*(Murmullo.)*  
+**HERTZ:** ... ¿Reaper?  
+**REAPER:** Perdóname, Hertz. Era un apodo muy bonito.  
+**RASKOLNIKOV:** Silencio todos.  
+**RASKOLNIKOV:** No hay hombre en esta sala que duerma tranquilo con todas las luces apagadas. Sigue, Hayes.  
+**CROSS:** ... (Ha hecho callar a todo el público. Por él.)  
+**CROSS:** Los abrió arriba, al chocar con alguien. Así que solo los llevaba cerrados mientras subía.  
+**CROSS:** Señora Cannon, usted le vio hasta la nariz arrugada. ¿Desde dónde?  
 
 *Señala en el plano dónde había que estar para verle la cara.*
-- La primera fila → *RASKOLNIKOV: Con todo el avión por medio y de espaldas. Tiene buen ojo, pero lo tiene adelante.* (pierde vida)
-- El D3 → *HERTZ: Ahí estaba yo. Vi que subía. La cara no. Cambio.*
+
+- La primera fila → *RASKOLNIKOV: La escalera está al fondo. Desde ahí tendría que tener los ojos en la nuca.* (pierde vida)
+- El D3 → *HERTZ: ¡Ahí estaba yo! Le veía la espalda y un poco de oreja.*
 - **Arriba de la escalera, al fondo** ✔
 
-**CROSS:** Había que estar justo aquí. Frente a él.  
+**CROSS:** Aquí. Justo donde termina la escalera. De frente.  
 **JUEZ:** ¿Y quién estaba ahí?  
-**CROSS:** El señor Hertz ya nos lo dijo.  
-**HERTZ:** Una sola persona. Cambio.  
+**CROSS:** El señor Hertz nos lo contó ayer. Dijo que había una sola persona.  
+**HERTZ:** Reaper y... el eclipse.  
 
 *¿Quién estaba frente a Reaper?*
-- Nora Vesper → *HERTZ: No tapa la luz del baño. Cambio.* (pierde vida)
-- Abel Stone → *RASKOLNIKOV: Ayer demostraste que no era él. ¿Hoy sí?* (pierde vida)
-- **«El comandante Stone»** ✔
 
-**CROSS:** El comandante de los dos brazos sanos. El que tapaba la luz del baño.  
-**CROSS:** Señora Cannon. Usted no vio al comandante porque nadie se ve a sí mismo.  
-**CROSS:** ¡La persona del uniforme era USTED!  
+- Nora Vesper → *HERTZ: La comandante no tapa la luz. Es más bien... una rendija.* (pierde vida)
+- Abel Stone → *RASKOLNIKOV: Ayer lo enterraste tú. ¿Hoy lo desentierras?* (pierde vida)
+- **«El comandante» del pasillo** ✔
 
+**CROSS:** ¡El comandante! El de los dos brazos sanos. El que tapaba toda la luz del baño.  
+**CROSS:** Usted dice que no vio a ningún comandante, señora Cannon. Y estoy seguro de que es verdad.  
+**CROSS:** Le ocurrió lo mismo que a cualquiera. Uno no se ve a sí mismo.  
+**CROSS:** ¡El hombre del pasillo era USTED!  
 *(Destello. Cornered.)*  
-
 **BERTHA:** ...  
-**JUEZ:** ¡¿La señora Cannon es el señor Stone?!  
-**CROSS:** Solo por un rato, su señoría.  
-**BERTHA:** Me quedaba apretado de hombros.  
-**RASKOLNIKOV:** Entonces usted es la cómplice.  
-**BERTHA:** ¿De ESE? ¡Antes me hago cómplice de Hertz!  
-**HERTZ:** Recibido. *(Triste.)*  
-**JUEZ:** Señora Cannon. Explíquese.  
+**JUEZ:** ¡¿La señora Cannon es el señor Stone?! ¡Pero si es mucho más alegre!  
+**RASKOLNIKOV:** Entonces ha venido usted a sentarse aquí sabiendo todo esto. Y ha dejado que lo acusaran solo a él.  
+**BERTHA:** ¿Te crees que no lo sé, fiscal?  
+**BERTHA:** Dos días. Llevo dos días oyéndolo decir «perdón».  
+**RASKOLNIKOV:** ¿Lo hizo para ayudar al acusado?  
+**BERTHA:** ¡LO HICE POR MÍ! ¡Él no sabía nada! ¡NADIE SABÍA NADA!  
+**CROSS:** ¿Por qué se vistió de él?  
 **BERTHA:** ...  
-**BERTHA:** *(Sin gritar.)* Quería hacer una pregunta.  
+*(Suelta el cronómetro. Baja la voz.)*  
 
-## Testimonio de Bertha 3 · «La única vez que fui Abel»
+**BERTHA:** Quería hacer una pregunta. Nada más.  
+**RASKOLNIKOV:** ¿Cuánto tiempo llevaba esperando la respuesta?  
+**BERTHA:** Cuatro años.  
+**RASKOLNIKOV:** Es mucho tiempo para una sola pregunta.  
+**BERTHA:** ¿Usted qué sabe, fiscalito?  
+**RASKOLNIKOV:** Sé que el primer año uno la repite en voz alta. El segundo, la ensaya.  
+**RASKOLNIKOV:** El tercero, inventa la respuesta por el otro, para perdonarlo.  
+**BERTHA:** ... ¿Y el cuarto?  
+**RASKOLNIKOV:** El cuarto uno se viste de lo que sea con tal de oírla.  
+**BERTHA:** ...  
+**RASKOLNIKOV:** La fiscalía no tiene más preguntas.  
+**CROSS:** (Ni siquiera ha mirado sus papeles.)
 
-*(Aquí nadie miente. Hay que descubrir qué significa una frase.)*  
+**JUEZ:** Señora Cannon... si quiere, puede contárnoslo sentada.  
+**BERTHA:** De pie. Pero gracias.  
 
-1. Me puse su uniforme de repuesto en el baño. Casi no salgo de ahí.
-2. Hace cuatro años le hice una pregunta a Nora. A mí no me contestó. A Abel, tal vez sí.
-3. El soldadito se me cruzó antes. Lo mandé a sentarse. La boina fue costumbre.
-4. Después llegó Nora. Blanca. Me preguntó cómo había subido.
-5. Abrí la boca y me reconoció. Me prometió que no se lo diría a nadie.
+## Testimonio de Bertha 3 · «La vez que fui Abel»
+
+*(Aquí nadie miente. Hay que descubrir qué significa una frase. No grita en todo el testimonio.)*  
+
+1. Me puse su uniforme de repuesto en el baño. Me apretaba en los hombros.
+2. Hay una cosa que Nora no quiere contarme. Pensé que a Abel, a oscuras, sí se la diría.
+3. El soldadito se me cruzó antes. Le hice «alto», y le puse bien la boina. Ni lo pensé.
+4. Y entonces llegó Nora. Se quedó blanca. Me preguntó cómo había subido.
+5. Abrí la boca y me reconoció. Me prometió que me guardaría el secreto.
 
 **Presionar 1**
-**CROSS:** ¿Cómo se cambió ahí adentro?  
-**BERTHA:** Con esfuerzo, con disciplina y con la puerta abierta.  
-**JUEZ:** ¡Orden! *(Nadie estaba hablando.)*  
+
+**CROSS:** ¿Cómo se cambió en ese baño? Yo no quepo ni de lado.  
+**BERTHA:** Con un pie en el lavabo.  
+**JUEZ:** ¿Y el otro?  
+**BERTHA:** Prefiero no hablar del otro, su señoría.  
 
 **Presionar 2**
-**CROSS:** ¿Qué pregunta?  
-**BERTHA:** Es mía, soldadito.  
-**RASKOLNIKOV:** Tiene que ver con Ruxia.  
-**BERTHA:** Todo tiene que ver con Ruxia. Usted lo sabe mejor que yo.  
-**RASKOLNIKOV:** ...  
+
+**CROSS:** ¿Qué es lo que quería que le contara?  
+**BERTHA:** Algo de Ruxia. De la última noche.  
+**CROSS:** ¿Qué ocurrió la última noche?  
+**BERTHA:** Hoy no, soldadito. Hoy ya me has quitado bastante ropa.  
 
 **Presionar 3**
-**CROSS:** ¿Por qué se la acomodó?  
-**BERTHA:** Treinta años acomodando boinas. La mano va sola.  
-**CROSS:** (Se descubrió por un gesto amable.)  
+
+**CROSS:** Fue la boina lo que la delató.  
+**BERTHA:** Ya me lo imagino.  
+**BERTHA:** Treinta años poniéndoles bien la boina. La tenía torcida. ¿Qué querías que hiciera?  
 
 **Presionar 4**
-**CROSS:** ¿Con esas palabras?  
-**BERTHA:** «¿Cómo subiste?». ¡Por la escalera, pues! ¿Por dónde más? JA.JA.JA.  
-**JUEZ:** Jo, jo. Por la escalera.  
-*(Se ríe todo el tribunal. Raskolnikov no.)*  
+
+**CROSS:** ¿Se acuerda de las palabras exactas?  
+**BERTHA:** «¿Cómo subiste?». Así, bajito.  
+**BERTHA:** Qué pregunta más tonta, ¿no? ¡Por la escalera! ¿Por dónde iba a subir? Je... je.  
+**JUEZ:** ¡Ja, ja! ¡Por la escalera! ¡Claro!  
+*(Se ríe el público. Se ríe Remi. Raskolnikov no.)*  
 
 **Presionar 5**
-**CROSS:** ¿Por qué se lo prometió?  
-**BERTHA:** Dijo que me iban a culpar a mí. Que ella me cuidaba.  
-**CROSS:** ¿Y usted le creyó?  
-**BERTHA:** Es mi comandante.  
+
+**CROSS:** ¿Y por qué la comandante le guardó el secreto?  
+**BERTHA:** Me dijo que, si se sabía, me echarían la culpa. Que ella iba a cuidarme.  
+**CROSS:** ¿Y usted la creyó?  
+**BERTHA:** Siempre nos ha cuidado. A todos.  
+**BERTHA:** ... A casi todos.  
 
 **Prueba equivocada**
-**BERTHA:** Esta vez no estoy mintiendo, soldadito. Escuche.  
+
+**BERTHA:** Esta vez no te estoy mintiendo, soldadito. Escúchame bien, que me cuesta.  
 
 **CORRECTO: el plano o la autopsia contra la 4**
 
 **CROSS:** ¡UN MOMENTO!  
-**CROSS:** Señora Cannon. ¿Cuántas veces en su vida le han preguntado cómo subió una escalera?  
-**BERTHA:** ... Nunca.  
+**CROSS:** Señora Cannon... ¿le habían preguntado eso alguna vez? ¿Cómo había subido una escalera?  
+**BERTHA:** No. ¿A quién le van a preguntar eso?  
+**CROSS:** Imagínese que ve a un amigo en el pasillo. ¿Qué le diría?  
+**BERTHA:** Pues... «¿Qué haces despierto?». «¿Quieres un té?».  
+**CROSS:** Yo también. Cualquier cosa, menos eso.  
 
-*¿Qué tenía que saber Nora para preguntar eso?*
-- Que era un disfraz → *BERTHA: Me reconoció después, cuando hablé.* (pierde vida)
-- Que Reaper había bajado → *RASKOLNIKOV: Le preguntó a Stone, no a Reaper.* (pierde vida)
+*¿Qué tenía que saber Nora para preguntarlo?*
+
+- Que era un disfraz → *BERTHA: No. Me reconoció después, cuando hablé.* (pierde vida)
+- Que Reaper había bajado → *RASKOLNIKOV: No se lo preguntó a Reaper, sino a Stone.* (pierde vida)
 - **Que Abel estaba abajo** ✔
 
-*¿Y por qué le extrañó verlo arriba?*
+*¿Y por qué le extrañó tanto verlo arriba?*
+
 - Porque le dolía el brazo → *JUEZ: ¿Sube las escaleras con el brazo?* (pierde vida)
-- Porque estaban peleados → *RASKOLNIKOV: Los enojados también suben.* (pierde vida)
-- **Porque lo había dejado donde nadie sube solo** ✔
+- Porque estaban enfadados → *RASKOLNIKOV: También los enemigos suben escaleras. Es lo que más hacen.* (pierde vida)
+- **Porque lo había dejado de una manera en que nadie sube** ✔
 
-**CROSS:** Si alguien llega a su lado, usted lo saluda. Le pregunta qué quiere.  
-**CROSS:** Solo se pregunta «¿cómo subiste?»... cuando uno está seguro de que no podía subir.  
-**CROSS:** Se rio todo el tribunal. Ella no se estaba riendo.  
-**CROSS:** ¡Le estaba hablando a un muerto!  
-
-*(Nadie habla. En el público, Nora se pone de pie. Tranquila.)*  
-
-**NORA:** ¿Puedo contestar, su señoría?  
-**JUEZ:** P-puede.  
-**NORA:** Sí, se lo pregunté. Abel me acababa de decir que bajaba. Lo vi arriba y me extrañó.  
-**NORA:** ¿A usted no, señor Hayes?  
-**CROSS:** ... (Es una respuesta perfecta.)  
-**NORA:** Antes de eso hablábamos por teléfono con el capitán. Los dos juntos. Vivos.  
-**RASKOLNIKOV:** El capitán lo confirma. Ya se lo pregunté.  
-**RASKOLNIKOV:** Una pregunta rara no es una bala, Hayes.  
-**JUEZ:** Mañana escucharemos a la comandante Vesper. Y ojalá aparezca esa bala.  
-**NORA:** *(Al pasar junto a Cross.)* Le dije que era valiente. No le dije que tuviera razón.  
+**CROSS:** Sabía que estaba abajo. Y sabía que no podía subir.  
+**CROSS:** Usted se rio, su señoría. Nos hemos reído todos. Pero ella no estaba bromeando.  
+**CROSS:** Se quedó blanca porque tenía delante a un hombre al que acababa de...  
+**CROSS:** ¡La comandante Vesper creyó que le estaba hablando a un MUERTO!  
+**BERTHA:** ...  
+**BERTHA:** No.  
+**BERTHA:** No, soldadito. Eso no. Pregunta otra cosa.  
+*(Nadie habla. En el público, Nora se pone de pie.)*  
+**NORA:** Su señoría, ¿me permite? No quisiera que Bertha pasara por esto sola.  
+**JUEZ:** P-por supuesto.  
+**NORA:** Es verdad, se lo pregunté. Abel acababa de decirme que bajaba, y de pronto lo vi arriba.  
+**NORA:** Me sorprendió. Y me salió una frase torpe. Lo siento, Bertha. Tendría que habértelo contado.  
+**NORA:** Poco antes estábamos los dos juntos, hablando por teléfono con el capitán. Él lo recordará.  
+**RASKOLNIKOV:** Lo recuerda. Yo mismo se lo pregunté.  
+**NORA:** Entiendo que tiene que buscar en todas partes, señor Hayes. No se lo tengo en cuenta.  
+**CROSS:** ... (Me ha perdonado. Delante de todo el mundo.)  
+**RASKOLNIKOV:** Has oído un remordimiento, Hayes. Tal vez hasta lo hayas oído bien.  
+**RASKOLNIKOV:** Pero el remordimiento no pesa nada. No se puede dejar sobre esa mesa. Una bala, sí.  
+**JUEZ:** Mañana escucharemos a la comandante. ¡Y que alguien encuentre esa bala!  
+*(Al salir, Nora se detiene junto a Cross.)*  
+**NORA:** Tiene mala cara. ¿Ha dormido algo?  
+**CROSS:** No mucho.  
+**NORA:** Hágalo, por favor. Mañana será un día largo para los dos.
 
 ---
 
@@ -881,133 +1242,198 @@ Sigue desde «¡Orden en la sala!».
 
 **Ya sabemos quién. La pregunta del día: ¿cómo se demuestra?**
 
-**La cadena:** el capitán no habla sin una buena evaluación del vuelo → el único que la pondría es Hertz → Hertz la firma si alguien escucha lo que grabó en Ruxia → esa historia abre a Bertha y a Reaper.
+**La cadena:** el capitán no puede hablar sin una encuesta del vuelo → el único que la rellenaría es Hertz → Hertz la firma si alguien escucha algo con él → esa historia abre a Bertha y a Reaper.
 
 ## Cabina del A82
 
-*(Algo cambió: ya no queda nadie sentado. Solo Hertz.)*  
+*(Algo cambió: ya no hay simulacros ni gritos. Solo está Hertz, sentado en su sitio.)*  
+
+**REMI:** Qué silencio.  
+**HERTZ:** ¿Verdad? No me gusta nada.  
 
 **Teléfono de la cabina**
-**CAPITÁN:** Estimado abogado, le habla su capitán.  
-**CROSS:** Capitán, necesito que me cuente de la llamada de esa noche.  
-**CAPITÁN:** Con gusto. Antes, le pedimos completar una breve encuesta.  
-**CROSS:** ¿Una encuesta?  
-**CAPITÁN:** «¿Cómo calificaría su vuelo?». Tengo cinco pasajeros. Cuatro no respondieron.  
-**REMI:** ¿Y el quinto?  
-**CAPITÁN:** El quinto falleció.  
-**CROSS:** (Lo dijo con la misma voz con que uno ofrece maní.)  
-**CAPITÁN:** Es mi último vuelo si no consigo una, abogado. Una sola.  
+
+**CAPITÁN:** Muy buenas tardes. Le habla su capitán.  
+**CROSS:** Capitán, soy Cross Hayes. Necesito que me cuente la llamada de aquella noche.  
+**CAPITÁN:** Con mucho gusto, señor pasajero. Antes le rogamos que complete una breve encuesta.  
+**CROSS:** ¿U-una encuesta? ¡Capitán, es un caso de asesinato!  
+**CAPITÁN:** Sin encuesta no se considera finalizado el vuelo. Y sin finalizar el vuelo, no puedo hacer declaraciones.  
+**CROSS:** ¿Y no puede rellenarla cualquiera?  
+**CAPITÁN:** Solo quien viajó. Tenemos cinco pasajeros a bordo.  
+**CAPITÁN:** Uno está detenido. Dos no me contestan. Uno contesta, pero cuelga muy amablemente.  
+**CAPITÁN:** Y uno... no llegó a destino.  
+**CROSS:** ...  
+**CAPITÁN:** En treinta y un años siempre habían llegado todos.  
+**CAPITÁN:** Les rogamos disculpen las molestias.  
+*(Clic.)*  
 
 **Hertz: «La encuesta»**
-**HERTZ:** Se la firmo. El aterrizaje fue suave.  
-**HERTZ:** Pero alguien tiene que escuchar algo conmigo. No son seis horas. Son once segundos.  
+
+**HERTZ:** ¡Claro que se la firmo! ¡Pobre hombre! Aterrizó con una suavidad... Hizo «fsss». Ni un golpe.  
+**CROSS:** ¡Gracias, señor Hertz! Aquí tiene un lápiz.  
+**HERTZ:** ...  
+**CROSS:** ¿Señor Hertz?  
+**HERTZ:** ¿Ustedes tendrían un ratito? Es que quiero que alguien oiga una cosa conmigo.  
+**CROSS:** (¿Las seis horas?)  
+**HERTZ:** No son las seis horas. Son once segundos.  
 
 **Hertz: «Once segundos»**
-*(Un solo fragmento, sin sonido de voces: solo el ruido de la radio.)*  
-**CROSS:** No se oye nada.  
-**HERTZ:** Exacto. Cambio.  
-**HERTZ:** Antes de eso cuatro personas me preguntan si pueden irse. Hacía frío. Se les acababa la comida.  
-**HERTZ:** Yo tenía el dedo en el botón. La comandante me puso la mano encima.  
-**HERTZ:** Y pasan once segundos en que no digo «recibido».  
-**REMI:** ...  
-**HERTZ:** Desde entonces lo digo siempre. Por si alguien está esperando. Cambio.  
-**CROSS:** Recibido, señor Hertz.  
-**HERTZ:** ... *(Firma la encuesta.)*  
 
-**[Encuesta del vuelo: 5 estrellas. «Aterrizaje suave».]**
+*(Les pasa los audífonos. Solo se oye el ruido de la radio.)*  
+
+**REMI:** No se oye nada.  
+**CROSS:** ¿Está estropeada?  
+**HERTZ:** No. Suena perfecta. Eso es lo que hay.  
+**HERTZ:** Es la última noche. Éramos veintiséis, y en el avión cabíamos veintidós.  
+**HERTZ:** Había cuatro en un puesto, arriba, en la nieve. Me llamaron. «¿Podemos movernos ya? Se nos ha acabado el café».  
+**HERTZ:** Lo dijeron riéndose. Siempre empezaban por el café.  
+**HERTZ:** Yo ya tenía el dedo en el botón. Y la comandante me puso la mano encima. Muy suave.  
+**HERTZ:** Me dijo: «Ahora no, Hertz».  
+**REMI:** ...  
+**HERTZ:** Ahí es donde están. En esos once segundos. Esperando a que yo diga «recibido».  
+**HERTZ:** Por eso lo digo tanto. No sé si se han dado cuenta. Se lo digo hasta a la cafetera.  
+*(Silencio.)*  
+**CROSS:** ... Recibido, señor Hertz.  
+**HERTZ:** ...  
+**HERTZ:** *(Se quita los audífonos y se limpia la nariz.)* Gracias. Suena bien, dicho por otro.  
+**HERTZ:** Traiga esa encuesta. ¿Se pueden poner seis estrellas?  
+
+**[Encuesta del vuelo: cinco estrellas y una dibujada a mano. «Aterrizaje: fsss».]**
 
 **Capitán: «La llamada»** *(presentar la encuesta)*
+
+**CAPITÁN:** Muy buenas tardes, le habla su...  
 **CAPITÁN:** ...  
-**CAPITÁN:** Estimados pasajeros, su capitán necesita un minuto.  
-*(Pausa.)*  
-**CAPITÁN:** Pedí los cinturones. Y enseguida sonó el teléfono. La comandante, y luego el comandante.  
-**CROSS:** ¿Los oía bien?  
-**CAPITÁN:** Perfecto. Él pidió que lo esperara la policía militar.  
-**CAPITÁN:** Después se oyó un roce, como cuando uno tapa el teléfono. Y ya no los oí más.  
-**CROSS:** ¿Cortaron?  
-**CAPITÁN:** No. Repetí «¿hola?, ¿hola?». Recién ahí colgaron.  
-**CROSS:** ¿Desde qué teléfono llamaban?  
-**CAPITÁN:** Suena igual con todos. Yo solo sé que alguien lo levantó.  
-**CROSS:** ¿Y llamaron otra vez?  
-**CAPITÁN:** No. Colgaron y di el segundo aviso, el de los compartimientos.  
-**CAPITÁN:** En todo el vuelo sonó una vez. Los pasajeros prefieren no molestar.  
+**CAPITÁN:** ¿Seis?  
+**CROSS:** Una la ha dibujado él.  
+**CAPITÁN:** Señores pasajeros, su capitán va a hacer una breve pausa.  
+*(Se oye cómo se suena la nariz.)*  
+**CAPITÁN:** Vuelo finalizado. Estoy a su disposición.  
+**CROSS:** ¿Qué recuerda de esa llamada?  
+**CAPITÁN:** Acababa de pedir que se abrocharan los cinturones, y sonó el teléfono. Era la comandante.  
+**CAPITÁN:** Después se puso el comandante. Pidió que la policía militar lo esperara al aterrizar.  
+**CROSS:** ¿Los oía usted bien?  
+**CAPITÁN:** Con total claridad. Empezaron a discutir. Y entonces oí un roce, como cuando uno tapa el teléfono con algo.  
+**CAPITÁN:** Después, nada. Dije: «¿Hola? ¿Hola?». Lo repetí varias veces.  
+**CROSS:** ¿Se había cortado?  
+**CAPITÁN:** No, señor pasajero. Colgaron después. Oí cómo colgaban.  
+**CROSS:** ¿Y desde qué teléfono llamaban?  
+**CAPITÁN:** No sabría decirle. Aquí suenan todos igual.  
+**CROSS:** ¿Volvieron a llamar?  
+**CAPITÁN:** No. Di el aviso de cerrar los compartimientos y seguí volando.  
+**CAPITÁN:** En todo el vuelo sonó una vez. La gente suele preferir no molestar.  
+**CAPITÁN:** A mí no me habría molestado.  
 
 **[Declaración del capitán]**
 
 ## Centro de detención
 
 *Tema: «La despedida del comandante»* *(presentar el diario)*
-**REAPER:** Es mi letra. Pero son sus palabras. Él me las dictó.  
-**CROSS:** ¿Por qué no lo dijo antes?  
-**REAPER:** Le prometí que la milicia sería la primera en oírlo. No un tribunal.  
-**REAPER:** Hace cuatro años dejamos a cuatro atrás. Él firmó que habíamos perdido el contacto.  
-**REAPER:** Lo iba a contar al aterrizar. Con nombres. Firmó cada hoja.  
-**CROSS:** ¿También el nombre de quien dio la orden?  
+
+**REAPER:** La letra es mía, señor. Pero esas palabras no.  
+**CROSS:** ¿Son de Abel Stone?  
+**REAPER:** Me las dictaba. Con la izquierda escribía muy despacio, y se enfadaba.  
+**CROSS:** ¿Por qué no me lo contó el primer día?  
+**REAPER:** Me pidió que nadie lo leyera antes que la milicia. Le dije que sí. Fue lo último que le dije.  
+**REMI:** ¿Y qué decía? Las hojas que faltan...  
 **REAPER:** ...  
-**REAPER:** Dejó ese espacio en blanco. Dijo que le daría la oportunidad de decirlo ella misma.  
+**REAPER:** Hace cuatro años dejamos a cuatro compañeros en Ruxia. En el informe pone que perdimos el contacto por radio.  
+**REAPER:** No lo perdimos. Los oíamos.  
+**REAPER:** Él firmó ese informe. Quería entregarse y contarlo, con los nombres de los cuatro. Firmó cada hoja.  
+**CROSS:** ¿Y el nombre de quien dio la orden?  
+**REAPER:** Me hizo dejar un hueco. Así, del tamaño de un nombre.  
+**REAPER:** Dijo: «Ese no lo escribas, Weasley. Ese tiene que escribirlo ella».  
 
 ## Bodega
 
 **Bertha** *(sentada en el suelo, junto a la caja)*
-**BERTHA:** Yo iba en el avión que se fue, soldadito.  
-**BERTHA:** Les dije «espérenme aquí». Y me subí a buscar otro.  
-**BERTHA:** No hubo otro.  
-**REMI:** ¿Esa era su pregunta?  
-**BERTHA:** Si alguien les avisó que podían moverse. Eso no más.  
-**BERTHA:** Yo los entrené. Si nadie les avisó, no se movieron.  
-*(No hay risa.)*  
+
+**CROSS:** ¿Señora Cannon? ¿Podemos...?  
+**BERTHA:** Siéntate, soldadito. Tú también, pequeña.  
+*(Se sientan. Un rato.)*  
+**REMI:** ¿Eran alumnos suyos? Los cuatro.  
+**BERTHA:** Todos son alumnos míos.  
+**BERTHA:** Había uno que no sabía silbar. Tenía veinte años y no sabía silbar. Se pasaba el día practicando.  
+**BERTHA:** Yo los dejé en ese puesto. Les dije: «No se muevan de aquí. Vuelvo a buscarlos yo misma».  
+**BERTHA:** Y me subí al avión, a buscar sitio.  
+**CROSS:** ...  
+**BERTHA:** No había. Se cerró la puerta. Yo le gritaba a Nora que siguiera, que siguiera. Que ya volveríamos.  
+**REMI:** ¿Qué es lo que quería preguntarle a ella?  
+**BERTHA:** Si les avisó.  
+**BERTHA:** Solo eso. Si alguien les dijo que ya podían irse de ahí.  
+**BERTHA:** Porque yo los entrené, ¿entiendes? Y los entrené muy bien.  
+**BERTHA:** Si nadie les dijo nada... no se movieron.  
+*(Remi le toma la mano. No dice nada. Le sobra mano por todos lados.)*  
 
 **Caja**
-**CROSS:** El papelito...  
-**REMI:** ¿La etiqueta?  
-**CROSS:** El primer día asomaba. Al segundo, la caja estaba ordenada y ya no.  
-**CROSS:** Alguien vino a buscar algo.  
-**REMI:** Pero al que ordena una escena del crimen, ¿no lo revisan?  
-**CROSS:** No si es una dama.  
+
+**CROSS:** Remi. ¿Te acuerdas de la camisa de la caja?  
+**REMI:** ¿El papelito? Claro. El primer día se le salía. Y al día siguiente estaba bien metido.  
+**CROSS:** O ya no estaba.  
+**REMI:** ¿La etiqueta de lavado?  
+**CROSS:** No creo que fuera una etiqueta. Al diario le faltan hojas.  
+**REMI:** ¡...! ¡Y las cajas las ordenó...!  
+**REMI:** No.  
+**REMI:** No, Cross. Me trajo té.  
 
 ## Nora, en la cabina vacía
 
-*(Está en el asiento de Abel.)*  
+*(Está sentada en el asiento de Abel.)*  
 
-**NORA:** Lo esperaba antes.  
-**CROSS:** Usted bajó con él.  
+**NORA:** Buenas noches, señor Hayes. Hola, Remi. Siéntense, por favor.  
+**CROSS:** ... Usted bajó con él.  
 **NORA:** Sí.  
-**CROSS:** ¿... Lo reconoce?  
-**NORA:** Aquí, sí. Mañana, no. ¿Quién va a creerle? Lleva dos días desmintiendo a sus propios testigos.  
-**CROSS:** Cuatro personas se quedaron esperando.  
-**NORA:** Y veintidós volvieron a su casa. ¿Le contaron esa parte?  
-**CROSS:** ...  
-**NORA:** Nunca la cuentan. *(Se levanta y se acomoda la capa.)*  
-**NORA:** Duerma, señor Hayes. A usted todavía le sirve.  
-**REMI:** ... Me terminé su café. No sabes lo mal que me siento.  
+**CROSS:** ¿No va a negarlo?  
+**NORA:** Mañana, sí. Aquí no hay nadie más, y usted parece agotado.  
+**REMI:** ¿Por qué? ¡Si era su amigo! ¡Si le enseñaba las fotos de los tomates!  
+**NORA:** Veintidós personas volvieron a casa esa noche, Remi. Una de ellas tiene ahora un niño de tres años.  
+**NORA:** Llamé a la puerta de cuatro familias. Las cuatro me dieron café. Nadie quiso saber nada de los veintidós.  
+**CROSS:** Nadie les dijo a esos cuatro que ustedes se iban.  
+**NORA:** ...  
+**NORA:** Le agradezco que se preocupe por ellos. Sinceramente.  
+**NORA:** Pero mañana le preguntarán dónde está la bala, señor Hayes. Y usted no lo sabe.  
+*(Se levanta y se acomoda la capa.)*  
+**NORA:** Abríguense al salir. Ha refrescado.  
+*(Se va.)*  
+**REMI:** ...  
+**REMI:** Me lo dice en serio, Cross. Lo de que me abrigue. Eso es lo peor.  
 
 ## Fin del día · La bala
 
-*(De salida, en la bodega.)*  
+*(De salida, en la bodega. Bluff está cerrando.)*  
 
-**REMI:** ¡Espera! No nos despedimos del capitán.  
-**CROSS:** Remi, ese teléfono está malo.  
-**REMI:** Pobre. Le pusieron cinco estrellas y nadie le habla. *(Lo levanta.)* ¡Buenas noches, capitán!  
-**CAPITÁN:** ¿Hola? ¿Hola?  
-**REMI:** No me oye.  
-**CROSS:** Es la tormenta. Ya nos dijo Bertha que...  
+**BLUFF:** Se cierra la mesa, chicos. Todo el mundo a dormir.  
+**REMI:** ¡Espere! No nos hemos despedido del capitán.  
+**CROSS:** Remi, desde aquí no te va a oír.  
+**REMI:** Ya lo sé. Pero hoy ha estado muy contento. *(Lo levanta.)* ¡Buenas noches, capitán!  
+**CAPITÁN:** ¿Hola? ¿Hay alguien en la línea?  
+**REMI:** ¡Que descanse!  
+**CAPITÁN:** ¿Hola?  
+**REMI:** Nada. Pobre. Dice «hola» como si lo hubieran dejado solo.  
+**CROSS:** Es por la tormenta. Bertha dijo que rompió todo lo que...  
 **CROSS:** ...  
-**CROSS:** ¿La tormenta echó a perder este y el de arriba no?  
+**CROSS:** El de arriba funciona perfectamente.  
+**REMI:** ¿Y?  
+**CROSS:** Que es el mismo avión. Y la misma tormenta.  
 
-*Una bala atravesó el cuello de Abel Stone y no aparece. Señala dónde está.*
-- La pared → *BLUFF: Centímetro por centímetro, chico. Nada.*
-- La mancha de sangre → *REMI: Levantaron hasta el piso.*
-- Las cajas → *CROSS: (Tendrían un agujero.)*
+*Una bala atravesó el cuello de Abel Stone y nadie la encuentra. Señala dónde está.*
+
+- La pared → *BLUFF: La recorrí con la nariz, chico. Me la dejé hecha polvo.*
+- La mancha de sangre → *REMI: Si levantaron hasta el suelo...*
+- Las cajas → *CROSS: (Habría un agujero. Y solo hay una un poco despeinada.)*
 - **El teléfono verde** ✔
 
-**BLUFF:** ¡Revisé este avión entero! ¡HASTA EL ESTANQUE DE COMBUSTIBLE!  
-**CROSS:** ¿Contestó el teléfono?  
-**BLUFF:** ... No estaba sonando.  
-*(Bluff da vuelta el auricular. Lo desarma. Algo pequeño cae en su mano.)*  
+**BLUFF:** ¿El teléfono? Chico, por favor. ¡He revisado este avión entero! ¡Hasta el depósito de combustible!  
+**CROSS:** ¿Descolgó el teléfono?  
+**BLUFF:** ¿Para qué? No conozco a nadie.  
+**CROSS:** Descuélguelo, inspector.  
+*(Bluff le da la vuelta al auricular. Lo desenrosca. Algo pequeño le cae en la palma.)*  
 **BLUFF:** ...  
-**BLUFF:** Chico. Las tormentas no disparan.  
+**REMI:** ¿Eso es...?  
+**BLUFF:** *(Se quita el sombrero.)* Treinta años en esto.  
+**BLUFF:** Treinta años, y la tenía colgada delante de las narices.  
 
-**[Teléfono de la bodega.** La bala que mató a Stone estaba dentro, por el lado que se apoya al colgar. El soporte no tiene ni un rasguño.**]**
+**[Teléfono de la bodega.** La bala que mató a Stone estaba dentro, por el lado que se apoya al colgar. El soporte no tiene ni un rasguño. Se oye al capitán, pero el capitán no oye nada.**]**
 
 ---
 
@@ -1015,78 +1441,99 @@ Sigue desde «¡Orden en la sala!».
 
 *(Los dos teléfonos del avión están sobre la mesa de las pruebas. El capitán, en la línea.)*  
 
-**JUEZ:** ¿Y el capitán dónde está?  
-**CAPITÁN:** *(Por el teléfono.)* Estimado tribunal, les habla su capitán.  
-**JUEZ:** ¡Oh! ¿Me abrocho algo?  
-**RASKOLNIKOV:** Llamo a la comandante Vesper.  
-**NORA:** Buenos días. No los voy a hacer perder el tiempo.  
+**JUEZ:** Bien, ¿estamos todos? ¿Dónde se ha metido el capitán?  
+**CAPITÁN:** *(Por el teléfono.)* Muy buenos días, señoras y señores del tribunal. Les habla su capitán.  
+**JUEZ:** ¡Oh! ¡Estamos volando!  
+**RASKOLNIKOV:** No, Usía.  
+**CAPITÁN:** Les informamos de que este juicio tiene una duración estimada de...  
+**CAPITÁN:** ... No me lo han dicho.  
+**RASKOLNIKOV:** Como a todos, capitán.  
+**RASKOLNIKOV:** Llamo a la comandante Nora Vesper.  
+**NORA:** Buenos días, su señoría. Gracias por recibirme. Procuraré ser breve, sé que todos están cansados.  
 
 ## Testimonio de Nora 1 · «La última llamada»
 
-1. El capitán pidió los cinturones. Lo llamé desde la cabina para avisarle que la carga estaba segura.
-2. Abel estaba conmigo. Me pidió el teléfono y habló con él.
-3. Nadie nos vio. Los otros tres peleaban con la tapa del señor Hertz.
-4. De pronto el capitán dejó de oírnos. Repetía «¿hola?, ¿hola?». Esperé un momento y colgué.
-5. Abel me dijo que bajaba. Por eso me extrañó verlo arriba tan pronto.
+1. Cuando el capitán pidió los cinturones, lo llamé desde la cabina de pasajeros para decirle que la carga estaba segura.
+2. Abel estaba conmigo. Me pidió el teléfono y habló él también.
+3. Nadie nos vio, y es natural. Los otros tres estaban luchando con la tapa del pobre Hertz.
+4. De pronto el capitán dejó de oírnos. Repetía: «¿Hola? ¿Hola?». Esperé un momento y colgué.
+5. Abel me dijo que bajaba. Por eso me sorprendió tanto encontrarlo arriba.
 
 **Presionar 1**
-**CROSS:** ¿Desde la cabina de pasajeros?  
-**NORA:** Está junto a los asientos. Usted lo conoce. El capitán dice que lo llama seguido.  
-**CAPITÁN:** Es un cliente frecuente.  
+
+**CROSS:** ¿Desde el teléfono de la cabina?  
+**NORA:** Sí, el que está junto a los asientos. Creo que usted lo conoce muy bien.  
+**CAPITÁN:** El señor Hayes es uno de nuestros clientes más fieles.  
+**JUEZ:** ¿Le hacen descuento?  
+**CAPITÁN:** Le tenemos aprecio.  
 
 **Presionar 2**
-**CROSS:** ¿De qué hablaron?  
-**NORA:** Pidió que lo recibiera la policía militar. Quería seguridad para su ceremonia.  
-**RASKOLNIKOV:** El capitán confirma las palabras exactas.  
-**CROSS:** (No miente en nada. Eso es lo peor.)  
+
+**CROSS:** ¿Qué le dijo al capitán?  
+**NORA:** Que lo esperara la policía militar. Quería que todo estuviera en orden para su ceremonia.  
+**CAPITÁN:** Lo confirmamos. Fueron sus palabras.  
+**CROSS:** (No ha dicho ni una sola mentira. Y suena todo distinto.)  
 
 **Presionar 3**
-**CROSS:** ¿Vio usted a los tres?  
-**NORA:** Los oí. Es difícil no oír a Bertha empujando algo.  
+
+**CROSS:** ¿Los vio usted?  
+**NORA:** Los oí. A Bertha se la oye empujar desde otro país.  
 **BERTHA:** ...  
-**NORA:** Weasley sujetaba un lado. Me pareció un buen compañero.  
-**CROSS:** (Hasta defiende a mi cliente.)  
+**NORA:** Weasley fue el primero en levantarse. Quiero que conste. Siempre es el primero.  
+**CROSS:** (Está defendiendo a mi cliente mejor que yo.)  
 
 **Presionar 4**
+
 **CROSS:** ¿Usted sí lo oía a él?  
-**NORA:** Perfectamente. Era él quien no nos oía.  
-**CROSS:** ¿Y por qué se cortó?  
-**NORA:** Era una tormenta, señor Hayes. No me sorprendió.  
+**NORA:** Con toda claridad. Era él quien no nos oía a nosotros. Pobre hombre, se le notaba preocupado.  
+**CROSS:** ¿Y no le extrañó?  
+**NORA:** Había una tormenta, señor Hayes. Me habría extrañado lo contrario.  
 
 **Presionar 5**
-**CROSS:** ¿Le dijo para qué?  
-**NORA:** Para estar solo. Se estaba despidiendo.  
+
+**CROSS:** ¿Le dijo a qué bajaba?  
+**NORA:** Quería estar un rato a solas. Era su última noche con el uniforme.  
+**NORA:** Me habría gustado acompañarlo.  
 
 **Prueba equivocada**
-**NORA:** Tómese su tiempo. Yo tengo toda la mañana.  
+
+**NORA:** Creo que esa no era la que buscaba, señor Hayes. Tómese su tiempo.  
+**CROSS:** (¿Por qué me duele más cuando es amable?)  
 
 **CORRECTO: el teléfono de la bodega contra la 4**
 
 **CROSS:** ¡PROTESTO!  
-**CROSS:** Usted oía al capitán. Y él no los oía a ustedes.  
-**CROSS:** Conozco esa sensación, comandante. Le grité a ese teléfono hasta quedarme ronco.  
+**CROSS:** Usted lo oía a él, pero él no los oía a ustedes.  
+**CROSS:** Comandante, yo he vivido eso. Me he presentado tres veces. Le he deletreado mi apellido.  
+**CAPITÁN:** ¿Era usted?  
+**CROSS:** ¡Era yo!  
+**CAPITÁN:** ... Le rogamos acepte nuestras más sinceras disculpas.  
 
 *¿Cuál de los dos teléfonos hace eso?*
-- El de la cabina → *CAPITÁN: Ese funciona. Lamentablemente.* (pierde vida)
+
+- El de la cabina → *CAPITÁN: Ese funciona a la perfección. Es donde le tenemos aprecio.* (pierde vida)
 - **El de la bodega** ✔
 
-**CROSS:** Se oye, pero no se puede hablar. ¡Lo que usted describe es el teléfono de la bodega!  
-**NORA:** Entonces ese aparato ya venía malo, y el de la cabina también falló un momento.  
+**CROSS:** En ese teléfono se oye, pero nadie te oye a ti. ¡Usted nos está describiendo el teléfono de la BODEGA!  
+**NORA:** Ese aparato está estropeado, sí. Esa noche también falló el de arriba, un instante. Son cosas que pasan.  
 
-*¿Desde cuándo está malo el teléfono de la bodega?*
-- Desde antes del vuelo → *CAPITÁN: Lo probé antes de despegar. Es el protocolo.* (pierde vida)
-- Desde el aterrizaje → *RASKOLNIKOV: ¿Le dispararon al aterrizar?* (pierde vida)
+*¿Desde cuándo está estropeado el de la bodega?*
+
+- Desde antes del vuelo → *CAPITÁN: Imposible. Probamos todos los teléfonos antes de despegar. Me gusta hacerlo.* (pierde vida)
+- Desde el aterrizaje → *HERTZ: ¡No, no! El aterrizaje hizo «fsss».* (pierde vida)
 - **Desde la mitad de una llamada** ✔
 
-**CROSS:** Inspector. ¿Qué lo echó a perder?  
-**BLUFF:** Una bala, chico.  
-**CROSS:** El capitán los oía perfecto a los dos. Y de un segundo a otro, dejó de oírlos.  
-**CROSS:** Comandante Vesper. Eso que nos acaba de contar con tanta calma...  
+**CROSS:** Inspector Bluff, ¿qué lo estropeó?  
+**BLUFF:** *(Con el sombrero en la mano.)* Una bala, chico.  
+**CROSS:** Una bala que ya había atravesado el cuello de Abel Stone.  
+**CROSS:** Capitán, usted los oía a los dos. Discutían. ¿Y después?  
+**CAPITÁN:** Después... nada. De un momento a otro.  
+**CROSS:** De un momento a otro.  
+**CROSS:** Comandante Vesper, eso que nos ha contado con tanta calma, ese instante en que el capitán deja de oírlos...  
 **CROSS:** ¡Es el DISPARO!  
-
 *(Destello. Murmullo. Mazo.)*  
-
-**NORA:** ... *(Por primera vez no contesta de inmediato.)*  
+**NORA:** ...  
+**NORA:** *(Por primera vez no contesta enseguida.)*  
 
 **RASKOLNIKOV: ¡PROTESTO!**
 
@@ -1094,220 +1541,273 @@ Sigue desde «¡Orden en la sala!».
 
 **RASKOLNIKOV:** Dos.  
 **CROSS:** ¿Dos qué?  
-**RASKOLNIKOV:** Dos llamadas, Hayes.  
-**RASKOLNIKOV:** La primera, desde la cabina. Falló por la tormenta. Ella colgó. Tal como dice.  
-**RASKOLNIKOV:** Stone bajó. Levantó el de la bodega para llamar de nuevo.  
-**RASKOLNIKOV:** Y antes de que alcanzara a decir una palabra...  
-**RASKOLNIKOV:** Tu cliente le disparó.  
-**JUEZ:** ¡Por eso el capitán no supo de la segunda! ¡Nadie le habló!  
-**CROSS:** ¡...! (Calza. Calza todo.)  
-**NORA:** Gracias, señor fiscal.  
+**RASKOLNIKOV:** Dos llamadas. La primera se cortó. La comandante colgó y siguió con su vida, como hacemos todos.  
+**RASKOLNIKOV:** Stone bajó y tomó el otro teléfono. Quería pedir ayuda.  
+**RASKOLNIKOV:** Pero hay quien levanta la mano para pedir ayuda y descubre que al otro lado no hay nadie.  
+**RASKOLNIKOV:** Tu cliente disparó antes de la primera palabra.  
+**CROSS:** ¡E-eso no es...!  
+**RASKOLNIKOV:** ¿No es justo? No. ¿Es falso? Demuéstralo.  
+**CROSS:** ...
 
-*(La música se detiene. Todo oscuro, solo Cross.)*  
+**JUEZ:** ¡Por eso el capitán no supo nada de la segunda llamada! ¡Nadie llegó a hablarle!  
+**NORA:** Le agradezco que lo haya explicado, señor fiscal. Yo no habría sabido cómo.  
+*(La música se detiene. Todo oscuro.)*  
+**CROSS:** (Encaja. Encaja mejor que lo mío.)  
+**CROSS:** (Dos llamadas. Una arriba, con tormenta. Otra abajo, con un hombre que no llega a decir nada.)  
 
-**CROSS:** (Es mejor que mi versión.)  
-**CROSS:** (No tengo nada. Solo dos teléfonos y un cliente que le teme a la oscuridad.)  
-**REMI:** Hayes.  
-**CROSS:** Ahora no, Remi.  
-**REMI:** Es que me acordé de cuando te colgó. Me dio risa.  
-**CROSS:** ¿Te parece que es el momento?  
-**REMI:** Es que tú gritabas y gritabas, y él no te oía nada.  
-**REMI:** Pero contestó igual.  
+**RASKOLNIKOV:** Ahora vas a mirar hacia esa mesa. La de tu rey. Lo sé porque llevas tres días haciéndolo.  
+**RASKOLNIKOV:** Está vacía, Hayes.  
+**RASKOLNIKOV:** Cuanto antes aprendas a no mirarla, mejor.  
+*(Cross la mira igual. En esa mesa está Remi, con el lápiz en la mano.)*  
+**REMI:** ... ¿Qué? ¿Tengo algo en la cara?
+
+**CROSS:** No. Es que... nada. Me alegro de que estés ahí.  
+**REMI:** ...  
+**REMI:** Oye, ¿sabes de qué me estaba acordando? De cuando te enfadaste con el teléfono.  
+**CROSS:** Remi, ahora no.  
+**REMI:** ¡Es que fue buenísimo! Tú gritabas «¡con hache!» y él no te oía nada. ¡Nada!  
+**REMI:** Y aun así contestaba. Todas las veces. En cuanto lo levantabas.  
 **CROSS:** ...  
-**CROSS:** (Contestó igual.)  
+**REMI:** Yo creo que duerme al lado.  
+**CROSS:** Remi.  
+**REMI:** ¿Qué?  
+**CROSS:** ¡Remi! ¡Eres un genio!  
+**REMI:** ¡Lo sabía! ... ¿Por qué?  
+**CROSS:** ¡Su señoría! ¡Pido permiso para hacer una llamada!  
+**JUEZ:** ¿Ahora? ¿Es urgente?  
+**CROSS:** ¡Es al capitán!  
+*(Cross cuelga el teléfono de la cabina, el que funciona. Respira. Lo levanta otra vez.)*  
 
-**CROSS:** ¡Su señoría! Solicito hacer una llamada.  
-**JUEZ:** ¿A quién?  
-**CROSS:** Al capitán. Desde el teléfono que funciona.  
-
-*(Cross lo levanta.)*  
 *¿Qué le digo?*
-- «Hola» → *CAPITÁN: Buenos días, abogado.* / *RASKOLNIKOV: Felicitaciones. Sabes usar un teléfono.* (vuelve a la pregunta)
-- «Soy Cross Hayes» → *CAPITÁN: Lo sospechaba.* (vuelve a la pregunta)
+
+- «Buenos días» → *CAPITÁN: Muy buenos días, señor Hayes.* / *RASKOLNIKOV: Has demostrado que sabes saludar.* (vuelve a la pregunta)
+- «¡Hayes! ¡Con hache!» → *CAPITÁN: Lo tenemos anotado, señor Hayes.* (vuelve a la pregunta)
 - **(No decir nada)** ✔
 
 **CROSS:** ...  
-**CAPITÁN:** Estimado pasajero, le habla su capitán.  
+**JUEZ:** ¿Por qué no dice na...?  
+**REMI:** ¡Shhh!  
+**CAPITÁN:** Muy buenos días, le habla su capitán.  
 **CROSS:** ...  
-**CAPITÁN:** ¿Hola? ¿Hay alguien?  
+**CAPITÁN:** ¿Hola? ¿Hay alguien en la línea?  
 **RASKOLNIKOV:** ...  
-**CROSS:** Señor Raskolnikov. ¿Cuántas palabras dije?  
-**RASKOLNIKOV:** ... Ninguna.  
-**CROSS:** ¡Pero contestó! ¡Suena apenas uno lo levanta!  
-**CROSS:** Si Stone hubiera levantado el de la bodega después, aunque muriera en silencio... ¡habría sonado otra vez!  
-**CROSS:** ¡Capitán! ¿Cuántas veces sonó esa noche?  
-**CAPITÁN:** Una.  
-**CROSS:** No hubo dos llamadas. Hubo una.  
-**CROSS:** La hizo usted, comandante. Con Abel al lado. ¡Desde la BODEGA!  
-
+**RASKOLNIKOV:** Ha contestado.  
+**CROSS:** Sí.  
+**CROSS:** No le he dicho ni una palabra, y ha contestado. ¡Porque aquí suena en cuanto uno lo levanta!  
+**CROSS:** Usted dijo que Stone levantó el teléfono de la bodega y murió antes de hablar.  
+**CROSS:** ¡Aunque hubiera muerto en silencio, el capitán habría contestado otra vez! ¡Capitán! ¿Cuántas veces sonó?  
+**CAPITÁN:** Una, señor Hayes. Una sola en todo el vuelo.  
+**CROSS:** ¡No hubo dos llamadas! ¡Hubo una! ¡Y la bala entró en mitad de esa!  
+**CROSS:** ¡Usted no llamó desde la cabina, comandante! ¡Llamó desde la BODEGA, con Abel Stone a su lado!  
 *(Objection!)*  
-
 **RASKOLNIKOV:** ...  
-**RASKOLNIKOV:** *(Baja la mano.)* Conteste, comandante.  
+**RASKOLNIKOV:** Así que al otro lado sí había alguien.  
+**CROSS:** ¿C-cómo?  
+**RASKOLNIKOV:** Dije que él levantó la mano y no había nadie. Me equivoqué. Alguien contestó. Siguió contestando.  
+**RASKOLNIKOV:** ...  
+**RASKOLNIKOV:** Responda usted, comandante.  
 **NORA:** ...  
-**NORA:** Está bien.  
+**NORA:** Tiene razón, señor Hayes. Le debo una disculpa.  
 
 ## Testimonio de Nora 2 · «Lo que callé»
 
-1. Llamé desde la bodega. No lo dije porque sabía cómo iba a sonar.
-2. Discutimos. Él se quedó con el teléfono en la mano y yo me fui.
-3. Subí y dejé la puerta abierta.
-4. Alguien entró después. Había una mujer disfrazada dando vueltas por ese avión.
-5. Lo dejé vivo. Es lo único de lo que me arrepiento: de haberlo dejado solo.
+1. Llamé desde la bodega. No lo dije porque me daba miedo cómo iba a sonar.
+2. Abel y yo discutimos. Él se quedó hablando por teléfono, y yo me marché.
+3. Subí, y dejé la puerta abierta. He pensado mucho en esa puerta.
+4. Alguien entró detrás de mí. Usted mismo ha demostrado que había una persona disfrazada por el avión.
+5. Lo dejé vivo. No debí dejarlo solo. Es lo único que me reprocho.
 
 **Presionar 1**
-**CROSS:** ¿Cómo iba a sonar?  
-**NORA:** Como está sonando ahora.  
+
+**CROSS:** ¿Y cómo pensaba que iba a sonar?  
+**NORA:** Como está sonando ahora, señor Hayes.  
 
 **Presionar 2**
-**CROSS:** ¿Lo tenía en la mano?  
-**NORA:** En la izquierda. Usted sabe por qué.  
-**CROSS:** ¿Seguía hablando con el capitán?  
-**NORA:** Seguía en la línea cuando le di la espalda.  
+
+**CROSS:** ¿Tenía él el teléfono cuando usted se fue?  
+**NORA:** En la izquierda. La derecha ya no le servía.  
+**CROSS:** ¿Seguía hablando?  
+**NORA:** Seguía en la línea. Le di la espalda, y no volví a verlo.  
 
 **Presionar 3**
-**CROSS:** ¿Alguien la vio subir?  
-**HERTZ:** Yo tenía una maleta en la cara. Cambio.  
-**NORA:** Es la historia de su vida, Hertz.  
+
+**CROSS:** ¿La vio subir alguien?  
+**HERTZ:** Yo no oí nada. Pero, claro, a usted no se la oye nunca, comandante.  
+**NORA:** No, Hertz. Lo siento.  
+**HERTZ:** ... Siempre me había parecido una cosa buena.  
 
 **Presionar 4**
-**BERTHA:** ¿Me estás acusando a MÍ, Nora?  
-**NORA:** Estoy diciendo lo que vi, Bertha. Te dije que te cuidaría. Ya no puedo.  
+
+**BERTHA:** Nora. ¿Estás diciendo que fui yo?  
+**NORA:** Digo lo que vi, Bertha. Me habría gustado no tener que decirlo.  
+**BERTHA:** Me dijiste que ibas a cuidarme.  
+**NORA:** Lo he intentado todo lo que he podido.  
 **BERTHA:** ...  
 
 **Presionar 5**
-**RASKOLNIKOV:** Usía. Le recuerdo que las huellas del arma son del acusado.  
-**CROSS:** Mi cliente se sacó los guantes para ayudarlo, su señoría. La comandante no se los ha sacado en tres días.  
-**CROSS:** Y yo, que la pistola estaba bajo llave. Y que solo había dos llaves.  
-**NORA:** Abel tenía la suya encima. Cualquiera pudo quitársela.  
+
+**RASKOLNIKOV:** Las huellas de la pistola son del acusado. Tengo el deber de recordarlo.  
+**CROSS:** Se quitó los guantes para buscarle el pulso, su señoría. ¡Se los quitó para ayudarlo!  
+**CROSS:** La comandante no se los ha quitado en tres días. Y la pistola estaba bajo llave. Solo había dos llaves.  
+**NORA:** Una la llevaba Abel. Cualquiera pudo quitársela.  
 
 **Prueba equivocada**
-**RASKOLNIKOV:** Estás cerca, Hayes. No lo arruines.  
+
+**RASKOLNIKOV:** Estás a un paso, Hayes. Los que caen, caen siempre a un paso.  
 
 **CORRECTO: el teléfono de la bodega (o la declaración del capitán) contra la 2**
 
 **CROSS:** ¡PROTESTO!  
-**CROSS:** Usted se fue y Abel se quedó con el teléfono. Alguien entró y le disparó.  
-**NORA:** Eso dije.  
-**CROSS:** Inspector. Cuando llegó la policía, ¿dónde estaba el teléfono?  
-**BLUFF:** En su lugar, chico. Colgado. Por eso no lo miré.  
+**CROSS:** A ver si lo entiendo. Usted se va. Él sigue con el teléfono. Alguien entra y dispara.  
+**NORA:** Así debió de ser.  
+**CROSS:** Inspector, cuando usted llegó, ¿dónde estaba el teléfono?  
+**BLUFF:** En su sitio, chico. Colgadito. Por eso no lo miré.  
+**JUEZ:** Bueno, es que hay que colgar. Si no, comunica.  
+**CROSS:** Eso es, su señoría. Alguien lo colgó.  
 
-*Entonces, ¿quién lo colgó?*
-- Abel Stone → *RASKOLNIKOV: Tenía una bala en el cuello.* (pierde vida)
-- Weasley Reaper → *HERTZ: Reaper bajó después del segundo aviso. Y ya habían colgado. Cambio.* (pierde vida)
+*¿Quién lo colgó?*
+
+- Abel Stone → *BLUFF: Chico... se le cayó de la mano al mismo tiempo que se cayó él.* (pierde vida)
+- Weasley Reaper → *HERTZ: ¡No puede ser! ¡Seguíamos con la tapa! El aviso llegó después de que colgaran.* (pierde vida)
 - **Nora Vesper** ✔
 
 **CROSS:** Un muerto no cuelga el teléfono, comandante.  
-**CROSS:** Y nosotros sabemos quién lo hizo. Está en el acta.  
-**CROSS:** «Repetía "¿hola?, ¿hola?". Esperé un momento **y colgué**».  
+**CROSS:** Y no necesito adivinar quién fue. Nos lo ha contado usted, hace un rato, muy tranquila.  
+**CROSS:** «El capitán repetía: ¿Hola? ¿Hola?... Esperé un momento **y colgué**».  
 **NORA:** ¡...!  
-**CROSS:** ¡El capitán decía «¿hola?» porque la bala ya estaba adentro!  
+**CROSS:** ¡El capitán preguntaba porque la bala ya estaba dentro!  
 **CROSS:** ¡Cuando usted colgó ese teléfono, Abel Stone ya estaba en el suelo!  
-
-*(Nora retrocede.)*  
-
-**NORA:** ... Sí.  
-**NORA:** Yo estaba ahí. Pero no fui yo.  
+*(Nora da un paso atrás. Se le tuerce la gorra. No se la acomoda.)*  
+**CAPITÁN:** ...  
+**CAPITÁN:** Yo le estaba hablando a usted.  
+**NORA:** ...  
+**NORA:** Sí. Yo estaba ahí. Pero no fui yo.  
 
 ## Testimonio de Nora 3 · «Alguien más»
 
-1. Le dispararon mientras hablaba. Desde la puerta.
-2. No vi a nadie. Colgué, me escondí y después subí.
-3. Pudo ser cualquiera de ellos.
-4. O pudo hacerlo él mismo. Yo estaba de espaldas.
+1. Le dispararon desde la puerta, mientras hablaba. Fue muy rápido.
+2. No vi quién era. Colgué, me escondí y, cuando pude, subí.
+3. Pudo ser cualquiera de los que estaban arriba. No lo sé.
+4. O quizás... quizás lo hizo él mismo. Yo no estaba mirando.
 
 **Presionar 1**
-**CROSS:** ¿Y no lo ayudó?  
-**NORA:** He visto suficientes heridas así. Ya no había a quién ayudar.  
+
+**CROSS:** ¿Y no intentó ayudarlo?  
+**NORA:** He visto muchas heridas como esa, señor Hayes. Ojalá no supiera distinguirlas.  
 
 **Presionar 2**
-**CROSS:** Había un botiquín al lado del teléfono.  
+
+**CROSS:** El botiquín estaba justo al lado del teléfono. Con el precinto entero.  
 **NORA:** ...  
-**CROSS:** Y minutos después mandó a mi cliente a buscarlo. Por un golpe en la cabeza.  
-**JUEZ:** ¿Fue ella la que lo mandó?  
-**REAPER:** S-sí, señor.  
-**NORA:** Hertz estaba herido.  
-**HERTZ:** Me sobé. Cambio.  
+**REMI:** Uno lo intenta igual.  
+**NORA:** ¿Cómo dice, Remi?  
+**REMI:** Que uno lo intenta igual. Aunque no sirva. Si es su amigo.  
+**NORA:** ...  
+**CROSS:** Y poco después mandó a mi cliente a buscarlo. Para un chichón.  
+**REAPER:** Estaba usted tan pálida, mi comandante... Creí que era por Hertz.  
 
 **Presionar 3**
-**CROSS:** ¿Cualquiera?  
-**NORA:** Bertha. Hertz. Weasley. No los contaba. Estaba muerta de miedo.  
-**CROSS:** (No los contaba...)  
+
+**CROSS:** ¿Cualquiera de los tres?  
+**NORA:** No me haga elegir entre ellos, señor Hayes. Se lo ruego.  
+**CROSS:** (No le he pedido que elija. Solo que cuente.)  
 
 **Presionar 4** *(esta declaración se cae aquí)*
-**CROSS:** ¿Con qué mano?  
+
+**CROSS:** ¿Con qué mano, comandante?  
 **NORA:** ¿Perdón?  
-**CROSS:** En la izquierda tenía el teléfono. Usted lo dijo. Y la derecha no le subía del hombro.  
-**CROSS:** Y le dispararon a más de dos metros. ¿Con qué mano, comandante?  
-**NORA:** ... Retiro lo último.  
+**CROSS:** La izquierda la tenía en el teléfono. Usted lo vio. Y la derecha no le subía del hombro.  
+**CROSS:** Y le dispararon desde más de dos metros. ¿Con qué mano lo hizo?  
+**BERTHA:** ¡No te atrevas, Nora! ¡Di lo que quieras de mí, pero ESO NO!  
+**NORA:** ... Retiro lo último. Ha sido indigno. Discúlpenme.  
 
 **Prueba equivocada**
-**JUEZ:** Señor Hayes, no me maree. Ya vamos quedando pocos.  
+
+**JUEZ:** Señor Hayes, no me maree. ¡Que cada vez queda menos gente a la que culpar!  
 
 **CORRECTO: la lista de pasajeros contra la 3**
 
 **CROSS:** ¡PROTESTO!  
-**CROSS:** Contémoslos, entonces. Abel Stone.  
-**JUEZ:** Uno.  
-**CROSS:** Hablaba por teléfono. Nora Vesper.  
-**JUEZ:** Dos.  
-**CROSS:** Estaba a su lado. ¿Y los otros?  
+**CROSS:** «Cualquiera de los que estaban arriba». Muy bien. Vamos a contarlos.  
+**JUEZ:** ¡Oh, eso se me da bien! ¡Déjeme a mí! ¿Con los dedos?  
+**CROSS:** Con los dedos. Abel Stone, al teléfono.  
+**JUEZ:** ¡Uno!  
+**CROSS:** Nora Vesper, a su lado.  
+**JUEZ:** ¡Dos!  
 
 *¿Dónde estaban los otros tres en el momento del disparo?*
-- Sentados y abrochados → *BERTHA: ¡JA! ¡Cuatro segundos se demoran!* (pierde vida)
-- Cada uno en un lugar distinto → *HERTZ: Negativo. Cambio.* (pierde vida)
+
+- En sus asientos, con el cinturón → *CROSS: (No todos tardan un minuto y doce, pero... no.)* (pierde vida)
+- Cada uno por su lado → *HERTZ: ¡Qué va! ¡Nunca hemos estado tan juntos!* (pierde vida)
 - **Sujetando la tapa** ✔
 
-**CROSS:** Señor Hertz. ¿Cuántas manos vio?  
-**HERTZ:** Seis. Cambio.  
+**CROSS:** Señor Hertz. ¿Cuántas manos veía desde debajo de esa maleta?  
+**HERTZ:** Seis. Las mías, las de Reaper y... y las de mi oficial.  
 **CROSS:** ¿Y si alguien soltaba?  
-**HERTZ:** Se caía. No soltó nadie hasta el segundo aviso.  
-**CROSS:** ¿Oyó algo mientras tanto?  
-**HERTZ:** Un golpe seco. La turbu...  
+**HERTZ:** Se nos caía a todos encima. Yo me rasqué la nariz y casi... Por eso no soltamos.  
+**HERTZ:** No hasta que habló el capitán.  
+**CROSS:** Hasta el segundo aviso. Que dio después de que colgaran.  
+**CROSS:** Señor Hertz, usted oyó un sonido raro esa noche. ¿Se acuerda?  
+**HERTZ:** El TOC. La turbulencia con personali...  
 **HERTZ:** ...  
-**HERTZ:** Venía de abajo. La tapa todavía estaba abierta. No era la tapa.  
-**HERTZ:** Yo dije que a mí no se me escapaba ningún sonido.  
-**CROSS:** Dos manos de Hertz. Dos de Bertha. ¡Y dos de Weasley Reaper!  
-**JUEZ:** Tres, cuatro, cinco... ¿Y el sexto?  
-**CROSS:** No hay sexto, su señoría.  
-**JUEZ:** ¿Y el capitán?  
-**CAPITÁN:** Estimado tribunal, yo estaba conduciendo.  
-**CROSS:** Usted misma lo contó en su primer testimonio, comandante. «Los otros tres peleaban con la tapa».  
+**HERTZ:** Venía de abajo.  
+**HERTZ:** Teníamos la tapa en las manos, y sonó abajo. Yo dije: «Mira, qué simpática».  
+**HERTZ:** ...  
+**HERTZ:** Era él.  
+**BERTHA:** Hertz. Mírame. Mírame a mí. Tú estabas sujetando la tapa.  
+**CROSS:** Dos manos de Hertz. Dos de Bertha Cannon. ¡Y las otras dos eran de Weasley Reaper!  
+**JUEZ:** Tres... cuatro... y cinco. *(Se mira la mano.)* Se me han acabado los dedos.  
+**JUEZ:** ¡Señor Hayes! ¡No queda nadie!  
+**CAPITÁN:** Señoras y señores del tribunal, quisiera recordarles que yo iba conduciendo.  
+**CROSS:** Usted misma lo dijo, comandante. «Los otros tres estaban luchando con la tapa».  
 **CROSS:** Lo dijo para explicar por qué nadie la vio.  
-**CROSS:** ¡Y acaba de demostrar que ninguno de ellos pudo disparar!  
-
+**CROSS:** ¡Y con eso ha demostrado que ninguno de ellos pudo disparar!  
 *(Cornered Variation.)*  
-
-**RASKOLNIKOV:** ...  
-**NORA:** No tenía ningún motivo. Abel era mi amigo.  
-**RASKOLNIKOV:** Es cierto. Hayes. Dale uno.  
+**NORA:** ...  
+**NORA:** Abel era el mejor amigo que he tenido. Pregúnteselo a cualquiera. ¿Por qué iba yo a...?  
+**RASKOLNIKOV:** Contéstale, Hayes. Es la única pregunta que importa, y siempre la dejamos para el final.  
 
 ## La última prueba
 
-**CROSS:** Las hojas del diario. «La despedida del comandante». Ahí está el motivo.  
-**NORA:** Qué lástima que nadie las encuentre.  
-**CROSS:** Las escondió esa noche en el forro de la caja. El primer día todavía se asomaban.  
-**CROSS:** Y al otro día le pidió un minuto a solas al inspector.  
-**BLUFF:** ... Era una dama.  
-**NORA:** ¿Y dónde estarían ahora?  
+**CROSS:** Por las hojas que faltan en el diario. «La despedida del comandante».  
+**CROSS:** Iba a contar lo que pasó en Ruxia. Lo de los cuatro.  
+**BERTHA:** ...  
+**NORA:** Unas hojas que nadie ha visto.  
+**CROSS:** Las hemos visto todos. Asomaban de una caja. Yo hice un chiste sobre el lavado.  
+**CROSS:** Usted las escondió ahí esa noche. Y al día siguiente le pidió al inspector un minuto a solas.  
+**BLUFF:** ... Se me puso un nudo aquí. *(Se toca la garganta.)* Yo le abrí la puerta.  
+**NORA:** Busque en esa caja, entonces. Busque donde quiera, señor Hayes. No quiero que se quede con la duda.  
 
 *Presenta la prueba que dice dónde están las hojas.*
-- Cualquier otra → *NORA: ¿Ahí? Busque, por favor.* (pierde vida)
+
+- Cualquier otra → *NORA: Ahí no están. Lo siento.* (pierde vida)
 - **El cuaderno de Remi** ✔
 
-**CROSS:** Remi. ¿Por qué no te salía el dibujo?  
-**REMI:** Porque la capa le caía distinto. El 22 era lisa. El 23 tenía... como un peso.  
-**REMI:** Pensé que me había salido mal.  
-**CROSS:** Te salió perfecto.  
-**NORA:** *(Se lleva la mano a la capa. Se da cuenta. La baja.)*  
-**CROSS:** ¡Las hojas están en su CAPA!  
-**NORA:** No tienen ningún derecho.  
-**RASKOLNIKOV:** *(Deja su sitio. Se detiene frente al estrado. No la toca.)*  
-**RASKOLNIKOV:** Yo tenía nueve años cuando salí de Ruxia, comandante.  
-**RASKOLNIKOV:** Alguien me avisó que podía moverme.  
-**RASKOLNIKOV:** Sáquesela usted.  
+**CROSS:** Remi. Enséñales los dibujos de la comandante.  
+**REMI:** ¿Los dos? El segundo me salió fatal...  
+**CROSS:** ¿Por qué te salió fatal?  
+**REMI:** Por la capa. El primer día le caía recta. Y el segundo le tiraba de un lado, como si...  
+**REMI:** ...  
+**REMI:** Como si llevara algo cosido.  
+**CROSS:** No te salió mal, Remi. Fue el mejor dibujo que has hecho.  
+**REMI:** Preferiría que me hubiera salido mal.  
+*(Nora se lleva la mano al costado de la capa. Se da cuenta. La baja.)*  
+**CROSS:** ¡Las hojas están en su CAPA, comandante!  
 
-*(Silencio. Nora se quita la capa. Un pliego cae al suelo. Quiebre.)*  
+**NORA:** No tienen ningún derecho a pedírmela.  
+**RASKOLNIKOV:** Ninguno. Por eso no se la pido como fiscal.  
+**RASKOLNIKOV:** Usted hizo una cuenta, comandante. Veintidós vidas contra cuatro. Es una cuenta correcta. Yo la habría hecho igual.  
+**NORA:** Entonces usted me entiende.  
+**RASKOLNIKOV:** Entiendo que se fuera. A veces hay que irse.  
+**RASKOLNIKOV:** Lo que no entiendo...  
+**RASKOLNIKOV:** ...  
+**RASKOLNIKOV:** Había que avisarles. Bastaba una palabra. «No voy a volver».  
+**RASKOLNIKOV:** El que espera puede soportar cualquier cosa, menos no saberlo.  
+**CROSS:** (No está mirando a Nora.)  
+**CROSS:** (¿Con quién está hablando?)  
+**RASKOLNIKOV:** Quítesela usted misma. Es lo único que todavía puede hacer por ellos.
+
+*(Silencio. Nora se quita los guantes. Después, la capa. La dobla con cuidado. Cae un pliego de papel. Quiebre.)*  
 
 ## El final
 
@@ -1335,12 +1835,15 @@ Sigue desde «¡Orden en la sala!».
 **NORA:** ◆ No les avisamos.  
 *(Negro. Once segundos sin ningún sonido.)*  
 **HERTZ:** ... Recibido.  
-
+*(Vuelve la luz.)*  
 **CROSS:** ◆ ¿Por qué lo mandó a él por el botiquín?  
 **NORA:** ◆ Porque ya había bajado una vez. Y subió como si nada.  
 **NORA:** ◆ Esta vez me aseguré de que prendiera la luz.  
 **REAPER:** ...  
-
+**REAPER:** Yo pensé que me lo pedía a mí porque confiaba en mí, mi comandante.  
+**NORA:** ...  
+**NORA:** También era verdad, Weasley.  
+*(Se la llevan. Al pasar, Bertha le pone bien la gorra. Ni lo piensa.)*  
 **RASKOLNIKOV:** ◆ Usía. La fiscalía retira la acusación contra Weasley Reaper.  
 **JUEZ:** ¡Este tribunal declara al acusado Weasley Reaper...!  
 
@@ -1348,21 +1851,47 @@ Sigue desde «¡Orden en la sala!».
 
 ## Sala de acusados
 
-**REAPER:** Señor Hayes. Contó lo de mis ojos.  
-**CROSS:** Lo siento mucho.  
-**REAPER:** El inspector me regaló una linterna.  
-**BLUFF:** Entre nosotros, chico, yo duermo con la tele prendida.  
-**BERTHA:** ¡PEQUEÑA SOLDADA! ¡La revancha! ¡Cuento hasta uno!  
-**REMI:** ¡No, espere...!  
-**HERTZ:** Reaper bajó dos veces, abogado. Yo se lo quería decir desde el primer día.  
-**CROSS:** ¡¿Y por qué no lo hizo?!  
-**HERTZ:** Nunca me dijo «cambio».  
+**REAPER:** Señor Hayes. No sé cómo se dan las gracias por algo así. No hay reglamento.  
+**CROSS:** No hace falta. Además, conté su secreto delante de cien personas.  
+**REAPER:** Ciento cuatro, señor. Los conté yo.  
+**REAPER:** Al salir, una señora me tomó del brazo y me dijo que ella duerme con la radio puesta.  
+**HERTZ:** ¡Y yo tengo un nombre nuevo! ¡Llevo toda la tarde pensándolo! ¡«La Luz del Pasillo»!  
+**REAPER:** ... Me gusta más que el otro.  
+**BLUFF:** Toma, muchacho. Una linterna. La gané a las cartas.  
+**CROSS:** Es la de la policía, inspector. Lo pone en el mango.  
+**BLUFF:** Se la gané a la policía, chico.  
+**BERTHA:** ¡PEQUEÑA SOLDADA!  
+**REMI:** ¡AH!  
+**BERTHA:** ¡LA REVANCHA! ¡AHORA MISMO! ¡Y esta vez no diré dónde voy a mirar!  
+**HERTZ:** Lo acaba de decir.  
+**BERTHA:** ¡SILENCIO, HERTZ!  
+**BERTHA:** ...  
+**BERTHA:** Y tú, soldadito.  
+**CROSS:** ¿De qué soy hoy? ¿De mantequilla? ¿De cristal?  
+**BERTHA:** Soldadito, a secas. *(Lo saluda. Con la izquierda.)*  
+*(Se van todos hablando a la vez. En la puerta queda Raskolnikov.)*  
+
+**RASKOLNIKOV:** Hayes.  
+**CROSS:** ¿S-sí?  
+**RASKOLNIKOV:** Has ganado sin él.  
+**CROSS:** Bueno, el señor Magnum me enseñó a...  
+**RASKOLNIKOV:** Has ganado sin él. No lo estropees.  
+*(Se va. En la puerta se detiene.)*  
+**RASKOLNIKOV:** Cuando vuelva... si vuelve...  
+**RASKOLNIKOV:** No. Nada. No tiene importancia.
 
 **REMI:** ◆ Señor Raskolnikov. Disculpe... Necesito los nombres de los que se quedaron allá. Para el periódico.  
 **CROSS:** ◆ (Agh... Remi. Justo a él le vienes a preguntar por nombres.)  
 **RASKOLNIKOV:** ◆ ...  
 **RASKOLNIKOV:** ◆ ¿Tiene dónde anotar?  
-*(Remi da vuelta la hoja.)*  
+*(Remi le da la vuelta a la hoja. Él dicta despacio, sin mirar ningún papel. No lo oímos.)*  
+*(Se va.)*  
+
+**REMI:** ¿Qué le quería decir?  
+**CROSS:** No lo sé.  
+**REMI:** He dibujado su cara justo en ese momento.  
+**CROSS:** ¿Y qué cara tenía?  
+**REMI:** *(Mira el dibujo.)* ... La de alguien que se ha quedado en la estación.
 
 ---
 
@@ -1382,4 +1911,11 @@ Sigue desde «¡Orden en la sala!».
 
 **En la lámina de las sombras** Stone tiene una mano en alto. Le falta el teléfono, y conviene que esa mano sea la izquierda.
 
-**Dos cosas que inventé y tienes que aprobar:** que Raskolnikov salió de Ruxia a los nueve años porque alguien le avisó, y que Reaper le teme a la oscuridad.
+**Cosas que inventé y tienes que aprobar:**
+
+- Reaper le teme a la oscuridad.
+- La última noche en Ruxia eran veintiséis, y en el avión cabían veintidós.
+- El huerto de tomates de Abel, el alumno de Bertha que no sabía silbar y los treinta y un años de servicio del capitán.
+- Raskolnikov deja ver que alguien lo hizo esperar, sin decir quién. La frase más cercana al secreto es su despedida, al final.
+
+**Voces:** cómo habla cada uno está en `caso2-hd-voces.md`.
