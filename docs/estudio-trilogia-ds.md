@@ -144,3 +144,50 @@ En el segundo juicio, los dos dibujos se ponen juntos: no cambió Remi, cambió 
 **Reaper:** Perdón. Pensé que se notaría menos.  
 
 El chiste de la mosca es la pista: no vio bien quién lo llamaba.
+
+---
+
+# Tercera pasada: leer las líneas
+
+**Leídos de corrido, línea por línea:** los cuatro casos cortos: el primero del juego 1 (el amigo Larry), el primero del juego 2 (Maggey y la amnesia), y del juego 3 el primero (Mia defiende a Phoenix) y el cuarto (el primer juicio de Mia). En los dos últimos, el texto que tengo trae cortadas las líneas del final. **Faltan los diez casos largos:** de esos sólo hay trozos leídos.
+
+## Lo que sólo se ve leyendo
+
+1. **Cada victoria deja una sola pregunta, y la dice el rival en voz alta.** En el caso de Maggey: ¿qué hizo esos 17 minutos? → buscaba un teléfono → tenía uno al lado → ¿entonces qué buscaba? → sus anteojos → ¿y cómo sabía el nombre de ella? → ¿y para qué matar? → ¿y quién dice que ese teléfono es mío? El jugador nunca se pregunta «¿qué tengo que hacer ahora?».
+2. **El culpable se hunde con su mejor defensa.** Pregunta, muy seguro: «si yo no la conocía, ¿cómo iba a saber su nombre?». Es una buena pregunta. La respuesta lo condena.
+3. **Las pruebas entran por cariño, no por utilidad.** La tarjeta es el tesoro de Maggey («pero me la devuelve»). El collar es el regalo de amor de Phoenix. El reloj lo hizo Larry con sus manos. Entran contando quién es alguien; vuelven resolviendo el caso.
+4. **Un chiste repetido cambia de sentido.** El condenado jura «¡yo nunca miento!» y al rato murmura que mintió un poquito. Da risa tres veces. En su última declaración lo repite, mintiendo para proteger a la mujer que lo destruyó. Son las mismas palabras y ya no da risa.
+5. **El desprecio delata.** Phoenix jura que no conocía a la víctima... y la insulta con demasiado detalle. No lo atrapa una hora: lo atrapa lo mal que le cae.
+6. **La mentira que te conviene también hay que romperla.** La testigo dice que tu cliente no hizo nada. Todos felices. Y la abogada tiene que derribarla.
+7. **Encontrar la contradicción es la mitad.** El rival contesta: «de acuerdo, no calza; ¿y por qué no calza?». La segunda respuesta es la buena.
+8. **El rival no niega el hecho: le cambia el motivo.** «El plano se dibujó después.» «Vio las marcas en la comisaría.» Por eso parece inteligente, y por eso da rabia.
+9. **Una teoría buena puede ser falsa.** Mia explica la muerte con un rayo. Todo calza, el jugador celebra, y un dato la bota. Lo que se aprendió en el camino sirve igual.
+10. **El juez toma partido.** Se derrite con la testigo y reta a la abogada. Esa injusticia es la que da ganas de ganar.
+11. **El maestro no da la respuesta: achica la pregunta.** «La mentira está en una de estas tres cosas.» «No dudes de que pasó; pregunta por qué.»
+12. **Se gana desde el fondo y con algo chico.** El testigo ya se está yendo a comer. Phoenix no sabe ni quién es. Gana con su propia tarjeta de visita.
+
+## Qué cambiaría en «La Muerte Blanca» (propuesta)
+
+- **Que cada bloque termine con la pregunta nueva dicha por Raskolnikov**, no con un pensamiento de Cross.
+- **Que Nora haga la pregunta que la hunde.** Hoy esquiva. Falta que, segura de sí misma, pregunte algo buenísimo.
+- **Que las pruebas entren por la persona:** quién la quiere, quién la presta, a quién le da vergüenza.
+- **Que el error enseñe a la persona.** Hoy las respuestas equivocadas duran dos cuadros.
+- **Un chiste repetido que al final duela.** Abajo va el candidato.
+
+## Ejemplo nuevo: el «casi» de Reaper
+
+Reaper dice «casi seguro» de todo lo que **vio**, y nunca de lo que **tuvo en la mano**. Nadie lo explica. Primero es un chiste, después el fiscal lo usa en su contra, y al final es la prueba de que no ve bien.
+
+**Raskolnikov:** ¿Fue el comandante Stone quien lo llamó desde el fondo del pasillo?  
+**Reaper:** Casi seguro, señor fiscal.  
+**Raskolnikov:** ¿Y es este el rifle que usted recogió?  
+**Reaper:** Ese mismo. Pesa más de adelante que de atrás, así que uno lo toma mal la primera vez.  
+**Juez:** ¡Vaya! De eso sí que está seguro.  
+**Reaper:** Es que ese lo tuve en la mano, Su Señoría.  
+**Raskolnikov:** Le ruego que conste, Su Señoría. El acusado duda del hombre...  
+**Raskolnikov:** ... y recuerda el arma.  
+**Remi:** Cross, dile que diga «casi» también con el rifle.  
+**Cross:** ¡No puedo pedirle que mienta para que parezca más sincero!  
+**Cross:** (Aunque, dicho así, se me ocurren dos o tres días en que me habría servido.)  
+
+Más adelante, la pregunta para el jugador no es «¿a qué hora?», sino: **¿qué tienen en común todas las cosas de las que Reaper está seguro?**
