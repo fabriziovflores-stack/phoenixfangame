@@ -11,12 +11,12 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
 /* Baja un archivo entero. Si la conexión se corta, lo intenta de nuevo; si el archivo no está, avisa en la consola y el juego sigue sin él */
 const DEL_DISCO=location.protocol==="file:", pausa=ms=>new Promise(r=>setTimeout(r,ms));
-const V="?v=101", conV=r=>/[?]v=|^data:/.test(r)?r:r+V;      // con otra versión, el navegador no muestra las imágenes ni los sonidos viejos
+const V="?v=102", conV=r=>/[?]v=|^data:/.test(r)?r:r+V;      // con otra versión, el navegador no muestra las imágenes ni los sonidos viejos
 async function trae(ruta){
   for(let i=1;;i++) try{ const r=await fetch(conV(ruta),{signal:AbortSignal.timeout?.(120000)}); if(r.ok) return await r.blob(); console.warn("ERR_ no está",ruta); return null; }
   catch(_){ if(DEL_DISCO) return null; if(i>3){ console.warn("ERR_ no bajó",ruta); return null; } await pausa(1000*i); }
 }
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=trae(rutaLamina(k)).then(b=>{ if(!b&&!DEL_DISCO) delete ARCHIVO[k]; return b; })), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=101`;
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=trae(rutaLamina(k)).then(b=>{ if(!b&&!DEL_DISCO) delete ARCHIVO[k]; return b; })), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=102`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
   return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return Object.assign(document.createElement("canvas"),{falla:true}); });
@@ -256,8 +256,8 @@ const MUS=[new Audio(),new Audio()]; let musAct=0, musNombre=null;
 MUS.forEach(m=>{ m.loop=true; m.volume=0; });
 function fundido(el,hasta,ms,fin){ const de=el.volume,t0=performance.now(), yo=el.va={};      // un fundido nuevo reemplaza al que venía: si no, el viejo apagaba la canción siguiente
   const f=()=>{ if(el.va!==yo) return; const k=Math.min(1,(performance.now()-t0)/ms); el.volume=de+(hasta-de)*k; k<1?requestAnimationFrame(f):fin&&fin(); }; f(); }
-/* Tema de Cross (a prueba, pedido del dueño): en HD, musica:"objecion" suena con su tema. Para volver al Objection! de antes, vaciar CANCION. Parte con un golpe: entra sin fundido (DE_GOLPE). */
-const CANCION={objecion:"cross-objecion"}, DE_GOLPE=["objecion"], rutaMusica=n=>`assets/musica/${CANCION[n]||n}.mp3`;
+/* Tema de Cross (a prueba, pedido del dueño): en HD, musica:"objecion" suena con su tema. El tema anterior era "cross-objecion"; para volver al Objection! de antes, vaciar CANCION. Parte con un golpe: entra sin fundido (DE_GOLPE). */
+const CANCION={objecion:"cross-protesto"}, DE_GOLPE=["objecion"], rutaMusica=n=>`assets/musica/${CANCION[n]||n}.mp3`;
 function musica(nombre,seco=false,degolpe=DE_GOLPE.includes(nombre)){      // degolpe = entra al volumen completo, sin fundido
   if(nombre===musNombre) return; musNombre=nombre;
   const vieja=MUS[musAct]; if(seco) MUS.forEach(m=>{ m.va=null; m.pause(); m.volume=0; }); else fundido(vieja,0,600,()=>vieja.pause());
