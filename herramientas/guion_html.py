@@ -41,7 +41,7 @@ for l in src:
     cierra()
     if re.match(r'- ',s): out.append(f'<div class="op{" ok" if "✔" in s else ""}">{inl(s[2:])}</div>')
     elif re.match(r'\d( \(nueva\))?\. ',s): out.append(f'<div class="de">{inl(s)}</div>')
-    elif re.match(r'\*\*(✔|Presionar|Pista|Presentar)',s): out.append(f'<div class="ac{" ok" if "✔" in s else ""}">{inl(s.replace("**",""))}</div>')
+    elif re.match(r'\*\*(✔|Presionar|Pista|Presentar|Señalar)',s): out.append(f'<div class="ac{" ok" if "✔" in s else ""}">{inl(s.replace("**",""))}</div>')
     elif re.match(r'\*\(.*\)\*$',s): out.append(f'<div class="ac0">{inl(s[2:-2])}</div>')
     else: out.append(f'<div class="nota">{inl(s)}</div>')
 cierra()
