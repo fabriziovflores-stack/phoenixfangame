@@ -11,12 +11,12 @@ const CUADRO_DS=1000/59.8261, LETRA=3*CUADRO_DS, PAUSA_COMA=10*CUADRO_DS, PAUSA_
 const LAMINAS={}, ARCHIVO={}, MAX_LAMINAS=10;
 /* Baja un archivo entero. Si la conexión se corta, lo intenta de nuevo; si el archivo no está, avisa en la consola y el juego sigue sin él */
 const DEL_DISCO=location.protocol==="file:", pausa=ms=>new Promise(r=>setTimeout(r,ms));
-const V="?v=99", conV=r=>/[?]v=|^data:/.test(r)?r:r+V;      // con otra versión, el navegador no muestra las imágenes ni los sonidos viejos
+const V="?v=100", conV=r=>/[?]v=|^data:/.test(r)?r:r+V;      // con otra versión, el navegador no muestra las imágenes ni los sonidos viejos
 async function trae(ruta){
   for(let i=1;;i++) try{ const r=await fetch(conV(ruta),{signal:AbortSignal.timeout?.(120000)}); if(r.ok) return await r.blob(); console.warn("ERR_ no está",ruta); return null; }
   catch(_){ if(DEL_DISCO) return null; if(i>3){ console.warn("ERR_ no bajó",ruta); return null; } await pausa(1000*i); }
 }
-const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=trae(rutaLamina(k)).then(b=>{ if(!b&&!DEL_DISCO) delete ARCHIVO[k]; return b; })), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=99`;
+const archivo=k=>ARCHIVO[k]||(ARCHIVO[k]=trae(rutaLamina(k)).then(b=>{ if(!b&&!DEL_DISCO) delete ARCHIVO[k]; return b; })), rutaLamina=k=>`assets-hd/personajes/${k.replace("/","/partes/")}.webp?v=100`;
 function abreLamina(k){                     // sin permiso para leer archivos (juego abierto desde el disco) se usa la imagen común
   const comun=()=>{ const im=new Image(); im.src=rutaLamina(k); return im.decode().then(()=>im); };
   return archivo(k).then(b=>b?createImageBitmap(b).catch(comun):comun()).catch(()=>{ console.warn("ERR_ lámina",k); return Object.assign(document.createElement("canvas"),{falla:true}); });
@@ -524,7 +524,7 @@ function paso(p,fin,ya){
   if(p.aparece&&p.sale&&actor.quien){ ocupado=true; cuadroVe(false); lienzo.animate([{opacity:1},{opacity:0}],{duration:400,fill:"forwards",id:"vacio"}); luego(500,()=>{ borraActor(); llenaLienzo(); paso({...p,sale:false},fin); }); return; }
   if(p.aparece){ const c=CASO.personajes[p.aparece]; ocupado=true; cuadroVe(false); vistos.add(c.hoja); poneQuieto(c.hoja,p.gesto||c.gesto);
     lienzo.animate([{opacity:0},{opacity:1}],{duration:p.ms||900}); luego((p.ms||900)+100,()=>{ ocupado=false; fin(); }); return; }
-  let sono=false;
+  let sono=false; $("escena").classList.toggle("oscuro",!!p.oscuro);      // oscuro:true = la sala en negro: solo la persona y su mesa
   const golpe=p.sfx||p.tiembla!==undefined||p.destello?()=>{ if(p.sfx) sfx(p.sfx); efectoDe(p.sfx,p); if(trasGolpe&&!sono) luego(380,()=>{ if(musNombre===sonaba) musica(p.musica); }); sono=true; }:null, ch=CASO.personajes[p.quien];
   const antes=puesto; const sigue=()=>{ cortado=puesto!==antes; primerPlano(p,ch); dice(p,ch,golpe,fin); }, a=p.puesto||(puesto||p.lugar==="tribunal"?ch?.puesto:null);
   if(p.fondo!==undefined){ enFondo(p.fondo); sigue(); }
@@ -538,6 +538,7 @@ function paso(p,fin,ya){
    entre:[líneas] = lo que se dice entre el testimonio y el contrainterrogatorio (con silencio:ms antes de ir a negro)
    Letrero «Testimonio» → se lee completo → letrero «Contrainterrogatorio» → se recorre con « » y se presiona.
    "termina" = presionar esa declaración cierra el testimonio; "contra" = la prueba que la contradice; "oculta" = no está hasta que una línea trae revela:"id";
+   "hasta":"id" = la declaración que se va cuando aparece la oculta "id" (así una declaración se modifica); termina:"id" = cierra solo si ya apareció "id", y una línea de presionar con tras:"id" se dice solo desde entonces;
    "pista" = lo que se comenta al completar la primera vuelta (pistaVuelta:N para otra). */
 let examen=null;                           // {i, ir, presiona, presenta} mientras se recorren las declaraciones
 let vida=5, enContra=false, danada=false, quitaVida=false;      // entra y sale por la derecha; se va 24 cuadros después de que empieza la frase siguiente
@@ -552,7 +553,7 @@ function acierto(cual,l){                  // la música se corta en seco, la pr
   const antes=musNombre, r=grita(cual,l,{enPose:true,espera:24*TICK,musica:null}); if(r[1]&&r[1].musica===undefined) r[1]={...r[1],musica:antes}; return r;
 }
 function testimonio(t){
-  const ch=CASO.personajes[t.quien], lugar=t.puesto||ch.puesto, antes=musNombre, abiertas=new Set(), visibles=()=>t.declaraciones.filter(d=>!d.oculta||abiertas.has(d.oculta));
+  const ch=CASO.personajes[t.quien], lugar=t.puesto||ch.puesto, antes=musNombre, abiertas=new Set(), visibles=()=>t.declaraciones.filter(d=>(!d.oculta||abiertas.has(d.oculta))&&!abiertas.has(d.hasta));
   const dec=d=>({quien:t.quien,puesto:t.puesto,gesto:d.gesto,texto:d.texto,clase:"declaracion"});
   const pone=d=>{ primerPlano({}); enPuesto(lugar); vistos.add(ch.hoja); poneQuieto(ch.hoja,d.gesto||ch.gesto||"normal"); };
   let vueltas=0;
@@ -562,8 +563,8 @@ function testimonio(t){
     const va=()=>{
       guardaExamen(t,{i,abiertas:[...abiertas],vueltas});
       examen={i,ir,
-        presiona:!d.presionar?null:()=>{ deja(); const nueva=d.presionar.map(l=>l.revela).find(r=>r&&!abiertas.has(r)); if(nueva) abiertas.add(nueva);
-          enFila(grita("un-momento",d.presionar),d.termina?corre:()=>{ const V=visibles(); ir(nueva?V.findIndex(x=>x.oculta===nueva):(V.indexOf(d)+1)%V.length,true); }); },
+        presiona:!d.presionar?null:()=>{ deja(); const L=d.presionar.filter(l=>!l.tras||abiertas.has(l.tras)), cierra=d.termina===true||abiertas.has(d.termina), nueva=L.map(l=>l.revela).find(r=>r&&!abiertas.has(r)); if(nueva) abiertas.add(nueva);
+          enFila(grita("un-momento",L),cierra?corre:()=>{ const V=visibles(); ir(nueva?V.findIndex(x=>x.oculta===nueva):(V.indexOf(d)+1)%V.length,true); }); },
         presenta(id){ deja();
           if(![].concat(d.contra||[]).includes(id)){ enFila(grita("protesto",d.error||t.error||ERROR,{enPose:true,espera:24*TICK}),()=>ir(i,true)); return; }
           let sacude=true;                // la primera reacción del testigo recibe el golpe

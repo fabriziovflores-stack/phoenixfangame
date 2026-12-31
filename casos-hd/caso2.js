@@ -762,7 +762,7 @@ CASOS_HD.caso2={
     {quien:"justo", gesto:"nervios", texto:"E-eres MI asistente, debes apoyarme a mí."},
     {quien:"fiscal", gesto:"habla", texto:"Llamo al estrado al inspector Bluff."},
 
-    {punto:"Llega Bluff", escena:{quien:"bluff", gesto:"normal", espera:500, queda:900}},
+    {escena:{quien:"bluff", gesto:"normal", espera:500, queda:900}},
     {quien:"fiscal", gesto:"soberbia", texto:"..."},
     {quien:"fiscal", gesto:"habla", texto:"Dinos qué resultado tiene su investigación."},
     {quien:"bluff", gesto:"saludo", texto:"Mi nombre es..."},
@@ -857,6 +857,108 @@ CASOS_HD.caso2={
         {quien:"justo", gesto:"nervios", texto:"¿Qué?"},
         {quien:"remi", gesto:"normal", texto:"¿Estamos seguros de que nosotros somos la defensa?"}]}
     ]},
+    {quien:"justo", gesto:"nervios", texto:"E-estoy en aprietos."},
+    {quien:"remi", gesto:"complice", texto:"Tranquilo, Hayes. Vamos recién en la investigación."},
+    {quien:"remi", gesto:"normal", texto:"Estos dos están confabulados. Eres tú contra el mundo."},
+    {quien:"remi", gesto:"dibujando", texto:"No te muevas, que estoy dibujando justo este panel."},
+    {quien:"justo", gesto:"firme", musica:null, texto:"... (Así que este es Raskolnikov.)"},
+    {quien:"justo", gesto:"pensativo", oscuro:true, texto:"(¿Por qué menciona tanto a la figura de un rey?)"},      // «Solo Cross en negro con la mesa» (guion del dueño)
+    {quien:"justo", gesto:"pensativo", oscuro:true, texto:"(¿Conocerá... al señor Magnum?)"},
+
+    /* ---------- Bluff: «El diario de campaña» ---------- */
+    {quien:"juez", gesto:"comprension", texto:"Señor Raskolnikov."},
+    {quien:"fiscal", gesto:"habla", texto:"Diga, Usía."},
+    {quien:"juez", gesto:"pregunta", texto:"Me gustaría saber más acerca de su truco con el diario."},
+    {quien:"juez", gesto:"comprension", texto:"Por favor, pídale al señor Bluff que amplíe su testimonio."},
+    {quien:"justo", gesto:"nervios", texto:"(¿No es usted el juez, su señoría?...)"},
+    {quien:"fiscal", gesto:"soberbia", texto:"Continúa."},
+    {punto:"El diario", testimonio:"El diario de campaña", quien:"bluff", musica:"allegro", declaraciones:[
+      {gesto:"seriedad", texto:"Una vez que detuvimos al acusado, procedimos a registrar sus pertenencias personales.", presionar:[
+        {quien:"justo", gesto:"firme", texto:"¿Qué entiende exactamente por pertenencias personales?"},
+        {quien:"bluff", gesto:"normal", texto:"Bueno, revisamos sus bolsillos, su equipaje y hasta el compartimiento correspondiente a su asiento."},
+        {quien:"justo", gesto:"firme", texto:"¿Y dónde encontraron exactamente el diario?"},
+        {quien:"bluff", gesto:"guino", texto:"¡En el compartimiento que estaba justo encima de su asiento, chico!"},
+        {quien:"justo", gesto:"pensativo", texto:"¿El D3?"},
+        {quien:"bluff", gesto:"risa", texto:"¡Vaya! ¡Veo que estás prestando atención!"},
+        {quien:"justo", gesto:"nervios", texto:"(Lo mencionó hace menos de cinco minutos...)", revela:"d3"}]},
+      /* La segunda declaración se modifica al presionar la primera. El dueño no escribió qué pasa al presionar la segunda */
+      {hasta:"d3", gesto:"normal", texto:"Entre ellas encontramos un antiguo diario que contenía información sobre la guerra contra Ruxia."},
+      {oculta:"d3", gesto:"normal", texto:"Encontramos el diario en el compartimiento superior correspondiente al asiento D3, ocupado por el acusado."},
+      {gesto:"seriedad", texto:"Comparamos la letra y confirmamos que el diario pertenecía al señor Reaper.", presionar:[
+        {quien:"justo", gesto:"firme", texto:"¿Toda la letra era de mi cliente?"},
+        {quien:"bluff", gesto:"normal", texto:"La gran mayoría."},
+        {quien:"justo", gesto:"pensativo", texto:"¿Eso no le resta ser el autor?"},
+        {quien:"fiscal", gesto:"soberbia", texto:"Por supuesto que no."},
+        {quien:"fiscal", gesto:"habla", texto:"Si esconde algo y arranca algo, es por algo."},
+        {quien:"fiscal", gesto:"ironia", texto:"Apréndete el sermón, peón."},
+        {quien:"justo", gesto:"nervios", texto:"Qué falta de respeto..."}]},
+      {gesto:"normal", texto:"Aunque, curiosamente, al diario le faltaban unas cuantas páginas. Alguien las había arrancado.", presionar:[
+        {quien:"justo", gesto:"firme", texto:"Usted menciona «curiosamente», «alguien», y no el nombre de Reaper."},
+        {quien:"justo", gesto:"confianza", texto:"¿Está dudando de su autoría?"},
+        {quien:"bluff", gesto:"nervios", texto:"E-eh... esto..."},
+        {quien:"fiscal", gesto:"interrupcion", burbuja:"un-momento", enPose:true, espera:400, texto:"No es necesario que responda, inspector."},
+        {quien:"fiscal", gesto:"habla", texto:"Ya dejamos con OBVIEDAD que el autor del diario es Reaper."},
+        {quien:"fiscal", gesto:"soberbia", texto:"Continúe."},
+        {quien:"justo", gesto:"nervios", texto:"(Apagó la llama de la contradicción...)"}]},
+      /* Cierra el testimonio solo si ya se sabe lo del D3: Cross lo usa en lo que sigue. Antes de eso, la respuesta de Bluff llega hasta «¿Qué más necesitas?» */
+      {gesto:"guino", texto:"¡Por supuesto, el acusado era el único que había tenido acceso al diario durante el vuelo!", termina:"d3", presionar:[
+        {quien:"justo", gesto:"firme", texto:"¿Cómo puede estar tan seguro de que nadie más tuvo acceso al diario?"},
+        {quien:"bluff", gesto:"normal", texto:"Vamos, chico. ¡Lo encontramos entre sus pertenencias y hasta comprobamos que era su letra!"},
+        {quien:"bluff", gesto:"guino", texto:"¿Qué más necesitas?"},
+        {tras:"d3", quien:"justo", gesto:"pensativo", texto:"..."},
+        {tras:"d3", quien:"bluff", gesto:"normal", texto:"¿Qué ocurre, muchacho?"},
+        {tras:"d3", quien:"justo", gesto:"pensativo", texto:"(Un momento...)"},
+        {tras:"d3", quien:"justo", gesto:"pensativo", texto:"(Hay algo que no me cuadra en todo esto.)"}]}
+    ]},
+
+    {quien:"justo", gesto:"pensativo", texto:"(¿Qué está confundiendo el inspector?)"},
+    /* Las opciones equivocadas usan la respuesta de siempre del juez: falta que el dueño escriba una propia */
+    {opciones:[
+      {texto:"La fecha de la muerte con la fecha del vuelo", mal:true, lineas:ERROR_ELEGIR},
+      {texto:"El contenido del diario con el móvil del asesinato", mal:true, lineas:ERROR_ELEGIR},
+      {texto:"La autoría del diario con su posesión", lineas:[
+        {quien:"justo", gesto:"confianza", sfx:"revelacion", texto:"(¡Eso es!)"}]} ]},
+    {quien:"justo", gesto:"confianza", texto:"(De hecho, tengo algo aquí mismo que podría servir de ejemplo.)", presentar:"nota", lineas:[
+      {quien:"justo", gesto:"documento", texto:"Inspector, ¿podría decirme quién escribió este documento?"},
+      {quien:"bluff", gesto:"guino", muestra:"assets-hd/pruebas/nota-reaper.svg", texto:"¡El acusado, naturalmente!"},
+      {quien:"justo", gesto:"confianza", texto:"¿Y quién lo tiene en su poder?"},
+      {quien:"bluff", gesto:"normal", texto:"Pues..."},
+      {quien:"bluff", gesto:"nervios", texto:"Tú."},
+      {quien:"justo", gesto:"protesto", texto:"¡Exactamente!"},
+      {quien:"justo", gesto:"confianza", texto:"Siguiendo su lógica, inspector, ¡este documento debería estar en el bolsillo del señor Reaper!"},
+      {quien:"bluff", gesto:"grito", texto:"¡P-pero eso es porque él te lo entregó!"},
+      {quien:"justo", gesto:"mesa", sfx:"deskslam", texto:"¿Y qué le hace pensar que no pudo hacer lo mismo con el diario?"},
+      {quien:"bluff", gesto:"retroceso", sfx:"shock", texto:"¡...!"},
+      {quien:"fiscal", gesto:"risa", texto:"Ja."},
+      {quien:"fiscal", gesto:"soberbia", texto:"Una bonita demostración de algo que cualquier niño podría comprender."},
+      {quien:"justo", gesto:"nervios", texto:"(Agh...)"},
+      {quien:"fiscal", gesto:"habla", texto:"Ahora dime, subordinado..."},
+      {quien:"fiscal", gesto:"argumento", texto:"¿Tienes algún motivo para creer que otra persona pudo tener acceso a ese diario durante el vuelo?"},
+      {quien:"justo", gesto:"pensativo", texto:"(El diario estaba en el compartimiento superior del asiento D3...)"},
+      {quien:"justo", gesto:"pensativo", texto:"(Espera... El inspector mencionó algo durante su primer testimonio.)"},
+      {quien:"justo", gesto:"confianza", sfx:"revelacion", texto:"(¡Claro!)"}]},
+    {quien:"justo", gesto:"pensativo", texto:"(¿Quién más pudo tener acceso al compartimiento del acusado?)"},
+    {opciones:[
+      {texto:"Gean Hertz", lineas:[
+        {quien:"justo", gesto:"firme", texto:"Su señoría, si bien recuerda el testimonio del inspector Bluff..."}]},
+      {texto:"Avtomat Raskolnikov", mal:true, lineas:ERROR_ELEGIR},
+      {texto:"La Gran Bertha", mal:true, lineas:ERROR_ELEGIR} ]},
+    {quien:"justo", gesto:"firme", texto:"Mencionó algo de mucha relevancia."},
+    {quien:"bluff", gesto:"guino", texto:"¿Cuál de todas las cosas, ja...?"},
+    {quien:"justo", gesto:"confianza", texto:"Hubo otra persona que tuvo acceso al compartimiento del acusado."},
+    {quien:"justo", gesto:"protesto", musica:"persecucion", texto:"Y esa persona es Gean Hertz."},      // «Suena Cornered» (guion del dueño)
+    {quien:"justo", gesto:"firme", texto:"¡Sé que el diario y su autoría no hacen inocente a mi cliente!"},
+    {quien:"justo", gesto:"mesa", sfx:"deskslam", texto:"Pero esas páginas fueron arrancadas por algo."},
+    {quien:"justo", gesto:"firme", texto:"Y esa persona que pudo haber manipulado el diario..."},
+    {quien:"justo", gesto:"protesto", sfx:"dramapound", velocidad:"normal", texto:"Es el radioperador. ¡Gean Hertz!"},
+    {reacciones:[["fiscal","retroceso"]], sfx:"shock", ms:1000},      // «Daño... lo disimula» (guion del dueño)
+    {quien:"fiscal", gesto:"recuperacion", texto:"Mmpf..."},
+    {quien:"fiscal", gesto:"habla", texto:"T-tiene sentido."},
+    {quien:"justo", gesto:"confianza", texto:"(¡Lo hice retroceder!)"},
+    {quien:"remi", gesto:"entusiasmada", texto:"¡Vamos, Cross, no te rindas!"},
+    {quien:"justo", gesto:"firme", texto:"Si, según usted, señor Raskolnikov..."},
+    {quien:"justo", gesto:"firme", texto:"El diario conduce al motivo."},
+    {quien:"justo", gesto:"protesto", texto:"¿Qué nos permite dudar sobre las páginas arrancadas?"},
 
     {musica:null, toma:{img:"negro", sale:900, ms:300}},
     {letrero:["Continuará..."]}      // provisorio: hasta que llegue lo que sigue del juicio

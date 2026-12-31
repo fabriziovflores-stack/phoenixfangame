@@ -216,7 +216,7 @@ function enSeco(n){
     const ch=P[t.quien], D=t.declaraciones, antes=e.musica, pone=d=>{ va(null,t.puesto||ch.puesto); sale(ch,d.gesto); di(ch.nombre,d.texto,"declaracion"); };
     e.musica=t.musica||antes; D.filter(d=>!d.oculta).forEach(pone); (t.entre||[]).forEach(linea); e.musica=t.musicaExamen||t.musica||antes;
     const abre=d=>{ if(d.oculta){ const a=D.find(x=>x.presionar?.some(l=>l.revela===d.oculta)); if(a){ abre(a); a.presionar.forEach(linea); } } pone(d); }, f=D.find(d=>d.contra)||D.find(d=>d.termina);
-    if(f){ abre(f); f.contra?acierta(f.contraLineas):f.presionar.forEach(linea); }
+    if(f){ if(typeof f.termina==="string") abre(D.find(d=>d.oculta===f.termina)); abre(f); f.contra?acierta(f.contraLineas):f.presionar.forEach(linea); }
   };
   const indaga=d=>{                          // se examina y se conversa todo; al final, lo que cierra el paso
     const ch=P[d.quien], visto=new Set(), L=[...(d.examinar||[]),...(d.hablar||[])], cierra=x=>x.termina||d.todo?.every(id=>id===x.id||visto.has(id)), hace=x=>{ if(ch) sale(ch,d.gesto); (x.lineas||[]).forEach(linea); visto.add(x.id); };
@@ -241,7 +241,7 @@ function pintaPortada(){
 }
 function limpiaJuicio(){
   guardaVida(); sonTarjeta?.para(); sonTarjeta=null; borraActor(); enFondo(null);      // la escena queda vacía: que no asome al empezar otra partida
-  cierraInv(); senal=null; primerPlano({}); $("senal").classList.remove("ve"); $("etiqueta").classList.remove("ve"); $("cuadro").classList.remove("quieto");
+  cierraInv(); senal=null; primerPlano({}); $("escena").classList.remove("oscuro"); $("senal").classList.remove("ve"); $("etiqueta").classList.remove("ve"); $("cuadro").classList.remove("quieto");
   $("tarjeta").className=""; $("tarjeta").getAnimations().forEach(x=>x.cancel()); $("tarjeta").innerHTML=""; $("veredicto").className=""; $("veredicto").replaceChildren();
 }
 $("senal").addEventListener("click",e=>{ e.stopPropagation(); senal?.toca(e); });
