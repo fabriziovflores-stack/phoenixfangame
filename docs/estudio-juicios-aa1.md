@@ -1,6 +1,6 @@
 # Cómo están construidos los juicios del primer Ace Attorney
 
-Estudio propio, hecho sobre la extracción que aportó el dueño del proyecto (los cinco casos, texto en inglés). Alcance de la lectura: las declaraciones de todos los testimonios y el comienzo de lo que sigue a cada acierto; los desenlaces de los casos 2, 3 y 4, y parte del 5. Las ramas de presionar y las investigaciones se midieron, no se leyeron completas. Provisional, para prototipo. Es análisis: no contiene escenas para copiar, y sus soluciones no se reutilizan.
+Estudio propio, hecho sobre la extracción que aportó el dueño del proyecto (los cinco casos, texto en inglés). Alcance de la lectura: las declaraciones de todos los testimonios y el comienzo de lo que sigue a cada acierto; los desenlaces de los casos 2, 3 y 4, y parte del 5. Las ramas de presionar se midieron, no se leyeron completas. Las investigaciones se leyeron después y tienen su propio estudio: `estudio-investigaciones-aa1.md`. Provisional, para prototipo. Es análisis: no contiene escenas para copiar, y sus soluciones no se reutilizan.
 
 ## 1. Medidas
 

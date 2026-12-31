@@ -1,6 +1,6 @@
 # Caso 2 HD · Orientación para cerrar el juicio (con spoilers)
 
-Propuesta, no canon. Parte del borrador del dueño «¿Quién le pidió a Reaper que bajara de nuevo?» y del estudio de los cinco casos (`docs/estudio-juicios-aa1.md`). Nada de esto está en el juego. El guion lo escribe el dueño.
+Propuesta, no canon. Parte del borrador del dueño «¿Quién le pidió a Reaper que bajara de nuevo?» y de los estudios de los cinco casos (`docs/estudio-juicios-aa1.md` y `docs/estudio-investigaciones-aa1.md`). Nada de esto está en el juego. El guion lo escribe el dueño.
 
 ## Lo que se conserva
 
@@ -28,6 +28,43 @@ Hay que agregarla al juego: hoy el teléfono de la cabina espera texto tuyo, y e
 
 Se pueden sacar el contador, el modo de prueba, la segunda línea y el cuarto de servicio. El otro teléfono es **el que ya está dibujado en la cabina de pasajeros**, y funciona bien. El jugador prueba los dos.
 
+## Las investigaciones, revisadas
+
+Después de leer las 16 investigaciones del original (`docs/estudio-investigaciones-aa1.md`), esto es lo que hoy le falta al Caso 2: **todos contestan apenas se les pregunta, a Nora no se la conoce y nada cambia de lugar.** El humor y Remi ya funcionan.
+
+### Primera investigación (ajustes a lo que ya está hecho)
+
+| Escena | Ajuste | Para qué sirve después |
+|---|---|---|
+| Teléfono de la bodega | Cross lo levanta y el capitán contesta al tiro, pero no lo oye. **Alguien lo explica ahí mismo: «quedó malo con la tormenta»** | El jugador lo da por resuelto. En realidad es la bala |
+| Teléfono de la cabina | El mismo chiste, pero aquí el capitán sí lo oye. Nadie comenta la diferencia | Rompe Nora 2 |
+| Botiquín | Está al lado del teléfono. Es solo un objeto más, con una broma de Remi | Nora sabía por dónde pasaría Reaper |
+| Hertz | Quiere algo antes de hablar (sus audífonos, su grabadora, que lo dejen tranquilo). Y se queja de su compartimiento: la tapa se cayó y tuvieron que sujetarla entre tres | Es la coartada de Reaper, contada como queja |
+| Bertha | Para ella todo es competencia: no contesta gratis, hay que ganarle algo o dejarse cronometrar. Alardea de que a Stone le ganó al pulso porque ya no podía con el brazo derecho | Rompe Hertz 2, contado como fanfarronada |
+| Bluff | Presume de haber revisado hasta el último rincón | Deja fuera, sin querer, el teléfono |
+| **Nora** | **Aparece al final, en la bodega.** Amable, ordenada, la única que ayuda de verdad. Les entrega el plano del avión o la lista de pasajeros | El jugador le toma confianza y esos dos dibujos encuentran su lugar |
+
+**La pista por falta:** Nora cuenta que Abel se retiraba, y no dice quién iba a reemplazarlo. Cross tampoco lo pregunta. La respuesta la da Reaper más adelante.
+
+**El avance que cuesta** ya lo tienes: Cross y Remi se guardaron el diario sin avisar, y Raskolnikov lo usó en su contra. Está muy bien.
+
+**Fin del día:** el diario con hojas arrancadas y una pregunta: ¿quién las quiere más que nosotros?
+
+Textos que faltan en la cabina, y qué podría hacer cada uno: asientos (quién iba sentado dónde), baño (solo broma), teléfono (el que sí funciona), revista (algo de Ruxia que ahora no significa nada).
+
+### Segunda investigación
+
+Una sola pregunta al empezar: **si no era Stone, ¿quién mandó a Reaper abajo?**
+
+1. **Algo cambió en la bodega:** la caja doblada ya no está donde estaba. En el forro aparecen las hojas.
+2. **Ruxia en rebanadas.** Reaper cuenta lo que hizo, Hertz lo que oyó y no informó, Bertha lo que sospechó y se calló, y Bluff solo tiene un papel con un nombre. Ninguno sabe todo. El jugador lo arma.
+3. **El globito vacío:** Hertz iba a pedir el botiquín, pero alguien ya lo había ordenado.
+4. **El capitán:** hubo una sola llamada, justo después de pedir los cinturones. Habló Nora, después Stone. Cuando él volvió a la línea nadie le contestaba, hasta que colgaron. No sabe desde dónde lo llamaron.
+5. **El encuentro con Nora.** Cross ya sospecha y se lo hace notar. Ella ni se altera: lo felicita y le recuerda que mañana declara ella. Gana la conversación.
+6. **Fin del día:** a Remi se le ocurre llamar al capitán para despedirse. No los oye. «Raro, el de arriba funciona perfecto.» Bluff, ofendido, lo desarma: **adentro está la bala.**
+
+Así la bala aparece por un chiste repetido, y no porque alguien la haya buscado. El segundo juicio ya no pregunta quién fue. Pregunta cómo demostrar que ella estaba ahí.
+
 ## Día 1 · 23 de mayo
 
 | Testimonio | Lo que dice | Qué lo rompe | Cómo lo repara | Pregunta que queda |
@@ -43,16 +80,6 @@ Se pueden sacar el contador, el modo de prueba, la segunda línea y el cuarto de
 **Hertz 2 es el mejor momento del día.** Ese testimonio salva a Reaper: si Stone estaba vivo después de la primera bajada, Reaper no lo mató ahí. Cross descubre que es falso y tiene que elegir entre callarse o romper su propia defensa. Si calla, Raskolnikov muestra la autopsia y Cross pierde vida. Los dos caminos siguen igual. Aquí se gana el respeto de Raskolnikov.
 
 **Bertha cae por saber de más.** Hertz solo vio una mano sobre la cabeza de Reaper; no sabe qué hacía. Reaper se lo cuenta a Cross en el receso: se le caía la boina y alguien se la calzó. En la sala nadie lo ha dicho. Solo lo saben Reaper y quien llevaba el uniforme.
-
-## Segunda investigación
-
-Bastan cinco cosas:
-
-1. El globito vacío: ¿quién mandó a Reaper por el botiquín?
-2. Las hojas en el forro de la caja doblada.
-3. Bertha y Hertz cuentan Ruxia.
-4. El teléfono de la cabina funciona. El de la bodega, no. Bluff lo desarma: **adentro está la bala**. Él, que revisó «hasta el compartimiento de combustible», nunca levantó el teléfono.
-5. El capitán: hubo **una** llamada interna, justo después de pedir los cinturones. Habló Nora, después Stone. Cuando él volvió a la línea nadie le contestaba, hasta que colgaron. No sabe desde dónde lo llamaron.
 
 ## Día 2 · 24 de mayo: las tres mentiras de Nora
 
