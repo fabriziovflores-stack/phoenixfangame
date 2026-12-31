@@ -104,7 +104,7 @@ La misma escena de la versión 11, con el mismo contenido y la misma solución. 
 **Bertha:** ¡...!  
 **Juez:** Bueno, señor Hayes, yo no estaría tan seguro. A mí me ha pasado muchas veces.  
 **Cross:** ¿Con dos linternas?  
-**Juez:** Con la lámpara de la mesilla. Me pongo a leer un poco, y cuando me doy cuenta ya es de día.  
+**Juez:** Con la lámpara de la mesita de noche. Me pongo a leer un poco, y cuando me doy cuenta ya es de día.  
 **Juez:** Quizás la oficial solo quería leer, y se quedó dormida sin darse cuenta.  
 **Cross:** (No, su señoría, por favor. No la ayude ahora, que ya casi lo tenía.)  
 **Bertha:** ¿DORMIRME YO SIN DARME CUENTA? ¿ESTANDO DE GUARDIA? ¡ESO NO ME HA PASADO EN LA VIDA!  
