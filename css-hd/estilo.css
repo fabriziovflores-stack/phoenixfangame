@@ -89,7 +89,7 @@ body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(saf
 #burbuja{position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;width:77%;display:none;pointer-events:none}
 #destello{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 /* Portada (fondo y franjas: herramientas/portada_hd.py; teclado y pantalla completa: js-hd/portada.js) */
-#portada{position:absolute;inset:0;overflow:hidden;background:#0a0f20 url(../assets-hd/portada/fondo.webp?v=96) center/cover;color:var(--tinta);cursor:default}
+#portada{position:absolute;inset:0;overflow:hidden;background:#0a0f20 url(../assets-hd/portada/fondo.webp?v=97) center/cover;color:var(--tinta);cursor:default}
 #portada h1{position:absolute;left:21.9cqw;right:22.1cqw;top:3.7cqw;margin:0;filter:drop-shadow(0 .7cqw .6cqw rgba(8,12,24,.6))}
 #portada h1 svg{display:block;width:100%;overflow:visible;transform:rotate(-2.5deg);font:italic 900 205px "Noto Serif",Georgia,serif}
 #p-casos{position:absolute;left:17.4cqw;right:17.4cqw;top:21.2cqw;display:grid;grid-template-columns:1fr 1fr;gap:1.5cqw;align-items:start}
@@ -98,10 +98,10 @@ body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(saf
 #portada button{position:relative;margin:0;font:inherit;line-height:1;color:var(--tinta);border:.13cqw solid rgba(201,185,138,.7);cursor:pointer;white-space:nowrap}
 #portada .caso [data-caso]:not([data-punto]){height:6.2cqw;padding:0 1.6cqw;border-color:var(--borde)}
 #portada .caso [data-caso]:not([data-punto]):not([data-sigue]){flex:1;padding-top:.2cqw;text-align:left;font-size:3.3cqw;font-weight:900;font-style:italic;-webkit-text-stroke:.62cqw #0c2413;paint-order:stroke;background:center/cover}
-#portada .uno [data-caso]:not([data-sigue]):not([data-punto]){background-image:linear-gradient(90deg,rgba(9,13,28,.62),transparent 75%),url(../assets-hd/portada/caso1.webp?v=96)}
-#portada .dos [data-caso]:not([data-sigue]):not([data-punto]){background-image:linear-gradient(90deg,rgba(9,13,28,.35),transparent 75%),url(../assets-hd/portada/caso2.webp?v=96)}
+#portada .uno [data-caso]:not([data-sigue]):not([data-punto]){background-image:linear-gradient(90deg,rgba(9,13,28,.62),transparent 75%),url(../assets-hd/portada/caso1.webp?v=97)}
+#portada .dos [data-caso]:not([data-sigue]):not([data-punto]){background-image:linear-gradient(90deg,rgba(9,13,28,.35),transparent 75%),url(../assets-hd/portada/caso2.webp?v=97)}
 #portada .caso [data-sigue]{flex:0 0 11cqw;padding:0 .4cqw;font-size:1.75cqw;color:#2a1c06;background:linear-gradient(#f8dc86,#e2a93a 55%,#c98a22)}
-.casos.puntos{margin-top:.6cqw;display:grid;grid-template-columns:1fr 1fr;gap:.42cqw;max-height:21.4cqw;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--borde) transparent}
+.casos.puntos{margin-top:.6cqw;display:grid;grid-template-columns:1fr 1fr;gap:.42cqw;max-height:24.4cqw;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--borde) transparent}
 #portada [data-punto]{height:2.5cqw;padding:0 .2cqw 0 1.4cqw;text-align:left;font-size:1.27cqw;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(#2f6e36,#1d4c25)}
 #portada [data-punto]::before{content:"";position:absolute;left:.48cqw;top:50%;width:.5cqw;height:.5cqw;margin-top:-.25cqw;background:#f3c552;transform:rotate(45deg)}
 /* Pruebas: abajo, chico y discreto */
