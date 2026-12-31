@@ -15,9 +15,9 @@ Estudio pedido por el dueño el 31 de diciembre de 2026, antes de reescribir el 
 7. **El golpe se da por escalones.** ¿Reconoce esto? → respuesta segura del testigo → un hecho del objeto → por qué no calza → el grito → el juez entiende tarde → quiebre. El abogado habla varios cuadros seguidos.
 8. **Equivocarse tiene su propia escena.** Chistosa, distinta según el rival, y con una pista al final. → Nada de frase genérica repetida.
 9. **El juez es el jugador que se quedó atrás**, y además se deja intimidar o encantar por los testigos.
-10. **La obsesión del testigo hace reír y también lo delata.** → Bertha, el reglamento (nunca apagaría una linterna sin permiso); Hertz, contar segundos; Nora, los modales y el té.
+10. **La obsesión del testigo hace reír y también lo delata.** → Bertha, el reglamento (nunca apagaría una linterna sin permiso); Hertz, contar segundos; Nora, no mentir nunca (contesta algo cierto que esquiva la pregunta).
 11. **La acompañante juega con las cosas.** Primero el chiste, luego un detalle que después importa. → Remi dibuja las pruebas y al dibujarlas nota lo raro.
-12. **La emoción sale de lealtades que chocan**, no de discursos. → Reaper quiere hacerse culpable por proteger el nombre de la Muerte Blanca; Cross tiene que ganarle a su propio cliente.
+12. **La emoción sale de lealtades que chocan**, no de discursos. → Reaper prefiere que lo condenen antes que decir por qué no pudo ser él; Cross tiene que ganarle a su propio cliente.
 
 ## Cómo suena (medido)
 
@@ -35,3 +35,37 @@ El guion 11 habla en telegramas: por eso suena artificial aunque la idea de la e
 ## Cómo se escribiría cada prueba (ficha de trabajo)
 
 Quién la entrega y de qué está hablando · el chiste · el dato dicho al pasar · qué se cree al verla · qué se entiende la segunda vez · quién reacciona mal al verla · qué responde el rival · qué pasa si se presenta donde no va.
+
+## Ejemplo pequeño: las pilas gastadas (texto nuevo, por aprobar)
+
+**Entran, en la investigación**
+
+**Bertha:** ¡Estas tírelas usted, que el basurero está lejos y yo estoy de servicio!  
+**Cross:** Pero si parecen nuevas. Todavía traen la etiqueta del precio.  
+**Bertha:** ¡Eran nuevas! ¡En mi cinturón todo se estrena antes de despegar, y eso incluye los calcetines!  
+**Remi:** ¿Lleva calcetines en el cinturón?  
+**Bertha:** ¡De repuesto!  
+**Cross:** (Vine a buscar pruebas, y me voy con la basura de una testigo.)  
+
+**Vuelven, en el juicio (Bertha juró que durmió todo el vuelo)**
+
+**Cross:** Oficial, ¿reconoce estas pilas?  
+**Bertha:** ¡Claro que las reconozco, si son las que le ordené tirar!  
+**Cross:** Usted las estrenó antes de despegar, y cuando aterrizaron ya no encendían nada.  
+**Cross:** Así que sus dos linternas pasaron la noche encendidas, justo la noche en que usted dormía.  
+**Juez:** Bueno, yo también duermo con una lamparita, señor Hayes, y nadie me ha acusado de nada.  
+**Bertha:** ¡Pero usted no es soldado! ¡Dormirse con la luz encendida es malgastar material del Estado!  
+**Cross:** Entonces usted no haría algo así.  
+**Bertha:** ¡Jamás en la vida!  
+**Juez:** Pero, oficial... si la luz estaba encendida, y usted no se duerme con la luz encendida...  
+**Bertha:** ...  
+**Bertha:** ¡¿Q-quién dejó hablar al juez?!  
+**Raskolnikov:** Te lo agradezco, peón. Hace un minuto mi testigo no había visto nada, y ahora estuvo despierta toda la noche.  
+
+**Si se presenta el fósforo quemado (error)**
+
+**Cross:** ¡Este fósforo demuestra que usted no dormía!  
+**Bertha:** ¡En ese avión está prohibido encender fuego, y fumar, y silbar!  
+**Juez:** ¿Silbar también?  
+**Bertha:** ¡Sobre todo silbar!  
+**Cross:** (El fósforo no es de ella. Para saber qué hizo esa noche, me sirve más algo que sí sea suyo.)  
