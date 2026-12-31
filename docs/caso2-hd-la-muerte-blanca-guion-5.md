@@ -2444,7 +2444,7 @@ Nora no dice ninguna mentira en esta parte. Le preguntan dónde estaba y contest
 
 Nada de esto venía en tu guion. Está aquí como propuesta, también lo que ya traían las versiones anteriores.
 
-- **La historia:** Reaper es miope y no es la Muerte Blanca; la verdadera es Nora. Tú habías dicho que la silueta era Bertha engañada por Nora y que el cuerpo se movió: aquí la silueta es Nora y el cuerpo no se mueve.
+- **La historia:** Reaper es miope y no es la Muerte Blanca; la verdadera es Nora. **La silueta es Nora: decidido por el dueño.** Falta confirmar que el cuerpo no se mueve (antes habías dicho que sí).
 - **El arma:** un rifle que viajaba al museo con su última bala, en lugar de la pistola.
 - **La cronología del vuelo:** un apagón de cuatro minutos causado por el hervidor de Hertz, el fósforo y la pipa de Abel, el disparo tapado con la capa y los dos minutos en que Reaper le habla al cuerpo.
 - **El diario:** Abel escribió su despedida en el diario de Reaper. Nora arranca las páginas antes de despegar.
