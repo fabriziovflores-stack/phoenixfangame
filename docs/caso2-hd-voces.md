@@ -446,4 +446,16 @@ Odia a Magnum porque siente que lo abandonó. **El juego no lo dice nunca en est
 **CROSS:** No lo sé.  
 **REMI:** He dibujado su cara justo en ese momento.  
 **CROSS:** ¿Y qué cara tenía?  
-**REMI:** *(Mira el dibujo.)* ... La de alguien que se ha quedado en la estación.  
+**REMI:** *(Mira el dibujo.)* ... La de alguien que se ha quedado en la estación.
+
+## Cross (pauta del dueño, 31 de diciembre de 2026: «debe tener una personalidad parecida a Phoenix»)
+
+- **Dos voces.** En voz alta, amable y cortés. Entre paréntesis, corto y quejoso, reaccionando a lo que acaban de decirle (no resumiendo el caso).
+- **Se ríe de sí mismo.** La escena suele terminar con él regañado, engañado o cargando algo que no pidió.
+- **Improvisa.** Acorralado, habla con una seguridad que no tiene y se asusta después.
+- **Testarudo con su cliente.** Le cree aunque nada lo ayude; la duda la piensa, no la dice.
+- **Pierde todas las discusiones con Remi.**
+- **Sin chistes cuando alguien sufre.** Ahí habla poco y sencillo.
+- **Cuando tiene la prueba no tartamudea:** frases cortas y directas. El tartamudeo queda para los golpes.
+- **Lo suyo, que Phoenix no tiene:** limpia la oficina, usa una credencial que no debía, le deja notas a un maestro que no aparece.
+- **No hacer:** copiar frases de Phoenix, poner un comentario gracioso después de cada línea, ni explicar en un pensamiento lo que el jugador debe deducir.
