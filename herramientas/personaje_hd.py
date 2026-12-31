@@ -126,6 +126,7 @@ for i in (sorted(usados, key=lambda i: (-img[i].height, str(i))) if comparte els
     rect[i] = [x, y, w, h, b[0] + corre(i)[0], b[1] + corre(i)[1]] + ([madre(i)] if es_var(i) else []); x += w + 2; fila = max(fila, h)
 hoja = Image.new("RGBA", (W, y + fila))
 for i, im in img.items(): hoja.paste(im, tuple(rect[i][:2]))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from arreglos_hd import arregla; Q = {"cuadros": {str(k): v for k, v in rect.items()}, "gestos": gestos}; hoja = arregla(QUIEN, hoja, Q)      # arreglos puntuales (herramientas/arreglos/<hoja>.py)
 hoja.save(f"{OUT}/hoja.webp", method=4, **({"lossless": True} if res == 1 else {"quality": 92}))
 open(f"{OUT}/indice.js", "w").write("/* Generado por herramientas/personaje_hd.py */\nPERSONAJES_HD[" + json.dumps(QUIEN) + "]="
     + json.dumps({"lugar": lugar, "tribunal": trib, "res": res, **({"espera": espera} if espera else {}), "cuadros": rect, "gestos": gestos}, separators=(",", ":")) + ";\n")
