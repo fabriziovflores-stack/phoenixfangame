@@ -1284,15 +1284,12 @@ Desde el vuelo hasta el final del primer juicio. **Escrito entero de nuevo.** Se
 **Remi:** ¡Es que se está muy quieto!  
 **Raskolnikov:** Que suba el inspector Bluff.  
 *(Bluff, en el estrado. Se arregla el sombrero.)*  
-**Bluff:** Buenos días, señoría. Me llamo...  
-**Raskolnikov:** ¡UN MOMENTO!  
-**Raskolnikov:** Nadie te ha preguntado cómo te llamas.  
-**Bluff:** ¡Siempre se pregunta!  
-**Raskolnikov:** ¿Qué cambia un nombre? Encontraste un muerto y un arma. Habla de eso.  
-**Bluff:** ...  
-**Juez:** A mí sí me gustaría saber cómo se llama.  
-**Bluff:** ¡Gracias, señoría! Bluff. Frank Bluff. Con dos efes.  
-**Remi:** ¡Hoy trae el mismo sombrero! ¡Menos mal!  
+**Bluff:** Buenos días, señoría. Antes de empezar, quería decir que el sombrero es nuevo.  
+**Juez:** Le queda muy bien, señor...  
+**Bluff:** Bluff. Frank Bluff. Con dos efes.  
+**Raskolnikov:** Inspector, el muerto lleva dos días esperando a que hables de él.  
+**Bluff:** ... Sí. Perdón. Ya voy.  
+**Remi:** De nuevo no tiene nada. ¡Es el mismo que dibujé ayer!  
 
 ## Testimonio · Bluff · «La investigación»
 
