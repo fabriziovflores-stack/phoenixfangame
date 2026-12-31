@@ -1053,7 +1053,11 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 **Raskolnikov:** Para ver si han perdido el tiempo contigo.  
 **Raskolnikov:** Yo lo estoy perdiendo, la verdad.  
 **Raskolnikov:** Imagínate, muchas horas de viaje. ¿Para qué?  
-**Bluff:** Salió tal como lo planeabas, Raskolnikov.  
+🔹 **Bluff:** ¡¿Q-QUÉ?! ¡Pero si ese diario te lo entregué a ti!  
+🔹 **Bluff:** ¡Me dijiste que no tenía nada que ver con el caso!  
+🔹 **Raskolnikov:** Te dije que me lo dejaras a mí.  
+🔹 **Bluff:** Me acabas de hacer quedar como un novato. ¡Delante de una señorita!  
+🔹 **Remi:** ¿Yo?  
 **Juez:** Increíble, señor Avtomat.  
 **Juez:** Pero... manipuló una escena del crimen.  
 **Raskolnikov:** Usía, soy el fiscal del caso. Y tengo todo anotado.  
@@ -1062,13 +1066,14 @@ Desde el vuelo hasta el final del primer juicio, sobre el guion original del due
 **Raskolnikov:** Entonces, Usía. ¿Por qué el acusado escribiría «La despedida del comandante»?  
 **Juez:** ¡Tiene razón! ¡Estaba preparando el crimen, y escribiéndolo!  
 **Bluff:** Te lo dije, chico. Revisamos absolutamente todo.  
+🔹 **Bluff:** ... Solo que a mí nadie me avisa cuando lo devuelven.  
 **Cross:** (D-diablos.)  
 **Remi:** Cross...  
 **Cross:** ¿Qué?  
 **Remi:** ¿Estamos seguros de que nosotros somos la defensa?  
 **Cross:** E-estoy en aprietos.  
 **Remi:** Tranquilo, Hayes. Vamos recién en la investigación.  
-**Remi:** Estos dos están confabulados. Eres tú contra el mundo.  
+🔹 **Remi:** Ese fiscal engaña hasta a los suyos. Eres tú contra el mundo.  
 **Remi:** No te muevas, que estoy dibujando justo este panel.  
 **Cross:** ... (Así que este es Raskolnikov.)  
 **Cross:** (¿Por qué menciona tanto a la figura de un rey?)  
@@ -1830,7 +1835,7 @@ Nora no dice ninguna mentira en esta parte. Le preguntan dónde estaba y contest
 
 ## Dudas sobre el texto del dueño
 
-- **Bluff miente en el estrado.** Dice que no encontraron ningún otro objeto, y después celebra la trampa del diario. Falta decidir si él lo sabía.
+- **Bluff no lo sabía (decidido por el dueño).** Encontró el diario y se lo dio a Raskolnikov, que le quitó importancia. Por eso declara de buena fe que no había nada más relacionado. Cambiaron dos frases del dueño: «Salió tal como lo planeabas» y «Estos dos están confabulados».
 - **¿Se «baja» a la bodega o está al fondo del pasillo?** El texto dice las dos cosas. Aquí es la puerta metálica del fondo, en el mismo piso, como en el dibujo de la cabina.
 - **«¡Asesinándolo!»** Lo encontraron después del disparo, no durante. Se puede dejar como exageración de Raskolnikov.
 - **Raskolnikov y el título.** Pregunta «¿Por qué el acusado escribiría...?» cuando su propio informe dice que la letra no coincide.
