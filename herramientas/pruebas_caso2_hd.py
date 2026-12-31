@@ -1,17 +1,19 @@
-"""Pruebas del Caso 2 HD: la lámina del dueño (arte-original-hd/pruebas/lamina-caso2.webp, 6 dibujos, ya sin fondo) -> assets-hd/pruebas/a82-*.webp
-La caja de la bodega viene aparte (equipaje-caso2.webp).
-Uso: python3 herramientas/pruebas_caso2_hd.py"""
-import numpy as np
+"""Pruebas del Caso 2 HD: la lámina del dueño (arte-original-hd/pruebas/lamina-caso2.webp, 6 dibujos, ya sin fondo) -> assets-hd/pruebas/a82-*.webp, agrandados x4 redibujando las líneas.
+La caja de la bodega viene aparte y grande (equipaje-caso2.webp): esa no se agranda.
+Uso: python3 herramientas/pruebas_caso2_hd.py <x4.onnx> [carpeta]   (igual que pruebas_hd.py)
+La lámina ya trae la línea del borde con su medio tono: se respeta tal cual. (Antes se recortaba por la mitad y esa línea quedaba como serrucho.)"""
+import sys, cv2, numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-def dibujo(im,m,nombre):
-    m=nd.binary_fill_holes(m); nuc=nd.binary_erosion(m,iterations=2); i=nd.distance_transform_edt(~nuc,return_distances=False,return_indices=True)
-    v=np.where(nuc[...,None],im[...,:3],im[...,:3][i[0],i[1]]); a=nd.gaussian_filter(m.astype(float),.7)*255      # el borde toma el color de adentro: sin halo
-    o=Image.fromarray(np.dstack([v,a]).round().clip(0,255).astype(np.uint8)); o=o.crop(o.getchannel("A").point(lambda t:255*(t>8)).getbbox())
-    l=max(o.size)+24; q=Image.new("RGBA",(l,l)); q.paste(o,((l-o.width)//2,(l-o.height)//2)); q.resize((900,900),Image.LANCZOS).save(f"assets-hd/pruebas/a82-{nombre}.webp",quality=92,method=6); print(nombre,o.size)
-def abre(r): return np.asarray(Image.open("arte-original-hd/pruebas/"+r).convert("RGBA")).astype(float)
-im=abre("lamina-caso2.webp")
-e,n=nd.label(im[...,3]>128); t=np.bincount(e.ravel()); t[0]=0; g=[(e==i) for i in np.argsort(t)[-6:]]      # los seis dibujos; lo demás son motas
-g.sort(key=lambda m:(nd.center_of_mass(m)[0]>im.shape[0]/2,nd.center_of_mass(m)[1]))
-for m,nombre in zip(g,["autopsia","plano","diario","grabadora","boina","pasajeros"]): dibujo(im,m,nombre)
-im=abre("equipaje-caso2.webp"); dibujo(im,im[...,3]>128,"equipaje")
+from pruebas_hd import agrandador, cerca, encuadra
+def abre(r): return np.asarray(Image.open("arte-original-hd/pruebas/" + r).convert("RGBA")).astype(np.float32)
+def recorta(im, m):
+    y, x = np.where(m); c = np.s_[max(y.min() - 8, 0):y.max() + 9, max(x.min() - 8, 0):x.max() + 9]
+    a = np.where(nd.binary_dilation(m[c], iterations=4), ((im[c][..., 3] - 16) / 230).clip(0, 1), 0); return im[c][..., :3], a      # la transparencia de la lámina va de 0 a 250 y trae motas muy tenues alrededor
+x4 = agrandador(*sys.argv[1:3]); im = abre("lamina-caso2.webp")
+e, n = nd.label(im[..., 3] > 128); t = np.bincount(e.ravel()); t[0] = 0; g = [(e == i) for i in np.argsort(t)[-6:]]      # los seis dibujos; lo demás son motas
+g.sort(key=lambda m: (nd.center_of_mass(m)[0] > im.shape[0] / 2, nd.center_of_mass(m)[1]))
+for m, nombre in zip(g, ["autopsia", "plano", "diario", "grabadora", "boina", "pasajeros"]):
+    v, a = recorta(im, m); linea = np.median(v[(a > .25) & (a < .85)], 0); v = x4(np.where(a[..., None] > .3, v, linea), "a82-" + nombre)      # por fuera, liso, el color de su propia línea
+    a = cv2.resize(a.astype(np.float32), None, fx=4, fy=4, interpolation=cv2.INTER_CUBIC); encuadra(v, ((nd.gaussian_filter(a, 1.2) - .5) * 1.9 + .5).clip(0, 1), "a82-" + nombre)
+im = abre("equipaje-caso2.webp"); e, n = nd.label(im[..., 3] > 128); v, a = recorta(im, e == 1 + np.argmax(np.bincount(e.ravel())[1:])); encuadra(cerca(v, a > .5), a, "a82-equipaje")
