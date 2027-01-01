@@ -116,6 +116,7 @@ function suelta(ruta){ let nodo=null, muda=false; carga(ruta).then(b=>{ if(muda)
 function pide(p,fin){
   const abre=()=>{ alSeguir=abre; abreExpediente(); $("t-expediente").textContent="Presentar"; };
   pedido={presenta(id){ pedido=null; alSeguir=null;
+    const c=p.casos?.[id]; if(c){ c.vuelve?enFila(c.lineas,()=>paso(p,fin)):enFila(acierto("toma-ya",c.lineas),fin); return; }      // casos:{idPrueba:{lineas, vuelve:true}} = cada prueba con lo suyo; con "vuelve" no castiga y se pregunta de nuevo
     if([].concat(p.presentar).includes(id)) enFila(acierto("toma-ya",p.lineas),fin);
     else enFila(grita("toma-ya",p.error||ERROR,{enPose:true,espera:24*TICK}),()=>paso(p,fin)); }};
   abre();
@@ -161,7 +162,7 @@ function picado(v){ const col=["#f0c24e","#5fb765","#fffaf0","#e2614c","#5a8fe0"
 const claveDe=caso=>"actacero_hd_"+Object.keys(CASOS_HD).find(k=>CASOS_HD[k]===caso);
 const sello=x=>{ let h=7; for(const c of JSON.stringify(x)) h=(h*31+c.charCodeAt(0))|0; return h; }, firma=(caso,n)=>sello(caso.guion.slice(0,n));
 let partida=null, retomado=null;           // partida = lo guardado de la partida en curso; retomado = al continuar dentro de un contrainterrogatorio, en qué iba
-const llevo=()=>({vida:vida||5,tengo:[...tengo],conHistorial,musica:musNombre,motor:bulla?.nombre,dichos:[...dichos]});
+const llevo=()=>({marcas:[...marcas],vida:vida||5,tengo:[...tengo],conHistorial,musica:musNombre,motor:bulla?.nombre,dichos:[...dichos]});
 function escribePartida(){ try{ localStorage.setItem(claveDe(CASO),JSON.stringify(partida)); }catch(_){} }
 function guarda(){
   if(pc<1) partida=null;                    // partida nueva: todavía no tiene nada guardado
@@ -177,7 +178,7 @@ function leeGuardado(caso){ try{ const g=JSON.parse(localStorage.getItem(claveDe
 function borraGuardado(){ partida=null; try{ localStorage.removeItem(claveDe(CASO)); }catch(_){} }
 function retoma(g){
   const e={...g,...g.examen}; partida=g; retomado=g.examen||null;
-  pc=g.pc; vida=e.vida; tengo=e.tengo.filter(id=>CASO.pruebas?.[id]); conHistorial=e.conHistorial; dichos=[...e.dichos]; for(const v of g.vistos) vistos.add(v); for(const v of g.tarjetas||[]) tarjetasVistas.add(v);
+  pc=g.pc; vida=e.vida; marcas=new Set(e.marcas||[]); tengo=e.tengo.filter(id=>CASO.pruebas?.[id]); conHistorial=e.conHistorial; dichos=[...e.dichos]; for(const v of g.vistos) vistos.add(v); for(const v of g.tarjetas||[]) tarjetasVistas.add(v);
   enFondo(g.fondo||null); if(g.puesto) enPuesto(g.puesto); if(g.apagado) $("fondo").classList.add("apagado"); if(g.negro) negro(true);
   invHechos=[...(g.inv||[])]; if(e.motor) bullicio(e.motor); if(g.actor) poneQuieto(...g.actor); musica(e.musica||null);
 }
@@ -186,10 +187,14 @@ function llenaVida(){ if(partida){ delete partida.examen; partida.vida=5; escrib
    con cada línea lo mismo que paso() en motor.js: quedan las pruebas, la música, la libreta, el lugar y la persona a la vista igual que si se hubiera llegado jugando */
 function enSeco(n){
   const P=CASO.personajes, e={pc:n,vida:5,tengo:[...(CASO.expediente||[])],conHistorial:!CASO.sinHistorial,musica:null,fondo:null,puesto:null,actor:null,vistos:new Set(),dichos};
+  marcas=new Set(); invHechos=[]; tengo=e.tengo; e.marcas=marcas;      // "si" y "no" miran lo que se llevaría en ese punto
   const nadie=()=>{ e.actor=null; e.vistos.clear(); }, va=(f,p)=>{ if(p) e.puesto=p; else { e.fondo=f; e.puesto=null; } e.apagado=false; }, sale=(ch,gesto)=>{ e.vistos.add(ch.hoja); e.actor=[ch.hoja,gesto||ch.gesto||"normal"]; };
   const di=(nombre,t,clase)=>{ const {limpio,rojo}=leeMarcas(t); anota(nombre,limpio,rojo,clase||(t.startsWith("(")?"pensamiento":"")); };
-  const acierta=l=>{ const antes=e.musica; l.forEach((x,i)=>linea(i===0?{...x,musica:null}:i===1&&x.musica===undefined?{...x,musica:antes}:x)); };
+  const acierta=l=>{ const antes=e.musica; l.filter(cumple).forEach((x,i)=>linea(i===0?{...x,musica:null}:i===1&&x.musica===undefined?{...x,musica:antes}:x)); };
   const linea=p=>{
+    if(!cumple(p)||p.pausa) return; if(p.marca) marcas.add(p.marca); if(p.saca) tengo=e.tengo=e.tengo.filter(id=>id!==p.saca);
+    if(Object.keys(p).every(k=>/^(marca|saca|si|no)$/.test(k))) return;
+    if(p.casos){ const {presentar,casos,lineas,error,...q}=p; linea(q); acierta((Object.values(casos).find(c=>!c.vuelve)||{}).lineas||lineas); return; }
     if(p.presentar||p.senalar){ const {presentar,senalar,lineas,error,...q}=p; if(q.texto) linea(q); acierta(lineas); return; }
     if(p.tarjeta){ e.musica=null; return; }
     const tema=temaDe(p), ch=P[p.quien]; if(tema){ e.musica=tema; e.motor=undefined; } else if(p.musica!==undefined) e.musica=p.musica;
@@ -208,7 +213,7 @@ function enSeco(n){
     else if(p.texto&&!p.veredicto){
       const a=p.puesto||(e.puesto||p.lugar==="tribunal"?ch?.puesto:null); if(p.fondo!==undefined) va(p.fondo); else if(a) va(null,a);
       if(ch&&!(ch.oculto&&!e.puesto)) sale(ch,[...p.texto.matchAll(/\[m=([\w-]+)\]/g)].pop()?.[1]||p.gesto||(e.actor?.[0]===ch.hoja&&e.actor[1]));
-      for(let t=p.texto;t;){ const c=p.clase?null:parteFrase(t); di(ch?ch.nombre:p.nombre||"",c?c[0]:t,p.clase||(fichas.length&&!aparte&&!c?"pensamiento":"")); t=c?.[1]; }
+      for(let t=p.texto;t;){ const c=p.clase&&p.clase!=="acotacion"?null:parteFrase(t); di(ch?ch.nombre:p.nombre||"",c?c[0]:t,p.clase||(fichas.length&&!aparte&&!c?"pensamiento":"")); t=c?.[1]; }
     }
     if(aparte) for(const id of fichas.reverse()) di("",`Se ha añadido «${CASO.pruebas[id].nombre}» al expediente judicial.`,"pensamiento");
   };
@@ -216,13 +221,13 @@ function enSeco(n){
     const ch=P[t.quien], D=t.declaraciones, antes=e.musica, pone=d=>{ va(null,t.puesto||ch.puesto); sale(ch,d.gesto); di(ch.nombre,d.texto,"declaracion"); };
     e.musica=t.musica||antes; D.filter(d=>!d.oculta).forEach(pone); (t.entre||[]).forEach(linea); e.musica=t.musicaExamen||t.musica||antes;
     const destapa=id=>{ const a=D.find(x=>x.presionar?.some(l=>l.revela===id)); if(a){ abre(a); a.presionar.forEach(linea); } }, abre=d=>{ if(d.oculta) destapa(d.oculta); pone(d); }, f=D.find(d=>d.contra)||D.find(d=>d.termina);
-    if(f){ if(typeof f.termina==="string") destapa(f.termina); abre(f); f.contra?acierta(f.contraLineas):f.presionar.forEach(linea); }
+    if(f){ if(typeof f.termina==="string") destapa(f.termina); for(const a of f.antes||[]) destapa(a); abre(f); f.contra?acierta(f.contraLineas):f.presionar.forEach(linea); }
   };
   const indaga=d=>{                          // se examina y se conversa todo; al final, lo que cierra el paso
-    const ch=P[d.quien], visto=new Set(), L=[...(d.examinar||[]),...(d.hablar||[])], cierra=x=>x.termina||d.todo?.every(id=>id===x.id||visto.has(id)), hace=x=>{ if(ch) sale(ch,d.gesto); (x.lineas||[]).forEach(linea); visto.add(x.id); };
-    e.negro=false; if(e.fondo!==d.fondo||e.puesto) va(d.fondo); if(d.musica!==undefined) e.musica=d.musica;
-    for(let x;x=L.find(x=>!visto.has(x.id)&&(!x.req||visto.has(x.req))&&!cierra(x));) hace(x);
-    const f=L.find(x=>!visto.has(x.id)&&cierra(x))||Object.values(d.presentar||{}).find(x=>x.termina); f?hace(f):(ch&&sale(ch,d.gesto),(d.ir?.[0]?.lineas||[]).forEach(linea));
+    const ch=P[d.quien], visto=new Set(), S=d.lugares?Object.values(d.lugares):[d], L=S.flatMap(s=>[...(s.llega?[{id:">",lineas:s.llega,s}]:[]),...[...(s.examinar||[]),...(s.hablar||[])].map(x=>({...x,s})),...Object.values(s.presentar||{}).flat().filter(x=>x.enSeco).map((x,i)=>({...x,id:"p"+i,s}))]), req=x=>[].concat(x.req||[]).every(hay)&&cumple(x), cierra=x=>x.termina||d.todo?.every(id=>id===x.id||visto.has(id)), hace=x=>{ const q=P[(x.s||d).quien]; if(x.s?.fondo&&e.fondo!==x.s.fondo) va(x.s.fondo); if(q) sale(q,(x.s||d).gesto); (x.lineas||[]).forEach(linea); visto.add(x.id); invHechos.push(x.id); };
+    e.negro=false; if(d.fondo&&(e.fondo!==d.fondo||e.puesto)) va(d.fondo); if(d.musica!==undefined) e.musica=d.musica;
+    for(let x;x=L.find(x=>!visto.has(x.id)&&req(x)&&!cierra(x));) hace(x);
+    const f=L.find(x=>!visto.has(x.id)&&cierra(x))||Object.values(d.presentar||{}).find(x=>x.termina); f?hace(f):(ch&&sale(ch,d.gesto),(d.ir?.[0]?.lineas||[]).forEach(linea)); invHechos=[];
   };
   for(const p of CASO.guion.slice(0,n)) p.testimonio?declara(p):linea(p);
   return e;

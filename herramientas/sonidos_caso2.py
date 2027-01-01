@@ -104,7 +104,23 @@ def choque():     # dos cuerpos con uniforme que se topan: golpe sordo, tela y u
     return sala(suma(.6,(0,cuerpo,1),(.004,ruido(n,350,4000,.3)*cae(u,.028),.20),(.05,tela(.22),.06),(.21,paso(.7,1.1,.4),.20),(.27,tela(.26),.035)),.05,.22)[:int(1.05*SR)]
 
 #        volumen percibido, y ajustes
-TODOS={"avion":(avion,-21,dict(ini=.12)),"trueno":(trueno,-12.5,dict(ini=.0015,fin=.05)),"amartilla":(amartilla,-18.5,{}),"disparo":(disparo,-10.5,dict(ini=.0002,tope=.72,fin=.08)),"pasos":(pasos,-18.5,{}),"pasosprisa":(pasosprisa,-17.5,{}),
+# --- Caso 2 v14 (también provisorios) ---
+def junta(largo,*g): return sala(suma(largo,*g),.07,.3,(3,14))
+def clic(): return junta(.35,(.01,pega(.6,900,9000,(820,1650,2900,4700),(.012,.01,.008,.006),None,.6,.2),1))
+def cronometro(): x=pega(.4,1500,12000,(2100,3400,5200,7300),(.02,.018,.012,.008),None,.6,.15); return junta(.4,(.01,x,.55),(.085,x,1))
+def clac(): return junta(.4,(.01,pega(1.5,300,5000,(210,430,900,1700),(.03,.022,.014,.008),None,.5,.3),1))
+def pasador(): x=pega(1,600,9000,(520,1100,2300,3900),(.02,.018,.012,.008),None,.5,.3); return junta(.75,(.01,x,.7),(.17,x,.75),(.36,pega(2,250,6000,(260,700,1500),(.04,.02,.012),None,.5,.3),1))      # dos saltos y el tope
+def tazas():
+    y=lambda f:pega(.5,1500,11000,(f,f*2.32,f*3.9,f*5.1),(.11,.07,.04,.03),(1,.6,.4,.3),.3); return junta(1.3,*[(s,y(f),v) for s,f,v in((.02,1450,1),(.12,1820,.7),(.2,1300,.9),(.36,2050,.6),(.55,1610,.5),(.8,1900,.25))])
+def fosforo():
+    n=int(1.5*SR); t=np.arange(n)/SR; r=ruido(n,1800,9000,.2); return junta(1.6,(.01,r*((t<.17)*np.minimum(1,t/.03)*.5+cae(t-.17,.16)*1.3+cae(t-.17,.6)*.18),1))
+def lapiz():
+    n=int(1.5*SR); t=np.arange(n)/SR; x=ruido(n,1500,7000,.3); e=sum(np.exp(-((t-s)/a)**2) for s,a in((.08,.05),(.2,.04),(.33,.06),(.52,.04),(.63,.05),(.8,.07),(1.02,.04),(1.15,.05),(1.3,.05))); return junta(1.6,(0,x*e*(.7+.3*np.sin(2*np.pi*70*t)),1))
+def apagon():     # un chasquido y todo lo eléctrico que se cae
+    t=T(1.3); f=170*np.exp(-t/.5)+28; z=np.sin(2*np.pi*np.cumsum(f)/SR); return junta(1.6,(.01,pega(1,300,8000,(190,460,1200),(.05,.03,.012),None,.6,.3),1),(.03,(z+.4*np.sign(z))*cae(t,.38)*.5,1))
+def timbre():     # teléfono antiguo: dos toques
+    t=T(.75); k=(np.sin(2*np.pi*11*t)>0)*1.; x=(np.sin(2*np.pi*1320*t)+.7*np.sin(2*np.pi*1660*t)+.3*np.sin(2*np.pi*3300*t))*(.35+.65*k)*np.minimum(1,t/.01)*np.minimum(1,(.75-t)/.12); return junta(1.9,(.02,x,1),(1.0,x,1))
+TODOS={"clic":(clic,-20,{}),"cronometro":(cronometro,-17.5,{}),"clac":(clac,-18,{}),"pasador":(pasador,-18.5,{}),"tazas":(tazas,-17,{}),"fosforo":(fosforo,-20,{}),"lapiz":(lapiz,-23,{}),"apagon":(apagon,-15.5,{}),"timbre":(timbre,-20,{}),"avion":(avion,-21,dict(ini=.12)),"trueno":(trueno,-12.5,dict(ini=.0015,fin=.05)),"amartilla":(amartilla,-18.5,{}),"disparo":(disparo,-10.5,dict(ini=.0002,tope=.72,fin=.08)),"pasos":(pasos,-18.5,{}),"pasosprisa":(pasosprisa,-17.5,{}),
  "pasoslejos":(pasoslejos,-19,{}),"botas":(botas,-16.5,{}),"puerta":(puerta,-15,{}),"objetos":(objetos,-18.5,{}),"paginas":(paginas,-20,{}),"turbulencia":(turbulencia,-12.5,{}),"choque":(choque,-14.5,{})}
 if __name__=="__main__":
     for i,(n,(f,v,k)) in enumerate(TODOS.items()):

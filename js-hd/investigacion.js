@@ -28,6 +28,8 @@ function toma(m,fin){
       todo:["id","id"] }}      = el paso termina solo al haber visto todos esos, en cualquier orden
    Todo se puede repetir; lo ya visto lleva ✔. "req" = ese lugar (o ese tema de Hablar) no aparece hasta haber visto ese id. El paso termina al irse,
    o al terminar un tema o un objeto que lleve termina:true (sus líneas pueden faltar: el guion sigue en el paso que viene).
+   "req" puede ser una lista, y mira también las marcas y las pruebas que se tienen; si/no funcionan igual que en una línea. otra:[líneas] = lo que se dice al repetirlo.
+   En presentar, una lista [{si, no, lineas}, …] = la misma prueba responde distinto según el momento.
    Un botón sin nada adentro se ve apagado.
 
    Varios lugares entre los que se va y se vuelve (cada uno recuerda lo ya visto; la partida guarda dónde se quedó):
@@ -44,13 +46,13 @@ const LUPA=`<svg viewBox="0 0 64 64"><path class="b" d="M41 41 57 57"/><circle c
 function investiga(d,fin){
   if(d.lugares){ recorre(d,fin); return; }
   investiga.x=investiga.y=null;      // en cada lugar la lupa parte del centro
-  const ch=CASO.personajes[d.quien], ve=id=>invHechos.includes(id), hecho=id=>{ if(id&&!ve(id)) invHechos.push(id); };
-  const sitios=()=>(d.ir||[]).filter(x=>!x.req||ve(x.req)), charlas=()=>(d.hablar||[]).filter(x=>!x.req||ve(x.req));
+  const ch=CASO.personajes[d.quien], ve=id=>invHechos.includes(id), puede=x=>[].concat(x.req||[]).every(hay)&&cumple(x), respuesta=x=>Array.isArray(x)&&x[0]?.lineas?x.find(cumple):x, hecho=id=>{ if(id&&!ve(id)) invHechos.push(id); };
+  const sitios=()=>(d.ir||[]).filter(puede), charlas=()=>(d.hablar||[]).filter(puede);
   if(fondo!==d.fondo||puesto) enFondo(d.fondo); if(d.musica!==undefined) musica(d.musica);
   $("negro").style.opacity=0; $("objeto").classList.remove("ve");
   const persona=si=>{ if(!ch) return; if(si){ if(actor.quien!==ch.hoja) lienzo.animate([{opacity:0},{opacity:1}],{duration:200}); vistos.add(ch.hoja); poneQuieto(ch.hoja,d.gesto||ch.gesto||"normal"); } else borraActor(); };
   const guardaYa=()=>{ pc--; guarda(); pc++; };
-  const conversa=(x,vuelve)=>{ cierraInv(); menu("ok"); if(ch&&!actor.quien) persona(true); enFila(x.lineas||[],()=>{ hecho(x.id); if(x.termina||d.todo?.every(ve)){ invHechos=[]; fin(); return; } guardaYa(); cuadroVe(false); vuelve(); }); };
+  const conversa=(x,vuelve)=>{ cierraInv(); menu("ok"); if(ch&&!actor.quien) persona(true); enFila(ve(x.id)&&x.otra||x.lineas||[],()=>{ hecho(x.id); if(x.termina||d.todo?.every(ve)){ invHechos=[]; fin(); return; } guardaYa(); cuadroVe(false); vuelve(); }); };
   const abre=(clase,lista,atras,sel=0)=>{          // lista = [{texto, apagado, visto, elige}]
     cuadroVe(false); const caja=$("investiga"); caja.className="ve "+clase;
     const f=$("i-lista"); f.replaceChildren(...lista.map((o,i)=>{ const b=document.createElement("button"); b.tabIndex=-1; b.textContent=o.texto; b.disabled=!!o.apagado; b.classList.toggle("visto",!!o.visto);
@@ -61,16 +63,16 @@ function investiga(d,fin){
     f.animate([{transform:clase==="menu"?"translateY(100%)":"translateX(-3%)",opacity:clase==="menu"?1:0},{transform:"none",opacity:1}],{duration:10*TICK});
   };
   const inicio=(sel=0)=>{ persona(true);
-    const cuatro=[{texto:"Examinar",apagado:!d.examinar?.length,elige:mira},{texto:"Ir a",apagado:!sitios().length,elige:ir},{texto:"Hablar",apagado:!charlas().length,elige:()=>temas()},
+    const cuatro=[{texto:"Examinar",apagado:!d.examinar?.some(puede),elige:mira},{texto:"Ir a",apagado:!sitios().length,elige:ir},{texto:"Hablar",apagado:!charlas().length,elige:()=>temas()},
       {texto:"Presentar",apagado:!d.presentar||!tengo.length,elige:muestra}];
     if(cuatro.every(o=>o.apagado)){ console.warn("Investigación sin nada que hacer: sigue el guion"); invHechos=[]; fin(); return; }      // para no quedar atascado
     abre("menu",cuatro,null,sel); };
   const temas=x0=>{ persona(true); const T=charlas(); abre("temas",T.map(x=>({texto:x.tema,visto:ve(x.id),elige:()=>conversa(x,()=>temas(x))})),()=>inicio(2),Math.max(0,T.indexOf(x0))); };
   const ir=()=>abre("temas",sitios().map(x=>({texto:x.lugar,elige:()=>{ const f=x.va||fin; if(!x.va) invHechos=[]; x.lineas?enFila(x.lineas,f):f(); }})),()=>inicio(1));
-  const muestra=()=>{ pedido={presenta(id){ pedido=null; const x=d.presentar[id], sigue=x?.termina; enFila(x?.lineas||x||d.nada||[],()=>{ if(sigue){ invHechos=[]; fin(); return; } cuadroVe(false); inicio(3); }); }}; preparaCuadro("",""); cuadroVe(true); abreExpediente(); inv=null; exp.alCerrar=()=>{ pedido=null; cuadroVe(false); inicio(3); }; };
+  const muestra=()=>{ pedido={presenta(id){ pedido=null; const x=respuesta(d.presentar[id]), sigue=x?.termina; enFila(x?.lineas||x||d.nada||[],()=>{ if(sigue){ invHechos=[]; fin(); return; } cuadroVe(false); inicio(3); }); }}; preparaCuadro("",""); cuadroVe(true); abreExpediente(); inv=null; exp.alCerrar=()=>{ pedido=null; cuadroVe(false); inicio(3); }; };
   const mira=()=>{                              // la persona se aparta y se recorre el lugar con la lupa
     borraActor(); cuadroVe(false); $("investiga").className="ve mira"; $("i-lista").replaceChildren(); $("i-atajos").hidden=false; $("lupa").innerHTML=LUPA;
-    const en=()=>d.examinar.find(o=>(o.areas||[o.area]).some(([x,y,w,h])=>inv.x>=x&&inv.x<=x+w&&inv.y>=y&&inv.y<=y+h));
+    const en=()=>d.examinar.find(o=>puede(o)&&(o.areas||[o.area]).some(([x,y,w,h])=>inv.x>=x&&inv.x<=x+w&&inv.y>=y&&inv.y<=y+h));
     inv={x:investiga.x??50,y:investiga.y??50,mira:true,
       pon(x,y){ inv.x=investiga.x=Math.min(97.1,Math.max(2.9,x)); inv.y=investiga.y=Math.min(94.8,Math.max(5.2,y)); const l=$("lupa"), o=en(); inv.hay=!!o; $("i-examina").classList.toggle("no",!o);      // el vidrio nunca sale de la pantalla
         if(o&&!l.classList.contains("hay")) menu("elige");
