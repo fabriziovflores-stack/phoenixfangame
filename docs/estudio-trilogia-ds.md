@@ -224,4 +224,4 @@ Diferencias que hay que mantener: Ron de verdad es el ladrón y está orgulloso;
 
 Qué sí aprender: la leyenda se estudia como un oficio (Ron la sacó de películas), y la verdad se escapa cuando explica ese oficio con orgullo.
 
-**Propuesta propia:** Reaper aprendió quién es leyendo las cartas de los niños. Ellos le cuentan sus hazañas; él las repite. Por eso contesta todas: son su única fuente. Une la risa, el cariño y la pista.
+**Decidido por el dueño:** Reaper queda como en «Página doce». (La idea de que aprendió sus hazañas en las cartas de los niños no la quiso.)
