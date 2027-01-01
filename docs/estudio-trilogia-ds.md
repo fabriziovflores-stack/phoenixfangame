@@ -241,6 +241,4 @@ Qué sí aprender: la leyenda se estudia como un oficio (Ron la sacó de pelícu
 
 **Cuidado con Raskolnikov:** se parece a Edgeworth (fiscal joven, famoso, herido). Diferencia: Edgeworth no quiere que lo ayuden; Raskolnikov **todavía espera a alguien y le da rabia seguir esperando**.
 
-**Ejercicio:** la primera versión, «El lápiz blanco», la rechazó el dueño («Raskolnikov no es así»: salió triste y amable). **Eligió «filósofo que pone a prueba»:** habla de la culpa, la espera y la verdad, obliga a Cross a responder y el odio se nota en los ejemplos que elige. Segunda versión: «La silla» (mismo archivo). No hace favores ni da consuelo. La pista (en Paso Invierno el disparo no dio luz) va escondida en uno de sus ejemplos, y se le escapa que el ejemplo es él. Falta la opinión del dueño.
-
-**Para el juego:** examina con `habla` (serio) y `soberbia` (brazos cruzados, sonríe: solo al empezar); los silencios con `pensativo`, que no mueve la boca. Está en la mesa de Magnum (`ayudante`). No tiene dibujo de espaldas: su última respuesta se oye sin verlo.
+**Ejercicio:** las dos primeras escenas de Raskolnikov las rechazó el dueño: una era triste y amable; la otra, un profesor que hablaba largo. La tercera (`caso2-hd-muestra-raskolnikov.md`) parte de las líneas que el dueño ya le había escrito. Falta su opinión.
