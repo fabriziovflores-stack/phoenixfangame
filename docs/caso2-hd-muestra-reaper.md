@@ -1,50 +1,50 @@
-# Muestra · «La mano»
+# Muestra 2 · «Página doce»
 
-Una sola escena, para decir sí o no. No está en el juego ni en el guion.
+Una sola escena, para decir sí o no. No está en el juego ni en el guion. Reaper se hace el héroe.
 
 ## 22 de mayo · Centro de detención
 
 ### Hablar: El avión
 
-**Cross:** Entonces volvió la luz, y el comandante lo llamó. ¿Qué le dijo?  
-**Reaper:** Nada, señor. Me hizo así con la mano.  
-*(Levanta el brazo, muy serio.)*  
-**Remi:** ¡Quieto! ¡No lo baje, que lo estoy dibujando!  
-**Reaper:** Sí, señorita.  
-**Cross:** ¿Estaba muy lejos de usted?  
-**Reaper:** Al fondo del pasillo, señor, al lado de la bodega.  
-**Remi:** ¿Y qué cara tenía?  
-**Reaper:** Eso no se lo puedo decir, señorita.  
-**Remi:** ¿Es un secreto militar?  
-**Reaper:** Es que a un comandante no se le mira la cara. Se mira al frente y se contesta que sí.  
-**Remi:** Bueno, pues la cara me la invento. ¿Qué llevaba puesto?  
-**Reaper:** El uniforme. Y la gorra, así que me levanté corriendo.  
-**Cross:** ¿Por la gorra?  
-**Reaper:** Con la gorra puesta es una orden, señor. Sin ella, todavía da tiempo de terminarse la sopa.  
-**Cross:** (Voy a esconderle los sombreros al señor Magnum.)  
-**Reaper:** Señorita... ¿Ya puedo bajar el brazo?  
-**Remi:** ¡Ay, perdón! ¡Sí, sí!  
-**Cross:** ¿Y no le extrañó que no le dijera ni una palabra?  
-**Reaper:** Un poco. Siempre me dice «muchacho». Me lo dice hasta para pedirme la sal.  
-**Remi:** A lo mejor no quería despertar a los demás.  
-**Reaper:** Eso fue lo primero que pensé yo también.  
-**Cross:** ¿Y lo segundo?  
-**Reaper:** Que seguía enojado conmigo.  
-**Cross:** ¿Por qué iba a estar enojado?  
-**Reaper:** No lo sé. Esa tarde me dijo: «Mañana se acaba todo para usted, muchacho».  
-**Reaper:** No me atreví a preguntarle qué había hecho mal.  
-**Reaper:** Así que fui por el pasillo pensando en cómo pedirle perdón. Y cuando ya lo tenía, no había nadie en la puerta.  
-*(Silencio.)*  
-**Cross:** ¿Esto se lo contó a la policía?  
-**Reaper:** Sí, señor. Me lo preguntaron con mucha educación.  
-**Cross:** (Lo iban a echar, y esa misma noche lo llamaron a la bodega sin decirle una palabra.)  
-**Cross:** (Por fin tengo un motivo para el crimen. Lástima que sea el de mi cliente.)  
-**Remi:** ¡Terminado! Mire. ¿Se parece?  
-*(Reaper acerca la cara al vidrio. Se queda así un buen rato.)*  
-**Reaper:** Dibuja muy bien, señorita. Sale hasta la puerta.  
-**Remi:** ¿Y el comandante?  
+**Remi:** ¿Y cómo supo que era el comandante, si estaba tan lejos?  
+**Reaper:** La Muerte Blanca reconoce a cualquiera a novecientos metros, señorita.  
+**Cross:** El pasillo de ese avión mide quince.  
+**Reaper:** Entonces lo reconocí de sobra.  
+**Remi:** ¡Novecientos metros! ¡Como en Paso Invierno!  
+**Reaper:** Exacto. Aquella noche había... nieve.  
+**Remi:** ¡Y luna llena!  
+**Reaper:** Y luna llena, sí. Yo estaba tumbado, con el ojo derecho pegado a la mira...  
+**Remi:** El izquierdo.  
+**Reaper:** ¿Perdón?  
+**Remi:** Usted apunta con el izquierdo. Lo dice mi álbum, en la página doce.  
 **Reaper:** ...  
-**Reaper:** ¿Me lo podría regalar, cuando ya no les haga falta?  
-**Remi:** ¡Claro! Pero si es un garabato. Ni siquiera le hice la cara.  
-**Reaper:** No importa. Es la última vez que me llamó.  
-**[Entra al expediente: Dibujo de Remi]** *El comandante, según Reaper: al fondo del pasillo, con la gorra puesta y la mano en alto.*  
+**Reaper:** El izquierdo, claro. El derecho estaba descansando.  
+**Cross:** (Mi asistente conoce la vida de mi cliente mejor que mi cliente.)  
+**Cross:** Volvamos al avión. Se fue la luz y se oyó un trueno. ¿Dónde estaba usted?  
+**Reaper:** Debajo del asi... En mi asiento. Vigilando.  
+**Cross:** ¿Debajo del asiento?  
+**Reaper:** Desde abajo se vigila mucho mejor. La Muerte Blanca no conoce el miedo.  
+**Remi:** *(Anotando.)* «No... conoce... el miedo».  
+**Cross:** Y cuando volvió la luz, el comandante lo llamó. ¿Qué le dijo?  
+**Reaper:** Nada. Me hizo así con la mano. Ni siquiera me dijo «muchacho».  
+**Cross:** ¿Se lo decía mucho?  
+**Reaper:** Siempre. Hasta cuando me pedía la sal.  
+*(Se queda callado. Después se acuerda de que lo están mirando, y saca pecho.)*  
+**Reaper:** Quiero decir que a la Muerte Blanca le basta con un gesto.  
+**Cross:** Señor Reaper, la policía cree que ese disparo, a oscuras, solo lo pudo hacer la Muerte Blanca.  
+**Reaper:** Y tienen toda la razón. No hay nadie más en el mundo que pueda.  
+**Cross:** ¡Pero es que la Muerte Blanca es usted!  
+**Reaper:** ...  
+**Cross:** ¿Se da cuenta de lo que me acaba de decir?  
+**Reaper:** Me di cuenta a la mitad.  
+**Remi:** Pero usted no lo hizo. ¿Verdad que no?  
+**Reaper:** No, señorita.  
+**Cross:** (Es lo primero que dice hoy sin sacar pecho.)  
+**Cross:** Entonces necesito una razón para que le crean. Aunque sea una pequeña.  
+**Reaper:** Hay una, y es bastante grande. Pero no la puedo decir delante de la señorita.  
+**Cross:** Remi puede esperar afuera.  
+**Reaper:** Delante de usted tampoco.  
+*(Un guardia golpea la puerta. Se acaba la visita.)*  
+**Reaper:** Señorita Remi... Ese álbum. ¿Me lo podría prestar esta noche?  
+**Remi:** ¿Para qué? ¡Si es su propia vida!  
+**Reaper:** Por si mañana me preguntan.  

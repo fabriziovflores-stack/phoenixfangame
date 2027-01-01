@@ -206,4 +206,4 @@ Plan de estudio: siete preguntas por caso (qué cree el jugador y quién se lo h
 7. **Un chiste en tres tiempos puede contar una historia.** La comida que ella rechaza, que otros se comen, y que al final acepta.
 8. **Lo que no copiaría:** los personajes hechos solo de un tópico, el relleno repetido, y que nadie note al falso abogado.
 
-**Ejercicio:** `caso2-hd-muestra-reaper.md` («La mano»). Reaper cuenta bien lo que vio; el error es de quien supone que era Abel. **Al dueño no le convenció Reaper** (solo es triste y educado, no quiere nada).
+**Ejercicio:** «La mano», primera versión de `caso2-hd-muestra-reaper.md` (está en el historial de git). Reaper cuenta bien lo que vio; el error es de quien supone que era Abel. **Al dueño no le convenció Reaper** (solo es triste y educado, no quiere nada). Eligió al que se hace el héroe; la segunda versión es «Página doce».
