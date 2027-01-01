@@ -207,3 +207,21 @@ Plan de estudio: siete preguntas por caso (qué cree el jugador y quién se lo h
 8. **Lo que no copiaría:** los personajes hechos solo de un tópico, el relleno repetido, y que nadie note al falso abogado.
 
 **Ejercicio:** «La mano», primera versión de `caso2-hd-muestra-reaper.md` (está en el historial de git). Reaper cuenta bien lo que vio; el error es de quien supone que era Abel. **Al dueño no le convenció Reaper** (solo es triste y educado, no quiere nada). Eligió al que se hace el héroe; la segunda versión es «Página doce».
+
+## El atlas del dueño (1 de enero de 2027)
+
+El dueño aportó los 14 casos ordenados, con quién habla, las ramas al presionar y al elegir, las pausas y a quién se ve en cada cuadro (el texto no se sube al repo). Son los mismos textos que ya tenía: el truco final de 3-3 también viene cortado. Sus notas por personaje son interpretación, no datos del juego. Lo que más sirve:
+
+1. **Cada voz se define por lo que protege.** No por una muletilla, sino por lo que esa persona teme que se sepa. Antes de escribir a alguien: ¿qué quiere que no le pregunten?
+2. **La cara trabaja en casi todos los cuadros.** En los casos del tercer juego, entre el 74 y el 86 % de los cuadros trae una orden de dibujo, y entre el 56 y el 69 % una pausa dentro del texto (lectura de los códigos, no comprobada jugando). Una escena escrita sin gestos ni pausas está a medio hacer.
+3. **La mejor palabra es la que cambia una frase ya dicha.** «Jamás he perdido un caso.» «¿Cuántos ha llevado?» «Ninguno.»
+
+### Ron (3-2): el parecido que hay que cuidar
+
+Leídas sus escenas en detención y su confesión. Es un acusado que pelea contra su propio abogado para que lo crean una leyenda. **Reaper se hace el héroe, así que se le acerca mucho.** Qué no hacer: que confiese feliz, que el fiscal lo anime, que se corrija a cada frase («sí, digo, no»), que tiemble y pida perdón.
+
+Diferencias que hay que mantener: Ron de verdad es el ladrón y está orgulloso; Reaper **no** es la Muerte Blanca y se lo prometió a un muerto.
+
+Qué sí aprender: la leyenda se estudia como un oficio (Ron la sacó de películas), y la verdad se escapa cuando explica ese oficio con orgullo.
+
+**Propuesta propia:** Reaper aprendió quién es leyendo las cartas de los niños. Ellos le cuentan sus hazañas; él las repite. Por eso contesta todas: son su única fuente. Une la risa, el cariño y la pista.
