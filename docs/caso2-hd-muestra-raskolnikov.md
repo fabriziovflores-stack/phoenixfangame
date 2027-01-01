@@ -33,15 +33,15 @@ Esta escena SÍ es del guion. Solo cambian las líneas de Raskolnikov. Las marca
 **¿?? (Raskolnikov):** ...  
 **¿?? (Raskolnikov):** ¿Qué hay en un nombre?  
 **Cross:** (¿Dije algo malo?)  
-🔸 **Juez:** ¡El suyo, por ejemplo! ¡Me hace falta para el acta!  
+**Juez:** 🔸 ¡El suyo, por ejemplo! ¡Me hace falta para el acta!  
 **Raskolnikov:** Recibido. Fiscal Avtomat Raskolnikov. El gusto es suyo.  
 **Juez:** ¡Oh! ¡El prodigio! ¡Creíamos que ya no ejercía!  
 **Raskolnikov:** Pregunte en Ruxia, usía. Ejercí ahí desde que me retiré de La Capital.  
-🔸 **Juez:** Y dígame, ¿por qué se retiró?  
+**Juez:** 🔸 Y dígame, ¿por qué se retiró?  
 **Raskolnikov:** ¿Está lista la defensa, usía?  
-🔸 **Juez:** ¿Eh? Sí, sí. Ya lo pregunté.  
+**Juez:** 🔸 ¿Eh? Sí, sí. Ya lo pregunté.  
 **Raskolnikov:** Yo no. Peón. ¿Estás listo?  
-🔸 **Cross:** S-sí.  
+**Cross:** 🔸 S-sí.  
 **Raskolnikov:** Ya veremos.  
 **Juez:** Señor Raskolnikov, su alegato inicial, por favor.  
 **Raskolnikov:** Silencio.  
@@ -65,15 +65,15 @@ Esta escena SÍ es del guion. Solo cambian las líneas de Raskolnikov. Las marca
 **Cross:** ¡Si disparó a oscuras, ya estaba en la bodega! ¿Para qué iba a entrar otra vez con luz?  
 **Juez:** ¡Es verdad! ¿Para qué?  
 **Raskolnikov:** Ja. Muy bien, peón. ¿Y qué se le queda a uno en un sitio del que sale a oscuras?  
-🔸 **Cross:** Pues... no sé. ¿Algo que no vio que se le...?  
-🔸 **Cross:** ¡...!  
+**Cross:** 🔸 Pues... no sé. ¿Algo que no vio que se le...?  
+**Cross:** 🔸 ¡...!  
 **Raskolnikov:** El arma. Con sus huellas. Por eso volvió.  
 **Raskolnikov:** Gracias por completar mi alegato, subordinado.  
 **Cross:** (Le he servido la explicación en bandeja. Y me ha dado las gracias.)  
 **Raskolnikov:** Ja... esa pose. ¿También te enseñó eso?  
 **Cross:** ¿Quién?  
 **Raskolnikov:** Te doy un consejo. No le sigas tanto.  
-🔸 **Cross:** ¡Pues no me lo enseñó nadie! ¡Protesté porque le creo a mi cliente!  
+**Cross:** 🔸 ¡Pues no me lo enseñó nadie! ¡Protesté porque le creo a mi cliente!  
 *(Raskolnikov abre la boca para contestar. No contesta.)*  
 **Raskolnikov:** ...  
 **Raskolnikov:** Continúo, usía.  
@@ -82,7 +82,7 @@ Esta escena SÍ es del guion. Solo cambian las líneas de Raskolnikov. Las marca
 **Raskolnikov:** De noche. Un disparo. Uno. Nadie vio de dónde venía. Por la mañana había terminado la guerra.  
 **Juez:** ¡La Muerte Blanca! ¡Lo leí en los periódicos!  
 **Raskolnikov:** Yo no lo leí, usía. Estaba en la zanja.  
-🔸 **Juez:** ¡¿Entonces el acusado le salvó la vida?! ¿No prefiere que se encargue otro fiscal?  
+**Juez:** 🔸 ¡¿Entonces el acusado le salvó la vida?! ¿No prefiere que se encargue otro fiscal?  
 **Raskolnikov:** Negativo. Que me haya salvado no es una prueba.  
 **Reaper:** ...  
 **Remi:** *(En voz baja.)* Cross... es el del recorte. No me cabe en una página.  
