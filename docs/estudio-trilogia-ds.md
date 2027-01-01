@@ -241,6 +241,6 @@ Qué sí aprender: la leyenda se estudia como un oficio (Ron la sacó de pelícu
 
 **Cuidado con Raskolnikov:** se parece a Edgeworth (fiscal joven, famoso, herido). Diferencia: Edgeworth no quiere que lo ayuden; Raskolnikov **todavía espera a alguien y le da rabia seguir esperando**.
 
-**Ejercicio:** «El lápiz blanco» (`caso2-hd-muestra-raskolnikov.md`). Usa la 1 (la almohada y el papel bajo la silla), y la pista sale de una queja de Remi: en Paso Invierno el disparo no dio luz. Él lo sabe seguro porque estaba esperando. Falta la opinión del dueño.
+**Ejercicio:** la primera versión, «El lápiz blanco», la rechazó el dueño («Raskolnikov no es así»: salió triste y amable). **Eligió «filósofo que pone a prueba»:** habla de la culpa, la espera y la verdad, obliga a Cross a responder y el odio se nota en los ejemplos que elige. Segunda versión: «La silla» (mismo archivo). No hace favores ni da consuelo. La pista (en Paso Invierno el disparo no dio luz) va escondida en uno de sus ejemplos, y se le escapa que el ejemplo es él. Falta la opinión del dueño.
 
-**Para el juego:** Raskolnikov casi todo con `habla` (serio); los silencios con `pensativo` (pluma en los labios, no mueve la boca); nunca `reposo` ni `ironia`, que sonríen. Cross en la defensa, Raskolnikov en la mesa de Magnum (`ayudante`), Remi en el estrado. El guardia no se ve. No hacen falta dibujos nuevos; que mire la silla o apoye la mano en ella no tiene dibujo: se cuenta con el corte de cámara.
+**Para el juego:** examina con `habla` (serio) y `soberbia` (brazos cruzados, sonríe: solo al empezar); los silencios con `pensativo`, que no mueve la boca. Está en la mesa de Magnum (`ayudante`). No tiene dibujo de espaldas: su última respuesta se oye sin verlo.
