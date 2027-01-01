@@ -225,3 +225,22 @@ Diferencias que hay que mantener: Ron de verdad es el ladrón y está orgulloso;
 Qué sí aprender: la leyenda se estudia como un oficio (Ron la sacó de películas), y la verdad se escapa cuando explica ese oficio con orgullo.
 
 **Decidido por el dueño:** Reaper queda como en «Página doce». (La idea de que aprendió sus hazañas en las cartas de los niños no la quiso.)
+
+## Quinta pasada: el caso de Edgeworth (1-4), leído entero
+
+1. **La gratitud sale torcida.** Edgeworth paga la fianza de Maya y manda a decir que «tenga cuidado». El lector se entera por otro. Un orgulloso no dice lo que siente: lo hace, y se molesta si lo descubren.
+2. **Niega la ayuda con cuatro excusas, y la verdadera no es ninguna.** No cede porque le insistan, sino porque el otro vuelve con trabajo hecho.
+3. **Lo que el fiscal prohíbe es la llave.** Von Karma tapa la foto ampliada, y por eso hay que pedirla.
+4. **El fiscal ya había pensado tu idea.** «Fue un suicidio» cae de inmediato, porque él traía la distancia del disparo.
+5. **La explicación humillante del primer día es la prueba del último.** Las marcas de las balas entran como burla a Maya, que no las conocía.
+6. **La que se cree inútil tiene la única prueba que queda.** El drama y la lógica llegan en el mismo objeto.
+7. **Dar vuelta la pregunta.** No «¿por qué se llevó la bala?», sino «¿y si no pudo evitarlo?».
+8. **La victoria abre lo peor.** Edgeworth protesta contra su propia absolución.
+9. **El recuerdo sagrado se rompe con un chiste.** El héroe del juicio escolar era el ladrón, y el otro lo sospechaba. No lo ensucia: lo vuelve humano.
+10. **Lo que no copiaría:** un fiscal que manda al juez en todo, la voz que le sopla la respuesta al abogado, y la casualidad de la bala que cruza la puerta.
+
+**Cuidado con Raskolnikov:** se parece a Edgeworth (fiscal joven, famoso, herido). Diferencia: Edgeworth no quiere que lo ayuden; Raskolnikov **todavía espera a alguien y le da rabia seguir esperando**.
+
+**Ejercicio:** «El lápiz blanco» (`caso2-hd-muestra-raskolnikov.md`). Usa la 1 (la almohada y el papel bajo la silla), y la pista sale de una queja de Remi: en Paso Invierno el disparo no dio luz. Él lo sabe seguro porque estaba esperando. Falta la opinión del dueño.
+
+**Para el juego:** Raskolnikov casi todo con `habla` (serio); los silencios con `pensativo` (pluma en los labios, no mueve la boca); nunca `reposo` ni `ironia`, que sonríen. Cross en la defensa, Raskolnikov en la mesa de Magnum (`ayudante`), Remi en el estrado. El guardia no se ve. No hacen falta dibujos nuevos; que mire la silla o apoye la mano en ella no tiene dibujo: se cuenta con el corte de cámara.
