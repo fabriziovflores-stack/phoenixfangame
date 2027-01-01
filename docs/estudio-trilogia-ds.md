@@ -242,3 +242,25 @@ Qué sí aprender: la leyenda se estudia como un oficio (Ron la sacó de pelícu
 **Cuidado con Raskolnikov:** se parece a Edgeworth (fiscal joven, famoso, herido). Diferencia: Edgeworth no quiere que lo ayuden; Raskolnikov **todavía espera a alguien y le da rabia seguir esperando**.
 
 **Ejercicio:** las dos primeras escenas de Raskolnikov las rechazó el dueño: una era triste y amable; la otra, un profesor que hablaba largo. La tercera (`caso2-hd-muestra-raskolnikov.md`) parte de las líneas que el dueño ya le había escrito. Falta su opinión.
+
+
+## Sexta pasada: los 14 casos, leídos enteros (1 de enero de 2027)
+
+Ya no queda ninguno leído a pedazos (en el texto que tengo, dos finales del tercer juego vienen con cortes). Lo que se repite en los mejores:
+
+1. **Una sola idea falsa sostiene todo el caso**, y casi siempre la dice alguien honrado. No es una mentira: es algo bien visto y mal entendido (3-5: dos testigos buenos se contradicen y ninguno miente).
+2. **La pregunta buena no es «¿miente?», sino «¿por qué se equivocó?».** La causa del error es el hecho nuevo (3-5: el testigo estaba acostado, y por eso dibujó al revés).
+3. **Cada respuesta abre otra pregunta.** El rival no niega: dice «de acuerdo, ¿y entonces...?» y obliga a poner el eslabón siguiente.
+4. **Ganar empeora las cosas.** La contradicción acertada hunde más al cliente, y el héroe la sostiene igual porque es verdad (2-4, 3-5).
+5. **La frase del rival se vuelve la llave.** Lo que dijo para ganar queda anotado y después sirve a la defensa.
+6. **El objeto más tonto decide.** Una mancha de salsa sirve tres veces: quién, cuándo y quién miente (3-5). Entró como travesura de una niña.
+7. **Lo que NO pasó es prueba.** Lo que no se borró, lo que no se gritó, a quién no se llamó.
+8. **No saber también delata.** Quien ignora algo que todos sabían ayer no es quien dice ser (3-5).
+9. **Se le hace fijar la frase y después se rompe.** «¿Está segura? Agréguelo al testimonio.»
+10. **El orden vale más que la hora.** Qué está encima de qué, qué se abrió antes: se entiende sin reloj (1-5, 3-5).
+11. **El rasgo del culpable es a la vez su encanto, su método y su caída.** Y cae por un supuesto que nunca revisó (2-4, 3-5).
+12. **El secreto chico y vergonzoso de un inocente tapa el crimen.** Nadie lo dice porque parece que no importa.
+13. **La culpable lleva la prueba a la sala ella misma**, orgullosa de ella, porque cree que la protege (1-5).
+14. **La derrota final ataca la imagen que el culpable tiene de sí**, no solo su libertad.
+
+Dónde se usó: `caso2-hd-misterio.md` (la fiesta = 12; el saludo = 1 y 2; los guantes = 5; el papel picado = 6, 10 y 13; la boina = 7 y 11; «murió antes» = 4).
