@@ -27,22 +27,17 @@ Esta escena SÍ es del guion. Solo cambian las líneas de Raskolnikov. Las marca
 **¿?? (Raskolnikov):** Le devuelvo la pregunta, usía. ¿Quiénes somos nosotros para juzgar?  
 **¿?? (Raskolnikov):** Solo somos piezas de un ajedrez. Y hoy me toca un peón.  
 **Cross:** (¿Me ha llamado peón?)  
-**¿?? (Raskolnikov):** Vine a enfrentarme al rey arruinado, y me encuentro con su subordinado. Ja.  
 **Cross:** ¡Tengo nombre! ¡Me llamo Cross Hayes!  
-*(La sonrisa se le va. Silencio.)*  
-**¿?? (Raskolnikov):** ...  
-**¿?? (Raskolnikov):** ¿Qué hay en un nombre?  
-**Cross:** (¿Dije algo malo?)  
+**¿?? (Raskolnikov):** ¿Qué hay en un nombre? El tablero no los usa.  
 **Juez:** 🔸 ¡El suyo, por ejemplo! ¡Me hace falta para el acta!  
 **Raskolnikov:** Recibido. Fiscal Avtomat Raskolnikov. El gusto es suyo.  
 **Juez:** ¡Oh! ¡El prodigio! ¡Creíamos que ya no ejercía!  
 **Raskolnikov:** Pregunte en Ruxia, usía. Ejercí ahí desde que me retiré de La Capital.  
-**Juez:** 🔸 Y dígame, ¿por qué se retiró?  
-**Raskolnikov:** ¿Está lista la defensa, usía?  
-**Juez:** 🔸 ¿Eh? Sí, sí. Ya lo pregunté.  
-**Raskolnikov:** Yo no. Peón. ¿Estás listo?  
-**Cross:** 🔸 S-sí.  
-**Raskolnikov:** Ya veremos.  
+**Juez:** 🔸 Habrá venido a enfrentarse al señor Magnum, me imagino.  
+**Raskolnikov:** ¿A quién?  
+**Juez:** 🔸 ¡A Clint Magnum! ¡La leyenda de los tribunales!  
+**Raskolnikov:** No me suena, usía. ¿Empezamos?  
+**Cross:** 🔸 (¿Vivió en La Capital y no le suena el señor Magnum?)  
 **Juez:** Señor Raskolnikov, su alegato inicial, por favor.  
 **Raskolnikov:** Silencio.  
 *(Nadie estaba hablando. Aun así, la sala se calla más.)*  
@@ -64,20 +59,18 @@ Esta escena SÍ es del guion. Solo cambian las líneas de Raskolnikov. Las marca
 **Cross:** ¡PROTESTO!  
 **Cross:** ¡Si disparó a oscuras, ya estaba en la bodega! ¿Para qué iba a entrar otra vez con luz?  
 **Juez:** ¡Es verdad! ¿Para qué?  
-**Raskolnikov:** Ja. Muy bien, peón. ¿Y qué se le queda a uno en un sitio del que sale a oscuras?  
-**Cross:** 🔸 Pues... no sé. ¿Algo que no vio que se le...?  
+**Raskolnikov:** Ja. ¿Eso es todo, peón?  
+**Raskolnikov:** Dices que entró dos veces. Estoy de acuerdo. ¿Por qué vuelve un asesino?  
+**Cross:** 🔸 Pues... ¿porque se le quedó algo?  
 **Cross:** 🔸 ¡...!  
-**Raskolnikov:** El arma. Con sus huellas. Por eso volvió.  
-**Raskolnikov:** Gracias por completar mi alegato, subordinado.  
+**Raskolnikov:** El arma. Con sus huellas.  
+**Raskolnikov:** Gracias. Me ahorras trabajo.  
 **Cross:** (Le he servido la explicación en bandeja. Y me ha dado las gracias.)  
-**Raskolnikov:** Ja... esa pose. ¿También te enseñó eso?  
-**Cross:** ¿Quién?  
-**Raskolnikov:** Te doy un consejo. No le sigas tanto.  
-**Cross:** 🔸 ¡Pues no me lo enseñó nadie! ¡Protesté porque le creo a mi cliente!  
-*(Raskolnikov abre la boca para contestar. No contesta.)*  
-**Raskolnikov:** ...  
-**Raskolnikov:** Continúo, usía.  
-**Cross:** (Qué raro. Esta vez no se burló.)  
+**Juez:** 🔸 Señor Raskolnikov, ¿está seguro de que el acusado es culpable?  
+**Raskolnikov:** ¿Y usted, de que es inocente?  
+**Juez:** 🔸 ¡Y-yo no estoy seguro de nada! ¡Soy el juez!  
+**Cross:** 🔸 ¡Pues yo sí! ¡El señor Reaper no tiene la culpa de nada!  
+**Raskolnikov:** Todos somos culpables de algo, peón. Aquí solo se decide de qué.  
 **Raskolnikov:** Por si alguien duda de que se pueda acertar a oscuras. Paso Invierno, hace seis años.  
 **Raskolnikov:** De noche. Un disparo. Uno. Nadie vio de dónde venía. Por la mañana había terminado la guerra.  
 **Juez:** ¡La Muerte Blanca! ¡Lo leí en los periódicos!  
@@ -93,6 +86,6 @@ Esta escena SÍ es del guion. Solo cambian las líneas de Raskolnikov. Las marca
 **Bluff:** Buenos días, señoría. Antes de empezar, quería decir que el sombrero es nuevo.  
 **Juez:** Le queda muy bien, señor...  
 **Bluff:** Bluff. Frank Bluff. Con dos efes.  
-**Raskolnikov:** Aquí no existen nombres, inspector. Solo profesiones, testimonios y veredictos. Testifique.  
+**Raskolnikov:** Aquí no existen nombres. Solo profesiones, testimonios y veredictos. Testifique.  
 **Bluff:** ... Sí. Perdón. Ya voy.  
 **Remi:** De nuevo no tiene nada. ¡Es el mismo que dibujé ayer!  
