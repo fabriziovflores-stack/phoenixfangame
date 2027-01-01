@@ -1,5 +1,6 @@
 /* Caso 2: guion del dueño (inicio, 30 de diciembre de 2026): vuelo A82, oficina de Magnum, aeropuerto, centro de detención, vuelta al aeropuerto, cabina y bodega del avión. No cambiar sus frases sin preguntarle: solo se corrige ortografía.
    Imágenes del vuelo: arte-original-hd/cine-caso2/ (la 04, Reaper y Hertz, y la 09, los audífonos, todavía no salen en su guion).
+   "La señal de Stone" (Reaper saluda a un Stone sin cara) se sacó el 1 de enero de 2027, por decisión del dueño: nadie se disfraza. La imagen queda guardada sin usar.
    Los sonidos del vuelo son provisorios, hechos con herramientas/sonidos_caso2.py.
    En la investigación, a Cross no se le ve (oculto) y la otra persona sigue a la vista.
    El policía de la puerta habla sin verse: el dibujo del policía novato es el de Reaper, el acusado (así sale en las imágenes del vuelo). */
@@ -61,13 +62,6 @@ CASOS_HD.caso2={
     {nombre:"Reaper", sfx:"shock", texto:"¡¿Han arrancado las páginas?!"},
     {toma:{sfx:"turbulencia", temblor:[1,1700], ms:1900}},
     {toma:{img:"negro", sale:800, sfx:[["pasosprisa",300]], ms:1900}},
-    {toma:{img:V+"la_senal_de_stone.webp", sfx:"choque", temblor:[1,350], ms:1100}},
-    {nombre:"Reaper", texto:"¡Ah! Disculpe..."},
-    {nombre:"Reaper", texto:"..."},
-    {nombre:"Reaper", texto:"¡C-comandante Stone!"},
-    {toma:{ms:1600}},
-    {nombre:"Reaper", texto:"Entendido, comandante."},
-    {toma:{sfx:"pasoslejos", ms:3000}},
     {toma:{img:V+"nora_vesper.webp", sfx:"botas", ms:4600}},
     {toma:{img:"negro", sale:2600, ms:1800}},
     {nombre:"", sfx:"grito", destello:false, tiembla:false, velocidad:"rapido", texto:"¡AAAAAAAAAAAAAH!"},
