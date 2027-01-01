@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="panel" x2=".3" y2="1"><stop stop-color="#eff0e8"/><stop offset="1" stop-color="#a7b6be"/></linearGradient>
+    <linearGradient id="oro" x2="1" y2=".4"><stop stop-color="#b4753d"/><stop offset=".36" stop-color="#fff1b0"/><stop offset=".79" stop-color="#d69b52"/><stop offset="1" stop-color="#ffdc89"/></linearGradient>
+    <linearGradient id="acero" x2=".5" y2="1"><stop stop-color="#edf4f6"/><stop offset=".33" stop-color="#9aabb9"/><stop offset=".37" stop-color="#e4eff4"/><stop offset=".72" stop-color="#fafcfc"/><stop offset=".74" stop-color="#9aabb9"/><stop offset="1" stop-color="#667285"/></linearGradient>
+    <g id="tornillo" stroke="#394150" stroke-width="5"><circle r="15" fill="#b6c3cb"/><path d="M-8 6 8-6"/></g>
+    <path id="fibra" d="M585 422Q562 385 548 415C532 458 590 469 600 503S563 583 598 619Q626 652 613 688"/>
+  </defs>
+  <rect width="800" height="800" fill="url(#panel)"/>
+  <path d="M40 0V800M756 0V800" stroke="#f9f9ef" stroke-width="10"/>
+  <path d="M32 0V800M748 0V800" stroke="#82929e" stroke-width="7"/>
+  <g stroke="#292636" stroke-linejoin="round" stroke-linecap="round" stroke-width="8">
+    <rect x="103" y="76" width="600" height="150" rx="15" fill="#455563" opacity=".36" stroke="none"/>
+    <rect x="96" y="56" width="600" height="150" rx="15" fill="url(#oro)"/>
+    <rect x="110" y="70" width="572" height="122" rx="5" fill="none" stroke="#794525" stroke-width="3"/>
+    <circle cx="141" cy="131" r="9" fill="#704a38" stroke="none"/><circle cx="651" cy="131" r="9" fill="#704a38" stroke="none"/>
+    <text x="396" y="165" font-family="Georgia,serif" font-weight="bold" text-anchor="middle" font-size="99" fill="#312434" stroke="none">A. Stone</text>
+    <path fill="#3e536a" opacity=".26" stroke="none" d="M245 317H390L450 380V539Q460 609 570 472L694 393C702 744 324 829 245 627Z"/>
+    <rect x="157" y="259" width="232" height="388" rx="88" fill="#576879"/>
+    <rect x="146" y="249" width="230" height="384" rx="84" fill="url(#acero)"/>
+    <use href="#tornillo" x="259" y="304"/><use href="#tornillo" x="259" y="582"/>
+    <path fill="#5c6b81" d="M217 368L304 357 365 499Q407 554 475 561L593 380 649 411Q620 681 453 672Q298 665 217 426Z"/>
+    <path fill="url(#acero)" d="M217 367H297Q352 371 363 434C396 585 517 538 532 395L627 393C610 643 420 700 315 590Q264 543 241 432Z"/>
+    <path fill="none" d="M269 391Q291 548 401 598M467 599Q531 581 560 533" stroke="white" stroke-width="12"/>
+    <path fill="none" d="M583 404C620 432 645 427 667 407" stroke="#10204d" stroke-width="19"/>
+    <ellipse cx="585" cy="356" rx="78" ry="69" fill="url(#acero)" transform="rotate(-19 585 356)"/>
+    <path d="M531 348Q542 313 580 311" fill="none" stroke="white" stroke-width="14"/>
+    <g fill="none">
+      <use href="#fibra" stroke="#0b143c" stroke-width="34"/>
+      <use href="#fibra" stroke="#253e77" stroke-width="23"/>
+      <use href="#fibra" stroke="#0e1f4c" stroke-dasharray="7 12" stroke-width="25"/>
+      <path d="M546 403L534 386M554 417L525 411M545 435L527 438M570 469L549 475M589 480L606 469M590 554L571 548M588 589L604 580M607 641L633 630M615 673Q591 697 597 722M609 684Q629 707 623 736M616 682Q641 691 652 711M670 406L687 391M664 410L691 413" stroke="#14295d" stroke-width="6"/>
+    </g>
+  </g>
+</svg>

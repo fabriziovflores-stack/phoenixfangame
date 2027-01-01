@@ -48,6 +48,10 @@ def dirigir(d):
             imagen = {'nota':'nota-reaper.svg', 'diario':'a82-diario.webp',
                       'plano':'a82-plano.webp'}.get(objeto, 'v14-'+objeto+'.svg')
             plano['muestra'] = Raw('P+'+json.dumps(imagen))
+    if 'objetoFinal' in plano:
+        if not objeto or len(plano.get('reacciones', [])) < 2:
+            raise ValueError('El cambio de objeto necesita dos reacciones: ' + texto)
+        plano['muestraFinal'] = Raw('P+'+json.dumps('v14-'+plano.pop('objetoFinal')+'.svg'))
     if 'esperaMuda' in plano:
         toma = {'ms':plano.pop('esperaMuda')}
         if 'sfx' in plano:

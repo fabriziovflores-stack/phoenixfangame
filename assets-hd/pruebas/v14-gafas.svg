@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="fieltro" x1="0" y1="0" x2=".9" y2=".2"><stop stop-color="#513932"/><stop offset=".4" stop-color="#bb9374"/><stop offset=".8" stop-color="#a47d64"/><stop offset="1" stop-color="#765341"/></linearGradient>
+    <linearGradient id="vidrio" x2=".25" y2="1"><stop stop-color="#e5ffff"/><stop offset=".4" stop-color="#85c5dc"/><stop offset=".45" stop-color="#c5e4e9"/><stop offset="1" stop-color="#5182a2"/></linearGradient>
+    <g id="lente">
+      <path d="M0 0 Q90 -13 200 1L197 67Q195 120 145 123L66 122Q17 120 9 75Z" fill="url(#vidrio)" stroke="#191822" stroke-width="19"/>
+      <path d="M31 20L60 16 24 71 21 49ZM90 16H110L47 108 32 100Z" fill="#fff" stroke="none" opacity=".83"/>
+      <path d="M5 -3Q101 -13 193 -3" stroke="#6e6770" stroke-width="5" fill="none"/>
+    </g>
+  </defs>
+  <rect width="800" height="800" fill="#f6e8cb"/>
+  <path d="M0 720L800 275V800H0" fill="#ecd5ad"/>
+  <g stroke="#251922" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="401" cy="658" rx="340" ry="50" fill="#886954" opacity=".28" stroke="none"/>
+    <path d="M38 558C140 427 610 425 758 542L731 600Q396 737 64 605Z" fill="#452e2c"/>
+    <path d="M149 487L183 259Q193 209 283 148Q331 125 398 157Q480 109 521 136L611 223Q642 244 655 472Z" fill="url(#fieltro)"/>
+    <path d="M241 241Q288 155 353 197L389 216Q427 175 495 174L561 208Q387 186 372 287Z" fill="#53382e" stroke="none"/>
+    <path d="M156 400Q360 331 645 390L656 489 147 515Z" fill="#372324"/>
+    <path d="M523 459L495 284L610 323L642 479Z" fill="#faf7ee"/>
+    <path d="M561 344L596 389 579 423 545 379Z" fill="#ac1930" stroke="none"/>
+    <text x="512" y="333" font-family="serif" font-weight="bold" fill="#ac1930" stroke="none" font-size="31">A</text>
+    <path d="M31 542Q131 433 396 426Q651 411 765 533L747 583C566 512 217 532 56 595Z" fill="url(#fieltro)"/>
+    <path d="M61 540Q168 456 412 454Q648 445 735 535" stroke="#f0c99c" stroke-width="7" fill="none"/>
+    <!-- Montura apoyada en el pliegue de la copa -->
+    <g transform="rotate(-5 400 208)">
+      <path d="M128 159L295 122 472 162M677 151L559 108 371 155" fill="none" stroke="#282231" stroke-width="17"/>
+      <path d="M343 197Q401 162 456 197M111 159H166M639 159H691" fill="none" stroke="#181723" stroke-width="24"/>
+      <use href="#lente" x="147" y="152"/>
+      <use href="#lente" x="449" y="152"/>
+      <path d="M147 108L113 51M116 124L48 96M177 95L174 38" stroke="#bb6725" stroke-width="12"/>
+    </g>
+  </g>
+</svg>

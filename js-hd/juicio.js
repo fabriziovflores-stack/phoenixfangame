@@ -146,6 +146,12 @@ function reacciones(p,fin){
   const siguiente=()=>{
     if(i>=p.reacciones.length){ ocupado=false; fin(); return; }
     const [q,g,ms,sonido]=p.reacciones[i++], c=CASO.personajes[q];
+    // Cambiar el dibujo al entrar en la última pose. La precarga del SVG
+    // no puede adelantar este corte aunque se haya abierto hace minutos.
+    if(i===p.reacciones.length){
+      if(p.muestraFinal) $("objeto").src=conV(p.muestraFinal);
+      if(p.mostrarAlFinal) $("objeto").classList.add("ve");
+    }
     const son=sonido||((!ms||i===1)?p.sfx:null);
     const golpe=son||(!ms||i===1)&&(p.destello||p.tiembla!==undefined)
       ?()=>{ if(son) sfx(son); efectoDe(son,p); }:null;

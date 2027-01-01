@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="inox" x2="0" y2="1"><stop stop-color="#faffff"/><stop offset=".19" stop-color="#cad6e1"/><stop offset=".49" stop-color="#8293a6"/><stop offset=".51" stop-color="#a9b9c5"/><stop offset="1" stop-color="#536073"/></linearGradient>
+    <linearGradient id="puerta" x2=".86" y2="1"><stop stop-color="#fff8df"/><stop offset="1" stop-color="#c2b6a1"/></linearGradient>
+    <g id="t" stroke="#2d3142" stroke-width="6"><circle r="14" fill="#e8e8de"/><path d="M-7 -7 7 7"/></g>
+  </defs>
+  <rect width="800" height="800" fill="#79909e"/>
+  <g stroke="#232331" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+    <!-- Interior del cuarto, al otro lado del canto de la puerta -->
+    <path fill="#cee1df" d="M553 0H800V631H553Z"/>
+    <g transform="translate(588 78) scale(.87)">
+      <rect x="0" y="4" width="196" height="272" rx="25" fill="#264834"/>
+      <rect x="7" y="0" width="180" height="261" rx="20" fill="#649562"/>
+      <path fill="none" d="M52 231C39 362 142 364 145 263"/>
+      <rect x="75" y="45" width="91" height="44" fill="#1b392e"/>
+      <path d="M94 118H151M94 151H151M94 184H151M94 217H151" stroke="#d7e4bc" stroke-dasharray="6 20" stroke-width="17"/>
+      <path fill="#386241" d="M20 24H49Q68 24 68 48V78L42 93V177L69 190V235Q68 251 48 251H18Q-5 251 -6 222V55Q-6 26 20 24Z"/>
+      <path fill="none" stroke="#9cbf7f" stroke-width="6" d="M10 72V46Q10 38 21 38H45M9 185V222"/>
+    </g>
+    <path fill="#687a8b" d="M584 493V666L735 495H708L607 603V492Z"/>
+    <path d="M537 390H744L824 472V503H536" fill="#8d9da7"/><path d="M537 390H744L824 472H536" fill="#f2f1e2"/>
+    <path fill="#847f7a" d="M0 0H533L558 14V791L533 800H0"/>
+    <path fill="url(#puerta)" d="M-8 -8H520V808H-8"/>
+    <path d="M486 0V800" stroke="#ab9982" stroke-width="6"/>
+    <!-- Carril y pestillo, con dos rebajes en V en la misma varilla -->
+    <rect x="46" y="259" width="414" height="413" rx="35" fill="#696352" opacity=".32" stroke="none"/>
+    <rect x="27" y="235" width="424" height="410" rx="32" fill="url(#inox)"/>
+    <rect x="39" y="247" width="400" height="384" rx="23" fill="none" stroke="#dde6e9" stroke-width="5"/>
+    <use href="#t" x="75" y="290"/><use href="#t" x="399" y="290"/>
+    <use href="#t" x="75" y="593"/><use href="#t" x="399" y="593"/>
+    <path fill="#273143" d="M63 339H479L507 371V467H63Z"/>
+    <path d="M58 339H247L277 384L307 339H352L382 384L412 339H491L509 358V451H58Z" fill="url(#inox)"/>
+    <path stroke="#fff" d="M87 356H232M318 356H340M425 356H482"/>
+    <path stroke="#374351" stroke-width="6" fill="none" d="M275 386L287 399M381 386L393 399"/>
+    <path fill="url(#inox)" d="M69 318H160L180 345V456L160 482H69Z"/>
+    <path d="M96 322V477" stroke="#f9ffff" stroke-width="13"/>
+    <rect x="181" y="366" width="53" height="178" rx="14" fill="url(#inox)"/>
+    <rect x="149" y="492" width="119" height="79" rx="28" fill="#243443"/>
+    <path d="M170 513H243" stroke="#708497" stroke-width="11"/>
+  </g>
+</svg>
