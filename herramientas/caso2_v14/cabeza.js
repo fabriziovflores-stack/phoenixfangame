@@ -1,5 +1,5 @@
 /* Caso 2 · «La Muerte Blanca» v14: guion completo del dueño (docs/caso2-hd-la-muerte-blanca-v14.md), del prólogo al final del primer día de juicio.
-   No cambiar sus frases sin preguntarle. Sus acotaciones que no tienen dibujo van con clase:"acotacion" (cursiva, sin voz).
+   No cambiar sus frases sin preguntarle. Actuación y cortes mudos en herramientas/caso2_v14/direccion.py.
    rutaA = giró la primera hoja del diario y lo entregó a la policía (le queda la copia); rutaB = se lo guardó.
    Provisorios: los dibujos assets-hd/pruebas/v14-*.svg (herramientas/pruebas_v14.py) y los sonidos (herramientas/sonidos_caso2.py).
    En la investigación, a Cross no se le ve (oculto) y la otra persona sigue a la vista. El policía de la puerta habla sin verse: ese dibujo es el de Reaper. */
@@ -10,6 +10,7 @@ const NADA=[{quien:"justo", texto:"(Mejor le enseño otra cosa.)"}];
 const ERROR_PRESENTAR=[{quien:"juez", gesto:"incredulidad", dano:true, texto:"No veo qué tiene que ver, señor Hayes."}, {quien:"justo", gesto:"nervios", texto:"(Yo tampoco. Mejor lo miro otra vez.)"}];
 /*CONST*/
 CASOS_HD.caso2={
+  sufijoGuardado:"_actuacion_v14",  // conservar intacta la partida del montaje anterior
   titulo:"Caso 2",
   pruebas:{
 /*PRUEBAS*/},

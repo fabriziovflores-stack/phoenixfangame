@@ -28,8 +28,8 @@ APE=L('''
 2850:acusacion,velocidad=rapido,sfx=golpe 2852* 2854:habla 2856:habla 2858:orden 2860:argumento,musica=juicio
 @puesto=x 2862*
 '''.replace('@puesto=x 2862*','').replace('2778:orden','2778:orden'),sala=True,voz=('Secretario',))+L('''
-{escena:{quien:"reaper", gesto:"firme", espera:200, queda:400}}
-2862* 2864:habla 2866* 2868:habla 2870* 2872:saludo 2874* 2876:lectura,prueba=autopsia 2881:habla 2883:argumento 2885:incredulidad 2887:soberbia,prueba=planobodega 2892:soberbia 2894* 2896:nervioso 2898:nervios 2900:habla,prueba=foto
+{escena:{quien:"reaper", gesto:"firme", sentado:true, espera:200, queda:400}}
+2862* 2864:habla 2866* 2868:habla 2870* 2872:saludo 2874* 2876:lectura,prueba=autopsia 2881:habla 2883:argumento 2885:incredulidad 2887:soberbia,prueba=planobodega 2892:soberbia 2894* 2896:nervioso,sentado=true 2898:nervios 2900:habla,prueba=foto
 2907:protesto,burbuja=protesto 2909:sorpresa 2911:ironia 2913:nervios 2915:argumento 2917:pregunta 2919:soberbia,sfx=badum,velocidad=normal 2921:nervios 2923:ironia 2925* 2927:ironia 2929:normal 2931:risa 2933:pensativo 2935:habla,musica=null 2937-2941 2937:habla 2939:habla 2941:habla 2943:sorpresa 2945:habla 2947:comprension 2949:habla 2951:pregunta 2953* 2955:habla 2957 2959:habla 2961:suplica 2963:habla 2965* 2967:pensativo 2969:susurrando 2971:normal 2973:dibujando 2975:habla,musica=juicio
 {escena:{quien:"bluff", gesto:"saludo", espera:500, queda:900}}
 2979:saludo 2981:comprension 2983:dos_dedos 2985:habla 2987:nervios 2989* 2991:habla 2993:normal 2995:acusacion 2997* 2999:burlona
@@ -77,7 +77,7 @@ PRE3=L('''
 {escena:{quien:"hertz", gesto:"firme", espera:500, queda:700}}
 3687:firme,musica=juicio 3689:habla 3691:firme 3693:derecha 3695:firme 3697:pregunta 3699:firme 3701:pregunta 3703:firme 3705:advertencia,sfx=golpe 3707:entusiasmo 3709:pensativo
 ''',**S)
-PARTE=Raw('{no:"parte", nombre:"", clase:"acotacion", prueba:"parte", texto:"El secretario entrega a la defensa el parte de cabina."}')
+PARTE=L('A @no=parte @prueba=parte El secretario entrega a la defensa el parte de cabina.')[0]
 T3=dict(punto='Testimonio 3',testimonio='Cuatro minutos',quien='hertz',musica='moderato',declaraciones=[
  dec(3711,'firme',presionar=L('3719:presumido 3721:advertencia 3723:nervioso 3725* 3727:comprension',**S),contra='plano',antes=['rearme'],contraLineas=L('''
 3840:firme 3842:nervioso 3844:firme 3846:nervioso 3848:normal 3850:suplica 3852:confianza 3854:entusiasmo,sfx=badum,velocidad=rapido 3856:incredulidad 3858:entusiasmo 3860:normal 3862:firme 3864:pensativa 3866:nervioso 3868:normal 3870* 3872:cabizbajo

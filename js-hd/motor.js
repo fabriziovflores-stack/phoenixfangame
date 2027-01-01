@@ -502,7 +502,6 @@ function paso(p,fin,ya){
   if(p.presentar){ const {presentar,lineas,error,...q}=p; paso(q,()=>pide(p,fin)); return; }
   if(p.senalar){ const {senalar,lineas,error,...q}=p; q.texto?paso(q,()=>senala(p,fin)):senala(p,fin); return; }
   if(p.tarjeta){ tarjeta(p.tarjeta,fin); return; }
-  if(p.reacciones){ reacciones(p,fin); return; }
   if(p.texto&&(!p.clase||p.clase==="acotacion")){ const t=parteFrase(p.texto); if(t){ const {quien,nombre,clase,fem,gesto,puesto:u,muestra,velocidad,primerPlano,prueba}=p; enFila([{...p,texto:t[0],prueba:undefined},{prueba,quien,nombre,clase,fem,gesto,puesto:u,muestra,velocidad,primerPlano,texto:t[1]}],fin); return; } }
   if(danada){ danada=false; quitaVida=true; }
   const tema=temaDe(p);
@@ -519,6 +518,15 @@ function paso(p,fin,ya){
   if(p.musica!==undefined&&!trasGolpe&&!(p.aparece&&p.sale)) musica(p.musica,p.seco);
   if(p.veredicto){ veredicto(p,fin); return; }
   $("objeto").classList.toggle("ve",!!p.muestra); if(p.muestra) $("objeto").src=conV(p.muestra);   // un objeto a la vista mientras se habla de él
+  // Una toma muda también puede entregar una prueba o mostrarla sin añadirla.
+  if(p.detalle){
+    const detalle=$("detalle"), sigue=fin;
+    detalle.className=p.detalle;
+    fin=()=>{ detalle.className=""; sigue(); };
+  }
+  if(lienzo.style.transform||p.sentado||p.escena?.sentado)
+    lienzo.style.transform=p.sentado||p.escena?.sentado?"translateY(9%)":"";
+  if(p.reacciones){ reacciones(p,fin); return; }
   if(p.letrero){ letrero(p.letrero,fin); return; }
   if(p.escena){ escena(p.escena,fin); return; }
   if(p.toma){ toma(p.toma,fin); return; }
@@ -635,7 +643,7 @@ function fotosDe(p){
   r.push(p.muestra,p.senalar?.img,...[].concat(p.prueba||[]).map(id=>CASO.pruebas[id]?.img)); return [...new Set(r.filter(Boolean))];
 }
 function sonidosDe(p){
-  const r=[p.sfx,p.escena?.sonido,p.toma?.motor,...[].concat(p.toma?.sfx||[]).map(s=>[].concat(s)[0]),...[...(p.texto||"").matchAll(/\[x=([\w-]+)\]/g)].map(m=>m[1])];
+  const r=[p.sfx,...(p.reacciones||[]).map(r=>r[3]),p.escena?.sonido,p.toma?.motor,...[].concat(p.toma?.sfx||[]).map(s=>[].concat(s)[0]),...[...(p.texto||"").matchAll(/\[x=([\w-]+)\]/g)].map(m=>m[1])];
   if(p.burbuja) r.push(VOZ[CASO.personajes[p.quien]?.hoja]?.[p.burbuja]||"objecion"); if(p.prueba&&!p.callada) r.push("prueba"); if(p.dano) r.push("dano1"); if(p.testimonio||p.tarjeta) r.push("testimonio"); if(p.veredicto) r.push("golpe");
   return r.filter(Boolean).map(rutaSon);
 }

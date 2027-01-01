@@ -125,7 +125,7 @@ NORI=dict(fondo='BODEGA',quien='comandante',gesto='serenidad',musica='investigac
 {escena:{fondo:AEROPUERTO}}
 A @si=rutaA En la salida, Bluff espera con una bolsa abierta. Cross entrega el diario y firma el recibo.
 {si:"rutaA", saca:"diario"}
-{si:"rutaA", nombre:"", clase:"acotacion", prueba:"copia", texto:"A cambio, conserva una copia certificada."}
+A @si=rutaA @prueba=copia A cambio, conserva una copia certificada.
 A @si=rutaB En la salida, Bluff espera con una bolsa abierta. Cross se abrocha el bolsillo y sigue de largo.
 2584:saludo 2588:normal
 @si=bolsa 2592:guino 2594:incredula 2596:risa

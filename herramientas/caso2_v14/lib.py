@@ -23,7 +23,41 @@ def auto(q,t,pre):
     if q=='juez': return 'preocupacion' if e else 'sorpresa' if ex else 'pregunta' if pr else 'reposo'
     if q in('fiscal','rival'): return 'pensativo' if e else 'acusacion' if ex else 'habla'
     if q=='justo': return 'nervios' if e else 'pensativo' if t.startswith('(') else 'grito' if gr else 'firme' if ex else 'normal'
+from direccion import PLANOS, FRASES
+
+def dirigir(d):
+    if d.get('clase') != 'acotacion':
+        t = d.get('texto')
+        cambio = FRASES.get((d.get('quien'), t))
+        if cambio:
+            if re.sub(r'\[(?:m|p)=[\w-]+\]', '', cambio) != t:
+                raise ValueError('La actuación altera el diálogo: ' + t)
+            return {**d, 'texto':cambio}
+        return d
+    plano = dict(d)
+    texto = plano.pop('texto')
+    del plano['nombre'], plano['clase']
+    if texto not in PLANOS:
+        raise ValueError('Falta dirigir esta acotación: ' + texto)
+    plano.update(PLANOS[texto])
+    objeto = plano.pop('objeto', None)
+    if objeto:
+        if objeto in ('PERFILES', 'LAM'):
+            plano['muestra'] = objeto
+        else:
+            imagen = {'nota':'nota-reaper.svg', 'diario':'a82-diario.webp',
+                      'plano':'a82-plano.webp'}.get(objeto, 'v14-'+objeto+'.svg')
+            plano['muestra'] = Raw('P+'+json.dumps(imagen))
+    if 'esperaMuda' in plano:
+        toma = {'ms':plano.pop('esperaMuda')}
+        if 'sfx' in plano:
+            sonido = plano.pop('sfx')
+            toma['sfx'] = [[sonido,0],[sonido,plano.pop('eco')]] if 'eco' in plano else sonido
+        plano['toma'] = toma
+    return plano
+
 def J(d):
+    d = dirigir(d)
     def v(x):
         if isinstance(x,Raw): return str(x)
         return json.dumps(x,ensure_ascii=False)

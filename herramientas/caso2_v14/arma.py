@@ -79,13 +79,15 @@ orden_p=['credencial']+IDS; TX['credencial']=('Credencial de abogado','Cross Hay
 TX['copia']=('Copia del diario','Copia certificada del diario de campaña de W. Reaper, entregado a la policía. Faltan dos hojas. Título en letra fina, distinto del resto. Queda adherida una esquina con «...a».')
 orden_p.insert(orden_p.index('diario')+1,'copia')
 for k in orden_p: pr.append('    %s:{nombre:%s, texto:%s, img:P+"%s"}'%(k,json.dumps(TX[k][0],ensure_ascii=False),json.dumps(limpia(TX[k][1]),ensure_ascii=False),IMGS.get(k,'v14-'+k+'.svg')))
-cab=open('cabeza.js').read()
+cab=open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cabeza.js')).read()
 cs=''.join(f'const {k}={v};\n' for k,v in sorted(consts.items()))
 js=cab.replace('/*PRUEBAS*/',',\n'.join(pr)).replace('/*CONST*/',cs).replace('/*GUION*/',g)
+if 'clase:"acotacion"' in js:
+    raise ValueError('Hay una acotación sin dirigir en el guion generado')
 open(RAIZ+'/casos-hd/caso2.js','w').write(js)
 print(len(js),list(consts))
 # ¿quedó alguna frase del guion fuera?
-usadas=js
+usadas=re.sub(r'\[(?:m|p)=[\w-]+\]', '', js)
 falt=[]
 for n in range(13,4250):
     m=re.match(r'\*\*(.+?)\*\* — (.*)',M[n]); 

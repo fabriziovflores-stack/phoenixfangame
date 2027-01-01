@@ -243,3 +243,60 @@ body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(saf
 .ficha p.larga{font-size:1.75cqw;line-height:2.72cqw;background:repeating-linear-gradient(transparent 0 2.62cqw,#a3967a 2.62cqw 2.72cqw)}
 .ficha p.muylarga{font-size:1.45cqw;line-height:2.26cqw;background:repeating-linear-gradient(transparent 0 2.16cqw,#a3967a 2.16cqw 2.26cqw);overflow-y:auto}
 #n-hoja p.muylarga{font-size:1.6cqw;line-height:2.22cqw;background:repeating-linear-gradient(90deg,transparent 0 .3cqw,#faf8f4 .3cqw .5cqw),repeating-linear-gradient(transparent 0 2.07cqw,#8d8a84 2.07cqw 2.22cqw)}
+
+/* Insertos del A82. Solo se ven durante la acción, fuera del cuadro y del historial. */
+#detalle{position:absolute;left:6%;top:16%;width:24cqw;height:14cqw;pointer-events:none;
+  color:#222434;font-size:2cqw;display:none;place-items:center;text-align:center}
+#detalle:not([class=""])[class]{display:grid;animation:acercar .14s ease-out}
+#detalle::before,#detalle::after{position:absolute;box-sizing:border-box}
+@keyframes acercar{from{opacity:.3;scale:.9}}
+#detalle:is(.titular,.aprendiz,.crucigrama,.aviso,.firma){
+  background:#fff9e8;border:.5cqw solid #fdf9ef;outline:.13cqw solid #948163;
+  box-shadow:.5cqw .7cqw 1cqw #19112566;transform:rotate(-4deg)}
+#detalle:is(.titular,.aprendiz)::before{content:"EL REGRESO DE MAGNUM";top:.7cqw;width:95%;
+  border-block:.28cqw double;font:bold 2.35cqw/1.12 Georgia,serif;padding:.35cqw 0}
+#detalle:is(.titular,.aprendiz)::after{content:"y su aprendiz";font:italic 2cqw Georgia,serif;
+  top:8.4cqw;left:0;right:0;border-bottom:.42cqw double;padding-bottom:.45cqw}
+#detalle.aprendiz{transform:rotate(0)}
+#detalle.aprendiz::before{content:"";background:linear-gradient(#88543a,#45281e 25%,#643c28 86%,#2b1611);
+  border-color:#321f16;width:114%;top:-1cqw;height:9cqw;box-shadow:0 .4cqw .5cqw #0006}
+#detalle.crucigrama::before{content:"";width:22cqw;height:6cqw;
+  background:repeating-linear-gradient(90deg,#454442 0 .1cqw,transparent .1cqw 2cqw),
+  repeating-linear-gradient(#454442 0 .1cqw,transparent .1cqw 2cqw);outline:.1cqw solid}
+#detalle.crucigrama::after{content:"A L B A R I C O";left:.8cqw;font:bold italic 1.5cqw/2cqw monospace;
+  letter-spacing:.05cqw;transform:rotate(-1deg);text-shadow:.2cqw -.33cqw #25336f88,-.09cqw .3cqw #22356a66}
+#detalle.aviso::before{content:"";top:2.8cqw;width:11cqw;height:1.35cqw;border:.15cqw solid;
+  background:linear-gradient(90deg,#b6864a 24%,#fff 24% 88%,#c07740 88% 91%,#241916 91%);
+  transform:rotate(12deg);box-shadow:1cqw 0 1.4cqw -.3cqw #321808}
+#detalle.aviso::after{content:"Cuarto aviso.\A El capitán";white-space:pre;top:6cqw;font:italic 2.1cqw Georgia,serif}
+#detalle.firma::after{content:"Para Tomás";font:italic 3cqw Georgia,serif;color:#213563;white-space:nowrap;
+  animation:firma 1s steps(10) both}
+@keyframes firma{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#detalle:is(.doce,.ocho,.seis){border:.55cqw solid #c5bfb0;border-radius:2cqw;color:#fff6bc;
+  background:#162132;box-shadow:inset 0 0 0 .36cqw #060c1b,0 .4cqw 1cqw #0007;height:9cqw;
+  font:bold 4.5cqw monospace;font-variant-numeric:tabular-nums}
+#detalle.doce::before{content:"00:12"}
+#detalle.ocho::before{content:"00:08"}
+#detalle.seis::before{content:"00:06";color:#a0f8c7}
+#detalle.sal::before,#detalle.sal::after{content:"SAL";font:bold 1.9cqw/8cqw Georgia,serif;
+  width:8cqw;height:9cqw;background:#fffdf4;border-block:.55cqw double #576984;color:#425b84;
+  box-shadow:.2cqw .35cqw .5cqw #1117;left:3cqw;transform:rotate(-10deg);animation:guardar .42s .78s both}
+#detalle.sal::after{left:12cqw;transform:rotate(8deg);animation-delay:.97s}
+@keyframes guardar{to{translate:4cqw 14cqw;opacity:0}}
+#detalle.tacon::before{content:"";width:17cqw;height:10cqw;background:linear-gradient(170deg,#381f28,#944140 65%,#24151b 65%);
+  clip-path:polygon(0 0,15% 6%,44% 66%,65% 57%,81% 58%,100% 81%,99% 92%,91% 99%,46% 100%,17% 35%,10% 99%,6% 99%,6% 43%,0 30%);
+  filter:drop-shadow(0 .35cqw .5cqw #1118)}
+#detalle.lana::before{content:"";width:8cqw;height:10cqw;border:1cqw solid #cbc4b9;
+  border-top:none;border-radius:0 0 50% 50%;transform:rotate(-27deg);box-shadow:0 .3cqw .4cqw #15131c99}
+#detalle.lana::after{content:"";width:6cqw;height:4cqw;border-radius:50%;border:.48cqw dashed #182d52;
+  transform:rotate(52deg);top:8cqw;left:5.5cqw;box-shadow:0 0 .2cqw #fff}
+#detalle:is(.bolsa,.bufandas)::before{content:"";width:5.5cqw;height:14cqw;
+  background:repeating-linear-gradient(#23355b 0 2cqw,#c6d1db 2cqw 2.6cqw);
+  transform:rotate(-13deg);box-shadow:5cqw 1cqw #793539,.35cqw .35cqw .55cqw #0007;left:5cqw}
+#detalle.bolsa::after{content:"";width:5cqw;height:14cqw;left:16cqw;border:1.1cqw solid #583220;
+  border-bottom:none;border-radius:3cqw 3cqw 0 0;clip-path:polygon(0 0,100% 0,100% 33%,45% 33%,45% 100%,0 100%);transform:rotate(12deg)}
+#detalle.caramelo::before{content:"";width:6cqw;height:3.25cqw;
+  background:repeating-linear-gradient(55deg,#b12730 0 .7cqw,#fff2db .7cqw 1.4cqw);
+  clip-path:polygon(0 0,20% 30%,34% 0,66% 0,80% 30%,100% 0,100% 100%,80% 70%,66% 100%,34% 100%,20% 70%,0 100%);
+  animation:deslizar .5s ease-in both}
+@keyframes deslizar{from{translate:68cqw 17cqw;rotate:21deg}to{translate:3cqw 17cqw;rotate:-8deg}}
