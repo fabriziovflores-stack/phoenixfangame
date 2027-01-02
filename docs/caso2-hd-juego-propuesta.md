@@ -22,17 +22,21 @@ Nada de esto está en el juego. Tus frases no cambian: lo nuevo se agrega alrede
 
 **Raskolnikov** — Antes de tocar el arma, usía.
 
+**Raskolnikov** — El abogado acaba de darse cuenta. Por eso no pregunta.
+
 **Cross** — *(He conseguido no preguntarlo. No ha servido de nada.)*
 
 ### Ayuda · Al terminar la primera vuelta
 
 **Remi** — Dos bufandas y un paraguas.
 
-**Cross** — Eso ha dicho.
+**Remi** — Yo también metí la mano ahí arriba, ¿te acuerdas? Y no saqué ningún paraguas.
 
-**Remi** — Pues yo también metí la mano ahí arriba. Y no saqué ningún paraguas.
+**Cross** — ¿Y qué sacaste?
 
-**Cross** — *(No. Sacaste otra cosa.)*
+**Remi** — Dos pelusas y una ruedita.
+
+**Remi** — Ah. Y la otra cosa.
 
 ## Testimonio 2 · Bluff · El diario
 
@@ -44,11 +48,13 @@ Nada de esto está en el juego. Tus frases no cambian: lo nuevo se agrega alrede
 
 **Cross** — ¿Por qué registró a fondo solo a mi cliente?
 
-**Bluff** — Tenía un rifle y una foto del chico arrodillado al lado. Me pareció bastante.
+**Bluff** — Tenía un rifle y una foto del chico arrodillado al lado.
 
-**Cross** — ¿Y hoy se lo sigue pareciendo?
+**Bluff** — Con eso uno deja de buscar. Yo dejé de buscar.
 
-**Bluff** — Hoy me lo preguntas delante de un juez. Así todo parece menos.
+**Cross** — ¿Y si pudiera volver a empezar?
+
+**Bluff** — Registraría hasta al capitán. Y eso que me cae bien.
 
 #### ▸ Dejarlo ahí
 
@@ -60,11 +66,13 @@ Nada de esto está en el juego. Tus frases no cambian: lo nuevo se agrega alrede
 
 ### Ayuda · Al terminar la primera vuelta
 
-**Remi** — Bluff dice que solo pudo tocarlo Reaper. ¿Tú le crees?
+**Remi** — Bluff dice que solo pudo tocarlo Reaper.
 
-**Cross** — Creo que se lo cree él.
+**Remi** — Y lo dice tan tranquilo que casi me convence.
 
-**Remi** — ¿Y por qué está tan seguro? Pregúntale de dónde lo sacó. Yo voy dibujando los asientos.
+**Cross** — Es que él se lo cree.
+
+**Remi** — Pues pregúntale de dónde sacó el diario. Yo voy dibujando los asientos.
 
 ### Respuesta que vale en dos frases
 
@@ -94,11 +102,13 @@ El **plano** sirve en «el único que pudo tocarlo fue él» y también en «est
 
 **Juez** — Se lo agradecería mucho.
 
-**Hertz** — No tengo. Lo decía por educación.
+**Hertz** — No tengo.
+
+**Hertz** — Lo decía por educación.
 
 **Juez** — …
 
-**Cross** — *(El juez acaba de quitarse un zapato. Creo que vamos a seguir.)*
+**Juez** — Continúe, señor Hayes. Lo escucho descalzo.
 
 ### Ayuda · Al terminar la primera vuelta
 
@@ -108,11 +118,15 @@ El **plano** sirve en «el único que pudo tocarlo fue él» y también en «est
 
 **Cross** — Le han dicho que conteste solo lo que le pregunten.
 
-**Remi** — ¡Pues pregúntale! ¿Cómo sabe alguien a oscuras que han pasado cuatro minutos?
+**Remi** — ¡Pues pregúntale!
+
+**Remi** — ¿Cómo sabe alguien, a oscuras, que han pasado cuatro minutos?
 
 *(Si ya se sabe.)*
 
-**Remi** — No puedo dibujarlo. Está sentado junto a la ventana y también en la cocina.
+**Remi** — No puedo dibujarlo.
+
+**Remi** — Está sentado junto a la ventana. Y también está en la cocina.
 
 **Cross** — Una de las dos sobra.
 
@@ -138,7 +152,11 @@ El **plano** sirve en «me senté en el D4 y no me levanté» y también en «ac
 
 **Bertha** — ¡UNA POR CADA AGUJA DEL RELOJ!
 
-**Cross** — *(Ha preferido decir eso antes que terminar la frase.)*
+**Juez** — Mi reloj tiene tres.
+
+**Bertha** — ¡…!
+
+**Bertha** — ¡PUES LLEVE TRES!
 
 #### ▸ Pasar a otra cosa
 
@@ -152,10 +170,12 @@ El **plano** sirve en «me senté en el D4 y no me levanté» y también en «ac
 
 ### Ayuda · Al terminar la primera vuelta
 
-**Remi** — ¿Por qué lleva dos linternas si no las usa?
+**Remi** — ¿Tú crees que no usó las linternas en todo el vuelo?
 
-**Cross** — Por si acaso, supongo.
+**Cross** — Es lo que ha dicho.
 
-**Remi** — Yo también llevo dos lápices por si acaso. Mira cómo están.
+**Remi** — Yo también llevo un lápiz de repuesto. Y siempre digo que no lo uso.
 
-**Cross** — *(Uno está mordido. El otro ya casi no es un lápiz.)*
+**Remi** — Míralo.
+
+**Cross** — *(Le queda la mitad.)*
