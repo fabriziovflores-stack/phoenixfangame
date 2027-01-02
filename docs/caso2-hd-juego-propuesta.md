@@ -24,8 +24,6 @@ Nada de esto está en el juego. Tus frases no cambian: lo nuevo se agrega alrede
 
 **Raskolnikov** — El abogado acaba de darse cuenta. Por eso no pregunta.
 
-**Cross** — *(He conseguido no preguntarlo. No ha servido de nada.)*
-
 ### Ayuda · Al terminar la primera vuelta
 
 **Remi** — Dos bufandas y un paraguas.
@@ -50,7 +48,7 @@ Nada de esto está en el juego. Tus frases no cambian: lo nuevo se agrega alrede
 
 **Bluff** — Tenía un rifle y una foto del chico arrodillado al lado.
 
-**Bluff** — Con eso uno deja de buscar. Yo dejé de buscar.
+**Bluff** — Con eso, uno deja de buscar.
 
 **Cross** — ¿Y si pudiera volver a empezar?
 
@@ -62,7 +60,9 @@ Nada de esto está en el juego. Tus frases no cambian: lo nuevo se agrega alrede
 
 **Bluff** — ¿Ya está?
 
-**Cross** — *(Me ha dado la razón delante de su propio fiscal. Prefiero no pedirle que lo repita.)*
+**Cross** — Ya está.
+
+**Bluff** — Me caes mejor cuando preguntas poco.
 
 ### Ayuda · Al terminar la primera vuelta
 
@@ -74,9 +74,17 @@ Nada de esto está en el juego. Tus frases no cambian: lo nuevo se agrega alrede
 
 **Remi** — Pues pregúntale de dónde sacó el diario. Yo voy dibujando los asientos.
 
-### Respuesta que vale en dos frases
+### Dos pruebas que hoy castigan y no deberían
 
-El **plano** sirve en «el único que pudo tocarlo fue él» y también en «estaba en el compartimiento superior del asiento D3». Las dos dicen lo mismo: que ese sitio era solo de Reaper. No hacen falta frases nuevas.
+Este testimonio se resuelve presionando. Pero hay dos ideas buenas del jugador que hoy le quitan vida. La propuesta es que no castiguen y vuelvan al testimonio.
+
+*(El plano en «Estaba en el compartimiento superior del asiento D3». Se usa tu frase, la que ya sale en la última.)*
+
+**Cross** — *(Con esto puedo enseñar dónde se sentaba cada uno. Antes quiero saber qué comprobó Bluff.)*
+
+*(El diario, o su copia, en «el único que pudo tocarlo en vuelo fue él». Su ficha dice que el compartimiento era común a D3 y D4. Frase nueva.)*
+
+**Cross** — *(En la ficha anoté algo de ese compartimiento. Primero, que Bluff me cuente cómo llegó a esa conclusión.)*
 
 ## Testimonio 3 · Hertz · Cuatro minutos
 
@@ -124,17 +132,19 @@ El **plano** sirve en «el único que pudo tocarlo fue él» y también en «est
 
 *(Si ya se sabe.)*
 
-**Remi** — No puedo dibujarlo.
+**Remi** — Ya tengo a Hertz dibujado. Me faltan los pies.
 
-**Remi** — Está sentado junto a la ventana. Y también está en la cocina.
+**Cross** — Está sentado. Van debajo del asiento.
 
-**Cross** — Una de las dos sobra.
+**Remi** — ¿Todo el apagón?
 
-**Remi** — ¡Eso ya lo sé! ¿Cuál borro?
+**Cross** — Eso ha dicho.
+
+**Remi** — Pues se los dejo a lápiz.
 
 ### Respuesta que vale en dos frases
 
-El **plano** sirve en «me senté en el D4 y no me levanté» y también en «activé el rearme automático en la cocina». Tu «Del D4 al armario hay dos filas enteras» calza en las dos. No hacen falta frases nuevas.
+El **plano** sirve en «me senté en el D4 y no me levanté» y también en «activé el rearme automático en la cocina». La segunda es verdad, pero choca con la primera: quien la señala con el plano entendió lo mismo. Tu «Del D4 al armario hay dos filas enteras» calza en las dos. No hacen falta frases nuevas.
 
 ## Testimonio 4 · Bertha · La última orden
 
@@ -170,12 +180,10 @@ El **plano** sirve en «me senté en el D4 y no me levanté» y también en «ac
 
 ### Ayuda · Al terminar la primera vuelta
 
-**Remi** — ¿Tú crees que no usó las linternas en todo el vuelo?
+**Remi** — Dos linternas nuevas, y va y se duerme.
 
-**Cross** — Es lo que ha dicho.
+**Cross** — Era de noche, Remi.
 
-**Remi** — Yo también llevo un lápiz de repuesto. Y siempre digo que no lo uso.
+**Remi** — ¡Por eso!
 
-**Remi** — Míralo.
-
-**Cross** — *(Le queda la mitad.)*
+**Remi** — Yo habría hecho perros en el techo hasta que me riñeran.
