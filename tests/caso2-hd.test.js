@@ -84,7 +84,7 @@ ejecutar(`
     }
   }
 `);
-// Los insertos pasan por la precarga habitual, incluso la segunda imagen de la corbata.
+// Las dos pistas se precargan y permanecen visibles hasta el toque.
 const insertos=[];
 ctx.insertos=insertos;
 ejecutar(`
@@ -92,27 +92,16 @@ ejecutar(`
     if(p.amplia){
       const claves=clavesDe(p);
       assert.ok(claves.includes("I"+p.muestra));
-      if(p.muestraFinal) assert.ok(claves.includes("I"+p.muestraFinal));
       insertos.push(p);
     }
   });
   puesto=null;
 `);
-const fotos=new Set();
+assert.deepEqual(insertos.map(p=>p.muestra.split("v14-")[1]).sort(),["lana.svg","pasador.svg"]);
 for(const p of insertos){
-  for(const f of [p.muestra,p.muestraFinal].filter(Boolean)){
-    assert.match(leer(f),/^<svg /);
-    fotos.add(f.split("v14-")[1].split(".svg")[0]);
-  }
-  if(p.esperaToque) continue;
-  const duraciones=p.toma?[p.toma.ms]:p.reacciones.map(r=>r[2]);
-  if(p.muestraFinal||p.mostrarAlFinal) assert.ok(duraciones.at(-1)>=1200);
-  if(p.mostrarAlFinal) continue;
-  assert.ok(duraciones.slice(0,p.muestraFinal?-1:undefined).reduce((a,b)=>a+b,0)>=1200);
+  assert.ok(p.esperaToque);
+  assert.match(leer(p.muestra),/^<svg /);
 }
-assert.deepEqual([...fotos].sort(),["corbata-dentro","corbata-fuera","corbata-puesta","gafas","lana","monedas","orejas","pasador"]);
-assert.deepEqual(insertos.filter(p=>p.esperaToque).map(p=>p.muestra.split("v14-")[1]).sort(),["lana.svg","pasador.svg"]);
-// Agotar todos los temporizadores. Las pistas necesitan otro toque, los chistes no.
 ejecutar(`
   negro=()=>{};
   for(const p of insertos){
@@ -120,20 +109,13 @@ ejecutar(`
     let fin=0;
     paso(p,()=>fin++,true);
     assert.ok($("objeto").src.startsWith(p.muestra));
-    assert.equal($("objeto").classList.contains("ve"),!p.mostrarAlFinal);
-    if(p.mostrarAlFinal){
-      cola.shift()();
-      assert.ok($("objeto").classList.contains("ve"));
-    }
+    assert.ok($("objeto").classList.contains("ve"));
     while(cola.length) cola.shift()();
-    if(p.muestraFinal) assert.ok($("objeto").src.startsWith(p.muestraFinal));
-    if(p.esperaToque){
-      assert.equal(fin,0);
-      assert.equal(typeof cartel,"function");
-      assert.ok($("objeto").classList.contains("ve"));
-      assert.ok($("continuar-objeto").classList.contains("ve"));
-      avanza();
-    }
+    assert.equal(fin,0);
+    assert.equal(typeof cartel,"function");
+    assert.ok($("objeto").classList.contains("ve"));
+    assert.ok($("continuar-objeto").classList.contains("ve"));
+    avanza();
     assert.equal(fin,1);
     assert.equal(cartel,null);
     assert.ok(!$("objeto").classList.contains("ve"));

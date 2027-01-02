@@ -1,6 +1,15 @@
 import os; RAIZ=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import re,json
 M=[""]+open(RAIZ+'/docs/caso2-hd-la-muerte-blanca-v14.md').read().split('\n')
+# Montaje HD: retirar las réplicas que dependían de los cuatro gags
+# sin renumerar el original ni contarlas como omisiones en arma.py.
+for n in (459, 475, 2612, 2614, 2740, 2742, 3161):
+    M[n] = ''
+for n, final in [(2610, ' Ponte ahí un momento. ¿Voy bien?'),
+                 (3157, ' Voy a ir buscando las gafas.')]:
+    if not M[n].endswith(final):
+        raise ValueError(f'Revisar el corte de la línea {n}')
+    M[n] = M[n][:-len(final)]
 IDS='nota tarjeta libreta pilas diario plano carta estuche apunte fosforo equipaje telefono gastadas carpeta autopsia planobodega foto rifle parte'.split()
 EX={}
 for i,l in enumerate(M):
@@ -48,10 +57,6 @@ def dirigir(d):
             imagen = {'nota':'nota-reaper.svg', 'diario':'a82-diario.webp',
                       'plano':'a82-plano.webp'}.get(objeto, 'v14-'+objeto+'.svg')
             plano['muestra'] = Raw('P+'+json.dumps(imagen))
-    if 'objetoFinal' in plano:
-        if not objeto or len(plano.get('reacciones', [])) < 2:
-            raise ValueError('El cambio de objeto necesita dos reacciones: ' + texto)
-        plano['muestraFinal'] = Raw('P+'+json.dumps('v14-'+plano.pop('objetoFinal')+'.svg'))
     if 'esperaMuda' in plano:
         toma = {'ms':plano.pop('esperaMuda')}
         if 'sfx' in plano:

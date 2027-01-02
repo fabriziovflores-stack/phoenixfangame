@@ -17,9 +17,7 @@ const SOBRE_EL_DIARIO1=[
 const SOBRE_EL_DIARIO2=[
           {quien:"bluff", gesto:"normal", texto:"¿Buscas algo de lo que acabo de decir en ese libro?"},
           {quien:"justo", gesto:"normal", texto:"No exactamente."},
-          {quien:"bluff", gesto:"guino", texto:"Pues cuando sepas en qué me he equivocado, me avisas. Voy a ir buscando las gafas."},
-          {amplia:true, mostrarAlFinal:true, reacciones:[["bluff", "pensativo", 650], ["remi", "senalando", 1700]], muestra:P+"v14-gafas.svg"},
-          {quien:"bluff", gesto:"saludo", texto:"Gracias, estrellita."}];
+          {quien:"bluff", gesto:"guino", texto:"Pues cuando sepas en qué me he equivocado, me avisas."}];
 const SOBRE_EL_DIARIO3=[
               {quien:"justo", gesto:"pensativo", texto:"El diario... ¿Por qué no lo guardó usted?"},
               {quien:"hertz", gesto:"firme", texto:"Porque tenía las manos ocupadas."},
@@ -307,17 +305,13 @@ CASOS_HD.caso2={
           {quien:"justo", texto:"¿De dónde la has sacado?"},
           {quien:"remi", gesto:"normal", texto:"De ahí abajo. Se la ha tragado tres veces y las tres me la ha devuelto."},
           {quien:"justo", texto:"Deja de meterla."},
-          {quien:"remi", gesto:"orgullosa", texto:"A la tercera me ha devuelto dos."},
-          {amplia:true, muestra:P+"v14-monedas.svg", toma:{"ms": 1850, "sfx": "objetos"}},
-          {quien:"justo", texto:"(No hay nadie mirando. Qué bien. Soy un hombre horrible.)"}]},
+          {quien:"remi", gesto:"orgullosa", texto:"A la tercera me ha devuelto dos."}]},
         {id:"periodistas", areas:[[69,57,18.5,19],[88,60,12,26]], lineas:[
           {quien:"remi", gesto:"susurrando", texto:"Llevan ahí desde las seis. ¡Agáchate!"},
           {quien:"justo", texto:"¿El de las manos?"},
           {quien:"remi", gesto:"burlona", texto:"El de los deportes. Me pidió que le sujetara el sitio hace una hora."},
           {quien:"justo", texto:"Remi, hace una hora estabas en mi despacho."},
-          {quien:"remi", gesto:"decepcionada", texto:"Sí. Fue un error dejarme su sitio."},
-          {sfx:"foto", amplia:true, destello:true, reacciones:[["remi", "orgullosa", 2100]], muestra:P+"v14-orejas.svg"},
-          {quien:"justo", texto:"(Mañana voy a salir en el periódico. A ver con cuántas orejas.)"}]},
+          {quien:"remi", gesto:"decepcionada", texto:"Sí. Fue un error dejarme su sitio."}]},
         {id:"puerta", area:[36.3,38,35.5,32.5], lineas:[
           {nombre:"Policía", sfx:"golpe", texto:"¡NO SE PUEDE PASAR!"},
           {quien:"remi", gesto:"sorprendida", texto:"¡Si todavía no hemos dicho nada!"},
@@ -390,17 +384,13 @@ CASOS_HD.caso2={
           {quien:"justo", texto:"¿De dónde la has sacado?"},
           {quien:"remi", gesto:"normal", texto:"De ahí abajo. Se la ha tragado tres veces y las tres me la ha devuelto."},
           {quien:"justo", texto:"Deja de meterla."},
-          {quien:"remi", gesto:"orgullosa", texto:"A la tercera me ha devuelto dos."},
-          {amplia:true, muestra:P+"v14-monedas.svg", toma:{"ms": 1850, "sfx": "objetos"}},
-          {quien:"justo", texto:"(No hay nadie mirando. Qué bien. Soy un hombre horrible.)"}]},
+          {quien:"remi", gesto:"orgullosa", texto:"A la tercera me ha devuelto dos."}]},
         {id:"periodistas", areas:[[69,57,18.5,19],[88,60,12,26]], lineas:[
           {quien:"remi", gesto:"susurrando", texto:"Llevan ahí desde las seis. ¡Agáchate!"},
           {quien:"justo", texto:"¿El de las manos?"},
           {quien:"remi", gesto:"burlona", texto:"El de los deportes. Me pidió que le sujetara el sitio hace una hora."},
           {quien:"justo", texto:"Remi, hace una hora estabas en mi despacho."},
-          {quien:"remi", gesto:"decepcionada", texto:"Sí. Fue un error dejarme su sitio."},
-          {sfx:"foto", amplia:true, destello:true, reacciones:[["remi", "orgullosa", 2100]], muestra:P+"v14-orejas.svg"},
-          {quien:"justo", texto:"(Mañana voy a salir en el periódico. A ver con cuántas orejas.)"}]}],
+          {quien:"remi", gesto:"decepcionada", texto:"Sí. Fue un error dejarme su sitio."}]}],
       hablar:[
         {id:"b_bluff", tema:"El inspector Bluff", lineas:[
           {quien:"justo", texto:"¿Por qué dice que no lo juegue?"},
@@ -656,17 +646,13 @@ CASOS_HD.caso2={
           {quien:"justo", texto:"¿De dónde la has sacado?"},
           {quien:"remi", gesto:"normal", texto:"De ahí abajo. Se la ha tragado tres veces y las tres me la ha devuelto."},
           {quien:"justo", texto:"Deja de meterla."},
-          {quien:"remi", gesto:"orgullosa", texto:"A la tercera me ha devuelto dos."},
-          {amplia:true, muestra:P+"v14-monedas.svg", toma:{"ms": 1850, "sfx": "objetos"}},
-          {quien:"justo", texto:"(No hay nadie mirando. Qué bien. Soy un hombre horrible.)"}]},
+          {quien:"remi", gesto:"orgullosa", texto:"A la tercera me ha devuelto dos."}]},
         {id:"periodistas", areas:[[69,57,18.5,19],[88,60,12,26]], lineas:[
           {quien:"remi", gesto:"susurrando", texto:"Llevan ahí desde las seis. ¡Agáchate!"},
           {quien:"justo", texto:"¿El de las manos?"},
           {quien:"remi", gesto:"burlona", texto:"El de los deportes. Me pidió que le sujetara el sitio hace una hora."},
           {quien:"justo", texto:"Remi, hace una hora estabas en mi despacho."},
-          {quien:"remi", gesto:"decepcionada", texto:"Sí. Fue un error dejarme su sitio."},
-          {sfx:"foto", amplia:true, destello:true, reacciones:[["remi", "orgullosa", 2100]], muestra:P+"v14-orejas.svg"},
-          {quien:"justo", texto:"(Mañana voy a salir en el periódico. A ver con cuántas orejas.)"}]}],
+          {quien:"remi", gesto:"decepcionada", texto:"Sí. Fue un error dejarme su sitio."}]}],
       presentar:{
         tarjeta:[
           {quien:"bluff", gesto:"risa", texto:"¿Firmada? Cuarenta duros. Ahora mismo."},
@@ -739,17 +725,13 @@ CASOS_HD.caso2={
           {quien:"justo", texto:"¿De dónde la has sacado?"},
           {quien:"remi", gesto:"normal", texto:"De ahí abajo. Se la ha tragado tres veces y las tres me la ha devuelto."},
           {quien:"justo", texto:"Deja de meterla."},
-          {quien:"remi", gesto:"orgullosa", texto:"A la tercera me ha devuelto dos."},
-          {amplia:true, muestra:P+"v14-monedas.svg", toma:{"ms": 1850, "sfx": "objetos"}},
-          {quien:"justo", texto:"(No hay nadie mirando. Qué bien. Soy un hombre horrible.)"}]},
+          {quien:"remi", gesto:"orgullosa", texto:"A la tercera me ha devuelto dos."}]},
         {id:"periodistas", areas:[[69,57,18.5,19],[88,60,12,26]], lineas:[
           {quien:"remi", gesto:"susurrando", texto:"Llevan ahí desde las seis. ¡Agáchate!"},
           {quien:"justo", texto:"¿El de las manos?"},
           {quien:"remi", gesto:"burlona", texto:"El de los deportes. Me pidió que le sujetara el sitio hace una hora."},
           {quien:"justo", texto:"Remi, hace una hora estabas en mi despacho."},
-          {quien:"remi", gesto:"decepcionada", texto:"Sí. Fue un error dejarme su sitio."},
-          {sfx:"foto", amplia:true, destello:true, reacciones:[["remi", "orgullosa", 2100]], muestra:P+"v14-orejas.svg"},
-          {quien:"justo", texto:"(Mañana voy a salir en el periódico. A ver con cuántas orejas.)"}]}],
+          {quien:"remi", gesto:"decepcionada", texto:"Sí. Fue un error dejarme su sitio."}]}],
       hablar:[
         {id:"b_pierdo", tema:"¿Y si pierdo? (a Bluff)", lineas:[
           {quien:"justo", texto:"Inspector."},
@@ -1490,9 +1472,7 @@ CASOS_HD.caso2={
     {quien:"justo", texto:"(No estoy nervioso. Me he abrochado la chaqueta a la primera. O casi.)"},
     {aparece:"remi", gesto:"entusiasmada", ms:400},
     {quien:"remi", gesto:"entusiasmada", texto:"¡Ya llegué, Hayes!"},
-    {quien:"justo", texto:"Has tardado. Ponte ahí un momento. ¿Voy bien?"},
-    {quien:"remi", gesto:"burlona", texto:"Lo de la corbata por fuera, ¿lo vas a hacer siempre? Para saberlo."},
-    {quien:"justo", texto:"Ya lo sabía."},
+    {quien:"justo", texto:"Has tardado."},
     {quien:"remi", gesto:"orgullosa", texto:"Me han dado ocho páginas. [p=190][m=entusiasmada]¡Ocho! Anoche las puse en fila en el pasillo y para entrar en el baño tuve que..."},
     {quien:"justo", texto:"Espera un momento."},
     {reacciones:[["remi", "reojo", 510]]},
@@ -1555,10 +1535,6 @@ CASOS_HD.caso2={
     {quien:"justo", texto:"¿Vas a estar haciendo ruido con el lápiz?"},
     {quien:"remi", gesto:"burlona", texto:"Bastante."},
     {quien:"justo", texto:"Entra."},
-    {amplia:true, sfx:"objetos", reacciones:[["remi", "atenta", 1250], ["remi", "satisfecha", 1200]], muestra:P+"v14-corbata-dentro.svg", muestraFinal:P+"v14-corbata-puesta.svg"},
-    {quien:"remi", gesto:"normal", texto:"Ahí."},
-    {quien:"justo", texto:"Gracias."},
-    {sfx:"puerta", amplia:true, reacciones:[["remi", "sobresalto", 690], ["remi", "decepcionada", 1080]], muestra:P+"v14-corbata-fuera.svg"},
 
     /* ---------- El juicio, primer día ---------- */
     {escena:{sonido:"murmullo", espera:2600, corte:true}, musica:null},

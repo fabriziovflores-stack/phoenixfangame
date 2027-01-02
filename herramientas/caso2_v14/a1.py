@@ -79,8 +79,8 @@ AER=L('''
 395-407 397:burlona 401:decepcionada 407:pensativa 409* 411:decepcionada 413
 ''')
 PIZ=('pizarra','area:[75.5,37,23,14]',L('417-437 417:decepcionada 421:normal 425:entusiasmada 429:pensativa 431:pensativa 433* 435:pensativa 439*'))
-MAQ=('maquina','area:[24.5,44,9.5,28]',L('443-455 443:entusiasmada,sfx=objetos 447:burlona 451:normal 455:orgullosa 457* 459'))
-PER=('periodistas','areas:[[69,57,18.5,19],[88,60,12,26]]',L('463-471 463:susurrando 467:burlona 471:decepcionada 473*sfx=foto 475'))
+MAQ=('maquina','area:[24.5,44,9.5,28]',L('443-455 443:entusiasmada,sfx=objetos 447:burlona 451:normal 455:orgullosa'))
+PER=('periodistas','areas:[[69,57,18.5,19],[88,60,12,26]]',L('463-471 463:susurrando 467:burlona 471:decepcionada'))
 V=('Policía',)
 AERI=dict(fondo='AEROPUERTO',quien='remi',gesto='normal',musica=None,examinar=[PIZ,MAQ,PER,('puerta','area:[36.3,38,35.5,32.5]',L('''
 481-519 481:sfx=golpe 483:sorprendida 489:impaciente 493:susurrando 517:decepcionada

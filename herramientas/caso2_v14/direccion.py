@@ -3,8 +3,6 @@ Cada reacción indica personaje, gesto, milisegundos y, opcionalmente, sonido.
 Las claves son las indicaciones internas del libreto, nunca texto del jugador.
 """
 PLANOS = {
-    'Bluff se palpa los bolsillos. Remi señala la copa del sombrero.':
-        {'amplia': True, 'objeto': 'gafas', 'mostrarAlFinal': True, 'reacciones': [['bluff', 'pensativo', 650], ['remi', 'senalando', 1700]]},
     'Un recorte en el cristal de la puerta. «EL REGRESO DE MAGNUM». Debajo, en letra pequeña, «y su aprendiz». Un dedo empuja desde el otro lado para enderezarlo.':
         {'esperaMuda': 1350, 'sfx': 'paginas', 'detalle': 'titular'},
     'El titular queda oculto tras el travesaño de la puerta. Solo se ve «y su aprendiz».':
@@ -33,10 +31,6 @@ PLANOS = {
         {'esperaMuda': 510, 'sfx': 'puerta'},
     'La puerta se cierra.':
         {'esperaMuda': 360, 'sfx': 'clac'},
-    'Cross se agacha.':
-        {'amplia': True, 'objeto': 'monedas', 'esperaMuda': 1850, 'sfx': 'objetos'},
-    'Un fotógrafo alza la cámara. Remi saluda con tres dedos por encima de la cabeza de Cross.':
-        {'amplia': True, 'objeto': 'orejas', 'destello': True, 'reacciones': [['remi', 'orgullosa', 2100]]},
     'El hombre ve el periódico bajo el brazo de Remi. Comprueba que el as de diamantes se vea bien.':
         {'sfx': 'paginas', 'reacciones': [['desconocido', 'sospecha', 570]]},
     'Bluff da la vuelta al sobre que asoma de su bolsillo. En el dorso hay cuatro nombres y otras tantas cantidades.':
@@ -195,10 +189,6 @@ PLANOS = {
         {'sfx': 'clic', 'objeto': 'carta', 'reacciones': [['reaper', 'firme', 1040]]},
     'Un aviso. Los guardias abren la puerta.':
         {'reacciones': [['remi', 'tension', 530]]},
-    'Antes de abrir, Remi engancha la punta de la corbata con dos dedos y la mete debajo del cuello de la camisa.':
-        {'amplia': True, 'objeto': 'corbata-dentro', 'objetoFinal': 'corbata-puesta', 'sfx': 'objetos', 'reacciones': [['remi', 'atenta', 1250], ['remi', 'satisfecha', 1200]]},
-    'Se abre la puerta. La punta sale por el otro lado.':
-        {'amplia': True, 'objeto': 'corbata-fuera', 'reacciones': [['remi', 'sobresalto', 690], ['remi', 'decepcionada', 1080]]},
     'El periódico se pliega en cuatro. El hombre trata de metérselo en un bolsillo interior. Sobran dos dedos de papel.':
         {'sfx': 'paginas', 'detalle': 'titular', 'reacciones': [['rival', 'lectura', 370], ['rival', 'reposo', 880]]},
     'El juez se quita las gafas. Se las vuelve a poner.':

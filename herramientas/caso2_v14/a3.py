@@ -5,7 +5,7 @@ LOB=L('''
 {escena:{fondo:ACUSADOS}}
 2604:musica=lobby 2606
 {aparece:"remi", gesto:"entusiasmada", ms:400}
-2608:entusiasmada 2610 2612:burlona 2614 2616:orgullosa 2618 2620* 2622 2624:normal 2626
+2608:entusiasmada 2610 2616:orgullosa 2618 2620* 2622 2624:normal 2626
 {aparece:"reaper", sale:true, gesto:"firme"}
 2630:saludo 2632:normal 2634:firme 2636-2638 2640:firme 2642-2644 2646:firme 2648 2650:nervioso 2652:nervioso 2654* 2656-2662 2660:firme 2664:cabizbajo 2666 2668:nervioso 2670 2672:firme 2674-2676 2678:cabizbajo 2680
 A @si=rutaA Cross abre la copia por el título.
@@ -13,8 +13,8 @@ A @si=rutaB Cross deja la mano sobre el bolsillo, sin sacar nada.
 2684:nervioso 2686 2688:firme 2690 2692:cabizbajo
 2694*sfx=clac 2696:impaciente 2698:nervioso 2700:normal 2702*sfx=lapiz 2704:entusiasmada 2706:entusiasmo 2708* 2710:normal 2712:firme 2714:entusiasmada 2716:nervioso 2718*sfx=puerta 2720:suplica 2722 2724:cabizbajo 2726:firme
 {aparece:"remi", sale:true, gesto:"normal", sfx:"puerta"}
-2730:normal 2732 2734:burlona 2736 2738* 2740:satisfecha 2742 2744*sfx=puerta
-'''.replace('2740:satisfecha','2740:normal'))
+2730:normal 2732 2734:burlona 2736
+''')
 S=dict(sala=True)
 R=('Reaper','Secretario','Hertz','Bertha')
 APE=L('''
@@ -55,7 +55,7 @@ A El secretario entrega a la defensa una copia de la página nueve con la foto d
 3341:preocupacion,musica=suspenso 3343:nervios 3345* 3347:ironia 3349:~ 3351:firme 3353:nervios 3355:derecha,musica=null 3357:normal 3359:habla 3361:risa
 ''',sala=True))],
  responde={'fosforo':L('3123-3129 3125:normal 3131*',**S),'carta':L('3137-3147 3137:comprension 3139:~ 3141* 3143:nervios 3145:comprension 3147:pensativo',**S),
-  'diario':L('3153-3157 3153:normal 3157:guino 3159* 3161:saludo',**S)})
+  'diario':L('3153-3157 3153:normal 3157:guino',**S)})
 
 T2=dict(punto='Testimonio 2',testimonio='El diario',quien='bluff',musica='allegro',cierraCon=['arriba','vecino'],declaraciones=[
  dec(3365,'normal',presionar=L('3373-3389 3373:nervios 3375:sorprendida 3377:nervios 3379:ironia 3381:firme 3383:dos_dedos 3387:normal 3389:comprension,revela=arriba',**S)),

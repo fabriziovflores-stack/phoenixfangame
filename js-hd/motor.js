@@ -537,7 +537,7 @@ function paso(p,fin,ya){
   const sonaba=musNombre, trasGolpe=p.sfx==="deskslam"&&typeof p.musica==="string"&&p.musica!==musNombre;      // la canción espera el golpe en la mesa
   if(p.musica!==undefined&&!trasGolpe&&!(p.aparece&&p.sale)) musica(p.musica,p.seco);
   if(p.veredicto){ veredicto(p,fin); return; }
-  $("objeto").classList.toggle("ve",!!p.muestra&&!p.mostrarAlFinal); if(p.muestra) $("objeto").src=conV(p.muestra);   // un objeto a la vista mientras se habla de él
+  $("objeto").classList.toggle("ve",!!p.muestra); if(p.muestra) $("objeto").src=conV(p.muestra);   // un objeto a la vista mientras se habla de él
   if(p.muestra&&(p.amplia||p.esperaToque)) fin=inserto(p,fin);
   // Una toma muda también puede entregar una prueba o mostrarla sin añadirla.
   if(p.detalle){
@@ -661,7 +661,7 @@ function fotosDe(p){
   if(puesto) for(const [q] of p.reacciones||[]) lugar(P[q]?.puesto);
   if(p.burbuja) r.push(`assets-hd/burbujas/${p.burbuja}.webp`);
   if(puesto&&(p.burbuja||p.barrido)){ r.push(TRIB+"panorama.webp",TRIB+"barrido.webp"); ["defensa","estrado","fiscalia"].forEach(lugar); }
-  r.push(p.muestra,p.muestraFinal,p.senalar?.img,...[].concat(p.prueba||[]).map(id=>CASO.pruebas[id]?.img)); return [...new Set(r.filter(Boolean))];
+  r.push(p.muestra,p.senalar?.img,...[].concat(p.prueba||[]).map(id=>CASO.pruebas[id]?.img)); return [...new Set(r.filter(Boolean))];
 }
 function sonidosDe(p){
   const r=[p.sfx,...(p.reacciones||[]).map(r=>r[3]),p.escena?.sonido,p.toma?.motor,...[].concat(p.toma?.sfx||[]).map(s=>[].concat(s)[0]),...[...(p.texto||"").matchAll(/\[x=([\w-]+)\]/g)].map(m=>m[1])];
