@@ -8,6 +8,24 @@ const TARJETA=P+"v14-tarjeta.svg", LAMINA=P+"v14-lamina.svg", LAMINA_DORSO=P+"v1
 // Tres frases que no son del dueño: hacían falta para cuando se presenta algo que su guion no comenta
 const NADA=[{quien:"justo", texto:"(Mejor le enseño otra cosa.)"}];
 const ERROR_PRESENTAR=[{quien:"juez", gesto:"incredulidad", dano:true, texto:"No veo qué tiene que ver, señor Hayes."}, {quien:"justo", gesto:"nervios", texto:"(Yo tampoco. Mejor lo miro otra vez.)"}];
+const DOS_FILAS=[
+  {quien:"justo", gesto:"firme", texto:"¡PROTESTO! Del D4 al armario hay dos filas enteras."},
+  {quien:"hertz", gesto:"nervioso", texto:"Le he dicho que no estoy acostumbrado a contestar tan poco. ¡Me dejo cosas!"},
+  {quien:"justo", gesto:"firme", texto:"Y después de pulsarlo, ¿volvió al D4?"},
+  {quien:"hertz", gesto:"nervioso", texto:"No me podía sentar."},
+  {quien:"justo", gesto:"normal", texto:"¿Por qué?"},
+  {quien:"hertz", gesto:"suplica", texto:"Se había caído el agua. Toda. Corría pasillo abajo."},
+  {quien:"justo", gesto:"confianza", texto:"Precisamente por eso yo habría subido los pies al..."},
+  {quien:"hertz", gesto:"entusiasmo", sfx:"badum", velocidad:"rapido", texto:"¡Porque había un pie en mi asiento!"},
+  {quien:"juez", gesto:"incredulidad", texto:"¿Suelto?"},
+  {quien:"hertz", gesto:"entusiasmo", texto:"¡No! ¡Con Weasley al otro extremo! Le dije que levantase las piernas."},
+  {quien:"justo", gesto:"normal", texto:"Y supongo que en el D3 tampoco había sitio para usted."},
+  {quien:"hertz", gesto:"firme", texto:"Ahí estaba yo. Una bufanda debajo del hervidor. La otra ya la había escurrido dos veces."},
+  {quien:"remi", gesto:"pensativa", texto:"¿La de las rayitas?"},
+  {quien:"hertz", gesto:"nervioso", texto:"Sí. ¿Cómo lo sabe?"},
+  {quien:"remi", gesto:"normal", texto:"Te la has puesto hoy. ¿No te molesta?"},
+  {reacciones:[["hertz", "nervioso", 520]]},
+  {quien:"hertz", gesto:"cabizbajo", texto:"Un poco."}];
 const SOBRE_EL_DIARIO1=[
           {quien:"justo", texto:"(Si le enseño la página, me la confisca. Si le enseño el dedo, puede que también.)"},
           {quien:"justo", texto:"Oficial, ¿a todos les enseñan a escribir en mayúsculas?"},
@@ -19,6 +37,11 @@ const SOBRE_EL_DIARIO2=[
           {quien:"justo", gesto:"normal", texto:"No exactamente."},
           {quien:"bluff", gesto:"guino", texto:"Pues cuando sepas en qué me he equivocado, me avisas."}];
 const SOBRE_EL_DIARIO3=[
+              {quien:"justo", gesto:"pensativo", texto:"(En la ficha anoté algo de ese compartimiento.)"}];
+const SOBRE_EL_DIARIO4=[
+              {quien:"justo", gesto:"pensativo", texto:"(En la ficha anoté algo de ese compartimiento.)"},
+              {quien:"justo", gesto:"pensativo", texto:"(Primero quiero oír cómo llegó Bluff a esa conclusión.)"}];
+const SOBRE_EL_DIARIO5=[
               {quien:"justo", gesto:"pensativo", texto:"El diario... ¿Por qué no lo guardó usted?"},
               {quien:"hertz", gesto:"firme", texto:"Porque tenía las manos ocupadas."},
               {quien:"justo", gesto:"normal", texto:"¿Con qué?"},
@@ -1677,6 +1700,12 @@ CASOS_HD.caso2={
         {quien:"bluff", gesto:"normal", texto:"A todos. Les leyeron el inventario antes de hacerse la foto con la caja en la pista."},
         {nombre:"Reaper", texto:"Yo cerré los ojos en ésa."},
         {quien:"juez", gesto:"derecha", texto:"Señor Hayes, puede interrogar al testigo."}],
+      pista:[
+        {quien:"remi", gesto:"pensativa", texto:"Dos bufandas y un paraguas."},
+        {quien:"remi", gesto:"susurrando", texto:"Yo también metí la mano ahí arriba, ¿te acuerdas? Y no saqué ningún paraguas."},
+        {quien:"justo", gesto:"normal", texto:"¿Y qué sacaste?"},
+        {quien:"remi", gesto:"normal", texto:"Dos pelusas y una ruedita."},
+        {quien:"remi", gesto:"complice", texto:"Ah. Y la otra cosa."}],
       responde:{
         fosforo:[
           {quien:"justo", gesto:"normal", texto:"¿Y esto?"},
@@ -1726,9 +1755,16 @@ CASOS_HD.caso2={
             {quien:"justo", gesto:"normal", texto:"¿Y las huellas? Mi cliente lleva guantes."},
             {quien:"bluff", gesto:"seriedad", sfx:"badum", velocidad:"normal", texto:"Esa noche los tenía en el bolsillo. Dobladitos. Sin una mancha."},
             {quien:"justo", gesto:"firme", texto:"¡...!"},
-            {quien:"justo", gesto:"normal", texto:"O sea, que se los había quitado antes de..."},
-            {quien:"fiscal", gesto:"soberbia", texto:"De tocar el arma. Sigue. Lo estás haciendo muy bien."},
-            {quien:"justo", gesto:"nervios", texto:"(No voy a preguntar nada más sobre guantes en mi vida.)"}]},
+            {opciones:[
+              {texto:"Seguir preguntando por los guantes", lineas:[
+                {quien:"justo", gesto:"normal", texto:"O sea, que se los había quitado antes de..."},
+                {quien:"fiscal", gesto:"soberbia", texto:"De tocar el arma. Sigue. Lo estás haciendo muy bien."},
+                {quien:"justo", gesto:"nervios", texto:"(No voy a preguntar nada más sobre guantes en mi vida.)"}]},
+              {texto:"Dejar los guantes en paz", lineas:[
+                {quien:"justo", gesto:"firme", texto:"De los guantes no tengo más preguntas."},
+                {quien:"juez", gesto:"pregunta", texto:"Yo tengo una. ¿Cuándo se los quitó?"},
+                {quien:"fiscal", gesto:"habla", texto:"Antes de tocar el arma, usía."},
+                {quien:"fiscal", gesto:"soberbia", texto:"El abogado acaba de darse cuenta. Por eso no pregunta."}]}]}]},
         {texto:"De encima del D3 sacamos dos bufandas y un paraguas. Ni un documento. Puedo enseñarles la bolsa.", gesto:"testimonio", contra:["diario", "copia"],
           presionar:[
             {quien:"justo", gesto:"normal", texto:"Voy a darle una oportunidad de pensárselo. ¿Ni un papel?"},
@@ -1824,6 +1860,13 @@ CASOS_HD.caso2={
             {quien:"fiscal", gesto:"habla", texto:"Todo."},
             {quien:"bluff", gesto:"risa", texto:"Vaya. Ahora sí me dejan."}]}]},
     {punto:"Testimonio 2", testimonio:"El diario", quien:"bluff", musica:"allegro", cierraCon:["arriba", "vecino"], error:ERROR_PRESENTAR,
+      pista:[
+        {quien:"remi", gesto:"pensativa", texto:"Bluff dice que solo pudo tocarlo Reaper."},
+        {quien:"justo", gesto:"normal", texto:"Es que él se lo cree."},
+        {quien:"remi", gesto:"normal", texto:"En mi casa también juraban que el chocolate solo lo tocaba yo."},
+        {quien:"remi", gesto:"burlona", texto:"Y nadie preguntó dónde estaba guardado."},
+        {quien:"justo", gesto:"normal", texto:"¿Y lo tocabas tú?"},
+        {quien:"remi", gesto:"entusiasmada", texto:"¡Ese es otro caso!"}],
       declaraciones:[
         {texto:"Al detenerlo registramos sus cosas. Las del chico. Una por una.", gesto:"normal",
           presionar:[
@@ -1853,7 +1896,11 @@ CASOS_HD.caso2={
             {quien:"justo", gesto:"grito", texto:"¡No es el momento, Remi!"},
             {quien:"bluff", gesto:"normal", texto:"Uno por cada dos asientos. Y gracias."},
             {quien:"juez", gesto:"pregunta", texto:"¿Y si el vecino quiere coger algo a mitad de viaje?"},
-            {quien:"bluff", gesto:"seriedad", texto:"Le pasa a uno el abrigo por la cara, señoría. Así funciona."}]},
+            {quien:"bluff", gesto:"seriedad", texto:"Le pasa a uno el abrigo por la cara, señoría. Así funciona."}],
+          responde:{
+            plano:[
+              {quien:"justo", gesto:"pensativo", texto:"(Con esto puedo enseñar dónde se sentaba cada uno. Antes quiero saber qué comprobó Bluff.)"}],
+            diario:SOBRE_EL_DIARIO3, copia:SOBRE_EL_DIARIO3}},
         {texto:"Reconocimos la letra del chico. El diario es suyo.", gesto:"seriedad",
           presionar:[
             {quien:"justo", gesto:"normal", texto:"¿Toda la letra es de mi cliente?"},
@@ -1875,7 +1922,20 @@ CASOS_HD.caso2={
             {quien:"bluff", gesto:"nervios", texto:"..."},
             {quien:"bluff", gesto:"seriedad", texto:"No, chico."},
             {reacciones:[["fiscal", "lectura", 350], ["bluff", "sospecha", 610]]},
-            {quien:"bluff", gesto:"seriedad", texto:"Si quieres que diga otra cosa, sube tú."}]},
+            {quien:"bluff", gesto:"seriedad", texto:"Si quieres que diga otra cosa, sube tú."},
+            {opciones:[
+              {texto:"Preguntar por qué solo a Reaper", lineas:[
+                {quien:"justo", gesto:"firme", texto:"¿Por qué registró a fondo solo a mi cliente?"},
+                {quien:"bluff", gesto:"seriedad", texto:"Tenía un rifle y una foto del chico arrodillado al lado."},
+                {quien:"bluff", gesto:"recuperacion", texto:"Con eso, uno deja de buscar."},
+                {quien:"justo", gesto:"normal", texto:"¿Y si pudiera volver a empezar?"},
+                {quien:"bluff", gesto:"normal", texto:"Registraría hasta al capitán. Y eso que me cae bien."}]},
+              {texto:"Dejarlo ahí", lineas:[
+                {quien:"justo", gesto:"normal", texto:"No tengo más preguntas sobre eso, inspector."},
+                {quien:"bluff", gesto:"normal", texto:"¿Ya está?"},
+                {quien:"justo", gesto:"confianza", texto:"Ya está."},
+                {quien:"bluff", gesto:"guino", texto:"Entonces, ¿puedo ir a preguntar por mi maleta?"},
+                {quien:"juez", gesto:"negacion", texto:"Todavía no, inspector."}]}]}]},
         {texto:"De los pasajeros, el único que pudo tocarlo en vuelo fue él.", gesto:"normal", contra:"plano", antes:["arriba", "vecino"],
           presionar:[
             {quien:"justo", gesto:"normal", texto:"Una pregunta fácil. ¿Qué le convenció de que nadie más lo había tocado?"},
@@ -1889,7 +1949,9 @@ CASOS_HD.caso2={
             {quien:"justo", gesto:"pensativo", texto:"(Con razón contestó enseguida.)"}],
           prematura:[
             {quien:"justo", gesto:"pensativo", texto:"(Con esto puedo enseñar dónde se sentaba cada uno. Antes quiero saber qué comprobó Bluff.)"}],
-          contraLineas:[]}]},
+          contraLineas:[],
+          responde:{
+            diario:SOBRE_EL_DIARIO4, copia:SOBRE_EL_DIARIO4}}]},
     {quien:"justo", gesto:"pensativo", texto:"(¿Qué documento me sirve para poner a prueba el razonamiento de Bluff?)", presentar:["tarjeta","nota"], lineas:[], error:ERROR_PRESENTAR,
       casos:{
         libreta:{vuelve:true, lineas:[
@@ -1994,6 +2056,16 @@ CASOS_HD.caso2={
     {quien:"hertz", gesto:"entusiasmo", texto:"Una pregunta que no pudiera contestar con un sí o un no. ¡Ésa!"},
     {quien:"justo", gesto:"pensativo", texto:"(Ayer el fiscal le pidió que contestara solo lo que le preguntasen. Por fin le ha salido.)"},
     {punto:"Testimonio 3", testimonio:"Cuatro minutos", quien:"hertz", musica:"moderato", error:ERROR_PRESENTAR,
+      pista:[
+        {no:"sabeCocina", quien:"remi", gesto:"decepcionada", texto:"Habla poquísimo. Me está quedando la página en blanco."},
+        {no:"sabeCocina", quien:"justo", gesto:"normal", texto:"Le han dicho que conteste solo lo que le pregunten."},
+        {no:"sabeCocina", quien:"remi", gesto:"impaciente", texto:"¡Pues pregúntale!"},
+        {no:"sabeCocina", quien:"remi", gesto:"pensativa", texto:"¿Cómo sabe alguien, a oscuras, que han pasado cuatro minutos?"},
+        {si:"sabeCocina", quien:"remi", gesto:"dibujando", texto:"Ya tengo a Hertz dibujado. Me faltan los pies."},
+        {si:"sabeCocina", quien:"justo", gesto:"normal", texto:"Está sentado. Van debajo del asiento."},
+        {si:"sabeCocina", quien:"remi", gesto:"pensativa", texto:"¿Todo el apagón?"},
+        {si:"sabeCocina", quien:"justo", gesto:"normal", texto:"Eso ha dicho."},
+        {si:"sabeCocina", quien:"remi", gesto:"dibujando", texto:"Pues se los dejo a lápiz."}],
       declaraciones:[
         {texto:"Me senté en el D4 y no me levanté hasta que volvió la luz.", gesto:"firme", contra:"plano", antes:["rearme"],
           presionar:[
@@ -2004,24 +2076,7 @@ CASOS_HD.caso2={
             {quien:"juez", gesto:"comprension", texto:"Ah."}],
           prematura:[
             {quien:"justo", gesto:"pensativo", texto:"(Aquí está el D4. De acuerdo. ¿Qué ha hecho este hombre que no pudiera hacer sentado?)"}],
-          contraLineas:[
-            {quien:"justo", gesto:"firme", texto:"¡PROTESTO! Del D4 al armario hay dos filas enteras."},
-            {quien:"hertz", gesto:"nervioso", texto:"Le he dicho que no estoy acostumbrado a contestar tan poco. ¡Me dejo cosas!"},
-            {quien:"justo", gesto:"firme", texto:"Y después de pulsarlo, ¿volvió al D4?"},
-            {quien:"hertz", gesto:"nervioso", texto:"No me podía sentar."},
-            {quien:"justo", gesto:"normal", texto:"¿Por qué?"},
-            {quien:"hertz", gesto:"suplica", texto:"Se había caído el agua. Toda. Corría pasillo abajo."},
-            {quien:"justo", gesto:"confianza", texto:"Precisamente por eso yo habría subido los pies al..."},
-            {quien:"hertz", gesto:"entusiasmo", sfx:"badum", velocidad:"rapido", texto:"¡Porque había un pie en mi asiento!"},
-            {quien:"juez", gesto:"incredulidad", texto:"¿Suelto?"},
-            {quien:"hertz", gesto:"entusiasmo", texto:"¡No! ¡Con Weasley al otro extremo! Le dije que levantase las piernas."},
-            {quien:"justo", gesto:"normal", texto:"Y supongo que en el D3 tampoco había sitio para usted."},
-            {quien:"hertz", gesto:"firme", texto:"Ahí estaba yo. Una bufanda debajo del hervidor. La otra ya la había escurrido dos veces."},
-            {quien:"remi", gesto:"pensativa", texto:"¿La de las rayitas?"},
-            {quien:"hertz", gesto:"nervioso", texto:"Sí. ¿Cómo lo sabe?"},
-            {quien:"remi", gesto:"normal", texto:"Te la has puesto hoy. ¿No te molesta?"},
-            {reacciones:[["hertz", "nervioso", 520]]},
-            {quien:"hertz", gesto:"cabizbajo", texto:"Un poco."}]},
+          contraLineas:DOS_FILAS},
         {texto:"Antes de despegar, Abel le dijo a Weasley que al día siguiente se acababa todo para él.", gesto:"cabizbajo",
           presionar:[
             {quien:"justo", gesto:"normal", texto:"¿En qué tono lo dijo?"},
@@ -2050,16 +2105,17 @@ CASOS_HD.caso2={
             {reacciones:[["fiscal", "reposo", 590]]},
             {quien:"hertz", gesto:"nervioso", texto:"¿Cuántas palabras llevo?"},
             {quien:"fiscal", gesto:"habla", texto:"Una de más."},
-            {quien:"hertz", gesto:"suplica", revela:"rearme", texto:"Puedo quitar «cocina»."},
+            {marca:"sabeCocina", quien:"hertz", gesto:"suplica", revela:"rearme", texto:"Puedo quitar «cocina»."},
             {no:"parte", prueba:"parte", muestra:P+"v14-parte.svg", toma:{"ms": 440, "sfx": "paginas"}}]},
-        {texto:"Activé el rearme automático en la cocina. Tarda cuatro minutos.", gesto:"nervioso", oculta:"rearme",
+        {texto:"Activé el rearme automático en la cocina. Tarda cuatro minutos.", gesto:"nervioso", oculta:"rearme", contra:"plano",
           presionar:[
             {quien:"hertz", gesto:"entusiasmo", texto:"¡No, el automático de la cocina! Lo pulsé en cuanto se fue la luz. A los cuatro minutos vuelve la..."},
             {reacciones:[["fiscal", "reposo", 590]]},
             {quien:"hertz", gesto:"nervioso", texto:"¿Cuántas palabras llevo?"},
             {quien:"fiscal", gesto:"habla", texto:"Una de más."},
             {quien:"hertz", gesto:"suplica", texto:"Puedo quitar «cocina»."},
-            {no:"parte", prueba:"parte", muestra:P+"v14-parte.svg", toma:{"ms": 440, "sfx": "paginas"}}]},
+            {no:"parte", prueba:"parte", muestra:P+"v14-parte.svg", toma:{"ms": 440, "sfx": "paginas"}}],
+          contraLineas:DOS_FILAS},
         {texto:"Llevaba los auriculares cuando oí el estampido. Fue durante el corte.", gesto:"firme",
           presionar:[
             {quien:"justo", gesto:"normal", texto:"¿Le sonó igual que el disparo de Paso Invierno?"},
@@ -2071,6 +2127,20 @@ CASOS_HD.caso2={
             {quien:"justo", gesto:"firme", texto:"¿Cómo que le pasó igual?"},
             {quien:"hertz", gesto:"nervioso", texto:"..."},
             {quien:"hertz", gesto:"suplica", texto:"¿Le traigo un trapo?"},
+            {opciones:[
+              {texto:"Insistir con los pies mojados", lineas:[
+                {quien:"justo", gesto:"firme", texto:"Primero dígame dónde se los mojó usted."},
+                {quien:"hertz", gesto:"firme", texto:"En el avión."},
+                {quien:"justo", gesto:"firme", texto:"¿En qué parte del avión?"},
+                {quien:"hertz", gesto:"firme", texto:"En el suelo."},
+                {quien:"fiscal", gesto:"ironia", texto:"Bien contestado."},
+                {quien:"justo", gesto:"pensativo", texto:"(Y lo peor es que no ha mentido.)"}]},
+              {texto:"Dejar que traiga el trapo", lineas:[
+                {quien:"juez", gesto:"comprension", texto:"Se lo agradecería mucho."},
+                {quien:"hertz", gesto:"firme", texto:"No tengo."},
+                {quien:"hertz", gesto:"presumido", texto:"Lo decía por educación."},
+                {quien:"juez", gesto:"preocupacion", texto:"..."},
+                {quien:"juez", gesto:"reposo", texto:"Continúe, señor Hayes. Lo escucho descalzo."}]}]},
             {no:"parte", prueba:"parte", muestra:P+"v14-parte.svg", toma:{"ms": 440, "sfx": "paginas"}}]},
         {texto:"Cuando volvió la luz, Weasley guardó el diario y fue hacia atrás.", gesto:"firme",
           presionar:[
@@ -2081,7 +2151,7 @@ CASOS_HD.caso2={
             {quien:"justo", gesto:"normal", texto:"¿Se sentó?"},
             {quien:"hertz", gesto:"firme", texto:"Tenía que secar el suelo."}],
           responde:{
-            diario:SOBRE_EL_DIARIO3, copia:SOBRE_EL_DIARIO3}}]},
+            diario:SOBRE_EL_DIARIO5, copia:SOBRE_EL_DIARIO5}}]},
     {quien:"justo", gesto:"firme", texto:"Señor Hertz. Díganos todo lo que hizo desde que salió del D4. Tómese su tiempo."},
     {quien:"hertz", gesto:"nervioso", texto:"¿Todo?"},
     {quien:"fiscal", gesto:"soberbia", texto:"Has querido ser tú."},
@@ -2120,6 +2190,11 @@ CASOS_HD.caso2={
     {quien:"bertha", gesto:"firme", texto:"Entre que levanta el brazo y pega usted en la mesa. ¡Le sobra medio segundo!"},
     {reacciones:[["juez", "pensativo", 490], ["juez", "preocupacion", 440]]},
     {punto:"Testimonio 4", testimonio:"La última orden", quien:"bertha", musica:"allegro", error:ERROR_PRESENTAR,
+      pista:[
+        {quien:"remi", gesto:"pensativa", texto:"Dos linternas nuevas, y va y se duerme."},
+        {quien:"justo", gesto:"normal", texto:"Era de noche, Remi."},
+        {quien:"remi", gesto:"entusiasmada", texto:"¡Por eso!"},
+        {quien:"remi", gesto:"inspirada", texto:"Yo habría hecho perros en el techo hasta que me riñeran."}],
       responde:{
         carta:[
           {quien:"justo", gesto:"normal", texto:"Tengo aquí una copia de la carta de una niña de siete años."},
@@ -2144,6 +2219,19 @@ CASOS_HD.caso2={
             {quien:"bertha", gesto:"acusacion", texto:"¡AL DESPEGAR! [p=190][m=sorpresa]¡Por si se iba la...!"},
             {sfx:"objetos", reacciones:[["bertha", "frustracion", 510]]},
             {quien:"bertha", gesto:"sorpresa", texto:"Por si se producía una emergencia."},
+            {opciones:[
+              {texto:"¿Por si se iba la qué?", lineas:[
+                {quien:"justo", gesto:"firme", texto:"¿Por si se iba la qué?"},
+                {quien:"bertha", gesto:"acusacion", texto:"¡LA PUNTUALIDAD!"},
+                {quien:"juez", gesto:"pregunta", texto:"¿Y para eso lleva dos linternas?"},
+                {quien:"bertha", gesto:"acusacion", texto:"¡UNA POR CADA AGUJA DEL RELOJ!"},
+                {quien:"juez", gesto:"reposo", texto:"Mi reloj tiene tres."},
+                {quien:"bertha", gesto:"sorpresa", texto:"¡...!"},
+                {quien:"bertha", gesto:"acusacion", texto:"¡PUES LLEVE TRES!"}]},
+              {texto:"Pasar a otra cosa", lineas:[
+                {quien:"justo", gesto:"normal", texto:"No hace falta que termine la frase, oficial."},
+                {quien:"bertha", gesto:"acusacion", texto:"¡YA ESTABA TERMINADA!"},
+                {quien:"justo", gesto:"pensativo", texto:"(Le faltaba una palabra.)"}]}]},
             {si:"vioLana", quien:"justo", gesto:"firme", texto:"Oficial, del gancho de Stone colgaba un hilo de lana azul. ¿De qué color es su chaqueta?"},
             {si:"vioLana", quien:"bertha", gesto:"acusacion", texto:"¡La mía es gris! ¡La de Abel es la que suelta pelusa! ¡Todavía tengo el cuello lleno!"},
             {si:"vioLana", quien:"justo", gesto:"normal", texto:"¿El cuello?"},

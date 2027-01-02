@@ -35,106 +35,126 @@ APE=L('''
 2959:saludo 2961:comprension 2963:dos_dedos 2965:habla 2967:nervios 2969* 2971:habla 2973:normal 2975:acusacion 2977* 2979:burlona
 ''',sala=True,voz=('Secretario',))
 def dec(n,g,**k): return dict(texto=limpia(re.sub(r'^> \d+\\?\. ','',M[n]).strip()),gesto=g,**k)
+def elige(*O):      # una elección en medio de una presión
+    return [Raw('{opciones:[\n'+',\n'.join('              {texto:"%s", lineas:[\n%s]}'%(t,blk(l,16)) for t,l in O)+']}')]
 T1=dict(punto='Testimonio 1',testimonio='El registro del avión',quien='bluff',musica='moderato',
  entre=L('2988:sorpresa,musica=null 2990:risa 2992:habla,prueba=rifle 2997:nervios 2999:mesa,sfx=deskslam 3001:normal 3003 3005:derecha'.replace('2999:mesa,sfx=deskslam','2999:firme'),sala=True,voz=R),
  declaraciones=[dec(2983,'normal',presionar=L('3009-3027 3009:marca=maletaJuez 3011:normal 3013:pregunta 3015:normal 3017:pregunta 3019:nervios 3021:comprension 3023* 3025:comprension 3027:habla',**S)),
   dec(2984,'seriedad',presionar=L('3033-3055 3035:dos_dedos 3039:normal 3043:normal 3047* 3049:risa 3051:nervios 3053:seriedad 3055:recuperacion',sala=True,voz=R)),
-  dec(2985,'dos_dedos',presionar=L('3061-3075 3063:normal 3067:seriedad,sfx=badum,velocidad=normal 3073:soberbia 3075:nervios',**S)),
-  dec(2986,'testimonio',presionar=L('3081-3097 3083:normal 3087:risa 3089* 3091:seriedad 3093:normal 3097:burlona',**S),contra=['diario','copia'],
+  dec(2985,'dos_dedos',presionar=L('3061-3069 3063:normal 3067:seriedad,sfx=badum,velocidad=normal',**S)+elige(
+    ('Seguir preguntando por los guantes',L('3073-3077 3075:soberbia 3077:nervios',**S)),
+    ('Dejar los guantes en paz',L('3081-3087 3081:firme 3083:pregunta 3085:habla 3087:soberbia',**S)))),
+  dec(2986,'testimonio',presionar=L('3093-3109 3095:normal 3099:risa 3101* 3103:seriedad 3105:normal 3109:burlona',**S),contra=['diario','copia'],
    contraLineas=L('''
-3147:firme 3149*sfx=objetos 3151:normal 3153:normal 3155:confianza 3157:pregunta 3159:firme,sfx=revelacion 3161:documento
-@si=rutaA 3169:documento 3171:normal 3175:nervios 3177:habla 3179:normal 3181:pensativo 3183:dibujando 3185:firme 3187:lectura 3189:preocupacion 3191:firme
-@si=rutaB 3197:firme 3199*sfx=murmullo 3201:nervios 3203:confianza 3205:nervios
+3173:firme 3175*sfx=objetos 3177:normal 3179:normal 3181:confianza 3183:pregunta 3185:firme,sfx=revelacion 3187:documento
+@si=rutaA 3195:documento 3197:normal 3201:nervios 3203:habla 3205:normal 3207:pensativo 3209:dibujando 3211:firme 3213:lectura 3215:preocupacion 3217:firme
+@si=rutaB 3223:firme 3225*sfx=murmullo 3227:nervios 3229:confianza 3231:nervios
 {si:"rutaB", quien:"fiscal", gesto:"acusacion", burbuja:"un-momento", musica:"suspenso", texto:"Has dicho que es de Stone."}
-@si=rutaB 3211:firme 3213:soberbia 3215:nervios 3217:habla 3219:pensativo 3221:habla 3223*sfx=paginas 3225:nervios 3227:documento 3229:sorpresa,sfx=shock 3231:~ 3233:nervios 3235:argumento 3237:soberbia 3239:nervios
-3243:soberbia,musica=null,sfx=badum,destello=true,velocidad=normal 3247:grito,sfx=shock 3249:sorpresa 3251:nervios 3253:seriedad 3255:habla 3257:grito 3259* 3261:seriedad 3263:advertencia 3265* 3267:preocupacion 3269* 3271:seriedad 3273:habla 3275:seriedad 3277* 3279:advertencia
+@si=rutaB 3237:firme 3239:soberbia 3241:nervios 3243:habla 3245:pensativo 3247:habla 3249*sfx=paginas 3251:nervios 3253:documento 3255:sorpresa,sfx=shock 3257:~ 3259:nervios 3261:argumento 3263:soberbia 3265:nervios
+3269:soberbia,musica=null,sfx=badum,destello=true,velocidad=normal 3273:grito,sfx=shock 3275:sorpresa 3277:nervios 3279:seriedad 3281:habla 3283:grito 3285* 3287:seriedad 3289:advertencia 3291* 3293:preocupacion 3295* 3297:seriedad 3299:habla 3301:seriedad 3303* 3305:advertencia
 A El secretario entrega a la defensa una copia de la página nueve con la foto del diario.
-3283:normal 3285:habla
-@si=rutaB 3289:habla 3291:acusacion 3293:nervios 3295:soberbia 3297:pensativo
-@si=rutaA 3303:ironia 3305:normal 3307:risa 3309:nervios 3311:pensativo
-3317:preocupacion,musica=suspenso 3319:nervios 3321* 3323:ironia 3325:~ 3327:firme 3329:nervios 3331:derecha,musica=null 3333:normal 3335:habla 3337:risa
+3309:normal 3311:habla
+@si=rutaB 3315:habla 3317:acusacion 3319:nervios 3321:soberbia 3323:pensativo
+@si=rutaA 3329:ironia 3331:normal 3333:risa 3335:nervios 3337:pensativo
+3343:preocupacion,musica=suspenso 3345:nervios 3347* 3349:ironia 3351:~ 3353:firme 3355:nervios 3357:derecha,musica=null 3359:normal 3361:habla 3363:risa
 ''',sala=True))],
- responde={'fosforo':L('3103-3109 3105:normal 3111*',**S),'carta':L('3117-3127 3117:comprension 3119:~ 3121* 3123:nervios 3125:comprension 3127:pensativo',**S),
-  'diario':L('3133-3137 3133:normal 3137:guino',**S)})
+ pista=L('3115-3123 3115:pensativa 3117:susurrando 3119:normal 3121:normal 3123:complice',**S),
+ responde={'fosforo':L('3129-3135 3131:normal 3137*',**S),'carta':L('3143-3153 3143:comprension 3145:~ 3147* 3149:nervios 3151:comprension 3153:pensativo',**S),
+  'diario':L('3159-3163 3159:normal 3163:guino',**S)})
 
 T2=dict(punto='Testimonio 2',testimonio='El diario',quien='bluff',musica='allegro',cierraCon=['arriba','vecino'],declaraciones=[
- dec(3341,'normal',presionar=L('3349-3365 3349:nervios 3351:sorprendida 3353:nervios 3355:ironia 3357:firme 3359:dos_dedos 3363:normal 3365:comprension,revela=arriba',**S)),
- dec(3342,'pensativo'.replace('pensativo','normal'),hasta='arriba',presionar=L('3373-3383 3375:risa 3377:nervios 3379:comprension 3381:confianza 3383:guino',**S)),
- dict(texto='Estaba en el compartimiento superior del asiento D3.',gesto='normal',oculta='arriba',presionar=L('3389-3403 3391:risa 3393:pensativo 3395:sorprendida 3397:grito 3399:normal 3401:pregunta 3403:seriedad',**S)),
- dec(3343,'seriedad',presionar=L('3409-3425 3411:normal 3415:seriedad 3417:advertencia 3419:nervios 3421:preocupacion 3423* 3425:preocupacion',**S)),
- dec(3344,'dos_dedos',presionar=L('3431-3443 3433:normal 3437:nervios 3441:nervios 3443:seriedad 3445* 3447:seriedad',**S)),
- dec(3345,'normal',presionar=L('3453-3469 3455:normal 3459:normal 3463:nervios 3465* 3467:nervios,revela=vecino 3469:pensativo',**S),contra='plano',antes=['arriba','vecino'],prematura=L('3473:pensativo',**S),contraLineas=[])])
-DOC=dict(casos=[('libreta',True,L('3481:~ 3483:normal 3485:~ 3487:advertencia 3489:~ 3491:nervios',**S)),
- ('tarjeta',False,L('3499:documento 3501:normal 3503:confianza 3505:nervios 3507:sospecha 3509:nervios 3511* 3513* 3515:ironia'.replace('3507:sospecha','3507:normal'),**S)),
- ('nota',False,L('3527:documento 3525:risa 3529:dos_dedos 3531:confianza 3533:normal 3535:firme 3537:normal 3539:firme 3541:sorpresa 3543:nervios 3545:derrota'.replace('3527:documento 3525:risa','3525:risa 3527:firme'),**S))])
+ dec(3367,'normal',presionar=L('3375-3391 3375:nervios 3377:sorprendida 3379:nervios 3381:ironia 3383:firme 3385:dos_dedos 3389:normal 3391:comprension,revela=arriba',**S)),
+ dec(3368,'pensativo'.replace('pensativo','normal'),hasta='arriba',presionar=L('3399-3409 3401:risa 3403:nervios 3405:comprension 3407:confianza 3409:guino',**S)),
+ dict(texto='Estaba en el compartimiento superior del asiento D3.',gesto='normal',oculta='arriba',presionar=L('3415-3429 3417:risa 3419:pensativo 3421:sorprendida 3423:grito 3425:normal 3427:pregunta 3429:seriedad',**S),
+  responde={'plano':L('3523:pensativo',**S),'diario':L('3529:pensativo',**S)}),
+ dec(3369,'seriedad',presionar=L('3435-3451 3437:normal 3441:seriedad 3443:advertencia 3445:nervios 3447:preocupacion 3449* 3451:preocupacion',**S)),
+ dec(3370,'dos_dedos',presionar=L('3457-3469 3459:normal 3463:nervios 3467:nervios 3469:seriedad 3471* 3473:seriedad',**S)+elige(
+    ('Preguntar por qué solo a Reaper',L('3477-3485 3477:firme 3479:seriedad 3481:recuperacion 3483:normal 3485:normal',**S)),
+    ('Dejarlo ahí',L('3489-3497 3489:normal 3491:normal 3493:confianza 3495:guino 3497:negacion',**S)))),
+ dec(3371,'normal',presionar=L('3503-3519 3505:normal 3509:normal 3513:nervios 3515* 3517:nervios,revela=vecino 3519:pensativo',**S),contra='plano',antes=['arriba','vecino'],prematura=L('3523:pensativo',**S),contraLineas=[],
+  responde={'diario':L('3529-3531 3529:pensativo 3531:pensativo',**S)})],
+ pista=L('3537-3547 3537:pensativa 3539:normal 3541:normal 3543:burlona 3545:normal 3547:entusiasmada',**S))
+DOC=dict(casos=[('libreta',True,L('3555:~ 3557:normal 3559:~ 3561:advertencia 3563:~ 3565:nervios',**S)),
+ ('tarjeta',False,L('3573:documento 3575:normal 3577:confianza 3579:nervios 3581:sospecha 3583:nervios 3585* 3587* 3589:ironia'.replace('3581:sospecha','3581:normal'),**S)),
+ ('nota',False,L('3601:documento 3599:risa 3603:dos_dedos 3605:confianza 3607:normal 3609:firme 3611:normal 3613:firme 3615:sorpresa 3617:nervios 3619:derrota'.replace('3601:documento 3599:risa','3599:risa 3601:firme'),**S))])
 # El fiscal devuelve el mismo documento que recibió del jugador.
 for documento, vuelve, pasos in DOC['casos']:
     if not vuelve:
-        pasos.extend(L(f'3553:habla 3555*objeto={documento} 3557:argumento 3559:firme 3561*objeto={documento} 3563:soberbia 3565:pensativo',**S))
-PAS=[('Avtomat Raskolnikov',True,L('3571:protesto 3573:habla 3575:nervios 3577:pensativo 3579:preocupacion 3581:habla 3583:nervios 3585:ironia 3587*',**S)),
- ('Bertha Cannon',True,L('3593:pregunta 3595:~ 3597:preocupacion 3599:nervios',**S)),
+        pasos.extend(L(f'3627:habla 3629*objeto={documento} 3631:argumento 3633:firme 3635*objeto={documento} 3637:soberbia 3639:pensativo',**S))
+PAS=[('Avtomat Raskolnikov',True,L('3645:protesto 3647:habla 3649:nervios 3651:pensativo 3653:preocupacion 3655:habla 3657:nervios 3659:ironia 3661*',**S)),
+ ('Bertha Cannon',True,L('3667:pregunta 3669:~ 3671:preocupacion 3673:nervios',**S)),
  ('Gean Hertz',False,L('''
-3607:protesto,burbuja=protesto,enPose=true,espera=400,musica=null 3609:normal 3611:firme,musica=persecucion 3613:risa 3615:nervios 3617:grito,sfx=shock 3619:firme 3621:nervios 3623:~ 3625:mazo,sfx=mazo 3627:pensativo 3629:habla,musica=null 3631:nervios 3633:habla 3635:pensativo 3637:entusiasmada 3639:confianza 3641:soberbia 3643:normal 3645:argumento 3647:grito 3649:ironia 3651* 3653:nervios 3655:~ 3657:nervios 3659:~
+3681:protesto,burbuja=protesto,enPose=true,espera=400,musica=null 3683:normal 3685:firme,musica=persecucion 3687:risa 3689:nervios 3691:grito,sfx=shock 3693:firme 3695:nervios 3697:~ 3699:mazo,sfx=mazo 3701:pensativo 3703:habla,musica=null 3705:nervios 3707:habla 3709:pensativo 3711:entusiasmada 3713:confianza 3715:soberbia 3717:normal 3719:argumento 3721:grito 3723:ironia 3725* 3727:nervios 3729:~ 3731:nervios 3733:~
 ''',**S))]
 PRE3=L('''
 {escena:{quien:"hertz", gesto:"firme", espera:500, queda:700}}
-3665:firme,musica=juicio 3667:habla 3669:firme 3671:derecha 3673:firme 3675:pregunta 3677:firme 3679:pregunta 3681:firme 3683:advertencia,sfx=golpe 3685:entusiasmo 3687:pensativo
+3739:firme,musica=juicio 3741:habla 3743:firme 3745:derecha 3747:firme 3749:pregunta 3751:firme 3753:pregunta 3755:firme 3757:advertencia,sfx=golpe 3759:entusiasmo 3761:pensativo
 ''',**S)
 PARTE=L('A @no=parte @prueba=parte El secretario entrega a la defensa el parte de cabina.')[0]
+DOS_FILAS=L('''
+3946:firme 3948:nervioso 3950:firme 3952:nervioso 3954:normal 3956:suplica 3958:confianza 3960:entusiasmo,sfx=badum,velocidad=rapido 3962:incredulidad 3964:entusiasmo 3966:normal 3968:firme 3970:pensativa 3972:nervioso 3974:normal 3976* 3978:cabizbajo
+''',**S)
 T3=dict(punto='Testimonio 3',testimonio='Cuatro minutos',quien='hertz',musica='moderato',declaraciones=[
- dec(3689,'firme',presionar=L('3697:presumido 3699:advertencia 3701:nervioso 3703* 3705:comprension',**S),contra='plano',antes=['rearme'],prematura=L('3814:pensativo',**S),contraLineas=L('''
-3820:firme 3822:nervioso 3824:firme 3826:nervioso 3828:normal 3830:suplica 3832:confianza 3834:entusiasmo,sfx=badum,velocidad=rapido 3836:incredulidad 3838:entusiasmo 3840:normal 3842:firme 3844:pensativa 3846:nervioso 3848:normal 3850* 3852:cabizbajo
-''',**S)),
- dec(3690,'cabizbajo',presionar=L('''
-3711:normal 3713:firme 3715:habla 3717:presumido 3719*sfx=objetos 3721:firme,musica=null 3723*sfx=clac 3725:comprension 3727:entusiasmo 3729* 3731:nervioso 3733:habla 3735:alza
+ dec(3763,'firme',presionar=L('3771:presumido 3773:advertencia 3775:nervioso 3777* 3779:comprension',**S),contra='plano',antes=['rearme'],prematura=L('3914:pensativo',**S),contraLineas='DOS_FILAS'),
+ dec(3764,'cabizbajo',presionar=L('''
+3785:normal 3787:firme 3789:habla 3791:presumido 3793*sfx=objetos 3795:firme,musica=null 3797*sfx=clac 3799:comprension 3801:entusiasmo 3803* 3805:nervioso 3807:habla 3809:alza
 P 11000
-3739:presumido,musica=moderato
+3813:presumido,musica=moderato
 ''',**S)),
- dec(3691,'presumido',hasta='rearme',presionar=L('3745:normal 3747:presumido 3749:incredulidad 3751:entusiasmo 3753:nervios 3755:entusiasmo 3757* 3759:nervioso 3761:habla 3763:suplica,revela=rearme',**S)+[PARTE]),
- dict(texto='Activé el rearme automático en la cocina. Tarda cuatro minutos.',gesto='nervioso',oculta='rearme',presionar=L('3755:entusiasmo 3757* 3759:nervioso 3761:habla 3763:suplica',**S)+[PARTE]),
- dec(3692,'firme',presionar=L('3771:normal 3773:entusiasmo 3775*sfx=golpe,tiembla=1 3777:nervioso 3779:advertencia 3781:firme 3783:firme 3785:nervioso 3787:suplica',**S)+[PARTE]),
- dec(3693,'firme',presionar=L('3793:normal 3795:firme 3797* 3799:cabizbajo 3801:normal 3803:firme',**S),
-  responde={'diario':L('3858:pensativo 3860:firme 3862:normal 3864:presumido 3866:nervios',**S)})])
+ dec(3765,'presumido',hasta='rearme',presionar=L('3819:normal 3821:presumido 3823:incredulidad 3825:entusiasmo 3827:nervios 3829:entusiasmo 3831* 3833:nervioso 3835:habla 3837:suplica,revela=rearme,marca=sabeCocina',**S)+[PARTE]),
+ dict(texto='Activé el rearme automático en la cocina. Tarda cuatro minutos.',gesto='nervioso',oculta='rearme',presionar=L('3829:entusiasmo 3831* 3833:nervioso 3835:habla 3837:suplica',**S)+[PARTE],contra='plano',contraLineas='DOS_FILAS'),
+ dec(3766,'firme',presionar=L('3845:normal 3847:entusiasmo 3849*sfx=golpe,tiembla=1 3851:nervioso 3853:advertencia 3855:firme 3857:firme 3859:nervioso 3861:suplica',**S)+elige(
+    ('Insistir con los pies mojados',L('3865-3875 3865:firme 3867:firme 3869:firme 3871:firme 3873:ironia 3875:pensativo',**S)),
+    ('Dejar que traiga el trapo',L('3879-3887 3879:comprension 3881:firme 3883:presumido 3885:preocupacion 3887:reposo',**S)))+[PARTE]),
+ dec(3767,'firme',presionar=L('3893:normal 3895:firme 3897* 3899:cabizbajo 3901:normal 3903:firme',**S),
+  responde={'diario':L('3984:pensativo 3986:firme 3988:normal 3990:presumido 3992:nervios',**S)})],
+ pista=L('''
+@no=sabeCocina 3920-3926 3920:decepcionada 3922:normal 3924:impaciente 3926:pensativa
+@si=sabeCocina 3930-3938 3930:dibujando 3932:normal 3934:pensativa 3936:normal 3938:dibujando
+''',**S))
 POS3=L('''
-3872:firme 3874:nervioso 3876:soberbia 3878:presumido
+3998:firme 4000:nervioso 4002:soberbia 4004:presumido
 {escena:{quien:"juez", gesto:"preocupacion", espera:900, queda:300}}
 A En la mesa del juez hay una segunda taza.
-3882:entusiasmo,sfx=golpe 3884:firme 3886:firme 3888*sfx=objetos 3890:firme 3892*sfx=murmullo 3894:firme 3896:firme 3898:grito 3900:suplica 3902:nervios 3904:cabizbajo,musica=null,sfx=badum,velocidad=normal
-3908:firme 3910:pensativo 3912:alza 3914:firme 3916:firme 3918:habla 3920:nervioso 3922:habla 3924:nervioso 3926:cabizbajo 3928* 3930:habla 3932*sfx=cronometro
+4008:entusiasmo,sfx=golpe 4010:firme 4012:firme 4014*sfx=objetos 4016:firme 4018*sfx=murmullo 4020:firme 4022:firme 4024:grito 4026:suplica 4028:nervios 4030:cabizbajo,musica=null,sfx=badum,velocidad=normal
+4034:firme 4036:pensativo 4038:alza 4040:firme 4042:firme 4044:habla 4046:nervioso 4048:habla 4050:nervioso 4052:cabizbajo 4054* 4056:habla 4058*sfx=cronometro
 {escena:{quien:"bertha", gesto:"cuenta", espera:500, queda:600}}
 {reacciones:[["juez","mazo"]], sfx:"mazo", musica:"juicio", ms:1300}
-3938:cuenta,sfx=cronometro 3940:incredulidad 3942:firme 3944*
+4064:cuenta,sfx=cronometro 4066:incredulidad 4068:firme 4070*
 ''',**S)
 T4=dict(punto='Testimonio 4',testimonio='La última orden',quien='bertha',musica='allegro',declaraciones=[
- dec(3946,'firme',presionar=L('3953-3961 3955:acusacion 3957:pregunta 3959* 3961:sorpresa',**S)),
- dec(3947,'acusacion',presionar=L('3967:firme 3969:acusacion 3971* 3973:sorpresa',**S)+L('@si=vioLana 3977:firme 3979:acusacion 3981:normal 3983:frustracion',**S),contra='gastadas',contraLineas=L('''
-4029:firme 4031:sorpresa,sfx=shock 4033:confianza 4035:sorpresa 4037:frustracion 4039* 4041:frustracion,musica=null 4043:pregunta 4045:frustracion
+ dec(4072,'firme',presionar=L('4079-4087 4081:acusacion 4083:pregunta 4085* 4087:sorpresa',**S)),
+ dec(4073,'acusacion',presionar=L('4093:firme 4095:acusacion 4097* 4099:sorpresa',**S)+elige(
+    ('¿Por si se iba la qué?',L('4103-4115 4103:firme 4105:acusacion 4107:pregunta 4109:acusacion 4111:reposo 4113:sorpresa 4115:acusacion',**S)),
+    ('Pasar a otra cosa',L('4119-4123 4119:normal 4121:acusacion 4123:pensativo',**S)))+L('@si=vioLana 4127:firme 4129:acusacion 4131:normal 4133:frustracion',**S),contra='gastadas',contraLineas=L('''
+4191:firme 4193:sorpresa,sfx=shock 4195:confianza 4197:sorpresa 4199:frustracion 4201* 4203:frustracion,musica=null 4205:pregunta 4207:frustracion
 ''',**S)),
- dec(3948,'firme',presionar=L('3989-3999 3989:firme 3993:firme 3997:cuenta 3999:pensativo',**S)),
- dec(3949,'acusacion',presionar=L('4005-4023 4007:acusacion 4011:firme 4015:firme 4019:firme 4021:advertencia 4023:firme',**S))],
- responde={'carta':L('4051-4065 4053:sorpresa 4055* 4057:frustracion 4059:~ 4063:nervios 4065:pensativo',**S)})
+ dec(4074,'firme',presionar=L('4139-4149 4139:firme 4143:firme 4147:cuenta 4149:pensativo',**S)),
+ dec(4075,'acusacion',presionar=L('4155-4173 4157:acusacion 4161:firme 4165:firme 4169:firme 4171:advertencia 4173:firme',**S))],
+ pista=L('4179-4185 4179:pensativa 4181:normal 4183:entusiasmada 4185:inspirada',**S),
+ responde={'carta':L('4213-4227 4215:sorpresa 4217* 4219:frustracion 4221:~ 4225:nervios 4227:pensativo',**S)})
 POS4=L('''
-4073:frustracion 4075:frustracion 4077:normal 4079:firme 4081:firme 4083:acusacion,sfx=badum,velocidad=normal
+4235:frustracion 4237:frustracion 4239:normal 4241:firme 4243:firme 4245:acusacion,sfx=badum,velocidad=normal
 {toma:{img:V+"la_senal_de_stone.webp", sfx:"revelacion", ms:2400}}
 A Levanta la palma, rígida. Esta vez la mano termina el gesto, empujando el aire hacia atrás.
 {toma:{img:"negro", sale:300, ms:200}}
-4087:cabizbajo,lugar=tribunal 4089:frustracion 4091:comprension 4093:habla 4095:reposo
+4249:cabizbajo,lugar=tribunal 4251:frustracion 4253:comprension 4255:habla 4257:reposo
 A @muestra=PERFILES Dos siluetas de perfil. Bertha lleva el pelo recogido altísimo. La cabeza de Stone apenas le llega a la nariz.
-4099:susurrando 4101:pensativo 4103:tension 4105* 4107:nervios
+4261:susurrando 4263:pensativo 4265:tension 4267* 4269:nervios
 {quien:"justo", gesto:"pensativo", texto:"(¿Aceptamos que fue una confusión fácil?)"}
 ''',**S)
-ELI=[('Sí. Pedir que termine el interrogatorio',False,L('4113:normal 4115* 4117:comprension 4119:nervioso 4121* 4123:nervios 4125:firme 4127* 4129:firme,velocidad=pausado 4131:pregunta 4133:firme 4135:advertencia 4137:firme 4139*',**S)),
+ELI=[('Sí. Pedir que termine el interrogatorio',False,L('4275:normal 4277* 4279:comprension 4281:nervioso 4283* 4285:nervios 4287:firme 4289* 4291:firme,velocidad=pausado 4293:pregunta 4295:firme 4297:advertencia 4299:firme 4301*',**S)),
  ('No. Mostrar las fichas de Stone y Cannon',False,L('''
 {quien:"justo", gesto:"protesto", burbuja:"protesto", musica:null, enPose:true, espera:700, texto:"..."}
-4147:sorprendida 4149:firme 4151*'''.replace('{quien:"justo", gesto:"protesto", burbuja:"protesto", musica:null, enPose:true, espera:700, texto:"..."}\n','')
+4309:sorprendida 4311:firme 4313*'''.replace('{quien:"justo", gesto:"protesto", burbuja:"protesto", musica:null, enPose:true, espera:700, texto:"..."}\n','')
 ,**S))]
 ELI[1][2][0]=Raw(str(ELI[1][2][0]).replace('{quien:"remi"','{burbuja:"protesto", voz:"justo", musica:null, quien:"remi"'))
 FIN=L('''
-4155:firme,muestra=PERFILES 4157:pregunta,muestra=PERFILES 4159:firme 4161:cuenta,sfx=golpe 4163:confianza 4165* 4169:habla,espera=900 4171:normal 4173:habla 4175:firme 4177* 4179:susurrando 4181:normal 4183:nervios
+4317:firme,muestra=PERFILES 4319:pregunta,muestra=PERFILES 4321:firme 4323:cuenta,sfx=golpe 4325:confianza 4327* 4331:habla,espera=900 4333:normal 4335:habla 4337:firme 4339* 4341:susurrando 4343:normal 4345:nervios
 {punto:"La lámina", escena:{quien:"hertz", gesto:"nervioso", espera:500, queda:500}}
-4189:firme,muestra=LAM 4191:suplica,muestra=LAM 4193*muestra=LAM 4195:cabizbajo,muestra=LAM 4197:pensativa 4199:nervioso
-4201:firme 4203:firme,muestra=LAM 4205:cuenta,sfx=golpe 4207:firme 4209*muestra=LAM2,sfx=objetos 4211:firme,muestra=LAM2 4213:firme,muestra=LAM2,velocidad=pausado,musica=null
-4215* 4217:sorpresa 4219:nervioso 4221:frustracion 4223* 4225:orden,musica=null 4227:habla 4229:suplica,sfx=shock,velocidad=rapido 4231* 4233:suplica 4235:nervios 4237:cabizbajo
+4351:firme,muestra=LAM 4353:suplica,muestra=LAM 4355*muestra=LAM 4357:cabizbajo,muestra=LAM 4359:pensativa 4361:nervioso
+4363:firme 4365:firme,muestra=LAM 4367:cuenta,sfx=golpe 4369:firme 4371*muestra=LAM2,sfx=objetos 4373:firme,muestra=LAM2 4375:firme,muestra=LAM2,velocidad=pausado,musica=null
+4377* 4379:sorpresa 4381:nervioso 4383:frustracion 4385* 4387:orden,musica=null 4389:habla 4391:suplica,sfx=shock,velocidad=rapido 4393* 4395:suplica 4397:nervios 4399:cabizbajo
 {musica:null, toma:{img:"negro", motor:null, sale:1400, ms:1200}}
 {toma:{sfx:"cronometro", ms:2200}}
 {letrero:["Continuará..."]}

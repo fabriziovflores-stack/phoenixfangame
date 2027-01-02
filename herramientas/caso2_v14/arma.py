@@ -31,12 +31,13 @@ def test(t,pre=''):
         h=', '.join(f'{k}:{json.dumps(d[k],ensure_ascii=False)}' for k in('texto','gesto','oculta','hasta','contra','antes') if k in d)
         s='        {'+h+',\n          presionar:'+arr(d['presionar'],12)
         if 'prematura' in d: s+=',\n          prematura:'+arr(d['prematura'],12)
-        if 'contraLineas' in d: s+=',\n          contraLineas:'+arr(d['contraLineas'],12)
+        if 'contraLineas' in d: s+=',\n          contraLineas:'+(d['contraLineas'] if isinstance(d['contraLineas'],str) else arr(d['contraLineas'],12))
         if 'responde' in d: s+=',\n          responde:'+resp(d['responde'],12)
         D.append(s+'}')
     h=', '.join(f'{k}:{json.dumps(t[k],ensure_ascii=False)}' for k in('punto','testimonio','quien','musica','cierraCon') if k in t)
     s='    {'+h+', error:ERROR_PRESENTAR'
     if 'entre' in t: s+=',\n      entre:'+arr(t['entre'],8)
+    if 'pista' in t: s+=',\n      pista:'+arr(t['pista'],8)
     if 'responde' in t: s+=',\n      responde:'+resp(t['responde'],8)
     w(s+',\n      declaraciones:[\n'+',\n'.join(D)+']},')
 def ops(O): w('    {opciones:[\n'+',\n'.join('      {texto:"%s"%s, lineas:%s}'%(t,', mal:true' if m else '',arr(l,8)) for t,m,l in O)+']},')
@@ -68,7 +69,7 @@ def dobla(s):
         nom='SOBRE_EL_DIARIO'+str(out.index((a,b,k,j,sp))+1); consts[nom]=s[k:j]
         s=s[:b]+f'diario:{nom}, copia:{nom}'+s[j:]
     return s
-consts={}
+consts={'DOS_FILAS':arr(a3.DOS_FILAS,2)}      # la misma escena responde en dos declaraciones de Hertz
 g=dobla(g)
 E2=EX; pr=[]
 IMGS=dict(foto='v15-foto.svg',nota='v15-solicitud.svg',diario='a82-diario.webp',plano='a82-plano.webp',equipaje='a82-equipaje.webp',autopsia='a82-autopsia.webp')

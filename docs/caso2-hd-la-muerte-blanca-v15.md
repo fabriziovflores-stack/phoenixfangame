@@ -3068,11 +3068,23 @@ Elige una respuesta en cada decisión. Conserva la letra de tu ruta del diario h
 
 **Cross** — ¡…!
 
+#### ▸ Seguir preguntando por los guantes
+
 **Cross** — O sea, que se los había quitado antes de…
 
 **Raskolnikov** — De tocar el arma. Sigue. Lo estás haciendo muy bien.
 
 **Cross** — *(No voy a preguntar nada más sobre guantes en mi vida.)*
+
+#### ▸ Dejar los guantes en paz
+
+**Cross** — De los guantes no tengo más preguntas.
+
+**Juez** — Yo tengo una. ¿Cuándo se los quitó?
+
+**Raskolnikov** — Antes de tocar el arma, usía.
+
+**Raskolnikov** — El abogado acaba de darse cuenta. Por eso no pregunta.
 
 ---
 
@@ -3095,6 +3107,20 @@ Elige una respuesta en cada decisión. Conserva la letra de tu ruta del diario h
 **Cross** — No estoy sonriendo.
 
 **Remi** — Desde que ha dicho «documentos» te llevo dibujados veintiocho dientes.
+
+---
+
+#### Ayuda de Remi · Al completar la primera vuelta
+
+**Remi** — Dos bufandas y un paraguas.
+
+**Remi** — Yo también metí la mano ahí arriba, ¿te acuerdas? Y no saqué ningún paraguas.
+
+**Cross** — ¿Y qué sacaste?
+
+**Remi** — Dos pelusas y una ruedita.
+
+**Remi** — Ah. Y la otra cosa.
 
 ---
 
@@ -3446,6 +3472,30 @@ Elige una respuesta en cada decisión. Conserva la letra de tu ruta del diario h
 
 **Bluff** — Si quieres que diga otra cosa, sube tú.
 
+#### ▸ Preguntar por qué solo a Reaper
+
+**Cross** — ¿Por qué registró a fondo solo a mi cliente?
+
+**Bluff** — Tenía un rifle y una foto del chico arrodillado al lado.
+
+**Bluff** — Con eso, uno deja de buscar.
+
+**Cross** — ¿Y si pudiera volver a empezar?
+
+**Bluff** — Registraría hasta al capitán. Y eso que me cae bien.
+
+#### ▸ Dejarlo ahí
+
+**Cross** — No tengo más preguntas sobre eso, inspector.
+
+**Bluff** — ¿Ya está?
+
+**Cross** — Ya está.
+
+**Bluff** — Entonces, ¿puedo ir a preguntar por mi maleta?
+
+**Juez** — Todavía no, inspector.
+
 ---
 
 #### ▸ Presionar 5
@@ -3471,6 +3521,30 @@ Elige una respuesta en cada decisión. Conserva la letra de tu ruta del diario h
 *Presiona la 1 y la 5 en cualquier orden. Si presentas el plano en la 5 antes de aclarar las dos cuestiones, regresa a la declaración sin penalización. Solo en ese caso se oye el pensamiento siguiente.*
 
 **Cross** — *(Con esto puedo enseñar dónde se sentaba cada uno. Antes quiero saber qué comprobó Bluff.)*
+
+---
+
+#### ▸ Presentar el diario en la 5 · Sin penalización
+
+**Cross** — *(En la ficha anoté algo de ese compartimiento.)*
+
+**Cross** — *(Primero quiero oír cómo llegó Bluff a esa conclusión.)*
+
+*Presentar el plano en la 2, después del cambio, usa el mismo pensamiento que en la 5. El diario en la 2, solo la primera de estas dos frases. Siempre se regresa a la declaración.*
+
+#### Ayuda de Remi · Al completar la primera vuelta
+
+**Remi** — Bluff dice que solo pudo tocarlo Reaper.
+
+**Cross** — Es que él se lo cree.
+
+**Remi** — En mi casa también juraban que el chocolate solo lo tocaba yo.
+
+**Remi** — Y nadie preguntó dónde estaba guardado.
+
+**Cross** — ¿Y lo tocabas tú?
+
+**Remi** — ¡Ese es otro caso!
 
 ---
 
@@ -3786,6 +3860,32 @@ Elige una respuesta en cada decisión. Conserva la letra de tu ruta del diario h
 
 **Hertz** — ¿Le traigo un trapo?
 
+#### ▸ Insistir con los pies mojados
+
+**Cross** — Primero dígame dónde se los mojó usted.
+
+**Hertz** — En el avión.
+
+**Cross** — ¿En qué parte del avión?
+
+**Hertz** — En el suelo.
+
+**Raskolnikov** — Bien contestado.
+
+**Cross** — *(Y lo peor es que no ha mentido.)*
+
+#### ▸ Dejar que traiga el trapo
+
+**Juez** — Se lo agradecería mucho.
+
+**Hertz** — No tengo.
+
+**Hertz** — Lo decía por educación.
+
+**Juez** — …
+
+**Juez** — Continúe, señor Hayes. Lo escucho descalzo.
+
 ---
 
 #### ▸ Presionar 5 · El diario
@@ -3812,6 +3912,32 @@ Elige una respuesta en cada decisión. Conserva la letra de tu ruta del diario h
 *Si se presenta el plano en la 1 antes de aclarar la 3, se vuelve a la declaración sin penalización. El jugador debe averiguar qué hizo Hertz y presentar el plano de nuevo. Solo en el intento anticipado se oye lo siguiente.*
 
 **Cross** — *(Aquí está el D4. De acuerdo. ¿Qué ha hecho este hombre que no pudiera hacer sentado?)*
+
+*Con la 3 ya corregida, el plano sirve también ahí: choca con la 1. La escena es la misma.*
+
+#### Ayuda de Remi · Al completar la primera vuelta · Si aún no se sabe lo de la cocina
+
+**Remi** — Habla poquísimo. Me está quedando la página en blanco.
+
+**Cross** — Le han dicho que conteste solo lo que le pregunten.
+
+**Remi** — ¡Pues pregúntale!
+
+**Remi** — ¿Cómo sabe alguien, a oscuras, que han pasado cuatro minutos?
+
+#### Ayuda de Remi · Al completar la primera vuelta · Si ya se sabe
+
+**Remi** — Ya tengo a Hertz dibujado. Me faltan los pies.
+
+**Cross** — Está sentado. Van debajo del asiento.
+
+**Remi** — ¿Todo el apagón?
+
+**Cross** — Eso ha dicho.
+
+**Remi** — Pues se los dejo a lápiz.
+
+---
 
 ### ¿Qué parte de su declaración ya no puede sostener?
 
@@ -3972,6 +4098,30 @@ Elige una respuesta en cada decisión. Conserva la letra de tu ruta del diario h
 
 **Bertha** — Por si se producía una emergencia.
 
+#### ▸ ¿Por si se iba la qué?
+
+**Cross** — ¿Por si se iba la qué?
+
+**Bertha** — ¡LA PUNTUALIDAD!
+
+**Juez** — ¿Y para eso lleva dos linternas?
+
+**Bertha** — ¡UNA POR CADA AGUJA DEL RELOJ!
+
+**Juez** — Mi reloj tiene tres.
+
+**Bertha** — ¡…!
+
+**Bertha** — ¡PUES LLEVE TRES!
+
+#### ▸ Pasar a otra cosa
+
+**Cross** — No hace falta que termine la frase, oficial.
+
+**Bertha** — ¡YA ESTABA TERMINADA!
+
+**Cross** — *(Le faltaba una palabra.)*
+
 *Solo si se examinó el gancho de Stone. Al volver a presionar se conserva la misma pista.*
 
 **Cross** — Oficial, del gancho de Stone colgaba un hilo de lana azul. ¿De qué color es su chaqueta?
@@ -4021,6 +4171,18 @@ Elige una respuesta en cada decisión. Conserva la letra de tu ruta del diario h
 **Juez** — Eso no lo ha preguntado.
 
 **Bertha** — Pues se lo regalo.
+
+---
+
+#### Ayuda de Remi · Al completar la primera vuelta
+
+**Remi** — Dos linternas nuevas, y va y se duerme.
+
+**Cross** — Era de noche, Remi.
+
+**Remi** — ¡Por eso!
+
+**Remi** — Yo habría hecho perros en el techo hasta que me riñeran.
 
 ---
 

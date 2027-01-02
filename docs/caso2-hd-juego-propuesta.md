@@ -2,7 +2,7 @@
 
 ## Más juego para el primer juicio · Propuesta
 
-Nada de esto está en el juego. Tus frases no cambian: lo nuevo se agrega alrededor. Ninguna elección de aquí quita vida, y el jugador puede volver a presionar para ver la otra.
+Aprobado y pasado al juego el 2 de enero de 2027. Tus frases no cambian: lo nuevo se agrega alrededor. Ninguna elección de aquí quita vida, y el jugador puede volver a presionar para ver la otra.
 
 ## Testimonio 1 · Bluff · El registro del avión
 
