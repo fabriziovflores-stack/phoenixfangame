@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="cuero" x2=".5" y2="1"><stop stop-color="#875239"/><stop offset=".62" stop-color="#552f24"/><stop offset="1" stop-color="#301b1a"/></linearGradient>
+  </defs>
+  <g transform="translate(246 309) rotate(5)" stroke="#26171d" stroke-width="5">
+    <rect width="505" height="362" rx="26" fill="#3c201f"/>
+    <rect y="6" width="505" height="364" rx="26" fill="url(#cuero)"/>
+    <rect x="15" y="21" width="475" height="339" rx="15" fill="none" stroke="#cea06b" stroke-width="2.8" stroke-dasharray="7 5"/>
+    <path fill="#eac477" d="M217 83H288V123Q288 156 252 170Q217 155 217 123Z"/>
+    <path fill="#835033" stroke="none" d="M252 92L260 112L282 112L264 125L271 146L252 132L234 146L241 125L223 112L245 112Z"/>
+    <text x="252" y="220" font-size="26" text-anchor="middle" fill="#ffe39b" font-family="serif" letter-spacing="4" stroke="none">ABOGADO</text>
+  </g>
+</svg>

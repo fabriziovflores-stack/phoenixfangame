@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-label="ACEPTO. REAPER">
+  <defs>
+    <linearGradient id="papel" x2=".25" y2="1">
+      <stop stop-color="#fffef5"/><stop offset="1" stop-color="#e8dfc5"/>
+    </linearGradient>
+    <path id="A" d="M0 57 16 0 33 57M6 37 27 36"/>
+    <path id="E" d="M31 1 1 2 0 57 32 56M1 28 25 27"/>
+    <path id="P" d="M1 57 2 1Q36 -4 33 14T2 29"/>
+    <g id="R"><use href="#P"/><path d="m14 29 21 28"/></g>
+  </defs>
+  <g transform="rotate(-6 210 210)" stroke-linejoin="round">
+    <path fill="#382f3044" d="M46 57H386V344L348 382H46Z"/>
+    <path fill="url(#papel)" stroke="#423837" stroke-width="4" d="M38 44H377V333L338 373H38Z"/>
+    <path fill="#c9c0a9" stroke="#5f5443" stroke-width="3" d="m338 373 2-40h37Z"/>
+    <path stroke="#a2b1be" stroke-width="2" d="M53 104H363M53 192H363M53 280H363"/>
+    <g stroke="#233764" stroke-linecap="round" stroke-width="6.8" fill="none" transform="translate(63 122)">
+      <use href="#A"/><path d="M78 6C36 -23 39 78 79 52"/>
+      <use href="#E" x="97" y="4"/><use href="#P" x="141" y="1"/>
+      <path d="M184 3 224 0M204 2 206 60M252 1C226 3 233 62 255 59S277 -3 252 1M288 56l1 1"/>
+      <use href="#R" x="7" y="91"/><use href="#E" x="54" y="92"/><use href="#A" x="98" y="89"/>
+      <use href="#P" x="145" y="92"/><use href="#E" x="192" y="90"/><use href="#R" x="237" y="93"/>
+    </g>
+  </g>
+</svg>

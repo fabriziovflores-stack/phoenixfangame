@@ -124,4 +124,79 @@ ejecutar(`
     assert.equal(dichos.length,historial);
   }
 `);
+// Los mismos documentos vuelven a las manos del jugador, incluida la ruta de la tarjeta.
+const eleccion=caso.guion.find(p=>p.casos?.tarjeta&&p.casos.nota);
+for(const id of ["tarjeta","nota"]){
+  const pasos=eleccion.casos[id].lineas;
+  assert.deepEqual(Array.from(pasos.filter(p=>p.muestra).slice(-2),p=>p.muestra),
+    [caso.pruebas[id].img,caso.pruebas[id].img]);
+}
+const libreto=JSON.stringify(caso.guion);
+assert.equal(libreto.match(/"pasador"/g).length,1);
+assert.doesNotMatch(libreto,/con cuántas orejas|Voy a ir buscando las gafas|Soy un hombre horrible/);
+assert.match(caso.pruebas.apunte.texto,/umbral de la bodega/);
+const cercanos=[];
+ctx.cercanos=cercanos;
+ejecutar(`
+  repasaGuion(CASO.guion,p=>{ if(p.acerca) cercanos.push(p); });
+  puesto=null;
+  for(const p of cercanos){
+    paso(p,()=>{},true);
+    assert.ok(lienzo.classList.contains("leyendo"));
+    assert.ok($("objeto").classList.contains("acerca"));
+    while(cola.length) cola.shift()();
+    assert.ok(!lienzo.classList.contains("leyendo"));
+    assert.ok(!$("objeto").classList.contains("ve"));
+  }
+`);
+assert.equal(cercanos.length,2);
+for(const p of [...cercanos,caso.pruebas.nota,caso.pruebas.foto]){
+  assert.match(leer(p.muestra||p.img),/^<svg /);
+}
+// Probar los controles de un contrainterrogatorio real sin reproducir el audio ni el texto.
+ejecutar(`
+  const testimonios=CASO.guion.filter(p=>p.testimonio);
+  const leidas=[];
+  let salidas=0;
+  guardaExamen=prepara=enPuesto=()=>{};
+  porNegro=(cambio,fin)=>{cambio();fin();};
+  corre=()=>salidas++;
+  paso=(p,fin)=>{leidas.push(p); if(p.clase!=="declaracion")fin();};
+  function abrir(t,i){
+    retomado={i,abiertas:[],vueltas:0};
+    testimonio(testimonios[t-1]);
+    leidas.length=0;
+  }
+  for(const [t,i] of [[2,4],[3,0]]){
+    abrir(t,i);
+    examen.presenta("plano");
+    assert.equal(examen.i,i);
+    assert.equal(salidas,0);
+    assert.equal(leidas.length,2);
+    assert.equal(leidas[0].quien,"justo");
+    assert.ok(leidas.every(p=>!p.revela&&!p.dano&&!p.prueba));
+  }
+  examen.ir(2);
+  examen.presiona();
+  assert.ok(leidas.some(p=>p.revela==="rearme"));
+  assert.equal(salidas,0);
+  examen.ir(0);
+  examen.presenta("plano");
+  assert.equal(salidas,1);
+  for(const primero of [0,4]){
+    abrir(2,primero);
+    const antes=salidas;
+    examen.presiona();
+    assert.equal(salidas,antes);
+    examen.ir(4-primero);
+    examen.presiona();
+    assert.equal(salidas,antes+1);
+  }
+  for(const vista of [true,false]){
+    marcas=new Set(vista?["vioLana"]:[]);
+    abrir(4,1);
+    examen.presiona();
+    assert.equal(leidas.some(p=>p.texto?.includes("pelusa")),vista);
+  }
+`);
 console.log("OK HD · Ambas rutas y todos los puntos de control ·",planos.length,"secuencias ·",frases.length,"réplicas con gesto");

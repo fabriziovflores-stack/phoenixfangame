@@ -131,6 +131,14 @@ body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(saf
 /* Objeto que alguien muestra (línea con muestra:"ruta") */
 #objeto{position:absolute;left:7%;top:14%;width:21cqw;height:21cqw;padding:1.4cqw;object-fit:contain;background:#faf6ea;border:.3cqw solid #2c6a30;outline:.16cqw solid var(--borde);display:none;pointer-events:none}
 #objeto.ve{display:block}
+/* Del otro lado del vidrio solo se ve el reverso de la hoja o la cartera. */
+#personaje.leyendo{transform-origin:50% 17%;transform:scale(2.45)}
+#objeto.acerca{left:0;top:0;width:100%;height:100%;border:none;outline:none;background:none;
+  padding:0;animation:leerCerca 1.65s both}
+@keyframes leerCerca{
+  0%,100%{transform:translateY(70%)}
+  28%,83%{transform:translateY(-7%) scale(1.18)}
+}
 #objeto.amplia{left:3%;top:50%;transform:translateY(-50%);width:34cqw;height:34cqw;
   padding:.45cqw;box-shadow:0 .8cqw 1.8cqw #10142888}
 #objeto.pista{left:50%;transform:translate(-50%,-50%);width:45cqw;height:45cqw;

@@ -30,6 +30,7 @@ def test(t,pre=''):
     for d in t['declaraciones']:
         h=', '.join(f'{k}:{json.dumps(d[k],ensure_ascii=False)}' for k in('texto','gesto','oculta','hasta','contra','antes') if k in d)
         s='        {'+h+',\n          presionar:'+arr(d['presionar'],12)
+        if 'prematura' in d: s+=',\n          prematura:'+arr(d['prematura'],12)
         if 'contraLineas' in d: s+=',\n          contraLineas:'+arr(d['contraLineas'],12)
         if 'responde' in d: s+=',\n          responde:'+resp(d['responde'],12)
         D.append(s+'}')
@@ -50,7 +51,6 @@ com('IV · El regreso de Magnum: sala de acusados'); li(a3.LOB)
 com('El juicio, primer día'); li(a3.APE); test(a3.T1); test(a3.T2)
 c=',\n'.join('        %s:{%slineas:%s}'%(k,'vuelve:true, ' if v else '',arr(l,10)) for k,v,l in a3.DOC['casos'])
 w('    {quien:"justo", gesto:"pensativo", texto:"(¿Qué documento me sirve para poner a prueba el razonamiento de Bluff?)", presentar:["tarjeta","nota"], lineas:[], error:ERROR_PRESENTAR,\n      casos:{\n'+c+'}},')
-li(a3.SEG)
 w('    {quien:"justo", gesto:"pensativo", texto:"(¿Qué pasajero tenía también su equipaje en ese mismo compartimiento?)"},'); ops(a3.PAS)
 li(a3.PRE3); test(a3.T3); li(a3.POS3); test(a3.T4); li(a3.POS4); ops(a3.ELI); li(a3.FIN)
 g='\n'.join(G).rstrip(',')
@@ -71,7 +71,7 @@ def dobla(s):
 consts={}
 g=dobla(g)
 E2=EX; pr=[]
-IMGS=dict(nota='nota-reaper.svg',diario='a82-diario.webp',plano='a82-plano.webp',equipaje='a82-equipaje.webp',autopsia='a82-autopsia.webp')
+IMGS=dict(foto='v15-foto.svg',nota='v15-solicitud.svg',diario='a82-diario.webp',plano='a82-plano.webp',equipaje='a82-equipaje.webp',autopsia='a82-autopsia.webp')
 TX={k:v for k,v in EX.items()}
 TX['diario']=(TX['diario'][0],limpia(TX['diario'][1].replace(' Se puede girar la primera hoja en el expediente.','')))
 TX['foto']=(TX['foto'][0],TX['foto'][1].replace(' Se puede ampliar.',''))
@@ -89,7 +89,7 @@ print(len(js),list(consts))
 # ¿quedó alguna frase del guion fuera?
 usadas=re.sub(r'\[(?:m|p)=[\w-]+\]', '', js)
 falt=[]
-for n in range(13,4250):
+for n in range(13,M.index('## V · La primera edición')):
     m=re.match(r'\*\*(.+?)\*\* — (.*)',M[n]); 
     if m:
         t=m[2]

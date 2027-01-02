@@ -1,4 +1,4 @@
-/* Caso 2 · «La Muerte Blanca» v14: guion completo del dueño (docs/caso2-hd-la-muerte-blanca-v14.md), del prólogo al final del primer día de juicio.
+/* Caso 2 · «La Muerte Blanca» v15: guion de juego (docs/caso2-hd-la-muerte-blanca-v15.md), del prólogo al final del primer día de juicio.
    No cambiar sus frases sin preguntarle. Actuación y cortes mudos en herramientas/caso2_v14/direccion.py.
    rutaA = giró la primera hoja del diario y lo entregó a la policía (le queda la copia); rutaB = se lo guardó.
    Provisorios: los dibujos assets-hd/pruebas/v14-*.svg (herramientas/pruebas_v14.py) y los sonidos (herramientas/sonidos_caso2.py).
@@ -9,8 +9,17 @@ const TARJETA=P+"v14-tarjeta.svg", LAMINA=P+"v14-lamina.svg", LAMINA_DORSO=P+"v1
 const NADA=[{quien:"justo", texto:"(Mejor le enseño otra cosa.)"}];
 const ERROR_PRESENTAR=[{quien:"juez", gesto:"incredulidad", dano:true, texto:"No veo qué tiene que ver, señor Hayes."}, {quien:"justo", gesto:"nervios", texto:"(Yo tampoco. Mejor lo miro otra vez.)"}];
 /*CONST*/
+// Posiciones sobre la ceja, en píxeles del cuadro base de cada pose de Bertha.
+const ceja={firme_c:[230,135],firme_pm:[230,135],cuenta_c:[132,137],acusacion_c:[224,166],
+  sorpresa_c:[254,121],contrarreloj_c:[250,185],frustracion_c:[294,184]};
 CASOS_HD.caso2={
-  sufijoGuardado:"_actuacion_v14",  // conservar intacta la partida del montaje anterior
+  sobreCuadro(c,hoja,pose,marcas){
+    if(hoja!=="vera"||!marcas.has("barro")||marcas.has("limpiaCeja")||!ceja[pose]) return;
+    c.translate(...ceja[pose]);
+    c.fillStyle="#583423";
+    c.fill(new Path2D("M-13 -9l8 -3 7 23 -8 2z M5 -11l9 -2 6 23 -8 1z"));
+  },
+  sufijoGuardado:"_actuacion_v15",  // conservar intacta la partida del montaje anterior
   titulo:"Caso 2",
   pruebas:{
 /*PRUEBAS*/},

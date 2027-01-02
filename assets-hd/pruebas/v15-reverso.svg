@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="papel" x2=".05" y2="1">
+      <stop stop-color="#fffef5"/><stop offset=".55" stop-color="#eee5d0"/><stop offset="1" stop-color="#c8bca4"/>
+    </linearGradient>
+  </defs>
+  <!-- Visto desde el otro lado del cristal. La punta del lápiz queda oculta tras la hoja. -->
+  <g stroke="#322234" stroke-width="3" stroke-linejoin="round">
+    <g transform="translate(238 218) rotate(-35)">
+      <path d="M-11 0H11V260H-11Z" fill="#eeaf3d"/>
+      <path d="M3 0H11V260H3Z" stroke="none" fill="#ad502e"/>
+      <path d="M-11 4V-10Q-11-16 0-16T11-10V4Z" fill="#e77464"/>
+      <path d="M-12 0H12V26H-12Z" fill="#c9cdd3"/>
+      <path d="M-11 6H11M-11 20H11" stroke-width="2"/>
+      <animateTransform attributeName="transform" type="rotate" additive="sum" values="1 0 245;-4 0 245;1 0 245" dur=".33s" repeatCount="4"/>
+    </g>
+    <path d="M176 330Q408 362 751 306L799 602H182Z" fill="url(#papel)"/>
+    <path d="M181 334Q417 365 747 310" fill="none" stroke="#fffef8"/>
+  </g>
+  <g transform="translate(637 437) rotate(-4) scale(-1 1)" font-family="sans-serif" font-size="68" opacity=".105" fill="#15233a" letter-spacing="6">
+    <text>ACEPTO.</text><text y="96">REAPER</text>
+  </g>
+</svg>

@@ -50,11 +50,11 @@ PLANOS = {
     'Reaper se quita un guante con los dientes. Apoya el papel en la repisa del otro lado del cristal.':
         {'sfx': 'paginas', 'reacciones': [['reaper', 'firme', 430]]},
     'Reaper escribe: «ACEPTO. REAPER». Tarda. Tiene el papel a dos dedos de los ojos.':
-        {'objeto': 'nota', 'reacciones': [['reaper', 'cabizbajo', 1100]]},
+        {'objeto': 'reverso', 'acerca': True, 'reacciones': [['reaper', 'firme', 1650]]},
     'Reaper firma y se la devuelve enseguida.':
         {'objeto': 'tarjeta', 'reacciones': [['reaper', 'presumido', 1040]]},
-    'Remi abre bien la credencial y acerca la foto al cristal. Reaper se inclina hasta tocar el vidrio con la nariz.':
-        {'reacciones': [['remi', 'orgullosa', 370], ['reaper', 'nervioso', 590]]},
+    'Remi abre la credencial contra el cristal. Reaper se acerca a la foto.':
+        {'objeto': 'cartera', 'acerca': True, 'reacciones': [['reaper', 'firme', 1650]]},
     'Reaper se cuadra. El guardia, con la gorra en la mano, acaba devolviéndole el saludo.':
         {'reacciones': [['reaper', 'saludo', 630]]},
     'Bluff saca una copia del papel. Le pone a Cross el original en el bolsillo izquierdo de la chaqueta.':
@@ -103,13 +103,13 @@ PLANOS = {
         {'reacciones': [['remi', 'reojo', 730]]},
     'Remi se quita un zapato y le enseña el tacón.':
         {'sfx': 'objetos', 'detalle': 'tacon', 'reacciones': [['remi', 'senalando', 430], ['remi', 'burlona', 820]]},
-    'Un agente les despeja el paso hasta el banco de la bodega. Cross deja la chaqueta en el D3.':
+    'Un agente les despeja el paso hasta el umbral de la bodega. Cross deja la chaqueta en el D3.':
         {'reacciones': [['remi', 'complice', 390]]},
     'Cross regresa sin aliento.':
         {'sfx': 'clic', 'detalle': 'doce', 'reacciones': [['remi', 'dibujando', 1040]]},
     'Levanta el zapato de antes. Cross mira el tacón, la escalera y el reloj.':
         {'detalle': 'tacon', 'reacciones': [['remi', 'satisfecha', 1250]]},
-    'Segundo intento. Ocho segundos desde el banco de la bodega.':
+    'Segundo intento. Ocho segundos desde el umbral de la bodega.':
         {'sfx': 'clic', 'detalle': 'ocho', 'reacciones': [['remi', 'reojo', 1040]]},
     'Tercer intento. Seis segundos.':
         {'detalle': 'seis', 'reacciones': [['remi', 'sorprendida', 350], ['remi', 'dibujando', 690, 'lapiz']]},
@@ -128,7 +128,7 @@ PLANOS = {
     'Cuelga el capitán por su lado. Cross encaja el auricular en la horquilla. Queda torcido. Tiene que empujarlo con el pulgar.':
         {'esperaMuda': 670, 'eco': 410},
     'Al echar la cabeza hacia atrás deja al descubierto dos rayas oscuras encima de la ceja. Se baja el pelo de un manotazo.':
-        {'reacciones': [['bertha', 'sorpresa', 480], ['bertha', 'frustracion', 630]]},
+        {'reacciones': [['bertha', 'sorpresa', 1300], ['bertha', 'frustracion', 760]]},
     'La oficial humedece el pulgar y frota hacia el lado equivocado.':
         {'reacciones': [['bertha', 'frustracion', 420], ['remi', 'reojo', 380]]},
     'La oficial se palpa los dos bolsillos.':
@@ -262,9 +262,9 @@ PLANOS = {
     'Remi alarga la mano para recogerla. El fiscal se la pasa al juez.':
         {'objeto': 'tarjeta', 'reacciones': [['remi', 'entusiasmada', 480], ['fiscal', 'ironia', 435], ['juez', 'pregunta', 570]]},
     'El juez le devuelve el documento al fiscal. Éste lo sostiene entre dos dedos.':
-        {'sfx': 'paginas', 'objeto': 'nota', 'reacciones': [['juez', 'pregunta', 410], ['fiscal', 'lectura', 640]]},
+        {'sfx': 'paginas', 'reacciones': [['juez', 'pregunta', 520], ['fiscal', 'argumento', 850]]},
     'El fiscal devuelve el documento a la mesa de la defensa.':
-        {'sfx': 'paginas', 'objeto': 'nota', 'reacciones': [['fiscal', 'argumento', 440], ['justo', 'documento', 840]]},
+        {'sfx': 'paginas', 'reacciones': [['fiscal', 'argumento', 480], ['justo', 'firme', 820]]},
     'Remi, muy despacio, baja la mano.':
         {'reacciones': [['remi', 'senalando', 680], ['remi', 'decepcionada', 820]]},
     'En la primera fila, Gean se cubre la boca con las dos bufandas.':
@@ -289,8 +289,8 @@ PLANOS = {
         {'reacciones': [['hertz', 'alza', 470], ['hertz', 'cabizbajo', 820]]},
     'En la mesa del juez hay una segunda taza.':
         {'sfx': 'tazas', 'reacciones': [['juez', 'advertencia', 580]]},
-    'Se da dos palmadas en la rodilla.':
-        {'reacciones': [['hertz', 'firme', 250], ['hertz', 'saludo', 360, 'objetos']]},
+    'Dos palmadas.':
+        {'reacciones': [['hertz', 'firme', 400], ['hertz', 'firme', 430, 'objetos']]},
     'El público empieza a murmurar.':
         {'reacciones': [['hertz', 'nervioso', 540]]},
     'Gean se quita el auricular que le quedaba puesto. Lo deja con la almohadilla hacia arriba.':

@@ -133,6 +133,14 @@ function pintaActor(c,quien,g,f,p,dx=0){     // f = [dibujo, ticks, corrimiento]
   const pon=(r,id)=>c.drawImage(lamina(laminaDe(quien,id)),P.pag[id][1],P.pag[id][2],r[2],r[3],ANCHO/2+r[4]*e+(g.off[0]+f[2]-256)*k+px*ESC+dx,r[5]*e+g.off[1]*k+py*ESC,r[2]*e,r[3]*e);
   if(r.length>6) pon(P.cuadros[r[6]],r[6]);             // r es solo el pedazo que cambia (boca, ojos): debajo va el dibujo entero
   pon(r,f[0]);
+  if(!p&&CASO?.sobreCuadro){
+    const base=r.length>6?P.cuadros[r[6]]:r;
+    c.save();
+    c.translate(ANCHO/2+base[4]*e+(g.off[0]+f[2]-256)*k+px*ESC+dx, base[5]*e+g.off[1]*k+py*ESC);
+    c.scale(e,e);
+    CASO.sobreCuadro(c,quien,g.base[0],marcas);
+    c.restore();
+  }
 }
 let pintado=null;                           // lo que hay hoy en el lienzo del personaje; null = hay que pintarlo de nuevo
 lienzo.addEventListener("contextrestored",()=>pintado=null); for(const id of ["fondo","mesa"]) $(id).addEventListener("contextrestored",()=>imagen(id,PUESTA[id]));      // el teléfono puede botar los lienzos si le falta memoria
@@ -512,7 +520,7 @@ function inserto(p,fin){
 let marcas=new Set();
 const hay=id=>marcas.has(id)||tengo.includes(id)||invHechos.includes(id), cumple=p=>!p||[].concat(p.si||[]).every(hay)&&![].concat(p.no||[]).some(hay);
 let CASO=null, pc=0, cargando=false;
-function portada(){ turno++; opc=pedido=null; quitaVida=danada=false; limpiaJuicio(); $("opciones").classList.remove("ve"); $("nueva").classList.remove("ve"); cierraHistorial(); llenaLienzo(); ocupado=enContra=false; cartel=null; callaBulla(); $("letrero").textContent=""; $("objeto").classList.remove("ve","amplia","pista"); $("continuar-objeto").classList.remove("ve"); negro(false); for(const e of [$("negro"),$("nueva"),lienzo]) e.getAnimations().forEach(a=>a.cancel()); delete PUESTOS.ayudante.x; faltaAlgo=false; avisa(false); sigueCola(); exp=null; muestraVida(); $("velo").classList.remove("ve"); $("burbuja").style.display="none"; examen=barrido=tx=alSeguir=null; actor.alEntrar=actor.golpe=null; $("barrido").style.display="none"; cuadroVe(false); musica(null); borraActor(); $("portada").style.display=""; pintaPortada(); }
+function portada(){ lienzo.classList.remove("leyendo"); turno++; opc=pedido=null; quitaVida=danada=false; limpiaJuicio(); $("opciones").classList.remove("ve"); $("nueva").classList.remove("ve"); cierraHistorial(); llenaLienzo(); ocupado=enContra=false; cartel=null; callaBulla(); $("letrero").textContent=""; $("objeto").classList.remove("ve","amplia","pista"); $("continuar-objeto").classList.remove("ve"); negro(false); for(const e of [$("negro"),$("nueva"),lienzo]) e.getAnimations().forEach(a=>a.cancel()); delete PUESTOS.ayudante.x; faltaAlgo=false; avisa(false); sigueCola(); exp=null; muestraVida(); $("velo").classList.remove("ve"); $("burbuja").style.display="none"; examen=barrido=tx=alSeguir=null; actor.alEntrar=actor.golpe=null; $("barrido").style.display="none"; cuadroVe(false); musica(null); borraActor(); $("portada").style.display=""; pintaPortada(); }
 function corre(){ enContra=false; muestraVida(); while(pc<CASO.guion.length&&!cumple(CASO.guion[pc])) pc++; guarda(); const p=CASO.guion[pc++]; prepara(CASO.guion.slice(pc-1,pc+6)); if(!p){ borraGuardado(); portada(); } else if(p.testimonio) cuandoEste(p,()=>testimonio(p)); else paso(p,corre); }
 function paso(p,fin,ya){
   if(p.marca) marcas.add(p.marca); if(p.saca) tengo=tengo.filter(id=>id!==p.saca);
@@ -539,6 +547,12 @@ function paso(p,fin,ya){
   if(p.veredicto){ veredicto(p,fin); return; }
   $("objeto").classList.toggle("ve",!!p.muestra); if(p.muestra) $("objeto").src=conV(p.muestra);   // un objeto a la vista mientras se habla de él
   if(p.muestra&&(p.amplia||p.esperaToque)) fin=inserto(p,fin);
+  $("objeto").classList.toggle("acerca",!!p.acerca);
+  if(p.acerca){
+    const sigue=fin;
+    lienzo.classList.add("leyendo");
+    fin=()=>{ lienzo.classList.remove("leyendo"); $("objeto").classList.remove("ve","acerca"); sigue(); };
+  }
   // Una toma muda también puede entregar una prueba o mostrarla sin añadirla.
   if(p.detalle){
     const detalle=$("detalle"), sigue=fin;
@@ -576,7 +590,7 @@ function paso(p,fin,ya){
    "termina" = presionar esa declaración cierra el testimonio; "contra" = la prueba que la contradice; "oculta" = no está hasta que una línea trae revela:"id";
    "hasta":"id" = la declaración que se va cuando aparece la oculta "id" (así una declaración se modifica); termina:"id" = cierra solo si ya apareció "id", y una línea de presionar con tras:"id" se dice solo desde entonces;
    responde:{idPrueba:[líneas]} en una declaración o en el testimonio = esa prueba tiene su respuesta, sin castigo, y se vuelve a la declaración;
-   cierraCon:["a","b"] = el testimonio se cierra solo cuando ya salieron esos revela, en cualquier orden; antes:["a"] junto a "contra" = si eso todavía no salió, primero se dicen esas preguntas;
+   cierraCon:["a","b"] = el testimonio se cierra solo cuando ya salieron esos revela, en cualquier orden; antes:["a"] junto a "contra" = si falta esa precisión, se muestra prematura y se vuelve sin daño. Si no hay prematura, se hacen las preguntas automáticamente;
    "pista" = lo que se comenta al completar la primera vuelta (pistaVuelta:N para otra). */
 let examen=null;                           // {i, ir, presiona, presenta} mientras se recorren las declaraciones
 let vida=5, enContra=false, danada=false, quitaVida=false;      // entra y sale por la derecha; se va 24 cuadros después de que empieza la frase siguiente
@@ -597,7 +611,7 @@ function testimonio(t){
   let vueltas=0;
   const deja=()=>{ examen=tx=alSeguir=actor.alEntrar=actor.golpe=null; quitaVida=true; };      // si el testigo iba entrando en su gesto, su frase ya no sale
   const ir=(i,vuelve)=>{
-    const D=visibles(), d=D[i]; prepara([dec(d),...(d.presionar||[]).slice(0,2),dec(D[i+1]||D[0]),{quien:"justo",gesto:"protesto"},...(d.contraLineas||[]).slice(0,2)]);
+    const D=visibles(), d=D[i]; prepara([dec(d),...(d.presionar||[]).slice(0,2),dec(D[i+1]||D[0]),{quien:"justo",gesto:"protesto"},...(d.prematura||[]),...(d.contraLineas||[]).slice(0,2)]);
     const va=()=>{
       guardaExamen(t,{i,abiertas:[...abiertas],vueltas});
       examen={i,ir,
@@ -606,7 +620,9 @@ function testimonio(t){
         presenta(id){ deja();
           const resp=d.responde?.[id]||t.responde?.[id]; if(resp&&![].concat(d.contra||[]).includes(id)){ enFila(resp,()=>ir(i,true)); return; }
           const faltan=[...new Set([].concat(d.antes||[]).filter(a=>!abiertas.has(a)).map(a=>t.declaraciones.find(x=>x.presionar?.some(l=>l.revela===a))))];
-          if(faltan.length&&[].concat(d.contra||[]).includes(id)){ const L=faltan.flatMap(x=>x.presionar.filter(l=>!l.tras||abiertas.has(l.tras))); for(const a of d.antes) abiertas.add(a); enFila(grita("un-momento",L),()=>enFila(acierto("protesto",d.contraLineas),corre)); return; }
+          if(faltan.length&&[].concat(d.contra||[]).includes(id)){
+            if(d.prematura){ enFila(d.prematura,()=>ir(i,true)); return; }
+            const L=faltan.flatMap(x=>x.presionar.filter(l=>!l.tras||abiertas.has(l.tras))); for(const a of d.antes) abiertas.add(a); enFila(grita("un-momento",L),()=>enFila(acierto("protesto",d.contraLineas),corre)); return; }
           if(![].concat(d.contra||[]).includes(id)){ enFila(grita("protesto",d.error||t.error||ERROR,{enPose:true,espera:24*TICK}),()=>ir(i,true)); return; }
           let sacude=true;                // la primera reacción del testigo recibe el golpe
           enFila(acierto("protesto",d.contraLineas.map(l=>{ if(!sacude||l.quien!==t.quien) return l; sacude=false; return {tiembla:1,destello:true,...l}; })),corre); }};
@@ -680,7 +696,7 @@ function repasaGuion(pasos,ve,dentro=false){
   pasos.forEach((p,i)=>{ if(!p) return;
     if(p.fondo||p.escena?.fondo||p.toma?.img||p.investiga) puesto=null; else if(p.lugar==="tribunal"||p.escena?.quien||p.testimonio) puesto=puesto||"estrado";
     ve(p,i,dentro); const L=[], D=p.declaraciones||[], aqui=puesto;
-    if(p.testimonio) L.push(D.map(d=>({quien:p.quien,puesto:p.puesto,gesto:d.gesto,texto:d.texto})),p.entre,[{quien:"justo",gesto:"firme"},{quien:"fiscal",gesto:"seriedad"}],...D.map(d=>d.presionar&&grita("un-momento",d.presionar)),...D.map(d=>d.contraLineas&&grita("protesto",d.contraLineas)),p.pista,grita("protesto",p.error||ERROR),...D.map(d=>d.error));
+    if(p.testimonio) L.push(D.map(d=>({quien:p.quien,puesto:p.puesto,gesto:d.gesto,texto:d.texto})),p.entre,[{quien:"justo",gesto:"firme"},{quien:"fiscal",gesto:"seriedad"}],...D.map(d=>d.presionar&&grita("un-momento",d.presionar)),...D.map(d=>d.contraLineas&&grita("protesto",d.contraLineas)),p.pista,grita("protesto",p.error||ERROR),...D.map(d=>d.error),...D.map(d=>d.prematura));
     else L.push(p.lineas&&(p.presentar||p.senalar)?grita("toma-ya",p.lineas):p.lineas,p.error,p.otra,...Object.values(p.casos||{}).map(x=>x.lineas),...(p.senalar?.zonas||[]).map(z=>z.error));
     // También hay respuestas al presentar pruebas durante un testimonio.
     L.push(...Object.values(p.responde||{}),...D.flatMap(d=>Object.values(d.responde||{})));

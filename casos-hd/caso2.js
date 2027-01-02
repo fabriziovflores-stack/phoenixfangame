@@ -1,4 +1,4 @@
-/* Caso 2 · «La Muerte Blanca» v14: guion completo del dueño (docs/caso2-hd-la-muerte-blanca-v14.md), del prólogo al final del primer día de juicio.
+/* Caso 2 · «La Muerte Blanca» v15: guion de juego (docs/caso2-hd-la-muerte-blanca-v15.md), del prólogo al final del primer día de juicio.
    No cambiar sus frases sin preguntarle. Actuación y cortes mudos en herramientas/caso2_v14/direccion.py.
    rutaA = giró la primera hoja del diario y lo entregó a la policía (le queda la copia); rutaB = se lo guardó.
    Provisorios: los dibujos assets-hd/pruebas/v14-*.svg (herramientas/pruebas_v14.py) y los sonidos (herramientas/sonidos_caso2.py).
@@ -25,12 +25,21 @@ const SOBRE_EL_DIARIO3=[
               {quien:"hertz", gesto:"presumido", texto:"Ah. Eso viene antes. Me han dicho que lo cuente en orden."},
               {quien:"justo", gesto:"nervios", texto:"(Voy a empezar a preguntarle las cosas al revés.)"}];
 
+// Posiciones sobre la ceja, en píxeles del cuadro base de cada pose de Bertha.
+const ceja={firme_c:[230,135],firme_pm:[230,135],cuenta_c:[132,137],acusacion_c:[224,166],
+  sorpresa_c:[254,121],contrarreloj_c:[250,185],frustracion_c:[294,184]};
 CASOS_HD.caso2={
-  sufijoGuardado:"_actuacion_v14",  // conservar intacta la partida del montaje anterior
+  sobreCuadro(c,hoja,pose,marcas){
+    if(hoja!=="vera"||!marcas.has("barro")||marcas.has("limpiaCeja")||!ceja[pose]) return;
+    c.translate(...ceja[pose]);
+    c.fillStyle="#583423";
+    c.fill(new Path2D("M-13 -9l8 -3 7 23 -8 2z M5 -11l9 -2 6 23 -8 1z"));
+  },
+  sufijoGuardado:"_actuacion_v15",  // conservar intacta la partida del montaje anterior
   titulo:"Caso 2",
   pruebas:{
     credencial:{nombre:"Credencial de abogado", texto:"Cross Hayes, abogado defensor. En la foto le pidieron que no sonriera.", img:P+"v14-credencial.svg"},
-    nota:{nombre:"Solicitud de defensa", texto:"«ACEPTO. REAPER». Escrita de su puño y letra.", img:P+"nota-reaper.svg"},
+    nota:{nombre:"Solicitud de defensa", texto:"«ACEPTO. REAPER». Escrita de su puño y letra.", img:P+"v15-solicitud.svg"},
     tarjeta:{nombre:"Tarjeta de la Muerte Blanca", texto:"El héroe de Paso Invierno. Firmada por él mismo.", img:P+"v14-tarjeta.svg"},
     libreta:{nombre:"Libreta de Hertz", texto:"Doscientas catorce soluciones. La clave no está: «por seguridad».", img:P+"v14-libreta.svg"},
     pilas:{nombre:"Pilas de Hertz", texto:"Cuatro, de las gordas. Todavía tibias.", img:P+"v14-pilas.svg"},
@@ -39,15 +48,15 @@ CASOS_HD.caso2={
     plano:{nombre:"Plano del A82", texto:"Un teléfono en el cuarto de servicio y otro en la bodega inferior. Ambos comunican con el puesto de mando. Cada recinto tiene un acceso con pasador interior. El acceso inferior tiene un descansillo oculto tras la puerta de la escalera. D3 da al pasillo y D4 a la ventana. La cocina está dos filas más adelante. El interruptor general está en su armario.", img:P+"a82-plano.webp"},
     carta:{nombre:"Carta de Ana", texto:"«Le puse nombre a mi sombra, y ahora somos dos». Remi copia la carta para conservar la ortografía de Ana cuando le devuelvan el original a Reaper.", img:P+"v14-carta.svg"},
     estuche:{nombre:"Estuche del D3", texto:"Negro, con el número M-17 grabado en la tapa. Una goma roja cruza el hueco vacío del forro. Recogido por la policía bajo la red del asiento de Reaper.", img:P+"v14-estuche.svg"},
-    apunte:{nombre:"Apunte de Remi", texto:"Del interior de la bodega al D3, seis segundos a la carrera con la puerta abierta, ocho con la puerta cerrada. El tramo incluye una escalera estrecha. En el umbral hay una sola barra de apoyo.", img:P+"v14-apunte.svg"},
+    apunte:{nombre:"Apunte de Remi", texto:"Del umbral de la bodega al D3, seis segundos a la carrera con la puerta abierta, ocho con la puerta cerrada. El tramo incluye una escalera estrecha. En el umbral hay una sola barra de apoyo.", img:P+"v14-apunte.svg"},
     fosforo:{nombre:"Fósforo quemado", texto:"Junto a la posición de la mano izquierda de Abel. Consumido a medias.", img:P+"v14-fosforo.svg"},
     equipaje:{nombre:"Equipaje de la milicia", texto:"Tres cajas. Una está abollada y fuera de su sitio, junto a la puerta.", img:P+"a82-equipaje.webp"},
     telefono:{nombre:"Teléfono inferior", texto:"Se oye al capitán. El capitán no oye al pasajero. La pieza inferior encaja mal en su soporte.", img:P+"v14-telefono.svg"},
     gastadas:{nombre:"Pilas gastadas", texto:"Cuatro. Bertha las estrenó al despegar. Ya no encienden nada.", img:P+"v14-gastadas.svg"},
     carpeta:{nombre:"Carpeta de exámenes", texto:"Vista, silencio y puntería de todo el escuadrón. Con las láminas que usaron.", img:P+"v14-carpeta.svg"},
     autopsia:{nombre:"Autopsia", texto:"Un proyectil atravesó el cuello de Abel Stone de derecha a izquierda. Muerte instantánea entre las 02:30 y las 03:30. Tenía una pipa en la mano izquierda. La bala no apareció en el primer registro.", img:P+"a82-autopsia.webp"},
-    planobodega:{nombre:"Plano de la bodega", texto:"Trayectoria desde el interior, junto a la puerta cerrada, hacia el banco del fondo. A la izquierda de Stone, el teléfono y la caja abollada. No hay otra entrada.", img:P+"v14-planobodega.svg"},
-    foto:{nombre:"Foto del hallazgo", texto:"Foto tomada desde el umbral por el capitán tras dejar al copiloto al mando. Reaper está arrodillado. El rifle cruza la imagen en diagonal. Nora queda a su derecha y Bertha, de perfil, en primer término.", img:P+"v14-foto.svg"},
+    planobodega:{nombre:"Plano de la bodega", texto:"Trayectoria desde el interior, junto a la puerta cerrada, hacia el banco del fondo. A la izquierda de Stone, el teléfono y las marcas de una caja. La foto del hallazgo muestra la caja sobre las marcas. No hay otra entrada.", img:P+"v14-planobodega.svg"},
+    foto:{nombre:"Foto del hallazgo", texto:"Foto tomada desde el umbral por el capitán tras dejar al copiloto al mando. Reaper está arrodillado. El rifle cruza la imagen en diagonal. Nora queda a su derecha y Bertha, de perfil, en primer término. Junto al banco, la caja verde toca el cable del teléfono.", img:P+"v15-foto.svg"},
     rifle:{nombre:"Rifle de Paso Invierno", texto:"Lote de museo M-17. Viajaba en la caja verde. Un cartucho disparado. Huellas de Reaper en el cañón, cerca de la mira delantera. Culata y gatillo sin huellas útiles. No se ha recuperado la bala.", img:P+"v14-rifle.svg"},
     parte:{nombre:"Parte de cabina", texto:"El registrador de servicio sitúa el corte a las 03:00 y la reposición a las 03:04. Se secó agua junto al armario de la cocina. La telefonía y la cabina de mando tienen alimentación independiente.", img:P+"v14-parte.svg"}},
   delante:{ [DETENCION]:{img:"assets-hd/fondos/centro-detencion-marco.webp", tras:["policia"]} },      // Reaper queda detrás del vidrio; Remi, de este lado
@@ -104,9 +113,9 @@ CASOS_HD.caso2={
     {nombre:"Capitán de vuelo", texto:"Estimados pasajeros. Eso también ha sido una turbulencia."},
     {toma:{ms:1200}},
     {nombre:"¿??", texto:"Ay, mis rodillas..."},
-    {toma:{sfx:[["fosforo",200],["puerta",1700],["pasador",2700]], ms:3900}},
+    {toma:{sfx:[["fosforo",200],["puerta",1700],["pasador",3250]], ms:4300}},
     {nombre:"¿??", texto:"¡Ah! Menos mal. Sujétame esto un momento."},
-    {toma:{sfx:"pasador", ms:1500}},
+    {toma:{ms:1500}},
     {nombre:"¿??", texto:"¡Uno!"},
     {toma:{sfx:[["disparo",0],["objetos",900],["clic",1900]], destello:18, temblor:[2,500], ms:4600}},
     {toma:{sfx:"golpe", temblor:[0,300], ms:700}},
@@ -299,7 +308,7 @@ CASOS_HD.caso2={
           {quien:"justo", texto:"No."},
           {toma:{"ms": 360, "sfx": "clac"}}]},
         {id:"maquina", area:[24.5,44,9.5,28], lineas:[
-          {quien:"remi", gesto:"entusiasmada", sfx:"objetos", texto:"¡Un momento! ¡Tengo una moneda!"},
+          {marca:"usoMaquina", quien:"remi", gesto:"entusiasmada", sfx:"objetos", texto:"¡Un momento! ¡Tengo una moneda!"},
           {quien:"justo", texto:"¿Para el autobús?"},
           {quien:"remi", gesto:"burlona", texto:"Para un autobús de Ruxia."},
           {quien:"justo", texto:"¿De dónde la has sacado?"},
@@ -378,7 +387,7 @@ CASOS_HD.caso2={
           {quien:"justo", texto:"No."},
           {toma:{"ms": 360, "sfx": "clac"}}]},
         {id:"maquina", area:[24.5,44,9.5,28], lineas:[
-          {quien:"remi", gesto:"entusiasmada", sfx:"objetos", texto:"¡Un momento! ¡Tengo una moneda!"},
+          {marca:"usoMaquina", quien:"remi", gesto:"entusiasmada", sfx:"objetos", texto:"¡Un momento! ¡Tengo una moneda!"},
           {quien:"justo", texto:"¿Para el autobús?"},
           {quien:"remi", gesto:"burlona", texto:"Para un autobús de Ruxia."},
           {quien:"justo", texto:"¿De dónde la has sacado?"},
@@ -589,9 +598,9 @@ CASOS_HD.caso2={
           {quien:"justo", texto:"Ya lo averiguaré yo."},
           {quien:"justo", texto:"(Se me ha escapado la voz con que contesto el teléfono del despacho. La de adulto.)"},
           {sfx:"paginas", reacciones:[["reaper", "firme", 430]]},
-          {sfx:"lapiz", reacciones:[["reaper", "cabizbajo", 1100]], muestra:P+"nota-reaper.svg"},
-          {quien:"remi", gesto:"sorprendida", texto:"¡Qué letras tan grandes!"},
-          {quien:"reaper", gesto:"firme", prueba:"nota", texto:"Es la letra reglamentaria, señorita. En mayúsculas nadie puede decir que no entendió la orden."},
+          {sfx:"lapiz", acerca:true, reacciones:[["reaper", "firme", 1650]], muestra:P+"v15-reverso.svg"},
+          {quien:"remi", gesto:"sorprendida", texto:"¡Cuidado, que se va a pinchar la nariz con el lápiz!"},
+          {quien:"reaper", gesto:"firme", prueba:"nota", texto:"¿Se lee bien desde ahí, señor? Puedo hacer las letras más grandes."},
           {quien:"remi", gesto:"entusiasmada", texto:"¡Y a mí la tarjeta! ¿Me la firma? ¡Por favor, por favor, por favor!"},
           {sfx:"lapiz", reacciones:[["reaper", "presumido", 1040]], muestra:P+"v14-tarjeta.svg"},
           {quien:"remi", gesto:"sorprendida", texto:"¡Ni la ha mirado! ¡Si sale guapísimo!"},
@@ -607,8 +616,8 @@ CASOS_HD.caso2={
           {quien:"reaper", gesto:"entusiasmo", texto:"A mí me gustó."},
           {quien:"justo", texto:"(¡Al fin!)"},
           {quien:"reaper", gesto:"firme", texto:"¿Va a venir también?"},
-          {reacciones:[["remi", "orgullosa", 370], ["reaper", "nervioso", 590]]},
-          {quien:"reaper", gesto:"alza", texto:"Ah."},
+          {acerca:true, reacciones:[["reaper", "firme", 1650]], muestra:P+"v15-cartera.svg"},
+          {quien:"reaper", gesto:"alza", texto:"Ah. Ahora sí le veo la cara."},
           {quien:"reaper", gesto:"nervioso", texto:"Se peina usted distinto."}]},
       nada:NADA,
       ir:[{lugar:"Aeropuerto", req:"r_avion", lineas:[
@@ -640,7 +649,7 @@ CASOS_HD.caso2={
           {quien:"justo", texto:"No."},
           {toma:{"ms": 360, "sfx": "clac"}}]},
         {id:"maquina", area:[24.5,44,9.5,28], lineas:[
-          {quien:"remi", gesto:"entusiasmada", sfx:"objetos", texto:"¡Un momento! ¡Tengo una moneda!"},
+          {marca:"usoMaquina", quien:"remi", gesto:"entusiasmada", sfx:"objetos", texto:"¡Un momento! ¡Tengo una moneda!"},
           {quien:"justo", texto:"¿Para el autobús?"},
           {quien:"remi", gesto:"burlona", texto:"Para un autobús de Ruxia."},
           {quien:"justo", texto:"¿De dónde la has sacado?"},
@@ -719,7 +728,7 @@ CASOS_HD.caso2={
           {quien:"justo", texto:"No."},
           {toma:{"ms": 360, "sfx": "clac"}}]},
         {id:"maquina", area:[24.5,44,9.5,28], lineas:[
-          {quien:"remi", gesto:"entusiasmada", sfx:"objetos", texto:"¡Un momento! ¡Tengo una moneda!"},
+          {marca:"usoMaquina", quien:"remi", gesto:"entusiasmada", sfx:"objetos", texto:"¡Un momento! ¡Tengo una moneda!"},
           {quien:"justo", texto:"¿Para el autobús?"},
           {quien:"remi", gesto:"burlona", texto:"Para un autobús de Ruxia."},
           {quien:"justo", texto:"¿De dónde la has sacado?"},
@@ -1025,7 +1034,7 @@ CASOS_HD.caso2={
           {escena:{fondo:CABINA}},
           {sfx:"clic", detalle:"ocho", reacciones:[["remi", "reojo", 1040]]},
           {quien:"remi", gesto:"burlona", texto:"Te he dado seis, pero tú has usado ocho."},
-          {quien:"justo", texto:"¡He tenido que abrir la puerta!"},
+          {quien:"justo", texto:"¡Me has dicho que saliera desde la puerta! ¡Primero he tenido que abrirla!"},
           {quien:"remi", gesto:"burlona", texto:"Pues déjala abierta."},
           {sfx:"pasosprisa", detalle:"seis", reacciones:[["remi", "sorprendida", 350], ["remi", "dibujando", 690, "lapiz"]]},
           {quien:"justo", prueba:"apunte", texto:"(Toda la vida me han dicho que tengo las piernas largas. ¿Para qué?)"}]},
@@ -1049,7 +1058,7 @@ CASOS_HD.caso2={
           {quien:"remi", gesto:"pensativa", texto:"Falta algo. Hay una plaquita. «A. Stone»."},
           {quien:"justo", texto:"Y dos de «B. Cannon». ¿Necesita dos perchas?"},
           {quien:"remi", gesto:"burlona", texto:"Con esos hombros, sí."},
-          {amplia:true, esperaToque:true, reacciones:[["remi", "atenta", 480]], muestra:P+"v14-lana.svg"}]}],
+          {marca:"vioLana", amplia:true, esperaToque:true, reacciones:[["remi", "atenta", 480]], muestra:P+"v14-lana.svg"}]}],
       ir:[{lugar:"Bodega", req:["diario1", "servicio", "estuche1"], lineas:[]}]}},
 
     /* ---------- La bodega ---------- */
@@ -1119,7 +1128,7 @@ CASOS_HD.caso2={
     {quien:"bertha", gesto:"acusacion", texto:"¡CATORCE en resistencia! ¡NUEVE en fuerza! ¡Una vez se cayó de espaldas en una fila de revista!"},
     {quien:"remi", gesto:"normal", texto:"¿Estaba mareado?"},
     {quien:"bertha", gesto:"firme", sfx:"golpe", texto:"¡LE HABÍAN QUITADO LA MOCHILA Y NO SE HABÍA ENTERADO!"},
-    {reacciones:[["bertha", "sorpresa", 480], ["bertha", "frustracion", 630]]},
+    {marca:"barro", reacciones:[["bertha", "sorpresa", 1300], ["bertha", "frustracion", 760]]},
     {investiga:{fondo:BODEGA, quien:"bertha", gesto:"firme", musica:"investigacion",
       examinar:[
         {id:"ceja", area:[42,6,17,26], lineas:[
@@ -1127,11 +1136,12 @@ CASOS_HD.caso2={
           {quien:"bertha", gesto:"sorpresa", texto:"¿Cuántas?"},
           {quien:"remi", gesto:"normal", texto:"Dos."},
           {reacciones:[["bertha", "frustracion", 420], ["remi", "reojo", 380]]},
-          {quien:"remi", gesto:"senalando", texto:"El otro."},
+          {quien:"remi", gesto:"senalando", texto:"La otra ceja, oficial. Tiene dos rayas de barro."},
           {quien:"bertha", gesto:"frustracion", texto:"Me las quito yo, gracias."},
-          {quien:"justo", texto:"Parece barro. ¿Se golpeó al...?"},
-          {quien:"bertha", gesto:"acusacion", sfx:"golpe", texto:"¡El siguiente que me pregunte por la frente va a tener una igual!"},
-          {quien:"remi", gesto:"burlona", texto:"Te ha dejado preguntarle una cosa entera. Vas mejorando."}]},
+          {quien:"justo", texto:"¿Se golpeó al...?"},
+          {marca:"limpiaCeja", quien:"bertha", gesto:"acusacion", sfx:"golpe", texto:"¡El siguiente que me pregunte por la frente va a tener una igual!"},
+          {quien:"remi", gesto:"burlona", texto:"Te ha dejado preguntarle una cosa entera. Vas mejorando."}], otra:[
+          {quien:"bertha", gesto:"acusacion", texto:"¡El siguiente que me pregunte por la frente va a tener una igual!"}]},
         {id:"cartel", area:[73.5,15,6,15], lineas:[
           {detalle:"aviso", toma:{"ms": 1250}},
           {quien:"justo", texto:"¿A quién avisa cuatro veces?"},
@@ -1396,7 +1406,7 @@ CASOS_HD.caso2={
           {quien:"remi", gesto:"normal", texto:"Más mayor."},
           {quien:"remi", gesto:"pensativa", texto:"..."},
           {quien:"remi", gesto:"normal", texto:"¿Te vas a terminar eso?"},
-          {quien:"justo", texto:"...Sí."},
+          {quien:"justo", texto:"...Sí. Anda, toma la mitad."},
           {sfx:"objetos", reacciones:[["remi", "sorprendida", 390], ["remi", "satisfecha", 610]]},
           {quien:"remi", gesto:"pensativa", texto:"Había una cosa que quería preguntarle y al final se me pasó."},
           {quien:"justo", texto:"¿Qué?"},
@@ -1685,7 +1695,7 @@ CASOS_HD.caso2={
       declaraciones:[
         {texto:"Ya los esperábamos en la pista. En cuanto paró el avión, subí yo primero.", gesto:"normal",
           presionar:[
-            {quien:"justo", gesto:"normal", texto:"¿Cómo llegó antes que su equipo si estaba a punto de embarcar?"},
+            {marca:"maletaJuez", quien:"justo", gesto:"normal", texto:"¿Cómo llegó antes que su equipo si estaba a punto de embarcar?"},
             {quien:"bluff", gesto:"normal", texto:"Ellos salían de comisaría. Yo salía por la puerta doce. El A82 llegó a la nueve."},
             {quien:"juez", gesto:"pregunta", texto:"¿Llegó a facturar la maleta?"},
             {quien:"bluff", gesto:"normal", texto:"Sí, señoría."},
@@ -1698,7 +1708,7 @@ CASOS_HD.caso2={
         {texto:"Stone estaba en el suelo de la bodega. De cara a la puerta, en mangas de camisa.", gesto:"seriedad",
           presionar:[
             {quien:"justo", gesto:"normal", texto:"¿En mangas de camisa? ¿Y la chaqueta del uniforme?"},
-            {quien:"bluff", gesto:"dos_dedos", texto:"Buena pregunta. A ver... «Prenda azul, tres botones en el puño, falta el del centro»."},
+            {quien:"bluff", gesto:"dos_dedos", texto:"«Chaqueta de lana azul marino. Tres botones en el puño, falta el del centro»."},
             {quien:"justo", gesto:"normal", texto:"Me interesa el sitio donde la encontraron. Aunque le agradezco lo del botón."},
             {quien:"bluff", gesto:"normal", texto:"Colgada arriba. La reconocí por el nombre de la etiqueta. A. Stone."},
             {quien:"justo", gesto:"normal", texto:"¿Registraron los bolsillos?"},
@@ -1788,7 +1798,7 @@ CASOS_HD.caso2={
             {quien:"fiscal", gesto:"habla", texto:"Frank, el inventario lo cerré yo."},
             {quien:"bluff", gesto:"seriedad", texto:"Sí. Me llamaste de vacaciones porque te fiabas de mí. Yo también me fiaba de ti."},
             {reacciones:[["fiscal", "reposo", 550]]},
-            {quien:"juez", gesto:"advertencia", texto:"Se corrige la declaración. Quiero las fotos originales y la lista de quienes entraron en el avión. Usted y yo hablaremos después, señor fiscal."},
+            {quien:"juez", gesto:"advertencia", texto:"Se corrige el acta. Quiero las fotos y la lista de accesos. Y deje aquí la llave del avión, señor fiscal."},
             {sfx:"paginas", reacciones:[["justo", "documento", 1040]], muestra:P+"a82-diario.webp"},
             {quien:"justo", gesto:"normal", texto:"¿Qué quería comprobar?"},
             {quien:"fiscal", gesto:"habla", texto:"Qué hacía el abogado de la defensa si lo encontraba. [p=190][m=reposo]Esperaba a otro."},
@@ -1876,7 +1886,9 @@ CASOS_HD.caso2={
             {quien:"bluff", gesto:"nervios", texto:"Que de quién era."},
             {reacciones:[["bluff", "pensativo", 500]]},
             {quien:"bluff", gesto:"nervios", revela:"vecino", texto:"Ah."},
-            {quien:"justo", gesto:"pensativo", texto:"(Mañana voy a firmarle el sombrero. A ver si se convierte en mío.)"}],
+            {quien:"justo", gesto:"pensativo", texto:"(Con razón contestó enseguida.)"}],
+          prematura:[
+            {quien:"justo", gesto:"pensativo", texto:"(Con esto puedo enseñar dónde se sentaba cada uno. Antes quiero saber qué comprobó Bluff.)"}],
           contraLineas:[]}]},
     {quien:"justo", gesto:"pensativo", texto:"(¿Qué documento me sirve para poner a prueba el razonamiento de Bluff?)", presentar:["tarjeta","nota"], lineas:[], error:ERROR_PRESENTAR,
       casos:{
@@ -1896,7 +1908,14 @@ CASOS_HD.caso2={
           {quien:"bluff", gesto:"nervios", texto:"...tarjeta."},
           {reacciones:[["bluff", "nervios", 480]]},
           {reacciones:[["remi", "entusiasmada", 480], ["fiscal", "ironia", 435], ["juez", "pregunta", 570]], muestra:P+"v14-tarjeta.svg"},
-          {quien:"fiscal", gesto:"ironia", texto:"Con permiso, señorita."}]},
+          {quien:"fiscal", gesto:"ironia", texto:"Con permiso, señorita."},
+          {quien:"fiscal", gesto:"habla", texto:"¿Puedo, usía?"},
+          {sfx:"paginas", reacciones:[["juez", "pregunta", 520], ["fiscal", "argumento", 850]], muestra:P+"v14-tarjeta.svg"},
+          {quien:"fiscal", gesto:"argumento", texto:"Lleva su firma y lo ha tenido media sala. Te concedo eso. Ahora bien, ¿cuántos de los que lo hemos tenido íbamos en el A82?"},
+          {quien:"justo", gesto:"firme", texto:"Solo Reaper."},
+          {sfx:"paginas", reacciones:[["fiscal", "argumento", 480], ["justo", "firme", 820]], muestra:P+"v14-tarjeta.svg"},
+          {quien:"fiscal", gesto:"soberbia", texto:"Preséntame al segundo."},
+          {quien:"justo", gesto:"pensativo", texto:"(Un pasajero. Y tiene que haber compartido algo más que el vuelo.)"}]},
         nota:{lineas:[
           {quien:"bluff", gesto:"risa", texto:"¡Ese papel lo conozco!"},
           {quien:"justo", gesto:"firme", texto:"¿Quién lo escribió?"},
@@ -1908,14 +1927,14 @@ CASOS_HD.caso2={
           {quien:"justo", gesto:"firme", texto:"Lo escribió él. Lo tuvo usted. Ahora lo tengo yo. Su señoría, ¿me lo guarda?"},
           {quien:"juez", gesto:"sorpresa", texto:"¿Yo? ¡Oh! [p=190][m=comprension]Gracias."},
           {quien:"bluff", gesto:"nervios", texto:"..."},
-          {quien:"bluff", gesto:"derrota", texto:"Te guardo el papel para que no se arrugue y mira lo que me haces."}]}}},
-    {quien:"fiscal", gesto:"habla", texto:"¿Puedo, usía?"},
-    {sfx:"paginas", reacciones:[["juez", "pregunta", 410], ["fiscal", "lectura", 640]], muestra:P+"nota-reaper.svg"},
-    {quien:"fiscal", gesto:"argumento", texto:"Lleva su firma y lo ha tenido media sala. Te concedo eso. Ahora bien, ¿cuántos de los que lo hemos tenido íbamos en el A82?"},
-    {quien:"justo", gesto:"firme", texto:"Solo Reaper."},
-    {sfx:"paginas", reacciones:[["fiscal", "argumento", 440], ["justo", "documento", 840]], muestra:P+"nota-reaper.svg"},
-    {quien:"fiscal", gesto:"soberbia", texto:"Preséntame al segundo."},
-    {quien:"justo", gesto:"pensativo", texto:"(Yo habría jurado que iba a discutir lo de la firma. Tenía hasta un ejemplo con un sombrero.)"},
+          {quien:"bluff", gesto:"derrota", texto:"Te guardo el papel para que no se arrugue y mira lo que me haces."},
+          {quien:"fiscal", gesto:"habla", texto:"¿Puedo, usía?"},
+          {sfx:"paginas", reacciones:[["juez", "pregunta", 520], ["fiscal", "argumento", 850]], muestra:P+"v15-solicitud.svg"},
+          {quien:"fiscal", gesto:"argumento", texto:"Lleva su firma y lo ha tenido media sala. Te concedo eso. Ahora bien, ¿cuántos de los que lo hemos tenido íbamos en el A82?"},
+          {quien:"justo", gesto:"firme", texto:"Solo Reaper."},
+          {sfx:"paginas", reacciones:[["fiscal", "argumento", 480], ["justo", "firme", 820]], muestra:P+"v15-solicitud.svg"},
+          {quien:"fiscal", gesto:"soberbia", texto:"Preséntame al segundo."},
+          {quien:"justo", gesto:"pensativo", texto:"(Un pasajero. Y tiene que haber compartido algo más que el vuelo.)"}]}}},
     {quien:"justo", gesto:"pensativo", texto:"(¿Qué pasajero tenía también su equipaje en ese mismo compartimiento?)"},
     {opciones:[
       {texto:"Avtomat Raskolnikov", mal:true, lineas:[
@@ -1983,6 +2002,8 @@ CASOS_HD.caso2={
             {quien:"hertz", gesto:"nervioso", texto:"No lo estaba imitando."},
             {sfx:"clic", reacciones:[["juez", "preocupacion", 520]]},
             {quien:"juez", gesto:"comprension", texto:"Ah."}],
+          prematura:[
+            {quien:"justo", gesto:"pensativo", texto:"(Aquí está el D4. De acuerdo. ¿Qué ha hecho este hombre que no pudiera hacer sentado?)"}],
           contraLineas:[
             {quien:"justo", gesto:"firme", texto:"¡PROTESTO! Del D4 al armario hay dos filas enteras."},
             {quien:"hertz", gesto:"nervioso", texto:"Le he dicho que no estoy acostumbrado a contestar tan poco. ¡Me dejo cosas!"},
@@ -2069,8 +2090,8 @@ CASOS_HD.caso2={
     {sfx:"tazas", reacciones:[["juez", "advertencia", 580]]},
     {quien:"hertz", gesto:"entusiasmo", sfx:"golpe", texto:"...así que le puse el pie aquí, en la rodilla. Tiré con las dos manos y entonces, [p=190][m=alza]¡BUM! Salté y me di aquí arriba."},
     {quien:"justo", gesto:"firme", texto:"Espere. ¿Dónde tenía Weasley los pies al oír el golpe?"},
-    {quien:"hertz", gesto:"firme", texto:"Uno en mi asiento. El otro aquí."},
-    {sfx:"objetos", reacciones:[["hertz", "firme", 250], ["hertz", "saludo", 360, "objetos"]]},
+    {quien:"hertz", gesto:"firme", texto:"Uno en mi asiento. El otro, en mi rodilla."},
+    {sfx:"objetos", reacciones:[["hertz", "firme", 400], ["hertz", "firme", 430, "objetos"]]},
     {quien:"hertz", gesto:"firme", texto:"La bota no salía. Con el agua se había hinchado el cuero."},
     {sfx:"murmullo", reacciones:[["hertz", "nervioso", 540]]},
     {quien:"justo", gesto:"firme", texto:"Entonces, si el ruido fue el disparo..."},
@@ -2122,7 +2143,11 @@ CASOS_HD.caso2={
             {quien:"justo", gesto:"firme", texto:"¿Cuándo fue la última vez que les cambió las pilas?"},
             {quien:"bertha", gesto:"acusacion", texto:"¡AL DESPEGAR! [p=190][m=sorpresa]¡Por si se iba la...!"},
             {sfx:"objetos", reacciones:[["bertha", "frustracion", 510]]},
-            {quien:"bertha", gesto:"sorpresa", texto:"Por si se producía una emergencia."}],
+            {quien:"bertha", gesto:"sorpresa", texto:"Por si se producía una emergencia."},
+            {si:"vioLana", quien:"justo", gesto:"firme", texto:"Oficial, del gancho de Stone colgaba un hilo de lana azul. ¿De qué color es su chaqueta?"},
+            {si:"vioLana", quien:"bertha", gesto:"acusacion", texto:"¡La mía es gris! ¡La de Abel es la que suelta pelusa! ¡Todavía tengo el cuello lleno!"},
+            {si:"vioLana", quien:"justo", gesto:"pregunta", texto:"¿El cuello?"},
+            {si:"vioLana", quien:"bertha", gesto:"frustracion", texto:"...La siguiente pregunta."}],
           contraLineas:[
             {quien:"justo", gesto:"firme", texto:"¡PROTESTO! Estas cuatro me las dio usted ayer. Las que estrenó al despegar."},
             {quien:"bertha", gesto:"sorpresa", sfx:"shock", texto:"¡¿Y NO LAS HA TIRADO?!"},
@@ -2153,17 +2178,17 @@ CASOS_HD.caso2={
             {quien:"bertha", gesto:"firme", texto:"¡A UNA MUJER DE UNOS CUARENTA AÑOS!"},
             {quien:"juez", gesto:"advertencia", texto:"Eso no lo ha preguntado."},
             {quien:"bertha", gesto:"firme", texto:"Pues se lo regalo."}]}]},
-    {quien:"bertha", gesto:"frustracion", texto:"Cuando Abel se fue a fumar, cogí su chaqueta y me metí las dos linternas dentro. La colgué delante de mí como una tienda. Hago eso en los viajes largos."},
+    {quien:"bertha", gesto:"frustracion", texto:"Cuando Abel se fue a fumar, le quité la chaqueta del respaldo. Metí dentro las linternas y la colgué de su gancho, encima de mí. Como una tienda."},
     {quien:"bertha", gesto:"frustracion", texto:"Con el estampido levanté la cabeza. Todavía les quedaba un poco de luz. La justa para ver cómo se iba apagando una y después la otra."},
     {quien:"justo", gesto:"normal", texto:"¿Se quedó allí debajo?"},
-    {quien:"bertha", gesto:"firme", texto:"Me levanté de golpe. Tenía la chaqueta encima. Metí los brazos en las mangas para que no se me cayeran las dos a la vez. Se encendió el pasillo."},
+    {quien:"bertha", gesto:"firme", texto:"Me levanté de golpe. Se me vino encima la chaqueta y metí los brazos por las mangas para que no se me cayeran las linternas. Ahí volvió la luz."},
     {quien:"justo", gesto:"firme", texto:"Enséñeme qué hizo cuando vio a Reaper."},
     {quien:"bertha", gesto:"acusacion", sfx:"badum", velocidad:"normal", texto:"¡Tenía al cabo mirándome! Le hice así. ¡Que se quedara donde estaba!"},
     {toma:{img:V+"la_senal_de_stone.webp", sfx:"revelacion", ms:2400}},
     {toma:{"ms": 390}},
     {toma:{img:"negro", sale:300, ms:200}},
     {quien:"reaper", lugar:"tribunal", gesto:"cabizbajo", texto:"...Pensé que me llamaba."},
-    {quien:"bertha", gesto:"frustracion", texto:"¡Y vino tan deprisa que tuve que esconderme en el baño! ¡Me iba a encontrar con la ropa del comandante!"},
+    {quien:"bertha", gesto:"frustracion", texto:"¡Y vino tan deprisa que me encerré en el baño! Al salir colgué la chaqueta donde estaba. ¡Imagínese que me ve Abel!"},
     {quien:"juez", gesto:"comprension", texto:"¿Así que el acusado vio lo que creyó que era su superior y acudió a una orden?"},
     {quien:"fiscal", gesto:"habla", texto:"¿Tiene usted algún otro motivo para dudar de lo que vio el acusado?"},
     {quien:"juez", gesto:"reposo", texto:"Francamente, no."},
