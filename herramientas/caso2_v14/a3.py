@@ -107,7 +107,7 @@ A En la mesa del juez hay una segunda taza.
 ''',**S)
 T4=dict(punto='Testimonio 4',testimonio='La última orden',quien='bertha',musica='allegro',declaraciones=[
  dec(3946,'firme',presionar=L('3953-3961 3955:acusacion 3957:pregunta 3959* 3961:sorpresa',**S)),
- dec(3947,'acusacion',presionar=L('3967:firme 3969:acusacion 3971* 3973:sorpresa',**S)+L('@si=vioLana 3977:firme 3979:acusacion 3981:pregunta 3983:frustracion',**S),contra='gastadas',contraLineas=L('''
+ dec(3947,'acusacion',presionar=L('3967:firme 3969:acusacion 3971* 3973:sorpresa',**S)+L('@si=vioLana 3977:firme 3979:acusacion 3981:normal 3983:frustracion',**S),contra='gastadas',contraLineas=L('''
 4029:firme 4031:sorpresa,sfx=shock 4033:confianza 4035:sorpresa 4037:frustracion 4039* 4041:frustracion,musica=null 4043:pregunta 4045:frustracion
 ''',**S)),
  dec(3948,'firme',presionar=L('3989-3999 3989:firme 3993:firme 3997:cuenta 3999:pensativo',**S)),

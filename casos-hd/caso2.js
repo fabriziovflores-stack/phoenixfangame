@@ -26,7 +26,7 @@ const SOBRE_EL_DIARIO3=[
               {quien:"justo", gesto:"nervios", texto:"(Voy a empezar a preguntarle las cosas al revés.)"}];
 
 // Posiciones sobre la ceja, en píxeles del cuadro base de cada pose de Bertha.
-const ceja={firme_c:[230,135],firme_pm:[230,135],cuenta_c:[132,137],acusacion_c:[224,166],
+const ceja={firme_c:[230,135],firme_pm:[230,135],cuenta_c:[326,140],acusacion_c:[224,166],
   sorpresa_c:[254,121],contrarreloj_c:[250,185],frustracion_c:[294,184]};
 CASOS_HD.caso2={
   sobreCuadro(c,hoja,pose,marcas){
@@ -2146,7 +2146,7 @@ CASOS_HD.caso2={
             {quien:"bertha", gesto:"sorpresa", texto:"Por si se producía una emergencia."},
             {si:"vioLana", quien:"justo", gesto:"firme", texto:"Oficial, del gancho de Stone colgaba un hilo de lana azul. ¿De qué color es su chaqueta?"},
             {si:"vioLana", quien:"bertha", gesto:"acusacion", texto:"¡La mía es gris! ¡La de Abel es la que suelta pelusa! ¡Todavía tengo el cuello lleno!"},
-            {si:"vioLana", quien:"justo", gesto:"pregunta", texto:"¿El cuello?"},
+            {si:"vioLana", quien:"justo", gesto:"normal", texto:"¿El cuello?"},
             {si:"vioLana", quien:"bertha", gesto:"frustracion", texto:"...La siguiente pregunta."}],
           contraLineas:[
             {quien:"justo", gesto:"firme", texto:"¡PROTESTO! Estas cuatro me las dio usted ayer. Las que estrenó al despegar."},

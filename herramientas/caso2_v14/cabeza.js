@@ -10,7 +10,7 @@ const NADA=[{quien:"justo", texto:"(Mejor le enseño otra cosa.)"}];
 const ERROR_PRESENTAR=[{quien:"juez", gesto:"incredulidad", dano:true, texto:"No veo qué tiene que ver, señor Hayes."}, {quien:"justo", gesto:"nervios", texto:"(Yo tampoco. Mejor lo miro otra vez.)"}];
 /*CONST*/
 // Posiciones sobre la ceja, en píxeles del cuadro base de cada pose de Bertha.
-const ceja={firme_c:[230,135],firme_pm:[230,135],cuenta_c:[132,137],acusacion_c:[224,166],
+const ceja={firme_c:[230,135],firme_pm:[230,135],cuenta_c:[326,140],acusacion_c:[224,166],
   sorpresa_c:[254,121],contrarreloj_c:[250,185],frustracion_c:[294,184]};
 CASOS_HD.caso2={
   sobreCuadro(c,hoja,pose,marcas){
