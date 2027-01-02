@@ -1,0 +1,161 @@
+# ACTA CERO · Caso 2
+
+## Más juego para el primer juicio · Propuesta
+
+Nada de esto está en el juego. Tus frases no cambian: lo nuevo se agrega alrededor. Ninguna elección de aquí quita vida, y el jugador puede volver a presionar para ver la otra.
+
+## Testimonio 1 · Bluff · El registro del avión
+
+### Elección · Presionar 3, las huellas
+
+*(Bluff acaba de decir: «Esa noche los tenía en el bolsillo. Dobladitos. Sin una mancha». Cross se queda en «¡…!» y el jugador elige.)*
+
+#### ▸ Seguir preguntando por los guantes
+
+*(Sigue tu escena, igual que hoy: «O sea, que se los había quitado antes de…».)*
+
+#### ▸ Dejar los guantes en paz
+
+**Cross** — De los guantes no tengo más preguntas.
+
+**Juez** — Yo tengo una. ¿Cuándo se los quitó?
+
+**Raskolnikov** — Antes de tocar el arma, usía.
+
+**Cross** — *(He conseguido no preguntarlo. No ha servido de nada.)*
+
+### Ayuda · Al terminar la primera vuelta
+
+**Remi** — Dos bufandas y un paraguas.
+
+**Cross** — Eso ha dicho.
+
+**Remi** — Pues yo también metí la mano ahí arriba. Y no saqué ningún paraguas.
+
+**Cross** — *(No. Sacaste otra cosa.)*
+
+## Testimonio 2 · Bluff · El diario
+
+### Elección · Presionar 4, el registro de los demás
+
+*(Después de «No, chico» y de «Si quieres que diga otra cosa, sube tú».)*
+
+#### ▸ Preguntar por qué solo a Reaper
+
+**Cross** — ¿Por qué registró a fondo solo a mi cliente?
+
+**Bluff** — Tenía un rifle y una foto del chico arrodillado al lado. Me pareció bastante.
+
+**Cross** — ¿Y hoy se lo sigue pareciendo?
+
+**Bluff** — Hoy me lo preguntas delante de un juez. Así todo parece menos.
+
+#### ▸ Dejarlo ahí
+
+**Cross** — No tengo más preguntas sobre eso, inspector.
+
+**Bluff** — ¿Ya está?
+
+**Cross** — *(Me ha dado la razón delante de su propio fiscal. Prefiero no pedirle que lo repita.)*
+
+### Ayuda · Al terminar la primera vuelta
+
+**Remi** — Bluff dice que solo pudo tocarlo Reaper. ¿Tú le crees?
+
+**Cross** — Creo que se lo cree él.
+
+**Remi** — ¿Y por qué está tan seguro? Pregúntale de dónde lo sacó. Yo voy dibujando los asientos.
+
+### Respuesta que vale en dos frases
+
+El **plano** sirve en «el único que pudo tocarlo fue él» y también en «estaba en el compartimiento superior del asiento D3». Las dos dicen lo mismo: que ese sitio era solo de Reaper. No hacen falta frases nuevas.
+
+## Testimonio 3 · Hertz · Cuatro minutos
+
+### Elección · Presionar 4, el estampido
+
+*(Después de «A mí me pasó igual», «¿Cómo que le pasó igual?» y «¿Le traigo un trapo?».)*
+
+#### ▸ Insistir con los pies mojados
+
+**Cross** — Primero dígame dónde se los mojó usted.
+
+**Hertz** — En el avión.
+
+**Cross** — ¿En qué parte del avión?
+
+**Hertz** — En el suelo.
+
+**Raskolnikov** — Bien contestado.
+
+**Cross** — *(Y lo peor es que no ha mentido.)*
+
+#### ▸ Dejar que traiga el trapo
+
+**Juez** — Se lo agradecería mucho.
+
+**Hertz** — No tengo. Lo decía por educación.
+
+**Juez** — …
+
+**Cross** — *(El juez acaba de quitarse un zapato. Creo que vamos a seguir.)*
+
+### Ayuda · Al terminar la primera vuelta
+
+*(Si todavía no se sabe lo de la cocina.)*
+
+**Remi** — Habla poquísimo. Me está quedando la página en blanco.
+
+**Cross** — Le han dicho que conteste solo lo que le pregunten.
+
+**Remi** — ¡Pues pregúntale! ¿Cómo sabe alguien a oscuras que han pasado cuatro minutos?
+
+*(Si ya se sabe.)*
+
+**Remi** — No puedo dibujarlo. Está sentado junto a la ventana y también en la cocina.
+
+**Cross** — Una de las dos sobra.
+
+**Remi** — ¡Eso ya lo sé! ¿Cuál borro?
+
+### Respuesta que vale en dos frases
+
+El **plano** sirve en «me senté en el D4 y no me levanté» y también en «activé el rearme automático en la cocina». Tu «Del D4 al armario hay dos filas enteras» calza en las dos. No hacen falta frases nuevas.
+
+## Testimonio 4 · Bertha · La última orden
+
+### Elección · Presionar 2, las linternas
+
+*(Bertha acaba de decir: «¡Por si se iba la…!» y «Por si se producía una emergencia».)*
+
+#### ▸ ¿Por si se iba la qué?
+
+**Cross** — ¿Por si se iba la qué?
+
+**Bertha** — ¡LA PUNTUALIDAD!
+
+**Juez** — ¿Y para eso lleva dos linternas?
+
+**Bertha** — ¡UNA POR CADA AGUJA DEL RELOJ!
+
+**Cross** — *(Ha preferido decir eso antes que terminar la frase.)*
+
+#### ▸ Pasar a otra cosa
+
+**Cross** — No hace falta que termine la frase, oficial.
+
+**Bertha** — ¡YA ESTABA TERMINADA!
+
+**Cross** — *(Le faltaba una palabra.)*
+
+*(Si el jugador vio la hebra de lana, después sigue tu pregunta por la chaqueta, elija lo que elija.)*
+
+### Ayuda · Al terminar la primera vuelta
+
+**Remi** — ¿Por qué lleva dos linternas si no las usa?
+
+**Cross** — Por si acaso, supongo.
+
+**Remi** — Yo también llevo dos lápices por si acaso. Mira cómo están.
+
+**Cross** — *(Uno está mordido. El otro ya casi no es un lápiz.)*
