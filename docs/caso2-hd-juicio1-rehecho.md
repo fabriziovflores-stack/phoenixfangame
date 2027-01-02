@@ -9,13 +9,14 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 
 ## Sala de acusados
 
-*(23 de mayo, 09:42. Cross, solo, frente a la puerta.)*
+<!-- dirección: 23 de mayo, 09:42. Cross, solo, frente a la puerta. -->
+### 23 de mayo, 09:42 · Tribunales de Justicia · Sala de acusados n.º 2
 **Cross:** (Sala número 2. La otra vez fue la 1. Voy progresando.)
 **Remi:** ¡Ya llegué, Hayes! ¡Me han dado ocho páginas!
 **Cross:** ¿El señor Magnum no ha venido contigo?
 **Remi:** ¿Conmigo? ¿Por qué iba a venir conmigo?
 **Cross:** Le dejé dos notas. En la segunda hasta puse un titular.
-*(Entra Reaper, escoltado. Viene muy derecho.)*
+<!-- dirección: Entra Reaper, escoltado. Viene muy derecho. -->
 **Reaper:** Buenos días, señor Hayes. Señorita Colt.
 **Cross:** ¿Ha dormido?
 **Reaper:** Hice la cama tres veces, señor.
@@ -23,20 +24,25 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Cross:** ¿Y ha desayunado?
 **Reaper:** ...
 **Reaper:** La cama quedó muy bien.
-*(Remi le pone un panecillo en la mano. Reaper lo parte y le devuelve la mitad más grande.)*
+<!-- dirección: Remi le pone un panecillo en la mano. Reaper lo parte y le devuelve la mitad más grande. -->
+**Remi:** ¡Tome! ¡Un panecillo! ¡Coma!
+**Reaper:** Gracias, señorita. Tome. La mitad grande es para usted.
 **Cross:** Señor Reaper, una cosa antes de entrar.
 **Cross:** Usted fue a la bodega porque lo llamó el comandante Stone.
 **Reaper:** Sí, señor. Estaba al fondo del pasillo. Me hizo así.
-*(Levanta la mano, muy serio.)*
+<!-- dirección: Levanta la mano, muy serio. -->
+**Cross:** (La palma abierta, en alto. Como quien saluda.)
 **Cross:** ¿Está completamente seguro?
 **Reaper:** Nunca he estado tan seguro de nada, señor.
 **Cross:** ¡Perfecto! Con eso lo saco de aquí antes de comer.
 **Remi:** ¿Apunto la hora?
 **Cross:** Apúntala.
-*(Un guardia abre la puerta. Remi se cruza en medio.)*
+<!-- dirección: Un guardia abre la puerta. Remi se cruza en medio. -->
+**Guardia:** Es la hora.
 **Remi:** ¡Espere! ¡Le trajimos la carta de Ana!
 **Reaper:** ¡Señorita! ¡Muchísimas gracias!
-*(Se la guarda en el bolsillo del pecho. Se lo abotona.)*
+<!-- dirección: Se la guarda en el bolsillo del pecho. Se lo abotona. -->
+**Reaper:** Aquí. En el bolsillo del pecho. Y abotonado.
 **Remi:** ¿No la va a leer?
 **Reaper:** Luego, señorita. Con calma.
 **Remi:** ¡Lo mejor es el final!
@@ -47,24 +53,27 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Cross:** Las va a contestar usted.
 **Reaper:** ...
 **Reaper:** Sí, señor.
-*(Se lo llevan. Al salir, Reaper se cuadra ante el perchero.)*
+<!-- dirección: Se lo llevan. Al salir, Reaper se cuadra ante el perchero. -->
+**Reaper:** Con permiso. ¡Buenos días, mi coronel!
+**Remi:** Cross. Eso es un perchero.
 **Cross:** (Está nervioso. Yo ayer le di los buenos días a una fotocopiadora.)
 
 ## Se abre la sesión
 
-*(10:00. Sala n.º 2. Mazo.)*
+<!-- dirección: 10:00. Sala n.º 2. Mazo. -->
+### 23 de mayo, 10:00 · Tribunales de Justicia · Sala n.º 2
 **Juez:** Se abre la sesión contra Weasley Reaper, acusado de asesinato.
 **Juez:** Señor Hayes. Me alegra verlo otra vez. ¿Está lista la defensa?
 **Cross:** Lista, su señoría.
 **Juez:** ¿Está lista la acusación?
-*(La fiscalía. No hay nadie.)*
+<!-- dirección: La fiscalía. No hay nadie. -->
 **Juez:** ...
 **Juez:** Ejem. ¿Está lista la acusación?
 **Remi:** Nos dejaron plantados. Cross, ¿eso cuenta como ganar?
 **Cross:** No lo sé. Espero que sí.
 **Juez:** ¡Esto es muy irregular! Que alguien llame al señor Blunder. Estará en la cafetería.
 **¿?? (Raskolnikov):** ¡PROTESTO!
-*(Barrido. Ahora la fiscalía no está vacía. Un hombre escribe en un periódico doblado. No levanta la vista.)*
+<!-- dirección: Barrido. Ahora la fiscalía no está vacía. Un hombre escribe en un periódico doblado. No levanta la vista. -->
 **¿?? (Raskolnikov):** Usía. La acusación está lista para dar en el blanco.
 **Juez:** ¡¿D-desde cuándo está usted ahí?!
 **¿?? (Raskolnikov):** ¿Desde cuándo no mira usted?
@@ -80,18 +89,21 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Raskolnikov:** ¿A quién?
 **Juez:** ¡A Clint Magnum! ¡La leyenda de los tribunales!
 **Raskolnikov:** No me suena, usía. ¿Empezamos?
-**Remi:** *(En voz baja.)* Cross. Está haciendo el crucigrama.
-**Cross:** *(En voz baja.)* ¿En pleno juicio?
-**Remi:** *(En voz baja.)* Con tinta. Y no le sale. Lleva tres palabras escritas una encima de otra.
+<!-- dirección: En voz baja. -->
+**Remi:** Cross. Está haciendo el crucigrama.
+<!-- dirección: En voz baja. -->
+**Cross:** ¿En pleno juicio?
+<!-- dirección: En voz baja. -->
+**Remi:** Con tinta. Y no le sale. Lleva tres palabras escritas una encima de otra.
 **Raskolnikov:** No es que no salga, señorita. Se está corrigiendo.
-*(Dobla el periódico y se lo guarda.)*
+<!-- dirección: Dobla el periódico y se lo guarda. -->
 **Cross:** (Está a doce metros. ¿Con qué orejas nos ha oído?)
 
 ## El alegato
 
 **Juez:** Señor Raskolnikov, su alegato inicial, por favor.
 **Raskolnikov:** Silencio.
-*(Nadie estaba hablando. Aun así, la sala se calla más.)*
+<!-- dirección: Nadie estaba hablando. Aun así, la sala se calla más. -->
 **Raskolnikov:** Cinco soldados de élite volvían a su país, con la paz firmada en una carpeta.
 **Raskolnikov:** Aterrizaron cuatro. Y un cadáver.
 **Raskolnikov:** El comandante Abel Stone. Una bala en el cuello.
@@ -123,7 +135,8 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Raskolnikov:** ¿Sí? ¿Cuál?
 **Cross:** (¡Ha picado! Antes de comer, he dicho.)
 **Cross:** ¡Entró porque alguien lo llamó! ¡El comandante Abel Stone en persona!
-*(Murmullos. El secretario deja de escribir.)*
+<!-- dirección: Murmullos. El secretario deja de escribir. -->
+**Remi:** ...
 **Raskolnikov:** Ya veo.
 **Raskolnikov:** ¿Cuándo lo llamó?
 **Cross:** ¡En cuanto volvió la luz!
@@ -152,12 +165,14 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Raskolnikov:** ...
 **Raskolnikov:** No está mal. Pero no es una prueba.
 **Raskolnikov:** Encuéntrame a tu muerto, peón, y hablamos. Que suba el inspector Bluff.
-*(En la galería, alguien suelta un cronómetro. ¡Clac!)*
+<!-- dirección: En la galería, alguien suelta un cronómetro. ¡Clac! -->
+**¿??:** ¡...!
+**Cross:** (¿Qué ha sido eso? A alguien se le ha caído algo ahí arriba.)
 **Cross:** (Mi primer argumento del día, y es un fantasma.)
 
 ## El registro del avión
 
-*(Bluff, en el estrado. Se arregla el sombrero. Ha dejado a su lado una bolsa precintada.)*
+<!-- dirección: Bluff, en el estrado. Se arregla el sombrero. Ha dejado a su lado una bolsa precintada. -->
 **Bluff:** Buenos días, señoría. Antes de empezar, quería decir que el sombrero es nuevo.
 **Juez:** Le queda muy bien, señor...
 **Bluff:** Bluff. Frank Bluff. Con dos efes.
@@ -202,8 +217,11 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Cross:** ¿Llevaba algo en los bolsillos?
 **Bluff:** Dos envoltorios de caramelos y una lista de la compra.
 **Bluff:** Lo primero que pone es «Pilas».
-**¿?? (Bertha):** *(Desde la galería.)* ¡ESA ES MÍA!
-*(Toda la sala se vuelve. La oficial Cannon mira al frente, como si hubiera sido otra.)*
+<!-- dirección: Desde la galería. -->
+**¿?? (Bertha):** ¡ESA ES MÍA!
+<!-- dirección: Toda la sala se vuelve. La oficial Cannon mira al frente, como si hubiera sido otra. -->
+**Juez:** ¡Silencio en la galería! ¿Quién ha sido?
+**Cross:** (La oficial Cannon está mirando al techo. Silbando.)
 **Bluff:** ¿Suya? Pues estaba en la chaqueta del comandante.
 **¿?? (Bertha):** ¡PUES SE LA PRESTÉ!
 **Juez:** ¿Se prestan las listas de la compra?
@@ -215,7 +233,8 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 
 **Cross:** El cabo lleva guantes. ¿Cómo es que hay huellas?
 **Bluff:** Esa noche los llevaba en el bolsillo. Dobladitos. Limpios.
-*(Cross se queda con el dedo en el aire.)*
+<!-- dirección: Cross se queda con el dedo en el aire. -->
+**Cross:** ...
 
 **❓ ¿Sigues preguntando por los guantes?**
 
@@ -234,7 +253,8 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 
 **Cross:** ¿Ni una miga? ¿Es una manera de hablar?
 **Bluff:** No, chico. Había una. Está etiquetada.
-*(Levanta una bolsita. Dentro, apenas se ve.)*
+<!-- dirección: Levanta una bolsita. Dentro, apenas se ve. -->
+**Bluff:** Mira. Ahí, al fondo de la bolsita. No, más abajo.
 **Juez:** ¿De qué es?
 **Bluff:** De galleta, señoría. El laboratorio dice que de limón.
 **Raskolnikov:** Cuando registra un hombre serio, los muebles se ponen firmes.
@@ -265,11 +285,12 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Cross:** Inspector, dice usted que vació la cabina entera. Hasta la última miga.
 **Bluff:** De limón.
 **Cross:** Entonces, ¿me explica qué es esto?
-*(Golpe en la mesa. Un cuaderno viejo, gordo, con las esquinas dobladas.)*
+<!-- dirección: Golpe en la mesa. Un cuaderno viejo, gordo, con las esquinas dobladas. -->
 **Juez:** ¿Un libro de cocina?
 **Cross:** ¡Un diario, su señoría! ¡Estaba encima del asiento D3!
 **Cross:** ¡Ayer por la tarde, después del registro!
-*(La sala estalla. El juez golpea con el mazo.)*
+<!-- dirección: La sala estalla. El juez golpea con el mazo. -->
+**Juez:** ¡Orden! ¡Orden en la sala!
 **Cross:** ¡Y le han arrancado dos hojas!
 **Cross:** Mire lo que pone justo antes: «La despedida del comandante en jefe».
 **Juez:** ¡Del comandante! ¡Del fallecido!
@@ -282,9 +303,11 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Cross:** ¿Cómo que en la bolsa?
 **Bluff:** ¡Lo metí yo! ¡Con las bufandas y el paraguas!
 **Juez:** ¡Ábrala, inspector!
-*(Bluff rompe el precinto. Saca dos bufandas. Saca un paraguas. Saca algo cuadrado, envuelto en papel.)*
+<!-- dirección: Bluff rompe el precinto. Saca dos bufandas. Saca un paraguas. Saca algo cuadrado, envuelto en papel. -->
+**Bluff:** ¡Ahora mismo! Una bufanda. Otra bufanda. El paraguas...
 **Bluff:** Aquí lo tienen. ¿Lo ve? Cuadrado, gordo y...
-*(Lo desenvuelve. Es un periódico doblado en ocho.)*
+<!-- dirección: Lo desenvuelve. Es un periódico doblado en ocho. -->
+**Juez:** Inspector. Eso es un periódico.
 **Bluff:** ...
 **Bluff:** Esto no lo metí yo.
 **Remi:** ¡El mago de mi barrio hacía lo mismo! ¡Pero con una paloma!
@@ -308,7 +331,8 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Cross:** ¡TOMA YA!
 **Cross:** ¡Lo cambió alguien que escribe con tinta y no soporta dejar una casilla vacía!
 **Cross:** ¡Usted, señor fiscal!
-*(Destello. Todas las cabezas giran hacia la fiscalía.)*
+<!-- dirección: Destello. Todas las cabezas giran hacia la fiscalía. -->
+**Juez:** ¡¿EL FISCAL?!
 **Raskolnikov:** ...
 **Cross:** (¡Está acorralado! ¡Voy a desarmar al prodigio en el primer testimonio!)
 **Raskolnikov:** Afirmativo.
@@ -336,18 +360,19 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Raskolnikov:** Eso es un título. ¿Dónde está el nombre del dueño?
 **Cross:** ... En la tapa no hay ninguno.
 **Raskolnikov:** Primera página. Abajo. Está doblada.
-*(Cross pasa la hoja. Despliega la esquina. Silencio.)*
+<!-- dirección: Cross pasa la hoja. Despliega la esquina. Silencio. -->
 **Cross:** ...
 **Cross:** «PROPIEDAD DE W. REAPER. SI LO ENCUENTRA, PERDONE».
 **Reaper:** ¡Es mío, señoría! ¡Gracias, señor Hayes! ¡Creí que lo había perdido!
-*(Reaper sonríe de oreja a oreja. Es el único en toda la sala.)*
+<!-- dirección: Reaper sonríe de oreja a oreja. Es el único en toda la sala. -->
+**Cross:** (Es la única persona contenta en toda la sala.)
 **Raskolnikov:** El título es letra de la víctima. El cuaderno es del acusado.
 **Raskolnikov:** Una despedida, usía. Stone se la escribió a su soldado. Y alguien la arrancó.
 **Juez:** ¿Quiere decir que lo echaba de la milicia?
 **Raskolnikov:** Me faltaba el motivo. Podía buscarlo yo, y que no lo leyera nadie.
 **Raskolnikov:** O podía traerlo la defensa. Con un golpe en la mesa.
 **Raskolnikov:** Gracias, peón. Me ahorras trabajo.
-*(Cross se queda blanco. Remi deja de dibujar.)*
+<!-- dirección: Cross se queda blanco. Remi deja de dibujar. -->
 **Cross:** (Lo encontré yo. Lo escondí yo. Y se lo he servido en bandeja.)
 **Cross:** (Y todavía no ha hablado del estuche vacío de la bala.)
 **Cross:** (La policía lo encontró debajo de SU asiento.)
@@ -355,12 +380,13 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Juez:** ¡Albaricoque!
 **Raskolnikov:** ... ¿Cómo dice?
 **Juez:** La de once letras. «Fruta de hueso». ¡Es albaricoque!
-*(El juez tiene en las manos el periódico de la bolsa. Está encantado.)*
+<!-- dirección: El juez tiene en las manos el periódico de la bolsa. Está encantado. -->
+**Juez:** ¡Estaba sin terminar! ¡Aquí, en el periódico de la bolsa!
 **Raskolnikov:** ...
 **Raskolnikov:** Usía. Llevaba desde ayer con esa palabra.
 **Raskolnikov:** No se lo había pedido.
 **Remi:** Cross. Creo que el juez acaba de hacerle más daño que nosotros.
-*(Bluff no se ríe. Se ha quitado el sombrero.)*
+<!-- dirección: Bluff no se ríe. Se ha quitado el sombrero. -->
 **Bluff:** Avtomat. «Frank, déjame la bolsa un momento». Eso me dijiste.
 **Raskolnikov:** Afirmativo.
 **Bluff:** Me sacaste de mis vacaciones porque te fiabas de mí.
@@ -411,7 +437,8 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Bluff:** En la ropa, en las botas y en el pan del desayuno.
 **Cross:** ¿Y registraron igual a los demás?
 **Bluff:** ...
-*(Bluff mira al fiscal. El fiscal deja de pasar páginas.)*
+<!-- dirección: Bluff mira al fiscal. El fiscal deja de pasar páginas. -->
+**Cross:** (¿Por qué mira al fiscal?)
 
 **❓ Bluff no quiere seguir. ¿Qué haces?**
 
@@ -436,7 +463,8 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Bluff:** Se lo pregunté al de al lado. «Es de Weasley», me dijo.
 **Cross:** ¿Y qué le preguntó, exactamente?
 **Bluff:** Que de quién era.
-*(Se rasca debajo de la barbilla.)*
+<!-- dirección: Se rasca debajo de la barbilla. -->
+**Bluff:** ...
 **Bluff:** Ah.
 **Cross:** (Con razón contestó enseguida.)
 
@@ -458,7 +486,7 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 
 **❓ Señala en el plano el asiento de la otra persona.**
 
-  - **Cross:** *(Otro asiento.)* ¡Esta persona!
+  - **Cross:** ¡Esta persona!
   - **Bluff:** Para llegar desde ahí tendría que tener unos brazos muy largos, chico.
   - **Cross:** (Tiene que ser alguien que comparta puerta con el D3.)
 
@@ -468,34 +496,40 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Juez:** ¿Qué pasa con las bufandas?
 **Bluff:** ¡Que el chico no tiene ninguna, señoría!
 **Bluff:** ¡Estaban al lado del diario y son de Hertz!
-**¿?? (Hertz):** *(Desde la galería.)* ¡SÍ! ¡SON MÍAS! ¡¿ME LAS PUEDO PONER?!
+<!-- dirección: Desde la galería. -->
+**¿?? (Hertz):** ¡SÍ! ¡SON MÍAS! ¡¿ME LAS PUEDO PONER?!
 **Juez:** ¡Silencio en el público!
-**¿?? (Hertz):** *(En un susurro.)* ¿Me las puedo poner?
-*(Un ujier se las lleva. Hertz se enrolla las dos.)*
+<!-- dirección: En un susurro. -->
+**¿?? (Hertz):** ¿Me las puedo poner?
+<!-- dirección: Un ujier se las lleva. Hertz se enrolla las dos. -->
+**Juez:** ... Que se las den. Tiene frío.
 **Cross:** ¡Alguien más podía tocar ese diario! ¡Retire lo de «nadie más»!
 **Raskolnikov:** Retirado.
 **Cross:** ¡No me venga con...!
 **Cross:** ¿Retirado?
 **Raskolnikov:** Tienes razón. Se reconoce y se sigue. ¿Qué esperabas? ¿Una banda de música?
 **Remi:** ¡Le has hecho retirar una palabra!
-**Cross:** *(En voz baja.)* Dos. Han sido dos.
+<!-- dirección: En voz baja. -->
+**Cross:** Dos. Han sido dos.
 **Raskolnikov:** Y ahora, dilo.
 **Cross:** ¿Que diga qué?
 **Raskolnikov:** Que fue él.
 **Raskolnikov:** Que el hombre de las dos bufandas arrancó las hojas y mató a su comandante.
-*(En primera fila, Hertz ha dejado de moverse. Solo se le ven los ojos.)*
+<!-- dirección: En primera fila, Hertz ha dejado de moverse. Solo se le ven los ojos. -->
+**Cross:** (Hertz se ha quedado quieto. Solo le veo los ojos.)
 **Cross:** ¡Yo no he dicho eso!
 **Raskolnikov:** Para salvar a un hombre hay que señalar a otro.
 **Raskolnikov:** Nadie te lo había explicado, por lo visto.
 **Cross:** Señor Hertz. No le estoy acusando de nada.
 **Hertz:** ¿Puede decirlo otra vez?
 **Cross:** No le estoy...
-**Hertz:** *(Al secretario.)* ¡Ahora! ¡Eso apúntelo!
+<!-- dirección: Al secretario. -->
+**Hertz:** ¡Ahora! ¡Eso apúntelo!
 **Raskolnikov:** Que suba. Iba sentado al lado del acusado. Él sabrá a quién vio levantarse.
 
 ## Mañana se acaba todo
 
-*(Hertz, en el estrado, con las dos bufandas.)*
+<!-- dirección: Hertz, en el estrado, con las dos bufandas. -->
 **Juez:** Adelante, testigo.
 **Hertz:** ...
 **Juez:** ¿Le pasa algo?
@@ -508,17 +542,24 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Hertz:** Lo he ensayado toda la noche.
 **Raskolnikov:** Una pregunta, entonces. ¿Qué le dijo el comandante al acusado antes de despegar?
 **Hertz:** ...
-*(Mira a Reaper. Reaper asiente, para ayudarlo.)*
+<!-- dirección: Mira a Reaper. Reaper asiente, para ayudarlo. -->
+**Reaper:** Puedes decirlo, Gean. No pasa nada.
 **Hertz:** «Mañana se acaba todo para usted, muchacho».
-*(Murmullos.)*
+<!-- dirección: Murmullos. -->
 **Raskolnikov:** ¿Y cómo lo tomó?
 **Hertz:** Estuvo once segundos sin respirar. Los conté.
 **Juez:** ¿Nos puede enseñar cuánto es eso?
-*(Hertz levanta un dedo y se calla. Toda la sala aguanta la respiración con él. El juez se va poniendo rojo.)*
+<!-- dirección: Hertz levanta un dedo y se calla. Toda la sala aguanta la respiración con él. El juez se va poniendo rojo. -->
+**Hertz:** ¡Sí! Aguanten conmigo. ¡Ya!
+**Hertz:** ...
+**Juez:** ...
+**Cross:** ...
+**Juez:** ¡...!
+**Cross:** (El juez se está poniendo morado.)
 **Hertz:** Ahí. Ahí volvió a respirar Weasley.
 **Juez:** ¡Aaah! ¡Qué barbaridad!
 **Raskolnikov:** Una despedida por escrito. Y once segundos sin aire. Ahí está el motivo, usía.
-**Cross:** (Suena fatal. Y lo peor es que Reaper sigue asintiendo.)
+**Cross:** (Suena fatal. Y encima ha sido Reaper el que le ha dado permiso.)
 **Raskolnikov:** Ahora, el apagón.
 
 ### Testimonio 3 · Hertz · «Cuatro minutos»
@@ -537,10 +578,12 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Juez:** ¿Y cómo sabe que fueron cuatro minutos, a oscuras?
 **Hertz:** ¡Porque es lo que tarda el automático!
 **Hertz:** Lo subes, hace tac, y a los cuatro minutos vuelve la...
-*(Mira al fiscal.)*
+<!-- dirección: Mira al fiscal. -->
+**Hertz:** ...
 **Hertz:** ¿Cuántas palabras me he pasado?
 **Raskolnikov:** Todas.
-*(La declaración 1 cambia.)*
+<!-- dirección: La declaración 1 cambia. -->
+La declaración 1 cambia por esta:
 1. Lo del automático me lo sé bien. Está en el armario de la cocina. Tarda cuatro minutos.
 
 ### Presionar 2 · «No me moví»
@@ -549,7 +592,9 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Hertz:** Yo voy pegado al cristal. Hace mmmmmm.
 **Juez:** Haga el favor de no imitar el ruido.
 **Hertz:** No lo estoy imitando.
-*(El juez aparta su micrófono del borde de la mesa. El zumbido para.)*
+<!-- dirección: El juez aparta su micrófono del borde de la mesa. El zumbido para. -->
+**Juez:** ¿Entonces qué es ese zumbido?
+**Cross:** Su micrófono, su señoría. Está tocando la taza.
 **Juez:** Ah.
 **Cross:** (No ha contestado a la pregunta. Ha contestado el micrófono.)
 
@@ -557,7 +602,9 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 
 **Cross:** ¿Cómo era ese ruido, exactamente?
 **Hertz:** Así.
-*(Golpea el estrado con la palma. El juez salta. Su taza se vuelca.)*
+<!-- dirección: Golpea el estrado con la palma. El juez salta. Su taza se vuelca. -->
+**Hertz:** ¡¡¡BUM!!!
+**Juez:** ¡MI TAZA!
 **Hertz:** ¡Perdón! ¿Se ha mojado los pies?
 **Juez:** Los dos.
 **Hertz:** ¡A mí me pasó igual!
@@ -594,12 +641,14 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 
 ### Ayuda de Remi · al terminar la primera vuelta
 
-*(Si todavía no salió lo de la cocina.)*
+<!-- dirección: Si todavía no salió lo de la cocina. -->
+Si todavía no salió lo de la cocina:
 **Remi:** Pregúntale todo, Cross. Solo contesta lo que le preguntan.
 **Cross:** ¿Y por dónde empiezo?
 **Remi:** ¿Tú sabrías decir, a oscuras, que han pasado cuatro minutos justos?
 
-*(Si ya salió.)*
+<!-- dirección: Si ya salió. -->
+Si ya salió:
 **Remi:** Ya lo tengo dibujado en su asiento.
 **Remi:** Lo que no sé es dónde ponerle la mano.
 **Cross:** ¿Qué mano?
@@ -620,10 +669,12 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Juez:** ¡Ha declarado usted que no se movió!
 **Hertz:** ¡De mi asiento de la ventana, señoría! ¡Yo el asiento no lo moví!
 **Cross:** Díganos todo lo que hizo en el apagón. Todo. Tómese su tiempo.
-*(Raskolnikov se sienta. Por primera vez en toda la mañana.)*
+<!-- dirección: Raskolnikov se sienta. Por primera vez en toda la mañana. -->
 **Raskolnikov:** Has querido ser tú.
 **Hertz:** ¡¿Todo?! ¡Qué bien! Bueno, primero me quité el auricular izquierdo...
-*(Fundido. En la mesa del juez hay ahora tres tazas. El secretario se abanica la mano.)*
+<!-- dirección: Fundido. En la mesa del juez hay ahora tres tazas. El secretario se abanica la mano. -->
+### Veinte minutos después
+**Juez:** (Tercera taza.)
 **Hertz:** ...y como se había caído el agua, el pasillo estaba hecho un río.
 **Hertz:** Chof, chof, chof.
 **Hertz:** Volví a tientas, conté los asientos y me fui a sentar.
@@ -638,12 +689,14 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Hertz:** ¡BUM! Y me di aquí arriba.
 **Cross:** ...
 **Cross:** Espere.
-*(Se corta la música.)*
+<!-- dirección: Se corta la música. -->
 **Cross:** Cuando sonó el «bum»... ¿dónde estaba el pie del señor Reaper?
 **Hertz:** En mi rodilla.
 **Cross:** ¿Y el resto del señor Reaper?
 **Hertz:** Pegado al pie.
-*(Silencio. Después, toda la sala a la vez.)*
+<!-- dirección: Silencio. Después, toda la sala a la vez. -->
+**Juez:** ...
+**Raskolnikov:** ...
 **Cross:** ¡Su señoría!
 **Cross:** ¡A la hora del disparo, el testigo tenía al acusado agarrado de una bota!
 **Juez:** ¡Entonces no pudo dispararle a nadie!
@@ -655,7 +708,7 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 ## El trueno
 
 **Raskolnikov:** Testigo.
-*(No ha levantado la voz. La sala se apaga igual.)*
+<!-- dirección: No ha levantado la voz. La sala se apaga igual. -->
 **Raskolnikov:** ¿Por qué se fue la luz?
 **Hertz:** ...
 **Hertz:** Por un rayo.
@@ -663,7 +716,8 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Hertz:** ... Enorme.
 **Raskolnikov:** ¿Y qué viene después de un rayo?
 **Hertz:** ...
-**Hertz:** *(Muy bajito.)* El trueno.
+<!-- dirección: Muy bajito. -->
+**Hertz:** El trueno.
 **Cross:** ¡...!
 **Raskolnikov:** El cabo declaró que oyó un trueno. La oficial Cannon, también. Y ahora, usted.
 **Raskolnikov:** ¿Jura que ese ruido fue un disparo?
@@ -673,11 +727,14 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Raskolnikov:** ¿Y antes? Mientras usted nadaba por la cocina, a oscuras. ¿Dónde estaba el acusado?
 **Hertz:** No lo sé. No se veía nada.
 **Raskolnikov:** Entonces no tienes una coartada, peón. Tienes una bota.
-*(Cross se sienta despacio.)*
+<!-- dirección: Cross se sienta despacio. -->
+**Cross:** ...
 **Cross:** (No hubo ningún rayo. Yo he visto ese hervidor.)
 **Cross:** (Tiene un papel que dice «NO ENCHUFAR. NUNCA».)
 **Cross:** Señor Hertz. Piénselo bien. ¿De verdad fue un rayo?
-*(Hertz mira hacia la galería, donde está su oficial. Se sube la bufanda hasta la nariz.)*
+<!-- dirección: Hertz mira hacia la galería, donde está su oficial. Se sube la bufanda hasta la nariz. -->
+**Hertz:** ...
+**Cross:** (Está mirando a la galería. A su oficial.)
 **Hertz:** ... Enorme.
 **Cross:** (No me lo va a decir.)
 **Cross:** (Y un papelito que sigue pegado en un avión no me sirve aquí.)
@@ -685,15 +742,18 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Hertz:** Señor abogado. ¿Le sirve si le cuento lo de la voz?
 **Cross:** ... ¿Qué voz?
 **Hertz:** La de después del ruido. Alguien gritó «¡Cabo!». Desde el fondo del pasillo.
-*(Nadie se mueve.)*
+<!-- dirección: Nadie se mueve. -->
+**Cross:** ...
 **Cross:** ¿Era la voz del comandante Stone?
 **Hertz:** No lo sé. Me pareció que venía de todas partes.
 **Hertz:** Yo también soy cabo. Me puse firme.
 **Juez:** ¡El muerto!
 **Raskolnikov:** Usía.
 **Juez:** ¡Primero la mano y ahora la voz! ¡Está intentando decirnos algo!
-**¿?? (Bertha):** *(Desde la galería.)* ¡LOS FANTASMAS NO EXISTEN!
-*(Todos se vuelven. La oficial Cannon está de pie, agarrada al respaldo de delante. Ya no tiene el respaldo entero.)*
+<!-- dirección: Desde la galería. -->
+**¿?? (Bertha):** ¡LOS FANTASMAS NO EXISTEN!
+<!-- dirección: Todos se vuelven. La oficial Cannon está de pie, agarrada al respaldo de delante. Ya no tiene el respaldo entero. -->
+**Juez:** ¡¿Quién es usted?! ¡¿Y qué le ha hecho a ese asiento?!
 **Bertha:** ¡NO EXISTEN! ¡LO HE COMPROBADO! ¡CUARTO POR CUARTO!
 **Raskolnikov:** ...
 **Raskolnikov:** Oficial Cannon. ¿Dónde se sentaba usted?
@@ -705,7 +765,7 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 
 ## La última orden
 
-*(Bertha, en el estrado. El mazo cae. Clic.)*
+<!-- dirección: Bertha, en el estrado. El mazo cae. Clic. -->
 **Bertha:** ¡OCHO DÉCIMAS!
 **Juez:** ¿Perdón?
 **Bertha:** ¡Entre que levanta el brazo y golpea! ¡LE SOBRA MEDIO SEGUNDO!
@@ -728,7 +788,7 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Cross:** ¿Siempre duerme con un cronómetro en la mano?
 **Bertha:** ¡ME DUERMO EN VEINTE SEGUNDOS! ¡RÉCORD DEL ESCUADRÓN!
 **Juez:** ¿Y cómo lo comprueba?
-*(El pulgar de Bertha se queda quieto sobre el botón.)*
+<!-- dirección: El pulgar de Bertha se queda quieto sobre el botón. -->
 **Bertha:** ...
 **Bertha:** A los diecinueve todavía estoy despierta.
 **Cross:** Oficial, ¿fue usted la que gritó «¡Cabo!»?
@@ -739,7 +799,8 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 
 **Cross:** ¿Para qué quiere dos?
 **Bertha:** ¡POR SI FALLA LA PRIMERA CUANDO SE VA LA...!
-*(Esconde una linterna detrás de la otra.)*
+<!-- dirección: Esconde una linterna detrás de la otra. -->
+**Cross:** (Ha escondido una linterna detrás de la otra.)
 **Bertha:** Cuando se va.
 
 **❓ A Bertha se le ha escapado media frase. ¿Qué haces?**
@@ -796,7 +857,8 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 
 **Cross:** ¡PROTESTO!
 **Cross:** Oficial, ¿reconoce esto?
-*(Cuatro pilas gordas, rodando sobre la mesa.)*
+<!-- dirección: Cuatro pilas gordas, rodando sobre la mesa. -->
+**Cross:** Cuatro pilas. De las gordas.
 **Bertha:** ¡¿NO LAS HA TIRADO?!
 **Cross:** Me las dio usted ayer.
 **Cross:** «Las estrené al despegar, y ya no dan ni pena».
@@ -805,21 +867,26 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Bertha:** ¡UN CADETE! ¡UNO NUEVO! ¡NO LO CONOCEN!
 **Juez:** ¿Y para qué las quería?
 **Bertha:** ¡PARA...! Para...
-*(El cronómetro cae sobre la barandilla. Sigue corriendo.)*
+<!-- dirección: El cronómetro cae sobre la barandilla. Sigue corriendo. -->
 **Bertha:** El cadete no puede dormir a oscuras.
 **Juez:** ¿Un militar? ¿Cuántos años tiene esa criatura?
 **Bertha:** ...
 **Bertha:** Cuarenta y uno.
-*(Nadie se ríe. Ni siquiera el juez.)*
+<!-- dirección: Nadie se ríe. Ni siquiera el juez. -->
+**Juez:** ...
+**Raskolnikov:** ...
 **Cross:** (Yo solo quería pillarla en una mentira. Ahora me gustaría devolvérsela.)
 **Reaper:** Oficial.
-*(Reaper se ha levantado. Nadie le dice que se siente.)*
-**Reaper:** Ana tiene siete años. Le puso nombre a su sombra, y así son dos.
+<!-- dirección: Reaper se ha levantado. Nadie le dice que se siente. -->
+**Reaper:** Ana tiene siete años. Tampoco podía dormir a oscuras.
+**Reaper:** Le puso nombre a su sombra, y así son dos.
 **Reaper:** Se la presto.
 **Bertha:** ...
 **Bertha:** ¿Cómo se llama?
 **Reaper:** Berta, oficial.
-*(Bertha se cuadra. Tarda un poco en bajar la mano.)*
+<!-- dirección: Bertha se cuadra. Tarda un poco en bajar la mano. -->
+**Bertha:** ...
+**Bertha:** Bonito nombre para una soldado.
 **Bertha:** Lo voy a contar una vez. El que se ría, cien flexiones.
 
 ## El fantasma
@@ -858,14 +925,18 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Cross:** ¡TOMA YA!
 **Cross:** ¡Su señoría! ¡El muerto está en esta sala!
 **Juez:** ¡¿DÓNDE?!
-*(El juez se mete debajo de la mesa.)*
+<!-- dirección: El juez se mete debajo de la mesa. -->
 **Cross:** ¡En el estrado!
-*(Asoma la barba. Después, los ojos.)*
+<!-- dirección: Asoma la barba. Después, los ojos. -->
+**Cross:** Señoría, salga de debajo de la mesa, por favor.
+**Juez:** ¿Ya se ha ido?
 **Cross:** Era el uniforme de Stone. En el sitio de Stone.
 **Cross:** Pero dentro iba la oficial Cannon.
 **Cross:** Oficial, ¿qué hizo usted cuando vio que el cabo la miraba?
 **Bertha:** ¡¿QUÉ IBA A HACER?! ¡ESTABA CON LA CHAQUETA DE UN SUPERIOR! ¡LE HICE ASÍ!
-*(Levanta la palma, rígida. Es la misma imagen del prólogo. Esta vez la mano termina el gesto: empuja el aire hacia atrás.)*
+<!-- dirección: Levanta la palma, rígida. Es la misma imagen del prólogo. Esta vez la mano termina el gesto: empuja el aire hacia atrás. -->
+**Cross:** (La palma en alto. ¡Es la misma seña!)
+**Cross:** (Pero ahora la mano empuja hacia atrás.)
 **Bertha:** ¡QUE SE QUEDARA DONDE ESTABA!
 **Juez:** ¿Y se lo gritó?
 **Bertha:** ¡NO! ¡NI UNA PALABRA! ¡LA ÚNICA VEZ EN MI VIDA!
@@ -880,19 +951,24 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Cross:** ¡El señor Reaper no mentía! ¡Obedeció a quien creía que era su comandante!
 **Juez:** ¡Todo encaja! ¡Vio a Stone, y era Cannon! ¡Una confusión de lo más natural!
 **Cross:** (Lo he conseguido. Lo he conseguido de verdad.)
-*(En el banquillo, Reaper le sonríe y levanta un pulgar.)*
+<!-- dirección: En el banquillo, Reaper le sonríe y levanta un pulgar. -->
+**Reaper:** ...
+**Cross:** (El señor Reaper me está sonriendo. Hasta ha levantado el pulgar.)
 **Raskolnikov:** Ja.
 
 ## Siete metros y medio
 
 **Raskolnikov:** ¿Natural?
-*(Se levanta. Camina hasta el centro de la sala.)*
+<!-- dirección: Se levanta. Camina hasta el centro de la sala. -->
 **Raskolnikov:** Oficial. ¿A qué distancia estaba el cabo?
 **Bertha:** ¡SIETE METROS Y MEDIO!
 **Raskolnikov:** ¿Con luz?
 **Bertha:** ¡CON TODA!
 **Raskolnikov:** Póngase de perfil.
-*(Bertha obedece. En pantalla, al lado, la silueta de Stone. Le llega a la nariz. Sin contar el moño.)*
+<!-- dirección: Bertha obedece. En pantalla, al lado, la silueta de Stone. Le llega a la nariz. Sin contar el moño. -->
+**Bertha:** ¡DE PERFIL!
+**Juez:** Qué alta es.
+**Raskolnikov:** Stone le llegaba por la nariz. Sin contar el moño.
 **Raskolnikov:** Él, bajo. Ella, una torre, con las mangas por el codo.
 **Raskolnikov:** El acusado ha desayunado con los dos durante seis años.
 **Raskolnikov:** Y es la Muerte Blanca. Acierta de noche, a novecientos metros.
@@ -901,10 +977,13 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Raskolnikov:** Vio perfectamente a la oficial Cannon.
 **Raskolnikov:** Y nos ha contado que vio a un muerto.
 **Raskolnikov:** Mintió, usía. Tu fantasma no lo salva, peón. Lo condena.
-*(Murmullos. Crecen.)*
+<!-- dirección: Murmullos. Crecen. -->
+**Juez:** ...
 **Cross:** (No. Espera. Tiene razón. Nadie puede confundirlos.)
 **Cross:** (Nadie que...)
-*(Una por una, tres imágenes: Reaper se cuadra ante una gorra colgada. Firma la solicitud con la nariz en el papel. Saluda a un perchero.)*
+<!-- dirección: Una por una, tres imágenes: Reaper se cuadra ante una gorra colgada. Firma la solicitud con la nariz en el papel. Saluda a un perchero. -->
+**Cross:** (Ayer saludó a la gorra de un guardia. Esta mañana, a un perchero.)
+**Cross:** (Y firmó mi solicitud con la nariz pegada al papel.)
 **Cross:** ...
 **Remi:** Cross. ¿Por qué has dejado de sonreír?
 **Cross:** (Hay una manera de que los dos tengan razón.)
@@ -923,7 +1002,8 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
   - **Cross:** (Con miedo se ve un fantasma. No se ve a otra persona entera.)
 
 #### ✔ Porque no ve bien
-*(No hay burbuja. No hay música. Cross tarda en levantar la cabeza.)*
+<!-- dirección: No hay burbuja. No hay música. Cross tarda en levantar la cabeza. -->
+**Cross:** ...
 **Cross:** Señoría.
 **Cross:** Antes de contestar, quiero pedirle perdón a mi cliente.
 **Reaper:** ... ¿Señor?
@@ -934,12 +1014,15 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Cross:** No pudo ver nada más. Porque el señor Reaper...
 **Reaper:** Señor Hayes, por favor.
 **Cross:** ... no ve.
-*(Silencio. El pulgar de Reaper sigue levantado. Lo baja muy despacio.)*
+<!-- dirección: Silencio. El pulgar de Reaper sigue levantado. Lo baja muy despacio. -->
+**Reaper:** ...
+**Cross:** (Todavía tenía el pulgar levantado.)
 
 ## La lámina
 
 **Raskolnikov:** Absurdo.
-*(Lo dice muy despacio. El bolígrafo se le ha quedado quieto en la mano.)*
+<!-- dirección: Lo dice muy despacio. El bolígrafo se le ha quedado quieto en la mano. -->
+**Cross:** (Por primera vez ha dejado de escribir.)
 **Raskolnikov:** Ese hombre hizo el disparo de Paso Invierno. Tengo cuarenta testigos. Uno soy yo.
 **Bertha:** ¡Y LE HAGO LA REVISIÓN TODOS LOS MESES! ¡CIEN SOBRE CIEN! ¡SIEMPRE!
 **Juez:** Señor Hayes, eso es muy grave. ¿Puede demostrarlo?
@@ -949,13 +1032,14 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 
 **❓ Presenta la prueba que lo demuestra.**
 
-  - **Cross:** *(Otra prueba.)* ¡Con esto!
+  - **Cross:** ¡Con esto!
   - **Juez:** ¿Y eso qué tiene que ver con sus ojos?
   - **Cross:** (Tengo que empezar por ese «cien». ¿Con qué lo examinaron?)
 
 #### ✔ La Carpeta de exámenes (también vale la Libreta de Hertz)
 **Cross:** Esta es la carpeta de la oficial. Aquí está la lámina que usa.
-*(Un ujier la sostiene. Letras grandes arriba, pequeñas abajo.)*
+<!-- dirección: Un ujier la sostiene. Letras grandes arriba, pequeñas abajo. -->
+**Juez:** Letras grandes arriba y pequeñas abajo. Sí, yo llego hasta la tercera fila.
 **Cross:** Oficial, ¿cuántas láminas distintas tiene?
 **Bertha:** ¡UNA! ¡ES BUENÍSIMA!
 **Cross:** ¿La misma? ¿Seis años?
@@ -964,10 +1048,13 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Bertha:** Oh.
 **Cross:** Señor Hertz.
 **Cross:** Usted me contó que su amigo murmura unas letras cuando va a pasar algo grave.
-**Hertz:** *(Desde la galería.)* ¡CHIST! ¡ES LA CLAVE!
+<!-- dirección: Desde la galería. -->
+**Hertz:** ¡CHIST! ¡ES LA CLAVE!
 **Cross:** ¿Puede decirme si las ve en esta sala?
 **Hertz:** ¡Imposible! ¡No están escritas en ninguna parte! ¡Llevo seis años con...!
-*(Hertz mira la lámina. Recorre con el dedo la última fila. Baja la voz.)*
+<!-- dirección: Hertz mira la lámina. Recorre con el dedo la última fila. Baja la voz. -->
+**Hertz:** ...
+**Hertz:** ¿Qué hace eso ahí?
 **Hertz:** Elefante... Feliz... Prohibido... Tocar...
 **Hertz:** ...
 **Hertz:** No era una clave.
@@ -996,17 +1083,23 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Cross:** Señoría. ¿Puede girar el cartón?
 **Juez:** ¿Girarlo? Pero entonces solo se ve...
 **Cross:** Por favor.
-*(El juez baja, toma la lámina y le da la vuelta. Del otro lado no hay nada. Es cartón blanco.)*
-*(Reaper no ha movido los ojos. Sigue mirando el mismo punto.)*
+<!-- dirección: El juez baja, toma la lámina y le da la vuelta. Del otro lado no hay nada. Es cartón blanco. -->
+**Juez:** Ya está. Cartón blanco. ¿Y ahora qué?
+<!-- dirección: Reaper no ha movido los ojos. Sigue mirando el mismo punto. -->
+**Cross:** (El señor Reaper sigue mirando el mismo punto. No se ha dado cuenta.)
 **Cross:** Señor Reaper. ¿Puede leernos ahora la penúltima fila?
-**Remi:** *(Muy bajo.)* No, Weasley. No la leas.
+<!-- dirección: Muy bajo. -->
+**Remi:** No, Weasley. No la leas.
 **Reaper:** Sí, señor.
 **Reaper:** De. E. Efe. Pe. O. Te. E. Ce.
-*(Nadie dice nada. Bertha le quita el cartón al juez. Mira el lado de las letras. Lo comprueba una por una.)*
+<!-- dirección: Nadie dice nada. Bertha le quita el cartón al juez. Mira el lado de las letras. Lo comprueba una por una. -->
+**Juez:** ...
+**Raskolnikov:** ...
+**Bertha:** Deme eso. Lo tengo que comprobar.
 **Bertha:** ... Cien.
 **Reaper:** ¿La he dicho mal?
 **Bertha:** No, muchacho. Perfecta.
-*(El cronómetro sigue corriendo sobre la barandilla.)*
+<!-- dirección: El cronómetro sigue corriendo sobre la barandilla. -->
 
 ## La Muerte Blanca
 
@@ -1020,17 +1113,19 @@ Propuesta para leer. Todavía no está en el juego. La verdad del caso no cambia
 **Juez:** Ordeno que un médico examine al acusado. Mañana continuaremos con el resultado.
 **Juez:** La sesión queda...
 **Raskolnikov:** Una cosa más.
-*(Mira a Reaper. Lo mira mucho rato.)*
+<!-- dirección: Mira a Reaper. Lo mira mucho rato. -->
+**Raskolnikov:** ...
 **Raskolnikov:** Hace seis años alguien disparó una vez, y cuarenta hombres volvimos a casa.
 **Raskolnikov:** Si no fue él, ¿quién fue?
 **Raskolnikov:** Pido que se abra el expediente de Paso Invierno.
 **Reaper:** ¡NO!
-*(Se ha puesto de pie. El guardia extiende el brazo tarde.)*
+<!-- dirección: Se ha puesto de pie. El guardia extiende el brazo tarde. -->
 **Reaper:** Señor Hayes, ¿qué ha hecho?
 **Cross:** ... Que no lo condenen hoy.
-*(Reaper se lleva la mano al bolsillo del pecho. Sigue abotonado.)*
+<!-- dirección: Reaper se lleva la mano al bolsillo del pecho. Sigue abotonado. -->
+**Reaper:** ...
 **Reaper:** ¿Y mañana qué hago con todas esas cartas?
-*(Fundido a negro. Suena el clic de un cronómetro que por fin se detiene.)*
+<!-- dirección: Fundido a negro. Suena el clic de un cronómetro que por fin se detiene. -->
 
 ## Lo que cambia, y lo que necesita tu permiso
 

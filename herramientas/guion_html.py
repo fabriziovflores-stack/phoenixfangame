@@ -26,7 +26,7 @@ for l in src:
         continue
     if tabla: out.append('</table>'); tabla=False
     nuevo='🔹' in l and not l.startswith('**🔹'); s=l.replace('🔹 ','').rstrip() if nuevo else l.rstrip()
-    if not s.strip() or s=='---': continue
+    if not s.strip() or s=='---' or s.startswith('<!--'): continue
     m=re.match(r'(#+) (.*)',s)
     if m:
         cierra(); n+=1; h=min(len(m[1]),3); out.append(f'<h{h} id="s{n}">{inl(m[2])}</h{h}>')
