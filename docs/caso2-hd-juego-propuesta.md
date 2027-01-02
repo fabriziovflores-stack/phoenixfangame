@@ -82,9 +82,11 @@ Este testimonio se resuelve presionando. Pero hay dos ideas buenas del jugador q
 
 **Cross** — *(Con esto puedo enseñar dónde se sentaba cada uno. Antes quiero saber qué comprobó Bluff.)*
 
-*(El diario, o su copia, en «el único que pudo tocarlo en vuelo fue él». Su ficha dice que el compartimiento era común a D3 y D4. Frase nueva.)*
+*(El diario, o su copia, en «el único que pudo tocarlo en vuelo fue él». Su ficha dice que el compartimiento era común a D3 y D4. Dos cuadros nuevos.)*
 
-**Cross** — *(En la ficha anoté algo de ese compartimiento. Primero, que Bluff me cuente cómo llegó a esa conclusión.)*
+**Cross** — *(En la ficha anoté algo de ese compartimiento.)*
+
+**Cross** — *(Primero quiero oír cómo llegó Bluff a esa conclusión.)*
 
 ## Testimonio 3 · Hertz · Cuatro minutos
 
