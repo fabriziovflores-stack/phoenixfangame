@@ -62,17 +62,23 @@ Nada de esto está en el juego. Tus frases no cambian: lo nuevo se agrega alrede
 
 **Cross** — Ya está.
 
-**Bluff** — Me caes mejor cuando preguntas poco.
+**Bluff** — Entonces, ¿puedo ir a preguntar por mi maleta?
+
+**Juez** — Todavía no, inspector.
 
 ### Ayuda · Al terminar la primera vuelta
 
 **Remi** — Bluff dice que solo pudo tocarlo Reaper.
 
-**Remi** — Y lo dice tan tranquilo que casi me convence.
-
 **Cross** — Es que él se lo cree.
 
-**Remi** — Pues pregúntale de dónde sacó el diario. Yo voy dibujando los asientos.
+**Remi** — En mi casa también juraban que el chocolate solo lo tocaba yo.
+
+**Remi** — Y nadie preguntó dónde estaba guardado.
+
+**Cross** — ¿Y lo tocabas tú?
+
+**Remi** — ¡Ese es otro caso!
 
 ### Dos pruebas que hoy castigan y no deberían
 
