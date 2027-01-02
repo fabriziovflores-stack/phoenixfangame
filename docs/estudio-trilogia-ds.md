@@ -2,7 +2,7 @@
 
 Estudio pedido por el dueño el 31 de diciembre de 2026, antes de reescribir el Caso 2 HD. En palabras propias; el texto del juego no se sube.
 
-**Qué se leyó:** las 245 entradas y cambios de pruebas, y los 194 testimonios con lo que pasa al presentar (acierto, error y reacciones; los más largos, recortados). El texto completo se midió, no se leyó línea por línea. **Qué falta:** las fichas del expediente («descripción») no vienen en el archivo; solo consta lo que los personajes dicen de cada prueba. **Estado: propuesta.** El dueño dirá qué puntos valen.
+**Qué se leyó:** las 245 entradas y cambios de pruebas, y los 194 testimonios con lo que pasa al presentar (acierto, error y reacciones; los más largos, recortados). El texto completo se midió, no se leyó línea por línea. (Esto fue en la primera pasada. Desde la sexta está leído todo, y en la séptima se leyeron también las 544 fichas del expediente.) **Estado: propuesta.** El dueño dirá qué puntos valen.
 
 ## Lo aprendido y cómo se aplicaría a «La Muerte Blanca»
 
@@ -264,3 +264,177 @@ Ya no queda ninguno leído a pedazos (en el texto que tengo, dos finales del ter
 14. **La derrota final ataca la imagen que el culpable tiene de sí**, no solo su libertad.
 
 Dónde se usó: `caso2-hd-misterio.md` (la fiesta = 12; el saludo = 1 y 2; los guantes = 5; el papel picado = 6, 10 y 13; la boina = 7 y 11; «murió antes» = 4).
+
+# Séptima pasada: Ace Attorney como videojuego (2 de enero de 2027)
+
+Pedido del dueño: estudiar el juego a fondo «como VIDEOJUEGO, no como novela visual». Esta vez se sacó de los propios juegos no solo el texto, sino **lo que pasa por debajo**: qué prueba se acepta en qué frase, a dónde salta cada presión, cuánto dura cada pausa, cuándo se corta la música y qué entra al expediente.
+
+**Qué se leyó en esta pasada:** enteros, 1-1, 2-1, 3-1 y 3-4. De los otros diez, un juicio completo de cada uno con esas marcas a la vista, y una investigación completa (restaurante, 3-3). Además, las 544 fichas de pruebas y perfiles en castellano. El resto del texto ya se había leído en la sexta pasada. **Qué está medido y no leído:** las tablas de abajo, sobre los 14 casos.
+
+## 1. El juego en una frase
+
+**El jugador no lee una historia: busca dónde se rompe.** Cada momento le hace una de estas ocho preguntas, y casi todo el texto existe para preparar la siguiente:
+
+1. ¿Qué frase es mentira, y qué la desmiente? (testimonio)
+2. ¿Aprieto aquí o lo dejo? (presionar)
+3. ¿Insisto, aunque no sé adónde voy? (elegir dentro de la presión)
+4. ¿Cuál de estas tres explicaciones? (elegir)
+5. ¿Qué objeto lo prueba? (presentar sin testimonio)
+6. ¿Dónde, en esta imagen? (señalar)
+7. ¿Quién? (presentar un perfil)
+8. ¿Ahora, o todavía no? (el momento justo; se reserva para el final del juego)
+
+Un juicio largo **cambia de pregunta todo el tiempo**. Tres testimonios seguidos que se resuelven igual cansan aunque el texto sea bueno.
+
+## 2. Números
+
+El tiempo es lo que tardan las letras y las pausas, sin contar lo que demora el jugador. Incluye los caminos opcionales.
+
+| Caso | Cuadros de texto | Minutos | Pruebas y perfiles que entran | Testimonios | Declaraciones | Elecciones | Veces que hay que acertar |
+|---|---|---|---|---|---|---|---|
+| 1-1 | 813 | 37 | 5 | 3 | 20 | 9 | 11 |
+| 1-2 | 4245 | 150 | 20 | 10 | 56 | 55 | 24 |
+| 1-3 | 5907 | 207 | 26 | 12 | 71 | 41 | 13 |
+| 1-4 | 7764 | 256 | 29 | 9 | 58 | 56 | 23 |
+| 1-5 | 11686 | 490 | 45 | 18 | 101 | 51 | 46 |
+| 2-1 | 1699 | 75 | 16 | 5 | 27 | 16 | 18 |
+| 2-2 | 6083 | 306 | 42 | 9 | 53 | 43 | 18 |
+| 2-3 | 6964 | 319 | 33 | 10 | 54 | 32 | 24 |
+| 2-4 | 11745 | 503 | 56 | 15 | 100 | 49 | 35 |
+| 3-1 | 2100 | 104 | 10 | 4 | 39 | 19 | 18 |
+| 3-2 | 8033 | 379 | 40 | 8 | 60 | 41 | 28 |
+| 3-3 | 6636 | 297 | 34 | 12 | 76 | 48 | 34 |
+| 3-4 | 2337 | 107 | 12 | 6 | 43 | 11 | 24 |
+| 3-5 | 12169 | 542 | 35 | 15 | 97 | 69 | 45 |
+
+- **Un cuadro:** 34 a 46 letras y 2 a 3 segundos.
+- **Un testimonio:** 4 a 7 declaraciones, 5 en promedio.
+- **Una presión:** 5 cuadros en los primeros casos, 7 u 8 en los del medio, 10 u 11 en los últimos.
+- **Presiones con elección adentro:** entre 1 de cada 10 y 1 de cada 4 en los casos largos.
+- **De que entra una prueba a que se usa en el juicio:** unos 200 a 900 cuadros en los casos cortos y 500 a 1950 en los largos. Se guarda **mucho** rato.
+- **Una parte de las pruebas se usa tres veces o más.** Son las que sostienen el caso.
+
+(Las respuestas correctas se ubicaron con un programa. En algunos testimonios de los casos largos puede fallar alguna; los totales son aproximados.)
+
+## 3. Cómo se construye una contradicción
+
+Casi nunca es «dijo A, el papel dice B». Estas son las formas que aparecen, de la más simple a la más fina:
+
+| Forma | Ejemplo |
+|---|---|
+| Dato contra dato | La hora que dice y la hora del apagón (1-1). |
+| **Contra cómo es esa persona** | El niño fanático que no se pierde una foto dice que no la sacó (1-3). |
+| **Contra cómo se tratan dos personas** | Le dio las buenas noches a su enemigo: entonces creyó que era otro (2-3). |
+| **Contra cómo funcionan las cosas** | El jarrón cayó sobre la funda, pero lo mojado es lo de afuera (2-4). |
+| **Sabe algo que no debía** | Dice el color de una bufanda que solo está escrito en una nota oculta (3-4). |
+| **Lo que NO está** | En la foto falta una estatua (3-2); la funda estaba vacía (2-4). |
+| Contra sí mismo | Algo que soltó al presionarlo, sin ningún papel (2-2). |
+| Una frase que **tú** le hiciste agregar | Pides que lo ponga en su declaración para poder romperla (3-5). |
+| Las dos personas dicen la verdad | Una miraba desde otro lado (1-2); eran dos sucesos distintos (3-3). |
+
+**Lo que tienen en común:** el testigo no se equivoca por torpe. Dice de más por ser como es: vanidoso, preciso, cortés, enamorado. **El defecto que hace reír es el mismo que lo hunde.**
+
+### Una mentira, dos golpes
+
+Después del acierto, el testigo (o el fiscal) tiene una salida razonable casi siempre, y hay que cerrarla con **otra** prueba:
+
+> «¿Y si llevaba guantes?» → las huellas en la copa. «Estaba oscuro» → entonces mira el farol. «Lo vio en el espejo» → el jarrón que debía estar roto.
+
+La salida no es relleno: **es la pregunta que se haría el jugador.** Y a menudo el rival se lleva algo: reconoce el hecho y lo usa a su favor.
+
+### La victoria trae el problema siguiente
+
+Es el motor de los juicios largos. Ganas «hubo un doble en el restaurante» y te responden «¿y dónde estaba el cadáver?». Ganas «mintió» y te dicen «claro, porque robaba: esa es su coartada». La cadena se alarga siempre con la misma pregunta: **«bien, es posible; ¿y puedes probarlo?».**
+
+### La respuesta no se adivina
+
+De los testimonios con respuesta ubicada (unos 97), **cerca de la mitad la acepta en dos frases o más**, y 28 en tres o más. Se contradice la **idea**, no la frase exacta. Y muchas veces sirven dos pruebas distintas; si la idea necesita las dos, el juego recibe la que traigas y pide la otra después, con diálogo escrito para los dos órdenes.
+
+## 4. Presionar es jugar, no leer
+
+- Presión normal: pregunta obvia → respuesta con un detalle o un chiste → el fiscal o el juez empujan → sigues en la declaración **siguiente**. La última línea hace de puente: se nota como una conversación continua.
+- Presionar **la frase mala** es distinto: no avanza, te deja ahí mismo y alguien dice «¿no suena raro?».
+- **El farol.** El protagonista no sabe por qué insiste, y el juego lo dice. Insistir agrega una declaración; dejarlo no cuesta nada y puedes volver.
+- **Reemplazar.** Una declaración vaga se cambia por otra más concreta, y la concreta sí se puede romper.
+- **Cruce.** Presionar una frase cambia lo que pasa al presionar otra. Así el jugador siente que investigó.
+- A veces presionar es **malo**: con von Karma cuesta vida; con Morgan, cada pregunta la deja mejor parada. **Cada fiscal o testigo fuerte trae una regla nueva**, no solo una personalidad nueva.
+
+### Testimonios que no tienen respuesta
+
+Son muchos y cumplen un papel: repartir piezas disfrazadas de trámite (Gumshoe, 2-3), levantar un muro que se cae horas después (la coartada de 1-3 termina siendo la prueba en contra) o **decir la verdad** (2-4: buscas el hueco y no está; así descubres que acusaste a quien no era). Siempre se cierran solos, sin castigar.
+
+## 5. La vida de una prueba
+
+1. **Entra hablando de otra cosa**, por cariño, por trámite o como broma. Nadie dice que importe.
+2. **Queda a la vista** en el expediente. La ficha dice qué es y de dónde salió, en una o dos líneas; lo raro, si se nombra, va como dato suelto y no como conclusión.
+3. **El rival la usa primero**, o sirve para algo chico.
+4. **Vuelve mirada por otro lado**: el reverso, la fecha, lo que tiene pegado detrás, lo que falta en la foto.
+5. **Cambia de ficha** cuando se sabe algo nuevo. El objeto es el mismo; cambia lo que dice el texto.
+
+Las mejores son las que antes te hicieron reír: la disculpa firmada por romper un jarrón, la tarjeta «más preciada», el folleto de la lotería. Como ya las archivaste como chiste, no las miras. **Y el chiste repetido es la pista mejor escondida** («chistera, capa, rosas», 2-3).
+
+Los **perfiles son pruebas**: se usan para decir quién, y también porque una persona puede ser la respuesta a «¿por qué no haría eso?».
+
+## 6. Equivocarse
+
+- El error tiene coro: el juez, el fiscal, tu compañera y a veces el testigo dicen una línea cada uno. Es de lo más gracioso del juego. Termina con un pensamiento y **vuelve a la misma pregunta**.
+- **La respuesta casi correcta tiene escena propia**, a veces sin castigo, y corrige el razonamiento («ella no podía saber eso; ¿a quién le estorbaba de verdad?»).
+- Al señalar en una imagen, los lugares tentadores responden algo distinto.
+- Elegir mal muchas veces te deja seguir, y fallas recién cuando no puedes probarlo. Ahí te ofrecen volver.
+- Antes de un castigo grande, **el juez avisa**.
+- La «última oportunidad» casi siempre es teatro: si fallas, repites. La tensión está en la puesta en escena.
+
+## 7. Las pistas
+
+Van subiendo de claridad: primero un pensamiento, luego la compañera al terminar la vuelta, después la mentora que **reduce a tres opciones** («la mentira está en lo que hizo antes, durante o después»). Nunca dan la respuesta. La pista más elegante es del rival: **protesta muy rápido justo donde duele.** Y antes de un testimonio difícil alguien dice la meta en una frase: «solo hay que probar que ya la había visto».
+
+## 8. La investigación también es juego
+
+- Mostrarle cosas a la gente es **el cofre del tesoro**. En la escena del restaurante, a Gumshoe se le pueden mostrar unas veinte cosas y cada una tiene respuesta escrita: **una o dos** mueven la historia, el resto es carácter. Por eso da gusto probar.
+- El candado de esa visita es una broma (le da vergüenza decir que juega a la lotería) y **el premio, un folleto, gana el juicio del día siguiente.**
+- Los lugares **cambian al volver**: el jefe ya no chatea, ahora arruga un periódico que resulta importante.
+- Examinar objetos inútiles siempre paga con un chiste, y de vez en cuando uno de ellos era el importante: cien botellitas iguales y una sin etiqueta.
+- El día de juicio termina con las preguntas que quedaron abiertas. **Eso es la lista de tareas** de la investigación.
+
+## 9. Ritmo y puesta en escena
+
+- La música **se corta en seco** en la protesta, y vuelve entre uno y cuatro cuadros después, en la frase que dice *qué* se descubrió.
+- La prueba aparece en pantalla en el cuadro exacto en que se nombra.
+- El golpe final casi nunca es un papel: es **algo que pasa en la sala**, delante de todos. Suena un reloj, suena un teléfono, alguien no se atreve a tomarse una pastilla.
+- Hacia el final **ya no hay testimonios**: el juez pregunta una cosa tras otra y cada una se contesta con un objeto distinto. Acelera solo.
+- El villano puede **romper la forma**: promete declarar y corta en la primera frase (1-5). Asusta porque el jugador ya conoce la regla.
+
+## 10. Tu Caso 2 medido con la misma regla
+
+Medido en el juego, hasta el final del primer juicio (v15). **Es para que lo mires; no se cambió nada.**
+
+| | Trilogía | Caso 2 |
+|---|---|---|
+| Letras por cuadro | 34–46 | 38 ✔ |
+| Declaraciones por testimonio | 4–7 | 4, 6, 6 y 4 ✔ |
+| Cuadros por presión | 5–11 | 5–15, casi todas entre 6 y 10 ✔ |
+| Declaraciones que aparecen al presionar | frecuentes | 2 en cuatro testimonios ✔ |
+| Testimonios que aceptan la respuesta en más de una frase | cerca de la mitad | **0 de 4** |
+| Presiones donde el jugador elige | 1 de cada 10 a 1 de cada 4 (casos largos) | **0** |
+| Momentos de señalar algo en una imagen | en casi todos los casos largos | **0** |
+| Ayuda al completar la vuelta del testimonio | casi siempre | **ninguna** |
+
+**Lectura honesta:** la escritura ya tiene el tamaño y el ritmo del original. Lo que le falta es **juego**: el jugador presiona, lee y busca una sola frase con una sola prueba. El motor ya sabe hacer las cuatro cosas que faltan. Las tres más baratas, sin tocar la historia:
+
+1. Aceptar la misma prueba en otra frase cuando contradice la misma idea.
+2. Una línea de ayuda de Remi al terminar cada vuelta.
+3. Una presión por testimonio donde Cross pueda insistir o dejarlo.
+
+Las frases las escribe el dueño, o las aprueba.
+
+## 11. Lista para revisar un testimonio
+
+- [ ] ¿Qué quiere conseguir el testigo al hablar, y qué rasgo suyo lo delata?
+- [ ] ¿Se puede decir en una frase qué **idea** es falsa? ¿Se acepta en todas las frases que la repiten?
+- [ ] ¿La prueba entró antes hablando de otra cosa?
+- [ ] ¿Cuál es la salida razonable, y con qué otra prueba se cierra?
+- [ ] ¿Qué problema nuevo trae ganar?
+- [ ] ¿Hay una presión donde el jugador decide algo?
+- [ ] ¿Qué dice la compañera al terminar la vuelta?
+- [ ] ¿Qué pasa con la respuesta **casi** correcta?
+- [ ] ¿En qué se diferencia, como juego, del testimonio anterior?
